@@ -494,20 +494,29 @@
           <section id="office-files">
 <span id="powerpoint-word-and-excel"></span><h1>PowerPoint, Word and Excel<a class="headerlink" href="#office-files" title="Link to this heading">¶</a></h1>
 <p>Write a drawing or a deck of drawings as native, editable Office shapes, text boxes, equations and slide effects,
-and read slides and Word documents back as drawings. <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[office]&quot;</span></code> adds the three formats;
+and read slides, Word documents and Excel sheets back as drawings. <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[office]&quot;</span></code> adds the three formats;
 without the extra they raise an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> that names the install command. Filters and masks become pictures
 (see <a class="reference internal" href="export.html#pictures-where-an-effect-has-no-shape"><span class="std std-ref">Pictures where an effect has no shape</span></a>).</p>
 <section id="powerpoint">
 <h2>PowerPoint<a class="headerlink" href="#powerpoint" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">.pptx</span></code> gets one slide per drawing (a list gives a deck), each outline an editable PowerPoint shape
-(curves, solid or gradient fill, outline with dashes, caps and joins, transparency, hyperlink), text
-as editable text boxes, images as pictures and SMIL as slide effects. Connectors are native connectors
+(curves, solid or gradient fill, solid or gradient outline with dashes, dash offset, caps and joins,
+transparency, hyperlink), text as editable text boxes (with their outline), images as pictures and
+SMIL as slide effects, all in the drawing’s paint order. Groups of several shapes and every
+<code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code> become PowerPoint groups named like the element (its <code class="docutils literal notranslate"><span class="pre">label</span></code>, else its <code class="docutils literal notranslate"><span class="pre">id</span></code>), and a hidden
+layer stays in the deck as a hidden group you can show from the selection pane. Shapes take the same
+names, their <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;desc&gt;</span></code> become their title and alt text, and the drawing’s own <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code>
+and <code class="docutils literal notranslate"><span class="pre">&lt;desc&gt;</span></code> become the file’s title and comments. Pictures keep their turn, mirror, clip path,
+<code class="docutils literal notranslate"><span class="pre">slice</span></code> crop and opacity as PowerPoint picture settings (a skewed picture is drawn upright into its
+box). Connectors are native connectors
 glued to the shapes at their ends and kept in drawing order; their arrowheads, dots and diamonds become
 PowerPoint line ends (sized small, medium or large, whichever is nearest) when they are the line’s color,
 and other markers are drawn as shapes. Horizontal and vertical guides become the slide’s guides, with
 their labels and colors.</p>
 <p>Reading a deck gives the shapes, pictures, text boxes and effects of a slide (<code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;deck.pptx&quot;,</span> <span class="pre">slide=2)</span></code>) as native SVG elements and
-presets, with the same paints and links.</p>
+presets, with the same paints and links. Groups come back as groups (moved, resized, turned and
+flipped as PowerPoint shows them), shapes keep their flips, names (as <code class="docutils literal notranslate"><span class="pre">label</span></code>), titles, alt text and
+hidden state, and freeforms keep their arcs and PowerPoint’s even-odd fill.</p>
 <p>Preset shapes read back as paths, adjust handles included: rectangles, rounded rectangles, ellipses,
 lines, triangles, diamonds, parallelograms, trapezoids, pentagons, hexagons, chevrons, arrows, stars,
 plus, clouds, the rectangle, rounded rectangle, ellipse and cloud callouts (the cloud callout’s bubbles
@@ -540,18 +549,27 @@ keeps text you can edit and reflow in PowerPoint:</p>
 <section id="word">
 <h2>Word<a class="headerlink" href="#word" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">.docx</span></code> gets the drawing as native Word shapes floating in one paragraph as tall as the drawing,
-with the same outlines, paints, text boxes and pictures as the PowerPoint export.</p>
+with the same outlines, paints, text outlines, pictures, names, alt text and links as the PowerPoint
+export. A drawing wider or taller than the page’s text area gets a page that fits it (landscape when
+it is wider than tall).</p>
 <p>Reading a Word file gives paragraphs, headings (<code class="docutils literal notranslate"><span class="pre">Title</span></code>, <code class="docutils literal notranslate"><span class="pre">Heading</span> <span class="pre">1</span></code>-<code class="docutils literal notranslate"><span class="pre">6</span></code>), bulleted and numbered lists and line breaks laid out top to
 bottom like Markdown, with each run’s bold, italics, underline, strike-through, size, color and
 font as a styled <code class="docutils literal notranslate"><span class="pre">&lt;tspan&gt;</span></code>. Inline pictures and shapes take their place in the flow; floating ones
 keep their position, and their text boxes come back as text. Shape and text colors taken from the
 document’s theme (with tint, shade or luminance changes) are resolved through it. Table cells are read as paragraphs.
 A file svgwriter wrote comes back as the drawing in place, as tall as the drawing and as wide as its
-rightmost shape (Word records no width for it). Links are dropped, and reported.</p>
+rightmost shape (Word records no width for it). Hyperlinks in text and on shapes come back as links,
+and shapes and pictures keep their turn, flips, clip, names and alt text.</p>
 </section>
 <section id="excel">
 <h2>Excel<a class="headerlink" href="#excel" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">.xlsx</span></code> gets the drawing as a picture at its natural size. Excel files are not read.</p>
+<p><code class="docutils literal notranslate"><span class="pre">.xlsx</span></code> gets the drawing as editable Excel shapes on the first sheet: the same shapes, text boxes,
+pictures, equations, links and named groups as a PowerPoint slide, gathered in one group anchored at
+cell A1 at the drawing’s natural size. Slide effects and guides have no place on a sheet and are left
+out (and reported).</p>
+<p>Reading a workbook gives the shapes, pictures and text boxes drawn on a sheet
+(<code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;book.xlsx&quot;,</span> <span class="pre">sheet=1)</span></code>), read as from a slide and placed by their cell anchors
+with the sheet’s column widths and row heights. Cell values are not read.</p>
 </section>
 <section id="equations">
 <h2>Equations<a class="headerlink" href="#equations" title="Link to this heading">¶</a></h2>

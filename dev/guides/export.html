@@ -620,7 +620,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">.emf</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>—</p></td>
-<td><p>Windows enhanced metafile for Office, LibreOffice and other Windows programs: GDI outlines with solid fills, lines, caps, joins and dashes, text as text, pictures alpha-blended; no transparency (translucent shapes written opaque, reported) and gradients as their average color (reported); <code class="docutils literal notranslate"><span class="pre">fallback=</span></code>, <code class="docutils literal notranslate"><span class="pre">dpi=</span></code></p></td>
+<td><p>Windows enhanced metafile for Office, LibreOffice and other Windows programs: GDI outlines with solid fills, lines, caps, joins and dashes, text as text, pictures alpha-blended at their opacity (turned or clipped ones drawn upright); no transparency (translucent shapes written opaque, reported) and gradients as their average color and text outlines dropped (both reported); <code class="docutils literal notranslate"><span class="pre">fallback=</span></code>, <code class="docutils literal notranslate"><span class="pre">dpi=</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>EPS / PostScript</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.eps</span></code> <code class="docutils literal notranslate"><span class="pre">.ps</span></code></p></td>
@@ -703,8 +703,8 @@
 <tr class="row-odd"><td><p>Excel</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.xlsx</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
-<td class="text-center"><p>—</p></td>
-<td><p>needs <code class="docutils literal notranslate"><span class="pre">pysvgwriter[office]</span></code>; the drawing as a picture</p></td>
+<td class="text-center"><p>✓</p></td>
+<td><p>needs <code class="docutils literal notranslate"><span class="pre">pysvgwriter[office]</span></code>; editable shapes, text boxes and pictures on the first sheet, anchored at A1; import reads a sheet’s shapes by their cell anchors, <code class="docutils literal notranslate"><span class="pre">sheet=</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Markdown</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.md</span></code> <code class="docutils literal notranslate"><span class="pre">.markdown</span></code></p></td>
@@ -1579,7 +1579,7 @@ choices. A method that takes <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">svg.formats.get(&quot;png&quot;).option_names()</span></code> lists a format’s write options (<code class="docutils literal notranslate"><span class="pre">option_names(&quot;read&quot;)</span></code> its read
-options). Reading a write-only format (<code class="docutils literal notranslate"><span class="pre">.xlsx</span></code>) or writing a read-only one (<code class="docutils literal notranslate"><span class="pre">.md</span></code>, <code class="docutils literal notranslate"><span class="pre">.dot</span></code>) says so by name.</p>
+options). Reading a write-only format (<code class="docutils literal notranslate"><span class="pre">.emf</span></code>) or writing a read-only one (<code class="docutils literal notranslate"><span class="pre">.md</span></code>, <code class="docutils literal notranslate"><span class="pre">.dot</span></code>) says so by name.</p>
 </section>
 </section>
 </section>
