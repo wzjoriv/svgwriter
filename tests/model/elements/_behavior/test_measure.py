@@ -75,4 +75,4 @@ def test_a_ray_that_misses_says_so() -> None:
 def test_text_has_an_outline_to_aim_at() -> None:
     label = svg.text("O", font_size=40)
     hit = label.at_angle(0)
-    assert label.bbox.left < hit.x <= label.bbox.right + 1e-6
+    assert label.bbox.left < hit.x <= label.bbox.right + 1e-6  # type: ignore[union-attr]

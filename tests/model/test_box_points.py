@@ -49,8 +49,8 @@ def test_a_document_page_is_read_like_an_element_box():
     assert doc.view_box.center == (100, 50)
     assert doc.view_box.bottom_right == (200, 100)
     dot = doc.circle(0, 0, 5).place(doc.view_box.top_right, at="top_right")
-    assert dot.bbox.top_right == (200, 0)
-    assert svg.rect(0, 0, 10, 10).align(doc.view_box, "bottom_left").bbox.bottom_left == (0, 100)
+    assert dot.bbox.top_right == (200, 0)  # type: ignore[union-attr]
+    assert svg.rect(0, 0, 10, 10).align(doc.view_box, "bottom_left").bbox.bottom_left == (0, 100)  # type: ignore[union-attr]
 
 
 @pytest.mark.parametrize("kind", BOXES)

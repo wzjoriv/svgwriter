@@ -57,7 +57,7 @@ def test_a_text_block_aligns_left_and_right(side, word):
     block = svg.TextBlock("two words", width=200, align=side)
     assert block.text_align == word
     with pytest.raises(ValueError, match="TextBlock takes align="):
-        svg.TextBlock("x", align="top")
+        svg.TextBlock("x", align="top")  # type: ignore[arg-type]
 
 
 @pytest.mark.parametrize(("name", "short"), [("top_center", "top"), ("center_left", "left"), ("bottom-middle", "bottom"),

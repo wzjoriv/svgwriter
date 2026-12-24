@@ -19,7 +19,6 @@ if TYPE_CHECKING:
     from ..model.attributes.viewbox import ViewBox
     from ..model.elements.shapes import Rect
     from ..model.elements.structure import Svg
-    from ..model.theme.theme import Theme
     from ..model.units.lengths import Length
     from ..types import LengthLike, PaintLike, ViewBoxLike
 
@@ -34,8 +33,6 @@ class Sizing:
 
     if TYPE_CHECKING:
         def __iter__(self) -> Iterator[Element]: ...
-        @property
-        def theme(self) -> Theme: ...
 
     @property
     def width(self) -> float | Length | None:
@@ -208,15 +205,15 @@ class Sizing:
         else:
             rect.attributes.pop("class", None)
         if role is not None:
-            rect.fill = None
-            rect.as_role(role)
+            rect.attributes.pop("fill", None)
+            rect.as_role(str(role))
         else:
-            rect.fill = value
+            rect.set("fill", value)
         self._fit_background()
 
     def _is_role(self, value: object) -> bool:
         """Whether a background value names a theme role rather than a paint (a role wins over a CSS name)."""
-        return isinstance(value, str) and value in self.theme.roles
+        return isinstance(value, str) and value in self.theme.roles  # type: ignore[attr-defined]
 
     def _background_rect(self) -> Rect | None:
         return next((child for child in self.root if PAGE_BACKGROUND_KEY in child.attributes), None)  # type: ignore[misc]

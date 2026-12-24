@@ -391,10 +391,10 @@ class TestNamedPoints:
     def test_place_at_named_point(self):
         r = svg.rect(0, 0, 4, 2).rotate(90)
         r.place(0, 0, at="top_left")
-        assert r.matrix.map(*r.local_bbox.top_left) == pytest.approx((0, 0))
+        assert r.matrix.map(*r.local_bbox.top_left) == pytest.approx((0, 0))  # type: ignore[union-attr]
         assert r.bbox is not None and r.bbox == pytest.approx((-2, 0, 2, 4))
         upright = svg.rect(0, 0, 4, 2).scale(2).place(0, 0, at="top_left")
-        assert upright.bbox.top_left == pytest.approx((0, 0))
+        assert upright.bbox.top_left == pytest.approx((0, 0))  # type: ignore[union-attr]
 
     def test_align_edges_stack_and_offset(self):
         a = svg.rect(0, 0, 40, 10)
@@ -549,4 +549,4 @@ def test_fit_takes_a_document_page_and_a_view_box() -> None:
     viewport = svg.group(svg.Svg(width=40, height=20))[0].fit(doc, padding=(0, 50))
     assert viewport.bbox == svg.BBox(50.0, 25.0, 100.0, 50.0)
     with pytest.raises(TypeError, match="ViewBox, a document"):
-        svg.rect(0, 0, 1, 1).fit("page")
+        svg.rect(0, 0, 1, 1).fit("page")  # type: ignore[arg-type]

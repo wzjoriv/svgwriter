@@ -166,14 +166,14 @@ def test_a_layout_keeps_its_align_method_after_a_wrong_assignment(make_layout, k
 def test_assigning_any_element_method_is_refused(any_tag: str) -> None:
     element = make(any_tag)
     with pytest.raises(AttributeError, match=r"clone\(\) method; call it"):
-        element.clone = None
+        element.clone = None  # type: ignore[method-assign]
     assert callable(element.clone)
 
 
 def test_a_method_that_is_also_an_attribute_points_to_set() -> None:
     rect = svg.rect(0, 0, 1, 1)
     with pytest.raises(AttributeError, match=r"\.set\('clip', value\)"):
-        rect.clip = "auto"
+        rect.clip = "auto"  # type: ignore[method-assign]
     assert rect.set("clip", "auto").get("clip") == "auto"
 
 

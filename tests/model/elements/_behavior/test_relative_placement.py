@@ -258,7 +258,7 @@ class TestAlignWords:
     def test_the_same_words_as_a_stack(self, frame) -> None:
         tag = svg.rect(0, 0, 10, 4).below(frame, align="end")
         column = svg.VStack(svg.rect(0, 0, 40, 20), svg.rect(0, 0, 10, 4), align="end")
-        assert tag.bbox.right == frame.bbox.right and column[1].bbox.right == column[0].bbox.right
+        assert tag.bbox.right == frame.bbox.right and column[1].bbox.right == column[0].bbox.right  # type: ignore[union-attr]
 
     @pytest.mark.parametrize(("method", "wrong"), [("right_of", "left"), ("below", "bottom")])
     def test_a_side_of_the_other_axis_says_so(self, frame, method, wrong) -> None:
@@ -295,8 +295,8 @@ class TestPlaceAtOnTurnedElements:
         doc = svg.Document(200, 200)
         post = doc.rect(95, 20, 10, 160)
         sign = doc.rect(0, 0, 60, 16).rotate(20).place(post.top_right, at="top_left")
-        assert sign.matrix.map(0, 0) == pytest.approx(post.bbox.top_right)
-        assert sign.bbox.top_left != pytest.approx(post.bbox.top_right)
+        assert sign.matrix.map(0, 0) == pytest.approx(post.bbox.top_right)  # type: ignore[union-attr]
+        assert sign.bbox.top_left != pytest.approx(post.bbox.top_right)  # type: ignore[union-attr]
 
     def test_turned_text_keeps_its_baseline_point(self) -> None:
         label = svg.text("Axis", font_size=12).rotate(-90)
@@ -309,11 +309,11 @@ class TestPlaceAtOnTurnedElements:
         tag = doc.rect(0, 0, 30, 8).rotate(45).place(base.bottom_right, at="top_left", keep=True)
         base.translate(50, 0)
         assert tag.bbox is not None
-        assert tag.matrix.map(0, 0) == pytest.approx(base.bbox.bottom_right)
+        assert tag.matrix.map(0, 0) == pytest.approx(base.bbox.bottom_right)  # type: ignore[union-attr]
 
     def test_inside_a_moved_group(self) -> None:
         doc = svg.Document(200, 200)
         frame = doc.add(svg.Group()).translate(40, 40)
         anchor = doc.circle(150, 150, 2)
         arrow = frame.add(svg.rect(0, 0, 20, 4)).rotate(60).place(anchor.center, at="center_right")
-        assert arrow.to_page(arrow.local_bbox.center_right) == pytest.approx((150, 150))
+        assert arrow.to_page(arrow.local_bbox.center_right) == pytest.approx((150, 150))  # type: ignore[union-attr]
