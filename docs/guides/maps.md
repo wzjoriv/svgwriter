@@ -107,7 +107,7 @@ another system, and arrays of shape `(N, 2)` for many points at once.
 ## Scale bar, north arrow, legend
 
 ```python
-m.scale_bar()
+m.scale_bar(at="bottom_right")
 m.north_arrow()
 m.legend()
 m
@@ -117,7 +117,8 @@ The scale bar is a round distance near a quarter of the map's width, measured at
 (`length=` in meters to choose, `units="imperial"` for feet and miles). The north arrow turns when north is not
 straight up in the map's projection. The legend lists each kind of feature drawn and each named route;
 `names={"map.building": "Houses", "map.road.minor": None}` renames or leaves out entries. Each one takes `at=`,
-the corner it sits in (`"bottom_left"`, `"top_right"`, ...). They are components too, to build and place
+the corner it sits in (`"bottom_left"`, `"top_right"`, ...); here the scale bar leaves its usual bottom left
+corner to the station. They are components too, to build and place
 yourself: `svg.geo.ScaleBar(500, "m", size=120)`, `svg.geo.NorthArrow(angle=12)`,
 `svg.geo.Legend([("Water", "map.water", "area")])`.
 
