@@ -46,6 +46,15 @@ class TestPictures:
         assert [child.tag for child in row] == ["svg", "svg", "svg"]
         assert float(row[1].get("x")) > 0
 
+    def test_pictures_sharing_ids_get_unique_ones_whose_references_stay_in_their_picture(self) -> None:
+        shown = []
+        pictures = [svg.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10">'
+                                             '<circle id="dot" r="2"/><use href="#dot"/></svg>') for _ in range(2)]
+        svg.show(*pictures, viewer=shown.append)
+        first, second = shown[0].root[0]
+        assert [first[0].get("id"), second[0].get("id")] == ["dot", "dot-2"]
+        assert [str(first[1].get("xlink:href")), str(second[1].get("xlink:href"))] == ["#dot", "#dot-2"]
+
     def test_columns_wrap_into_rows(self) -> None:
         shown = []
         svg.show(*(svg.Document(40, 20 + n) for n in range(5)), columns=2, viewer=shown.append)
