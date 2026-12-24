@@ -14,8 +14,9 @@ from pathlib import Path
 import pytest
 
 import svgwriter as svg
+from svgwriter._internal._platform import kill_tree
 from svgwriter.tools.show import LiveTab
-from tests.integration.test_preview_browser import _free_port, _launch, _wait_for_server
+from tests.integration.test_preview_browser import _Budget, _free_port, _launch, _wait_for_server
 from tests.tools.project.test_preview import TWO
 
 pytestmark = pytest.mark.slow
@@ -107,11 +108,13 @@ def test_project_tabs_swap_their_controls(tmp_path: Path) -> None:
     port = _free_port()
     env = {**os.environ, "PYTHONPATH": str(ROOT) + os.pathsep + os.environ.get("PYTHONPATH", ""),
            "PYTHONDONTWRITEBYTECODE": "1"}
-    server = subprocess.Popen([sys.executable, "-m", "svgwriter", "preview", "--no-open", "--port", str(port),
-                               "--path", str(made.root)],
-                              env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    budget = _Budget(tmp_path / "preview.log")
+    with budget.log.open("w", encoding="utf-8") as log:
+        server = subprocess.Popen([sys.executable, "-m", "svgwriter", "preview", "--no-open", "--port", str(port),
+                                   "--path", str(made.root)], env=env, stdout=log, stderr=subprocess.STDOUT,
+                                  start_new_session=sys.platform != "win32")
     try:
-        _wait_for_server(port, server)
+        _wait_for_server(port, server, budget)
         with sync_api.sync_playwright() as p:
             browser = _launch(p)
             try:
@@ -119,7 +122,8 @@ def test_project_tabs_swap_their_controls(tmp_path: Path) -> None:
                 problems = _watch(page)
                 page.goto(f"http://127.0.0.1:{port}/", wait_until="networkidle")
                 tabs = page.locator("[role=tab]")
-                assert tabs.count() == 3 and _selected(page) == "two-disc"
+                assert _until(lambda: tabs.count() == 3, 60), "the scene's tab did not follow the pages"
+                assert _selected(page) == "two-disc"
                 assert _visible_fields(page) == ["radius"]
 
                 tabs.nth(1).click()
@@ -140,9 +144,4 @@ def test_project_tabs_swap_their_controls(tmp_path: Path) -> None:
             finally:
                 browser.close()
     finally:
-        server.terminate()
-        try:
-            server.communicate(timeout=5)
-        except subprocess.TimeoutExpired:
-            server.kill()
-            server.communicate()
+        kill_tree(server)

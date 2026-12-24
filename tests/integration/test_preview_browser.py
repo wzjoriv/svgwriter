@@ -14,7 +14,6 @@ from __future__ import annotations
 import hashlib
 import os
 import shutil
-import signal
 import socket
 import subprocess
 import sys
@@ -22,6 +21,8 @@ import time
 from pathlib import Path
 
 import pytest
+
+from svgwriter._internal._platform import kill_tree
 
 pytestmark = pytest.mark.slow
 
@@ -102,16 +103,6 @@ def _wait_for_server(port: int, server: subprocess.Popen, budget: _Budget, timeo
     budget.fail(f"server did not listen within {timeout:g} s")
 
 
-def _stop(server: subprocess.Popen) -> None:
-    """Stop the server and every process it started (a virtual environment's python runs the real one)."""
-    if server.poll() is None:
-        if sys.platform == "win32":
-            subprocess.run(["taskkill", "/F", "/T", "/PID", str(server.pid)], capture_output=True, check=False)
-        else:
-            os.killpg(server.pid, signal.SIGTERM)
-    server.wait(timeout=60)
-
-
 @pytest.mark.parametrize("demo", DEMOS)
 def test_preview_controls_redraw(demo: str, tmp_path: Path) -> None:
     project = tmp_path / demo
@@ -188,4 +179,4 @@ def test_preview_controls_redraw(demo: str, tmp_path: Path) -> None:
             finally:
                 browser.close()
     finally:
-        _stop(server)
+        kill_tree(server)
