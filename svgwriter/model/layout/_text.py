@@ -124,7 +124,7 @@ class TextBlock(Layout, BaselinePoints):
         max_lines: int | None = None,
         ellipsis: str = ELLIPSIS,
         line_height: float | None = None,
-        align: Literal["start", "center", "end", "left", "right"] = TEXT_ALIGN,
+        align: Literal["start", "center", "middle", "end", "left", "right"] = TEXT_ALIGN,
         text_fill: PaintLike = None,
         text_stroke: PaintLike = None,
         **kwargs: Any,

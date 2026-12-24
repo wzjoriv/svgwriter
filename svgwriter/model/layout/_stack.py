@@ -129,8 +129,8 @@ class Stack(Layout, StackFlow):
         self,
         *children: Child | Document,
         gap: LayoutLength = 0,
-        align: Literal["start", "center", "end", "stretch", "baseline", "left", "right", "top", "bottom"] = STACK_ALIGN,
-        justify: Literal["start", "center", "end", "space_between", "space_around", "space_evenly", "space-between", "space-around", "space-evenly", "left", "right", "top", "bottom"] = START,
+        align: Literal["start", "center", "middle", "end", "stretch", "baseline", "left", "right", "top", "bottom"] = STACK_ALIGN,
+        justify: Literal["start", "center", "middle", "end", "space_between", "space_around", "space_evenly", "space-between", "space-around", "space-evenly", "left", "right", "top", "bottom"] = START,
         sizing: SizingMode = VISUAL,
         **kwargs: Any,
     ) -> None:

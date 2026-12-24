@@ -117,8 +117,8 @@ class Grid(Layout):
         columns: TracksLike,
         rows: TracksLike | None = None,
         gap: LayoutLength | tuple[LayoutLength, LayoutLength] = 0,
-        align: Literal["start", "center", "end", "stretch", "top", "bottom"] = GRID_ALIGN,
-        justify: Literal["start", "center", "end", "stretch", "left", "right"] = GRID_ALIGN,
+        align: Literal["start", "center", "middle", "end", "stretch", "top", "bottom"] = GRID_ALIGN,
+        justify: Literal["start", "center", "middle", "end", "stretch", "left", "right"] = GRID_ALIGN,
         sizing: SizingMode = VISUAL,
         **kwargs: Any,
     ) -> None:
