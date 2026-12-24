@@ -25,7 +25,7 @@ SIDE = 56
 """Margin around the showcase."""
 GAP = 40
 """Room between the panels."""
-CONTACT = "Maya Torres"
+CONTACT = "Masooma Zafar"
 """Who the chat is with."""
 SAMPLE = "Running late ☕ save me a seat 💗 the quiz is a ghost 👻 town"
 """A line typed with the pack's emoji in it, for the font's panel."""
