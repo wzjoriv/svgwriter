@@ -1,5 +1,11 @@
 # Paths, boolean operations and measurement
 
+Draw outlines of your own, combine shapes into new ones (union, cut, intersect), measure them, walk along
+them and restyle their lines. Every result is an ordinary `<path>`, so it styles, moves, exports and
+animates like any other element. Placing and transforming elements is in
+[Place, transform and measure](geometry.md); the reference for the shape functions is
+[Composite shapes and effects](../reference/paths.md).
+
 ## Building paths
 
 ```python
@@ -19,6 +25,16 @@ Drawing methods: `move_to`, `line_to`, `horizontal_to`, `vertical_to`, `curve_to
 `quad_to`, `smooth_quad_to`, `arc_to(rx, ry, x, y, rotation=0, large=False, clockwise=True)`, `close`.
 Each takes `relative=True` for the lowercase command. Path data text works too: `svg.path("M0 0 H10")`.
 `svg.path()` is the one way to build path data step by step; `doc.path(...)` does the same inside a document.
+A path through a list of points is `svg.Path.from_points(points, closed=True)`.
+
+A path starts with `move_to`: drawing first raises a `ValueError` that says so. Path data text that does
+not parse raises `svg.errors.PathSyntaxError` with the offset of the bad character
+(`svg.path("M0 0 Q")`: "expected a number at offset 6").
+
+`path.d` is a {class}`~svgwriter.PathData`, the commands as values: `subpaths()` splits it,
+`to_absolute()` and `normalize()` (only `M`, `L`, `C`, `Q`, `A` and `Z`) rewrite it, `transformed(m)`
+bakes a matrix into it, `walk()` yields each command with the pen position before it, and `bbox` and
+`extremes()` bound it.
 
 Every coordinate pair can be a point (a `svg.Point` or an `(x, y)` tuple): `.move_to(start).curve_to(c1, c2, end)`, and the shapes take one too: `svg.line(a, b)`, `svg.circle(center, 5)`, `svg.ellipse(center, 8, 3)`, `svg.rect(corner, 20, 10)`, `svg.text("a", at)`. Plain numbers work as always.
 
@@ -106,18 +122,23 @@ can replace them (`star((30, 30), 24)`). The count of positional numbers decides
 unchanged; in the short form pass optional parameters beyond the second number (`tips=` of a star) by keyword. `arrow((0, 0), (40, 10))` takes its ends as points.
 
 ```python
+shapes = [
+    svg.paths.star(24, tips=5, fill="gold"),                # short form: centered on the origin
+    svg.paths.regular_polygon(24, 6, fill="teal"),
+    svg.paths.gear(24, teeth=10, fill="slategray"),
+    svg.paths.heart(40, fill="crimson"),
+    svg.paths.cloud(0, 0, 48, fill="lightsteelblue"),
+    svg.paths.seal(0, 0, 48, fill="orange"),
+    svg.paths.ribbon(0, 0, 70, 24, fill="royalblue"),
+    svg.paths.spiral(0, 0, turns=3, start_radius=2, end_radius=24, stroke="navy"),
+    svg.paths.wave(0, 0, 60, amplitude=8, wavelength=20, stroke="tomato"),
+    svg.paths.callout(0, 0, 60, 36, tail=(10, 50), fill="white", stroke="black"),
+]
 row = svg.Document()
-row += svg.paths.star(30, 30, 24, tips=5, fill="gold")
-row += svg.paths.regular_polygon(90, 30, 24, 6, fill="teal")
-row += svg.paths.gear(150, 30, 24, teeth=10, fill="slategray")
-row += svg.paths.heart(210, 30, 40, fill="crimson")
-row += svg.paths.spiral(270, 30, turns=3, start_radius=2, end_radius=24, fill="none", stroke="navy")
-row += svg.paths.wave(310, 30, 60, amplitude=8, wavelength=20, fill="none", stroke="tomato")
-row += svg.paths.callout(390, 6, 60, 36, tail=(400, 56), fill="white", stroke="black")
-row.fit_to_content(padding=6)
+row += svg.HStack(*shapes, gap=12, align="center", padding=6)     # side by side, centered on one line
 star = svg.paths.Star(0, 0, 10)
 star.tips = 6                            # redrawn with six tips
-print(star.points)
+print(len(star.points))                  # 12: a tip and a notch each
 svg.show(row, star)
 ```
 
@@ -170,13 +191,13 @@ either = a ^ b
 logo = svg.rect(0, 0, 120, 50) - svg.text("SVG", x=10, y=40, font_size=40)
 many = a.union(b, svg.circle(40, 0, 10))      # n-ary, one skia operation
 
-row = svg.Document(800, 110)                  # the results side by side, each in its own color
-row += [a.update(fill="#ccc", opacity=0.7).translate(50, 45), b.update(fill="#999", opacity=0.7).translate(50, 45)]
-labels = [(union, "a | b", "steelblue"), (inter, "a & b", "tomato"), (cut, "a - b", "seagreen"),
-          (either, "a ^ b", "gold"), (logo, "rect - text", "purple"), (many, "a.union(b, c)", "teal")]
-for x, (shape, label, color) in zip([175, 275, 375, 475, 605, 725], labels):
-    row.add(shape.update(fill=color).place(x, 45))
-    row.text(label, x=x, y=104, font_size=11, text_anchor="middle")
+operands = svg.group(a.update(fill="#ccc", opacity=0.7), b.update(fill="#999", opacity=0.7))
+results = [(operands, "a and b"), (union.update(fill="steelblue"), "a | b"), (inter.update(fill="tomato"), "a & b"),
+           (cut.update(fill="seagreen"), "a - b"), (either.update(fill="gold"), "a ^ b"),
+           (logo.update(fill="purple"), "rect - text"), (many.update(fill="teal"), "a.union(b, c)")]
+row = svg.Document()                          # the results side by side, each labelled underneath
+row += svg.Grid(*(shape for shape, _ in results), *(svg.text(label, font_size=11) for _, label in results),
+                columns=len(results), gap=(24, 8), padding=10, justify="center", align="center")
 row
 ```
 
@@ -239,7 +260,10 @@ board
 ```
 
 `normal_at` is the tangent turned a quarter counter-clockwise on screen, which points outwards on
-rectangles, circles and ellipses. `sample` and `distribute` on a closed outline do not repeat the start.
+rectangles, circles and ellipses. Each takes a distance instead in its `_length` form (`at_length`,
+`tangent_at_length`, `normal_at_length`), and `between(..., by="length")` does the same. `sample` and
+`distribute` on a closed outline do not repeat the start; `svg.ops.sample_frames(item, count)` gives the
+full frames (below) at evenly spaced distances.
 
 ## Following a path
 
@@ -366,6 +390,7 @@ as it looks here:
 - `taper(*widths, samples=)` draws a brush stroke whose width changes along the line (widths spread evenly,
   or one function of the position 0..1), filled with the element's stroke paint.
 - `smooth(tension, keep=)` curves it through its vertices (see [Smooth curves through points](#smooth-curves-through-points)).
+- `round_corners(radius, where=, fillet=)` rounds its sharp corners (see [Corners](#corners)).
 
 Five more redraw the outline in another line style, each a preset, an `svg.ops` function and, but for
 `wiggle` (an animation is called that), an element method: `el.path_effect.wiggle(wavelength, amplitude)` swings it into a smooth wave and `zigzag(wavelength, amplitude)`
@@ -375,11 +400,13 @@ edge); `sketch(passes, deviation, seed=)` draws it over a few times by an unstea
 whole number of waves, scallops or dots, so the pattern meets itself:
 
 ```python
-cards = svg.Document(width=420, height=80)
-for index, name in enumerate(["wiggle", "zigzag", "scallop", "sketch", "dotted"]):
-    card = svg.rect(12 + index * 82, 15, 64, 50, fill="#e0f2fe", stroke="#0369a1", stroke_width=2)
-    cards.add(card.path_effect(name))
-svg.show(cards, card)
+names = ["wiggle", "zigzag", "scallop", "sketch", "dotted"]
+cards = [svg.rect(0, 0, 64, 50, fill="#e0f2fe", stroke="#0369a1", stroke_width=2).path_effect(name)
+         for name in names]
+sheet = svg.Document()
+sheet += svg.Grid(*cards, *(svg.text(name, font_size=11) for name in names), columns=5, gap=(18, 6), padding=10,
+                  justify="center")
+sheet
 ```
 
 ```python
@@ -417,7 +444,10 @@ svg.registry.path_effect.unregister("thicken")
 svg.show(brush, bar)
 ```
 
-## Clipping
+## Clipping and masking
+
+To show only part of an element, clip it: `el.clip(*shapes)` keeps what lies inside the union of the
+shapes, with a hard edge.
 
 ```python
 doc = svg.Document(100, 100)
@@ -430,6 +460,26 @@ svg.show(doc, flat)
 ```
 
 The clip shapes are in the element's local coordinates, so the clip moves with the element.
+`units="objectBoundingBox"` measures them in fractions of the element's box instead, so
+`clip(svg.circle(0.5, 0.5, 0.5), units="objectBoundingBox")` is the largest circle that fits any element.
+Text clips through its glyph outlines (`art.clip(svg.text(...))`), and `flatten_clip()` turns the visible part
+into real geometry for cutters and plotters.
+
+A mask fades instead of cutting: `el.mask = svg.Mask(*shapes)` shows the element where the mask's content
+is light and hides it where it is dark, with every gray in between, so a gradient in the mask gives a soft
+edge:
+
+```python
+doc = svg.Document(200, 100)
+fade = svg.LinearGradient.from_colors(["white", "black"])         # left to right: shown, then hidden
+photo = doc.rect(0, 0, 200, 100, fill=svg.gradients.sunset())
+photo.mask = svg.Mask(svg.rect(0, 0, 200, 100, fill=fade))
+doc
+```
+
+Like a clip, the `<mask>` goes into `<defs>` by itself. Clipping is kept as shapes by every format; masks
+need pixels in most formats outside SVG, PNG and PDF (see the format table in
+[What each format keeps](export.md#what-each-format-keeps)).
 
 ## Conversions
 
@@ -437,9 +487,10 @@ The clip shapes are in the element's local coordinates, so the clip moves with t
 | --- | --- |
 | `to_path()` | a `<path>` with the transform and clip baked in (text through glyph outlines) |
 | `to_group()` | a `<g>` holding a copy |
-| `to_image(scale=)` | an `<image>` with the rasterized element, placed where it was |
-| `rasterize(scale=)` | a numpy RGBA array |
+| `to_image(scale=, padding=, background=)` | an `<image>` with the rasterized element, placed where it was |
+| `rasterize(scale=, pixels=)` | a numpy RGBA array of floats in `0..1` (`pixels=` sets its size instead of `scale`) |
 | `clone()` / `clone(linked=True)` | a deep copy, or a `<use>` that renders the original |
+| `wireframe(bounds=)` | a copy drawn as thin outlines, to see the geometry ([See your drawing](show.md#seeing-the-geometry)) |
 
 Conversions that cannot work raise a `TypeError` that says why and what to use instead, for example
 `svg.Image("photo.png").to_path()`.
