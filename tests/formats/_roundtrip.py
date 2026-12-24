@@ -20,11 +20,11 @@ READER = {"svgz": "svg", "png": "image", "jpeg": "image", "webp": "image", "bmp"
 # Formats whose files are pictures of the drawing: compared by pixels only.
 RASTER = ("png", "jpeg", "webp", "bmp", "gif", "tiff", "ppm", "ico", "icns")
 # Formats whose files hold the drawing as outlines, text and pictures read back as SVG elements.
-VECTOR = ("svg", "svgz", "html", "pdf", "eps", "pptx", "docx", "excalidraw")
+VECTOR = ("svg", "svgz", "html", "pdf", "eps", "pptx", "docx", "excalidraw", "drawio")
 # Plotter formats keep outlines only: one color of pen, no fills.
-PLOTTER = ("dxf", "hpgl", "gcode")
+PLOTTER = ("dxf", "hpgl", "gcode", "fcm")
 # Formats a drawing can be split over as pages or slides.
-MULTIPAGE = ("pdf", "pptx")
+MULTIPAGE = ("pdf", "pptx", "drawio")
 # Formats whose writers need an optional package.
 NEEDS = {"pptx": "pptx", "docx": "docx", "icns": "PIL"}
 

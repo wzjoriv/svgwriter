@@ -61,7 +61,7 @@ def test_a_pptx_picture_keeps_its_place_among_the_shapes():
 
 def test_an_excalidraw_image_keeps_its_place_among_the_shapes():
     scene = json.loads(_picture_between_shapes().export("excalidraw"))
-    assert [element["type"] for element in scene["elements"]] == ["line", "image", "line"]
+    assert [element["type"] for element in scene["elements"]] == ["rectangle", "image", "rectangle"]
 
 
 def test_a_gradient_without_a_vector_form_becomes_its_average_color():

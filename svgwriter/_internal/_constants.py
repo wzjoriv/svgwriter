@@ -102,6 +102,7 @@ __all__ = [
     "CONNECTOR_ATTRIBUTES",
     "CONNECTOR_CURVATURE",
     "CONNECTOR_CURVED",
+    "CONNECTOR_LABEL",
     "CONNECTOR_KINDS",
     "CONNECTOR_TYPE",
     "CONTAINERS",
@@ -186,6 +187,18 @@ __all__ = [
     "INTERPOLATOR_LIBRARY",
     "INTERVAL_LIMIT",
     "JOIN_TOLERANCE",
+    "CLOSED_TOLERANCE",
+    "CUTTERS",
+    "CUTTER_DPI",
+    "CUT_BACKING",
+    "CUT_FIT_TOLERANCE",
+    "CUT_ID",
+    "CUT_INK",
+    "CUT_LINE_MM",
+    "DRAW_ID",
+    "METRIC_UNITS",
+    "PIECE_ID",
+    "PRINT_THEN_CUT_INCHES",
     "KEY_TIME_DIGITS",
     "KNOWN_NAMESPACES",
     "LABEL_SIZE",
@@ -201,6 +214,9 @@ __all__ = [
     "XML_FALSE",
     "XML_TRUE",
     "SCOPE_ATTRIBUTES",
+    "KEPT_ATTRIBUTES",
+    "LAYER_OPERATIONS",
+    "OPERATION_KEY",
     "SCOPE_CLASS_PREFIX",
     "SCOPE_ROLE",
     "SCOPE_SCHEME_KEY",
@@ -449,6 +465,8 @@ CONNECTOR_ATTRIBUTES: Final = (CONNECTOR_TYPE, CONNECTOR_CURVATURE, CONNECTION_S
 CONNECTOR_KINDS: Final = {"straight": "polyline", "elbow": "orthogonal", "curved": "polyline"}
 """Each connector kind's Inkscape `connector-type`; a curved one is a polyline with a nonzero curvature."""
 CONNECTOR_CURVED: Final = 1
+CONNECTOR_LABEL: Final = "_connector_label"
+"""The instance field holding a connector's label, an element of the same parent."""
 FOLLOW_KEY: Final = "_follow_key_seen"
 """The instance field holding what a follower was last drawn from."""
 FOLLOW_LOST: Final = "_follow_lost"
@@ -689,6 +707,30 @@ HIDDEN_VISIBILITY: Final = frozenset({"hidden", "collapse"})
 """``visibility`` values that leave an element unpainted (it still takes its place)."""
 
 JOIN_TOLERANCE: Final = 0.01
+CLOSED_TOLERANCE: Final = 1e-6
+"""How near a subpath's end must come to its start, in user units, to count as closed without ``Z``."""
+CUTTERS: Final = ("print-then-cut", "cut-only")
+"""The cutting-machine files the SVG writer makes (``cutter=``): printed art with cut lines, or cut lines alone."""
+CUTTER_DPI: Final = 300.0
+"""Resolution of the pictures a print-then-cut file draws filters and masks as: print quality."""
+PRINT_THEN_CUT_INCHES: Final = (9.25, 6.75)
+"""The largest piece Cricut Design Space prints then cuts, long side and short side, in inches."""
+CUT_BACKING: Final = "#ffffff"
+"""The fill of a print-then-cut piece's cut path, under its art: paper white, so the piece's outline is the cut."""
+CUT_INK: Final = "#000000"
+"""The paint of cut and draw lines in a cut-only file."""
+CUT_LINE_MM: Final = 0.25
+"""Width of the lines a cut-only file strokes (open cut lines, draw lines), in millimeters."""
+PIECE_ID: Final = "piece-{}"
+"""The ``id`` of a print-then-cut piece's group, numbered from 1."""
+CUT_ID: Final = "cut-{}"
+"""The ``id`` of a piece's cut path, numbered from 1."""
+DRAW_ID: Final = "draw"
+"""The ``id`` of the group holding a cut-only file's draw lines."""
+CUT_FIT_TOLERANCE: Final = 0.5
+"""How far, in CSS pixels, art may reach past its cut line's box and still count as inside it."""
+METRIC_UNITS: Final = frozenset({"mm", "cm", "q"})
+"""Units of a document width that make a cutter file metric (millimeters); any other is written in inches."""
 
 CHANNEL_MAX: Final = 255
 RGBA_CHANNELS: Final = 4
@@ -1056,6 +1098,12 @@ COMPONENT_ATTRIBUTES: Final = ("component", "bases", "params", "hash")
 fingerprint of its plain content."""
 SCOPE_ATTRIBUTES: Final = ("theme", "color-scheme")
 """The svgwriter attributes of a theme scope (``el.theme``, ``el.color_scheme``): kept in files, never component data."""
+LAYER_OPERATIONS: Final = ("cut", "draw")
+"""What a cutting machine does with a layer's lines (``svg.Layer(operation=)``): cut along them or draw them with a pen."""
+OPERATION_KEY: Final = f"{{{COMPONENT_NS}}}operation"
+"""The attribute holding a layer's operation."""
+KEPT_ATTRIBUTES: Final = (*SCOPE_ATTRIBUTES, "operation")
+"""The svgwriter attributes kept in files on any element, never component data: the theme scope's and a layer's operation."""
 SCOPE_ROLE: Final = "scope"
 """The role a theme scope's element takes while it is written: the scope's ink (``fill`` and ``color``) for the
 unstyled content inside it."""

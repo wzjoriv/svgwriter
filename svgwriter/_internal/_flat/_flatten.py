@@ -51,6 +51,8 @@ class LayerRef:
         Whether the layer and every layer around it are visible.
     locked : bool
         Whether the layer or a layer around it is locked.
+    operation : {"cut", "draw"} or None
+        The operation of the innermost layer around the item that has one (``svg.Layer(operation=)``).
 
     See Also
     --------
@@ -63,12 +65,13 @@ class LayerRef:
     >>> doc = svg.Document(10, 10)
     >>> _ = doc.add(svg.Layer(svg.Rect(0, 0, 5, 5), label="Cut", locked=True))
     >>> flatten(doc).items[0].layer
-    LayerRef(name='Cut', visible=True, locked=True)
+    LayerRef(name='Cut', visible=True, locked=True, operation=None)
     """
 
     name: str
     visible: bool = True
     locked: bool = False
+    operation: str | None = None
 
 
 @dataclass
@@ -296,6 +299,7 @@ def _layer_refs(root: Element) -> dict[int, LayerRef]:
             name=f"{outer.name}{LAYER_SEPARATOR}{own}" if outer else own,
             visible=element.visible and (outer is None or outer.visible),
             locked=element.locked or (outer is not None and outer.locked),
+            operation=element.operation or (outer.operation if outer else None),
         )
     return refs
 
@@ -447,6 +451,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     images: list[tuple[int, Any, Any]] = []
     texts: list[Any] = []
     text_at: list[int] = []
+    kept: list[tuple[Any, int]] = []
     refs = _layer_refs(root)
     for leaf in drawable_order(root):
         if _hidden(leaf, root, hidden_layers=hidden_layers):
@@ -456,13 +461,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
                 images.append((len(items), leaf, view @ ancestry(leaf, root)[0] @ image_matrix(leaf)))
             continue
         if keep_text is not None and isinstance(leaf, Text):
-            from ._text_runs import runs_of
-
-            placement, opacity = ancestry(leaf, root)
-            with document._prepared():
-                runs = runs_of(leaf, view @ placement, opacity, rules, color_glyphs=color_glyphs, fonts=True)
-            texts += runs
-            text_at += [len(items)] * len(runs)
+            kept.append((leaf, len(items)))
             continue
         if not isinstance(leaf, PathOperand):
             skipped.append(f"<{leaf.tag}>")
@@ -499,6 +498,15 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
             source=leaf,
             layer=_layer_of(leaf, refs),
         ))
+    if kept:
+        from ._text_runs import runs_of
+
+        with document._prepared():
+            for leaf, at in kept:
+                placement, opacity = ancestry(leaf, root)
+                runs = runs_of(leaf, view @ placement, opacity, rules, color_glyphs=color_glyphs, fonts=True)
+                texts += runs
+                text_at += [at] * len(runs)
     if layers:
         _report_unshaped(document)
     skipped += sorted(effect_owners)
