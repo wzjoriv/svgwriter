@@ -9,11 +9,12 @@ and ``sketch``. They ship as TOML files in ``svgwriter/model/theme/builtin``.
 
 from __future__ import annotations
 
+from .data import ThemeData
 from .fonts import Fonts
 from .palette import Palette, PaletteGroup
 from .theme import Theme
 
-__all__ = ["Fonts", "Palette", "PaletteGroup", "Theme"]
+__all__ = ["Fonts", "Palette", "PaletteGroup", "Theme", "ThemeData"]
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

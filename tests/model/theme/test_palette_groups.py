@@ -64,6 +64,18 @@ def test_references_expressions_and_roles(theme: svg.Theme) -> None:
         "fill": "#ffd8a8", "stroke": "#000080"}
 
 
+def test_layout_strokes_take_dotted_names(theme: svg.Theme) -> None:
+    with theme:
+        strokes = [str(next(node for node in svg.VStack(svg.rect(0, 0, 5, 5), stroke=name, padding=4).iter()
+                            if node.get("stroke") is not None).get("stroke")) for name in ("tiger.shade", "tiger")]
+    assert strokes == [theme.palette["tiger.shade"].hex, "#ff9a2e"]
+
+
+def test_get_gives_a_default(theme: svg.Theme) -> None:
+    assert theme.palette.get("tiger.nose") is None and theme.palette.get("tiger") == theme.palette["tiger.base"]
+    assert theme.palette.tiger.get("nose", "red") == "red" and theme.palette.tiger.get("eye").hex == "#000080"
+
+
 def test_python_groups_nest_like_files() -> None:
     nested = Palette({"tiger": {"base": "orange", "shade": "chocolate"}})
     assert nested == Palette({"tiger.base": "orange", "tiger.shade": "chocolate"})
