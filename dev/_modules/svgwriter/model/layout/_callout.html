@@ -490,13 +490,15 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">weakref</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">component</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CALLOUT_SHAPE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._tree</span><span class="w"> </span><span class="kn">import</span> <span class="n">link_id</span><span class="p">,</span> <span class="n">linked</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span><span class="p">,</span> <span class="n">Rect</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CALLOUT_TAIL</span><span class="p">,</span> <span class="n">CALLOUT_TAIL_OFFSET</span><span class="p">,</span> <span class="n">POINTS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._corners</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_per_corner</span><span class="p">,</span> <span class="n">is_per_side</span>
@@ -543,8 +545,9 @@
 <span class="sd">        tail's side, and 16 in from a corner (``(16, 14)`` for ``"bottom-left"``, ``(-14, 0)`` for</span>
 <span class="sd">        ``"left"``). Ignored with a `target`.</span>
 <span class="sd">    target : Element, optional</span>
-<span class="sd">        An element the tip points at, just off its edge, wherever either of them moves (:attr:`target`).</span>
-<span class="sd">        Defaults to None.</span>
+<span class="sd">        An element the tip points at, stopping just off its outline (the edge of a circle, a diamond, a</span>
+<span class="sd">        turned shape, the shapes of a group, the box of a text), wherever either of them moves</span>
+<span class="sd">        (:attr:`target`). Saved with the callout as a link to the target's id. Defaults to None.</span>
 <span class="sd">    padding : length or sequence of lengths, optional</span>
 <span class="sd">        Space between the outline and the content. Defaults to None, the theme's ``callout.padding`` dimension</span>
 <span class="sd">        (8 in ``default``).</span>
@@ -572,18 +575,24 @@
 <span class="sd">    &gt;&gt;&gt; len(note.parts.content.lines)</span>
 <span class="sd">    2</span>
 
-<span class="sd">    The tail can point at another element and follow it:</span>
+<span class="sd">    The tail can point at another element and follow it, stopping just off its outline:</span>
 
 <span class="sd">    &gt;&gt;&gt; doc = svg.Document(300, 200)</span>
 <span class="sd">    &gt;&gt;&gt; star = doc.paths.star(250, 150, 20)</span>
 <span class="sd">    &gt;&gt;&gt; tip = doc.add(svg.Callout("Look!", target=star))</span>
 <span class="sd">    &gt;&gt;&gt; round(tip.parts.bubble.bbox.right) &gt; round(tip.bbox.right)</span>
 <span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; again = svg.Document.from_string(doc.to_string())</span>
+<span class="sd">    &gt;&gt;&gt; again.root[2].target.id == star.id</span>
+<span class="sd">    True</span>
 <span class="sd">    """</span>
 
     <span class="n">_parameters</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{</span>
         <span class="s2">"shape"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"shape"</span><span class="p">,</span> <span class="n">CALLOUT_SHAPE</span><span class="p">),</span> <span class="s2">"tail"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"tail"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"tail_offset"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"tail_offset"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
-        <span class="s2">"padding"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"_padding_given"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"corner_radius"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"_bubble_radius"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)}</span>
+        <span class="s2">"target"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"target"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s2">"padding"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"_padding_given"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+        <span class="s2">"corner_radius"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"_bubble_radius"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)}</span>
+    <span class="n">_references</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">frozenset</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">frozenset</span><span class="p">({</span><span class="s2">"target"</span><span class="p">})</span>
+<span class="w">    </span><span class="sd">"""Parameters that name an element elsewhere in the document; saved as links to its id."""</span>
     <span class="n">_padding_given</span><span class="p">:</span> <span class="n">PaddingLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
@@ -714,22 +723,31 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">target</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The element the tail points at, or None; the tip follows it when either moves.</span>
 
+<span class="sd">        The tip stops :attr:`~svgwriter.Theme.dimensions` ``callout.target_gap`` (4 in ``default``) short of</span>
+<span class="sd">        what the target draws, on the way from the tail's point of the box toward the middle of the target:</span>
+<span class="sd">        the outline of a shape, turned and scaled as it is drawn; the outlines of a group's shapes; the box</span>
+<span class="sd">        of a text or an image, turned with it. Assigning gives the target an id when it has none, which the</span>
+<span class="sd">        saved callout links to, so a reopened file points at the same element.</span>
+
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; doc = svg.Document(300, 200)</span>
 <span class="sd">        &gt;&gt;&gt; dot = doc.circle(250, 30, 5)</span>
 <span class="sd">        &gt;&gt;&gt; say = doc.add(svg.Callout("Here", target=dot))</span>
-<span class="sd">        &gt;&gt;&gt; say.target is dot, round(say.parts.bubble.bbox.right)</span>
-<span class="sd">        (True, 241)</span>
+<span class="sd">        &gt;&gt;&gt; say.target is dot, dot.id, round(say.parts.bubble.bbox.right)</span>
+<span class="sd">        (True, 'circle1', 241)</span>
 <span class="sd">        """</span>
         <span class="n">ref</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_target"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">ref</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">ref</span><span class="p">()</span>
+        <span class="n">held</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">ref</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">ref</span><span class="p">()</span>
+        <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">held</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">linked</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">held</span><span class="p">)</span>
 
     <span class="nd">@target</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">target</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._follow</span><span class="w"> </span><span class="kn">import</span> <span class="n">track</span><span class="p">,</span> <span class="n">untrack</span>
 
+        <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">link_id</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_target</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">weakref</span><span class="o">.</span><span class="n">ref</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="s2">"_kept"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">:</span>
@@ -745,15 +763,38 @@
             <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_follow_redo</span><span class="p">()</span>
         <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"_stamp"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
 
+    <span class="k">def</span><span class="w"> </span><span class="nf">_follow_copied</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">placed</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Element</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Point a clone at the copy of its target when the target was cloned with it."""</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_follow_copied</span><span class="p">(</span><span class="n">placed</span><span class="p">)</span>
+        <span class="n">held</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_target</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_target</span><span class="p">()</span>
+        <span class="n">moved</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">held</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">placed</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">held</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">moved</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_target</span> <span class="o">=</span> <span class="n">weakref</span><span class="o">.</span><span class="n">ref</span><span class="p">(</span><span class="n">moved</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_box_paint</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The bubble's paint, or with a :attr:`target` the box alone (and the bubble's stroke): a tail</span>
+<span class="sd">        reaching out to another element takes no room in a parent layout, which would move the callout</span>
+<span class="sd">        and so the tail again."""</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_target</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_box_paint</span><span class="p">()</span>
+        <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size</span>
+        <span class="n">stroke</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke"</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="n">half</span> <span class="o">=</span> <span class="mf">0.0</span> <span class="k">if</span> <span class="n">stroke</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">)</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">resolve</span><span class="p">(</span><span class="n">single_length</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"stroke_width"</span><span class="p">))</span> <span class="ow">or</span> <span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_scale</span><span class="p">))</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="k">return</span> <span class="n">BBox</span><span class="p">(</span><span class="o">-</span><span class="n">half</span><span class="p">,</span> <span class="o">-</span><span class="n">half</span><span class="p">,</span> <span class="n">width</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">half</span><span class="p">,</span> <span class="n">height</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">half</span><span class="p">)</span>
+
     <span class="k">def</span><span class="w"> </span><span class="nf">_aim</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The tail point facing the target and the tip just off the target's edge, in the callout's frame."""</span>
+<span class="w">        </span><span class="sd">"""The tail point facing the target and the tip just off the target's outline, in the callout's frame."""</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._aim</span><span class="w"> </span><span class="kn">import</span> <span class="n">outline_hit</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._follow</span><span class="w"> </span><span class="kn">import</span> <span class="n">box_exit</span><span class="p">,</span> <span class="n">box_in</span>
 
-        <span class="n">box</span> <span class="o">=</span> <span class="n">box_in</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">target</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_target</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
-        <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">target</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">target</span>
+        <span class="n">box</span> <span class="o">=</span> <span class="n">box_in</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span> <span class="k">if</span> <span class="n">target</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">target</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="kc">None</span>
         <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">box</span>
-        <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">w</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">2</span> <span class="o">-</span> <span class="n">height</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="n">cx</span><span class="p">,</span> <span class="n">cy</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">w</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="o">=</span> <span class="n">cx</span> <span class="o">-</span> <span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">cy</span> <span class="o">-</span> <span class="n">height</span> <span class="o">/</span> <span class="mi">2</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_tail</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tail</span>
         <span class="k">else</span><span class="p">:</span>
@@ -762,7 +803,8 @@
             <span class="n">name</span> <span class="o">=</span> <span class="s2">"-"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">part</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">column</span><span class="p">)</span> <span class="k">if</span> <span class="n">part</span><span class="p">)</span> <span class="ow">or</span> <span class="p">(</span><span class="s2">"right"</span> <span class="k">if</span> <span class="nb">abs</span><span class="p">(</span><span class="n">dx</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">dy</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"bottom"</span><span class="p">)</span>
         <span class="n">fx</span><span class="p">,</span> <span class="n">fy</span> <span class="o">=</span> <span class="n">POINTS</span><span class="p">[</span><span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="s2">"_"</span><span class="p">)]</span>
         <span class="n">bx</span><span class="p">,</span> <span class="n">by</span> <span class="o">=</span> <span class="n">fx</span> <span class="o">*</span> <span class="n">width</span><span class="p">,</span> <span class="n">fy</span> <span class="o">*</span> <span class="n">height</span>
-        <span class="n">ex</span><span class="p">,</span> <span class="n">ey</span> <span class="o">=</span> <span class="n">box_exit</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">bx</span> <span class="o">-</span> <span class="p">(</span><span class="n">x</span> <span class="o">+</span> <span class="n">w</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="n">by</span> <span class="o">-</span> <span class="p">(</span><span class="n">y</span> <span class="o">+</span> <span class="n">h</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span>
+        <span class="n">hit</span> <span class="o">=</span> <span class="n">outline_hit</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="bp">self</span><span class="p">,</span> <span class="p">(</span><span class="n">bx</span><span class="p">,</span> <span class="n">by</span><span class="p">),</span> <span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">))</span>
+        <span class="n">ex</span><span class="p">,</span> <span class="n">ey</span> <span class="o">=</span> <span class="n">box_exit</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">bx</span> <span class="o">-</span> <span class="n">cx</span><span class="p">,</span> <span class="n">by</span> <span class="o">-</span> <span class="n">cy</span><span class="p">)</span> <span class="k">if</span> <span class="n">hit</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">hit</span>
         <span class="n">reach</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">bx</span> <span class="o">-</span> <span class="n">ex</span><span class="p">,</span> <span class="n">by</span> <span class="o">-</span> <span class="n">ey</span><span class="p">)</span>
         <span class="n">gap</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">Theme</span><span class="o">.</span><span class="n">current</span><span class="p">()</span><span class="o">.</span><span class="n">dimensions</span><span class="p">[</span><span class="s2">"callout.target_gap"</span><span class="p">])</span>
         <span class="k">if</span> <span class="n">reach</span> <span class="o">&gt;</span> <span class="n">gap</span><span class="p">:</span>

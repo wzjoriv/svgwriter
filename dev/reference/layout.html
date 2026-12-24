@@ -543,8 +543,9 @@ box as it grows. See <a class="reference internal" href="#svgwriter.model.layout
 <li><p><strong>tail_offset</strong> (<em>(</em><a class="reference internal" href="#svgwriter.model.layout.Layout.length" title="svgwriter.model.layout.Layout.length"><em>length</em></a><em>, </em><a class="reference internal" href="#svgwriter.model.layout.Layout.length" title="svgwriter.model.layout.Layout.length"><em>length</em></a><em>)</em><em>, </em><em>optional</em>) – Where the tip lies from that point, right and down. Defaults to None: 14 out from the box on the
 tail’s side, and 16 in from a corner (<code class="docutils literal notranslate"><span class="pre">(16,</span> <span class="pre">14)</span></code> for <code class="docutils literal notranslate"><span class="pre">&quot;bottom-left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">(-14,</span> <span class="pre">0)</span></code> for
 <code class="docutils literal notranslate"><span class="pre">&quot;left&quot;</span></code>). Ignored with a <cite>target</cite>.</p></li>
-<li><p><strong>target</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em>, </em><em>optional</em>) – An element the tip points at, just off its edge, wherever either of them moves (<a class="reference internal" href="#svgwriter.model.layout.Callout.target" title="svgwriter.model.layout.Callout.target"><code class="xref py py-attr docutils literal notranslate"><span class="pre">target</span></code></a>).
-Defaults to None.</p></li>
+<li><p><strong>target</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a><em>, </em><em>optional</em>) – An element the tip points at, stopping just off its outline (the edge of a circle, a diamond, a
+turned shape, the shapes of a group, the box of a text), wherever either of them moves
+(<a class="reference internal" href="#svgwriter.model.layout.Callout.target" title="svgwriter.model.layout.Callout.target"><code class="xref py py-attr docutils literal notranslate"><span class="pre">target</span></code></a>). Saved with the callout as a link to the target’s id. Defaults to None.</p></li>
 <li><p><strong>padding</strong> (<a class="reference internal" href="#svgwriter.model.layout.Layout.length" title="svgwriter.model.layout.Layout.length"><em>length</em></a><em> or </em><em>sequence</em><em> of </em><a class="reference internal" href="document.html#svgwriter.PageSize.lengths" title="svgwriter.PageSize.lengths"><em>lengths</em></a><em>, </em><em>optional</em>) – Space between the outline and the content. Defaults to None, the theme’s <code class="docutils literal notranslate"><span class="pre">callout.padding</span></code> dimension
 (8 in <code class="docutils literal notranslate"><span class="pre">default</span></code>).</p></li>
 <li><p><strong>fill</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference internal" href="color.html#svgwriter.Color" title="svgwriter.Color"><em>Color</em></a><em> or </em><em>paint</em><em>, </em><em>optional</em>) – Bubble fill. Defaults to the theme’s <code class="docutils literal notranslate"><span class="pre">&quot;surface&quot;</span></code> role.</p></li>
@@ -576,11 +577,14 @@ follows <code class="docutils literal notranslate"><span class="pre">dimensions.
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/api-reference-layout-1-1-0.svg" />
 </figure>
-<p>The tail can point at another element and follow it:</p>
+<p>The tail can point at another element and follow it, stopping just off its outline:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">star</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">250</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">tip</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Callout</span><span class="p">(</span><span class="s2">"Look!"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">star</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">tip</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">bubble</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">right</span><span class="p">)</span> <span class="o">&gt;</span> <span class="nb">round</span><span class="p">(</span><span class="n">tip</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
+<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">again</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">again</span><span class="o">.</span><span class="n">root</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">target</span><span class="o">.</span><span class="n">id</span> <span class="o">==</span> <span class="n">star</span><span class="o">.</span><span class="n">id</span>
 <span class="go">True</span>
 </pre></div>
 </div>
@@ -669,13 +673,18 @@ element with an outline or path data for the padded content <em>box</em> (a <cod
 <dt class="sig sig-object py" id="svgwriter.model.layout.Callout.target">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">target</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.core._element.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.layout.Callout.target" title="Link to this definition">¶</a></dt>
 <dd><p>The element the tail points at, or None; the tip follows it when either moves.</p>
+<p>The tip stops <code class="xref py py-attr docutils literal notranslate"><span class="pre">dimensions</span></code> <code class="docutils literal notranslate"><span class="pre">callout.target_gap</span></code> (4 in <code class="docutils literal notranslate"><span class="pre">default</span></code>) short of
+what the target draws, on the way from the tail’s point of the box toward the middle of the target:
+the outline of a shape, turned and scaled as it is drawn; the outlines of a group’s shapes; the box
+of a text or an image, turned with it. Assigning gives the target an id when it has none, which the
+saved callout links to, so a reopened file points at the same element.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dot</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">250</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">say</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Callout</span><span class="p">(</span><span class="s2">"Here"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">dot</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">say</span><span class="o">.</span><span class="n">target</span> <span class="ow">is</span> <span class="n">dot</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">say</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">bubble</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
-<span class="go">(True, 241)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">say</span><span class="o">.</span><span class="n">target</span> <span class="ow">is</span> <span class="n">dot</span><span class="p">,</span> <span class="n">dot</span><span class="o">.</span><span class="n">id</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">say</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">bubble</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
+<span class="go">(True, 'circle1', 241)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -2745,6 +2754,10 @@ links, <code class="docutils literal notranslate"><span class="pre">begin=&quot;
 <code class="docutils literal notranslate"><span class="pre">:hover</span></code> rules from <code class="docutils literal notranslate"><span class="pre">interact.hover</span></code>. Generated ids are numbered
 afresh in every document. Definitions outside the copy (gradients,
 filters, effects) stay shared; those inside it are copied with it.</p>
+<p>A copy of an element that follows others (a connector, a callout with
+a <code class="docutils literal notranslate"><span class="pre">target</span></code>, a placement made with <code class="docutils literal notranslate"><span class="pre">keep=True</span></code>) follows too: the
+copies of what it follows when those were copied with it, the same
+elements otherwise.</p>
 <p>A linked clone needs the original in the same document: placed
 anywhere, or unplaced, in which case it moves into <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code> when
 the <code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code> joins the document. <code class="docutils literal notranslate"><span class="pre">copy.copy</span></code> and <code class="docutils literal notranslate"><span class="pre">copy.deepcopy</span></code>
@@ -2916,6 +2929,10 @@ links, <code class="docutils literal notranslate"><span class="pre">begin=&quot;
 <code class="docutils literal notranslate"><span class="pre">:hover</span></code> rules from <code class="docutils literal notranslate"><span class="pre">interact.hover</span></code>. Generated ids are numbered
 afresh in every document. Definitions outside the copy (gradients,
 filters, effects) stay shared; those inside it are copied with it.</p>
+<p>A copy of an element that follows others (a connector, a callout with
+a <code class="docutils literal notranslate"><span class="pre">target</span></code>, a placement made with <code class="docutils literal notranslate"><span class="pre">keep=True</span></code>) follows too: the
+copies of what it follows when those were copied with it, the same
+elements otherwise.</p>
 <p>A linked clone needs the original in the same document: placed
 anywhere, or unplaced, in which case it moves into <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code> when
 the <code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code> joins the document. <code class="docutils literal notranslate"><span class="pre">copy.copy</span></code> and <code class="docutils literal notranslate"><span class="pre">copy.deepcopy</span></code>

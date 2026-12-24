@@ -521,6 +521,7 @@
     <span class="n">renamed_keyword</span><span class="p">,</span>
     <span class="n">renamed_parameters</span><span class="p">,</span>
 <span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._follow</span><span class="w"> </span><span class="kn">import</span> <span class="n">untrack</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">P</span><span class="p">,</span> <span class="n">dataclass_transform</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"CALL"</span><span class="p">,</span> <span class="s2">"CHILD_STATES"</span><span class="p">,</span> <span class="s2">"COMPONENTS"</span><span class="p">,</span> <span class="s2">"MADE_BY"</span><span class="p">,</span> <span class="s2">"RENAMED_PARAMETERS"</span><span class="p">,</span> <span class="s2">"ComponentRegistry"</span><span class="p">,</span> <span class="s2">"Preview"</span><span class="p">,</span>
@@ -803,6 +804,7 @@
         <span class="n">core</span> <span class="o">=</span> <span class="n">core_class</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">node</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">core</span> <span class="ow">is</span> <span class="nb">type</span><span class="p">(</span><span class="n">node</span><span class="p">):</span>
             <span class="k">continue</span>
+        <span class="n">untrack</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
         <span class="n">fields</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span> <span class="o">!=</span> <span class="n">CALL</span><span class="p">}</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="s2">"__class__"</span><span class="p">,</span> <span class="n">core</span><span class="p">)</span>

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="92.0036" viewBox="-8.5 -8.5 97.041 44.6406" version="1.1" font-family="sans-serif">
-  <style id="sa2f951_svgwriter-theme" type="text/css">.sa2f951_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
-  <g>
-    <rect x="0" y="0" width="80.041" height="27.6406" class="sa2f951_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-    <text font-size="14" transform="translate(12 18.6738)">Continue</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="70" viewBox="0 0 120 70" version="1.1">
+  <rect x="5" y="5" width="60" height="60" fill="none" stroke="gray" stroke-dasharray="3"/>
+  <g fill="teal" transform="translate(18.8462 35) scale(0.4615)">
+    <circle cx="0" cy="0" r="30"/>
+    <rect x="20" y="-10" width="80" height="20"/>
   </g>
 </svg>

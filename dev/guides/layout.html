@@ -850,6 +850,35 @@ Pass one as <code class="docutils literal notranslate"><span class="pre">shape=<
 <img alt="What the code above draws" src="../_images/guides-layout-10-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">svg.callouts.list()</span></code> lists the outlines, <code class="docutils literal notranslate"><span class="pre">svg.registry.callout.unregister(&quot;sticker&quot;)</span></code> removes one, and packages add outlines through the <code class="docutils literal notranslate"><span class="pre">svgwriter.callout</span></code> entry-point group (see <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a>).</p>
+<section id="pointing-at-an-element">
+<h3>Pointing at an element<a class="headerlink" href="#pointing-at-an-element" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">target=</span></code> points the tail at another element. The tip stops the theme’s <code class="docutils literal notranslate"><span class="pre">callout.target_gap</span></code> (4 in
+<code class="docutils literal notranslate"><span class="pre">default</span></code>) short of what the target draws, on the way from the bubble toward the target’s middle: the outline
+of a shape (a circle, a diamond, a star, a rounded or turned rectangle, scaled and turned as it is drawn), the
+shapes inside a group, the box of a text turned with it. Without <code class="docutils literal notranslate"><span class="pre">tail=</span></code> the tail leaves the side of the
+bubble facing the target. When either one moves, the tail is drawn again the next time the document is saved,
+shown or measured, inside layouts too; a tail aimed at a target takes no room in a layout that holds the
+callout.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">380</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"default"</span><span class="p">)</span>
+<span class="n">gem</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="mi">290</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="p">(</span><span class="mi">340</span><span class="p">,</span> <span class="mi">95</span><span class="p">),</span> <span class="p">(</span><span class="mi">290</span><span class="p">,</span> <span class="mi">160</span><span class="p">),</span> <span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">95</span><span class="p">)],</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#c4b5fd"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#4c1d95"</span><span class="p">)</span>
+<span class="n">seal</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">175</span><span class="p">,</span> <span class="mi">36</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#fde68a"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#92400e"</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">badge</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"NEW"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">215</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="o">-</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">note</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Callout</span><span class="p">(</span><span class="s2">"A diamond: the tail meets its edge"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">gem</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#475569"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">note</span><span class="p">)</span><span class="o">.</span><span class="n">left_of</span><span class="p">(</span><span class="n">gem</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"top"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Callout</span><span class="p">(</span><span class="s2">"A star"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">seal</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#475569"</span><span class="p">))</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">seal</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"top"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Callout</span><span class="p">(</span><span class="s2">"Text"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">badge</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="s2">"round"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#475569"</span><span class="p">))</span><span class="o">.</span><span class="n">left_of</span><span class="p">(</span><span class="n">badge</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-layout-11-0.svg" />
+</figure>
+<p>A saved file links the callout to its target’s id (assigning a target gives it one when it has none), so
+the reopened callout points at the same element and follows it. A clone follows the same target, or the
+target’s copy when both are cloned together (<code class="docutils literal notranslate"><span class="pre">group.clone()</span></code> of a group holding the two).</p>
+</section>
 </section>
 <section id="your-own-layout">
 <h2>Your own layout<a class="headerlink" href="#your-own-layout" title="Link to this heading">¶</a></h2>
@@ -881,7 +910,7 @@ without <code class="docutils literal notranslate"><span class="pre">arrange()</
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-12-0.svg" />
 </figure>
 </section>
 <section id="the-box-fill-stroke-radius-and-shadow">
@@ -932,7 +961,7 @@ edges, and a rect behind the children sized to the layout, drawn from these para
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-13-0.svg" />
 </figure>
 <p>A <code class="docutils literal notranslate"><span class="pre">Overlay</span></code> with one child is the plain box around it: the rect fits the child plus <code class="docutils literal notranslate"><span class="pre">padding</span></code> and fits
 again whenever the child changes. The shadow tokens are the theme’s <code class="docutils literal notranslate"><span class="pre">card</span></code>, <code class="docutils literal notranslate"><span class="pre">raised</span></code> and <code class="docutils literal notranslate"><span class="pre">overlay</span></code>
@@ -954,7 +983,7 @@ with the layout.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-13-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-14-0.svg" />
 </figure>
 <p>Other keywords of a layout (<code class="docutils literal notranslate"><span class="pre">id=</span></code>, <code class="docutils literal notranslate"><span class="pre">opacity=</span></code>, <code class="docutils literal notranslate"><span class="pre">transform=</span></code>, …) go to its <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code>, never to the box.</p>
 <section id="corners-and-sides-of-their-own">
@@ -978,7 +1007,7 @@ with the layout.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-14-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-15-0.svg" />
 </figure>
 <p>With four different radii the box is a <code class="docutils literal notranslate"><span class="pre">Path</span></code> rather than a <code class="docutils literal notranslate"><span class="pre">Rect</span></code> (one radius, or four equal ones, keep
 the rect). Widths that differ between sides draw a second part, <code class="docutils literal notranslate"><span class="pre">layout.parts.border</span></code>: a path filled with
@@ -1007,7 +1036,7 @@ nothing of it is saved unless you add it to the document yourself.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-16-0.svg" />
 </figure>
 <p>The overlay is a snapshot: take a new one after changing the layout.</p>
 </section>
@@ -1029,7 +1058,7 @@ objects with <code class="docutils literal notranslate"><span class="pre">_repr_
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-16-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-17-0.svg" />
 </figure>
 <p>A nested <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> is placed by its <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> (SVG 1.1 gives it no transform) and measured by its
 viewport. When pixels are wanted instead, <code class="docutils literal notranslate"><span class="pre">doc.to_image(scale=2)</span></code> is a picture of the page, sized to
@@ -1046,7 +1075,7 @@ box, <code class="docutils literal notranslate"><span class="pre">mode=&quot;fil
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-layout-17-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-17-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-18-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-18-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>Fitted into the dashed box, it shrinks to the box’s width and sits centered in it:</p>
@@ -1060,7 +1089,7 @@ box, <code class="docutils literal notranslate"><span class="pre">mode=&quot;fil
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-layout-18-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-18-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-19-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-19-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -1085,7 +1114,7 @@ a new child) all show on the next read.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-19-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-20-0.svg" />
 </figure>
 <p>Stacks nest freely: a grid in a card, a row of buttons in a panel. Arranging the outermost group arranges
 everything inside it, each group once.</p>
@@ -1106,7 +1135,7 @@ A group’s own <code class="docutils literal notranslate"><span class="pre">bbo
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-20-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-21-0.svg" />
 </figure>
 </section>
 <section id="shadows-glows-and-strokes-take-room">
@@ -1131,7 +1160,7 @@ by the bare geometry instead, letting effects overlap neighbors.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-21-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-22-0.svg" />
 </figure>
 <section id="effects-and-layout-size">
 <h3>Effects and layout size<a class="headerlink" href="#effects-and-layout-size" title="Link to this heading">¶</a></h3>
@@ -1192,7 +1221,7 @@ the drawing order alone. It works for stacks and grids.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-23-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-24-0.svg" />
 </figure>
 </section>
 <section id="text-sizes">
@@ -1219,7 +1248,7 @@ and path tools.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-24-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-25-0.svg" />
 </figure>
 </section>
 <section id="output-and-export">
@@ -1294,7 +1323,10 @@ layout is a live layout too: changing its gap re-lays out the copy only.</p>
 <li><a class="reference internal" href="#wrapped-text">Wrapped text</a></li>
 <li><a class="reference internal" href="#boxes-and-pins">Boxes and pins</a></li>
 <li><a class="reference internal" href="#cascades">Cascades</a></li>
-<li><a class="reference internal" href="#callouts">Callouts</a></li>
+<li><a class="reference internal" href="#callouts">Callouts</a><ul>
+<li><a class="reference internal" href="#pointing-at-an-element">Pointing at an element</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#your-own-layout">Your own layout</a></li>
 <li><a class="reference internal" href="#the-box-fill-stroke-radius-and-shadow">The box: fill, stroke, radius and shadow</a><ul>
 <li><a class="reference internal" href="#corners-and-sides-of-their-own">Corners and sides of their own</a></li>

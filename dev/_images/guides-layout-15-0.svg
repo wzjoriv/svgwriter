@@ -1,68 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="535" height="145.085" viewBox="0 0 535 145.085" version="1.1" font-family="sans-serif">
-  <g>
-    <svg x="0" y="0" width="103" height="66.6406" viewBox="-0.5 -0.5 103 66.6406" version="1.1">
-      <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:12,&quot;fill&quot;:&quot;white&quot;,&quot;stroke&quot;:&quot;#d4d4d8&quot;,&quot;gap&quot;:6}" svgwriter:hash="6838fa2b9f4a3368">
-        <rect x="0" y="0" width="102" height="65.6406" fill="white" stroke="#d4d4d8"/>
-        <text font-size="14" transform="translate(12 24.6738)">Inbox</text>
-        <g transform="translate(12 33.6406)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:8}" svgwriter:hash="3a26cb517a9aedee">
-          <rect x="0" y="0" width="30" height="20"/>
-          <rect x="0" y="0" width="40" height="20" transform="translate(38)"/>
-        </g>
-      </g>
-    </svg>
-    <svg x="119" y="0" width="200" height="145.085" viewBox="-8.25 -12.0723 118.5 85.9629" version="1.1">
-      <g pointer-events="none" class="svgwriter-debug">
-        <g>
-          <path d="M0 0 H102 V65.6406 H0 Z M12 12 h78 v41.6406 h-78 Z" fill="#4ade80" fill-opacity="0.3" fill-rule="evenodd">
-            <title>VStack padding 12 12 12 12</title>
-          </path>
-          <rect x="12" y="12" width="78" height="41.6406" fill="#60a5fa" fill-opacity="0.3">
-            <title>VStack content 78&#215;41.64</title>
-          </rect>
-          <rect x="12" y="27.6406" width="78" height="6" fill="#f472b6" fill-opacity="0.3">
-            <title>VStack gap 78&#215;6</title>
-          </rect>
-          <text x="12" y="27.6406" dominant-baseline="hanging" fill="#ef4444" font-family="monospace" font-size="7">6</text>
-          <rect x="0" y="0" width="102" height="65.6406" fill="none" stroke="#ef4444" stroke-width="0.5"/>
-          <text x="1" y="1" dominant-baseline="hanging" fill="#ef4444" font-family="monospace" font-size="7">VStack 102&#215;65.64</text>
-        </g>
-        <g transform="translate(12 33.6406)">
-          <rect x="0" y="0" width="78" height="20" fill="#60a5fa" fill-opacity="0.3">
-            <title>HStack content 78&#215;20</title>
-          </rect>
-          <rect x="30" y="0" width="8" height="20" fill="#f472b6" fill-opacity="0.3">
-            <title>HStack gap 8&#215;20</title>
-          </rect>
-          <text x="30" y="0" dominant-baseline="hanging" fill="#ef4444" font-family="monospace" font-size="7">8</text>
-          <rect x="0" y="0" width="78" height="20" fill="none" stroke="#ef4444" stroke-width="0.5"/>
-          <text x="1" y="1" dominant-baseline="hanging" fill="#ef4444" font-family="monospace" font-size="7">HStack 78&#215;20</text>
-        </g>
-      </g>
-    </svg>
-    <svg x="335" y="0" width="200" height="138.634" viewBox="-8.25 -8.25 118.5 82.1406" version="1.1">
-      <g pointer-events="none" class="svgwriter-debug">
-        <g>
-          <path d="M0 0 H102 V65.6406 H0 Z M12 12 h78 v41.6406 h-78 Z" fill="#4ade80" fill-opacity="0.3" fill-rule="evenodd">
-            <title>VStack padding 12 12 12 12</title>
-          </path>
-          <rect x="12" y="12" width="78" height="41.6406" fill="#60a5fa" fill-opacity="0.3">
-            <title>VStack content 78&#215;41.64</title>
-          </rect>
-          <rect x="12" y="27.6406" width="78" height="6" fill="#f472b6" fill-opacity="0.3">
-            <title>VStack gap 78&#215;6</title>
-          </rect>
-          <rect x="0" y="0" width="102" height="65.6406" fill="none" stroke="#ef4444" stroke-width="0.5"/>
-        </g>
-        <g transform="translate(12 33.6406)">
-          <rect x="0" y="0" width="78" height="20" fill="#60a5fa" fill-opacity="0.3">
-            <title>HStack content 78&#215;20</title>
-          </rect>
-          <rect x="30" y="0" width="8" height="20" fill="#f472b6" fill-opacity="0.3">
-            <title>HStack gap 8&#215;20</title>
-          </rect>
-          <rect x="0" y="0" width="78" height="20" fill="none" stroke="#ef4444" stroke-width="0.5"/>
-        </g>
-      </g>
-    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="206.0507" height="63.5234" viewBox="0 0 206.0507 63.5234" version="1.1" font-family="sans-serif">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;padding&quot;:16,&quot;gap&quot;:16}" svgwriter:hash="6dc224eecd69060f">
+    <g transform="translate(16.5 16.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[6,12]},&quot;fill&quot;:&quot;white&quot;,&quot;stroke&quot;:&quot;#a1a1aa&quot;,&quot;stroke_width&quot;:{&quot;$tuple&quot;:[1,1,0,1]},&quot;corner_radius&quot;:{&quot;$tuple&quot;:[8,8,0,0]}}" svgwriter:hash="0ab9cdf1a73a618d">
+      <path d="M8 0H70.1772A8 8 0 0 1 78.1772 8V26.5234H0V8A8 8 0 0 1 8 0Z" fill="white" stroke="none"/>
+      <path d="M8 -0.5H70.1772A8.5 8.5 0 0 1 78.6772 8V26.5234H-0.5V8A8.5 8.5 0 0 1 8 -0.5ZM8 0.5A7.5 7.5 0 0 0 0.5 8V26.5234H77.6772V8A7.5 7.5 0 0 0 70.1772 0.5Z" fill="#a1a1aa" stroke="none"/>
+      <text font-size="13" transform="translate(12 17.7686)">Overview</text>
+    </g>
+    <g transform="translate(111.1772 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[2]}],&quot;padding&quot;:8,&quot;fill&quot;:&quot;#f4f4f5&quot;,&quot;stroke&quot;:&quot;#2563eb&quot;,&quot;stroke_width&quot;:{&quot;$tuple&quot;:[0,0,2,0]}}" svgwriter:hash="351760a66519f77b">
+      <rect x="0" y="0" width="78.8735" height="30.5234" fill="#f4f4f5" stroke="none"/>
+      <path d="M0 0H78.8735V31.5234H0V0ZM0 0V29.5234H78.8735V0Z" fill="#2563eb" stroke="none"/>
+      <text font-size="13" transform="translate(8 19.7686)">Underlined</text>
+    </g>
   </g>
 </svg>
