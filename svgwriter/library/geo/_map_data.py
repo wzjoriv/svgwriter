@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 from dataclasses import dataclass
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
@@ -15,6 +15,9 @@ from ._crs import crs_of, crs_text, is_lonlat, is_projected, local_crs, transfor
 from ._features import Feature, bounds, is_map_data, project, read_features
 from ._osm import is_osm, is_street_graph, roads
 from ._projection import Projection, fit_projection, square_region
+
+if TYPE_CHECKING:
+    from ...model.theme.theme import Theme
 
 __all__ = ["Source", "attribution_text", "credits_of", "projection_for", "is_geographic", "source_of"]
 
@@ -82,16 +85,17 @@ def source_of(item: object, *, crs: Any = None, label: str | None = None, role: 
 
 
 def projection_for(sources: list[Source], *, crs: str | None, bounds: Box | None, center: tuple[float, float] | None,
-              dist: float | None, size: tuple[float | None, float | None], padding: float) -> Projection:
+                   dist: float | None, size: tuple[float | None, float | None], padding: float,
+                   theme: Theme) -> Projection:
     """The projection of a map: its CRS, then the region of *bounds*, *center* and *dist*, or else of *sources*.
+
+    A map given no size is *theme*'s ``map.width`` wide.
 
     Raises
     ------
     ValueError
         If no region can be found (no options and no coordinates in the data).
     """
-    from ...model.theme.theme import Theme
-
     if crs is None:
         crs = next((source.crs for source in sources if is_projected(source.crs)), None)
     if crs is None:
@@ -104,7 +108,7 @@ def projection_for(sources: list[Source], *, crs: str | None, bounds: Box | None
     else:
         region = _data_box(sources, crs)
     width, height = size
-    return fit_projection(crs, region, width, height, padding, Theme.current().dimension("map.width"))
+    return fit_projection(crs, region, width, height, padding, theme.dimension("map.width"))
 
 
 def credits_of(keys: Sequence[str]) -> list[str]:

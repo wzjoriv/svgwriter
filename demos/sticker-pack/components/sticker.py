@@ -28,16 +28,17 @@ class Sticker:
     edge: svg.Path
     cut: svg.PathData
 
-    def drawing(self, *, shadow: bool = True, cut_line: bool = False) -> svg.Group:
+    def drawing(self, *, shadow: bool = True, cut_line: bool = False, named: bool = True) -> svg.Group:
         """The sticker as it looks on screen: optionally lifted by a soft shadow, and with the cut line dashed
-        around it."""
+        around it. *named* gives it the id ``sticker-<name>``; a second drawing of the same sticker on one page
+        goes without, as ids are unique in a file."""
         parts: list[svg.Element] = []
         if shadow:
             parts.append(svg.path(self.cut, opacity=0.16).as_role("shadow").translate(0, LIFT))
         parts += [self.edge.copy(), self.art.copy()]
         if cut_line:
             parts.append(svg.path(self.cut).as_role("cut_line"))
-        return svg.group(*parts, id=f"sticker-{self.name}")
+        return svg.group(*parts, id=f"sticker-{self.name}" if named else None)
 
 
 def sticker(name: str, palette: Palette, caption: str | None = None, *, border: float = BORDER) -> Sticker:

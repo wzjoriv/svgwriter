@@ -239,18 +239,21 @@ def split(polygon: np.ndarray, distances: np.ndarray, epsilon: float) -> tuple[n
     >>> front.tolist(), len(back)
     ([[1.0, 0.0], [2.0, 0.0], [2.0, 2.0], [1.0, 2.0]], 4)
     """
-    front: list[np.ndarray] = []
-    back: list[np.ndarray] = []
-    count = len(polygon)
+    front: list[list[float]] = []
+    back: list[list[float]] = []
+    corners = polygon.tolist()
+    heights = np.asarray(distances, dtype=float).tolist()
+    count = len(corners)
     for i in range(count):
-        here, there = float(distances[i]), float(distances[(i + 1) % count])
-        point = polygon[i]
+        here, there = heights[i], heights[(i + 1) % count]
+        point = corners[i]
         if here >= -epsilon:
             front.append(point)
         if here <= epsilon:
             back.append(point)
         if (here > epsilon and there < -epsilon) or (here < -epsilon and there > epsilon):
-            cut = point + (polygon[(i + 1) % count] - point) * (here / (here - there))
+            share = here / (here - there)
+            cut = [start + (end - start) * share for start, end in zip(point, corners[(i + 1) % count], strict=True)]
             front.append(cut)
             back.append(cut)
     empty = np.zeros((0, polygon.shape[1]))

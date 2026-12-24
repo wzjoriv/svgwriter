@@ -8,6 +8,8 @@ from collections.abc import Iterable
 from functools import lru_cache
 from typing import TYPE_CHECKING, Final
 
+from ..._internal._constants import COMPUTED_MEMO
+from ..._internal._generation import generation
 from ._constants import (
     CSS_DIMENSION_RE,
     INLINE_CACHE_SIZE,
@@ -103,6 +105,8 @@ def css_declarations(element: Element, rules: Iterable[Rule]) -> dict[str, str]:
 
 
 _NONE: Final[dict[str, str]] = {}
+_UNSET: Final = object()
+"""A property not looked up yet in a computed-value memo."""
 
 
 def _declarations(element: Element, rules: RuleSet) -> dict[str, str]:
@@ -240,15 +244,34 @@ def computed(element: Element, name: str, default: object = None, rules: Iterabl
     '1'
     """
     rules = rules_of(element.root) if rules is None else rule_set(rules)
+    marker = generation()
+    visited: list[dict[str, object]] = []
+    found: object = _UNSET
     node: Element | None = element
     while node is not None:
+        memo = node.__dict__.get(COMPUTED_MEMO)
+        if memo is None or memo[0] is not marker or memo[1] is not rules:
+            memo = (marker, rules, {})
+            object.__setattr__(node, COMPUTED_MEMO, memo)
+        values = memo[2]
+        found = values.get(name, _UNSET)
+        if found is not _UNSET:
+            break
+        visited.append(values)
         value = specified(node, name, rules)
         if value is not None and str(value).strip() != "inherit":
-            return value
+            found = value
+            break
         if value is None and name not in INHERITED:
-            return default
+            found = None
+            break
         node = node.parent
-    return default
+    if found is _UNSET:
+        found = None
+    if not rules.positional:
+        for values in visited:
+            values[name] = found
+    return default if found is None else found
 
 
 def resolve_styles(root: Element, *, keep_css: bool = False) -> None:

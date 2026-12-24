@@ -95,3 +95,60 @@ def test_a_drawing_that_holds_symbols_is_still_svg(source: bytes) -> None:
     found = svg.formats.detect(source)
     assert found is not None and found.name == "svg"
     assert not svg.formats.get("sprite").recognizes(source)
+
+
+SHADED = """<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24">
+<defs><linearGradient id="shade"><stop offset="0" stop-color="red"/></linearGradient></defs>
+<circle id="dot" cx="12" cy="12" r="8" fill="url(#shade)" aria-labelledby="label">
+<animate attributeName="r" to="4" dur="1s" begin="dot.click"/></circle>
+<use xlink:href="#dot"/><g id="{inner}"/><title id="label">An icon</title></svg>"""
+
+
+def _ids(root) -> list[str]:
+    return [str(element.get("id")) for element in root.iter() if element.get("id") is not None]
+
+
+def _symbol(root, name: str):
+    return next(element for element in root if element.tag.endswith("symbol") and element.get("id") == name)
+
+
+def test_icons_sharing_inner_ids_get_unique_ids_whose_references_resolve() -> None:
+    icons = [svg.Document.from_string(SHADED.format(inner=inner)) for inner in ("pin", "home")]
+    root = wellformed(str(svg.Document.export_all(icons, "sprite", names=["home", "pin"])))
+    ids = _ids(root)
+    assert len(ids) == len(set(ids))
+    assert [symbol.get("id") for symbol in root if symbol.tag.endswith("symbol")] == ["home", "pin"]
+    for name in ("home", "pin"):
+        symbol = _symbol(root, name)
+        inside = set(_ids(symbol)) - {name}
+        references = [value for element in symbol.iter() for key, value in element.attrib.items()
+                      if key != "id" and ("#" in value or key.endswith("labelledby") or key == "begin")]
+        targets = {value.removeprefix("url(#").removesuffix(")").removeprefix("#").split(".")[0]
+                   for value in references}
+        assert len(references) == 4 and len(targets) == 3 and targets <= inside
+    assert {"shade", "shade-2", "dot", "dot-2", "label", "label-2"} <= set(ids)
+    assert {"pin-2", "home-2"} <= set(ids)
+
+
+def test_a_symbol_name_inside_its_own_icon_is_renamed() -> None:
+    icon = svg.Document(24, 24)
+    icon.circle(12, 12, 8, id="dot")
+    root = wellformed(str(svg.Document.export_all([icon], "sprite", names=["dot"])))
+    circle = _symbol(root, "dot").find("{*}circle")
+    assert _ids(root).count("dot") == 1 and circle is not None and circle.get("id") == "dot-2"
+
+
+def test_names_name_the_symbols_over_the_root_ids() -> None:
+    root = wellformed(str(svg.Document.export_all([_icon("a", "shape"), _icon(None, "shape")], "sprite",
+                                                  names=["first", ""])))
+    assert [symbol.get("id") for symbol in root if symbol.tag.endswith("symbol")] == ["first", "symbol-2"]
+    root = wellformed(str(svg.Document.export_all([_icon("symbol-2", "shape"), _icon(None, "shape")], "sprite")))
+    names = [symbol.get("id") for symbol in root if symbol.tag.endswith("symbol")]
+    assert names[0] == "symbol-2" and len(set(names)) == 2
+
+
+def test_names_must_match_the_documents_and_be_unique() -> None:
+    with pytest.raises(ValueError, match="one name per document"):
+        svg.Document.export_all([_icon(None, "shape")], "sprite", names=["a", "b"])
+    with pytest.raises(ValueError, match="two sprite symbols are named 'a'"):
+        svg.Document.export_all([_icon(None, "shape"), _icon(None, "shape")], "sprite", names=["a", "a"])

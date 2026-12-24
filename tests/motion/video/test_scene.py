@@ -141,7 +141,7 @@ def test_frames_keep_the_transform_of_placed_text() -> None:
     still = Placed()
     still.build(document := svg.Document(120, 60))
     expected = document.rasterize(background="white", snapshot=True)
-    info = skia.ImageInfo.MakeN32Premul(expected.width(), expected.height())
+    info = skia.ImageInfo.Make(expected.width(), expected.height(), skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType)
     reference = np.empty((expected.height(), expected.width(), 4), np.uint8)
     expected.readPixels(info, reference, info.minRowBytes())
     assert (reference[..., :3] < 128).any(axis=2).sum() > 100

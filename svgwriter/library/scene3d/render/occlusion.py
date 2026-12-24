@@ -119,11 +119,12 @@ def _covered(polygon: np.ndarray, occluders: np.ndarray, epsilon: float) -> bool
     budget = HIDDEN_PIECES * 4
     for edges in occluders:
         remaining: list[np.ndarray] = []
+        lines = [(np.array([a, b]), c) for a, b, c in edges]
         for piece in left:
             inner = piece
-            for a, b, c in edges:
+            for normal, c in lines:
                 budget -= 1
-                outer, inner = split(inner, -(inner @ np.array([a, b]) + c), epsilon)
+                outer, inner = split(inner, -(inner @ normal + c), epsilon)
                 if len(outer) and _area(outer) > HIDDEN_AREA:
                     remaining.append(outer)
                 if not len(inner):
@@ -150,8 +151,8 @@ def apart(first: np.ndarray, second: np.ndarray, epsilon: float) -> bool:
     (True, False)
     """
     for polygon in (first, second):
-        direction = np.roll(polygon, -1, axis=0) - polygon
-        turns = direction[:, 0] * np.roll(direction[:, 1], -1) - direction[:, 1] * np.roll(direction[:, 0], -1)
+        direction = _following(polygon) - polygon
+        turns = direction[:, 0] * _following(direction[:, 1]) - direction[:, 1] * _following(direction[:, 0])
         if (turns > epsilon).any() and (turns < -epsilon).any():
             return False
         axes = np.stack([-direction[:, 1], direction[:, 0]], axis=1)
@@ -161,6 +162,11 @@ def apart(first: np.ndarray, second: np.ndarray, epsilon: float) -> bool:
         if ((mine.max(axis=0) <= theirs.min(axis=0) + epsilon) | (theirs.max(axis=0) <= mine.min(axis=0) + epsilon)).any():
             return True
     return False
+
+
+def _following(values: np.ndarray) -> np.ndarray:
+    """Each row's next row, the last row followed by the first (``np.roll(values, -1, axis=0)``)."""
+    return np.concatenate((values[1:], values[:1]))
 
 
 from ...._internal._namespace import public_dir as _public_dir  # noqa: E402

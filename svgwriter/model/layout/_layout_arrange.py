@@ -8,7 +8,7 @@ import inspect
 from abc import abstractmethod
 from typing import Any
 
-from ..._internal._generation import generation
+from ..._internal._generation import arranged, generation
 from ..._internal._typing import Self
 from ..elements.core import Element
 from ._constants import TOLERANCE
@@ -164,7 +164,7 @@ class LayoutArranging(LayoutChildren):
                 outer[1] if outer[1] is not None else content[1] + pad.vertical]
         if constrained and None in outer:
             size = self._refit(flowing, size, outer, bounds, pad, scale)
-        self._size = (size[0], size[1])
+        arranged(self, "_size", (size[0], size[1]))
         if box is not None:
             self._fit_box(box)
         if len(flowing) != len(items):

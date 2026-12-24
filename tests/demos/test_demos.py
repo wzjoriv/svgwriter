@@ -10,6 +10,7 @@ import struct
 import sys
 import warnings
 import zipfile
+from collections import Counter
 from collections.abc import Callable
 from pathlib import Path
 
@@ -260,6 +261,13 @@ def test_keyboard_kit_caps_fit_their_cells_at_any_key_gap(tmp_path: Path, gap: f
         for layout in KEYBOARD_LAYOUTS:
             project.build(["svg"], values={"layout": layout, "gap": gap, "shot": False})
     assert [str(w.message) for w in caught if w.category is svg.errors.LayoutOverflowWarning] == []
+
+
+@pytest.mark.parametrize("path", sorted(DEMOS.glob("*/output/*.svg")), ids=lambda path: path.name)
+def test_every_id_in_a_committed_picture_is_unique(path: Path) -> None:
+    ids = Counter(str(element.get("id")) for element in wellformed(path.read_text(encoding="utf-8")).iter()
+                  if element.get("id") is not None)
+    assert sorted(name for name, count in ids.items() if count > 1) == []
 
 
 @pytest.mark.parametrize("path", sorted(DEMOS.glob("*/output/*.svg")), ids=lambda path: path.name)

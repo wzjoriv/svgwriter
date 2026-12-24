@@ -99,6 +99,7 @@ def text_box(text: Element) -> BBox | None:
 
 def _text_box(text: Element) -> BBox | None:
     from ..._internal._typography._variations import run_axes
+    from ..theme.plain import text_family
 
     boxes = text.glyph_boxes()  # type: ignore[attr-defined]
     if not boxes:
@@ -110,7 +111,7 @@ def _text_box(text: Element) -> BBox | None:
         source = glyph.source if glyph.source is not None else text
         if id(source) not in metrics:
             size = font_size(source.computed("font-size", DEFAULT_FONT_SIZE))
-            font = resolve_font(str(source.computed("font-family", "sans-serif")), size,
+            font = resolve_font(text_family(source), size,
                                 font_weight(source.computed("font-weight", "normal")),
                                 str(source.computed("font-style", "")) in ("italic", "oblique"), run_axes(source, size))
             measured = font.getMetrics()

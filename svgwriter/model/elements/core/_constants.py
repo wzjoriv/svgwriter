@@ -13,12 +13,14 @@ __all__ = [
     "COLOR_ATTRIBUTES",
     "COLOR_OPACITY",
     "HREF_ATTRIBUTES",
+    "ID_LIST_ATTRIBUTES",
     "GEOMETRY_PROPERTIES",
     "CONTAINER_SHORTCUTS",
     "INSTANCE_FIELDS",
     "JOINING",
     "KEYWORD_KINDS",
     "LAZY_TAGS",
+    "MOVES",
     "NON_NEGATIVE_ATTRIBUTES",
     "OPEN_PREFIXES",
     "PREVIEW_MIN_PIXELS",
@@ -61,6 +63,8 @@ SWITCH_ATTRIBUTES: Final = {"stitchTiles": ("stitch", "noStitch")}
 XML_NAME_RE: Final = re.compile(r"^[A-Za-z_][\w.\-]*$")
 OPEN_PREFIXES: Final = ("data-", "aria-", "inkscape:", "sodipodi:")
 INSTANCE_FIELDS: Final = frozenset({"attributes", "children", "parent"})
+MOVES: Final = frozenset({"matrix"})
+"""Properties whose writes only move an element: the shape generation stays (shapes keep their own boxes)."""
 KEYWORD_KINDS: Final = (inspect.Parameter.POSITIONAL_OR_KEYWORD, inspect.Parameter.KEYWORD_ONLY)
 """The parameter kinds a keyword argument can fill."""
 GEOMETRY_PROPERTIES: Final = frozenset({"bbox"})
@@ -73,3 +77,7 @@ REPR_WIDTH: Final = 120
 
 FILTER_INPUTS: Final = ("in", "in2")
 """Filter primitive attributes that name another primitive's result."""
+
+ID_LIST_ATTRIBUTES: Final = frozenset({"aria-activedescendant", "aria-controls", "aria-describedby", "aria-details",
+                                       "aria-errormessage", "aria-flowto", "aria-labelledby", "aria-owns"})
+"""Attributes holding bare ids (a space-separated list), which follow when those ids are renamed."""

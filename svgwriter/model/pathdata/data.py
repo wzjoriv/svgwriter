@@ -13,7 +13,7 @@ from ..._internal._numbers import format_number
 from ..._internal._pictured import Pictured, box_picture, path_picture
 from .._box_points import BoxPoints, point_name
 from ..transform.matrix import Matrix, Point
-from ._constants import IMPLIED
+from ._constants import IMPLIED, TEXTS
 from ._geometry import PathGeometry
 from .commands import (
     PathCommand,
@@ -381,6 +381,14 @@ class PathData(PathGeometry, Pictured, Sequence[PathCommand]):
         >>> d.svg_value(compact=True)
         'M0 .5 1.25-.5 3 3'
         """
+        texts = self.__dict__.setdefault(TEXTS, {})
+        text = texts.get((precision, compact))
+        if text is None:
+            text = texts[precision, compact] = self._text(precision, compact)
+        return text  # type: ignore[no-any-return]
+
+    def _text(self, precision: int, compact: bool) -> str:
+        """The ``d`` text :meth:`svg_value` returns, written out; the commands never change, so it is kept."""
         if not compact:
             return " ".join(command.svg_value(precision) for command in self._commands)
         out: list[str] = []

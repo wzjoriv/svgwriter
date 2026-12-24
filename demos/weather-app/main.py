@@ -74,7 +74,7 @@ class WeatherApp(svg.video.Scene):
 
     def build(self, doc: svg.Document) -> None:
         doc.color_scheme = "light"  # the sheet keeps its light side in dark viewers; the phones show the dark one
-        backdrop = doc.rect(0, 0, self.width, self.height).as_role("background")
+        doc.background = True
         info = places()[self.place]
         folder = info["slug"]
         hours, days, towns = (rows(f"{folder}/{name}") for name in ("hourly", "daily", "towns"))
@@ -108,7 +108,7 @@ class WeatherApp(svg.video.Scene):
         page = svg.VStack(header, phones, svg.HStack(charts, relief, gap=GAP, align="stretch"), gap=40,
                           align="center", width=self.width, padding=(40, SIDE))
         doc += page
-        doc.height = backdrop.height = page.bbox.bottom + 16
+        doc.height = page.bbox.bottom + 16
         if not self.rain:
             return
         for index, streak in enumerate(streaks):

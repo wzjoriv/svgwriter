@@ -59,7 +59,7 @@ def poster(doc: svg.Document, *, theme: svg.Theme | None = None, hue: float = 0,
         palette = doc.theme.palette
         doc.theme = doc.theme.replace(palette={name: palette[name].hue_rotate(hue) for name in ACCENTS})
     width, height = doc.view_box.width, doc.view_box.height
-    doc.rect(0, 0, width, height).as_role("background")
+    doc.background = True
 
     doc += landscape(width, horizon=HORIZON, shore=SHORE, sand=SAND)
     doc.add(header(title, date=date, time=time, place=place, display=DISPLAY, family=TEXT)).place(

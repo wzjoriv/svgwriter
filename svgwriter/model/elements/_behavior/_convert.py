@@ -338,9 +338,10 @@ class Convertible(Transformable):
 
     def _visual_bbox(self) -> BBox | None:
         """Compute :attr:`visual_bbox`; layout frames override this."""
+        from ...._internal._boxes import cached_shape_box, shape_bounded
         from ...._internal._constants import ANIMATION_TAGS, NOT_RENDERED
         from ...._internal._tree import settle_parent
-        from ...._internal._visual import CONTAINER_TAGS, clipped_box, filter_box, painted_box
+        from ...._internal._visual import CONTAINER_TAGS, clipped_box, filter_box
 
         settle_parent(self)
         geometry = measured_box(self.local_bbox)
@@ -360,9 +361,11 @@ class Convertible(Transformable):
                         painted = part if painted is None else painted.union(part)
             if not members:
                 painted = geometry    # content kept as columns (a compact batch) has no child elements
+            box = clipped_box(self, filter_box(self, geometry, painted))
+        elif shape_bounded(self):
+            box = clipped_box(self, cached_shape_box(self, "painted", lambda: _painted(self, geometry)))
         else:
-            painted = None if geometry is None else painted_box(self, geometry)
-        box = clipped_box(self, filter_box(self, geometry, painted))
+            box = clipped_box(self, _painted(self, geometry))
         if box is None or not box.width and not box.height and "clip-path" in self.attributes:
             return None
         m = self.matrix
@@ -431,6 +434,13 @@ class Convertible(Transformable):
         if pixels is not None:
             canvas, scale = _fit(canvas, raster_size(pixels, canvas.width, canvas.height))
         return render_box(self, canvas, scale, background)
+
+
+def _painted(element: Element, geometry: BBox | None) -> BBox | None:
+    """*geometry*, a shape's box, grown by its stroke, markers and filter effects, in its own coordinates."""
+    from ...._internal._visual import filter_box, painted_box
+
+    return filter_box(element, geometry, None if geometry is None else painted_box(element, geometry))
 
 
 def _fit(box: BBox, size: tuple[int, int]) -> tuple[BBox, float]:
