@@ -18,6 +18,7 @@ from ._terrain import Grid, Origin, contour_levels, contour_lines, shade
 
 if TYPE_CHECKING:
     from ...model.elements.structure import Image, Layer
+    from ...types import ArrayLike, CRSLike
     from ._projection import Projection
 
 __all__ = ["TerrainMixin"]
@@ -36,7 +37,7 @@ class TerrainMixin:
 
         def _layer(self, name: str, rank_role: str | None = None) -> Layer: ...
 
-    def contours(self, elevation: Any, bounds: Sequence[float], *, crs: Any = None, levels: int | Sequence[float] = 10,
+    def contours(self, elevation: ArrayLike, bounds: Sequence[float], *, crs: CRSLike | None = None, levels: int | Sequence[float] = 10,
                  major: int = 5, labels: bool = True, unit: str = "m", origin: Origin = "upper") -> Layer:
         """Contour lines of an elevation grid, every *major*-th one bolder and labelled, in the "Contours" layer.
 
@@ -46,7 +47,7 @@ class TerrainMixin:
             Heights on a regular grid (NaN where unknown), such as a digital elevation model.
         bounds : (float, float, float, float)
             ``(minx, miny, maxx, maxy)`` the grid spans, its first and last columns and rows on the edges, in `crs`.
-        crs : str or pyproj.CRS, optional
+        crs : str, int or pyproj.CRS, optional
             The CRS of *bounds*. Defaults to None (lon / lat).
         levels : int or sequence of float, optional
             About this many levels at a round interval, or the levels themselves. Defaults to 10.
@@ -110,7 +111,7 @@ class TerrainMixin:
             self._roles.append(CONTOUR_ROLE)
         return layer
 
-    def hillshade(self, elevation: Any, bounds: Sequence[float], *, crs: Any = None, azimuth: float = 315.0,
+    def hillshade(self, elevation: ArrayLike, bounds: Sequence[float], *, crs: CRSLike | None = None, azimuth: float = 315.0,
                   altitude: float = 45.0, exaggeration: float = 1.0, strength: float = 0.6,
                   resolution: float = 2.0, origin: Origin = "upper") -> Image:
         """Hill shading of an elevation grid: slopes facing away from the light darkened, in the "Relief" layer.
@@ -124,7 +125,7 @@ class TerrainMixin:
             Heights on a regular grid, in meters.
         bounds : (float, float, float, float)
             ``(minx, miny, maxx, maxy)`` the grid spans, in `crs`.
-        crs : str or pyproj.CRS, optional
+        crs : str, int or pyproj.CRS, optional
             The CRS of *bounds*. Defaults to None (lon / lat).
         azimuth : float, optional
             Where the light comes from, in degrees clockwise from north. Defaults to 315 (north-west).

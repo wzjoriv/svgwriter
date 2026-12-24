@@ -59,6 +59,7 @@ if TYPE_CHECKING:
     import lcms2
     import numpy as np
     import numpy.typing as npt
+    import pyproj
 
     from .document import Document
     from .model.elements import PathOperand
@@ -88,6 +89,7 @@ __all__ = [
     "ColorSpaceDefinition",
     "ColorSpaceName",
     "Copyable",
+    "CRSLike",
     "DataFrameLike",
     "TableRows",
     "TimelineEvents",
@@ -128,6 +130,7 @@ __all__ = [
     "LengthAdjust",
     "LigatureKeyword",
     "LengthLike",
+    "LegendEntries",
     "MarkerLike",
     "MarkerOrient",
     "NumbersLike",
@@ -312,6 +315,13 @@ TimelineEvents: TypeAlias = (
 )
 """What ``svg.ui.Timeline`` shows: ``(date, title)`` or ``(date, title, text)`` tuples, mappings with those keys,
 or one mapping of dates to titles."""
+
+CRSLike: TypeAlias = "str | int | pyproj.CRS"
+"""A coordinate reference system: text such as ``"EPSG:32633"`` or a PROJ string, an EPSG code, or a
+``pyproj.CRS``."""
+LegendEntries: TypeAlias = Iterable[tuple[str, str, Literal["area", "line", "point"]]]
+"""What ``svg.geo.Legend`` lists: ``(name, role, swatch)`` triples, the swatch an ``"area"``, a ``"line"`` or a
+``"point"`` drawn in the role's style."""
 
 Anchor: TypeAlias = Literal["start", "middle", "end"]
 """A text anchor: where the text sits against its ``x``."""

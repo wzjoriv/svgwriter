@@ -31,7 +31,7 @@ from ._render import feature_element, ranked, road_elements, stroke_of
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element
-    from ...types import PointLike
+    from ...types import CRSLike, PointLike
 
 __all__ = ["Map"]
 
@@ -62,7 +62,7 @@ class Map(PlacesMixin, FurnitureMixin, TerrainMixin, Layer):
         ``(longitude, latitude)`` of the map's middle, with `dist`. Defaults to None.
     dist : float, optional
         Meters from `center` to each side. Defaults to None.
-    crs : str or pyproj.CRS, optional
+    crs : str, int or pyproj.CRS, optional
         The map's projection, such as ``"EPSG:32633"``. Defaults to None: the CRS of the first projected data,
         else a local projection centered on the region (no pyproj needed).
     padding : float, optional
@@ -106,7 +106,7 @@ class Map(PlacesMixin, FurnitureMixin, TerrainMixin, Layer):
 
     def __init__(self, *data: object, width: float | None = None, height: float | None = None,
                  bounds: Sequence[float] | None = None, center: PointLike | None = None, dist: float | None = None,
-                 crs: Any = None, padding: float = 0.0, attribution: str | bool | None = None,
+                 crs: CRSLike | None = None, padding: float = 0.0, attribution: str | bool | None = None,
                  background: bool = True, clip: bool = True, label: str = "Map", **attributes: Any) -> None:
         super().__init__(label=label, **attributes)
         if (center is None) != (dist is None):
@@ -197,7 +197,7 @@ class Map(PlacesMixin, FurnitureMixin, TerrainMixin, Layer):
         """
         return {str(child.label): child for child in self.children if isinstance(child, Layer)}
 
-    def add_layer(self, data: object, *, label: str | None = None, role: str | None = None, crs: Any = None,
+    def add_layer(self, data: object, *, label: str | None = None, role: str | None = None, crs: CRSLike | None = None,
                   keep: Sequence[str] | bool = (LABEL_PROPERTY,)) -> Layer:
         """Draw geographic data into the map, projected, and return the layer it went into.
 
@@ -213,7 +213,7 @@ class Map(PlacesMixin, FurnitureMixin, TerrainMixin, Layer):
             kind (``"Buildings"``, ``"Water"``, ``"Roads"``, ``"Data"`` for untagged features).
         role : str, optional
             One theme role for every feature, instead of the roles their tags give. Defaults to None.
-        crs : str or pyproj.CRS, optional
+        crs : str, int or pyproj.CRS, optional
             The data's CRS when it names none. Defaults to None (its own, else lon / lat).
         keep : sequence of str or bool, optional
             The properties kept as ``data-*`` attributes besides the tags that set roles: these names, all (True)

@@ -4,7 +4,7 @@ Places on ``svg.geo.Map``: page positions of places and back, routes through way
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, overload
+from typing import TYPE_CHECKING, overload
 
 import numpy as np
 
@@ -16,6 +16,7 @@ from ._features import is_map_data, read_features
 if TYPE_CHECKING:
     from ...model.elements.structure import Group, Layer
     from ...model.transform import Point
+    from ...types import ArrayLike, CRSLike, PointLike
     from ._projection import Projection
 
 __all__ = ["PlacesMixin"]
@@ -32,17 +33,17 @@ class PlacesMixin:
         def _layer(self, name: str, rank_role: str | None = None) -> Layer: ...
 
     @overload
-    def to_page(self, points: tuple[float, float], *, crs: Any = None) -> Point: ...
+    def to_page(self, points: tuple[float, float], *, crs: CRSLike | None = None) -> Point: ...
     @overload
-    def to_page(self, points: Any, *, crs: Any = None) -> np.ndarray: ...
-    def to_page(self, points: Any, *, crs: Any = None) -> Point | np.ndarray:
+    def to_page(self, points: ArrayLike, *, crs: CRSLike | None = None) -> np.ndarray: ...
+    def to_page(self, points: ArrayLike, *, crs: CRSLike | None = None) -> Point | np.ndarray:
         """Where places are on the map, in the map's user units (its own coordinates, y down).
 
         Parameters
         ----------
         points : (float, float) or array_like of shape (N, 2)
             Longitude and latitude, or coordinates in `crs`.
-        crs : str or pyproj.CRS, optional
+        crs : str, int or pyproj.CRS, optional
             The CRS of *points*. Defaults to None (lon / lat).
 
         Returns
@@ -68,14 +69,14 @@ class PlacesMixin:
         page = np.round(np.column_stack([u, v]), 9) + 0.0
         return Point(float(page[0, 0]), float(page[0, 1])) if single else page
 
-    def from_page(self, points: Any, *, crs: Any = None) -> np.ndarray:
+    def from_page(self, points: ArrayLike, *, crs: CRSLike | None = None) -> np.ndarray:
         """The places at points of the map, in longitude and latitude or another CRS.
 
         Parameters
         ----------
         points : (float, float) or array_like of shape (N, 2)
             Points in the map's user units.
-        crs : str or pyproj.CRS, optional
+        crs : str, int or pyproj.CRS, optional
             The CRS of the result. Defaults to None (lon / lat).
 
         Returns
@@ -98,7 +99,7 @@ class PlacesMixin:
         found = np.column_stack([x, y])
         return found[0] if single else found
 
-    def route(self, points: Any, *, crs: Any = None, label: str | None = None, halo: bool = True) -> Group:
+    def route(self, points: object, *, crs: CRSLike | None = None, label: str | None = None, halo: bool = True) -> Group:
         """A route through waypoints, drawn over the map in the ``map.route`` role on a light halo.
 
         Parameters
@@ -106,7 +107,7 @@ class PlacesMixin:
         points : array_like of shape (N, 2), or a line geometry
             The waypoints in order: longitude and latitude (or `crs` coordinates), or a shapely or GeoJSON
             LineString.
-        crs : str or pyproj.CRS, optional
+        crs : str, int or pyproj.CRS, optional
             The CRS of *points*. Defaults to None (lon / lat, or the geometry's own).
         label : str, optional
             The route's name, shown by :meth:`legend`. Defaults to None.
@@ -147,7 +148,7 @@ class PlacesMixin:
         self._layer(ROLE_LAYERS[ROUTE_ROLE]).add(group)
         return group
 
-    def marker(self, point: Any, label: str | None = None, *, crs: Any = None, radius: float | None = None) -> Group:
+    def marker(self, point: PointLike, label: str | None = None, *, crs: CRSLike | None = None, radius: float | None = None) -> Group:
         """A place marked by a dot, with its name to the right, over the map.
 
         Parameters
@@ -156,7 +157,7 @@ class PlacesMixin:
             Longitude and latitude, or coordinates in `crs`.
         label : str, optional
             The name written beside the dot (``map.label`` role). Defaults to None.
-        crs : str or pyproj.CRS, optional
+        crs : str, int or pyproj.CRS, optional
             The CRS of *point*. Defaults to None (lon / lat).
         radius : float, optional
             The dot's radius. Defaults to None, the theme's ``map.marker`` (4.5).

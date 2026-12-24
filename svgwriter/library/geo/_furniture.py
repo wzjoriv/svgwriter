@@ -5,7 +5,7 @@ Map furniture: the scale bar, the north arrow and the legend, as components styl
 from __future__ import annotations
 
 import math
-from typing import Any, Literal
+from typing import TYPE_CHECKING, Any, Literal
 
 from ..._internal._component import component
 from ..._internal._roles import themed_role
@@ -13,6 +13,9 @@ from ...model.elements import Element, Group
 from ...model.elements.shapes import Circle, Line, Path, Rect
 from ...model.elements.text import Text
 from ._constants import FURNITURE_LIGHT_ROLE, FURNITURE_ROLE, NICE_STEPS, PANEL_ROLE, TEXT_ROLE
+
+if TYPE_CHECKING:
+    from ...types import LegendEntries
 
 __all__ = ["Legend", "NorthArrow", "ScaleBar", "nice_distance"]
 
@@ -232,9 +235,9 @@ class Legend(Group):
     ['Water', 'Route']
     """
 
-    entries: Any
+    entries: list[list[str]]
 
-    def __init__(self, entries: Any = (), **attributes: Any) -> None:
+    def __init__(self, entries: LegendEntries = (), **attributes: Any) -> None:
         super().__init__(**attributes)
         self.entries = [list(entry) for entry in entries]
 
