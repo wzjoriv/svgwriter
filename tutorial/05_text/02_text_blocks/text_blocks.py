@@ -20,8 +20,7 @@ STORY = ("Every spring the river wakes up. Snow melts on the hills, streams join
 
 block = svg.TextBlock(STORY, width=220, font_size=13, font_family=FONT)
 print(block.lines[:3])
-page = svg.Document(260, 220)
-page.rect(0, 0, 260, 220, fill="white")
+page = svg.Document(260, 220, background="white")
 page.add(block).place(20, 20, at="top_left")
 page
 
@@ -31,8 +30,8 @@ page
 
 # %%
 QUOTE = "The river does not hurry, yet it always arrives."
-quotes = svg.Document(540, 120)
-page = quotes.rect(0, 0, 540, 120, fill="white")
+quotes = svg.Document(540, 120, background="white")
+page = quotes.background
 box = None
 for align in ("start", "center", "end"):
     previous, box = box, quotes.rect(width=150, height=88, fill="none", stroke="#d6d3d1", stroke_dasharray=(3, 3))
@@ -52,8 +51,7 @@ quotes
 # %%
 caption = svg.TextBlock(STORY, width=220, max_lines=2, font_size=12, font_family=FONT, text_fill="#57534e")
 print(caption.lines)
-short = svg.Document(260, 60)
-short.rect(0, 0, 260, 60, fill="white")
+short = svg.Document(260, 60, background="white")
 short.add(caption).place(20, 14, at="top_left")
 short
 
@@ -81,8 +79,8 @@ preview
 WIDTH, HEIGHT, MARGIN, COLUMN, GAP = 670, 260, 24, 200, 20
 words = STORY.split()
 half = -(-len(words) // 2)
-magazine = svg.Document(WIDTH, HEIGHT)
-page = magazine.rect(width=WIDTH, height=HEIGHT, fill="white")
+magazine = svg.Document(WIDTH, HEIGHT, background="white")
+page = magazine.background
 headline = magazine.add(svg.TextBlock("Spring on the river", width=WIDTH - 2 * MARGIN, font_size=38,
                                       font_weight="bold", font_family=FONT, text_fill="#1c1917"))
 headline.top_left = page.top_left + (MARGIN, MARGIN)

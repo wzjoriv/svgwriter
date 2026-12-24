@@ -109,7 +109,7 @@ class Explainer(svg.video.Scene):
     theme = THEME
 
     def build(self, doc: svg.Document) -> None:
-        doc.rect(0, 0, WIDTH, HEIGHT).as_role("background")
+        doc.background = True
         self.title_card = self.draw_title(doc)
         self.diagram = self.draw_diagram(doc)
         self.outro = self.draw_outro(doc)
@@ -280,8 +280,7 @@ playback controls asked for, PowerPoint gets it as a movie, and a picture of the
 the frame at `time`. Here the explainer plays on a page with its title beside it.
 
 ```python
-page = svg.Document(WIDTH + 220, HEIGHT, theme=THEME)
-page.rect(0, 0, WIDTH + 220, HEIGHT, fill=COLORS.surface)
+page = svg.Document(WIDTH + 220, HEIGHT, theme=THEME, background="surface")
 player = page.video(video, 0, 0, controls=True, loop=True, time=20.0)
 page.text("Sine waves", x=WIDTH + 24, y=110, font_size=26).as_role("title")
 page.text("A 30-second explainer", x=WIDTH + 24, y=138, font_size=14).as_role("subtitle")

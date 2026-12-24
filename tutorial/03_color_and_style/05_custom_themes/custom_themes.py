@@ -17,9 +17,9 @@ WIDTH, HEIGHT = 320, 190
 
 def card(theme: svg.Theme | str = "default", color_scheme: str | None = None) -> svg.Document:
     """A small diagram drawn only with roles, in one side of a theme."""
-    doc = svg.Document(WIDTH, HEIGHT, theme=theme, color_scheme=color_scheme)
+    doc = svg.Document(WIDTH, HEIGHT, theme=theme, color_scheme=color_scheme, background=True)
     shown = doc.theme if color_scheme is None else doc.theme.side(color_scheme)
-    frame = doc.rect(0, 0, WIDTH, HEIGHT, rx=12).as_role("background")
+    frame = doc.background.update(rx=12)
     title = doc.text("Pipeline", x=20, y=38).as_role("title")
     caption = doc.text(f"theme: {shown.label}").as_role("caption").below(title, gap=6, align="left")
     previous = None
