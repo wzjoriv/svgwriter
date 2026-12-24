@@ -514,7 +514,8 @@ other element, to SVG, PNG, PDF and every other format.</p>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-3d-0-0.svg" />
 </figure>
-<p>Install the extra with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[3d]&quot;</span></code>; it needs only numpy and pillow. Every class and
+<p>Install the extra with <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[3d]&quot;</span></code>; it brings numpy and pillow, and the libraries of the optional
+<code class="docutils literal notranslate"><span class="pre">&quot;opengl&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;open3d&quot;</span></code> renderers where they install. Every class and
 option is in the <a class="reference internal" href="../reference/scene3d.html"><span class="doc">3D reference</span></a>. Module 8 of the course, <a class="reference internal" href="../tutorial/08_3d/index.html"><span class="doc">3D</span></a>, builds
 scenes step by step, from a first still life to a podium the camera circles.</p>
 <section id="the-world">
@@ -943,8 +944,8 @@ default), raster above. The switch is never silent: it warns once with an <code 
 raise <code class="docutils literal notranslate"><span class="pre">max_vector_faces=</span></code>, to keep paths. <code class="docutils literal notranslate"><span class="pre">view.renderer</span></code> says which one drew a view, and a saved view
 keeps the renderer it was given.</p>
 <p>Two more renderers draw the same picture with an optional library doing the depth buffer, and register
-themselves when it is installed: <code class="docutils literal notranslate"><span class="pre">renderer=&quot;opengl&quot;</span></code> on the graphics card (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[opengl]&quot;</span></code>),
-and <code class="docutils literal notranslate"><span class="pre">renderer=&quot;open3d&quot;</span></code> with Open3D’s ray casting (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[open3d]&quot;</span></code>). Materials, see-through
+themselves when it is installed (the <code class="docutils literal notranslate"><span class="pre">3d</span></code> extra installs both where they publish packages): <code class="docutils literal notranslate"><span class="pre">renderer=&quot;opengl&quot;</span></code>
+on the graphics card, and <code class="docutils literal notranslate"><span class="pre">renderer=&quot;open3d&quot;</span></code> with Open3D’s ray casting. Materials, see-through
 faces, shadows and labels work as in the raster renderer, which they are tested against.</p>
 <p>The raster renderer needs only numpy, so it also runs in the browser. Measured on a laptop: a
 10,000-face sphere takes about 0.35 s at 800 by 600 pixels (vector: about 3 s), a 100,000-face sphere

@@ -7,9 +7,7 @@ error naming the command that adds it, and `svgwriter doctor` lists what is inst
 svgwriter runs in Pyodide, in the browser ({doc}`installation` says what works there and how to install it
 with micropip). Extras marked **Not in Pyodide** need something the browser cannot provide.
 
-- **full**: every extra below at once, for a machine that should have every feature, except the optional 3D
-  renderers `opengl` and `open3d`, which you add for your machine (the built-in raster renderer needs neither).
-  **Not in Pyodide**: it includes extras the browser cannot install; in Pyodide, add the extras you need one by one.
+- **full**: every extra below at once, for a machine that should have every feature. **Not in Pyodide**: it includes extras the browser cannot install; in Pyodide, add the extras you need one by one.
 
   ::::{tab-set}
   :sync-group: installer
@@ -30,7 +28,13 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   ::::
 
 
-- **3d**: 3D worlds drawn as vector SVG, or as one raster picture for large scenes ({doc}`../guides/3d`), with numpy and pillow.
+- **3d**: 3D worlds drawn as vector SVG, or as one raster picture for large scenes ({doc}`../guides/3d`), with numpy
+  and pillow, plus the two optional renderers: `"opengl"` (the depth buffer on the graphics card, through
+  [ModernGL](https://moderngl.readthedocs.io/) and an offscreen OpenGL 3.3 context) and `"open3d"` (the nearest faces
+  found by [Open3D](https://www.open3d.org/)'s ray casting). Open3D is a large download and installs only where it
+  publishes packages: CPython 3.10 to 3.13 on Windows, Linux (x86-64 and ARM, glibc 2.35 or later) and Apple-silicon
+  macOS; elsewhere `"open3d"` is simply not offered. **In Pyodide** only numpy and pillow install: the vector and
+  raster renderers work, the other two do not.
 
   ::::{tab-set}
   :sync-group: installer
@@ -231,52 +235,6 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
 
   ```console
   $ uv add "pysvgwriter[office]"
-  ```
-  :::
-  ::::
-
-- **open3d**: the `"open3d"` renderer for 3D views (`View3D(renderer="open3d")`, {doc}`../guides/3d`): the raster
-  renderer's picture with the nearest faces found by [Open3D](https://www.open3d.org/)'s ray casting, on the
-  processor. A large download; the built-in raster renderer draws the same picture with numpy alone.
-  **Not in Pyodide**: no Open3D build for the browser.
-
-  ::::{tab-set}
-  :sync-group: installer
-  :::{tab-item} pip
-  :sync: pip
-
-  ```console
-  $ pip install "pysvgwriter[open3d]"
-  ```
-  :::
-  :::{tab-item} uv
-  :sync: uv
-
-  ```console
-  $ uv add "pysvgwriter[open3d]"
-  ```
-  :::
-  ::::
-
-- **opengl**: the `"opengl"` renderer for 3D views (`View3D(renderer="opengl")`, {doc}`../guides/3d`): the raster
-  renderer's picture with the depth buffer on the graphics card, through [ModernGL](https://moderngl.readthedocs.io/)
-  and an offscreen OpenGL 3.3 context (a graphics driver, or EGL on a headless Linux machine).
-  **Not in Pyodide**: no OpenGL in the browser's Python.
-
-  ::::{tab-set}
-  :sync-group: installer
-  :::{tab-item} pip
-  :sync: pip
-
-  ```console
-  $ pip install "pysvgwriter[opengl]"
-  ```
-  :::
-  :::{tab-item} uv
-  :sync: uv
-
-  ```console
-  $ uv add "pysvgwriter[opengl]"
   ```
   :::
   ::::

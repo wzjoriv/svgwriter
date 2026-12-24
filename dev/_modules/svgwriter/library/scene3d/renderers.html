@@ -486,9 +486,9 @@
 
 <span class="sd">Built in: ``"vector"`` (one path per visible face, sorted back to front: sharp and editable) and</span>
 <span class="sd">``"raster"`` (a depth-buffered picture of the faces as one image, with labels drawn on top as paths, in numpy).</span>
-<span class="sd">With their extras installed, ``"opengl"`` (``pysvgwriter[opengl]``: the same picture, the depth buffer on the</span>
-<span class="sd">graphics card) and ``"open3d"`` (``pysvgwriter[open3d]``: the nearest faces found by Open3D's ray casting) join</span>
-<span class="sd">them.</span>
+<span class="sd">When their libraries are installed (the ``pysvgwriter[3d]`` extra brings both where they publish packages),</span>
+<span class="sd">``"opengl"`` (the same picture, the depth buffer on the graphics card) and ``"open3d"`` (the nearest faces found by</span>
+<span class="sd">Open3D's ray casting) join them.</span>
 <span class="sd">``View3D(renderer=None)`` picks vector up to ``max_vector_faces`` faces and raster above. Add your own with</span>
 <span class="sd">``@svg.registry.renderer3d``: a function taking a :class:`RenderJob` and returning a :class:`RenderResult`.</span>
 <span class="sd">The module is their catalog too: ``list()``, ``get(name)`` and ``swatches()``.</span>
@@ -648,7 +648,7 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_opengl</span><span class="p">(</span><span class="n">job</span><span class="p">:</span> <span class="n">RenderJob</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RenderResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The raster renderer's picture with the depth buffer on the graphics card (``renderer="opengl"``, the</span>
-<span class="sd">    ``[opengl]`` extra)."""</span>
+<span class="sd">    ``[3d]`` extra)."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._opengl</span><span class="w"> </span><span class="kn">import</span> <span class="n">render_opengl</span>
 
     <span class="k">return</span> <span class="n">render_opengl</span><span class="p">(</span><span class="n">job</span><span class="p">)</span>
@@ -656,7 +656,7 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_open3d</span><span class="p">(</span><span class="n">job</span><span class="p">:</span> <span class="n">RenderJob</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RenderResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The raster renderer's picture with the nearest faces found by Open3D's ray casting (``renderer="open3d"``,</span>
-<span class="sd">    the ``[open3d]`` extra)."""</span>
+<span class="sd">    the ``[3d]`` extra, where Open3D installs)."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._open3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">render_open3d</span>
 
     <span class="k">return</span> <span class="n">render_open3d</span><span class="p">(</span><span class="n">job</span><span class="p">)</span>

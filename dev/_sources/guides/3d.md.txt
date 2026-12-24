@@ -20,7 +20,8 @@ doc.add(scene3d.View3D(world, camera, width=640, height=420))
 doc.save("scene.svg")
 ```
 
-Install the extra with `pip install "pysvgwriter[3d]"`; it needs only numpy and pillow. Every class and
+Install the extra with `pip install "pysvgwriter[3d]"`; it brings numpy and pillow, and the libraries of the optional
+`"opengl"` and `"open3d"` renderers where they install. Every class and
 option is in the {doc}`3D reference <../reference/scene3d>`. Module 8 of the course, {doc}`3D <../tutorial/08_3d/index>`, builds
 scenes step by step, from a first still life to a podium the camera circles.
 
@@ -452,8 +453,8 @@ raise `max_vector_faces=`, to keep paths. `view.renderer` says which one drew a 
 keeps the renderer it was given.
 
 Two more renderers draw the same picture with an optional library doing the depth buffer, and register
-themselves when it is installed: `renderer="opengl"` on the graphics card (`pip install "pysvgwriter[opengl]"`),
-and `renderer="open3d"` with Open3D's ray casting (`pip install "pysvgwriter[open3d]"`). Materials, see-through
+themselves when it is installed (the `3d` extra installs both where they publish packages): `renderer="opengl"`
+on the graphics card, and `renderer="open3d"` with Open3D's ray casting. Materials, see-through
 faces, shadows and labels work as in the raster renderer, which they are tested against.
 
 The raster renderer needs only numpy, so it also runs in the browser. Measured on a laptop: a

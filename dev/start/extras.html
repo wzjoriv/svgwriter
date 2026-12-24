@@ -499,9 +499,7 @@ error naming the command that adds it, and <code class="docutils literal notrans
 <p>svgwriter runs in Pyodide, in the browser (<a class="reference internal" href="installation.html"><span class="doc">Installation</span></a> says what works there and how to install it
 with micropip). Extras marked <strong>Not in Pyodide</strong> need something the browser cannot provide.</p>
 <ul>
-<li><p><strong>full</strong>: every extra below at once, for a machine that should have every feature, except the optional 3D
-renderers <code class="docutils literal notranslate"><span class="pre">opengl</span></code> and <code class="docutils literal notranslate"><span class="pre">open3d</span></code>, which you add for your machine (the built-in raster renderer needs neither).
-<strong>Not in Pyodide</strong>: it includes extras the browser cannot install; in Pyodide, add the extras you need one by one.</p>
+<li><p><strong>full</strong>: every extra below at once, for a machine that should have every feature. <strong>Not in Pyodide</strong>: it includes extras the browser cannot install; in Pyodide, add the extras you need one by one.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-0">
@@ -519,7 +517,13 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 </div>
 </div>
 </li>
-<li><p><strong>3d</strong>: 3D worlds drawn as vector SVG, or as one raster picture for large scenes (<a class="reference internal" href="../guides/3d.html"><span class="doc">3D scenes</span></a>), with numpy and pillow.</p>
+<li><p><strong>3d</strong>: 3D worlds drawn as vector SVG, or as one raster picture for large scenes (<a class="reference internal" href="../guides/3d.html"><span class="doc">3D scenes</span></a>), with numpy
+and pillow, plus the two optional renderers: <code class="docutils literal notranslate"><span class="pre">&quot;opengl&quot;</span></code> (the depth buffer on the graphics card, through
+<a class="reference external" href="https://moderngl.readthedocs.io/">ModernGL</a> and an offscreen OpenGL 3.3 context) and <code class="docutils literal notranslate"><span class="pre">&quot;open3d&quot;</span></code> (the nearest faces
+found by <a class="reference external" href="https://www.open3d.org/">Open3D</a>’s ray casting). Open3D is a large download and installs only where it
+publishes packages: CPython 3.10 to 3.13 on Windows, Linux (x86-64 and ARM, glibc 2.35 or later) and Apple-silicon
+macOS; elsewhere <code class="docutils literal notranslate"><span class="pre">&quot;open3d&quot;</span></code> is simply not offered. <strong>In Pyodide</strong> only numpy and pillow install: the vector and
+raster renderers work, the other two do not.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
 <label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-2">
@@ -704,60 +708,18 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-21-content">
 </div>
 </div>
 </li>
-<li><p><strong>open3d</strong>: the <code class="docutils literal notranslate"><span class="pre">&quot;open3d&quot;</span></code> renderer for 3D views (<code class="docutils literal notranslate"><span class="pre">View3D(renderer=&quot;open3d&quot;)</span></code>, <a class="reference internal" href="../guides/3d.html"><span class="doc">3D scenes</span></a>): the raster
-renderer’s picture with the nearest faces found by <a class="reference external" href="https://www.open3d.org/">Open3D</a>’s ray casting, on the
-processor. A large download; the built-in raster renderer draws the same picture with numpy alone.
-<strong>Not in Pyodide</strong>: no Open3D build for the browser.</p>
+<li><p><strong>plot</strong>: matplotlib figures as SVG (<code class="docutils literal notranslate"><span class="pre">doc.add(figure)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.draw_on(axes)</span></code>), matplotlib’s mathtext for <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code>, and <a class="reference external" href="https://ziaplot.readthedocs.io/">ziaplot</a> plots as editable elements (<code class="docutils literal notranslate"><span class="pre">doc.add(plot)</span></code>).</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-22" name="sd-tab-set-11" type="radio">
 <label aria-controls="sd-tab-item-22-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-22">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-22-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[open3d]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[plot]"</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-23" name="sd-tab-set-11" type="radio">
 <label aria-controls="sd-tab-item-23-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-23">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-23-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[open3d]"</span>
-</pre></div>
-</div>
-</div>
-</div>
-</li>
-<li><p><strong>opengl</strong>: the <code class="docutils literal notranslate"><span class="pre">&quot;opengl&quot;</span></code> renderer for 3D views (<code class="docutils literal notranslate"><span class="pre">View3D(renderer=&quot;opengl&quot;)</span></code>, <a class="reference internal" href="../guides/3d.html"><span class="doc">3D scenes</span></a>): the raster
-renderer’s picture with the depth buffer on the graphics card, through <a class="reference external" href="https://moderngl.readthedocs.io/">ModernGL</a>
-and an offscreen OpenGL 3.3 context (a graphics driver, or EGL on a headless Linux machine).
-<strong>Not in Pyodide</strong>: no OpenGL in the browser’s Python.</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-24" name="sd-tab-set-12" type="radio">
-<label aria-controls="sd-tab-item-24-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-24">
-pip</label><div class="sd-tab-content docutils" id="sd-tab-item-24-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[opengl]"</span>
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-25" name="sd-tab-set-12" type="radio">
-<label aria-controls="sd-tab-item-25-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-25">
-uv</label><div class="sd-tab-content docutils" id="sd-tab-item-25-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[opengl]"</span>
-</pre></div>
-</div>
-</div>
-</div>
-</li>
-<li><p><strong>plot</strong>: matplotlib figures as SVG (<code class="docutils literal notranslate"><span class="pre">doc.add(figure)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.draw_on(axes)</span></code>), matplotlib’s mathtext for <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code>, and <a class="reference external" href="https://ziaplot.readthedocs.io/">ziaplot</a> plots as editable elements (<code class="docutils literal notranslate"><span class="pre">doc.add(plot)</span></code>).</p>
-<div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-26" name="sd-tab-set-13" type="radio">
-<label aria-controls="sd-tab-item-26-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-26">
-pip</label><div class="sd-tab-content docutils" id="sd-tab-item-26-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[plot]"</span>
-</pre></div>
-</div>
-</div>
-<input id="sd-tab-item-27" name="sd-tab-set-13" type="radio">
-<label aria-controls="sd-tab-item-27-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-27">
-uv</label><div class="sd-tab-content docutils" id="sd-tab-item-27-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[plot]"</span>
 </pre></div>
 </div>
@@ -767,16 +729,16 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-27-content">
 <li><p><strong>video</strong>: MP4, WebM, MOV and MKV video written and read in Python through <a class="reference external" href="https://pyav.basswood-io.com/">PyAV</a>, for machines without the ffmpeg program (<a class="reference internal" href="../guides/scenes-and-video.html"><span class="doc">Scenes and video</span></a>). With ffmpeg installed the extra is not needed.
 <strong>Not in Pyodide</strong>: PyAV has no build there.</p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-28" name="sd-tab-set-14" type="radio">
-<label aria-controls="sd-tab-item-28-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-28">
-pip</label><div class="sd-tab-content docutils" id="sd-tab-item-28-content">
+<input checked="checked" id="sd-tab-item-24" name="sd-tab-set-12" type="radio">
+<label aria-controls="sd-tab-item-24-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-24">
+pip</label><div class="sd-tab-content docutils" id="sd-tab-item-24-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[video]"</span>
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-29" name="sd-tab-set-14" type="radio">
-<label aria-controls="sd-tab-item-29-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-29">
-uv</label><div class="sd-tab-content docutils" id="sd-tab-item-29-content">
+<input id="sd-tab-item-25" name="sd-tab-set-12" type="radio">
+<label aria-controls="sd-tab-item-25-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-25">
+uv</label><div class="sd-tab-content docutils" id="sd-tab-item-25-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[video]"</span>
 </pre></div>
 </div>
@@ -785,16 +747,16 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-29-content">
 </li>
 <li><p><strong>widget</strong>: <a class="reference internal" href="../guides/widgets.html"><span class="doc">notebook panels</span></a> (<code class="docutils literal notranslate"><span class="pre">svg.explore</span></code>) through ipywidgets. Controls, sweeps and the controls of <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code> work without it.</p>
 <div class="sd-tab-set docutils">
-<input checked="checked" id="sd-tab-item-30" name="sd-tab-set-15" type="radio">
-<label aria-controls="sd-tab-item-30-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-30">
-pip</label><div class="sd-tab-content docutils" id="sd-tab-item-30-content">
+<input checked="checked" id="sd-tab-item-26" name="sd-tab-set-13" type="radio">
+<label aria-controls="sd-tab-item-26-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-26">
+pip</label><div class="sd-tab-content docutils" id="sd-tab-item-26-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[widget]"</span>
 </pre></div>
 </div>
 </div>
-<input id="sd-tab-item-31" name="sd-tab-set-15" type="radio">
-<label aria-controls="sd-tab-item-31-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-31">
-uv</label><div class="sd-tab-content docutils" id="sd-tab-item-31-content">
+<input id="sd-tab-item-27" name="sd-tab-set-13" type="radio">
+<label aria-controls="sd-tab-item-27-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-27">
+uv</label><div class="sd-tab-content docutils" id="sd-tab-item-27-content">
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[widget]"</span>
 </pre></div>
 </div>
