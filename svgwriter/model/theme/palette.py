@@ -178,10 +178,21 @@ class Palette(Mapping[str, Color], Pictured):
     def __getitem__(self, name: str) -> Color:
         return self._resolve(name)
 
+    def get(self, name: str, default: Any = None) -> Any:
+        """The color *name*, or *default* when the palette has none of that name.
+
+        Examples
+        --------
+        >>> from svgwriter.model.theme import Palette
+        >>> Palette({"ink": "black"}).get("paper", "white")
+        'white'
+        """
+        return self[name] if name in self else default
+
     def __getattr__(self, name: str) -> Any:
         if name.startswith("_"):
             raise AttributeError(name)
-        return _member(self, name, name)
+        return _member(self, name)
 
     def __contains__(self, name: object) -> bool:
         return name in self._sources or (name in self._groups and f"{name}.{PALETTE_BASE}" in self._sources)
@@ -255,10 +266,22 @@ class PaletteGroup(Mapping[str, Color], Pictured):
     def __getitem__(self, name: str) -> Color:
         return self._palette[f"{self._name}.{name}"]
 
+    def get(self, name: str, default: Any = None) -> Any:
+        """The color *name* of the group, or *default* when it has none of that name.
+
+        Examples
+        --------
+        >>> from svgwriter.model.theme import Palette
+        >>> cloud = Palette({"cloud": {"base": "white", "line": "lightblue"}}).cloud
+        >>> cloud.get("line").hex, cloud.get("shade")
+        ('#add8e6', None)
+        """
+        return self[name] if name in self else default
+
     def __getattr__(self, name: str) -> Any:
         if name.startswith("_"):
             raise AttributeError(name)
-        return _member(self._palette, f"{self._name}.{name}", name)
+        return _member(self._palette, f"{self._name}.{name}")
 
     def __contains__(self, name: object) -> bool:
         return isinstance(name, str) and f"{self._name}.{name}" in self._palette
@@ -345,8 +368,8 @@ def merged_sources(current: Mapping[str, Any], changes: Mapping[str, Any],
     return merged
 
 
-def _member(palette: Palette, name: str, attribute: str) -> Any:
-    """The attribute *attribute* of a palette or group: the group *name* when there is one, else its color."""
+def _member(palette: Palette, name: str) -> Any:
+    """An attribute of a palette or group: the group *name* when there is one, else the color *name*."""
     if name in palette._groups:
         return PaletteGroup(palette, name)
     try:
@@ -354,4 +377,4 @@ def _member(palette: Palette, name: str, attribute: str) -> Any:
     except ThemeError as error:
         if name in palette._sources:
             raise
-        raise AttributeError(f"{attribute!r}: {error}") from None
+        raise AttributeError(str(error)) from None

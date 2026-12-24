@@ -267,7 +267,8 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
     palette : Palette or mapping, optional
         Color roles (see :class:`Palette`), over the standard ones of the ``default`` theme: ``border``, ``muted``
         and ``shadow`` derive from ``foreground`` and ``background``, and ``on_primary`` from ``primary``, unless
-        given. Defaults to None (the standard colors).
+        given. A nested mapping is a group of colors (``{"tiger": {"base": ..., "shade": ...}}``). Defaults to
+        None (the standard colors).
     fonts : Fonts, optional
         Families, sizes and weights. Defaults to ``Fonts()``.
     roles : mapping of str to style or callable, optional
@@ -345,7 +346,8 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
 
         return theme_picture(self)
 
-    def __init__(self, name: str, palette: Palette | Mapping[str, PaletteSource] | None = None, fonts: Fonts | None = None,
+    def __init__(self, name: str, palette: Palette | Mapping[str, PaletteSource | Mapping[str, Any]] | None = None,
+                 fonts: Fonts | None = None,
                  roles: Mapping[str, RoleSource] | None = None, motion: Mapping[str, Any] | None = None,
                  dark: Theme | str | Mapping[str, Any] | None = None, *, light: Theme | str | Mapping[str, Any] | None = None,
                  dimensions: Mapping[str, Any] | None = None, label: str | None = None,
@@ -972,7 +974,8 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         """
         return {name: value for name, value in self.style(role).items() if name in ROLE_ATTRIBUTES}
 
-    def replace(self, *, name: str | None = None, palette: Mapping[str, PaletteSource | None] | None = None,
+    def replace(self, *, name: str | None = None,
+                palette: Mapping[str, PaletteSource | Mapping[str, Any] | None] | None = None,
                 fonts: Fonts | Mapping[str, Any] | None = None, roles: Mapping[str, RoleSource] | None = None,
                 motion: Mapping[str, Any] | None = None, dark: Theme | str | Mapping[str, Any] | None = None,
                 light: Theme | str | Mapping[str, Any] | None = None, dimensions: Mapping[str, Any] | None = None,
@@ -987,8 +990,9 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         name : str, optional
             The variant's name. Defaults to None, which keeps this name.
         palette : mapping, optional
-            Palette sources to replace or add; derived roles follow. None for an entry takes the value of the theme
-            this one extends back (unsets it). Defaults to None.
+            Palette sources to replace or add; derived roles follow. A nested mapping merges into the group of that
+            name key by key (see :class:`Palette`). None for an entry, or a whole group, takes the value of the
+            theme this one extends back (unsets it). Defaults to None.
         fonts : Fonts or mapping, optional
             A whole :class:`Fonts`, or keywords of :meth:`Fonts.replace`. Defaults to None.
         roles : mapping, optional
