@@ -7,8 +7,14 @@ ghost and a cactus) made into a sticker pack four ways, and shown in a chat insi
 
 What it shows:
 
-- The cast drawn from circles, ellipses, curves and boolean shapes, with faces they share
-  (`components/characters.py`, `components/faces.py`); every color is a palette entry of `theme.toml`.
+- The cast built as a designer builds it (`components/characters.py`): each character starts from one main
+  shape, circles and rectangles joined with `|` and cut with `-` and `&` (a crescent is a circle less a shifted
+  circle, a ghost a dome, a skirt and a hem of bumps), and every other part is sized as a share of that shape
+  and placed on it: on a point of its outline (`at(t)`, `frame_at(t)`), a named point of its bounds
+  (`place(point, at="top_center")`, `right_of`), or one of its corners (`svg.ops.corners`, the moon's tips).
+  One light shades them all: a shape less a copy moved toward the light is its shade. Faces they share
+  (`components/faces.py`) are ellipses and arcs (`svg.paths.Arc`); every color is a palette entry of
+  `theme.toml`.
 - Die-cut stickers (`components/sticker.py`): the white edge and the cut line follow the drawing and its
   caption, `art.silhouette(holes=False).offset(border, join="round")`. The silhouette merges every fill and
   stroke, fills the holes, and turns its edges so that growing it gives one edge around the whole sticker.

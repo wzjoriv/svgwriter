@@ -1,114 +1,182 @@
-"""The cast: eight characters drawn from circles, curves and boolean shapes, each about 100 units across and
-centered on the origin, colored from the theme's palette."""
+"""The cast: eight characters built as a designer builds them. Each starts from one main shape (circles,
+ellipses, rectangles, the library's star and heart) joined and cut with boolean operations; every other part
+is sized as a share of that shape and placed on it: on a point of its outline, a named point of its bounds or
+one of its corners. Each is about 100 units across, centered on the origin, colored from the theme's palette,
+and lit the same way: a shade along the edge away from the light and a soft shine along the edge facing it."""
 
 from collections.abc import Callable
+from itertools import pairwise
 
 import svgwriter as svg
 
-from .faces import Palette, face
+from .faces import EYE, LINE, Palette, cheeks, eye, eyes, face, mouth
 
 SIZE = 100.0
 """How wide a character is drawn, about; a sticker scales it to its own size."""
 ORIGIN = svg.Point(0, 0)
+LIGHT = svg.Point(-1, -1)
+"""Where the light comes from, up and to the left: shades fall on the other side of every shape."""
+DEPTH = SIZE * 0.05
+"""How far a shade reaches in from the edge of a shape."""
 
 
 def tiger(palette: Palette) -> svg.Group:
-    """A round tiger cub's face: ears, a pale muzzle, forehead and cheek stripes, and a cat's mouth."""
-    head = svg.ellipse(0, 4, 46, 40, fill=palette["tiger"])
-    ears = [svg.group(svg.circle(x, -28, 15, fill=palette["tiger"]),
-                      svg.circle(x, -28, 8, fill=palette["tiger_light"])) for x in (-32, 32)]
-    stripes = svg.group(
-        *(svg.path(f"M{x} -36 Q{x + lean} -24 {x + lean * 0.4} -16", fill="none", stroke=palette["stripe"],
-                   stroke_width=width, stroke_linecap="round") for x, lean, width in ((-10, -3, 5), (0, 0, 6),
-                                                                                       (10, 3, 5))),
-        *(svg.path(f"M{side * 46} {y} Q{side * 34} {y + 2} {side * 28} {y + 6}", fill="none",
-                   stroke=palette["stripe"], stroke_width=4.5, stroke_linecap="round")
-          for side in (-1, 1) for y in (0, 12)))
-    muzzle = svg.group(svg.ellipse(-11, 22, 15, 12, fill=palette["tiger_light"]),
-                       svg.ellipse(11, 22, 15, 12, fill=palette["tiger_light"]))
-    nose = svg.path("M-6 13 Q0 10 6 13 Q2 19 0 19 Q-2 19 -6 13 Z", fill=palette["blush"], stroke=palette["ink"],
-                    stroke_width=1.5, stroke_linejoin="round")
-    features = face(ORIGIN + (0, 8), size=58, palette=palette, smile="w")
-    return svg.group(*ears, head, stripes, muzzle, features, nose)
+    """A round tiger cub's face: round ears with pink insides, stripes that grow in from the edge of the head, a
+    muzzle of two circles, a soft triangle nose and a cat's mouth."""
+    head = svg.ellipse(*ORIGIN, SIZE * 0.46, SIZE * 0.4)
+    ears = [svg.circle(*head.at(t), head.ry * 0.4) for t in (0.62, 0.88)]
+    insides = [svg.path(svg.circle(*ear.center, ear.r * 0.55) - head, fill=palette["tiger_light"]) for ear in ears]
+    skull = head.union(*ears)
+    stripes = [_stripe(head, t, head.ry * share, SIZE * 0.035) for t, share in
+               ((0.71, 0.35), (0.75, 0.45), (0.79, 0.35), (0.47, 0.4), (0.53, 0.33), (0.97, 0.33), (0.03, 0.4))]
+    pattern = svg.path(svg.ops.union(*stripes), fill=palette["stripe"]).intersection(head)
+    muzzle = svg.circle(*head.center + (-head.rx * 0.25, head.ry * 0.45), head.rx * 0.28)
+    muzzle = muzzle.union(muzzle.copy().flip_x(about=head.center))
+    nose = svg.paths.regular_polygon(0, 0, head.rx * 0.13, 3, rotation=180, corner_radius=2, fill=palette["blush"])
+    nose.place(muzzle.bbox.top_center + (0, head.ry * 0.06), at="top_center")
+    smile = mouth(nose.bbox.bottom_center, width=head.rx * 0.3, palette=palette, look="w")
+    return svg.group(_lit(skull, palette["tiger"], palette["tiger_shade"]), *insides, pattern,
+                     svg.path(muzzle, fill=palette["tiger_light"]), nose, smile,
+                     eyes(head.center - (0, head.ry * 0.12), apart=head.rx * 0.64, palette=palette),
+                     cheeks(head.center + (0, head.ry * 0.3), apart=head.rx * 1.25, palette=palette))
 
 
 def cloud(palette: Palette) -> svg.Group:
-    """A fluffy cloud waving hello with a little round hand."""
-    puffs = svg.circle(-22, 6, 24) | svg.circle(4, -10, 30) | svg.circle(28, 6, 22) | svg.rect(-40, 4, 80, 26, rx=13)
-    shade = svg.ellipse(0, 26, 34, 6, fill=palette["cloud_shade"])
-    hand = svg.group(svg.path("M38 0 Q48 -8 50 -20", fill="none", stroke=palette["cloud_shade"], stroke_width=7,
-                              stroke_linecap="round"),
-                     svg.circle(51, -24, 8, fill=palette["cloud"], stroke=palette["cloud_shade"], stroke_width=3))
-    body = svg.path(puffs, fill=palette["cloud"], stroke=palette["cloud_shade"], stroke_width=3)
-    return svg.group(hand, body, shade, face(ORIGIN + (2, 6), size=46, palette=palette, smile="grin"))
+    """A fluffy cloud of three puffs on a flat bottom, one rounded stubby arm raised to wave hello, two
+    strokes of motion beside its hand."""
+    puffs = [svg.circle(0, 0, SIZE * share) for share in (0.18, 0.28, 0.19)]
+    for before, puff in pairwise(puffs):
+        puff.right_of(before, gap=-before.r * 0.8, align="bottom")
+    first, last = puffs[0].bbox, puffs[-1].bbox
+    base = svg.rect(first.center.x, first.center.y, last.center.x - first.center.x, first.bottom - first.center.y)
+    thick = SIZE * 0.09
+    shoulder = puffs[-1].at(0.95) - puffs[-1].normal_at(0.95) * thick
+    arm = svg.rect(*shoulder - (0, thick / 2), SIZE * 0.26, thick, rx=thick / 2).rotate(-62, about=shoulder)
+    body = base.union(*puffs, arm)
+    hand = arm.bbox.top_right + (-thick / 2, thick / 2)
+    wave = svg.group(*(svg.paths.Arc(*hand, SIZE * reach, SIZE * reach, start=-50, end=10, kind="arc",
+                                     fill="none", stroke=palette["cloud_line"], stroke_width=LINE,
+                                     stroke_linecap="round") for reach in (0.09, 0.14)))
+    middle = puffs[1].center + (0, puffs[1].r * 0.4)
+    return svg.group(_lit(body, palette["cloud"], palette["cloud_shade"], outline=palette["cloud_line"]), wave,
+                     face(middle, size=SIZE * 0.46, palette=palette, smile="grin")).place(ORIGIN, at="center")
 
 
 def coffee(palette: Palette) -> svg.Group:
-    """A cup of coffee with a sleeve, a handle and three wisps of steam, a little sleepy."""
-    steam = svg.group(*(svg.path(f"M{x} -30 q-6 -8 0 -14 q6 -6 0 -14", fill="none", stroke=palette["steam"],
-                                 stroke_width=4, stroke_linecap="round") for x in (-12, 0, 12)))
-    handle = svg.circle(34, 8, 13, fill="none", stroke=palette["coffee"], stroke_width=8)
-    cup = svg.path("M-34 -22 H34 L28 40 Q27 46 20 46 H-20 Q-27 46 -28 40 Z", fill=palette["coffee"])
-    sleeve = svg.path("M-31.5 0 H31.5 L30 22 H-30 Z", fill=palette["sleeve"])
-    rim = svg.ellipse(0, -22, 34, 6, fill=palette["sleeve"])
-    return svg.group(steam, handle, cup, sleeve, rim, face(ORIGIN + (0, -6), size=40, palette=palette, look="sleepy"))
+    """A takeaway cup tapering to a rounded bottom, a kraft sleeve cut to its sides, a ring of a handle, a
+    rim showing the coffee inside, and three wisps of steam, a little sleepy."""
+    top, bottom = SIZE * 0.68, SIZE * 0.54
+    corners = [
+        svg.Point(-top / 2, -SIZE * 0.3), svg.Point(top / 2, -SIZE * 0.3), svg.Point(bottom / 2, SIZE * 0.42),
+        svg.Point(-bottom / 2, SIZE * 0.42)]
+    cup = svg.path(svg.ops.round_corners(svg.polygon(corners), SIZE * 0.08, where=(2, 3)))
+    sleeve = cup & svg.rect(cup.bbox.left, cup.bbox.y + cup.bbox.height * 0.42, cup.bbox.width,
+                            cup.bbox.height * 0.3)
+    rim_right, foot_right = corners[1:3]
+    handle = svg.circle(*(rim_right + foot_right) / 2 - (SIZE * 0.02, SIZE * 0.06), SIZE * 0.15)
+    handle = (handle - svg.circle(*handle.center, handle.r * 0.52)) - cup
+    rim = svg.ellipse(*cup.bbox.top_center, top / 2, top * 0.1)
+    brew = svg.ellipse(*rim.center + (0, rim.ry * 0.15), rim.rx * 0.84, rim.ry * 0.68, fill=palette["brew"])
+    steam = [svg.paths.wave(0, 0, SIZE * 0.22, amplitude=SIZE * 0.025, wavelength=SIZE * 0.13, fill="none",
+                            stroke=palette["steam"], stroke_width=LINE * 1.2, stroke_linecap="round",
+                            opacity=opacity).rotate(-90)
+             for opacity in (0.7, 1.0, 0.7)]
+    for share, wisp in zip((0.25, 0.5, 0.75), steam, strict=True):
+        wisp.place(rim.bbox.top_left + (rim.bbox.width * share, -SIZE * 0.03), at="bottom_center")
+    middle = svg.Point(0, (rim.bbox.bottom + sleeve.bbox.top) / 2)
+    return svg.group(*steam, _lit(cup.union(handle), palette["coffee"], palette["coffee_shade"]),
+                     _lit(sleeve, palette["sleeve"], palette["sleeve_shade"]),
+                     svg.path(rim, fill=palette["coffee_shade"]), brew,
+                     face(middle, size=SIZE * 0.4, palette=palette, look="sleepy"))
 
 
 def heart(palette: Palette) -> svg.Group:
-    """A plump heart with a shine on its shoulder and a big grin."""
-    shape = svg.paths.heart(0, 4, 96, fill=palette["heart"])
-    shine = svg.path("M-30 -24 Q-24 -32 -14 -30", fill="none", stroke=palette["shine"], stroke_width=6,
-                     stroke_linecap="round", stroke_opacity=0.8)
-    shape.place(ORIGIN, at="center")
-    return svg.group(shape, shine, face(ORIGIN + (0, -2), size=46, palette=palette, smile="grin"))
+    """A plump heart with a big grin."""
+    shape = svg.paths.heart(*ORIGIN, SIZE * 0.96)
+    middle = shape.bbox.center - (0, shape.bbox.height * 0.04)
+    return svg.group(_lit(shape, palette["heart"], palette["heart_shade"]),
+                     face(middle, size=SIZE * 0.46, palette=palette, smile="grin"))
 
 
 def star(palette: Palette) -> svg.Group:
-    """A round-cornered gold star, winking."""
-    body = svg.paths.star(0, 4, 52, 27, corner_radius=7, fill=palette["star"])
-    return svg.group(body, face(ORIGIN + (0, 8), size=36, palette=palette, look="wink"))
+    """A round-cornered gold star, winking, its face on the middle the five tips turn around."""
+    body = svg.paths.star(*ORIGIN, SIZE * 0.52, SIZE * 0.27, corner_radius=SIZE * 0.07)
+    return svg.group(_lit(body, palette["star"], palette["star_shade"]),
+                     face(ORIGIN + (0, SIZE * 0.06), size=SIZE * 0.36, palette=palette, look="wink"))
 
 
 def moon(palette: Palette) -> svg.Group:
-    """A crescent moon fast asleep, with a small star and two z's floating off it."""
-    crescent = svg.path(svg.circle(0, 0, 44) - svg.circle(24, -14, 38), fill=palette["moon"])
-    sleep = svg.group(svg.path("M-30 -4 Q-24 2 -18 -4", fill="none", stroke=palette["ink"], stroke_width=3.2,
-                               stroke_linecap="round"),
-                      svg.ellipse(-28, 10, 5, 3, fill=palette["blush"], fill_opacity=0.75),
-                      svg.path("M-26 20 Q-20 24 -14 20", fill="none", stroke=palette["ink"], stroke_width=3.2,
-                               stroke_linecap="round"))
-    zs = svg.group(*(svg.path(f"M{x} {y} h{size} l-{size} {size} h{size}", fill="none", stroke=palette["night"],
-                              stroke_width=size / 3, stroke_linecap="round", stroke_linejoin="round")
-                     for x, y, size in ((14, -10, 10), (30, -30, 13))))
-    twinkle = svg.paths.star(32, 24, 8, 3.5, corner_radius=1, fill=palette["star"])
-    return svg.group(crescent, sleep, zs, twinkle)
+    """A crescent moon fast asleep and snoring, craters on its back, three z's rising off it and a little star
+    caught on its lower tip.
+
+    The crescent is a circle less a smaller circle shifted up and right; the face sits on its thick middle,
+    the craters are circles near its edge kept to its shape, and the star hangs on one of its two corners."""
+    outer = svg.circle(*ORIGIN, SIZE * 0.44)
+    bite = svg.circle(*outer.center + (outer.r * 0.55, -outer.r * 0.32), outer.r * 0.86)
+    body = outer - bite
+    away = outer.center - bite.center
+    middle = outer.center + away.normalize() * (outer.r + bite.r - abs(away)) / 2
+    tips = sorted((corner.point for corner in svg.ops.corners(body, tolerance=20)), key=lambda point: point.y)
+    craters = [svg.path(svg.circle(*outer.center + (outer.at(t) - outer.center) * 0.8, outer.r * share) & body,
+                        fill=palette["moon_shade"]) for t, share in ((0.27, 0.1), (0.2, 0.05), (0.71, 0.075))]
+    lid = eye(middle + (EYE * 0.6, -EYE * 1.4), look="sleepy", palette=palette, size=EYE * 1.2)
+    blush = svg.ellipse(*middle + (-EYE * 0.5, EYE * 0.6), EYE, EYE * 0.62, fill=palette["blush"], fill_opacity=0.75)
+    snore = mouth(middle + (EYE * 1.6, EYE * 0.6), width=EYE * 1.5, palette=palette, look="o")
+    zs: list[svg.Path] = []
+    for size, opacity in ((SIZE * 0.07, 0.55), (SIZE * 0.1, 0.8), (SIZE * 0.13, 1.0)):
+        z = svg.path(f"M0 0 h{size} l{-size} {size} h{size}", fill="none", stroke=palette["night"],
+                     stroke_width=size / 3.4, stroke_linecap="round", stroke_linejoin="round", opacity=opacity)
+        if zs:
+            z.place(zs[-1].bbox.top_right + (EYE * 0.9, -EYE * 0.7), at="bottom_left")
+        else:
+            z.place(tips[0] + (EYE * 1.6, outer.r * 0.95), at="bottom_left")
+        zs.append(z)
+    twinkle = svg.paths.star(*tips[1], SIZE * 0.08, SIZE * 0.035, corner_radius=1, fill=palette["star"])
+    return svg.group(_lit(body, palette["moon"], palette["moon_shade"]), *craters, lid, blush, snore, *zs, twinkle)
 
 
 def ghost(palette: Palette) -> svg.Group:
-    """A friendly ghost with a wavy hem and arms raised for a boo."""
-    body = svg.path("M-34 40 V-8 Q-34 -46 0 -46 Q34 -46 34 -8 V40 Q28 32 22 40 Q16 48 10 40 Q4 32 -2 40 "
-                    "Q-8 48 -14 40 Q-20 32 -26 40 Q-30 46 -34 40 Z", fill=palette["ghost"],
-                    stroke=palette["ghost_shade"], stroke_width=3, stroke_linejoin="round")
-    arms = svg.group(*(svg.path(f"M{side * 32} 0 Q{side * 46} -6 {side * 48} -20", fill="none",
-                                stroke=palette["ghost_shade"], stroke_width=8, stroke_linecap="round")
-                       for side in (-1, 1)))
-    return svg.group(arms, body, face(ORIGIN + (0, -8), size=42, palette=palette, smile="o"))
+    """A friendly ghost: a dome over a skirt whose hem is a row of round bumps, its arms raised for a boo,
+    all one shape."""
+    width = SIZE * 0.66
+    dome = svg.circle(0, 0, width / 2)
+    skirt = svg.rect(-width / 2, 0, width, SIZE * 0.4)
+    bumps = 4
+    hem = [svg.circle(*skirt.bbox.bottom_left + (width * (2 * index + 1) / (2 * bumps), 0), width / (2 * bumps))
+           for index in range(bumps)]
+    arms = [svg.ellipse(0, 0, SIZE * 0.11, SIZE * 0.055).rotate(side * -50)
+            .place(skirt.bbox.top_left + (width * (side + 1) / 2 + side * SIZE * 0.06, -SIZE * 0.02))
+            for side in (-1, 1)]
+    body = dome.union(skirt, *hem, *arms)
+    return svg.group(_lit(body, palette["ghost"], palette["ghost_shade"], outline=palette["ghost_line"]),
+                     face(dome.center + (0, SIZE * 0.02), size=SIZE * 0.42, palette=palette, smile="o")
+                     ).place(ORIGIN, at="center")
 
 
 def cactus(palette: Palette) -> svg.Group:
-    """A potted cactus holding its arms out for a hug, a pink flower on top."""
-    arms = svg.group(*(svg.path(f"M{side * 14} 6 H{side * 30} Q{side * 38} 6 {side * 38} -2 V-18", fill="none",
-                                stroke=palette["cactus"], stroke_width=13, stroke_linecap="round",
-                                stroke_linejoin="round") for side in (-1, 1)))
-    body = svg.rect(-20, -40, 40, 70, rx=20, fill=palette["cactus"])
-    ribs = svg.group(*(svg.path(f"M{x} -30 V18", fill="none", stroke=palette["cactus_dark"], stroke_width=2.5,
-                                stroke_linecap="round") for x in (-10, 10)))
-    pot = svg.path("M-28 22 H28 L22 48 H-22 Z", fill=palette["pot"])
-    rim = svg.rect(-31, 18, 62, 10, rx=4, fill=palette["pot"], stroke=palette["sleeve"], stroke_width=2)
-    flower = svg.group(*(svg.circle(dx, -42 + dy, 5.5, fill=palette["flower"])
-                         for dx, dy in ((-5, -2), (5, -2), (0, -7), (-3, 4), (3, 4))),
-                       svg.circle(0, -41, 3, fill=palette["star"]))
-    return svg.group(arms, body, ribs, flower, pot, rim, face(ORIGIN + (0, -10), size=34, palette=palette))
+    """A potted cactus holding its arms out for a hug: a rounded trunk and two bent arms joined into one
+    shape, ribs down it, a flower of five petals around a small ring on top, and a pot with a rim."""
+    trunk = svg.rect(-SIZE * 0.19, -SIZE * 0.38, SIZE * 0.38, SIZE * 0.68, rx=SIZE * 0.19)
+    thick = SIZE * 0.13
+    reach = svg.rect(0, 0, SIZE * 0.26, thick, rx=thick / 2)
+    reach.place(trunk.bbox.center + (SIZE * 0.08, SIZE * 0.08), at="center_left")
+    raised = svg.rect(0, 0, thick, SIZE * 0.3, rx=thick / 2).place(reach.bbox.bottom_right, at="bottom_right")
+    arm = reach | raised
+    body = trunk.union(arm, arm.copy().flip_x(about=trunk.bbox.center))
+    ribs = svg.group(*(svg.line(*trunk.bbox.top_left + (trunk.bbox.width * share, trunk.bbox.height * 0.52),
+                                *trunk.bbox.top_left + (trunk.bbox.width * share, trunk.bbox.height * 0.94),
+                                stroke=palette["cactus_dark"], stroke_width=LINE * 0.8, stroke_linecap="round")
+                       for share in (0.3, 0.7)))
+    ring = svg.circle(*trunk.bbox.top_center + (0, SIZE * 0.01), SIZE * 0.05)
+    flower = svg.group(*(svg.circle(*ring.at(index / 5 + 0.05), SIZE * 0.055, fill=palette["flower"])
+                         for index in range(5)), svg.circle(*ring.center, SIZE * 0.03, fill=palette["star"]))
+    pot = svg.polygon([(-SIZE * 0.26, 0), (SIZE * 0.26, 0), (SIZE * 0.2, SIZE * 0.24), (-SIZE * 0.2, SIZE * 0.24)])
+    pot = svg.path(svg.ops.round_corners(pot, SIZE * 0.04, where=(2, 3)))
+    pot.place(trunk.bbox.bottom_center - (0, SIZE * 0.06), at="top_center")
+    rim = svg.rect(0, 0, SIZE * 0.6, SIZE * 0.1, rx=SIZE * 0.04).place(pot.bbox.top_center, at="center")
+    return svg.group(_lit(body, palette["cactus"], palette["cactus_dark"]), ribs, flower,
+                     _lit(pot, palette["pot"], palette["pot_shade"]), _lit(rim, palette["pot"], palette["pot_shade"]),
+                     face(trunk.bbox.center - (0, SIZE * 0.1), size=SIZE * 0.34, palette=palette))
 
 
 CAST: dict[str, Callable[[Palette], svg.Group]] = {
@@ -122,3 +190,26 @@ def character(name: str, palette: Palette) -> svg.Group:
     """The character *name* drawn in *palette*, centered on the origin."""
     drawn = CAST[name](palette)
     return drawn.place(ORIGIN, at="center")
+
+
+def _lit(shape: svg.Element, fill: svg.Color, shade: svg.Color, *, outline: svg.Color | None = None) -> svg.Group:
+    """*shape* filled with *fill*, lit from :data:`LIGHT`: the part of it a copy moved toward the light leaves
+    uncovered is its shade, and a thin band just inside the edge that faces the light, what one copy moved
+    away from the light keeps of another moved further, is its shine, kept to the corner nearest the light. With *outline*, a line of that color
+    goes around it."""
+    shadow = shape - shape.copy().translate(*LIGHT * DEPTH)
+    near, far = (shape.copy().translate(*LIGHT * -DEPTH * share) for share in (0.5, 0.9))
+    box = shape.bbox
+    corner = svg.ellipse(*box.top_left, box.width * 0.7, box.height * 0.7)
+    shine = (near - far) & shape & corner
+    parts: list[svg.Element] = [svg.path(shape, fill=fill), svg.path(shadow, fill=shade),
+                                svg.path(shine, fill="white", fill_opacity=0.45)]
+    if outline is not None:
+        parts.append(svg.path(shape, fill="none", stroke=outline, stroke_width=3, stroke_linejoin="round"))
+    return svg.group(*parts)
+
+
+def _stripe(head: svg.Ellipse, t: float, length: float, width: float) -> svg.Ellipse:
+    """A slim oval *length* long across the edge of *head* at *t* of the way around it, pointing inward."""
+    frame = head.frame_at(t)
+    return svg.ellipse(*frame.point, width, length).rotate(frame.angle, about=frame.point)
