@@ -27,11 +27,11 @@ def coast(shore: float) -> svg.Path:
     """
     width, height = SCREEN
     if shore >= 1:
-        return svg.rect(0, 0, width, height).as_role("map.land")
+        return svg.rect(0, 0, width, height).as_role("radar.land")
     shore = to_screen(0, shore)[1]
     points = [(width * step / 12, shore + 16 * math.sin(step * 1.3) + 6 * math.sin(step * 2.9 + 1)) for step in range(13)]
     land = svg.polygon([(0, 0), (width, 0), *reversed(points)])
-    return land.smooth(keep=[0, 1, 2, len(points) + 1]).as_role("map.land")
+    return land.smooth(keep=[0, 1, 2, len(points) + 1]).as_role("radar.land")
 
 
 def cell(x: float, z: float, radius: float, strength: float) -> svg.Group:
@@ -72,15 +72,15 @@ def radar(info: dict[str, str], towns: list[dict[str, str]], roads: list[dict[st
     """
     width, height = SCREEN
     where = {row["town"]: to_screen(float(row["x"]), float(row["z"])) for row in towns}
-    lines = [svg.line(*where[road["start"]], *where[road["end"]]).as_role("map.road") for road in roads]
+    lines = [svg.line(*where[road["start"]], *where[road["end"]]).as_role("radar.road") for road in roads]
     cells = [cell(float(row["x"]), float(row["z"]), float(row["radius"]), float(row["strength"])) for row in storms]
     weather = svg.Group(*cells, opacity=0.78)
     weather.filter = svg.filters.blur(5)
     labels = []
     for name, (x, y) in where.items():
-        labels.append(svg.circle(x, y, 4.5).as_role("map.town"))
-        tag = svg.Overlay(svg.text(name, font_size=11, font_weight="bold").as_role("map.label"), padding=(3, 7),
-                          corner_radius=7, fill="map.tag")
+        labels.append(svg.circle(x, y, 4.5).as_role("radar.town"))
+        tag = svg.Overlay(svg.text(name, font_size=11, font_weight="bold").as_role("radar.label"), padding=(3, 7),
+                          corner_radius=7, fill="radar.tag")
         left = min(max(x - tag.bbox.width / 2, MARGIN), width - MARGIN - tag.bbox.width)
         tag.translate(left, y - tag.bbox.height - 8)
         labels.append(tag)
@@ -91,7 +91,7 @@ def radar(info: dict[str, str], towns: list[dict[str, str]], roads: list[dict[st
     panel = timeline(width - 40)
     panel.translate(20, height - 170)
     top = svg.rect(0, 0, width, 48).as_role("glass")
-    content = svg.Group(svg.rect(0, 0, width, height).as_role("map.sea"), coast(float(info["shore"])), *lines, weather, *labels,
+    content = svg.Group(svg.rect(0, 0, width, height).as_role("radar.sea"), coast(float(info["shore"])), *lines, weather, *labels,
                         top, search, panel)
     return content, cells
 

@@ -34,12 +34,12 @@
 .role-icon-cloud-dark { color:#9fb2cc;fill:#9fb2cc }
 .role-icon-rain { color:#7fd0ff;stroke:#7fd0ff;stroke-linecap:round }
 .role-icon-bolt { color:#ffd54a;fill:#ffd54a }
-.role-map-land { fill:#dfe8d4 }
-.role-map-sea { fill:#9cc8e8 }
-.role-map-road { stroke:#ffffff;stroke-width:3px;stroke-linecap:round }
-.role-map-town { fill:#14213d;stroke:#ffffff;stroke-width:2px }
-.role-map-label { fill:#14213d }
-.role-map-tag { fill:#ffffff;fill-opacity:0.9 }
+.role-radar-land { fill:#dfe8d4 }
+.role-radar-sea { fill:#9cc8e8 }
+.role-radar-road { stroke:#ffffff;stroke-width:3px;stroke-linecap:round }
+.role-radar-town { fill:#14213d;stroke:#ffffff;stroke-width:2px }
+.role-radar-label { fill:#14213d }
+.role-radar-tag { fill:#ffffff;fill-opacity:0.9 }
 .role-radar-light { fill:#5fd38a }
 .role-radar-moderate { fill:#f2d640 }
 .role-radar-heavy { fill:#ef6a3a }
@@ -279,7 +279,7 @@
     </filter>
   </defs>
   <rect x="0" y="0" width="1340" height="1469.7996" class="role-background"/>
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[40,56]},&quot;width&quot;:1340,&quot;gap&quot;:40,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d862ba27bb6e1d11">
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[40,56]},&quot;width&quot;:1340,&quot;gap&quot;:40,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="cdec2d44daa551d8">
     <g transform="translate(56 40)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:1228,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a55c3c42407cb1b4">
       <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:4}" svgwriter:hash="537a5fa7b1c7ec8d">
         <a xlink:href="https://example.org" target="_top" transform="translate(-2.7227 25.168)">
@@ -290,7 +290,7 @@
       <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
       <text style="font-size:16px" class="role-caption" transform="translate(1076.0938 35.8423)">Today  ·  7 days  ·  Radar</text>
     </g>
-    <g transform="translate(32 138.4346)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:44}" svgwriter:hash="48554dcfb4db33b8">
+    <g transform="translate(32 138.4346)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:44}" svgwriter:hash="53a954276af0239f">
       <g svgwriter:color-scheme="dark" transform="translate(4 0.5)" class="role-scope theme-weather-app-dark" svgwriter:component="mockups.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[3,1,0]},&quot;size&quot;:{&quot;$tuple&quot;:[360,760]}}" svgwriter:hash="8678905ba4501a8c">
         <g>
           <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
@@ -777,7 +777,7 @@
           <rect x="129.2" y="760" width="129.6" height="5" rx="2.5" class="role-mockup-status theme-weather-app-dark"/>
         </g>
       </g>
-      <g svgwriter:color-scheme="dark" transform="translate(884 0.5)" class="role-scope theme-weather-app-dark" svgwriter:component="mockups.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[3,1,0]},&quot;size&quot;:{&quot;$tuple&quot;:[360,760]}}" svgwriter:hash="ce864fd942856641">
+      <g svgwriter:color-scheme="dark" transform="translate(884 0.5)" class="role-scope theme-weather-app-dark" svgwriter:component="mockups.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[3,1,0]},&quot;size&quot;:{&quot;$tuple&quot;:[360,760]}}" svgwriter:hash="1654d934e8d9b412">
         <g>
           <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
           <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
@@ -792,15 +792,15 @@
             <g svgwriter:color-scheme="light">
               <rect x="0" y="0" width="360" height="760" fill="url(#linearGradient1)"/>
               <g>
-                <rect x="0" y="0" width="360" height="760" class="role-map-sea"/>
-                <rect x="0" y="0" width="360" height="760" class="role-map-land"/>
-                <line x1="172.08" y1="370.88" x2="100.8" y2="302.48" class="role-map-road"/>
-                <line x1="172.08" y1="370.88" x2="199.008" y2="494" class="role-map-road"/>
-                <line x1="172.08" y1="370.88" x2="259.2" y2="324.368" class="role-map-road"/>
-                <line x1="100.8" y1="302.48" x2="172.08" y2="152" class="role-map-road"/>
-                <line x1="100.8" y1="302.48" x2="294.048" y2="206.72" class="role-map-road"/>
-                <line x1="172.08" y1="370.88" x2="53.28" y2="480.32" class="role-map-road"/>
-                <line x1="259.2" y1="324.368" x2="294.048" y2="206.72" class="role-map-road"/>
+                <rect x="0" y="0" width="360" height="760" class="role-radar-sea"/>
+                <rect x="0" y="0" width="360" height="760" class="role-radar-land"/>
+                <line x1="172.08" y1="370.88" x2="100.8" y2="302.48" class="role-radar-road"/>
+                <line x1="172.08" y1="370.88" x2="199.008" y2="494" class="role-radar-road"/>
+                <line x1="172.08" y1="370.88" x2="259.2" y2="324.368" class="role-radar-road"/>
+                <line x1="100.8" y1="302.48" x2="172.08" y2="152" class="role-radar-road"/>
+                <line x1="100.8" y1="302.48" x2="294.048" y2="206.72" class="role-radar-road"/>
+                <line x1="172.08" y1="370.88" x2="53.28" y2="480.32" class="role-radar-road"/>
+                <line x1="259.2" y1="324.368" x2="294.048" y2="206.72" class="role-radar-road"/>
                 <g opacity="0.78" filter="url(#filter1)">
                   <g>
                     <animateTransform attributeName="transform" values="0 0;4.65874 3;9 5.19615;12.7279 6;15.5885 5.19615;17.3867 3;18 0;17.3867 -3;15.5885 -5.19615;12.7279 -6;9 -5.19615;4.65874 -3;-4.65874 3;-9 5.19615;-12.7279 6;-15.5885 5.19615;-17.3867 3;-18 0;-17.3867 -3;-15.5885 -5.19615;-12.7279 -6;-9 -5.19615;-4.65874 -3;0 0" keyTimes="0;0.0416667;0.0833333;0.125;0.166667;0.208333;0.25;0.291667;0.333333;0.375;0.416667;0.458333;0.541667;0.583333;0.625;0.666667;0.708333;0.75;0.791667;0.833333;0.875;0.916667;0.958333;1" additive="sum" begin="0s" dur="2s" fill="freeze" type="translate" repeatCount="indefinite"/>
@@ -861,40 +861,40 @@
                     <animateTransform data-scrub-stop="8" attributeName="transform" values="-24.6683 5.9797" additive="replace" begin="radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" end="radar_knob_stops.mousedown" type="translate"/>
                   </g>
                 </g>
-                <circle cx="172.08" cy="370.88" r="4.5" class="role-map-town"/>
-                <g transform="translate(139.707 344.5909)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="9026b61fdd459ff4">
-                  <rect x="0" y="0" width="64.7461" height="18.2891" rx="7" class="role-map-tag"/>
-                  <text style="font-size:11px;font-weight:bold" class="role-map-label" transform="translate(7 12.958)">Lawrence</text>
+                <circle cx="172.08" cy="370.88" r="4.5" class="role-radar-town"/>
+                <g transform="translate(139.707 344.5909)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;radar.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="0f4c6b23e734f34e">
+                  <rect x="0" y="0" width="64.7461" height="18.2891" rx="7" class="role-radar-tag"/>
+                  <text style="font-size:11px;font-weight:bold" class="role-radar-label" transform="translate(7 12.958)">Lawrence</text>
                 </g>
-                <circle cx="100.8" cy="302.48" r="4.5" class="role-map-town"/>
-                <g transform="translate(71.1904 276.1909)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="a061e9b9d504d874">
-                  <rect x="0" y="0" width="59.2192" height="18.2891" rx="7" class="role-map-tag"/>
-                  <text style="font-size:11px;font-weight:bold" class="role-map-label" transform="translate(7 12.958)">Methuen</text>
+                <circle cx="100.8" cy="302.48" r="4.5" class="role-radar-town"/>
+                <g transform="translate(71.1904 276.1909)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;radar.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="de0e0ec1e2b3e93a">
+                  <rect x="0" y="0" width="59.2192" height="18.2891" rx="7" class="role-radar-tag"/>
+                  <text style="font-size:11px;font-weight:bold" class="role-radar-label" transform="translate(7 12.958)">Methuen</text>
                 </g>
-                <circle cx="199.008" cy="494" r="4.5" class="role-map-town"/>
-                <g transform="translate(169.6992 467.7109)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="c3e0655ce4c29aa7">
-                  <rect x="0" y="0" width="58.6177" height="18.2891" rx="7" class="role-map-tag"/>
-                  <text style="font-size:11px;font-weight:bold" class="role-map-label" transform="translate(7 12.958)">Andover</text>
+                <circle cx="199.008" cy="494" r="4.5" class="role-radar-town"/>
+                <g transform="translate(169.6992 467.7109)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;radar.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="88c756276b6d37ac">
+                  <rect x="0" y="0" width="58.6177" height="18.2891" rx="7" class="role-radar-tag"/>
+                  <text style="font-size:11px;font-weight:bold" class="role-radar-label" transform="translate(7 12.958)">Andover</text>
                 </g>
-                <circle cx="259.2" cy="324.368" r="4.5" class="role-map-town"/>
-                <g transform="translate(213.9041 298.0789)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="e0cf2fd80e7b06b6">
-                  <rect x="0" y="0" width="90.5918" height="18.2891" rx="7" class="role-map-tag"/>
-                  <text style="font-size:11px;font-weight:bold" class="role-map-label" transform="translate(7 12.958)">North Andover</text>
+                <circle cx="259.2" cy="324.368" r="4.5" class="role-radar-town"/>
+                <g transform="translate(213.9041 298.0789)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;radar.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="5b7945fbd795d006">
+                  <rect x="0" y="0" width="90.5918" height="18.2891" rx="7" class="role-radar-tag"/>
+                  <text style="font-size:11px;font-weight:bold" class="role-radar-label" transform="translate(7 12.958)">North Andover</text>
                 </g>
-                <circle cx="294.048" cy="206.72" r="4.5" class="role-map-town"/>
-                <g transform="translate(263.8153 180.4309)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="7b8512084dd3ae8d">
-                  <rect x="0" y="0" width="60.4653" height="18.2891" rx="7" class="role-map-tag"/>
-                  <text style="font-size:11px;font-weight:bold" class="role-map-label" transform="translate(7 12.958)">Haverhill</text>
+                <circle cx="294.048" cy="206.72" r="4.5" class="role-radar-town"/>
+                <g transform="translate(263.8153 180.4309)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;radar.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="0d55204ccf126860">
+                  <rect x="0" y="0" width="60.4653" height="18.2891" rx="7" class="role-radar-tag"/>
+                  <text style="font-size:11px;font-weight:bold" class="role-radar-label" transform="translate(7 12.958)">Haverhill</text>
                 </g>
-                <circle cx="53.28" cy="480.32" r="4.5" class="role-map-town"/>
-                <g transform="translate(29.1677 454.0309)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="bab6956cda248baa">
-                  <rect x="0" y="0" width="48.2246" height="18.2891" rx="7" class="role-map-tag"/>
-                  <text style="font-size:11px;font-weight:bold" class="role-map-label" transform="translate(7 12.958)">Lowell</text>
+                <circle cx="53.28" cy="480.32" r="4.5" class="role-radar-town"/>
+                <g transform="translate(29.1677 454.0309)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;radar.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="65687ca7cf69ff37">
+                  <rect x="0" y="0" width="48.2246" height="18.2891" rx="7" class="role-radar-tag"/>
+                  <text style="font-size:11px;font-weight:bold" class="role-radar-label" transform="translate(7 12.958)">Lowell</text>
                 </g>
-                <circle cx="172.08" cy="152" r="4.5" class="role-map-town"/>
-                <g transform="translate(139.4035 125.7109)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="8718fe999a16a599">
-                  <rect x="0" y="0" width="65.353" height="18.2891" rx="7" class="role-map-tag"/>
-                  <text style="font-size:11px;font-weight:bold" class="role-map-label" transform="translate(7 12.958)">Salem NH</text>
+                <circle cx="172.08" cy="152" r="4.5" class="role-radar-town"/>
+                <g transform="translate(139.4035 125.7109)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;radar.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="0ae2204147ab95bb">
+                  <rect x="0" y="0" width="65.353" height="18.2891" rx="7" class="role-radar-tag"/>
+                  <text style="font-size:11px;font-weight:bold" class="role-radar-label" transform="translate(7 12.958)">Salem NH</text>
                 </g>
                 <rect x="0" y="0" width="360" height="48" class="role-glass"/>
                 <g transform="translate(20 60)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:{&quot;$tuple&quot;:[14,18]},&quot;width&quot;:320,&quot;fill&quot;:&quot;glass&quot;,&quot;corner_radius&quot;:20,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="894d7c0bf7ee4779">
