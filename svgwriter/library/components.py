@@ -266,25 +266,45 @@ def categories() -> builtins.list[str]:
     return sorted({COMPONENTS.category_of(name) or _UNSORTED for name in _all()})
 
 
-def swatches() -> Document:
-    """A sheet of every component drawn from its preview, one section per category.
+def swatches(category: str | None = None, *, tag: str | None = None) -> Document:
+    """A sheet of every component drawn from its preview, one section per category; or those of one category or tag.
+
+    Parameters
+    ----------
+    category : str, optional
+        Only the components that declared this category, as :func:`list` takes it. Defaults to None, all of them.
+    tag : str, optional
+        Only the components that declared this tag. Defaults to None, any.
 
     Returns
     -------
     Document
         The sheet; a notebook shows it.
 
+    Raises
+    ------
+    ValueError
+        If no component has the category and tag; the message names the close categories.
+
     Examples
     --------
     >>> import svgwriter as svg
     >>> svg.components.swatches().width > 0
     True
+    >>> svg.components.swatches("mockups", tag="device").width > 0
+    True
     """
+    from .._internal._messages import suggest
     from .._internal._previews import registry_picture
     from ..document import Document
 
     margin, gap = 8.0, 16.0
-    pictures = [registry_picture(COMPONENTS, names=list(name), title=name) for name in categories()]
+    groups = [(name, list(name, tag=tag)) for name in categories() if category is None or name == category]
+    pictures = [registry_picture(COMPONENTS, names=names, title=name) for name, names in groups if names]
+    if not pictures:
+        hint = suggest(category, categories()) if category is not None and tag is None else ""
+        asked = " and ".join(f"{kind} {value!r}" for kind, value in (("category", category), ("tag", tag)) if value)
+        raise ValueError(f"no component has {asked}{hint} (svg.components.categories() lists the categories)")
     boxes = [picture.visual_bbox for picture in pictures]
     width = max(box.width for box in boxes) + 2 * margin
     height = sum(box.height for box in boxes) + gap * (len(boxes) - 1) + 2 * margin

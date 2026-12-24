@@ -232,6 +232,15 @@ class TestBrowsing:
         assert isinstance(COMPONENTS.preview("star"), svg.paths.Star)
         assert isinstance(COMPONENTS.preview("vstack"), svg.VStack)
 
+    def test_swatches_filter_like_list(self) -> None:
+        text = svg.components.swatches("mockups", tag="device").to_string()
+        assert "mockups (3)" in text and "shapes (" not in text
+        assert "layout (" in svg.components.swatches("layout").to_string()
+        with pytest.raises(ValueError, match=r"no component has category 'mockup'; did you mean 'mockups'\?"):
+            svg.components.swatches("mockup")
+        with pytest.raises(ValueError, match="no component has category 'mockups' and tag 'nothing'"):
+            svg.components.swatches("mockups", tag="nothing")
+
 
 @svg.component("test.gauge")
 class Gauge(svg.Group):
