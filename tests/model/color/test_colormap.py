@@ -83,7 +83,7 @@ def test_registered_colormaps_join_the_catalog_and_need_a_name() -> None:
     svg.registry.colormap(Colormap(["#08306b", "#f7fbff"]), name="zz-ice")
     try:
         assert "zz-ice" in svg.colors.colormaps.list()
-        assert svg.batch.colormap("zz-ice", [0]).tolist() == [list(svg.Color.from_string("#08306b").rgb)]
+        assert svg.batch.colormap("zz-ice", [0]).rgb.tolist() == [list(svg.Color.from_string("#08306b").rgb)]
     finally:
         svg.registry.colormap.unregister("zz-ice")
     with pytest.raises(TypeError, match="name"):
@@ -129,7 +129,7 @@ def test_every_built_in_colormap_reads_draws_and_renders(name: str) -> None:
     reopened = svg.Document.from_string(doc.to_string())
     assert reopened.root.defs[0].tag == "linearGradient"
     assert len(reopened.root.defs[0].children) == len(colormap.gradient().children)
-    assert svg.batch.colormap(name, [0, 1, 2]).shape == (3, 3)
+    assert svg.batch.colormap(name, [0, 1, 2]).rgb.shape == (3, 3)
 
 
 @pytest.mark.parametrize("name", FAMILIES["diverging"])
@@ -151,7 +151,7 @@ def test_categorical_colormaps_give_each_category_its_own_color(name: str) -> No
     count = len(colormap.colors) // 2
     codes = np.arange(count)
     colors = svg.batch.colormap(name, codes)
-    assert len({tuple(row) for row in colors.round(4).tolist()}) == count
+    assert len({tuple(row) for row in colors.rgb.round(4).tolist()}) == count
     assert [color.hex for color in colormap.at(codes / (count - 1))] == [color.hex for color in colormap.colors[::2]]
 
 
