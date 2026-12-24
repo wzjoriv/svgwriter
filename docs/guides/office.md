@@ -96,6 +96,29 @@ A file svgwriter wrote comes back as the drawing in place, as tall as the drawin
 rightmost shape (Word records no width for it). Hyperlinks in text and on shapes come back as links,
 and shapes and pictures keep their turn, flips, clip, names and alt text.
 
+## 3D models
+
+An [`svg.Model3D`](3d.md#models-on-the-page) becomes a 3D model in PowerPoint and Word: the reader turns it
+with its handle and resizes it like one inserted there, and it looks as the drawing does until turned. The
+model goes in as a GLB part (the very bytes it was read from when it came from an unchanged GLB file) with
+the drawing as its picture, which programs without 3D models show. A painted background stays a shape behind
+it. `view3d="model"` makes every `scene3d.View3D` a 3D model too; the default, `"picture"`, keeps them as
+shapes.
+
+```python
+from svgwriter import scene3d
+
+doc = svg.Document(480, 270)
+crate = doc.add(svg.Model3D(scene3d.box(material=scene3d.Lambert("tomato")), width=240, height=200))
+doc.text("Turn me", font_size=16).below(crate, gap=6)
+doc.save("crate.pptx")
+back = svg.Document.open("crate.pptx")   # the model comes back as a Model3D, seen the same way
+doc
+```
+
+Reading a deck or document gives each 3D model as a `Model3D` with the camera it is seen through, whether
+svgwriter or PowerPoint and Word wrote it; a model whose file cannot be read comes back as its picture.
+
 ## Excel
 
 `.xlsx` gets the drawing as editable Excel shapes on the first sheet: the same shapes, text boxes,
