@@ -97,8 +97,8 @@ def to_elements(items: Any) -> list[Any]:
     return [to_element(item) for item in flat]
 
 
-def not_drawable(item: object) -> str:
-    """The message for an object nothing can draw: what ``add`` takes, and the two ways to make *item* drawable.
+def not_drawable(item: object, method: str = "add") -> str:
+    """The message for an object nothing can draw: what *method* takes, and the two ways to make *item* drawable.
 
     Examples
     --------
@@ -109,7 +109,7 @@ anything a converter in svg.registry.converter reads; give float an __svgwriter_
 or register a converter for it
     """
     name = type(item).__name__
-    return (f"cannot draw {name} objects: add() takes elements, documents, objects with an __svgwriter__() method and "
+    return (f"cannot draw {name} objects: {method}() takes elements, documents, objects with an __svgwriter__() method and "
             f"anything a converter in svg.registry.converter reads; give {name} an __svgwriter__() method returning "
             "an element, or register a converter for it")
 
@@ -128,7 +128,7 @@ def from_object(item: Any) -> Any:
     else:
         converter = CONVERTERS.reader(item)
         if converter is None:
-            raise TypeError(not_drawable(item).replace("add()", "from_object()"))
+            raise TypeError(not_drawable(item, "from_object"))
         result = converter.read(item)
         if isinstance(result, Document):
             return result
