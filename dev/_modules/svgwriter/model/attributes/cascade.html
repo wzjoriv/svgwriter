@@ -493,6 +493,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Final</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">COMPUTED_MEMO</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">generation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">CSS_DIMENSION_RE</span><span class="p">,</span>
     <span class="n">INLINE_CACHE_SIZE</span><span class="p">,</span>
@@ -594,6 +596,8 @@
 
 
 <span class="n">_NONE</span><span class="p">:</span> <span class="n">Final</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="n">_UNSET</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
+<span class="sd">"""A property not looked up yet in a computed-value memo."""</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_declarations</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">rules</span><span class="p">:</span> <span class="n">RuleSet</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
@@ -736,15 +740,34 @@
 <span class="sd">    '1'</span>
 <span class="sd">    """</span>
     <span class="n">rules</span> <span class="o">=</span> <span class="n">rules_of</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">root</span><span class="p">)</span> <span class="k">if</span> <span class="n">rules</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">rule_set</span><span class="p">(</span><span class="n">rules</span><span class="p">)</span>
+    <span class="n">marker</span> <span class="o">=</span> <span class="n">generation</span><span class="p">()</span>
+    <span class="n">visited</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">found</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="n">_UNSET</span>
     <span class="n">node</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">element</span>
     <span class="k">while</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">memo</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">COMPUTED_MEMO</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">memo</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">memo</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">marker</span> <span class="ow">or</span> <span class="n">memo</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">rules</span><span class="p">:</span>
+            <span class="n">memo</span> <span class="o">=</span> <span class="p">(</span><span class="n">marker</span><span class="p">,</span> <span class="n">rules</span><span class="p">,</span> <span class="p">{})</span>
+            <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">COMPUTED_MEMO</span><span class="p">,</span> <span class="n">memo</span><span class="p">)</span>
+        <span class="n">values</span> <span class="o">=</span> <span class="n">memo</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">_UNSET</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">_UNSET</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">visited</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
         <span class="n">value</span> <span class="o">=</span> <span class="n">specified</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">rules</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">str</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="o">!=</span> <span class="s2">"inherit"</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">value</span>
+            <span class="n">found</span> <span class="o">=</span> <span class="n">value</span>
+            <span class="k">break</span>
         <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">INHERITED</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">default</span>
+            <span class="n">found</span> <span class="o">=</span> <span class="kc">None</span>
+            <span class="k">break</span>
         <span class="n">node</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">parent</span>
-    <span class="k">return</span> <span class="n">default</span></div>
+    <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="n">_UNSET</span><span class="p">:</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">rules</span><span class="o">.</span><span class="n">positional</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">values</span> <span class="ow">in</span> <span class="n">visited</span><span class="p">:</span>
+            <span class="n">values</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">found</span>
+    <span class="k">return</span> <span class="n">default</span> <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">found</span></div>
 
 
 

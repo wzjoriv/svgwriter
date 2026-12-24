@@ -498,7 +498,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span><span class="p">,</span> <span class="n">box_picture</span><span class="p">,</span> <span class="n">path_picture</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._box_points</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoxPoints</span><span class="p">,</span> <span class="n">point_name</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span><span class="p">,</span> <span class="n">Point</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">IMPLIED</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">IMPLIED</span><span class="p">,</span> <span class="n">TEXTS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathGeometry</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.commands</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">PathCommand</span><span class="p">,</span>
@@ -823,6 +823,15 @@
 <span class="sd">        &gt;&gt;&gt; d.svg_value(compact=True)</span>
 <span class="sd">        'M0 .5 1.25-.5 3 3'</span>
 <span class="sd">        """</span>
+        <span class="n">texts</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">TEXTS</span><span class="p">,</span> <span class="p">{})</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">texts</span><span class="o">.</span><span class="n">get</span><span class="p">((</span><span class="n">precision</span><span class="p">,</span> <span class="n">compact</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">text</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">text</span> <span class="o">=</span> <span class="n">texts</span><span class="p">[</span><span class="n">precision</span><span class="p">,</span> <span class="n">compact</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_text</span><span class="p">(</span><span class="n">precision</span><span class="p">,</span> <span class="n">compact</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">text</span>  <span class="c1"># type: ignore[no-any-return]</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_text</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">precision</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">compact</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The ``d`` text :meth:`svg_value` returns, written out; the commands never change, so it is kept."""</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">compact</span><span class="p">:</span>
             <span class="k">return</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">svg_value</span><span class="p">(</span><span class="n">precision</span><span class="p">)</span> <span class="k">for</span> <span class="n">command</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_commands</span><span class="p">)</span>
         <span class="n">out</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
@@ -839,8 +848,7 @@
                 <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
                 <span class="n">needs_separator</span> <span class="o">=</span> <span class="kc">True</span>
             <span class="n">previous</span> <span class="o">=</span> <span class="n">letter</span>
-        <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out</span><span class="p">)</span></div>
-
+        <span class="k">return</span> <span class="s2">""</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">svg_value</span><span class="p">()</span></div>
