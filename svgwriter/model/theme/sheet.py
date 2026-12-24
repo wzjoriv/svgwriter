@@ -9,7 +9,7 @@ from collections.abc import Generator, Sequence
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, cast
 
-from ..._internal._constants import ROLE_CLASS_PREFIX
+from ..._internal._constants import NOTEBOOK_SCOPE_RE, ROLE_CLASS_PREFIX
 from ...errors import ThemeError
 from ..color.color import Color, parse_color
 from ._constants import (
@@ -39,7 +39,8 @@ __all__ = ["STYLE_ID", "applied", "check_color_scheme", "page_lengths", "release
            "unknown_role_message", "used_roles"]
 
 
-def used_roles(theme: Theme, root: Element, scopes: Sequence[Scope] = (), *, strict: bool = True) -> list[str]:
+def used_roles(theme: Theme, root: Element, scopes: Sequence[Scope] = (), *, strict: bool = True,
+               prefix: str = "") -> list[str]:
     """The roles of *theme* that elements under *root* carry, in theme order.
 
     Parameters
@@ -53,6 +54,9 @@ def used_roles(theme: Theme, root: Element, scopes: Sequence[Scope] = (), *, str
         Defaults to none.
     strict : bool, optional
         Raise for a role no theme defines; False leaves it out. Defaults to True.
+    prefix : str, optional
+        A prefix the classes carry before ``role-``, as in a notebook output (``s1a2b3c_role-box``). Defaults to
+        none.
 
     Returns
     -------
@@ -77,6 +81,7 @@ def used_roles(theme: Theme, root: Element, scopes: Sequence[Scope] = (), *, str
     found: set[str] = set()
     for element in root.iter():
         for name in str(element.attributes.get("class", "")).split():
+            name = name.removeprefix(prefix)
             if not name.startswith(ROLE_CLASS_PREFIX):
                 continue
             if name not in by_class:
@@ -437,8 +442,10 @@ def _sheet(theme: Theme, roles: list[str], root: Element, existing: Element | No
 def sheet_theme(root: Element) -> Theme | None:
     """The theme that wrote the theme sheet of a parsed tree, so reopening a file keeps its look.
 
-    A registered theme (or one side of it) that writes exactly that sheet is returned; otherwise the current theme
-    with the sheet's role styles, named ``"document"``.
+    The current theme (:meth:`Theme.current`, either side) when it writes exactly that sheet, else the first
+    registered theme (or one side of it) that does; otherwise the current theme with the sheet's role styles, named
+    ``"document"``. Reopening a file inside the ``with theme:`` block that made it so keeps the theme's sizes too.
+    A notebook output's sheet counts as well, its ids and classes read without the output's prefix.
 
     Parameters
     ----------
@@ -464,15 +471,19 @@ def sheet_theme(root: Element) -> Theme | None:
     from ..attributes.rules import parse_css
     from ..elements.structure import StyleTag
 
-    sheet = next((element for element in root.iter() if isinstance(element, StyleTag)
-                  and element.attributes.get("id") == STYLE_ID), None)
+    sheet, scope = None, ""
+    for element in root.iter():
+        name = str(element.attributes.get("id", "")) if isinstance(element, StyleTag) else ""
+        scoped = NOTEBOOK_SCOPE_RE.match(name)
+        if name == STYLE_ID or scoped is not None and name[scoped.end():] == STYLE_ID:
+            sheet, scope = element, "" if scoped is None else scoped.group()
+            break
     if sheet is None:
         return None
-    css = sheet.css
-    for name in themes.list():
-        family = themes.get(name)
+    css = sheet.css.replace(scope, "") if scope else sheet.css
+    for family in (Theme.current(), *(themes.get(name) for name in themes.list())):
         for theme in (family, family.side("light" if family.is_dark else "dark")):
-            roles = used_roles(theme, root, strict=False)
+            roles = used_roles(theme, root, strict=False, prefix=scope)
             if css in (theme.to_css(roles).to_css(), sheet_css(theme, roles)):
                 return theme
     prefix = "." + ROLE_CLASS_PREFIX

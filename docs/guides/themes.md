@@ -23,9 +23,13 @@ svg.show(doc, dark)
 
 ## Using a theme
 
-- `svg.Document(theme=...)` takes a `Theme` or a registered name; `doc.theme` reads or changes it.
-- `with theme:` makes a theme the default for documents created in the block. It is a context variable,
-  so threads and async tasks each keep their own; outside any block the default is `default`.
+- `svg.Document(theme=...)` takes a `Theme` or a registered name; `doc.theme` reads or changes it. The theme
+  styles everything in the document, sizes and fonts of components and layouts included, just as a `with theme:`
+  block around building and writing it would.
+- `with theme:` makes a theme the default for documents created in the block and for elements outside any
+  document. A block opened inside a document's life sizes what is built in it (see
+  [dimensions](custom-themes.md#dimensions)). It is a context variable, so threads and async tasks each keep
+  their own; outside any block the default is `default`.
 - `color_scheme="dark"` (or `"light"`, `"auto"`) picks a side of the theme; `svg.themes.get("paper").dark` is
   that side as a theme of its own (Noir). See [Light and dark](#light-and-dark).
 - `theme.style(role)` gives a role's resolved `Style`, for elements styled inline instead of by class;

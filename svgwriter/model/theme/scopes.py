@@ -103,9 +103,12 @@ def element_theme(element: Element) -> Theme | None:
 
 
 def set_theme(element: Element, value: Theme | str | None) -> None:
-    """Give *element* its own theme, or None to follow the theme in effect around it."""
+    """Give *element* its own theme, or None to follow the theme in effect around it; its components follow."""
+    from .theme import follow_theme
+
     if value is None:
         element.attributes.pop(SCOPE_THEME_KEY, None)
+        follow_theme(element)
         return
     if isinstance(value, str):
         try:
@@ -116,6 +119,7 @@ def set_theme(element: Element, value: Theme | str | None) -> None:
         raise TypeError(f"theme takes a Theme, a registered theme name or None, got {type(value).__name__}")
     element.attributes[SCOPE_THEME_KEY] = value
     note_scope()
+    follow_theme(element)
 
 
 def set_scheme(element: Element, value: str | None) -> None:
@@ -166,7 +170,8 @@ def drawn_side(element: Element) -> Theme:
             side = str(attributes[SCOPE_SCHEME_KEY])
         node = node.parent
     root = element.root.__dict__
-    document: Theme = root.get(DOCUMENT_THEME_KEY) or Theme.current() if theme is None else theme
+    record = root.get(DOCUMENT_THEME_KEY)
+    document: Theme = (Theme.current() if record is None else record.theme) if theme is None else theme
     return shown_theme(document, side or root.get(DOCUMENT_SCHEME_KEY))[0]
 
 

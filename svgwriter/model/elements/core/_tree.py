@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING, Any, cast, overload
 from ...._internal._constants import DEFINITION_KEY, FOLLOWERS, HOVER_STYLE, LINK_WRAPPER
 from ...._internal._frames import PENDING_SPACE, settle_space
 from ...._internal._generation import _CURRENT
+from ...._internal._theme_frames import THEMED
 from ._categories import ContentModel
 from ._constants import FILTER_INPUTS
 from ._query import id_index, note_ids, write_id
@@ -486,6 +487,10 @@ class TreeEditing(_Host):
         note_ids(root, id_index(root), subtree.iter())
         for element in subtree.iter():
             _localize(element, root)
+        if THEMED[0]:
+            from ...theme.theme import follow_theme
+
+            follow_theme(subtree)
 
     def add_all(self, children: Iterable[C]) -> list[C]:
         """Add every child in *children* at the end and return them as a list.

@@ -75,6 +75,8 @@ from ._markup import split_name
 
 if TYPE_CHECKING:
     import numpy as np
+
+    from ...model.theme.theme import Theme
 else:
     np = lazy_numpy(globals())
 
@@ -273,15 +275,37 @@ def _shape(node: ET.Element, reshaped: frozenset[str] = frozenset()) -> tuple[st
 
 
 def _matches(drawn: ET.Element, saved: ET.Element, reshaped: frozenset[str] = frozenset()) -> bool:
-    """Whether a rebuilt component draws *saved*, corner radii aside, with every number within the tolerance.
+    """Whether a rebuilt component draws *saved*, with every number within the tolerance.
 
     Rounding both sides to fixed decimals would split two values that straddle a rounding boundary (one saved
     at four decimals, the redraw at full precision), so numbers are compared by distance instead. Shapes with a
     class in *reshaped* (roles a theme path effect redraws as it writes) are compared by their classes alone:
-    the saved one is the theme's redrawing of the shape the component draws.
+    the saved one is the theme's redrawing of the shape the component draws. The corner radii of role elements
+    are compared only where the redraw sets them, since the theme may have written the saved ones.
     """
     (form, numbers), (expected, wanted) = _shape(drawn, reshaped), _shape(saved, reshaped)
-    return form == expected and all(abs(a - b) <= COMPONENT_TOLERANCE for a, b in zip(numbers, wanted, strict=True))
+    return form == expected and all(abs(a - b) <= COMPONENT_TOLERANCE for a, b in zip(numbers, wanted, strict=True)) \
+        and _same_corners(drawn, saved, reshaped, True)
+
+
+def _same_corners(drawn: ET.Element, saved: ET.Element, reshaped: frozenset[str], root: bool) -> bool:
+    """Whether every corner radius *drawn* sets on a role element below the top is the one *saved* has."""
+    classes = _classes(drawn)[0]
+    if reshaped and not root and reshaped.intersection(classes):
+        return True
+    if not root and _has_role(classes):
+        for key in _ROLE_CORNERS:
+            mine = drawn.attrib.get(key)
+            if mine is None:
+                continue
+            theirs = saved.attrib.get(key)
+            try:
+                if theirs is None or abs(float(mine) - float(theirs)) > COMPONENT_TOLERANCE:
+                    return False
+            except ValueError:
+                if mine != theirs:
+                    return False
+    return all(_same_corners(mine, theirs, reshaped, False) for mine, theirs in zip(drawn, saved, strict=False))
 
 
 def fingerprint(text: str) -> str:
@@ -621,10 +645,13 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
     reopen it (``_opens_from_attributes``, Inkscape's stars and arcs) needs none. One that differs only
     because a layout component around it sizes it is kept when that layout checks out with it.
     """
+    from ...model.theme.theme import document_theme, scope_theme
+
     notes: set[str] = set()
     component_ids = {id(node) for node in found}
     saved: dict[int, _Saved] = {}
     marker = generation()
+    opening: list[Theme] = []
 
     def reopened(node: Element) -> Element:
         entry = saved.get(id(node))
@@ -642,6 +669,9 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
         if text is None:
             continue
         params = json.loads(text)
+        if not opening:
+            opening.append(_opening_theme(document_theme(element.root)))
+        target = scope_theme(element) or opening[0]
         try:
             written = _written(element, precision)
             original = canonical(written)
@@ -650,10 +680,11 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
             if cached is not None and cached[0] == key:
                 verified = cached[1]
             else:
-                rebuilt, _ = build(cls, _Decoder(element, reopened).decode(params))
-                _adopt(rebuilt, element)
-                reshaped = element.root.__dict__.get(RESHAPED_KEY) or frozenset()
-                verified = _matches(_drawn(rebuilt, precision, element.parent), written, reshaped)
+                with target:
+                    rebuilt, _ = build(cls, _Decoder(element, reopened).decode(params))
+                    _adopt(rebuilt, element)
+                    reshaped = element.root.__dict__.get(RESHAPED_KEY) or frozenset()
+                    verified = _matches(_drawn(rebuilt, precision, element.parent), written, reshaped)
                 element.__dict__[COMPONENT_SAVED] = (key, verified)
         except Exception as error:  # noqa: BLE001 - a class that cannot rebuild itself is saved plain
             notes.add(f"{_label(cls)} couldn't be rebuilt from its arguments ({type(error).__name__}: {error}); "
@@ -679,6 +710,21 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
                                  if id(parent) in saved):
             kept[key] = entry.data
     return kept
+
+
+def _opening_theme(theme: Theme | None) -> Theme:
+    """The theme opening a file written in *theme* here finds from its sheet: the theme in effect or the first
+    registered theme with the same palette, fonts and roles (*theme* itself when it is one), else the theme in effect."""
+    from ...model.theme.theme import THEMES, Theme
+
+    current = Theme.current()
+    if theme is not None:
+        look = (theme.palette, theme.fonts.to_dict(), theme.roles)
+        for family in (current, *(THEMES.get(name) for name in THEMES.list())):
+            for side in (family, family.side("light" if family.is_dark else "dark")):
+                if side is theme or (side.palette, side.fonts.to_dict(), side.roles) == look:
+                    return side
+    return current
 
 
 def _edited_note(label: str, core: str) -> str:
@@ -903,7 +949,8 @@ def restore(root: Element, found: list[tuple[Element, ET.Element]], prefixes: se
             plain: bool = False) -> Element:
     """Rebuild the components of a parsed tree (or, with *plain*, only drop their data); returns the root.
 
-    *found* lists each element carrying svgwriter data with its source node, in document order. Inner objects
+    *found* lists each element carrying svgwriter data with its source node, in document order. Objects are
+    rebuilt in the theme of the file's sheet, which the root then carries as its theme. Inner objects
     are rebuilt first, and an object another one links to (a callout's target) before the one linking to it.
     One that draws differently only because a layout component around it sizes it stays rebuilt while that
     layout is rebuilt and checks out with it; otherwise it goes back to plain SVG.
@@ -912,7 +959,10 @@ def restore(root: Element, found: list[tuple[Element, ET.Element]], prefixes: se
     component_ids = {id(element) for element, _ in found}
     pending: dict[int, list[tuple[Element, Element, str]]] = {}
     references = _References(root)
+    from ...model.theme.theme import Theme, document_theme, scope_theme, set_document_theme
+
     reshaped: frozenset[str] | None = None
+    sheet: Theme | None = None
     for element, node in (reversed(found) if plain else _rebuild_order(root, found)):
         _strip(element, prefixes)
         if plain:
@@ -920,9 +970,11 @@ def restore(root: Element, found: list[tuple[Element, ET.Element]], prefixes: se
         if reshaped is None:
             from ...model.theme.sheet import reshaped_classes, sheet_theme
 
-            reshaped = reshaped_classes(sheet_theme(root))
+            sheet = sheet_theme(root)
+            reshaped = reshaped_classes(sheet)
         version, data = _read(node)
-        outcome = _rebuild(element, node, version, data, reshaped)
+        with scope_theme(element) or sheet or Theme.current():
+            outcome = _rebuild(element, node, version, data, reshaped)
         inner = pending.pop(id(element), [])
         outer = next((id(parent) for parent in _parents(element) if id(parent) in component_ids), None)
         if outcome.rebuilt is not None and outcome.verified:
@@ -939,6 +991,8 @@ def restore(root: Element, found: list[tuple[Element, ET.Element]], prefixes: se
             notes[note] += 1
         if outcome.note is not None:
             notes[outcome.note] += 1
+    if sheet is not None and document_theme(root) is None:
+        set_document_theme(root, sheet, chosen=False)
     warn_notes(notes)
     return root
 

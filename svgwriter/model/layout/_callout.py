@@ -15,7 +15,7 @@ from ..._internal._tree import link_id, linked
 from ..elements import Path, Rect
 from ..elements.core import Element
 from ..pathdata.data import BBox
-from ..theme.theme import Theme
+from ..theme.theme import theme_for
 from ._constants import CALLOUT_TAIL, CALLOUT_TAIL_OFFSET, POINTS
 from ._corners import is_per_corner, is_per_side
 from ._layout_box import single_length, style_box
@@ -134,7 +134,7 @@ class Callout(Overlay):
     @property  # type: ignore[override]
     def _padding(self) -> PaddingLike:
         given = self._padding_given
-        return Theme.current().dimensions["callout.padding"] if given is None else given
+        return theme_for(self).dimensions["callout.padding"] if given is None else given
 
     @_padding.setter
     def _padding(self, value: PaddingLike | None) -> None:
@@ -320,7 +320,7 @@ class Callout(Overlay):
         hit = outline_hit(target, self, (bx, by), (cx, cy))
         ex, ey = box_exit(box, bx - cx, by - cy) if hit is None else hit
         reach = math.hypot(bx - ex, by - ey)
-        gap = float(Theme.current().dimensions["callout.target_gap"])
+        gap = float(theme_for(self).dimensions["callout.target_gap"])
         if reach > gap:
             ex, ey = ex + (bx - ex) * gap / reach, ey + (by - ey) * gap / reach
         return name, (ex, ey)
@@ -418,7 +418,7 @@ class Callout(Overlay):
         tip = (fx * width + resolve(offset[0], scale), fy * height + resolve(offset[1], scale))
         corner_radius = single_length(self._box_options.get("corner_radius"))
         outline = callout(0.0, 0.0, max(width, 1e-6), max(height, 1e-6), tail=tip, shape=self._shape,
-                          corner_radius=Theme.current().dimensions["callout.radius"] if corner_radius is None
+                          corner_radius=theme_for(self).dimensions["callout.radius"] if corner_radius is None
                           else resolve(corner_radius, scale))
         d = outline.attributes.get("d")
         if rect.attributes.get("d") != d:

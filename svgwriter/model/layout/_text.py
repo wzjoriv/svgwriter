@@ -12,7 +12,7 @@ from ..._internal._typography._fonts import font_size, font_weight, resolve_font
 from ..._internal._typography._variations import run_axes
 from ..elements import BaselinePoints, Text, TSpan
 from ..elements.core import Element
-from ..theme.theme import Theme
+from ..theme.theme import theme_for
 from ..transform.matrix import Point
 from ._constants import CENTER, ELLIPSIS, END, TEXT_ALIGN, TEXT_ALIGNS, TOLERANCE
 from ._layout import Layout
@@ -253,7 +253,7 @@ class TextBlock(Layout, BaselinePoints):
         1.2
         """
         if self._line_height is None:
-            return float(Theme.current().dimensions["text.line_height"])
+            return float(theme_for(self).dimensions["text.line_height"])
         return self._line_height
 
     @line_height.setter

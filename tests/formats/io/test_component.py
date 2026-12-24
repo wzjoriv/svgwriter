@@ -21,6 +21,7 @@ from svgwriter._internal import _component as registry
 from svgwriter._internal._component import COMPONENTS
 from svgwriter._internal._constants import COMPONENT_NS
 from svgwriter.formats.io import _component
+from svgwriter.model.theme.sheet import reshaped_classes
 
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -722,3 +723,30 @@ def test_a_layout_on_an_elevated_role_reopens_without_its_shadow_as_an_edit(layo
         (again,) = [node for node in svg.Document.from_string(text).root if node.tag == "g"]
     assert type(again) is type(made) and "parts" not in again.to_params()
     assert "filter" not in again.parts.box.style
+
+
+@pytest.mark.parametrize("name", [
+    pytest.param(name, marks=pytest.mark.xfail(strict=True, reason="a theme path effect redraws the bars, so their "
+                                               "corners cannot be compared")) if reshaped_classes(svg.themes.get(name))
+    else name for name in svg.themes.list()])
+def test_a_redraw_with_other_corner_radii_opens_plain(name: str) -> None:
+    doc = svg.Document(theme=name)
+    doc += svg.charts.Bar({"a": 3, "b": 5}, width=160, height=90)
+    text = doc.to_string()
+    square = svg.themes.get(name).replace(name=f"{name}-square", dimensions={"chart.bar.radius": 0})
+    with square, pytest.warns(svg.errors.ComponentWarning, match="draws differently"):
+        again = svg.Document.from_string(text)
+    assert not any(isinstance(item, svg.charts.Bar) for item in again.root.iter())
+    assert again.to_string(plain=True) == doc.to_string(plain=True)
+
+
+@pytest.mark.parametrize("name", svg.themes.list())
+def test_a_file_reopened_in_the_theme_that_made_it_keeps_its_components(name: str) -> None:
+    roomy = svg.themes.get(name).replace(name=f"{name}-roomy", dimensions={"code.padding": 30})
+    with roomy:
+        doc = svg.Document()
+        doc += svg.CodeBlock("x = 1")
+        text = doc.to_string()
+        again = svg.Document.from_string(text)
+        assert again.theme is roomy and isinstance(again[-1], svg.CodeBlock)
+        assert again.to_string() == text

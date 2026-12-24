@@ -190,11 +190,20 @@ roomy = svg.themes.get("default").replace(name="roomy", dimensions={"radius": 14
                                                                     "chart": {"bar": {"radius": 4}}})
 print(roomy.dimension("code.radius"), roomy.dimensions["code.padding"])
 print(roomy.explain("dimensions.code.radius"))
-with roomy:
-    snippet = svg.Document(240, 60)
-    snippet += svg.CodeBlock("print('rounder')")
+snippet = svg.Document(theme=roomy)
+rounder = snippet.add(svg.CodeBlock("print('rounder')"))
+with svg.themes.get("default"):
+    snippet.add(svg.CodeBlock("print('as before')")).below(rounder, gap=8, align="left")
 snippet
 ```
+
+The sizes come from the theme in effect for each element, so a document's theme sizes everything in it:
+`svg.Document(theme=roomy)` draws exactly what a `with roomy:` block around building and writing it would. What is
+closer wins over the document's theme: a `with theme:` block opened after the document took its theme, for what is
+built inside it, and an element's own [`theme`](themes.md#part-of-a-drawing-in-another-theme) for its subtree.
+Outside any document it is the innermost `with theme:` block, else `default`. A component made before it joins a
+document is drawn again in the document's theme as it is added, and again when `doc.theme` changes or it moves to
+another document; one whose drawing you edited by hand keeps it.
 
 ```toml
 [dimensions]
@@ -425,7 +434,7 @@ also resolves references against the document theme.
 The `[motion]` table sets what `element.animate` presets use when the caller gives no `duration` or `ease`: `duration`
 (seconds, default 1), `easing` (`linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out`, `step-start`,
 `step-end`; default `linear`) and `stagger`, the step of `animate.stagger(...)` (seconds, default 0.2). The theme
-is the element's document theme, else a `with theme:` block's; values a preset is given win.
+is the one in effect for the element, as for [dimensions](#dimensions); values a preset is given win.
 
 ```python
 import svgwriter as svg
