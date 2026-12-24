@@ -22,6 +22,10 @@ __all__ = [
     "SCRUB_STOP",
     "SCRUB_TRACK",
     "ACTIVATE",
+    "AIM_GROUP_TAGS",
+    "AIM_OUTLINE_TAGS",
+    "AIM_RINGS",
+    "AIM_TOLERANCE",
     "SHOUT_SPIKES",
     "CALLOUT_SHAPE",
     "NEON_BLUR",
@@ -98,7 +102,9 @@ __all__ = [
     "COMPONENT_PREFIX",
     "COMPONENT_VERSION",
     "CONNECTION_END",
+    "CONNECTION_END_POINT",
     "CONNECTION_START",
+    "CONNECTION_START_POINT",
     "CONNECTOR_ATTRIBUTES",
     "CONNECTOR_CURVATURE",
     "CONNECTOR_CURVED",
@@ -153,6 +159,7 @@ __all__ = [
     "FOLLOW_KEY",
     "FOLLOW_LEAF_TAGS",
     "FOLLOW_LOST",
+    "FOLLOW_PARSED",
     "FOLLOW_PASS",
     "FONT_CACHE",
     "FONT_SIZE_KEYWORDS",
@@ -461,7 +468,6 @@ CONNECTOR_TYPE: Final = "inkscape:connector-type"
 CONNECTION_START: Final = "inkscape:connection-start"
 CONNECTION_END: Final = "inkscape:connection-end"
 CONNECTOR_CURVATURE: Final = "inkscape:connector-curvature"
-CONNECTOR_ATTRIBUTES: Final = (CONNECTOR_TYPE, CONNECTOR_CURVATURE, CONNECTION_START, CONNECTION_END)
 CONNECTOR_KINDS: Final = {"straight": "polyline", "elbow": "orthogonal", "curved": "polyline"}
 """Each connector kind's Inkscape `connector-type`; a curved one is a polyline with a nonzero curvature."""
 CONNECTOR_CURVED: Final = 1
@@ -476,6 +482,16 @@ FOLLOW_PASS: Final = "_follow_pass_seen"
 FOLLOW_LEAF_TAGS: Final = frozenset({"rect", "circle", "ellipse", "line", "polyline", "polygon", "path", "image"})
 """Elements whose box follows from their own attributes and their ancestors', so a follower tells they moved
 without measuring them."""
+FOLLOW_PARSED: Final = "_follow_parsed"
+"""The instance field marking a follower read from a file, drawn as the file has it until a source moves."""
+AIM_OUTLINE_TAGS: Final = frozenset({"rect", "circle", "ellipse", "line", "polyline", "polygon", "path"})
+"""Elements a callout tail or connector end meets on their outline; others (text, images) on their turned box."""
+AIM_GROUP_TAGS: Final = frozenset({"g", "a", "svg", "switch"})
+"""Containers aimed at through the outlines of what they draw."""
+AIM_RINGS: Final = "_aim_rings"
+"""The instance field holding a shape's own outline as polylines, with the geometry it was traced from."""
+AIM_TOLERANCE: Final = 0.01
+"""How far a curve may stray from the lines it is cut into when aiming at an outline, in user units."""
 KNOWN_NAMESPACES: Final = {
     "xlink": XLINK_NS,
     "inkscape": INKSCAPE_NS,
@@ -1092,6 +1108,12 @@ COMPONENT_NS_BASE: Final = "https://wzjoriv.github.io/svgwriter/ns/"
 COMPONENT_VERSION: Final = 2
 """The component data format this svgwriter writes; the namespace URI ends with it."""
 COMPONENT_NS: Final = f"{COMPONENT_NS_BASE}{COMPONENT_VERSION}"
+CONNECTION_START_POINT: Final = f"{{{COMPONENT_NS}}}connector-start"
+"""The point name of the start's box a connector leaves from (``start=``), saved so a reopened connector keeps it."""
+CONNECTION_END_POINT: Final = f"{{{COMPONENT_NS}}}connector-end"
+"""The point name of the end's box a connector meets (``end=``)."""
+CONNECTOR_ATTRIBUTES: Final = (CONNECTOR_TYPE, CONNECTOR_CURVATURE, CONNECTION_START, CONNECTION_END,
+                               CONNECTION_START_POINT, CONNECTION_END_POINT)
 COMPONENT_PREFIX: Final = "svgwriter"
 COMPONENT_ATTRIBUTES: Final = ("component", "bases", "params", "hash")
 """The attributes a component carries, in writing order: its name, its component ancestors, its parameters, a
@@ -1102,8 +1124,9 @@ LAYER_OPERATIONS: Final = ("cut", "draw")
 """What a cutting machine does with a layer's lines (``svg.Layer(operation=)``): cut along them or draw them with a pen."""
 OPERATION_KEY: Final = f"{{{COMPONENT_NS}}}operation"
 """The attribute holding a layer's operation."""
-KEPT_ATTRIBUTES: Final = (*SCOPE_ATTRIBUTES, "operation")
-"""The svgwriter attributes kept in files on any element, never component data: the theme scope's and a layer's operation."""
+KEPT_ATTRIBUTES: Final = (*SCOPE_ATTRIBUTES, "operation", "connector-start", "connector-end")
+"""The svgwriter attributes kept in files on any element, never component data: the theme scope's, a layer's
+operation and the box points a connector's ends attach at."""
 SCOPE_ROLE: Final = "scope"
 """The role a theme scope's element takes while it is written: the scope's ink (``fill`` and ``color``) for the
 unstyled content inside it."""
