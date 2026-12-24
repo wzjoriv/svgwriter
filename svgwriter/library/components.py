@@ -33,6 +33,7 @@ if TYPE_CHECKING:
     import svgwriter.library.charts
     import svgwriter.library.code
     import svgwriter.library.components
+    import svgwriter.library.geo
     import svgwriter.library.mockups
     import svgwriter.library.paths
     import svgwriter.library.scene3d.view
@@ -80,6 +81,18 @@ if TYPE_CHECKING:
 
         pptx_text: Any
         PptxText: Any
+
+        def __getattr__(self, name: str) -> Any: ...
+
+    class _GeoComponents:
+        """The built-in components under ``geo.``."""
+
+        legend: type[svgwriter.library.geo.Legend]
+        Legend: type[svgwriter.library.geo.Legend]
+        north_arrow: type[svgwriter.library.geo.NorthArrow]
+        NorthArrow: type[svgwriter.library.geo.NorthArrow]
+        scale_bar: type[svgwriter.library.geo.ScaleBar]
+        ScaleBar: type[svgwriter.library.geo.ScaleBar]
 
         def __getattr__(self, name: str) -> Any: ...
 
@@ -202,6 +215,7 @@ if TYPE_CHECKING:
     Wave: type[svgwriter.library.paths.Wave]
     charts: _ChartsComponents
     formats: _FormatsComponents
+    geo: _GeoComponents
     mockups: _MockupsComponents
     scene3d: _Scene3DComponents
     ui: _UiComponents

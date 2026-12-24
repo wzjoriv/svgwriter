@@ -65,6 +65,10 @@ and `svgwriter theme check FILE` reports every problem of a theme file.
 | `code.line_height` | number | `1.5` |  | > 0 | `library/code` | Distance between baselines, in font sizes |
 | `code.padding` | length | `{dimensions.padding}` | `12` | >= 0 | `library/code` | Space around the code inside a block's background |
 | `code.radius` | length | `={dimensions.radius} - 2` | `6` | >= 0 | `library/code` | Corner radius of a block's background |
+| `map.margin` | length | `10` |  | >= 0 | `library/geo` | Space between the map's edge and its scale bar, north arrow, legend and credit |
+| `map.marker` | length | `4.5` |  | >= 0 | `library/geo` | Radius of a map marker's dot |
+| `map.road_casing` | length | `0.6` |  | >= 0 | `library/geo` | Width of the darker edge drawn on each side of a road |
+| `map.width` | length | `480` |  | >= 0 | `library/geo` | Width of a map given neither a width nor a height |
 | `callout.padding` | length | `8` |  | >= 0 | `model/layout` | Space between a callout's outline and its content |
 | `callout.radius` | length | `{dimensions.radius}` | `8` | >= 0 | `model/layout` | Corner radius of a callout's box |
 | `callout.target_gap` | length | `4` |  | >= 0 | `model/layout` | Space between a callout's tail tip and the element it points at |

@@ -36,6 +36,7 @@ SKIPPED = {
     "BaselinePoints": "a mixin giving Text and TextBlock their baseline points; nothing to draw on its own",
     "Quantity": "a product or ratio of units (area, speed) has no shape; its text repr is the value",
     "Format": "a file format description; nothing to draw",
+    "Projection": "a map's CRS, extent and page size as numbers; the map it belongs to previews it",
     "LiveTab": "the browser tab show() updates; it displays drawings rather than being one",
     "BrowserBackend": "the explore panel in a browser tab; nothing to draw",
     "VideoBackend": "a video encoder and decoder protocol; nothing to draw",
