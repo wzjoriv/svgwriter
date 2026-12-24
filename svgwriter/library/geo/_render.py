@@ -25,6 +25,7 @@ from ._osm import road_width
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element
+    from ...model.theme.theme import Theme
 
 __all__ = ["Stroke", "feature_element", "path_data", "ranked", "road_elements", "road_role", "stroke_of"]
 
@@ -76,16 +77,15 @@ def feature_element(feature: Feature, roles: Callable[[str], str]) -> Element | 
     return element
 
 
-def road_elements(strokes: list[Stroke], units_per_meter: float, casing: float) -> list[Element]:
+def road_elements(strokes: list[Stroke], units_per_meter: float, theme: Theme) -> list[Element]:
     """Roads as few paths: per class and width, a casing path under a core path, each class over the smaller.
 
     A road is as wide as its real width (*units_per_meter* page units per meter), never thinner than its role's
-    theme width; paths and tracks get no casing.
+    width in *theme*; the casing adds the theme's ``map.road_casing`` on each side, and paths and tracks get none.
     """
     from ...model.elements.shapes import Path
-    from ...model.theme.theme import Theme
 
-    theme = Theme.current()
+    casing = theme.dimension("map.road_casing")
     order = list(ROAD_ROLES.values())
     groups: dict[tuple[str, float], list[np.ndarray]] = {}
     for points, role, meters in strokes:
