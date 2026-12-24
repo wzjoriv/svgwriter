@@ -131,10 +131,7 @@ def app_sticker(name: str) -> Callable[[svg.Document], svg.Document]:
     def page(doc: svg.Document) -> svg.Document:
         square = svg.Document(512, 512)
         square.theme = doc.theme
-        drawing = square.add(stickers()[name].drawing(shadow=False))
-        box = drawing.bbox
-        drawing.scale(480 / max(box.width, box.height), about=box.center)
-        drawing.align(square, "center")
+        square.add(stickers()[name].drawing(shadow=False)).fit(svg.BBox(16, 16, 480, 480))
         return square
     return page
 

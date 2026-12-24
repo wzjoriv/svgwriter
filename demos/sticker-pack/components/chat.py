@@ -14,7 +14,7 @@ STATUS = 52
 SIDE = 14
 """Margin at the sides of the thread."""
 STICKER = 104
-"""How wide a sticker shows in the thread."""
+"""The square a sticker fits in the thread."""
 EMOJI = 34
 """Font size of a message of emoji alone, shown large and with no bubble, as chat apps show them."""
 
@@ -36,7 +36,7 @@ def _message(row: Mapping[str, str], stickers: Mapping[str, Sticker], width: flo
     time = row["time"] or None
     if row["kind"] == "sticker":
         drawing = stickers[row["content"]].drawing()
-        drawing.scale(STICKER / drawing.bbox.width)
+        drawing.fit((STICKER, STICKER))
         return svg.ui.ChatBubble(drawing, side=row["side"], variant="ghost", time=time, width=width)
     if row["kind"] == "emoji":
         return svg.ui.ChatBubble(row["content"], side=row["side"], variant="ghost", time=time, width=width,
