@@ -14,6 +14,7 @@ doc.add(chart).translate(10, 10)
 doc.save("orders.svg")
 
 chart.data = {"Q1": 14, "Q2": 11, "Q3": 16, "Q4": 19}   # drawn again with the new numbers
+doc
 ```
 
 ## The kinds
@@ -23,15 +24,25 @@ chart.data = {"Q1": 14, "Q2": 11, "Q3": 16, "Q4": 19}   # drawn again with the n
 | `Bar(data, direction="vertical", stacked=False)` | bars on a zero baseline; several series side by side or stacked |
 | `Line(data, x=None, markers=False, curve="linear")` | one line per series, over categories or numeric `x`; NaN breaks a line; `curve="smooth"` curves it through the points |
 | `Area(data, stacked=False, curve="linear")` | lines with the space under them filled |
-| `Scatter(x, y, size=None, color=None)` | dots, sized and colored by values if you like |
-| `Histogram(data, bins=10, density=False)` | counts in equal bins (or your own edges) |
-| `Pie(data, hole=0)`, `Donut(data, caption=None)` | slices clockwise from the top, named around the outside |
+| `Scatter(x, y, size=None, color=None)` | dots, sized and colored by values if you like; `name=` names the series for a legend |
+| `Histogram(data, bins=10, density=False)` | counts in equal bins (or your own edges); `density=True` scales the bars to a density |
+| `Pie(data, hole=0)`, `Donut(data, caption=None)` | slices clockwise from `start=` degrees (the top), named around the outside unless `names=False`; a donut's hole is the theme's `chart.donut.hole` (0.6) unless `hole=` sets it |
 | `Plot(*layers, right=None)` | several of the charts above, plus `Rule`, `Band` and `Note`, on shared axes |
 
 Every chart takes `width=` and `height=` (360 by 220 by default) for the whole picture, labels included.
 Charts with axes take `x_label=`, `y_label=`, `ticks=` (about how many value ticks), `value_scale="log"` and
 `format=` (a format spec such as `",.0f"` or a template such as `"{:.0%}"`); `values=True` writes the value
-on each bar, point or slice.
+on each bar, point or slice. A scatter's axes are both value axes, so it takes `x_scale=`, `y_scale=`,
+`x_format=` and `y_format=` instead. `direction="horizontal"` lays a bar chart on its side, which suits long
+category names:
+
+```python
+import svgwriter as svg
+
+langs = svg.charts.Bar({"Python": 51, "JavaScript": 62, "TypeScript": 38, "Rust": 13}, direction="horizontal",
+                       values=True, height=160)
+langs
+```
 
 ```python
 import numpy as np
@@ -52,6 +63,7 @@ charts = [
 board = svg.Grid(*charts, columns=3, gap=16)
 doc = svg.Document(1130, 490)
 doc.add(board).translate(10, 10)
+doc
 ```
 
 ## Data
@@ -78,6 +90,7 @@ if importlib.util.find_spec("pandas"):
     sales = pd.DataFrame({"north": [4, 7, 5], "south": [6, 3, 8]}, index=["Q1", "Q2", "Q3"])
     chart = svg.charts.Bar(sales)
     print(chart.labels, chart.series_names())   # ['Q1', 'Q2', 'Q3'] ['north', 'south']
+    chart.show()
 ```
 
 ## Axes and ticks
@@ -89,7 +102,10 @@ slant, and the plot makes room for them; labels too close to read, level or slan
 n-th category. `label_every=` sets the step yourself (`label_every=3` labels every third hour), on `Bar`,
 `Line`, `Area`, a category `Scatter`, a `Plot` and `svg.charts.Axis`.
 
-`svg.charts.Axis` draws an axis on its own, for diagrams of your own:
+`svg.charts.Axis` draws an axis on its own, for diagrams of your own. It takes a `(low, high)` domain or a
+list of category labels, a `size`, a `side` (`"bottom"`, `"left"`, `"top"` or `"right"`), `grid=` (the length
+of grid lines across the plot), `baseline=False` to leave out the axis line and `nice=False` to keep the ends
+exactly at the domain:
 
 ```python
 import svgwriter as svg
@@ -97,6 +113,7 @@ import svgwriter as svg
 axis = svg.charts.Axis((0, 87), size=240, label="Count")
 print([label.text_content for label in axis.find_all("text")][:3])   # ['0', '20', '40']
 log = svg.charts.Axis((1, 5000), scale="log", side="left", size=160)
+svg.show(axis, log)
 ```
 
 ## Several kinds on one plot
@@ -121,6 +138,7 @@ plot = svg.charts.Plot(
 )
 doc = svg.Document(400, 270)
 doc.add(svg.VStack(plot, plot.legend(direction="horizontal"), gap=6)).translate(10, 10)
+doc
 ```
 
 A layer's own size is not used. Its axis titles and formats are, unless the plot sets `x_label=`,
@@ -149,6 +167,7 @@ rate = svg.charts.Line({"conversion": [0.021, 0.024, 0.022, 0.03, 0.028, 0.033]}
                        markers=True)
 plot = svg.charts.Plot(orders, rate, right=rate, y_label="Orders", right_label="Conversion",
                        right_format="{:.1%}")
+plot
 ```
 
 `right_range=` fixes its range as `y_range=` does on the left.
@@ -169,6 +188,7 @@ plot = svg.charts.Plot(
     svg.charts.Rule(y=75, label="target"),
     svg.charts.Note("campaign", x="Apr", y=81, offset=(-50, -10)),
 )
+plot
 ```
 
 `offset=` places a note's text relative to its point, in drawing units (above it by default);
@@ -195,6 +215,7 @@ days = [dt.date(2026, 1, 5) + dt.timedelta(weeks=week) for week in range(20)]
 price = 20 + np.cumsum(np.random.default_rng(1).normal(0.3, 1, 20))
 plot = svg.charts.Plot(svg.charts.Line({"price": price}, x=days),
                        svg.charts.Rule(x=dt.date(2026, 3, 2), label="launch"), y_label="USD")
+plot
 ```
 
 Log axes work in every chart with axes (`value_scale=`, `x_scale=`, `y_scale=`) and in a plot.
@@ -218,6 +239,7 @@ panels = svg.charts.share(*(
 ))
 doc = svg.Document(600, 180)
 doc.add(svg.Grid(*panels, columns=3, gap=10)).translate(10, 10)
+doc
 ```
 
 ## Legends, titles and layouts
@@ -234,16 +256,21 @@ board = svg.VStack(svg.charts.Title("Visits", subtitle="Web and app, 2026"),
                    svg.HStack(line, line.legend(), gap=12, align="center"), gap=10)
 doc = svg.Document(500, 300)
 doc.add(board).translate(16, 16)
+doc
 ```
 
-`legend(direction="horizontal")` puts the entries in a row; a pie's legend names its slices.
+`legend(direction="horizontal")` puts the entries in a row; a pie's legend names its slices. A line chart's
+legend shows lines and a scatter's dots; `svg.charts.Legend(names, swatch="square")` builds one by hand, with
+`"square"`, `"line"` or `"dot"` swatches (one for all, or one per entry). `Title(..., width=, text_align=)`
+lines the title up across a width: `"start"`, `"middle"` or `"end"`.
 
 ### Color bars
 
 `svg.charts.ColorBar` is the key of a [colormap](colors.md#colormaps): a bar of its colors with tick
 labels at the values they stand for, for a heat map, a scatter colored by values or a map. It takes a colormap, a
 registered colormap's name (`"viridis"`) or a list of colors, and `domain=` for the values at its ends (the colormap's
-own stops by default); `direction="vertical"` stands it up with the labels to its right. A scatter colored by
+own stops by default); `direction="vertical"` stands it up with the labels to its right, `size=` is its
+length, `thickness=` its width (10) and `ticks=` about how many labels it shows. A scatter colored by
 values gives its own bar with `chart.colorbar()`:
 
 ```python
@@ -259,6 +286,7 @@ board = svg.VStack(svg.HStack(scatter, scatter.colorbar(direction="vertical", si
                    svg.charts.ColorBar(heat, size=260, label="Temperature (°C)"), gap=16)
 doc = svg.Document(480, 340)
 doc.add(board).translate(16, 16)
+doc
 ```
 
 ## Editing a chart
@@ -274,6 +302,7 @@ chart.parts.y_axis.opacity = 0.4        # a quieter axis
 chart.parts.series.translate(0, -2)
 chart.data = [6, 3, 8]                  # redrawn; both edits stay
 chart.parts.reset()                     # back as drawn
+chart
 ```
 
 Other changes (`del chart[0]`, adding a child, editing a child by position) are undone by the next redraw
@@ -282,6 +311,7 @@ and save the chart as plain SVG. To edit freely, take a plain copy, which no lon
 ```python
 flat = chart.plain()
 del flat[0]                             # gone for good: flat is ordinary elements
+flat
 ```
 
 ## Colors, themes and highlight
@@ -306,10 +336,10 @@ the accent color and grays the rest; `colors=` sets your own series colors inste
 ```python
 import svgwriter as svg
 
-doc = svg.Document(380, 240)
-doc.rect(0, 0, 380, 240).as_role("background")
+doc = svg.Document(380, 240, background=True)
 doc.add(svg.charts.Bar({"Q1": 12, "Q2": 18, "Q3": 9}, highlight="Q2", values=True)).translate(10, 10)
 doc.theme = svg.themes.get("default").dark      # the same chart, dark
+doc
 ```
 
 ## Many points
@@ -324,9 +354,27 @@ import svgwriter as svg
 rng = np.random.default_rng(0)
 x, y = rng.normal(size=(2, 10_000))
 chart = svg.charts.Scatter(x, y, color=np.hypot(x, y), colormap="plasma")
+chart
 ```
 
 ## Exporting
 
 Charts are plain shapes and text, so they export like any drawing: `doc.save("chart.png")`,
 `"chart.pdf"`, `"chart.pptx"` and every other [format](export.md), with the theme's colors applied.
+
+## When a chart complains
+
+Charts check their data and options when they are made:
+
+| Message | Fix |
+| --- | --- |
+| `ValueError: Bar has 2 values per series but 1 labels` | one label per category |
+| `ValueError: Bar series must have the same length, got a: 2, b: 1` | pad short series with NaN, which leaves a gap |
+| `ValueError: Scatter has 2 x values but 1 y values` | as many `x` as `y` |
+| `ValueError: Pie values must be zero or above` | a pie shows shares; use a `Bar` for signed values |
+| `ValueError: Bar highlight 'zz' is not one of '1', '2'` | a category or series by name or index |
+| `ValueError: curve is one of 'linear', 'smooth', not 'spline'` | the message lists the choices (`direction`, `swatch` and the rest work the same way) |
+| `ValueError: Plot layers mix category and numeric x values; give every layer the same kind` | give every layer category labels, or numbers as `x` |
+| `TypeError: Plot layers are charts with axes or annotations, got Pie` | show a pie beside a plot, in a [layout](layout.md) |
+
+The [charts reference](../reference/charts.md) lists every chart and its parameters.

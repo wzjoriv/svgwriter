@@ -47,7 +47,7 @@ def box():
 
 
 def test_built_in_converters_in_reading_order():
-    assert CONVERTERS.list() == ["graph", "numpy", "matplotlib", "pil", "skia", "shapely", "ipython"]
+    assert CONVERTERS.list() == ["map", "graph", "numpy", "matplotlib", "pil", "skia", "shapely", "ipython"]
     assert CONVERTERS.writers() == ["numpy", "matplotlib", "pil", "skia", "shapely"]
     assert CONVERTERS.drawers() == ["matplotlib", "skia"]
     assert CONVERTERS.kind == "converter" and CONVERTERS.group == "svgwriter.converter"
@@ -186,7 +186,7 @@ def test_documents_elements_and_protocol_objects_in_from_object():
             return svg.circle(0, 0, 2)
 
     assert svg.Document.from_object(Dot()).root.view_box == svg.ViewBox(-2, -2, 4, 4)
-    with pytest.raises(TypeError, match="no converter reads object; svg.registry.converter adds one"):
+    with pytest.raises(TypeError, match=r"cannot draw object objects: from_object\(\) takes elements.*register a converter"):
         svg.Document.from_object(object())
 
 
@@ -279,7 +279,7 @@ def test_built_ins_stay_built_in_when_converters_are_imported_first():
         "from svgwriter._internal._presets import CONVERTERS\n"
         "import svgwriter as svg\n"
         "assert not CONVERTERS.user, list(CONVERTERS.user)\n"
-        "assert svg.registry.converter.list() == ['graph', 'numpy', 'matplotlib', 'pil', 'skia', 'shapely', 'ipython']\n"
+        "assert svg.registry.converter.list() == ['map', 'graph', 'numpy', 'matplotlib', 'pil', 'skia', 'shapely', 'ipython']\n"
         "class Shape:\n"
         "    __geo_interface__ = {'type': 'Point', 'coordinates': (1, 2)}\n"
         "    def _repr_svg_(self): return '<svg xmlns=\"http://www.w3.org/2000/svg\"/>'\n"

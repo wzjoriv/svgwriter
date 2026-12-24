@@ -171,7 +171,7 @@ class TestElementsAndTransforms:
     def test_same_attribute_as_smil_switches_from_the_start(self) -> None:
         def build(self: svg.video.Scene, doc: svg.Document) -> None:
             self.box = doc.rect(0, 0, 10, 10)
-            self.box.add(svg.elements.Set(attribute_name="class", to="lit", begin=0.8))
+            self.box.add(svg.Set(attribute_name="class", to="lit", begin=0.8))
 
         scene = scene_of(build, lambda self, t: self.box.set("class", "a" if t < 0.5 else "b"))
         animate = smil(baked_quietly(scene)[0])[0]
@@ -254,6 +254,8 @@ def test_looping_scenes_repeat_forever():
     looped = Spin().bake(fps=4).to_string()
     once = Spin().bake(fps=4, loop=False).to_string()
     assert 'repeatCount="indefinite"' in looped and 'repeatCount="indefinite"' not in once
+    assert svg.video.Scene.loop is False and Spin.loop is True
+    assert "loop : bool" in (svg.video.Scene.__doc__ or "")
 
 
 def test_a_component_redrawn_by_update_bakes_its_parts_in_place() -> None:

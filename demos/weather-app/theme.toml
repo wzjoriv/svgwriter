@@ -108,26 +108,26 @@ stroke-linecap = "round"
 color = "{palette.bolt}"
 fill = "{palette.bolt}"
 
-[roles."map.land"]
+[roles."radar.land"]
 fill = "{palette.land}"
 
-[roles."map.sea"]
+[roles."radar.sea"]
 fill = "{palette.sea}"
 
-[roles."map.road"]
+[roles."radar.road"]
 stroke = "{palette.road}"
 stroke-width = 3
 stroke-linecap = "round"
 
-[roles."map.town"]
+[roles."radar.town"]
 fill = "{palette.foreground}"
 stroke = "#ffffff"
 stroke-width = 2
 
-[roles."map.label"]
+[roles."radar.label"]
 fill = "{palette.foreground}"
 
-[roles."map.tag"]
+[roles."radar.tag"]
 fill = "#ffffff"
 fill-opacity = 0.9
 

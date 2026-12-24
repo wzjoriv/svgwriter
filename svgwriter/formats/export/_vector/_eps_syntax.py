@@ -13,6 +13,7 @@ from ._constants import (
     BOUNDS_RE,
     DOS_EPS_HEADER,
     DOS_EPS_MAGIC,
+    DSC_TITLE_RE,
     ESCAPE_RE,
     HEX_DIGITS_RE,
     HEX_END,
@@ -160,6 +161,21 @@ def _bounding_box(data: bytes) -> tuple[float, float, float, float] | None:
             if urx > llx and ury > lly:
                 return llx, lly, urx, ury
     return None
+
+
+def _title(data: bytes) -> str | None:
+    """The ``%%Title`` DSC comment, a PostScript string in it decoded as UTF-8 (Latin-1 when it is not)."""
+    match = DSC_TITLE_RE.search(data)
+    if match is None:
+        return None
+    value = match.group(1)
+    if value.startswith(b"(") and value.endswith(b")"):
+        value = re.sub(rb"\\([0-7]{1,3}|.)", lambda m: bytes([int(m[1], 8)]) if m[1].isdigit() else m[1],
+                       value[1:-1])
+    try:
+        return value.decode("utf-8")
+    except UnicodeDecodeError:
+        return value.decode("latin-1")
 
 
 def _postscript(data: bytes) -> bytes:

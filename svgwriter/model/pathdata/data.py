@@ -11,8 +11,9 @@ from typing import TYPE_CHECKING, Any, NamedTuple, cast, overload
 from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._numbers import format_number
 from ..._internal._pictured import Pictured, box_picture, path_picture
+from .._box_points import BoxPoints, point_name
 from ..transform.matrix import Matrix, Point
-from ._constants import BOX_POINTS, IMPLIED, TEXTS, point_name
+from ._constants import IMPLIED, TEXTS
 from ._geometry import PathGeometry
 from .commands import (
     PathCommand,
@@ -20,8 +21,9 @@ from .commands import (
 from .parser import parse_path
 
 if TYPE_CHECKING:
-    from ...types import TransformLike
+    from ...types import PointLike, TransformLike
     from ..elements import PathOperand
+    from ..units.angles import Angle
 
 __all__ = ["BBox", "PathData", "point_name"]
 
@@ -34,7 +36,16 @@ def _short_number(text: str) -> str:
     return text
 
 
-class BBox(NamedTuple):
+class _BBoxFields(NamedTuple):
+    """The fields of :class:`BBox`."""
+
+    x: float
+    y: float
+    width: float
+    height: float
+
+
+class BBox(_BBoxFields, BoxPoints):
     """Axis-aligned bounding box.
 
     A named tuple, so it unpacks as ``x, y, width, height``.
@@ -58,10 +69,7 @@ class BBox(NamedTuple):
     (3, 4)
     """
 
-    x: float
-    y: float
-    width: float
-    height: float
+    __slots__ = ()
 
     @classmethod
     def from_points(cls, points: Iterable[Point | tuple[float, float]]) -> BBox:
@@ -88,132 +96,6 @@ class BBox(NamedTuple):
             return cls(0.0, 0.0, 0.0, 0.0)
         xs, ys = zip(*pairs, strict=True)
         return cls(min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys))
-
-    @property
-    def center(self) -> Point:
-        """The center of the box.
-
-        Examples
-        --------
-        >>> from svgwriter.model.pathdata import BBox
-        >>> BBox(0, 0, 4, 2).center
-        Point(x=2.0, y=1.0)
-        """
-        return Point(self.x + self.width / 2.0, self.y + self.height / 2.0)
-
-    @property
-    def left(self) -> float:
-        """Smallest x."""
-        return self.x
-
-    @property
-    def right(self) -> float:
-        """Largest x."""
-        return self.x + self.width
-
-    @property
-    def top(self) -> float:
-        """Smallest y (SVG's y axis points down)."""
-        return self.y
-
-    @property
-    def bottom(self) -> float:
-        """Largest y."""
-        return self.y + self.height
-
-    @property
-    def top_left(self) -> Point:
-        """Corner at ``(left, top)``."""
-        return self.point("top_left")
-
-    @property
-    def top_center(self) -> Point:
-        """Middle of the top edge."""
-        return self.point("top_center")
-
-    @property
-    def top_right(self) -> Point:
-        """Corner at ``(right, top)``."""
-        return self.point("top_right")
-
-    @property
-    def center_left(self) -> Point:
-        """Middle of the left edge."""
-        return self.point("center_left")
-
-    @property
-    def center_right(self) -> Point:
-        """Middle of the right edge."""
-        return self.point("center_right")
-
-    @property
-    def bottom_left(self) -> Point:
-        """Corner at ``(left, bottom)``."""
-        return self.point("bottom_left")
-
-    @property
-    def bottom_center(self) -> Point:
-        """Middle of the bottom edge."""
-        return self.point("bottom_center")
-
-    @property
-    def bottom_right(self) -> Point:
-        """Corner at ``(right, bottom)``."""
-        return self.point("bottom_right")
-
-    @staticmethod
-    def point_names() -> tuple[str, ...]:
-        """The names :meth:`point` accepts.
-
-        Returns
-        -------
-        tuple of str
-            Center, corners, edge middles and edge names.
-
-        Examples
-        --------
-        >>> from svgwriter.model.pathdata import BBox
-        >>> BBox.point_names()[:3]
-        ('center', 'top_left', 'top_center')
-        """
-        return tuple(BOX_POINTS)
-
-    def point(self, name: str) -> Point:
-        """A named point of the box.
-
-        Parameters
-        ----------
-        name : str
-            ``"center"``, a corner (``"top_left"``, ``"top_right"``,
-            ``"bottom_left"``, ``"bottom_right"``), an edge middle
-            (``"top_center"``, ``"center_left"``, ...), or an edge name
-            (``"top"``, ``"left"``, ...) meaning that edge's middle. ``centre`` and ``middle``
-            are read as ``center``.
-
-        Returns
-        -------
-        Point
-            The point in the box's coordinates.
-
-        Raises
-        ------
-        ValueError
-            If the name is unknown.
-
-        Examples
-        --------
-        >>> from svgwriter.model.pathdata import BBox
-        >>> box = BBox(0, 0, 4, 2)
-        >>> box.point("top_right"), box.point("bottom"), box.bottom_left
-        (Point(x=4.0, y=0.0), Point(x=2.0, y=2.0), Point(x=0.0, y=2.0))
-        >>> box.point("centre")
-        Point(x=2.0, y=1.0)
-        """
-        try:
-            fx, fy = BOX_POINTS[point_name(name)]
-        except KeyError:
-            raise ValueError(f"unknown box point {name!r}; choose one of {', '.join(BOX_POINTS)}") from None
-        return Point(self.x + fx * self.width, self.y + fy * self.height)
 
     def __svgwriter__(self) -> Any:
         """The box as a dashed rectangle (``doc.add(box)``, notebook display)."""
@@ -359,6 +241,55 @@ class PathData(PathGeometry, Pictured, Sequence[PathCommand]):
         """
         points = list(self.extremes())
         return BBox.from_points(points) if points else None
+
+    def at_angle(self, degrees: float | Angle | str, *, about: PointLike | None = None) -> Point:
+        """The point of the outline at an angle from its center: where a ray from there leaves it.
+
+        Parameters
+        ----------
+        degrees : float, Angle or str
+            The ray's direction (numbers are degrees): 0 points along +x, 90 along +y (down the page), as
+            :meth:`~svgwriter.model.elements.Transformable.rotate` turns.
+        about : (float, float), optional
+            Where the ray starts. Defaults to None, the center of :attr:`bbox`.
+
+        Returns
+        -------
+        Point
+            The farthest point of the outline along the ray, so a ray that crosses a wavy or hollow outline
+            several times gives the last crossing.
+
+        Raises
+        ------
+        ValueError
+            If the ray misses the outline (an open path, or `about` outside it facing away).
+
+        See Also
+        --------
+        svgwriter.model.elements.PathOperand.at_angle : The same on a drawn shape, exact for circles and
+            ellipses.
+
+        Examples
+        --------
+        >>> from svgwriter.model.pathdata import PathData
+        >>> square = PathData("M0 0 H10 V10 H0 Z")
+        >>> square.at_angle(0), square.at_angle(45), square.at_angle(-90)
+        (Point(x=10.0, y=5.0), Point(x=10.0, y=10.0), Point(x=5.0, y=0.0))
+        >>> square.at_angle(180, about=(2, 2))
+        Point(x=0.0, y=2.0)
+        """
+        from ..units.angles import Angle
+        from ._rays import farthest_hit, ray_direction
+
+        box = self.bbox
+        if box is None:
+            raise ValueError("empty path data has no outline to reach")
+        origin = box.center if about is None else Point(float(about[0]), float(about[1]))
+        turn = Angle.from_string(degrees).degrees
+        hit = farthest_hit(self, origin, ray_direction(turn))
+        if hit is None:
+            raise ValueError(f"a ray at {turn:g} degrees from ({origin.x:g}, {origin.y:g}) misses the outline")
+        return hit
 
     def __svgwriter__(self) -> Any:
         """The outline as a thin unfilled ``<path>`` (``doc.add(data)``, notebook display)."""

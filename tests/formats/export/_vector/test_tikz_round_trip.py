@@ -1,12 +1,14 @@
 """TikZ written by svgwriter reads back with the same geometry, paint and text, and writes back the same text."""
 
+import shutil
+import subprocess
 import warnings
 
 import numpy as np
 import pytest
 
 import svgwriter as svg
-from svgwriter._internal._flat._flatten import flatten, to_cubic
+from svgwriter._internal._flat._flatten import flatten, polylines, to_cubic
 
 SIZE = (120, 80)
 GEOMETRY = 2e-3
@@ -28,14 +30,23 @@ def _ops(item) -> list[tuple[str, tuple[float, ...]]]:
     return [(op, tuple(args)) for op, args in to_cubic(item.data)]
 
 
+def _same_outline(a, b) -> None:
+    """The same outline: the same operations, or (for outlines cut by a clip, whose start can move) the same curve."""
+    ops_a, ops_b = _ops(a), _ops(b)
+    if [op for op, _ in ops_a] == [op for op, _ in ops_b] and all(
+            np.allclose(xs, ys, atol=GEOMETRY) for (_, xs), (_, ys) in zip(ops_a, ops_b, strict=True)):
+        return
+    assert a.source is not None and a.source.get("clip-path") is not None
+    points_a, points_b = (np.array([p for points, _ in polylines(item.data, 0.01) for p in points]) for item in (a, b))
+    apart = np.linalg.norm(points_a[:, None] - points_b[None], axis=-1)
+    assert max(apart.min(axis=0).max(), apart.min(axis=1).max()) < 0.05
+
+
 def _same_items(original: svg.Document, back: svg.Document) -> None:
     before, after = flatten(original).items, flatten(back).items
     assert len(before) == len(after)
     for a, b in zip(before, after, strict=True):
-        ops_a, ops_b = _ops(a), _ops(b)
-        assert [op for op, _ in ops_a] == [op for op, _ in ops_b]
-        for (_, xs), (_, ys) in zip(ops_a, ops_b, strict=True):
-            assert np.allclose(xs, ys, atol=GEOMETRY)
+        _same_outline(a, b)
         assert (a.fill and a.fill.hex) == (b.fill and b.fill.hex)
         assert (a.stroke and a.stroke.hex) == (b.stroke and b.stroke.hex)
         assert a.evenodd == b.evenodd
@@ -191,13 +202,11 @@ def test_view_box_offset_is_kept():
 @pytest.mark.parametrize(("draw", "loss"), [
     (lambda d: d.group(opacity=0.5).add_all([svg.rect(10, 10, 40, 40, fill="red"),
                                              svg.rect(30, 30, 40, 40, fill="blue")]), "group opacity"),
-    (lambda d: d.text("t", x=10, y=40, fill="black", stroke="red"), "text stroke dropped"),
-    (lambda d: d.text("t", x=10, y=40, fill="none", stroke="red"), "outlined text"),
     (lambda d: d.rect(0, 0, 50, 50, fill=svg.LinearGradient(*(svg.Stop(i / 3, c) for i, c in
                                                              enumerate(["red", "gold", "green", "blue"])))),
      "gradient reduced"),
     (lambda d: d.rect(0, 0, 50, 50, fill="red", filter=svg.filters.drop_shadow()), "filter dropped"),
-], ids=["group-opacity", "text-stroke", "outlined-text", "gradient-stops", "filter"])
+], ids=["group-opacity", "gradient-stops", "filter"])
 def test_what_tikz_cannot_hold_is_reported(draw, loss):
     doc = _doc()
     draw(doc)
@@ -273,3 +282,77 @@ def test_tikz_keeps_a_named_font_in_a_comment_and_reads_it_back() -> None:
     texts = [element for element in svg.Document.from_string(source, "tikz").root.iter() if element.tag == "text"]
     assert [(text.get("font-family"), text.get("font-weight")) for text in texts] == [
         ("DejaVu Serif, serif", "bold"), ("monospace", None)]
+
+
+@pytest.mark.parametrize("draw", [
+    lambda d: d.text("t", x=10, y=40, font_size=30, fill="black", stroke="red"),
+    lambda d: d.text("t", x=10, y=40, font_size=30, fill="none", stroke="red"),
+    lambda d: d.text("under", x=10, y=40, font_size=20, text_decoration="underline"),
+    lambda d: d.text("日本 and Ωμέγα", x=5, y=40, font_size=12),
+], ids=["stroked", "outlined", "underlined", "not-latin"])
+def test_text_latex_cannot_set_is_drawn_as_its_outlines(draw) -> None:
+    doc = _doc()
+    draw(doc)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", svg.errors.ExportLossWarning)
+        source = str(doc.export("tikz"))
+    assert "\\node" not in source and "\\path" in source
+    back = svg.Document.from_string(source, "tikz")
+    back.root.set("width", SIZE[0])
+    back.root.set("height", SIZE[1])
+    original = doc.rasterize(pixels=SIZE, background="white")[..., :3]
+    assert np.abs(original - back.rasterize(pixels=SIZE, background="white")[..., :3]).mean() < 0.005
+
+
+def test_latin_text_with_accents_and_symbols_stays_a_node() -> None:
+    doc = _doc()
+    doc.text("Café – 5 € “ok”", x=5, y=40, font_size=12)
+    (node,) = [line for line in str(doc.export("tikz")).splitlines() if "\\node" in line]
+    assert node.endswith("{Café – 5 € “ok”};")
+
+
+def test_text_keeps_its_place_in_the_paint_order() -> None:
+    doc = _doc()
+    doc.text("under", x=10, y=40, font_size=20)
+    doc.rect(0, 0, *SIZE, fill="white")
+    source = str(doc.export("tikz"))
+    assert source.index("\\node") < source.index("\\path[fill")
+    assert svg.Document.from_string(source, "tikz").rasterize(background="white")[..., :3].min() == 1.0
+
+
+def test_group_and_viewport_clips_become_tikz_clips() -> None:
+    doc = _doc()
+    window = doc.add(svg.Svg(x=10, y=10, width=40, height=40, view_box="0 0 10 10"))
+    window.add(svg.circle(5, 5, 6, fill="red", stroke="black"))
+    group = doc.group(clip_path=svg.ClipPath(svg.circle(90, 40, 20)))
+    group.rect(60, 0, 60, 80, fill="blue")
+    group.text("clipped", x=70, y=45, font_size=14)
+    text, back = _round_trip(doc)
+    assert text.count("\\begin{scope}") == 2 and text.count("\\clip") == 2
+    back.root.set("width", SIZE[0])
+    back.root.set("height", SIZE[1])
+    original = doc.rasterize(pixels=SIZE, background="white")[..., :3]
+    assert np.abs(original - back.rasterize(pixels=SIZE, background="white")[..., :3]).mean() < 0.005
+    _stable(text, back)
+
+
+def test_hand_written_clips_last_to_the_end_of_their_scope() -> None:
+    source = (r"\begin{tikzpicture}\begin{scope}\clip (0,0) rectangle (1,1);\fill[red] (0,0) circle (1);"
+              r"\end{scope}\fill[blue] (3,0) circle (1);\end{tikzpicture}")
+    red, blue = svg.Document.from_string(source, "tikz")
+    assert red.get("clip-path") is not None and blue.get("clip-path") is None
+
+
+@pytest.mark.skipif(shutil.which("pdflatex") is None, reason="no TeX installed")
+def test_standalone_output_compiles(tmp_path) -> None:
+    doc = _doc()
+    for draw in SHAPES:
+        draw(doc)
+    _texts(doc)
+    doc.text("Café – € “ok” 日本", x=5, y=75, font_size=8)
+    doc.group(clip_path=svg.ClipPath(svg.circle(60, 40, 30))).rect(0, 0, *SIZE, fill="gold", opacity=0.3)
+    (tmp_path / "figure.tex").write_text(doc.export("tex"), encoding="utf-8")
+    run = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "figure.tex"], cwd=tmp_path,
+                         capture_output=True, text=True, errors="replace", timeout=300, check=False)
+    assert run.returncode == 0, run.stdout[-2000:]
+    assert "Missing character" not in (tmp_path / "figure.log").read_text(errors="replace")

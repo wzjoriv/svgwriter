@@ -7,6 +7,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import TYPE_CHECKING
 
+from ..._internal._messages import count
 from ..._internal._numbers import format_number
 from ._lengths import Edges, edges, resolve
 
@@ -48,7 +49,7 @@ def corner_radii(value: RadiusLike) -> tuple[LayoutLength, LayoutLength, LayoutL
         return value, value, value, value
     if len(value) != 4:
         raise ValueError("radius is one length or four (top left, top right, bottom right, bottom left), "
-                         f"not {len(value)} values")
+                         f"not {count(len(value), 'value')}")
     for part in value:
         resolve(part)
     return value[0], value[1], value[2], value[3]

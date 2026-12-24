@@ -4,11 +4,10 @@ Checks on resolved role styles: known property names, paints that parse and valu
 
 from __future__ import annotations
 
-import difflib
 import re
 from collections.abc import Iterable
 
-from ..._internal._constants import SUGGESTIONS
+from ..._internal._messages import suggest
 from ...errors import ThemeError
 from ..attributes.names import PRESENTATION_ATTRIBUTES
 from ..color.color import Color
@@ -22,16 +21,10 @@ from ._constants import (
     UNSAFE_VALUE_RE,
 )
 
-__all__ = ["check_property", "check_value", "renamed_role", "role_hint", "suggest"]
+__all__ = ["check_property", "check_value", "renamed_role", "role_hint"]
 
 ROLE_PROPERTIES = PRESENTATION_ATTRIBUTES | ROLE_ATTRIBUTES | EXTRA_ROLE_PROPERTIES
 _FILTER_ITEM_RE = re.compile(r"\s*(?:url\([^()]*\)|([a-z-]+)\([^()]*\))\s*")
-
-
-def suggest(name: str, choices: Iterable[str]) -> str:
-    """``"; did you mean 'x'?"`` for the names in *choices* closest to *name*, or ``""``."""
-    close = difflib.get_close_matches(name, list(choices), n=SUGGESTIONS)
-    return f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
 
 
 def renamed_role(name: str) -> str | None:

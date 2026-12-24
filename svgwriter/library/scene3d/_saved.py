@@ -2,7 +2,8 @@
 A world and its camera as plain data, so a saved :class:`~svgwriter.scene3d.View3D` opens as a live view.
 
 The data is JSON-ready: nodes nest as dicts (kind, name, transform, children), meshes keep their vertices
-and faces as flat lists, or as compressed base64 bytes once they are large, and materials are listed once
+and faces as flat lists, or as compressed base64 bytes once they are large (smooth shading worked out from the
+faces is saved as its crease angle and worked out again on opening), and materials are listed once
 and named by the registry name of their class. A camera inside the world is saved as the path to it.
 """
 
@@ -16,7 +17,7 @@ import numpy as np
 
 from ...model.color import Color
 from ...model.transform.matrix3d import Matrix3D
-from ._constants import SAVED_COMPRESSION_LEVEL, SAVED_INLINE_VALUES
+from ._constants import CREASE_ANGLE, SAVED_COMPRESSION_LEVEL, SAVED_INLINE_VALUES
 
 if TYPE_CHECKING:
     from .camera import Camera
@@ -232,6 +233,10 @@ def node_data(node: Node, materials: list[Material]) -> dict[str, Any]:
             data["face_sizes"] = _array_data(sizes, _index_type(sizes))
         if node.face_colors is not None:  # type: ignore[attr-defined]
             data["face_colors"] = _array_data(node.face_colors, _FLOAT)  # type: ignore[attr-defined]
+        if node._derived:  # type: ignore[attr-defined]
+            data["shading"] = {"crease": node.crease}  # type: ignore[attr-defined]
+        elif node.vertex_normals is not None:  # type: ignore[attr-defined]
+            data["vertex_normals"] = _array_data(node.vertex_normals, _FLOAT)  # type: ignore[attr-defined]
         if node.render_order:  # type: ignore[attr-defined]
             data["render_order"] = node.render_order  # type: ignore[attr-defined]
     if kind in ("perspective", "orthographic"):
@@ -300,9 +305,14 @@ def read_node(data: dict[str, Any], materials: list[Material]) -> Node:
             sizes = _read_array(data["face_sizes"], "<i8")
             faces = [row[:size] for row, size in zip(faces, sizes.tolist(), strict=True)]
         tint = data.get("face_colors")
+        normals = data.get("vertex_normals")
+        smooth = data.get("shading")
         node = cls(vertices, faces, material=materials[int(data["material"])], name=name, visible=visible,
                    face_colors=None if tint is None else _read_array(tint, _FLOAT),
-                   render_order=int(data.get("render_order", 0)))
+                   render_order=int(data.get("render_order", 0)),
+                   vertex_normals=None if normals is None else _read_array(normals, _FLOAT),
+                   shading="smooth" if smooth is not None else None,
+                   crease=float(smooth["crease"]) if smooth is not None else CREASE_ANGLE)
     elif "near" in data:
         lens = {"fov": float(data["fov"])} if "fov" in data else {"height": float(data["height"])}
         node = cls(**lens, near=float(data["near"]), far=float(data["far"]), up=tuple(data["up"]), name=name)

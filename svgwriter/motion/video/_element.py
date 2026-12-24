@@ -110,6 +110,9 @@ class Video(Image):
         Start again at the end; otherwise the last frame holds. Defaults to False.
     muted : bool, optional
         Play without sound; browsers only autoplay muted video. Defaults to True.
+    src : str, optional
+        The address browsers play (:attr:`src`), such as the URL of the published file; the frames still come
+        from `source`. Defaults to None, the footage's own file.
     format : {"png", "jpeg"}, optional
         How the poster is embedded. Defaults to ``"png"``.
     quality : int, optional
@@ -173,6 +176,7 @@ class Video(Image):
         autoplay: bool = True,
         loop: bool = False,
         muted: bool = True,
+        src: str | None = None,
         format: Literal["png", "jpeg"] = "png",
         quality: int = 90,
         preserve_aspect_ratio: PreserveAspectRatio | str | None = None,
@@ -269,7 +273,7 @@ class Video(Image):
 
         Parameters
         ----------
-        source, x, y, width, height, start, time, controls, autoplay, loop, muted, format, quality, preserve_aspect_ratio
+        source, x, y, width, height, start, time, controls, autoplay, loop, muted, src, format, quality, preserve_aspect_ratio
             See the class docstring.
         transform, anchor, fill, fill_opacity, fill_rule, stroke, stroke_width, stroke_opacity, stroke_linecap, stroke_linejoin, stroke_miterlimit, stroke_dasharray, stroke_dashoffset, opacity, display, visibility, color, clip_path, mask, filter, font_family, font_size, font_weight, text_anchor, alignment_baseline, baseline_shift, clip, clip_rule, color_interpolation, color_interpolation_filters, color_profile, color_rendering, cursor, direction, dominant_baseline, enable_background, flood_color, flood_opacity, font, font_size_adjust, font_stretch, font_style, font_variant, font_variation_settings, font_optical_sizing, font_kerning, font_variant_ligatures, paint_order, glyph_orientation_horizontal, glyph_orientation_vertical, image_rendering, kerning, letter_spacing, lighting_color, marker, marker_end, marker_mid, marker_start, overflow, pointer_events, shape_rendering, stop_color, stop_opacity, text_decoration, text_rendering, unicode_bidi, word_spacing, writing_mode, class_, style, theme, color_scheme, href, xlink_title, xlink_show, xlink_actuate, xlink_role, xlink_arcrole, required_features, required_extensions, system_language, external_resources_required, xml_base, xml_lang, xml_space, id, attributes
             The attribute groups of :class:`~svgwriter.model.elements.Transformable`, :class:`~svgwriter.model.elements.PresentationAttributes`, :class:`~svgwriter.model.elements.StyleAttributes`, :class:`~svgwriter.model.elements.XLinkAttributes`, :class:`~svgwriter.model.elements.ConditionalAttributes`, :class:`~svgwriter.model.elements.ExternalResourcesAttribute`, :class:`~svgwriter.model.elements.CoreAttributes`, :class:`~svgwriter.Element`. Defaults to None (unset).
@@ -293,14 +297,11 @@ class Video(Image):
             unicode_bidi, word_spacing, writing_mode, transform, anchor
         )
         # endregion
-        if "src" in kwargs:
-            raise TypeError("Video() takes the footage or its file as source; set video.src = url afterwards for "
-                            "the address browsers play")
         footage = source if isinstance(source, Footage) else Footage(source)
         shown = float(start if time is None else time)
         super().__init__(footage._array_at(shown), x, y, width, height, format=format, quality=quality,
                          preserve_aspect_ratio=preserve_aspect_ratio, **kwargs)
-        self.__dict__.update(_footage=footage, _src=None, _start=float(start), _time=shown, _controls=controls,
+        self.__dict__.update(_footage=footage, _src=src, _start=float(start), _time=shown, _controls=controls,
                              _autoplay=autoplay, _loop=loop, _muted=muted)
 
     @classmethod

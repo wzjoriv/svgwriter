@@ -20,7 +20,7 @@ from collections.abc import Generator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any
 
-from ._constants import FOLLOW_KEY, FOLLOW_LEAF_TAGS, FOLLOW_LOST, FOLLOW_PASS
+from ._constants import FOLLOW_KEY, FOLLOW_LEAF_TAGS, FOLLOW_LOST, FOLLOW_PARSED, FOLLOW_PASS
 from ._errors import FollowCycleError, FollowWarning
 from ._frames import space_matrix, top_space
 from ._generation import attributes_stamp, generation
@@ -28,7 +28,8 @@ from ._generation import attributes_stamp, generation
 if TYPE_CHECKING:
     from ..model.elements.core import Element
 
-__all__ = ["box_exit", "box_in", "follow", "follow_now", "follow_one", "holding", "is_follower", "track", "untrack"]
+__all__ = ["box_exit", "box_in", "follow", "follow_now", "follow_one", "holding", "is_follower", "settle_read", "track",
+           "untrack"]
 
 _LIVE: weakref.WeakValueDictionary[int, Any] = weakref.WeakValueDictionary()
 """Every follower, by ``id``."""
@@ -51,6 +52,7 @@ def track(element: Element) -> None:
     """
     _LIVE[id(element)] = element
     element.__dict__.pop(FOLLOW_KEY, None)
+    element.__dict__.pop(FOLLOW_LOST, None)
     _STATE[0] = None
     _STATE[3] += 1
 
@@ -181,6 +183,36 @@ def follow_now(element: Element) -> None:
     'M10 5 L40 5'
     """
     _update(element, ())
+
+
+def settle_read(root: Element) -> None:
+    """Take the followers read from a file into *root*'s tree as drawn: each draws again once a source moves.
+
+    A file keeps a connector's line as it was saved (or as another program drew it); reopening and saving
+    writes it unchanged, while moving an end afterwards draws it again.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> doc = svg.Document(100, 40)
+    >>> _ = doc.line(doc.rect(0, 0, 20, 20), doc.rect(80, 0, 20, 20))
+    >>> text = doc.to_string().replace('d="M20 10 L80 10"', 'd="M20 10 L50 12 L80 10"')
+    >>> opened = svg.Document.from_string(text)
+    >>> wire = opened.root[-1]
+    >>> str(wire.d)
+    'M20 10 L50 12 L80 10'
+    >>> _ = wire.target.translate(0, 5)
+    >>> str(wire.d)
+    'M20 10.625 L80 14.375'
+    """
+    home = top_space(root)
+    for element in list(_LIVE.values()):
+        if FOLLOW_PARSED not in element.__dict__ or top_space(element) is not home:
+            continue
+        del element.__dict__[FOLLOW_PARSED]
+        sources = element._follow_sources()  # type: ignore[attr-defined]
+        if all(source is not None and top_space(source) is home for source in sources):
+            object.__setattr__(element, FOLLOW_KEY, _key(element, sources))
 
 
 def box_in(element: Element | None, space: Element | None) -> tuple[float, ...] | None:

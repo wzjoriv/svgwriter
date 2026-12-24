@@ -22,6 +22,10 @@ __all__ = [
     "SCRUB_STOP",
     "SCRUB_TRACK",
     "ACTIVATE",
+    "AIM_GROUP_TAGS",
+    "AIM_OUTLINE_TAGS",
+    "AIM_RINGS",
+    "AIM_TOLERANCE",
     "SHOUT_SPIKES",
     "CALLOUT_SHAPE",
     "NEON_BLUR",
@@ -59,6 +63,7 @@ __all__ = [
     "LAZY_PATTERNS",
     "LAZY_SHAPES",
     "MATERIAL_LIBRARY",
+    "MESH_FORMAT_LIBRARY",
     "RENDERER_3D_LIBRARY",
     "OPS_PROVIDERS",
     "SHAPE_3D_LIBRARY",
@@ -98,7 +103,9 @@ __all__ = [
     "COMPONENT_PREFIX",
     "COMPONENT_VERSION",
     "CONNECTION_END",
+    "CONNECTION_END_POINT",
     "CONNECTION_START",
+    "CONNECTION_START_POINT",
     "CONNECTOR_ATTRIBUTES",
     "CONNECTOR_CURVATURE",
     "CONNECTOR_CURVED",
@@ -138,7 +145,9 @@ __all__ = [
     "EMOJI_JOINERS",
     "EMOJI_MODIFIERS",
     "EMOJI_PIXELS_PER_EM",
+    "EMOJI_PRESENTATION",
     "EMOJI_PROBE",
+    "EMOJI_SCRIPT",
     "EMOJI_START",
     "ENGINES",
     "ENTRY_POINT_PREFIX",
@@ -154,6 +163,7 @@ __all__ = [
     "FOLLOW_KEY",
     "FOLLOW_LEAF_TAGS",
     "FOLLOW_LOST",
+    "FOLLOW_PARSED",
     "FOLLOW_PASS",
     "FONT_CACHE",
     "FONT_SIZE_KEYWORDS",
@@ -222,6 +232,7 @@ __all__ = [
     "SCOPE_ROLE",
     "SCOPE_SCHEME_KEY",
     "SCOPE_THEME_KEY",
+    "SHEET_THEME_KEY",
     "VIEWPORT_AXES",
     "TILE_OFFSETS",
     "TILE_COPY_SUFFIX",
@@ -293,7 +304,11 @@ __all__ = [
     "PRESS_DEPTH",
     "PREVIEW_FONT",
     "PRIMITIVE_PREFIX",
-    "PROFILE_CARD_CHARACTERS",
+    "CARD_TEXT",
+    "ELLIPSIS",
+    "SHEET_CARD_KINDS",
+    "SHEET_GAP",
+    "SHEET_LABEL_MIN",
     "PROJECTED_CONTAINERS",
     "PROJECTED_IMAGE_DROPS",
     "PROJECTED_IMAGE_SIDE",
@@ -402,6 +417,8 @@ __all__ = [
     "XML_NS",
     "ZIAMATH_ENVIRONMENTS",
     "ZIAMATH_SIZE",
+    "EQUATION_ROLE",
+    "EQUATION_SIZE",
 ]
 
 DEFAULT_FPS: Final = 30.0
@@ -462,7 +479,6 @@ CONNECTOR_TYPE: Final = "inkscape:connector-type"
 CONNECTION_START: Final = "inkscape:connection-start"
 CONNECTION_END: Final = "inkscape:connection-end"
 CONNECTOR_CURVATURE: Final = "inkscape:connector-curvature"
-CONNECTOR_ATTRIBUTES: Final = (CONNECTOR_TYPE, CONNECTOR_CURVATURE, CONNECTION_START, CONNECTION_END)
 CONNECTOR_KINDS: Final = {"straight": "polyline", "elbow": "orthogonal", "curved": "polyline"}
 """Each connector kind's Inkscape `connector-type`; a curved one is a polyline with a nonzero curvature."""
 CONNECTOR_CURVED: Final = 1
@@ -480,6 +496,16 @@ FOLLOW_PASS: Final = "_follow_pass_seen"
 FOLLOW_LEAF_TAGS: Final = frozenset({"rect", "circle", "ellipse", "line", "polyline", "polygon", "path", "image"})
 """Elements whose box follows from their own attributes and their ancestors', so a follower tells they moved
 without measuring them."""
+FOLLOW_PARSED: Final = "_follow_parsed"
+"""The instance field marking a follower read from a file, drawn as the file has it until a source moves."""
+AIM_OUTLINE_TAGS: Final = frozenset({"rect", "circle", "ellipse", "line", "polyline", "polygon", "path"})
+"""Elements a callout tail or connector end meets on their outline; others (text, images) on their turned box."""
+AIM_GROUP_TAGS: Final = frozenset({"g", "a", "svg", "switch"})
+"""Containers aimed at through the outlines of what they draw."""
+AIM_RINGS: Final = "_aim_rings"
+"""The instance field holding a shape's own outline as polylines, with the geometry it was traced from."""
+AIM_TOLERANCE: Final = 0.01
+"""How far a curve may stray from the lines it is cut into when aiming at an outline, in user units."""
 KNOWN_NAMESPACES: Final = {
     "xlink": XLINK_NS,
     "inkscape": INKSCAPE_NS,
@@ -519,8 +545,8 @@ STROKE: Final = 1.0
 ACCENT: Final = "crimson"
 PREVIEW_FONT: Final = "Helvetica, Arial, 'DejaVu Sans', sans-serif"
 LABEL_SIZE: Final = 10.0
-PROFILE_CARD_CHARACTERS: Final = 18
-"""Characters of a profile description shown on its catalog card."""
+CARD_TEXT: Final = 7.5
+"""Font size of the text on a catalog card (an ICC profile's), drawn at full size on the sheet."""
 HEADING_SIZE: Final = 16.0
 EASE_BOX: Final = 100.0
 EASE_PLOT_SAMPLES: Final = 64
@@ -532,6 +558,13 @@ CHIP: Final = 20.0
 SHEET_CELL: Final = 84.0
 SHEET_SAMPLE: Final = 56.0
 SHEET_COLUMNS: Final = 6
+SHEET_GAP: Final = 4.0
+"""Space kept between neighbouring cells of a catalog sheet, so names and cards never touch."""
+SHEET_LABEL_MIN: Final = 0.85
+"""Smallest share of its size a catalog name shrinks to before it breaks onto two lines or is shortened."""
+SHEET_CARD_KINDS: Final = frozenset({"profile"})
+"""Catalog kinds whose sample is a card of text: drawn at full size across the cell instead of scaled down."""
+ELLIPSIS: Final = "\u2026"
 SHEET_LIMIT: Final = 36
 SHEET_TEXT: Final = "text"
 """Theme role that colors a catalog sheet's heading and names, so the sheet reads on a dark page too."""
@@ -574,6 +607,11 @@ ATTRIBUTE_TABLE = str.maketrans(
 
 NON_CONTENT: Final = frozenset({"defs", "style", "title", "desc", "metadata", "namedview"})
 
+PAGE_BACKGROUND_KEY: Final = "data-svgwriter-background"
+"""The attribute marking a document's :attr:`~svgwriter.Document.background` rect, so it is found again on reopen."""
+PAGE_BACKGROUND_ROLE: Final = "background"
+"""The theme role ``Document(background=True)`` paints the page with."""
+
 BOLD_WEIGHT: Final = 700
 DEFAULT_FAMILY: Final = "sans-serif"
 FONT_CACHE: Final = 64
@@ -588,6 +626,27 @@ EMOJI_END: Final = 0x1FBFF
 EMOJI_JOINERS: Final = frozenset({chr(0x200D), chr(0xFE0F), chr(0x20E3)})
 EMOJI_MODIFIERS: Final = (0x1F3FB, 0x1F3FF)
 EMOJI_PROBE: Final = "\U0001f600"
+EMOJI_PRESENTATION: Final = (
+    (0x231A, 0x231B), (0x23E9, 0x23EC), (0x23F0, 0x23F0), (0x23F3, 0x23F3), (0x25FD, 0x25FE), (0x2614, 0x2615),
+    (0x2648, 0x2653), (0x267F, 0x267F), (0x2693, 0x2693), (0x26A1, 0x26A1), (0x26AA, 0x26AB), (0x26BD, 0x26BE),
+    (0x26C4, 0x26C5), (0x26CE, 0x26CE), (0x26D4, 0x26D4), (0x26EA, 0x26EA), (0x26F2, 0x26F3), (0x26F5, 0x26F5),
+    (0x26FA, 0x26FA), (0x26FD, 0x26FD), (0x2705, 0x2705), (0x270A, 0x270B), (0x2728, 0x2728), (0x274C, 0x274C),
+    (0x274E, 0x274E), (0x2753, 0x2755), (0x2757, 0x2757), (0x2795, 0x2797), (0x27B0, 0x27B0), (0x27BF, 0x27BF),
+    (0x2B1B, 0x2B1C), (0x2B50, 0x2B50), (0x2B55, 0x2B55), (0x1F004, 0x1F004), (0x1F0CF, 0x1F0CF),
+    (0x1F18E, 0x1F18E), (0x1F191, 0x1F19A), (0x1F1E6, 0x1F1FF), (0x1F201, 0x1F201), (0x1F21A, 0x1F21A),
+    (0x1F22F, 0x1F22F), (0x1F232, 0x1F236), (0x1F238, 0x1F23A), (0x1F250, 0x1F251), (0x1F300, 0x1F320),
+    (0x1F32D, 0x1F335), (0x1F337, 0x1F37C), (0x1F37E, 0x1F393), (0x1F3A0, 0x1F3CA), (0x1F3CF, 0x1F3D3),
+    (0x1F3E0, 0x1F3F0), (0x1F3F4, 0x1F3F4), (0x1F3F8, 0x1F43E), (0x1F440, 0x1F440), (0x1F442, 0x1F4FC),
+    (0x1F4FF, 0x1F53D), (0x1F54B, 0x1F54E), (0x1F550, 0x1F567), (0x1F57A, 0x1F57A), (0x1F595, 0x1F596),
+    (0x1F5A4, 0x1F5A4), (0x1F5FB, 0x1F64F), (0x1F680, 0x1F6C5), (0x1F6CC, 0x1F6CC), (0x1F6D0, 0x1F6D2),
+    (0x1F6D5, 0x1F6D7), (0x1F6DC, 0x1F6DF), (0x1F6EB, 0x1F6EC), (0x1F6F4, 0x1F6FC), (0x1F7E0, 0x1F7EB),
+    (0x1F7F0, 0x1F7F0), (0x1F90C, 0x1F93A), (0x1F93C, 0x1F945), (0x1F947, 0x1F9FF), (0x1FA70, 0x1FA7C),
+    (0x1FA80, 0x1FA89), (0x1FA8F, 0x1FAC6), (0x1FACE, 0x1FADC), (0x1FADF, 0x1FAE9), (0x1FAF0, 0x1FAF8),
+)
+"""Code point ranges shown as emoji by default (Unicode 16 ``Emoji_Presentation``): a color emoji font draws
+them even when the text font has a plain glyph, as browsers do."""
+EMOJI_SCRIPT: Final = "und-Zsye"
+"""The BCP 47 tag that asks the system font matching for emoji presentation."""
 EMOJI_PIXELS_PER_EM: Final = 72
 EMOJI_CELL_LEVELS: Final = 16
 COLOR_GLYPH_TABLES: Final = ("COLR", "sbix", "CBDT", "SVG ")
@@ -817,6 +876,10 @@ LATEX_TEMPLATE: Final = (r"\documentclass[preview,border=0pt]{{standalone}}" "\n
                          r"\begin{{document}}" "\n{body}\n" r"\end{{document}}" "\n")
 ZIAMATH_SIZE: Final = 10.0
 TEX_SIZE: Final = 10.0
+EQUATION_SIZE: Final = 10.0
+"""The text size every engine sets an equation at before ``font_size=`` scales it."""
+EQUATION_ROLE: Final = "text"
+"""Theme role of an equation, so unstyled formulas take the theme's text color like text does."""
 LATEX_SOURCE: Final = "data-latex"
 MATH_SIZE: Final = "data-math-size"
 MATHML_SOURCE: Final = "data-mathml"
@@ -901,9 +964,12 @@ SHAPE_3D_LIBRARY: Final = "svgwriter.library.scene3d.mesh.primitives"
 FONT_LIBRARY: Final = "svgwriter.ops.typeface"
 """The module whose ``_bundled_typeface()`` makes the built-in family of ``svg.registry.font``."""
 MATERIAL_LIBRARY: Final = "svgwriter.library.scene3d.materials"
+MESH_FORMAT_LIBRARY: Final = "svgwriter.library.scene3d.formats"
+"""The module that registers the built-in 3D model file formats of ``svg.registry.mesh_format``."""
 RENDERER_3D_LIBRARY: Final = "svgwriter.library.scene3d.renderers"
 """The module that registers the built-in 3D renderers of ``svg.registry.renderer3d``."""
-OPS_PROVIDERS: Final = MappingProxyType({"offset": "svgwriter.ops.offset", "silhouette": "svgwriter.ops.silhouette",
+OPS_PROVIDERS: Final = MappingProxyType({"boolean": "svgwriter.ops.boolean", "offset": "svgwriter.ops.offset",
+                                         "silhouette": "svgwriter.ops.silhouette",
                                          "css_filters": "svgwriter.ops._filters._css_functions"})
 """The ops module behind each element method or render step that a lower layer reaches by name (DESIGN/structure.md rule 5)."""
 """The module that registers the built-in materials of ``svg.registry.material``."""
@@ -955,6 +1021,8 @@ PART_LAYER: Final = "_part_layer"
 """Set on the small ``<text>`` holding one letter, word or line of a staggered text."""
 """Where a text keeps the layer each isolated ``[start, stop)`` range moved onto, so later calls reuse it."""
 HOVER_STYLE: Final = "_hover_style"
+DEFAULT_ROLE: Final = "_default_role"
+"""Set by a shape preset on what it builds: its role's class and the paint it wrote with it, which ``as_role`` replaces."""
 ANIMATION_TAGS: Final = frozenset({"animate", "animateColor", "animateMotion", "animateTransform", "set"})
 """Tags of the SMIL animation elements."""
 """Where an element keeps the properties ``interact.hover`` gave it (SVG names to value text)."""
@@ -1096,6 +1164,12 @@ COMPONENT_NS_BASE: Final = "https://wzjoriv.github.io/svgwriter/ns/"
 COMPONENT_VERSION: Final = 2
 """The component data format this svgwriter writes; the namespace URI ends with it."""
 COMPONENT_NS: Final = f"{COMPONENT_NS_BASE}{COMPONENT_VERSION}"
+CONNECTION_START_POINT: Final = f"{{{COMPONENT_NS}}}connector-start"
+"""The point name of the start's box a connector leaves from (``start=``), saved so a reopened connector keeps it."""
+CONNECTION_END_POINT: Final = f"{{{COMPONENT_NS}}}connector-end"
+"""The point name of the end's box a connector meets (``end=``)."""
+CONNECTOR_ATTRIBUTES: Final = (CONNECTOR_TYPE, CONNECTOR_CURVATURE, CONNECTION_START, CONNECTION_END,
+                               CONNECTION_START_POINT, CONNECTION_END_POINT)
 COMPONENT_PREFIX: Final = "svgwriter"
 COMPONENT_ATTRIBUTES: Final = ("component", "bases", "params", "hash")
 """The attributes a component carries, in writing order: its name, its component ancestors, its parameters, a
@@ -1106,8 +1180,9 @@ LAYER_OPERATIONS: Final = ("cut", "draw")
 """What a cutting machine does with a layer's lines (``svg.Layer(operation=)``): cut along them or draw them with a pen."""
 OPERATION_KEY: Final = f"{{{COMPONENT_NS}}}operation"
 """The attribute holding a layer's operation."""
-KEPT_ATTRIBUTES: Final = (*SCOPE_ATTRIBUTES, "operation")
-"""The svgwriter attributes kept in files on any element, never component data: the theme scope's and a layer's operation."""
+KEPT_ATTRIBUTES: Final = (*SCOPE_ATTRIBUTES, "operation", "connector-start", "connector-end", "sheet-theme")
+"""The svgwriter attributes kept in files on any element, never component data: the theme scope's, a layer's
+operation, the box points a connector's ends attach at and the name of the theme a theme sheet was written in."""
 SCOPE_ROLE: Final = "scope"
 """The role a theme scope's element takes while it is written: the scope's ink (``fill`` and ``color``) for the
 unstyled content inside it."""
@@ -1116,6 +1191,8 @@ SCOPE_CLASS_PREFIX: Final = "theme-"
 SCOPE_THEME_KEY: Final = f"{{{COMPONENT_NS}}}theme"
 """The attribute holding an element's own theme (a theme, or its name in a parsed file)."""
 SCOPE_SCHEME_KEY: Final = f"{{{COMPONENT_NS}}}color-scheme"
+SHEET_THEME_KEY: Final = f"{{{COMPONENT_NS}}}sheet-theme"
+"""The attribute of the theme ``<style>`` holding the name of the theme that wrote it, so reopening finds it."""
 """The attribute holding the side an element shows its subtree in (``"light"`` or ``"dark"``)."""
 COMPONENT_LIMITS: Final = {
     "params": 1 << 20,

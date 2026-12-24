@@ -10,7 +10,7 @@ again, so blobs that come close stretch a bridge, merge, and split apart. The pa
 
 # %%
 from animations import drift
-from components import features, footer, glint, goo, hero_copy, nav, stats, testimonials
+from components import features, footer, glint, goo, hero_copy, nav, orbits, stats, testimonials
 
 import svgwriter as svg
 
@@ -44,8 +44,9 @@ BLOBS = (
 """Radius, loop width, loop height, turns and phase of each blob; the first is the large one."""
 
 # %% [markdown]
-# `components/` draws the parts, `main.py` only stacks them. The `drift` per-frame animation from `animations/`
-# moves each circle; `self.attach` checks its options. Every loop is a whole number of turns in one period, so
+# `components/` draws the parts, `main.py` only stacks them and places the goo from the hero's box: the large
+# blob sits at nearly three quarters of the band, with orbit rings and a glint derived from its circle. The
+# `drift` per-frame animation from `animations/` moves each circle; `self.attach` checks its options. Every loop is a whole number of turns in one period, so
 # the GIF and the baked SVG loop seamlessly, at any `speed`. The links are real: in the HTML page the nav, the
 # cards, the buttons and the footer open `example.org` pages, and they dim or brighten on hover.
 
@@ -72,19 +73,21 @@ class HomePage(svg.video.Scene):
         body = svg.VStack(features("Everything in one flow", href=f"{SITE}/features", width=inner),
                           stats(width=inner), testimonials(href=SITE, width=inner), gap=72, align="center")
         page = svg.VStack(nav(self.brand, href=SITE, width=self.width), hero, body,
-                          footer(self.brand, href=SITE, width=inner), gap=64, align="center", width=self.width)
+                          footer(self.brand, href=SITE, width=inner, motto=TAGLINE), gap=64, align="center",
+                          width=self.width)
         doc += page
         hero_box = hero.bbox
         cx, cy = hero_box.x + hero_box.width * 0.72, hero_box.y + hero_box.height / 2
         blobs = BLOBS[:self.count]
         circles = [svg.circle(cx, cy, radius) for radius, *_ in blobs]
         palette = doc.theme.palette
+        doc += orbits(circles[0], reach=2.3)
         doc += goo(circles, top=palette["secondary"], bottom=palette["primary"], span=(cy - 200, cy + 200),
                    melt=self.melt)
         for circle, (_, rx, ry, turns, phase) in zip(circles, blobs, strict=True):
             if rx or ry:
                 self.attach(circle, drift, rx=rx, ry=ry, turns=turns, phase=phase, period=self.duration)
-        doc += glint(cx - 26, cy - 31, 13)
+        doc += glint(circles[0])
         doc.height = backdrop.height = page.bbox.bottom + 40
 
 

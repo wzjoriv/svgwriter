@@ -18,7 +18,10 @@ What it shows:
 - `drift`, a project per-frame animation in `animations/` (registered with
   `@svg.registry.animation(per_frame=True)`), attached with `self.attach`, which checks its options; each loop is a
   whole number of turns, so the animation repeats without a seam.
-- A shared gradient in page units (`components/goo.py`), so every blob keeps its color as it moves.
+- A shared gradient in page units (`components/goo.py`), so every blob keeps its color as it moves; around the
+  large blob, orbit rings (a circle minus a smaller one) carry small moons placed on their outlines with `at`,
+  and the glint sits halfway in from the blob's upper-left rim. The logo's drop is a circle joined (`|`) with a
+  square standing on one corner at its center, and the footer reuses the logo beside the link columns.
 - Components, one file per section: `nav.py`, `hero.py`, `goo.py`, `features.py`, `stats.py` (with `svg.charts.Area`),
   `testimonials.py` and `footer.py`; `main.py` only stacks them.
 - The theme (`theme.toml`): palette entries and roles (`card`, `panel`, `band`, `button`, `nav.link`, ...) hold every

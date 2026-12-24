@@ -8,12 +8,12 @@ application copied.
 import svgwriter as svg
 
 doc = svg.Document(200, 120)
-doc.rect(10, 10, 80, 50, rx=6, fill="tomato")
-doc.circle(150, 60, 30, fill="teal")
-doc.text("Hello", x=20, y=100)
+box = doc.rect(10, 10, 80, 50, rx=6, fill="tomato")
+doc.circle(30, fill="teal").right_of(box, gap=30)
+doc.text("Hello").below(box, gap=20)
 
-svg.clipboard.copy(doc)
-# ['image/svg+xml', 'application/x-office-drawing', 'image/png', 'text/html', 'text/plain']
+print(svg.clipboard.copy(doc))   # the formats written, richest first
+doc
 ```
 
 ## Copying
@@ -54,7 +54,8 @@ the other way without asking: what Excalidraw or draw.io copied arrives as text,
 recognizes it and reads their shapes.
 
 Pick formats with `formats=`, a list of MIME types; the order does not matter, since they are always
-written richest first:
+written richest first. A name svgwriter does not know raises `svg.errors.UnknownNameError` with the
+closest ones (`unknown clipboard_format 'image/pngg'; did you mean 'image/png' ...`):
 
 ```python
 svg.clipboard.copy(doc, formats=["image/png"])          # a picture only
@@ -88,9 +89,13 @@ drawing = clip.to(svg.Document)                         # SVG, then PDF, PNG, ..
 photo = clip.to(svg.Image)                              # PNG, JPEG, TIFF, GIF, a Windows bitmap
 words = clip.to(str)                                    # text
 picture = clip.to(svg.Document, mime="image/png")       # this format only
+svg.show(drawing, photo, picture)
 ```
 
-When nothing on offer converts, the error lists each format and what it can become. A `Clip` is a snapshot:
+`clip[mime]` for a format that is not on offer raises `KeyError` listing what is, and when nothing on
+offer converts, `clip.to(T)` raises `svg.errors.ClipboardError` listing each format and what it can become
+(`nothing on the clipboard becomes Image; ... On offer: text/plain -> Document, str`). `clip.show()` shows
+the clip's picture now, as `doc.show()` does. A `Clip` is a snapshot:
 if the clipboard changes before a format is read, reading it raises `svg.errors.ClipboardError`; paste
 again. `svg.clipboard.clear()` empties the clipboard.
 
@@ -115,6 +120,7 @@ the browser takes it. Pasting waits for the page, so await it:
 ```python
 clip = await svg.clipboard.paste_async()
 drawing = clip.to(svg.Document)
+drawing
 ```
 
 The browser may ask the user to allow pasting first (a permission prompt in Chrome and Edge, a "Paste"

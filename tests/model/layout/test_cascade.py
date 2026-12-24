@@ -1,6 +1,5 @@
 """``svg.Cascade``: children piled with a step, reversed paint order and turned by fixed or seeded angles."""
 
-import re
 import warnings
 
 import pytest
@@ -80,24 +79,24 @@ def test_saves_and_reopens_with_its_angles():
         back = svg.Document.from_string(text)
     assert not [w for w in caught if w.category is svg.errors.ComponentWarning]
     assert type(back[0]) is svg.Cascade and back[0].seed == deck.seed
-    assert _rounded(back.to_string()) == _rounded(text)
+    assert back.to_string() == text
 
 
-def test_reopens_whatever_its_seed():
-    doc = svg.Document(200, 200)
-    for seed in (*range(40), 304):
-        doc.add(svg.Cascade(*[card() for _ in range(3)], offset=(8, -6), rotate=(-20, 20), reverse=True, seed=seed))
-    text = doc.to_string()
-    with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always")
-        back = svg.Document.from_string(text)
-    assert not [w for w in caught if w.category is svg.errors.ComponentWarning]
-    assert all(type(deck) is svg.Cascade for deck in back)
-
-
-def _rounded(text: str) -> str:
-    """The markup with numbers to 2 decimals: reopening may move a turned card by the last saved digit."""
-    return re.sub(r"-?\d+\.\d+", lambda found: f"{float(found.group()):.2f}", text)
+@pytest.mark.parametrize("first", range(0, 2000, 250))
+def test_reopens_to_the_same_digits_whatever_its_seed(first):
+    for seed in range(first, first + 250):
+        sizes = [(20 + seed % 7, 30 + seed % 11), (40, 60), (25.5, 12.25)][: 1 + seed % 3]
+        doc = svg.Document(200, 200)
+        doc.add(svg.Cascade(*[svg.rect(0, 0, w, h) for w, h in sizes], offset=(8 - seed % 5 * 3.7, -6 + seed % 4 * 1.3),
+                            rotate=(-20 - seed % 9, 20 + seed % 13 / 3), reverse=seed % 2 == 0, seed=seed,
+                            padding=seed % 3 * 1.5))
+        text = doc.to_string()
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            back = svg.Document.from_string(text)
+        assert not [w for w in caught if w.category is svg.errors.ComponentWarning], seed
+        assert type(back[0]) is svg.Cascade, seed
+        assert back.to_string() == text, seed
 
 
 def test_listed_with_the_layouts():

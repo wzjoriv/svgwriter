@@ -1,27 +1,29 @@
 # Animation
 
-This page covers SMIL: animations written into the SVG for browsers, PowerPoint and GIF to play. To move
-things from Python instead, with `step(t)`, reusable per-frame animations and baking into SMIL (and combining the
-two), see [Scenes and video](scenes-and-video.md). `svg.ops.interpolate` and the easing curves are at the end
-of this page ([Easing](#easing), [Tweening and morphing](#tweening-and-morphing)); your own interpolators
-are in [Extending: motion](extending/motion.md).
-
-## SMIL in the document
-
-Every SVG 1.1 animation element is available (`animate`, `set`, `animateMotion`, `animateTransform`,
-`animateColor`) and is written as SMIL for browsers to play:
+To make something move, call a preset on its `animate` namespace. Presets chain, and `doc.snapshot(t)`
+shows any moment as a still:
 
 ```python
 import svgwriter as svg
 
-doc = svg.Document(100, 100)
-ball = doc.circle(20, 50, 10, fill="tomato")
-ball += svg.Animate(attribute_name="cx", from_=20, to=80, dur="2s", repeat_count="indefinite")
-doc.save("ball.svg")
-doc.snapshot(1.0)        # the ball halfway along, as a still
+doc = svg.Document(160, 80)
+ball = doc.circle(20, 40, 12, fill="tomato")
+ball.animate.fade_in(0.5).translate(120, 0, duration=1.5, begin=0.5, ease="ease-in-out")
+doc.save("ball.svg")      # plays in a browser
+doc.snapshot(1.25)        # half a second into the slide
 ```
 
-`+=` puts an animation inside the shape it animates (`ball.add(...)` does the same).
+The animation is SMIL written into the SVG, so the file plays on its own in browsers, notebooks and
+PowerPoint (as slide effects), and svgwriter plays it for animated GIF, APNG, WebP and video. Still
+formats such as PNG and PDF show the drawing as written, or one moment with `seconds=`. The
+[export guide's format table](export.md#what-each-format-keeps) lists what each format keeps.
+
+This page goes from the ready-made presets and their timing to animations started by clicks and
+hovers, inspecting and saving the result, presets of your own and blending values. To move things from
+Python instead, frame by frame (`step(t)`, per-frame animations, baking them into SMIL, video files), see
+[Scenes and video](scenes-and-video.md); 3D turns of flat elements are in
+[Geometry: 3D transforms](geometry.md#3d-transforms), and registering your own events and
+interpolators in [Extending: motion](extending/motion.md).
 
 ## Presets
 
@@ -42,15 +44,27 @@ stage.snapshot(0.8)       # faded in and part-way through the first spin
 | Enter and exit | `zoom_in(scale=)` and `zoom_out` (fade while scaling from or to a size), `pop_in(overshoot=)` and `pop_out` (spring past full size), `drift_in(side, distance=)` and `drift_out` (fade while gliding a short way), `slide_out(side)` (the reverse of `slide_in`), `flip_in(axis=)` and `flip_out` (turn from or to edge-on, like a card) |
 | Motion | `translate(dx, dy)`, `place(x, y)`, `slide_in(side)`, `follow(path)`, `bounce`, `shake`, `press(depth=)` (dip and spring back, like a key) |
 | Turn, scale and skew | `rotate(degrees)`, `scale(factor)` (or `(sx, sy)`), `skew(x_degrees=, y_degrees=)`, `spin(turns=)`, `grow`, `shrink`, `pulse` (about the element's anchor, or `about=(x, y)`) |
+| Turn in 3D | `rotate_x(degrees)`, `rotate_y(degrees)`, `rotate3d(x, y, z, degrees)`, `translate_z(dz)`, `perspective(distance)` (sampled, since SMIL has no 3D; see [Geometry: 3D transforms](geometry.md#3d-transforms)) |
 | Emphasis | `heartbeat` (two beats and a rest, forever), `wobble(angle=)` (rocks to rest), `swing(angle=)` (hung from its top), `jello` (skews to rest), `rubber_band(amount=)` (stretches and snaps back), `levitate(height=)` (floats up and down, forever), `nod` (`shake` upright) |
 | Color and any attribute | `blink`, `color_cycle(colors)`, `tween(attribute, start, end)` |
 | Shape | `morph(target)` (a `<path>` turning into any shape, contours matched by `interpolate`) |
 | Groups, text and paths | `stagger(preset, step=, by=)` (each child, or with `by="letter"`, `"word"` or `"line"` each part of a text, or with `by="subpath"` each piece of a path, starts `step` seconds after the last) |
 | Per-frame (in a scene) | `wiggle(angle=, period=)`, `bob(height=, period=)`, `breathe(amount=, period=)` (Python motion run every frame; see [Per-frame animations](scenes-and-video.md#per-frame-animations)) |
 
-Every preset takes `duration` and `begin` in seconds, `repeat` (a count or `"indefinite"`) and keeps its end
-state unless `freeze=False`. They are plain SMIL, so they play in browsers and in `doc.snapshot(t)`, video,
-animated GIF, APNG and WebP.
+Every preset but `appear` and `disappear` (which take only `at=`, a moment) takes `duration` and `begin`
+in seconds and `ease=` (see [Easing](#easing)). A call that gives no duration takes the theme's motion
+duration, 1 second unless the [theme](themes.md) sets `motion.duration`; `ease=` defaults to
+`motion.easing` (linear) and a `stagger` step to `motion.stagger` (0.2 s). Presets that move, turn or
+fade also take `repeat` (a count or `"indefinite"`) and keep their end state unless `freeze=False`.
+Emphasis presets (`pulse`, `shake`, `bounce`, `heartbeat`, `wobble`...) and `blink` and `color_cycle`
+return to where they started, so they have no `freeze`; `blink`, `pulse`, `color_cycle`, `heartbeat`
+and `levitate` repeat forever by default. Entrances and exits (`create`, `write`, `zoom_in`, `pop_in`,
+`drift_in`, `flip_in` and their pairs, `typewriter`) play once. They are plain SMIL, so they play in
+browsers and in `doc.snapshot(t)`, video, animated GIF, APNG and WebP.
+
+`follow(path)` turns the element along the path as it goes (`rotate=False` keeps it upright). A
+misspelled preset raises `svg.errors.UnknownNameError` with the closest names (`el.animate.fade_inn`, read
+as an attribute, raises its `UnknownMemberError` subclass, also an `AttributeError`).
 
 The transform presets are relative and add up: each starts from wherever the element is, after its
 own transform and any earlier preset, so `el.animate.rotate(30).rotate(30, begin=1)` ends at 60
@@ -94,8 +108,8 @@ title = stage.text("Hello", x=10, y=70, font_size=48, fill="tomato")
 title.animate.write(1.5)
 badge = stage.circle(210, 50, 30, fill="teal", stroke="navy", stroke_width=3)
 badge.animate.create(1).erase(1, begin=3)
-stage.snapshot(0.6)       # half written; the badge's outline drawn, its fill fading in
-stage.snapshot(1.6)       # written; the badge complete
+svg.show(stage.snapshot(0.6),    # half written; the badge's outline drawn, its fill fading in
+         stage.snapshot(1.6))    # written; the badge complete
 ```
 
 ### Soft wipes
@@ -132,7 +146,7 @@ and keeps styled ranges and range effects made before it:
 stage = svg.Document(260, 120)
 title = stage.text("Hello there", x=10, y=40, font_size=28)
 title.animate.stagger("fade_in", 0.08, by="letter", duration=0.4)
-line = stage.text("Typed in place", x=10, y=90, font_size=28)
+line = stage.text("Typed in place", font_size=28).below(title, gap=20, align="left")
 line[9:14].fill = "tomato"
 line.animate.typewriter(1.5)
 stage.snapshot(0.5)       # half the title in; the first words typed
@@ -143,193 +157,35 @@ A handwritten word or an icon drawn as one path comes in stroke by stroke with
 
 A batch spreads its presets the same way with `stagger=`: `batch.animate.fade_in(1, stagger=0.05)`.
 
-## Started by a click or hover
+## SMIL in the document
 
-`element.animate.on(event)` gives the same presets, started by an event instead of the clock;
-`begin` becomes a delay after the event. Events are `"click"`, `"hover"`, `"enter"`, `"leave"`, `"press"`,
-`"release"`, `"focus"`, `"blur"` and `"double_click"`, any SVG 1.1 event name, the DOM events `"dblclick"`,
-`"mouseenter"` and `"mouseleave"` (which, unlike `"mouseover"` and `"mouseout"`, ignore the pointer moving
-between a group's children), or one you register; a second argument names another element to watch:
-
-```python
-doc = svg.Document(width=200, height=60)
-key = doc.rect(10, 10, 40, 40, rx=6, fill="teal")
-key.animate.on("click").pulse(0.3, repeat=1)            # the key bounces when clicked
-lamp = doc.circle(150, 30, 12, fill="gold", opacity=0.3)
-lamp.animate.on("click", key).tween("opacity", 0.3, 1, duration=0.4)  # the lamp lights up when the key is clicked
-```
-
-A `"hover"` effect undoes itself: it plays while the pointer is over the element and plays back, from
-wherever it got to, when the pointer leaves. `"enter"` plays once when the pointer arrives and stays:
+Presets write ordinary SVG 1.1 animation elements, and you can write those yourself when no preset
+fits: `svg.Animate`, `svg.AnimateTransform`, `svg.AnimateMotion`, `svg.Set` (a value switched at a time)
+and `svg.MPath` (the path an `AnimateMotion` follows), also as the factories `svg.animate`,
+`svg.animate_transform`, `svg.animate_motion`, `svg.set` and `svg.mpath`. `svg.Animate` animates colors too;
+SVG 1.1's own `animateColor` is `svg.elements.AnimateColor`, for files that need it. Their keywords are the SMIL attributes in Python spelling (`attribute_name`,
+`from_`, `to`, `values`, `key_times`, `dur`, `begin`, `repeat_count`, `fill="freeze"`, `additive`...):
 
 ```python
-doc = svg.Document(width=120, height=60)
-card = doc.rect(10, 10, 100, 40, rx=6, fill="teal", opacity=0.6, id="card")
-card.animate.on("hover").tween("opacity", 0.6, 1, duration=0.2)  # brightens on hover, dims again on leave
-card.animate.on("enter").pulse(0.3, repeat=1)           # bounces each time the pointer arrives
+doc = svg.Document(100, 100)
+ball = doc.circle(20, 50, 10, fill="tomato")
+ball += svg.Animate(attribute_name="cx", from_=20, to=80, dur="2s", repeat_count="indefinite")
+ball += svg.Set(attribute_name="fill", to="teal", begin="1s")
+doc.snapshot(1.0)        # the ball halfway along, just turned teal
 ```
 
-In SVG the hover is `begin="card.mouseover"` plus a second animation with `begin="card.mouseout"` that
-goes back to the start value; a `set`, a repeating animation or an additive one (`translate`) stops on
-mouseout instead, the additive one playing its keyframes back from the end.
-
-No script is involved: the file stays plain SVG 1.1 and plays in browsers and SVG viewers. PowerPoint
-plays click, press and release starts as triggers on the clicked shape (and reading the deck back gives
-click starts again); it has no hover or enter trigger. Still images, PDF, video and other formats without
-events show the resting state.
-
-Events live in `svg.registry.event`. Register one of your own with the SVG 1.1 event it starts on in SVG
-and HTML, and with `back_event=` the event that plays it back (`"hover"` has `back_event="mouseout"`). Formats map
-the events they support, and one a format can't express (an event registered without `svg=`, a hover in
-PowerPoint) keeps the resting state and is listed in the export's loss warning:
-
-```python
-svg.registry.event("longpress", svg_event="mousedown")      # SVG and HTML start it on mousedown
-key.animate.on("longpress").fade_out(0.5, begin=0.6)
-print(key.children[-1].get("begin").event)           # longpress: your own format can map it
-svg.registry.event.unregister("longpress")
-```
-
-A misspelled name raises `svg.errors.UnknownNameError` with the closest names. `svg.events.list()` lists the events,
-and packages ship them through the `svgwriter.event` entry-point group (see [Write an extension](extending/packages.md)).
-
-For a style that holds only while the pointer is over an element, use `interact.hover` with presentation
-properties; it is written as a CSS `:hover` rule. `fill`, `stroke`, `stroke_width`, `opacity`, `fill_opacity`,
-`stroke_opacity` and `filter` are typed keywords, and any other presentation property passes by name:
-
-```python
-key.interact.hover(fill="darkcyan", stroke="white", stroke_width=2)
-```
-
-Interactions bundle these under a name: `el.interact.button()` dims an element under the pointer and
-flashes it when pressed, `el.interact.highlight(stroke=...)` outlines it on hover, `elevate(level=)` floats it
-on a deeper shadow, `lift(height=)` also raises it, `zoom(factor=)` grows it and `tilt(angle=)` turns it
-slightly (each holds while the pointer stays and settles back when it leaves), `halo(color=)` makes it glow,
-`brighten(amount=)` lightens a photo or tile, `underline()` styles a text like a link, and `trigger.interact.reveal(tooltip)` fades another element in while the pointer
-is over the trigger (`el.interact("button")` takes the name as data):
-
-```python
-tip = doc.text("Saves the drawing", x=10, y=58, font_size=8)
-save = doc.rect(10, 10, 40, 30, rx=6, fill="teal").interact.elevate().interact.reveal(tip)
-```
-
-Register your own with `@svg.registry.interaction`:
-
-```python
-@svg.registry.interaction
-def nudge(element: svg.Element, *, distance: float = 4) -> None:
-    element.interact.hover(opacity=0.9)
-    element.animate.on("click").translate(0, -distance, duration=0.15)
-
-
-tile = doc.rect(80, 10, 40, 40, rx=6, fill="slateblue").interact.nudge(distance=6)
-svg.registry.interaction.unregister("nudge")
-```
-
-`svg.interactions.list()` lists the interactions, and packages ship them through the `svgwriter.interaction`
-entry-point group (see [Write an extension](extending/packages.md)).
-
-### A time slider
-
-`knob.interact.scrub(track)` makes any element the knob of a time slider: it travels along `track` as the
-drawing plays, and dragging it moves the drawing to that moment. `steps=` makes it snap to that many stops (both
-ends count), `axis="y"` runs it down a vertical track, `duration=` sets the seconds the track covers (by default up
-to the end of the last animation), and `rest=` the moment still pictures show:
-
-```python
-doc = svg.Document(width=230, height=90)
-ball = doc.circle(20, 30, 10, fill="tomato")
-ball.animate.tween("cx", 20, 210, duration=2, repeat="indefinite")
-track = doc.rect(0, 0, 200, 6, rx=3, fill="lightgray").below(ball, gap=24, align="left")
-knob = doc.circle(0, 0, 8, fill="teal").align(track.center_left)
-knob.interact.scrub(track, steps=9)
-doc.save("player.html")  # drag the knob; arrow keys step and Space plays or pauses
-```
-
-Each output does what it can. Web pages and notebooks add a small fixed script (you write none) that drags the
-knob and sets the drawing's clock; a press on the track jumps there. The plain SVG has no script: clicking the
-track jumps to the nearest stop and holds it, clicking the knob steps to the next one, and pressing shows the
-file playing on its own clock. Still images, PDF and video show the knob at rest. `target=` limits the plain
-SVG's stops to one animated part of the drawing, since each stop holds a copy of every animated value.
-
-## Component parameters
-
-A component's parameters animate through the same namespace: `gauge.animate.value(70, 1)` tweens the
-`value` parameter and the component redraws itself along the way, written as SMIL on the parts that
-change (or drawn frame by frame in a scene). Timing options, `animate.on(...)` and `tween("value", ...)`
-work as for the presets above; see [Animating parameters](components.md#animating-parameters).
-
-```python
-bars = svg.charts.Bar([1, 4, 2])
-bars.animate.data([3, 2, 4], 0.6, ease="ease-in-out")
-```
-
-## Presets of your own
-
-A reusable animation is a typed function decorated with `@svg.registry.animation`. Its first positional
-parameter is the element's `Motion` (what `el.animate` returns), every option is keyword-only, and it
-returns the motion so calls chain:
-
-```python
-@svg.registry.animation
-def rise(motion: svg.types.Motion, *, height: float = 8, duration: float = 1, begin: float = 0,
-        ease: svg.types.EaseLike | None = None) -> svg.types.Motion:
-    """Rise by *height* and come back down."""
-    half = duration / 2
-    return motion.translate(0, -height, duration=half, begin=begin, ease=ease).translate(0, height, duration=half, begin=begin + half,
-                                                                            ease=ease)
-
-
-stage = svg.Document(100, 100)
-dot = stage.circle(20, 40, 6, fill="teal")
-dot.animate.pipe(rise, height=12).fade_out(begin=1)   # typed: editors complete and check the options
-dot.animate.rise(begin=2)                              # by name, like the built-in presets
-row = stage.group()
-row += [svg.circle(20 + 20 * index, 80, 6, fill="tomato") for index in range(4)]
-row.animate.stagger("rise", step=0.2, height=6)
-stage.snapshot(0.5)       # the dot at the top of its rise, the row part-way through its stagger
-print(svg.registry.animation.list()[-1])
-svg.registry.animation.unregister("rise")
-```
-
-An option without a default is one the caller must give, and `**timing` collects the timing a preset only
-passes on, so the built-in presets and the theme's motion defaults fill in the rest instead of values the
-preset would have to repeat:
-
-```python
-@svg.registry.animation
-def flash(motion: svg.types.Motion, *, color: svg.types.ColorLike, **timing: object) -> svg.types.Motion:
-    """Turn the fill to *color*; duration, begin and ease are the caller's or the theme's."""
-    return motion.tween("fill", motion.element.get("fill") or "black", color, **timing)
-
-
-svg.circle(10, 10, 6, fill="teal").animate.flash(color="gold", begin=1)
-svg.registry.animation.unregister("flash")
-```
-
-The shape is checked when the function is decorated, so a mistake fails at once with a `TypeError`
-showing the expected signature. Returning None is accepted too; `pipe` returns the motion either way.
-`@svg.registry.animation(name="hop")` registers under another name. A taken name raises `ValueError` naming
-the function that owns it, built-in presets included; `replace=True` replaces one on purpose (a
-replacement can still call the original as `svg.types.Motion.spin(motion, ...)`), and unregistering the
-replacement brings the built-in back. `svg.registry.animation.list()` lists the built-in presets and
-yours, and an unknown name in `el.animate.<name>` raises `AttributeError` suggesting the closest ones.
-`el.animate("spin", 2)` runs a preset whose name is data; `el.effect`, `el.path_effect` and `el.interact`
-answer both forms the same way.
-`Motion.pipe` also runs functions that are not registered at all. `svg.animations.list()` is the same list as
-`svg.registry.animation.list()`, and packages ship presets through the `svgwriter.animation` entry-point group (see [Write an extension](extending/packages.md)).
-
-In a [project](projects.md), presets live in the `animations/` folder and are registered when it is
-imported.
+`+=` puts an animation inside the shape it animates (`ball.add(...)` does the same). Times are seconds
+as numbers or SMIL clock strings (`"2s"`, `"500ms"`).
 
 ## Easing
 
-Every preset with a duration (all but `appear` and `disappear`), and `Animate`, `AnimateTransform`, `AnimateColor` and `AnimateMotion`, takes `ease=`: a
+Every preset with a duration (all but `appear` and `disappear`) and the `Animate`, `AnimateTransform`,
+`AnimateColor` and `AnimateMotion` elements take `ease=`: a
 timing curve for the whole animation. The named curves are the standard cubic béziers:
 
 | `ease=` | Control points `(x1, y1, x2, y2)` | Feel |
 |---|---|---|
-| `"linear"` (default) | `(0, 0, 1, 1)` | constant speed |
+| `"linear"` (default, unless a theme sets `motion.easing`) | `(0, 0, 1, 1)` | constant speed |
 | `"ease"` | `(0.25, 0.1, 0.25, 1)` | quick start, long gentle stop |
 | `"ease-in"` | `(0.42, 0, 1, 1)` | starts slowly |
 | `"ease-out"` | `(0, 0, 0.58, 1)` | stops slowly |
@@ -342,6 +198,7 @@ race.rect(10, 18, 180, 4, fill="#ddd")                      # the track
 box = race.rect(10, 10, 20, 20, fill="teal")
 box.animate.place(180, 20, duration=1, ease="ease-in-out")
 box.animate.fade_in(0.5, ease=(0.2, 0.9, 0.3, 1.0))         # a custom bézier
+race
 ```
 
 Any Python function from time to progress works too, overshoot included:
@@ -369,18 +226,151 @@ hop = svg.Document(60, 60)
 ball = hop.circle(30, 50, 6, fill="tomato")
 ball.add(svg.Animate(attribute_name="cy", values=[50, 10, 50], dur=1, repeat_count="indefinite",
                         ease=["ease-out", "ease-in"]))     # slows at the top, speeds into the floor
+hop
 ```
 
-## Playing SMIL
+## Started by a click or hover
 
-`doc.snapshot(seconds)` returns a static copy with every animation applied at that moment, so SMIL can be
-inspected, rasterized or exported frame by frame, and `doc.to_video()` plays it as video. It covers `animate`, `set`, `animateColor`, `animateTransform` and `animateMotion` with clock
-timing, repeats, `fill="freeze"`, `values`/`keyTimes`, every `calcMode` (discrete, linear, paced and
-spline with `keySplines`), `keyPoints` and `additive="sum"`, so frames match what browsers play. To turn Python-driven motion into video, GIFs or SMIL, see
-[Scenes and video](scenes-and-video.md).
+`element.animate.on(event)` gives the same presets, started by an event instead of the clock;
+`begin` becomes a delay after the event. Events are `"click"`, `"hover"`, `"enter"`, `"leave"`, `"press"`,
+`"release"`, `"focus"`, `"blur"` and `"double_click"`, any SVG 1.1 event name, the DOM events `"dblclick"`,
+`"mouseenter"` and `"mouseleave"` (which, unlike `"mouseover"` and `"mouseout"`, ignore the pointer moving
+between a group's children), or one you register; a second argument names another element to watch:
 
 ```python
-frame = race.snapshot(0.5)         # the box halfway along
+doc = svg.Document(width=200, height=60)
+key = doc.rect(10, 10, 40, 40, rx=6, fill="teal")
+key.animate.on("click").pulse(0.3, repeat=1)            # the key bounces when clicked
+lamp = doc.circle(150, 30, 12, fill="gold", opacity=0.3)
+lamp.animate.on("click", key).tween("opacity", 0.3, 1, duration=0.4)  # the lamp lights up when the key is clicked
+doc
+```
+
+A `"hover"` effect undoes itself: it plays while the pointer is over the element and plays back, from
+wherever it got to, when the pointer leaves. `"enter"` plays once when the pointer arrives and stays:
+
+```python
+doc = svg.Document(width=120, height=60)
+card = doc.rect(10, 10, 100, 40, rx=6, fill="teal", opacity=0.6, id="card")
+card.animate.on("hover").tween("opacity", 0.6, 1, duration=0.2)  # brightens on hover, dims again on leave
+card.animate.on("enter").pulse(0.3, repeat=1)           # bounces each time the pointer arrives
+doc
+```
+
+In SVG the hover is `begin="card.mouseover"` plus a second animation with `begin="card.mouseout"` that
+goes back to the start value; a `set`, a repeating animation or an additive one (`translate`) stops on
+mouseout instead, the additive one playing its keyframes back from the end.
+
+No script is involved: the file stays plain SVG 1.1 and plays in browsers and SVG viewers. PowerPoint
+plays click, press and release starts as triggers on the clicked shape (and reading the deck back gives
+click starts again); it has no hover or enter trigger. Still images, PDF, video and other formats without
+events show the resting state.
+
+Events live in `svg.registry.event`. Register one of your own with the SVG 1.1 event it starts on in SVG
+and HTML, and with `back_event=` the event that plays it back (`"hover"` has `back_event="mouseout"`). Formats map
+the events they support, and one a format can't express (an event registered without `svg_event=`, a hover in
+PowerPoint) keeps the resting state and is listed in the export's loss warning:
+
+```python
+svg.registry.event("longpress", svg_event="mousedown")      # SVG and HTML start it on mousedown
+key.animate.on("longpress").fade_out(0.5, begin=0.6)
+print(key.children[-1].get("begin").event)           # longpress: your own format can map it
+svg.registry.event.unregister("longpress")
+key
+```
+
+A misspelled name raises `svg.errors.UnknownNameError` with the closest names. `svg.events.list()` lists the events,
+and packages ship them through the `svgwriter.event` entry-point group (see [Write an extension](extending/packages.md)).
+
+For a style that holds only while the pointer is over an element, use `interact.hover` with presentation
+properties; it is written as a CSS `:hover` rule. `fill`, `stroke`, `stroke_width`, `opacity`, `fill_opacity`,
+`stroke_opacity` and `filter` are typed keywords, and any other presentation property passes by name:
+
+```python
+key.interact.hover(fill="darkcyan", stroke="white", stroke_width=2)
+```
+
+Interactions bundle these under a name: `el.interact.button()` dims an element under the pointer and
+flashes it when pressed, `el.interact.highlight(stroke=...)` outlines it on hover, `elevate(level=)` floats it
+on a deeper shadow, `lift(height=)` also raises it, `zoom(factor=)` grows it and `tilt(angle=)` turns it
+slightly (each holds while the pointer stays and settles back when it leaves), `halo(color=)` makes it glow,
+`brighten(amount=)` lightens a photo or tile, `underline()` styles a text like a link, and `trigger.interact.reveal(tooltip)` fades another element in while the pointer
+is over the trigger (`el.interact("button")` takes the name as data):
+
+```python
+tip = doc.text("Saves the drawing", x=10, y=58, font_size=8)
+save = doc.rect(10, 10, 40, 30, rx=6, fill="teal").interact.elevate().interact.reveal(tip)
+doc
+```
+
+Register your own with `@svg.registry.interaction`:
+
+```python
+@svg.registry.interaction
+def nudge(element: svg.Element, *, distance: float = 4) -> None:
+    element.interact.hover(opacity=0.9)
+    element.animate.on("click").translate(0, -distance, duration=0.15)
+
+
+tile = doc.rect(80, 10, 40, 40, rx=6, fill="slateblue").interact.nudge(distance=6)
+svg.registry.interaction.unregister("nudge")
+doc
+```
+
+`svg.interactions.list()` lists the interactions, and packages ship them through the `svgwriter.interaction`
+entry-point group (see [Write an extension](extending/packages.md)).
+
+### A time slider
+
+`knob.interact.scrub(track)` makes any element the knob of a time slider: it travels along `track` as the
+drawing plays, and dragging it moves the drawing to that moment. `steps=` makes it snap to that many stops (both
+ends count), `axis="y"` runs it down a vertical track, `duration=` sets the seconds the track covers (by default up
+to the end of the last animation), and `rest=` the moment still pictures show:
+
+```python
+doc = svg.Document(width=230, height=90)
+ball = doc.circle(20, 30, 10, fill="tomato")
+ball.animate.tween("cx", 20, 210, duration=2, repeat="indefinite")
+track = doc.rect(0, 0, 200, 6, rx=3, fill="lightgray").below(ball, gap=24, align="left")
+knob = doc.circle(0, 0, 8, fill="teal").align(track.center_left)
+knob.interact.scrub(track, steps=9)
+doc.save("player.html")  # drag the knob; arrow keys step and Space plays or pauses
+doc
+```
+
+Each output does what it can. Web pages and notebooks add a small fixed script (you write none) that drags the
+knob and sets the drawing's clock; a press on the track jumps there. The plain SVG has no script: clicking the
+track jumps to the nearest stop and holds it, clicking the knob steps to the next one, and pressing shows the
+file playing on its own clock. Still images, PDF and video show the knob at rest. `target=` limits the plain
+SVG's stops to one animated part of the drawing, since each stop holds a copy of every animated value.
+
+## Inspecting and saving
+
+Saving keeps the animation where the format can play it: `.svg`, `.svgz` and `.html` keep the SMIL
+elements, `.pptx` turns the presets PowerPoint has into slide effects (see
+[Slide effects](office.md#slide-effects)), and `.gif` becomes an animated GIF of the whole animation
+(`fps=`, `duration=`, `loop=`; no ffmpeg needed). `.png` and `.webp` become APNG and animated WebP with
+`animate=True`, and `.mp4` and the other video formats need a video backend
+([Video files](scenes-and-video.md#video-files)). Other still formats show one moment, chosen with
+`seconds=`: `doc.save("end.png", seconds=2.0)`. A format that drops animations names them in one
+`svg.errors.ExportLossWarning`.
+
+```python
+race.save("race.gif", fps=20)          # the whole animation, played by svgwriter
+race.save("end.png", seconds=1.0)      # the last moment as a still
+print(svg.video.animation_duration(race))   # seconds until the last animation ends
+race
+```
+
+`doc.snapshot(seconds)` returns a static copy with every animation applied at that moment, so SMIL can be
+inspected, rasterized or exported frame by frame. It covers `animate`, `set`, `animateColor`,
+`animateTransform` and `animateMotion` with clock timing, repeats, `fill="freeze"`, `values`/`keyTimes`,
+every `calcMode` (discrete, linear, paced and spline with `keySplines`), `keyPoints` and `additive="sum"`, so
+frames match what browsers play. The copy is a plain document: read its values, or show several moments
+side by side:
+
+```python
+svg.show(race.snapshot(0.25), race.snapshot(0.5), race.snapshot(1.0))
 ```
 
 Animations started by events play in `doc.snapshot` too once you say what the viewer did: `events=` lists
@@ -392,16 +382,86 @@ so the element it leaves gets `mouseout` and the new one `mouseover`; an element
 ```python
 doc = svg.Document(width=200, height=60)
 key = doc.rect(10, 10, 40, 40, rx=6, fill="teal", id="key")
-lamp = doc.circle(150, 30, 12, fill="gold", opacity=0.3)
+lamp = doc.circle(0, 0, 12, fill="gold", opacity=0.3).right_of(key, gap=90)
 lamp.animate.on("click", key).tween("opacity", 0.3, 1, duration=0.4)
-lit = doc.snapshot(2.0, events=[((30, 30), "click", 1.0)])   # clicked at 1 s: the lamp is on
+lit = doc.snapshot(2.0, events=[(key.center, "click", 1.0)])   # clicked at 1 s: the lamp is on
 print(lit[1].get("opacity"))
+svg.show(doc, lit)
 ```
 
-Saving keeps the animation where the format can play it: `.svg` and `.svgz` keep the SMIL elements,
-and `.gif` becomes an animated GIF of the whole animation (`fps=`, `duration=`, `loop=`; no ffmpeg
-needed); `.png` and `.webp` become APNG and animated WebP with `animate=True`. Other still formats show one moment, chosen with `seconds=`:
-`doc.save("end.png", seconds=2.0)`.
+## Component parameters
+
+A component's parameters animate through the same namespace: `gauge.animate.value(70, 1)` tweens the
+`value` parameter and the component redraws itself along the way, written as SMIL on the parts that
+change (or drawn frame by frame in a scene). Timing options, `animate.on(...)` and `tween("value", ...)`
+work as for the presets above; see [Animating parameters](components.md#animating-parameters).
+
+```python
+bars = svg.charts.Bar([1, 4, 2])
+bars.animate.data([3, 2, 4], 0.6, ease="ease-in-out")
+bars
+```
+
+## Presets of your own
+
+A reusable animation is a typed function decorated with `@svg.registry.animation`. Its first positional
+parameter is the element's `Motion` (what `el.animate` returns), every option is keyword-only, and it
+returns the motion so calls chain:
+
+```python
+@svg.registry.animation
+def rise(motion: svg.types.Motion, *, height: float = 8, duration: float = 1, begin: float = 0,
+        ease: svg.types.EaseLike | None = None) -> svg.types.Motion:
+    """Rise by *height* and come back down."""
+    half = duration / 2
+    return motion.translate(0, -height, duration=half, begin=begin, ease=ease).translate(0, height, duration=half, begin=begin + half,
+                                                                            ease=ease)
+
+
+stage = svg.Document(100, 100)
+dot = stage.circle(20, 40, 6, fill="teal")
+dot.animate.pipe(rise, height=12).fade_out(begin=1)   # typed: editors complete and check the options
+dot.animate.rise(begin=2)                              # by name, like the built-in presets
+row = stage.group()
+row += [svg.circle(20 + 20 * index, 80, 6, fill="tomato") for index in range(4)]
+row.animate.stagger("rise", step=0.2, height=6)
+print(svg.registry.animation.list()[-1])
+svg.registry.animation.unregister("rise")
+stage.snapshot(0.5)       # the dot at the top of its rise, the row part-way through its stagger
+```
+
+An option without a default is one the caller must give, and `**timing` collects the timing a preset only
+passes on, so the built-in presets and the theme's motion defaults fill in the rest instead of values the
+preset would have to repeat:
+
+```python
+@svg.registry.animation
+def flash(motion: svg.types.Motion, *, color: svg.types.ColorLike, **timing: object) -> svg.types.Motion:
+    """Turn the fill to *color*; duration, begin and ease are the caller's or the theme's."""
+    return motion.tween("fill", motion.element.get("fill") or "black", color, **timing)
+
+
+spot = svg.circle(10, 10, 6, fill="teal")
+spot.animate.flash(color="gold", begin=1)
+svg.registry.animation.unregister("flash")
+spot
+```
+
+The shape is checked when the function is decorated, so a mistake fails at once with a `TypeError`
+showing the expected signature. Returning None is accepted too; `pipe` returns the motion either way.
+`@svg.registry.animation(name="hop")` registers under another name. A taken name raises `ValueError` naming
+the function that owns it, built-in presets included; `replace=True` replaces one on purpose (a
+replacement can still call the original as `svg.types.Motion.spin(motion, ...)`), and unregistering the
+replacement brings the built-in back. `svg.registry.animation.list()` lists the built-in presets and
+yours, and an unknown name in `el.animate.<name>` raises `svg.errors.UnknownNameError` suggesting the
+closest ones.
+`el.animate("spin", 2)` runs a preset whose name is data; `el.effect`, `el.path_effect` and `el.interact`
+answer both forms the same way.
+`Motion.pipe` also runs functions that are not registered at all. `svg.animations.list()` is the same list as
+`svg.registry.animation.list()`, and packages ship presets through the `svgwriter.animation` entry-point group (see [Write an extension](extending/packages.md)).
+
+In a [project](projects.md), presets live in the `animations/` folder and are registered when it is
+imported.
 
 ## Tweening and morphing
 
@@ -420,10 +480,12 @@ frames = [svg.ops.interpolate(start, end, i / 10) for i in range(11)]
 print(frames[5].tag, frames[5].get("fill"))
 row = svg.Document(600, 100)              # the morph in six steps
 row += svg.HStack(start, *frames[2:9:2], end, gap=20, padding=10, align="center")
+row
 ```
 
-In an `step` callback this gives morphs and tweens per frame, for instance
-`doc[0] = svg.ops.interpolate(start, end, time / duration)`.
+In a scene's `step` this gives morphs and tweens per frame, for instance
+`doc[0] = svg.ops.interpolate(start, end, seconds / self.duration)` (see
+[Scenes and video](scenes-and-video.md#scenes)); `el.animate.morph(target)` writes the same morph as SMIL.
 
 Attribute values inside elements that cannot blend (keywords such as `none`, font names, lists of different
 lengths) switch halfway, as SMIL does. Called directly on two values it cannot blend, `interpolate` raises
@@ -435,33 +497,6 @@ presets: `number`, `matrix`, `path`, `array`, `batch`, `element`, `sequence` (po
 key by key), tried in that order.
 Register `f(a, b, t) -> value` for a type or predicate (`kind=`), for an attribute (`attribute=`), or both;
 yours are tried first, and `replace=True` under a built-in's name changes how that kind blends. Attribute
-interpolators reach every tween, morph and batch blend of that attribute:
-
-```python
-class Weight(int):
-    pass
-
-
-@svg.registry.interpolator(kind=Weight)
-def weight(a: Weight, b: Weight, t: float) -> Weight:
-    return Weight(round(a + (b - a) * t, -2))
-
-
-@svg.registry.interpolator(attribute="stroke_width")
-def whole_widths(a: float, b: float, t: float) -> float:
-    return round(a + (b - a) * t)
-
-
-print(svg.ops.interpolate(Weight(400), Weight(700), 0.5))   # 600: weights stay in hundreds
-
-thin = svg.line(0, 0, 0, 60, stroke="steelblue", stroke_width=1)
-thick = svg.line(0, 0, 0, 60, stroke="steelblue", stroke_width=12)
-steps = svg.Document(260, 80)                            # widths 1 to 12 in whole steps
-for i in range(9):
-    steps.add(svg.ops.interpolate(thin, thick, i / 8).translate(20 + i * 28, 10))
-svg.registry.interpolator.unregister("weight")
-svg.registry.interpolator.unregister("whole_widths")
-```
-
-Packages ship interpolators through the `svgwriter.interpolator` entry-point group (see
-[Write an extension](extending/packages.md)).
+interpolators reach every tween, morph and batch blend of that attribute. See
+[Extending: interpolators](extending/motion.md#interpolators) for examples; packages ship interpolators
+through the `svgwriter.interpolator` entry-point group (see [Write an extension](extending/packages.md)).

@@ -30,6 +30,7 @@ class SceneMotion:
 
     fps: float
     duration: float | None
+    loop: bool
     _per_frame: list[tuple[Element, Callable[..., None], tuple[Any, ...], dict[str, Any]]]
 
     if TYPE_CHECKING:
@@ -182,7 +183,7 @@ class SceneMotion:
         loop : bool, optional
             Repeat forever: animations that span the whole duration from the start get
             ``repeatCount="indefinite"``, so a seamless scene plays on in browsers and notebooks. Defaults to
-            None, which uses the scene's ``loop`` attribute (False unless the class sets it).
+            None, which uses the scene's :attr:`~svgwriter.video.Scene.loop` (False unless the class sets it).
 
         Returns
         -------
@@ -233,7 +234,7 @@ class SceneMotion:
         if issues:
             warnings.warn(f"SMIL cannot express these changes, left out of the baked animation: "
                           f"{'; '.join(dict.fromkeys(issues))}", stacklevel=2)
-        if loop if loop is not None else getattr(self, "loop", False):
+        if loop if loop is not None else self.loop:
             _repeat_forever(baked, length)
         return baked
 

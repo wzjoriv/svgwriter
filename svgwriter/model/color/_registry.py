@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING, Any
 
 from ..._internal._color._icc_constants import CUBE_SUFFIX
 from ..._internal._lazy import lazy_numpy
+from ..._internal._messages import count
 from ..._internal._pictured import Pictured
 from ..._internal._registry import Registry
 from ._constants import (
@@ -260,7 +261,7 @@ def profile_space(name: str, profile: Any, channels: Sequence[str] | None = None
     names = channel_names(loaded)
     if len(names) != COLOR_CHANNELS:
         kind = str(getattr(loaded.color_space, "value", loaded.color_space)).strip()
-        raise ValueError(f"profile {str(loaded.description or kind)!r} has {len(names)} channels ({kind}); only "
+        raise ValueError(f"profile {str(loaded.description or kind)!r} has {count(len(names), 'channel')} ({kind}); only "
                          f"{COLOR_CHANNELS}-channel profiles become color spaces. Register it with "
                          "svg.registry.profile and use profile= instead")
     xyz = spaces.xyz_d65

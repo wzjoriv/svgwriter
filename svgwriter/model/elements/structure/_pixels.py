@@ -91,11 +91,12 @@ class Pixels(PixelArrays, PixelFiles, PixelCompositing, Pictured):
 
     @property
     def color(self) -> Color:
-        """The pixels as a ``(H, W)`` sRGB :class:`~svgwriter.Color` with their alpha, for color math.
+        """The pixels as a ``(H, W)`` :class:`~svgwriter.Color` in their own space with their alpha, for color math.
 
         The color is bound to the pixels: writes through it (``pixels.color[mask] = "red"``,
         ``pixels.color[..., 2] = 0``, ``pixels.color.alpha[mask] = 0.5``) edit the pixels. Assign a
-        ``(H, W)`` color in any space to replace them; its alpha replaces theirs when it has one.
+        ``(H, W)`` color in any space to replace them: the pixels take its channels and its space, so they
+        look the same, and its alpha replaces theirs when it has one.
         ``np.asarray(pixels.color)`` is the channels, with alpha last when translucent. Gray pixels are
         stored as three channels from the first read.
 
@@ -139,7 +140,7 @@ class Pixels(PixelArrays, PixelFiles, PixelCompositing, Pictured):
         if not isinstance(value, Color) or len(value.shape) != 2:
             raise TypeError(f"Pixels.color takes a (H, W) Color, got {type(value).__name__}")
         replaced = Pixels.from_array(value) if value.has_alpha else Pixels.from_array(value, self.alpha)
-        self._color, self._alpha = replaced._color, replaced._alpha
+        self._color, self._alpha, self._space = replaced._color, replaced._alpha, replaced._space
         self._source = self._original = self._digest = None
 
     @property
@@ -165,14 +166,19 @@ class Pixels(PixelArrays, PixelFiles, PixelCompositing, Pictured):
 
     @property
     def shape(self) -> tuple[int, int]:
-        """Pixel ``(rows, columns)``.
+        """The pixel grid ``(rows, columns)``, the shape of :attr:`color`.
+
+        Unlike a numpy array's shape it leaves out the channels: their count depends on the color space
+        (one for gray, three for RGB, four for CMYK) and alpha is kept apart, so the grid is the one shape
+        that stays fixed through conversions. ``to_array().shape`` is the full ``(H, W, C)``.
 
         Examples
         --------
         >>> import numpy as np
         >>> import svgwriter as svg
-        >>> svg.Pixels.from_array(np.zeros((2, 3, 3))).shape
-        (2, 3)
+        >>> px = svg.Pixels.from_array(np.zeros((2, 3, 3)))
+        >>> px.shape, px.color.shape, px.to_array().shape
+        ((2, 3), (2, 3), (2, 3, 3))
         """
         return self._raw().shape[:2]  # type: ignore[return-value]
 

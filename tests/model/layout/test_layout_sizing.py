@@ -130,8 +130,8 @@ class TestOverlay:
         assert (fill.bbox.width, fill.bbox.height) == (50, 30)
 
     def test_unknown_align(self):
-        with pytest.raises(ValueError):
-            svg.Overlay(align="middle")
+        with pytest.raises(ValueError, match="unknown point 'upper_left'"):
+            svg.Overlay(align="upper_left")
 
 
 class TestPin:
@@ -176,6 +176,17 @@ class TestPin:
             row.pin(row[0], "upper_left")
         with pytest.raises(ValueError, match="pair"):
             row.pin(row[0], ("top", "left", "right"))
+
+    @pytest.mark.parametrize("make", [lambda point: svg.HStack(square()).pin(square(), point),
+                                      lambda point: svg.Callout("Hi", tail=point)], ids=["pin", "tail"])
+    def test_point_errors_spell_points_with_underscores(self, make):
+        with pytest.raises(ValueError, match=r"^unknown point 'topleft'; did you mean 'top_left'\?$"):
+            make("topleft")
+        with pytest.raises(ValueError, match=r"choose one of 'center', 'top_left', 'top', 'top_right'"):
+            make("nowhere")
+
+    def test_a_callout_tail_reads_either_spelling_as_the_underscore_one(self):
+        assert svg.Callout("Hi", tail="top-right").tail == svg.Callout("Hi", tail="top_right").tail == "top_right"
 
     def test_pins_work_in_every_layout(self):
         for make in (svg.VStack, svg.HStack, svg.Overlay, svg.Cascade, lambda *c: svg.Grid(*c, columns=1)):

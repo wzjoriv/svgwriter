@@ -6,14 +6,16 @@ from __future__ import annotations
 
 import math
 import weakref
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from ..._internal._component import component
 from ..._internal._constants import CALLOUT_SHAPE
+from ..._internal._tree import link_id, linked
 from ..elements import Path, Rect
 from ..elements.core import Element
-from ..theme.theme import Theme
+from ..pathdata.data import BBox
+from ..theme.theme import theme_for
 from ._constants import CALLOUT_TAIL, CALLOUT_TAIL_OFFSET, POINTS
 from ._corners import is_per_corner, is_per_side
 from ._layout_box import single_length, style_box
@@ -48,17 +50,18 @@ class Callout(Overlay):
         ``"shout"``, another name in ``svg.registry.callout``, or an outline function. Defaults to
         ``"speech"``.
     tail : str or (length, length), optional
-        The point of the box the tip starts from: ``"bottom-left"``, ``"bottom"``, ``"bottom-right"``,
-        ``"left"``, ``"right"``, ``"top-left"``, ``"top"``, ``"top-right"``; or the tip itself as an
+        The point of the box the tip starts from: ``"bottom_left"``, ``"bottom"``, ``"bottom_right"``,
+        ``"left"``, ``"right"``, ``"top_left"``, ``"top"``, ``"top_right"``; or the tip itself as an
         ``(x, y)`` point from the box's top-left corner, as :func:`svgwriter.paths.callout` takes it (then
-        `tail_offset` is ignored). Defaults to None: ``"bottom-left"``, or with a `target` the point facing it.
+        `tail_offset` is ignored). Defaults to None: ``"bottom_left"``, or with a `target` the point facing it.
     tail_offset : (length, length), optional
         Where the tip lies from that point, right and down. Defaults to None: 14 out from the box on the
-        tail's side, and 16 in from a corner (``(16, 14)`` for ``"bottom-left"``, ``(-14, 0)`` for
+        tail's side, and 16 in from a corner (``(16, 14)`` for ``"bottom_left"``, ``(-14, 0)`` for
         ``"left"``). Ignored with a `target`.
     target : Element, optional
-        An element the tip points at, just off its edge, wherever either of them moves (:attr:`target`).
-        Defaults to None.
+        An element the tip points at, stopping just off its outline (the edge of a circle, a diamond, a
+        turned shape, the shapes of a group, the box of a text), wherever either of them moves
+        (:attr:`target`). Saved with the callout as a link to the target's id. Defaults to None.
     padding : length or sequence of lengths, optional
         Space between the outline and the content. Defaults to None, the theme's ``callout.padding`` dimension
         (8 in ``default``).
@@ -86,18 +89,24 @@ class Callout(Overlay):
     >>> len(note.parts.content.lines)
     2
 
-    The tail can point at another element and follow it:
+    The tail can point at another element and follow it, stopping just off its outline:
 
     >>> doc = svg.Document(300, 200)
     >>> star = doc.paths.star(250, 150, 20)
     >>> tip = doc.add(svg.Callout("Look!", target=star))
     >>> round(tip.parts.bubble.bbox.right) > round(tip.bbox.right)
     True
+    >>> again = svg.Document.from_string(doc.to_string())
+    >>> again.root[2].target.id == star.id
+    True
     """
 
     _parameters: ClassVar[dict[str, tuple[str, Any]]] = {
         "shape": ("shape", CALLOUT_SHAPE), "tail": ("tail", None), "tail_offset": ("tail_offset", None),
-        "padding": ("_padding_given", None), "corner_radius": ("_bubble_radius", None)}
+        "target": ("target", None), "padding": ("_padding_given", None),
+        "corner_radius": ("_bubble_radius", None)}
+    _references: ClassVar[frozenset[str]] = frozenset({"target"})
+    """Parameters that name an element elsewhere in the document; saved as links to its id."""
     _padding_given: PaddingLike | None = None
 
     def __init__(
@@ -125,7 +134,7 @@ class Callout(Overlay):
     @property  # type: ignore[override]
     def _padding(self) -> PaddingLike:
         given = self._padding_given
-        return Theme.current().dimensions["callout.padding"] if given is None else given
+        return theme_for(self).dimensions["callout.padding"] if given is None else given
 
     @_padding.setter
     def _padding(self, value: PaddingLike | None) -> None:
@@ -192,7 +201,7 @@ class Callout(Overlay):
     def tail(self) -> str | tuple[LayoutLength, LayoutLength] | None:
         """The point of the box the tail's tip starts from, or the tip as an ``(x, y)`` point from the box's top-left.
 
-        None means ``"bottom-left"``, or the point facing :attr:`target`.
+        None means ``"bottom_left"``, or the point facing :attr:`target`.
 
         Raises
         ------
@@ -203,7 +212,7 @@ class Callout(Overlay):
         --------
         >>> import svgwriter as svg
         >>> say = svg.Callout("Hi")
-        >>> say.tail, say.tail_offset = "top-right", (-16, -14)
+        >>> say.tail, say.tail_offset = "top_right", (-16, -14)
         >>> say.parts.bubble.bbox.y < 0
         True
         >>> say.tail = (-30, 60)
@@ -216,7 +225,7 @@ class Callout(Overlay):
     @tail.setter
     def tail(self, value: str | Sequence[LayoutLength] | None) -> None:
         if value is None or isinstance(value, str):
-            self._tail = None if value is None else point_name(value).replace("_", "-")
+            self._tail = None if value is None else point_name(value)
             return
         if len(value) != 2:
             raise ValueError(f"tail is a point name or an (x, y) pair, got {value!r}")
@@ -228,22 +237,31 @@ class Callout(Overlay):
     def target(self) -> Element | None:
         """The element the tail points at, or None; the tip follows it when either moves.
 
+        The tip stops :attr:`~svgwriter.Theme.dimensions` ``callout.target_gap`` (4 in ``default``) short of
+        what the target draws, on the way from the tail's point of the box toward the middle of the target:
+        the outline of a shape, turned and scaled as it is drawn; the outlines of a group's shapes; the box
+        of a text or an image, turned with it. Assigning gives the target an id when it has none, which the
+        saved callout links to, so a reopened file points at the same element.
+
         Examples
         --------
         >>> import svgwriter as svg
         >>> doc = svg.Document(300, 200)
         >>> dot = doc.circle(250, 30, 5)
         >>> say = doc.add(svg.Callout("Here", target=dot))
-        >>> say.target is dot, round(say.parts.bubble.bbox.right)
-        (True, 241)
+        >>> say.target is dot, dot.id, round(say.parts.bubble.bbox.right)
+        (True, 'circle1', 241)
         """
         ref = self.__dict__.get("_target")
-        return None if ref is None else ref()
+        held = None if ref is None else ref()
+        return None if held is None else linked(self, held)
 
     @target.setter
     def target(self, value: Element | None) -> None:
         from ..._internal._follow import track, untrack
 
+        if value is not None:
+            link_id(value, self)
         self._target = None if value is None else weakref.ref(value)
         if value is None:
             if "_kept" not in self.__dict__:
@@ -259,26 +277,50 @@ class Callout(Overlay):
             super()._follow_redo()
         object.__setattr__(self, "_stamp", None)
 
+    def _follow_copied(self, placed: Mapping[int, Element]) -> None:
+        """Point a clone at the copy of its target when the target was cloned with it."""
+        super()._follow_copied(placed)
+        held = None if self._target is None else self._target()
+        moved = None if held is None else placed.get(id(held))
+        if moved is not None:
+            self._target = weakref.ref(moved)
+
+    def _box_paint(self) -> BBox | None:
+        """The bubble's paint, or with a :attr:`target` the box alone (and the bubble's stroke): a tail
+        reaching out to another element takes no room in a parent layout, which would move the callout
+        and so the tail again."""
+        if self._target is None:
+            return super()._box_paint()
+        width, height = self._size
+        stroke = self.box.get("stroke") if self.box is not None else None
+        half = 0.0 if stroke in (None, "none") else float(resolve(single_length(
+            self._box_options.get("stroke_width")) or 1, self._scale)) / 2
+        return BBox(-half, -half, width + 2 * half, height + 2 * half)
+
     def _aim(self, width: float, height: float) -> tuple[str, tuple[float, float]] | None:
-        """The tail point facing the target and the tip just off the target's edge, in the callout's frame."""
+        """The tail point facing the target and the tip just off the target's outline, in the callout's frame."""
+        from ..._internal._aim import outline_hit
         from ..._internal._follow import box_exit, box_in
 
-        box = box_in(self.target, self) if self._target is not None else None
-        if box is None:
+        target = self.target
+        box = box_in(target, self) if target is not None else None
+        if target is None or box is None:
             return None
         x, y, w, h = box
-        dx, dy = x + w / 2 - width / 2, y + h / 2 - height / 2
+        cx, cy = x + w / 2, y + h / 2
+        dx, dy = cx - width / 2, cy - height / 2
         if isinstance(self._tail, str):
             name = self._tail
         else:
             column = "left" if dx < -width / 2 else "right" if dx > width / 2 else ""
             row = "top" if dy < -height / 2 else "bottom" if dy > height / 2 else ""
-            name = "-".join(part for part in (row, column) if part) or ("right" if abs(dx) >= abs(dy) else "bottom")
-        fx, fy = POINTS[name.replace("-", "_")]
+            name = "_".join(part for part in (row, column) if part) or ("right" if abs(dx) >= abs(dy) else "bottom")
+        fx, fy = POINTS[name]
         bx, by = fx * width, fy * height
-        ex, ey = box_exit(box, bx - (x + w / 2), by - (y + h / 2))
+        hit = outline_hit(target, self, (bx, by), (cx, cy))
+        ex, ey = box_exit(box, bx - cx, by - cy) if hit is None else hit
         reach = math.hypot(bx - ex, by - ey)
-        gap = float(Theme.current().dimensions["callout.target_gap"])
+        gap = float(theme_for(self).dimensions["callout.target_gap"])
         if reach > gap:
             ex, ey = ex + (bx - ex) * gap / reach, ey + (by - ey) * gap / reach
         return name, (ex, ey)
@@ -326,7 +368,7 @@ class Callout(Overlay):
             content = next(iter(self.slots), None)
             return {} if content is None else dict(content.attributes)
         fresh = Rect(0, 0, 1, 1)
-        style_box(fresh, self._box_options)
+        style_box(fresh, self._box_options, theme_for(self))
         fresh.attributes.pop("rx", None)
         return dict(fresh.attributes)
 
@@ -348,7 +390,7 @@ class Callout(Overlay):
         options = dict(self._box_options)
         if not any(name in options for name in ("fill", "stroke", "shadow")):
             options["fill"] = "surface"
-        style_box(bubble, options)
+        style_box(bubble, options, self._paint_theme())
         bubble.attributes.pop("rx", None)
 
     def _fit_box(self, rect: Any) -> None:
@@ -359,7 +401,7 @@ class Callout(Overlay):
         scale = self._scale
         point = self._tail if aim is None and isinstance(self._tail, tuple) else None
         tail = (self._tail if isinstance(self._tail, str) else CALLOUT_TAIL) if aim is None else aim[0]
-        fx, fy = POINTS[tail.replace("-", "_")]
+        fx, fy = POINTS[tail]
         offset = self._tail_offset
         if point is not None:
             fx = fy = 0.0
@@ -376,7 +418,7 @@ class Callout(Overlay):
         tip = (fx * width + resolve(offset[0], scale), fy * height + resolve(offset[1], scale))
         corner_radius = single_length(self._box_options.get("corner_radius"))
         outline = callout(0.0, 0.0, max(width, 1e-6), max(height, 1e-6), tail=tip, shape=self._shape,
-                          corner_radius=Theme.current().dimensions["callout.radius"] if corner_radius is None
+                          corner_radius=theme_for(self).dimensions["callout.radius"] if corner_radius is None
                           else resolve(corner_radius, scale))
         d = outline.attributes.get("d")
         if rect.attributes.get("d") != d:

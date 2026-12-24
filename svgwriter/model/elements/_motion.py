@@ -199,7 +199,7 @@ class Motion(RevealPresets, ChangePresets, AccentPresets):
             return self._preset(name, function)
         if name in parameters_of(self.element):
             return parameter_preset(self, name)
-        raise ANIMATIONS._missing(name)
+        raise ANIMATIONS._missing(name, attribute=True)
 
     def __dir__(self) -> list[str]:
         return sorted({*super().__dir__(), *ANIMATIONS, *parameters_of(self.element)})

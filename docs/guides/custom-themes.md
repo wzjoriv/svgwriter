@@ -27,6 +27,7 @@ brand = svg.themes.get("default").replace(
 print(brand.style("box"), brand.style("badge"))
 tag = svg.Document(120, 50, theme=brand)
 tag.rect(10, 10, 100, 30, rx=15).as_role("badge")
+tag
 ```
 
 A role value may also be a reference, `"{palette.primary}"` or `"{fonts.sizes.title}"`, alone or inside
@@ -46,7 +47,30 @@ for row in svg.themes.get("paper").keys("dimensions.code"):
 ```
 
 On the command line, `svgwriter theme keys paper --prefix dimensions` and
-`svgwriter theme explain paper palette.muted --color-scheme dark` do the same.
+`svgwriter theme explain paper palette.muted --color-scheme dark` do the same. `theme.schema` holds the kind,
+unit, range and note of every key, as the [theme key reference](../reference/theme-keys.md) shows them.
+
+### From scratch
+
+`svg.Theme(name, palette=..., fonts=..., roles=..., motion=..., dark=..., dimensions=..., label=...)` builds a
+theme without starting from a variant. Whatever it leaves out comes from the standard keys: `border`, `muted`
+and `shadow` derive from `foreground` and `background`, `on_primary` from `primary`, and every standard role
+is there, so a palette of three colors is already a whole theme:
+
+```python
+import svgwriter as svg
+
+plain = svg.Theme("plain", palette={"background": "#fafafa", "foreground": "#111827", "primary": "#2563eb"})
+print(plain.palette.border, plain.style("box"))
+doc = svg.Document(160, 60, theme=plain)
+doc.rect(0, 0, 160, 60).as_role("background")
+card = doc.rect(10, 10, 60, 40, rx=6).as_role("box")
+doc.text("Plain").as_role("title").right_of(card, gap=12)
+doc
+```
+
+Prefer `replace` on a built-in theme when you want its look with a few changes: a variant saves as the few
+lines it changes, while a theme built directly is [written in full](#theme-files).
 
 ## Expressions
 
@@ -76,6 +100,7 @@ brand = svg.themes.get("default").replace(
 print(brand.palette.on_primary.hex, brand.style("badge"))
 tag = svg.Document(120, 50, theme=brand)
 tag.rect(10, 10, 100, 30, rx=15, stroke="#7c3aed", stroke_width=2).as_role("badge")
+tag
 ```
 
 | Kind | Forms |
@@ -147,6 +172,7 @@ page = svg.Document(size="a6-landscape", theme=fine)
 page.rect(10, 10, 128, 85).as_role("box")
 page.line(20, 52, 128, 52).as_role("line")
 print(fine.style("line")["stroke-width"])
+page
 ```
 
 ### What expressions cannot do
@@ -187,10 +213,23 @@ roomy = svg.themes.get("default").replace(name="roomy", dimensions={"radius": 14
                                                                     "chart": {"bar": {"radius": 4}}})
 print(roomy.dimension("code.radius"), roomy.dimensions["code.padding"])
 print(roomy.explain("dimensions.code.radius"))
-with roomy:
-    snippet = svg.Document(240, 60)
-    snippet += svg.CodeBlock("print('rounder')")
+snippet = svg.Document(theme=roomy)
+rounder = snippet.add(svg.CodeBlock("print('rounder')"))
+with svg.themes.get("default"):
+    snippet.add(svg.CodeBlock("print('as before')")).below(rounder, gap=8, align="left")
+snippet
 ```
+
+The sizes come from the theme in effect for each element, by the one rule of
+[Using a theme](themes.md#using-a-theme): an element looks like the nearest theme around it. So a document's theme
+sizes everything in it: `svg.Document(theme=roomy)` draws exactly what a `with roomy:` block around building and
+writing it would. What is closer wins over the document's theme: a `with theme:` block opened after the document
+took its theme, for what is built inside it, and an element's own
+[`theme`](themes.md#part-of-a-drawing-in-another-theme) for its subtree; either also gives them its colors and
+fonts. Outside any document it is the innermost `with theme:` block, else `default`. The same theme gives the
+palette colors that build-time choices read: a layout box's `stroke="primary"` and an effect's default color. A
+component or box made before it joins a document is drawn again in the document's theme as it is added, and again
+when `doc.theme` changes or it moves to another document; one whose drawing you edited by hand keeps it.
 
 ```toml
 [dimensions]
@@ -221,11 +260,11 @@ bold = svg.themes.get("default").replace(roles={
     "title": {"effect": {"name": "long_shadow", "length": 4}},
     "badge": {"fill": "{palette.accent}", "effect": {"name": "glow", "radius": 3, "color": "{palette.accent}"}},
 })
-doc = svg.Document(260, 110, theme=bold)
-doc.rect(0, 0, 260, 110).as_role("background")
+doc = svg.Document(260, 110, theme=bold, background=True)
 doc.text("Results", x=20, y=44).as_role("title")      # still text: selectable, searchable
 doc.circle(200, 70, 16).as_role("badge")
 doc.theme = bold.replace(roles={"title": {"effect": "none"}})   # a variant without the shadow: it goes
+doc
 ```
 
 A filter effect is built once per role and shared by its elements; its shadow color comes from the
@@ -272,6 +311,7 @@ doc = svg.Document(240, 100, theme=wobbly)
 doc.rect(16, 16, 90, 60).as_role("box")
 doc.rect(134, 16, 90, 60).as_role("box")
 doc.line(106, 46, 134, 46).as_role("line")
+doc
 ```
 
 ```toml
@@ -286,8 +326,7 @@ cursive`) and a faint dashed grid.
 ```python
 import svgwriter as svg
 
-doc = svg.Document(420, 260, theme="sketch")
-doc.rect(0, 0, 420, 260).as_role("background")
+doc = svg.Document(420, 260, theme="sketch", background=True)
 for x in range(20, 420, 40):
     doc.line(x, 0, x, 260).as_role("grid")
 doc.text("Hand-drawn plan", x=24, y=40).as_role("title")
@@ -300,6 +339,7 @@ doc.rect(24, 170, 90, 50).as_role("accent")
 doc.polygon([(150, 220), (190, 170), (230, 220)]).as_role("success")
 doc.circle(290, 196, 8).as_role("dot")
 doc.text("a quick caption", x=260, y=240).as_role("caption")
+doc
 ```
 
 `"path_effect": "none"` removes one in a variant; state roles cannot add one. Names and options are checked
@@ -319,10 +359,10 @@ banner = svg.themes.get("default").dark.replace(roles={
     "banner": {"fill": {"gradient": "theme", "angle": 90}, "rx": "10"},
     "panel": {"fill": {"pattern": "dots", "gap": 10}, "stroke": "{palette.border}"},
 })
-doc = svg.Document(260, 120, theme=banner)
-doc.rect(0, 0, 260, 120).as_role("background")
+doc = svg.Document(260, 120, theme=banner, background=True)
 doc.rect(16, 16, 110, 88).as_role("banner")
 doc.rect(140, 16, 104, 88).as_role("panel")
+doc
 ```
 
 ```toml
@@ -339,9 +379,9 @@ when it is written. A gradient made outside any `with theme:` block is dark in a
 import svgwriter as svg
 
 paint = svg.gradients.theme(angle=90)          # built with the default (light) palette
-doc = svg.Document(200, 80, color_scheme="dark")
-doc.rect(0, 0, 200, 80).as_role("background")
+doc = svg.Document(200, 80, color_scheme="dark", background=True)
 doc.rect(20, 16, 160, 48, rx=8, fill=paint)    # written with the dark primary and accent
+doc
 ```
 
 ## Nested roles and inheritance
@@ -372,6 +412,7 @@ doc.line(60, 64, 60, 100).as_role("man")
 found = people.resolve("man.head.smile")      # where each value comes from
 print(found.chain)                            # ('man', 'man.head', 'man.head.smile')
 print(dict(found.origins))                    # {'stroke': 'man.head.smile', 'stroke-width': 'man', 'fill': 'man.head.smile'}
+doc
 ```
 
 Each role's rule in the output holds its whole merged style, so an element needs only its own class and
@@ -399,6 +440,7 @@ ui = svg.themes.get("default").replace(roles={
 doc = svg.Document(200, 70, theme=ui)
 doc.rect(20, 15, 160, 40).as_role("button")
 doc.text("Hover me", x=100, y=40, text_anchor="middle").as_role("label")
+doc
 ```
 
 ```toml
@@ -414,7 +456,7 @@ also resolves references against the document theme.
 The `[motion]` table sets what `element.animate` presets use when the caller gives no `duration` or `ease`: `duration`
 (seconds, default 1), `easing` (`linear`, `ease`, `ease-in`, `ease-out`, `ease-in-out`, `step-start`,
 `step-end`; default `linear`) and `stagger`, the step of `animate.stagger(...)` (seconds, default 0.2). The theme
-is the element's document theme, else a `with theme:` block's; values a preset is given win.
+is the one in effect for the element, as for [dimensions](#dimensions); values a preset is given win.
 
 ```python
 import svgwriter as svg
@@ -424,6 +466,7 @@ doc = svg.Document(200, 60, theme=snappy)
 row = doc.group(*(svg.circle(30 + 35 * i, 30, 12).as_role("dot") for i in range(5)))
 row.animate.stagger("fade_in")                 # 0.4 s each, 0.1 s apart, easing out
 print(snappy.motion["duration"], row.children[1].children[0].get("begin"))
+doc
 ```
 
 ```toml
@@ -447,6 +490,7 @@ doc = svg.Document(120, 60, theme="brand")
 doc.rect(10, 10, 100, 40, rx=6).as_role("box")
 print("brand" in svg.themes.list())
 svg.registry.theme.unregister("brand")
+doc
 ```
 
 A package ships themes through the `svgwriter.theme` entry-point group (see
@@ -544,7 +588,17 @@ PNG and embedded in PDF; for SVG, `doc.embed_fonts()` writes it into the file (s
 Reading a theme file stops at its first problem. `svg.Theme.check(path)`, or `svgwriter theme check FILE` on
 the command line, reports every problem at once, one line per key: invalid TOML, unknown keys with the closest
 names, values of the wrong kind or out of range with the column of the expression, cycles, and the keys that
-use a broken key (`palette.accent: uses palette.primary, which has an error`).
+use a broken key:
+
+```python
+import svgwriter as svg
+
+with open("bad.toml", "w", encoding="utf-8") as file:
+    file.write('name = "bad"\n[palette]\nprimary = "#ff"\naccent = "=lighten({palette.primary}, 0.2)"\n'
+               '[roles.box]\nfil = "red"\n')
+for problem in svg.Theme.check("bad.toml"):
+    print(problem)
+```
 
 Role values are checked once they resolve, so theme files are safe to take from untrusted sources:
 

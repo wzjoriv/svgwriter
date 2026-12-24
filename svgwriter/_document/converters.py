@@ -1,8 +1,9 @@
 """
 The built-in converters of ``svg.registry.converter``: Python objects in and out of documents.
 
-Registered in the order ``doc.add`` tries them (after yours): graphs, numpy arrays, matplotlib figures, PIL
-images, skia pictures and paths, shapely (and other ``__geo_interface__``) geometries, then objects with an IPython ``_repr_*_`` method.
+Registered in the order ``doc.add`` tries them (after yours): maps (geographic data with a CRS, street graphs),
+graphs, numpy arrays, matplotlib figures, PIL images, skia pictures and paths, shapely (and other
+``__geo_interface__``) geometries, then objects with an IPython ``_repr_*_`` method.
 """
 
 from __future__ import annotations
@@ -29,6 +30,7 @@ else:
 __all__ = [
     "GraphConverter",
     "IPythonConverter",
+    "MapConverter",
     "MatplotlibConverter",
     "NumpyConverter",
     "PilConverter",
@@ -55,6 +57,24 @@ def _size(document: Document) -> tuple[float, float]:
     from ..ops._render import document_size
 
     return document_size(document)
+
+
+@CONVERTERS.register
+class MapConverter(Converter):
+    """Geographic data in: osmnx street graphs and geopandas objects with a ``crs``, drawn as a
+    :class:`svgwriter.geo.Map` (projected, north up, in themed layers, credited)."""
+
+    name = "map"
+
+    def reads(self, item: object) -> bool:
+        from ..library.geo import is_geographic
+
+        return is_geographic(item)
+
+    def read(self, item: Any) -> Element:
+        from ..library.geo import Map
+
+        return Map(item)
 
 
 @CONVERTERS.register

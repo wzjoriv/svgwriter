@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING, Any, cast, overload
 from ...._internal._constants import DEFINITION_KEY, FOLLOWERS, HOVER_STYLE, LINK_WRAPPER
 from ...._internal._frames import PENDING_SPACE, settle_space
 from ...._internal._generation import _CURRENT, _SHAPES
+from ...._internal._theme_frames import THEMED
 from ._categories import ContentModel
 from ._constants import FILTER_INPUTS
 from ._query import id_index, note_ids, write_id
@@ -449,7 +450,7 @@ class TreeEditing(_Host):
         if isinstance(child, str):
             if ContentModel.TEXT not in self.content_model:
                 raise TypeError(f"<{self.tag}> cannot contain text")
-        elif isinstance(child, Element):
+        else:
             if ContentModel.ELEMENTS not in self.content_model:
                 raise TypeError(f"<{self.tag}> cannot contain elements")
             wrapper = child.parent
@@ -465,8 +466,6 @@ class TreeEditing(_Host):
             adopt_page_lengths(child, page_unit(cast("Element", self)))
             if PENDING_SPACE in child.__dict__:  # made from points of another element (see _frames)
                 settle_space(child)
-        else:
-            raise TypeError(f"cannot append {type(child).__name__}")
         _append(self.children, child)  # the tracked list's append, without its extra call
         _CURRENT[0] = _SHAPES[0] = None
         if isinstance(child, Element):
@@ -486,6 +485,10 @@ class TreeEditing(_Host):
         note_ids(root, id_index(root), subtree.iter())
         for element in subtree.iter():
             _localize(element, root)
+        if THEMED[0]:
+            from ...theme.theme import follow_theme
+
+            follow_theme(subtree)
 
     def add_all(self, children: Iterable[C]) -> list[C]:
         """Add every child in *children* at the end and return them as a list.

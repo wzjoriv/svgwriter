@@ -60,7 +60,7 @@ class TestExport:
     def test_a_visibility_window_becomes_an_appear_and_a_disappear(self) -> None:
         doc = svg.Document(20, 20)
         rect = doc.rect(0, 0, 5, 5, visibility="hidden")
-        rect.add(svg.elements.Set("visibility", "visible", begin="1s;3s", end="2s;4s"))
+        rect.add(svg.Set("visibility", "visible", begin="1s;3s", end="2s;4s"))
         effects = slide_animations(doc).effects
         assert sorted((e.begin, e.kind) for e in next(iter(effects.values()))) == [
             (1.0, "appear"), (2.0, "disappear"), (3.0, "appear"), (4.0, "disappear")]

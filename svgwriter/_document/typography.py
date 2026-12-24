@@ -52,10 +52,65 @@ class Typography:
         >>> len(doc.used_faces(serif))
         1
         """
+        return [face for face, _ in self._face_text(typefaces)]
+
+    def embed_fonts(self, *typefaces: Typeface, subset: bool = True) -> StyleTag | None:
+        """Add ``@font-face`` rules carrying the used fonts, so the SVG file shows them anywhere.
+
+        Only the faces the text actually uses are written, each once, as base64
+        data URIs in a ``<style>`` at the top of the document, and each holds only
+        the glyphs its text needs: a title in a system font adds kilobytes, not
+        the megabytes of the whole file. Call it once, after the text is in place.
+
+        Parameters
+        ----------
+        *typefaces : Typeface
+            The families to embed. Defaults to every :class:`~svgwriter.Typeface`
+            made in this session.
+        subset : bool, optional
+            Cut each font down to the characters of the text set in it (both
+            cases, plus what its ligatures and alternates reach; see
+            :meth:`Face.subset`). Defaults to True; False embeds whole files, for
+            text a script or the reader changes later.
+
+        Returns
+        -------
+        StyleTag or None
+            The new ``<style>``, or None when no text uses the typefaces.
+
+        See Also
+        --------
+        used_faces : The faces that would be written.
+        Typeface.to_css : The rules of one family.
+
+        Notes
+        -----
+        The subset comes from HarfBuzz, which svgwriter already uses to shape text, so it needs nothing
+        extra. A font it cannot read is embedded whole.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> sans = svg.Typeface("sans-serif")
+        >>> doc = svg.Document(100, 40)
+        >>> _ = doc.text("Hi", x=0, y=20, font=sans)
+        >>> "@font-face" in doc.embed_fonts(sans).css
+        True
+        >>> len(doc.embed_fonts(sans).css) < len(doc.embed_fonts(sans, subset=False).css)
+        True
+        """
+        found = self._face_text(typefaces)
+        if not found:
+            return None
+        return self.add_style("\n".join(face.to_css(text=text if subset else None)  # type: ignore[attr-defined]
+                                         for face, text in found))
+
+    def _face_text(self, typefaces: tuple[Typeface, ...]) -> list[tuple[Face, str]]:
+        """Each used face, in first-use order, with the characters set in it."""
         from ..ops.typeface import known_typefaces
 
         known = {typeface.name.lower(): typeface for typeface in typefaces or known_typefaces()}
-        faces: dict[int, Face] = {}
+        faces: dict[int, tuple[Face, set[str]]] = {}
         with self._prepared():  # type: ignore[attr-defined]
             rules = rules_of(self.root)  # type: ignore[attr-defined]
             for element in self.root.iter():  # type: ignore[attr-defined]
@@ -68,43 +123,7 @@ class Typography:
                     if family in known:
                         chosen = known[family].face(weight, style)  # type: ignore[arg-type]
                         original = next(face for face in known[family].faces if face.typeface is chosen.typeface)
-                        faces.setdefault(id(original), original)
+                        _, characters = faces.setdefault(id(original), (original, set()))
+                        characters.update(*(child for child in element.children if isinstance(child, str)))
                         break
-        return list(faces.values())
-
-    def embed_fonts(self, *typefaces: Typeface) -> StyleTag | None:
-        """Add ``@font-face`` rules carrying the used fonts, so the SVG file shows them anywhere.
-
-        Only the faces the text actually uses are written, each once, as base64
-        data URIs in a ``<style>`` at the top of the document. Call it once,
-        after the text is in place.
-
-        Parameters
-        ----------
-        *typefaces : Typeface
-            The families to embed. Defaults to every :class:`~svgwriter.Typeface`
-            made in this session.
-
-        Returns
-        -------
-        StyleTag or None
-            The new ``<style>``, or None when no text uses the typefaces.
-
-        See Also
-        --------
-        used_faces : The faces that would be written.
-        Typeface.to_css : The rules of one family.
-
-        Examples
-        --------
-        >>> import svgwriter as svg
-        >>> sans = svg.Typeface("sans-serif")
-        >>> doc = svg.Document(100, 40)
-        >>> _ = doc.text("Hi", x=0, y=20, font=sans)
-        >>> "@font-face" in doc.embed_fonts(sans).css
-        True
-        """
-        faces = self.used_faces(*typefaces)
-        if not faces:
-            return None
-        return self.add_style("\n".join(face.to_css() for face in faces))  # type: ignore[attr-defined]
+        return [(face, "".join(sorted(characters))) for face, characters in faces.values()]

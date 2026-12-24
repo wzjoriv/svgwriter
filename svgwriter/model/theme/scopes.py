@@ -19,17 +19,16 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 from ..._internal._constants import ROLE_CLASS_PREFIX, SCOPE_SCHEME_KEY, SCOPE_THEME_KEY
+from ..._internal._messages import suggest
 from ...errors import ThemeError
 from ._constants import (
     COLOR_SCHEMES,
     DOCUMENT_SCHEME_KEY,
-    DOCUMENT_THEME_KEY,
     SCOPE_CLASS_PREFIX,
     SCOPE_ROLE,
     SCOPE_SPECIFICITY,
 )
-from ._validate import suggest
-from .theme import Theme, role_state, themes
+from .theme import Theme, role_state, theme_for, themes
 
 if TYPE_CHECKING:
     from ..elements.core import Element
@@ -103,9 +102,12 @@ def element_theme(element: Element) -> Theme | None:
 
 
 def set_theme(element: Element, value: Theme | str | None) -> None:
-    """Give *element* its own theme, or None to follow the theme in effect around it."""
+    """Give *element* its own theme, or None to follow the theme in effect around it; its components follow."""
+    from .theme import follow_theme
+
     if value is None:
         element.attributes.pop(SCOPE_THEME_KEY, None)
+        follow_theme(element)
         return
     if isinstance(value, str):
         try:
@@ -116,6 +118,7 @@ def set_theme(element: Element, value: Theme | str | None) -> None:
         raise TypeError(f"theme takes a Theme, a registered theme name or None, got {type(value).__name__}")
     element.attributes[SCOPE_THEME_KEY] = value
     note_scope()
+    follow_theme(element)
 
 
 def set_scheme(element: Element, value: str | None) -> None:
@@ -145,8 +148,8 @@ def shown_theme(theme: Theme, scheme: str | None) -> tuple[Theme, bool]:
 
 
 def drawn_side(element: Element) -> Theme:
-    """The theme side *element* is drawn in: the nearest scope's theme and side, else the document's, else the
-    theme in effect; ``"auto"`` gives the light side.
+    """The theme side *element* is drawn in: the nearest scope's theme and side, else the theme in effect for it
+    (:func:`~svgwriter.model.theme.theme.theme_for`); ``"auto"`` gives the light side.
 
     Examples
     --------
@@ -165,9 +168,8 @@ def drawn_side(element: Element) -> Theme:
         if side is None and attributes.get(SCOPE_SCHEME_KEY):
             side = str(attributes[SCOPE_SCHEME_KEY])
         node = node.parent
-    root = element.root.__dict__
-    document: Theme = root.get(DOCUMENT_THEME_KEY) or Theme.current() if theme is None else theme
-    return shown_theme(document, side or root.get(DOCUMENT_SCHEME_KEY))[0]
+    around = theme_for(element) if theme is None else theme
+    return shown_theme(around, side or element.root.__dict__.get(DOCUMENT_SCHEME_KEY))[0]
 
 
 def _class_of(theme: Theme, paired: bool, taken: set[str]) -> str:
@@ -276,8 +278,10 @@ def scope_marks(scopes: list[Scope]) -> Generator[None, None, None]:
     def mark(element: Element, names: list[str]) -> None:
         old = element.attributes.get("class")
         own = str(old).split() if old else []
-        saved.append((element, old, getattr(element.attributes, "stamp", None)))
+        stamp = getattr(element.attributes, "stamp", None)
+        saved.append((element, old, stamp))
         element.attributes["class"] = " ".join(own + [name for name in names if name not in own])
+        element.attributes.stamp = stamp  # type: ignore[attr-defined]
 
     inked = {id(root) for scope in scopes for root in scope.roots
              if not isinstance(root, Shape) and computed(root, "fill", None) is None}

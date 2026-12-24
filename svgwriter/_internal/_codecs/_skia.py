@@ -59,8 +59,15 @@ def skia_frames(data: bytes) -> tuple[list[np.ndarray], list[float], int] | None
     >>> frames, seconds, plays = skia_frames(doc.export("gif", fps=2))
     >>> len(frames), seconds, plays
     (2, [0.5, 0.5], 0)
+
+    Notes
+    -----
+    The codec reads frames straight from the ``Data`` it opened without holding a reference to it, so the
+    ``Data`` stays bound here until every frame is decoded; a temporary one is freed at once and the WebP
+    frames then decode from reused memory, failing or garbled depending on the allocator.
     """
-    codec = sk.Codec.MakeFromData(sk.Data.MakeWithCopy(data))
+    encoded = sk.Data.MakeWithCopy(data)
+    codec = sk.Codec.MakeFromData(encoded)
     if codec is None or not hasattr(codec, "getFrameCount") or codec.getFrameCount() < 2:
         return None
     size = codec.getInfo()

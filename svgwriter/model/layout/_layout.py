@@ -229,12 +229,15 @@ class Layout(LayoutBounds):
 
     def _part_baseline(self, name: str) -> dict[str, Any]:
         """The attributes a part of the layout has as the layout styles it, before any edit."""
+        from ..theme.theme import theme_for
+
+        theme = theme_for(self)
         if name == "border":
             border = Path("M0 0Z")
-            style_border(border, self._box_options)
+            style_border(border, self._box_options, theme)
             return dict(border.attributes)
         fresh = Path("M0 0Z") if is_per_corner(self._box_options.get("corner_radius")) else Rect(0, 0, 1, 1)
-        style_box(fresh, self._box_options)
+        style_box(fresh, self._box_options, theme)
         return dict(fresh.attributes)
 
     def _part_edits(self) -> dict[str, dict[str, Any]]:

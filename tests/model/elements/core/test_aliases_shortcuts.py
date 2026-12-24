@@ -56,10 +56,12 @@ class TestAliases:
         assert "circle" in svg.__all__ and "linear_gradient" in svg.__all__ and "FeGaussianBlur" not in svg.__all__
         assert "fe_gaussian_blur" not in svg.__all__ and "font_face" not in svg.__all__ and "Font" not in svg.__all__
         assert "filter" not in svg.__all__ and "set" not in svg.__all__
-        assert svg.filter is svg.Filter and not hasattr(svg, "Set")
+        assert svg.filter is svg.Filter and svg.set is svg.Set and "Set" in svg.__all__
+        assert "AnimateColor" not in svg.__all__ and not hasattr(svg, "AnimateColor")
         namespace: dict[str, object] = {}
         exec("from svgwriter import *", namespace)
-        assert "filter" not in namespace and builtins.set is set
+        assert "filter" not in namespace and "set" not in namespace and namespace["Set"] is svg.Set
+        assert builtins.set is set
 
     def test_alias_builds_elements(self) -> None:
         group = svg.group(svg.circle(1, 2, 3), svg.rect(0, 0, 1, 1), svg.linear_gradient())

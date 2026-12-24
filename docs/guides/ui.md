@@ -15,21 +15,25 @@ form = doc.add(svg.VStack(
     svg.HStack(svg.ui.Button("Save", icon="ui.check"), svg.ui.Button("Cancel", variant="ghost"), gap=8),
     gap=14, padding=16,
 ))
+doc
 ```
 
-| Kind | Components |
-| --- | --- |
-| labels | `Badge`, `Button`, `Kbd`, `Avatar` |
-| controls | `Toggle`, `Checkbox`, `Radio`, `Slider` |
-| meters | `ProgressBar`, `ProgressRing`, `Rating` |
-| data | `Table`, `KeyValueList`, `Stat`, `Timeline` |
-| navigation | `Tabs`, `Breadcrumbs`, `Steps` |
-| messages and containers | `Alert`, `ChatBubble`, `Divider`, `Card` |
+| Kind (tag) | Components | Section |
+| --- | --- | --- |
+| `label` | `Badge`, `Kbd`, `Avatar` | [Labels](#labels) |
+| `control` | `Button`, `Toggle`, `Checkbox`, `Radio`, `Slider` | [Labels](#labels), [Controls](#controls) |
+| `meter` | `ProgressBar`, `ProgressRing`, `Rating` | [Meters](#meters) |
+| `data` | `Table`, `KeyValueList`, `Stat`, `Timeline` | [Data](#data) |
+| `navigation` | `Tabs`, `Breadcrumbs`, `Steps` | [Navigation](#navigation) |
+| `message` | `Alert`, `ChatBubble`, `Divider` | [Alerts, dividers and cards](#alerts-dividers-and-cards), [Chat messages](#chat-messages) |
+| `container` | `Card` | [Alerts, dividers and cards](#alerts-dividers-and-cards) |
 
 Every component takes the same few choices: `tone=` picks a palette color (`"neutral"`, `"primary"`, `"info"`,
 `"success"`, `"warning"`, `"error"`), `font_size=` the size (each measure follows it), and the colors come from
 the theme, so a dark page or `color_scheme="dark"` draws them dark. `svg.ui.list()` names them all and
-`svg.ui.list("control")` one kind.
+`svg.ui.list("control")` one kind, by the tags above. Components are drawings, not live controls: a
+`Toggle` shows a switch in one state, and a page that should react to the pointer uses
+[hover and click animations](animation.md#started-by-a-click-or-hover), or [widgets](widgets.md) for real controls beside a drawing.
 
 ## Labels
 
@@ -51,11 +55,16 @@ buttons = doc.add(svg.HStack(
     svg.ui.Button(icon="ui.settings", variant="soft"),
     gap=8, align="center",
 )).below(badges, gap=14)
+doc
 ```
 
+A button with only an `icon=` is a square icon button. `width=` gives a button a fixed width with the label
+centered, and `corner_radius=` rounds it more or less than the theme's radius.
+
 `Kbd` draws keyboard keys: one key, a shortcut written with `+` or the keys as a list. `Avatar` shows a
-picture (`image=`) or the initials of a name on a disc in a tone picked from the name, with an optional status
-dot:
+picture (`image=`) or the initials of a name on a disc `size=` across (40), in a tone picked from the name
+unless `tone=` sets one, with an optional `status=` dot (`"online"`, `"away"`, `"busy"` or `"offline"`);
+`corner_radius=` makes it a rounded square:
 
 ```python
 doc = svg.Document(360, 70)
@@ -66,6 +75,7 @@ people = doc.add(svg.HStack(
     svg.ui.Avatar("Alan Turing", corner_radius=10),
     gap=8,
 )).right_of(keys, gap=24)
+doc
 ```
 
 ## Controls
@@ -83,18 +93,22 @@ settings = doc.add(svg.VStack(
     svg.ui.Slider(0.7, width=200),
     gap=10,
 )).translate(16, 16)
+doc
 ```
 
 ## Meters
 
-`ProgressBar` and `ProgressRing` fill to a value from 0 to 1; `text=` takes a format field for the value
-(`"{:.0%}"`, the ring's default). `Rating` fills stars up to its value, a fraction of a star in part:
+`ProgressBar` and `ProgressRing` fill to a value from 0 to 1 (values outside are clamped); `text=` takes a
+format field for the value (`"{:.0%}"`, the ring's default; `None` for no text). A bar is `width` by `height`
+(160 by 8), a ring `size=` across with a track `thickness=` thick. `Rating` fills stars up to its value, a
+fraction of a star in part, out of `out_of=` stars (5) of `size=` 16:
 
 ```python
 doc = svg.Document(340, 90)
 upload = doc.add(svg.ui.ProgressBar(0.62, width=180, text="{:.0%}")).translate(16, 20)
 ring = doc.add(svg.ui.ProgressRing(0.8, size=56, tone="success")).right_of(upload, gap=24)
 stars = doc.add(svg.ui.Rating(3.5)).below(upload, gap=18)
+doc
 ```
 
 Every value is a parameter, so setting it draws the meter again and `animate` runs it: the bar fills over two
@@ -104,6 +118,7 @@ seconds wherever SMIL plays (see [Animating parameters](components.md#animating-
 doc = svg.Document(220, 30)
 bar = doc.add(svg.ui.ProgressBar(0.0, text="{:.0%}")).translate(10, 10)
 bar.animate.value(1.0, 2, ease="ease-out")
+doc
 ```
 
 ## Data
@@ -119,12 +134,19 @@ plans = doc.add(svg.ui.Table(
      {"Plan": "Business", "Seats": 100, "Price": 199}],
     format="${:,}",
 )).translate(16, 16)
+doc
 ```
 
 `format=` applies to every number, seats too; give the cells as text where a column needs its own format.
+`header=` names the columns of plain rows (rows as dicts and data frames bring their own),
+`text_align=` sets where text sits in each column (`"start"`, `"center"`, `"end"`, one for all or one per
+column; numbers sit at the end by default), `column_widths=` fixes the widths and `zebra=False` drops the
+stripes for a rule under each row. The table's parts are `stripes`, `header`, `rules` and `cells`.
 `KeyValueList` lines up names and values in two columns, and `Stat` is a figure with its title and change,
-green or red by whether the change is good (`good="down"` for costs and errors). A `Timeline` puts dated
-events on a line, down the page or across, the ones up to `current` done:
+green or red by whether the change is good (`good="down"` for costs and errors); a number as `change` is a
+fraction written as a signed percentage (`0.12` reads `+12%`). `key_width=` fixes the width of a list's name column. A `Timeline` puts dated
+events (`(date, title)` or `(date, title, text)`) on a line, down the page or across, `spacing=` apart, the
+ones up to `current` done:
 
 ```python
 doc = svg.Document(460, 210)
@@ -135,24 +157,28 @@ errors = doc.add(svg.ui.Stat(14, title="Open bugs", change="-5", good="down", no
 story = doc.add(svg.ui.Timeline([("2019", "Founded"), ("2022", "First release", "Version 1.0"),
                                  ("2025", "1M users")], direction="horizontal", spacing=130, current=1))
 story.below(specs, gap=28)
+doc
 ```
 
 ## Navigation
 
-`Tabs` marks the selected tab with a line under it or a tinted pill (`variant="pills"`). `Breadcrumbs` shows
-the path to a page, and `Steps` numbers the steps of a process, the ones before `current` checked:
+`Tabs` marks the `selected` tab (counted from 0) with a line under it or a tinted pill (`variant="pills"`).
+`Breadcrumbs` shows the path to a page, the places split by chevrons or by any `separator=` text (`"/"`), and
+`Steps` numbers the steps of a process, the ones before `current` checked, `spacing=` apart:
 
 ```python
 doc = svg.Document(420, 170)
 tabs = doc.add(svg.ui.Tabs(["Overview", "Activity", "Settings"], selected=1)).translate(16, 16)
 path = doc.add(svg.ui.Breadcrumbs(["Home", "Projects", "Poster"])).below(tabs, gap=16)
 order = doc.add(svg.ui.Steps(["Cart", "Shipping", "Payment", "Done"], current=2)).below(path, gap=20)
+doc
 ```
 
 ## Alerts, dividers and cards
 
-An `Alert` is a message on a tinted panel with a stripe, an icon and a title; it wraps to its `width`. A
-`Divider` is a rule with optional text in it. A `Card` is a raised panel stacking a title, a subtitle and any
+An `Alert` is a message on a tinted panel with a stripe, an icon and a title; it wraps to its `width` (360).
+`icon=False` drops the icon and an icon name sets another; the tone is `"info"` by default. A `Divider` is a
+rule `width` long with optional text in it, centered or at the `text_align=` `"start"` or `"end"`. A `Card` is a raised panel stacking a title, a subtitle and any
 content: a [`VStack`](layout.md#stacks) on the theme's `card` role, so it takes every stack option and sizes to
 what it holds:
 
@@ -166,6 +192,7 @@ tiles = doc.add(svg.HStack(
     svg.ui.Card(svg.ui.Stat("1,284", title="Signups", change=-0.03)),
     gap=12,
 )).below(rule, gap=18)
+doc
 ```
 
 ## Chat messages
@@ -185,6 +212,7 @@ thread = doc.add(svg.VStack(
     svg.ui.ChatBubble(svg.paths.star(0, 0, 40, 18, fill="gold"), side="end", variant="ghost", time="12:01"),
     gap=10, padding=16,
 ))
+doc
 ```
 
 `tone=` and `variant=` (`"soft"`, `"solid"`, `"outline"`, `"ghost"`) restyle a bubble as they do a button, and
@@ -209,7 +237,8 @@ restyle any of them ({doc}`themes`):
 | `ui.key`, `ui.key.edge` | a key cap and its bottom edge |
 | `ui.star`, `ui.star.empty` | filled stars (the palette's accent) and empty ones |
 
-The tones are the palette's `muted`, `primary`, `secondary`, `success`, `warning` and `error` colors.
+Each tone takes one palette color: `neutral` the `muted` color, `primary` the `primary`, `info` the
+`secondary`, and `success`, `warning` and `error` their own.
 `color_scheme="dark"` draws one component in the dark side of the theme on a light page (see
 [Part of a drawing in another theme](themes.md#part-of-a-drawing-in-another-theme)):
 
@@ -219,6 +248,7 @@ light = doc.add(svg.ui.Button("Light", icon="ui.check")).translate(16, 16)
 panel = doc.add(svg.HStack(svg.ui.Button("Dark", icon="ui.check"), svg.ui.Toggle("On", checked=True),
                            gap=10, padding=8, fill="background", color_scheme="dark", align="center"))
 panel.right_of(light, gap=16)
+doc
 ```
 
 ## Editing and saving
@@ -235,7 +265,24 @@ doc = svg.Document(200, 40)
 doc.add(toggle).translate(10, 10)
 again = svg.Document.from_string(doc.to_string())[0]
 print(type(again).__name__, again.checked)     # Toggle True
+doc
 ```
 
 Building one of your own on the same roles keeps it in step with the theme: give its parts
 `as_role("ui.track")`, `as_role("ui.success.soft")` and the rest, and its text `ui.text` or `ui.muted`.
+
+## When a component complains
+
+Each choice is checked as the component is made, and the message names the component, the argument and the
+choices:
+
+| Message | Fix |
+| --- | --- |
+| `ValueError: unknown badge tone 'danger': use 'neutral', 'primary', 'info', 'success', 'warning', 'error'` | one of the six tones |
+| `ValueError: unknown button variant 'link': use 'solid', 'soft', 'outline', 'ghost'` | badges take `soft`, `solid` and `outline`; buttons and chat bubbles also `ghost` |
+| `ValueError: unknown avatar status 'dnd': use 'online', 'away', 'busy', 'offline'` | one of the four |
+| `ValueError: tabs selected 3 is out of range for 1 items` | count tabs and steps from 0 |
+| `ValueError: the table has 2 columns but column_widths gives 1` | one width (or alignment) per column |
+| `UnknownNameError: unknown icon 'nope.x'; ...` | an icon name from {doc}`icons` |
+
+The [interface components reference](../reference/components.md#interface-components) lists every argument.

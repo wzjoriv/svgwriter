@@ -8,8 +8,7 @@ decides how each role looks. Changing the theme restyles the whole drawing. This
 ```python
 import svgwriter as svg
 
-doc = svg.Document(240, 100, color_scheme="dark")
-doc.rect(0, 0, 240, 100).as_role("background")
+doc = svg.Document(240, 100, color_scheme="dark", background=True)
 doc.text("Results", x=16, y=34).as_role("title")
 doc.rect(16, 50, 90, 34, rx=6).as_role("box")
 doc += svg.paths.star(200, 60, 20, 8)          # builder shapes carry roles already
@@ -17,18 +16,28 @@ doc += svg.paths.arrow(110, 67, 160, 67)
 
 dark = doc.snapshot(0)                                  # a still of the dark one, to compare
 doc.theme = "paper"                               # restyle everything
-print(doc.to_string()[:200])
+print(doc.theme.name, doc.theme.style("title"))
+svg.show(doc, dark)
 ```
 
 ## Using a theme
 
-- `svg.Document(theme=...)` takes a `Theme` or a registered name; `doc.theme` reads or changes it.
-- `with theme:` makes a theme the default for documents created in the block. It is a context variable,
-  so threads and async tasks each keep their own; outside any block the default is `default`.
+- `svg.Document(theme=...)` takes a `Theme` or a registered name; `doc.theme` reads or changes it. The theme
+  styles everything in the document, sizes and fonts of components and layouts included, just as a `with theme:`
+  block around building and writing it would.
+- `with theme:` makes a theme the default for documents created in the block and for elements outside any
+  document. A block opened inside a document's life is a [scope](#part-of-a-drawing-in-another-theme) for what is
+  built in it: its colors, fonts and [sizes](custom-themes.md#dimensions). It is a context variable, so threads
+  and async tasks each keep their own; outside any block the default is `default`.
+- One rule decides which theme draws an element: **an element looks like the nearest theme around it.** Nearest
+  first, that is its own `el.theme` or one an ancestor sets, a `with theme:` block it was built in, the document's
+  theme, and outside any document the innermost `with theme:` block.
 - `color_scheme="dark"` (or `"light"`, `"auto"`) picks a side of the theme; `svg.themes.get("paper").dark` is
   that side as a theme of its own (Noir). See [Light and dark](#light-and-dark).
 - `theme.style(role)` gives a role's resolved `Style`, for elements styled inline instead of by class;
-  `theme.palette.primary` gives a single color.
+  `theme.palette.primary` gives a single color, and `theme.is_dark` says whether its background is dark.
+- `svg.Theme.of(x)` turns a `Theme`, a registered name or None (the current theme) into a theme, for
+  functions of your own that take any of them.
 
 ```python
 import svgwriter as svg
@@ -38,6 +47,7 @@ with svg.themes.get("print"):
     figure.rect(4, 4, 192, 72).as_role("box")
     figure.text("Figure 1", x=16, y=50).as_role("caption")
 print(figure.theme.name, svg.Theme.current().name)
+figure
 ```
 
 ## Built-in themes
@@ -112,13 +122,13 @@ duo = svg.themes.get("paper").replace(name="duo", dark={
 })
 pictures = []
 for scheme in ("light", "dark"):
-    doc = svg.Document(220, 110, theme=duo, color_scheme=scheme)
-    doc.rect(0, 0, 220, 110).as_role("background")
+    doc = svg.Document(220, 110, theme=duo, color_scheme=scheme, background=True)
     doc.rect(16, 16, 110, 78, rx=8).as_role("box")
     doc.circle(170, 55, 30).as_role("shape")
     doc.text(duo.side(scheme).label, x=30, y=60).as_role("title")
     pictures.append(doc)
 print(duo.dark.label, duo.side("light").label)
+svg.show(*pictures)
 ```
 
 Only role styles switch: presets built from theme colors (gradients, effects) and path effects come from the
@@ -152,14 +162,14 @@ phone. Both are also keywords of every element (`svg.group(..., color_scheme="da
 ```python
 import svgwriter as svg
 
-doc = svg.Document(420, 140)
-doc.rect(0, 0, 420, 140).as_role("background")
+doc = svg.Document(420, 140, background=True)
 day = doc.group(svg.rect(16, 16, 180, 108, rx=10).as_role("box"),
                 svg.text("Day", x=32, y=56).as_role("title"), svg.text("plain text", x=32, y=96))
 night = doc.group(svg.rect(224, 16, 180, 108, rx=10).as_role("box"),
                   svg.text("Night", x=240, y=56).as_role("title"), svg.text("plain text", x=240, y=96),
                   color_scheme="dark")
 print(night.color_scheme, doc.theme.side("dark").label)
+doc
 ```
 
 - **What changes:** the roles inside take the scope's theme. A role that theme lacks keeps the document theme's
@@ -175,6 +185,21 @@ print(night.color_scheme, doc.theme.side("dark").label)
   your own drawing code can pick colors and fonts from the theme that will show them.
 - **Effects:** role effects, path effects, role gradients and presets built from theme colors follow the scope
   too: a `card` in a dark scope gets the dark side's shadow, a `sketch` scope wobbles only its own shapes.
+- **With blocks:** a `with theme:` block opened inside a document's life is a scope for what is built in it,
+  the same as setting `el.theme` on each of those elements. The block's elements keep `el.theme` at None; the
+  scope is written with the file, so it opens as `el.theme` set.
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(theme="paper")
+day = doc.add(svg.VStack(svg.text("Paper").as_role("title"), padding=12, fill="surface", stroke="primary"))
+with svg.themes.get("dracula"):
+    night = doc.add(svg.VStack(svg.text("Dracula").as_role("title"), padding=12, fill="surface", stroke="primary"))
+night.right_of(day, gap=12)
+print(night.theme, night.shown_theme.label)
+doc
+```
 
 The SVG keeps the classes: elements in a scope also carry its class (`theme-default-dark`, from the side's label) and the sheet adds rules after
 the document's own, such as `.theme-default-dark.theme-default-dark.role-box { ... }` (the class repeats so the rule outranks
@@ -191,11 +216,19 @@ The SVG gets one `<style id="svgwriter-theme">` holding a `.role-<name>` rule fo
 (`arrow.head` becomes `.role-arrow-head`), and elements get the matching class. Nothing else changes, so
 the file stays portable: browsers, editors and every svgwriter renderer and exporter (PNG, PDF, EPS,
 PowerPoint, ...) resolve the sheet. A themed file read back with `Document.open` keeps its sheet; setting
-`doc.theme` replaces the rules on output.
+`doc.theme` replaces the rules on output. `theme.to_css()` is that sheet on its own (for a web page that
+styles inline SVG), `svg.Theme.class_name("arrow.head")` the class (`role-arrow-head`) and
+`svg.Theme.selector("button.hover")` a rule's selector (`.role-button:hover`).
+
+Opening a file finds the theme that wrote its sheet. A file with components also names it on the sheet
+(`svgwriter:sheet-theme="paper"`), so a registered theme is found by its name, one that differs from another only
+in its sizes included. Otherwise the theme in effect where the file opens, then the first registered theme, whose
+sheet is the same; a theme found nowhere comes back as the sheet's role styles over the theme in effect.
 
 Corner radii and radius (`rx`, `ry`, `r`) are geometry, which SVG 1.1 style sheets cannot set, so a role
 that gives them writes them as attributes on its elements instead (an `rx` set on the element wins):
-`theme.replace(roles={"card": {"rx": 4}})` rounds every card less.
+`theme.replace(roles={"card": {"rx": 4}})` rounds every card less. `theme.attributes(role)` lists what a
+role writes that way, and `theme.effect(role)` the [effect](custom-themes.md#role-effects) it applies.
 
 Measuring sees the roles too. An element in a document is measured with the document's theme, and one
 not yet added with the theme in effect (an active `with theme:` block, else `default`), so a layout built
@@ -215,6 +248,7 @@ import svgwriter as svg
 warn = svg.rect(0, 0, 40, 20, stroke="red").as_role("box")   # fill from the theme, stroke red
 warn.fill = "gold"                                           # set after the role: still wins
 print(warn.style["stroke"], warn.style["fill"], warn.classes)
+warn
 ```
 
 | Where the value comes from | Wins over the role? |
@@ -287,6 +321,7 @@ menu = svg.VStack(svg.text("Open"), svg.text("Save"), gap=6, padding=12, shadow=
 doc = svg.Document(theme="default")
 doc += svg.HStack(card, menu, gap=24, padding=16)
 doc.theme = "brutalist"                                 # hard offset shadows instead
+doc
 ```
 
 Each theme decides what elevation looks like: soft shadows on `default`, darker ones on the dark sides,
@@ -304,13 +339,13 @@ ratio 1.25; `paper` and `print` use a gentler 1.2, `brutalist` a louder 1.333.
 ```python
 import svgwriter as svg
 
-doc = svg.Document(360, 250)
-doc.rect(0, 0, 360, 250).as_role("background")
+doc = svg.Document(360, 250, background=True)
 for level, y in zip(range(1, 7), (42, 80, 110, 136, 157, 175)):
     doc.heading(f"Heading {level}", level=level, x=12, y=y)
 doc.body("Body text at the base size", x=12, y=200)
 doc.text("A quote, muted and italic", x=12, y=220).as_role("quote")
 doc.text("A footnote", x=12, y=238).as_role("footnote")
+doc
 ```
 
 Change the scale and every heading follows; a role entry still wins for one level:
@@ -324,6 +359,7 @@ doc = svg.Document(360, 140, theme=big)
 doc.heading("Bold claim", level=1, x=12, y=62)
 doc.heading("Supporting point", level=3, x=12, y=100)
 doc.body("Details in body text.", x=12, y=126)
+doc
 ```
 
 In a theme file:
@@ -340,3 +376,16 @@ fill = "{palette.primary}"
 Role names may have number segments (`heading.1`); the CSS class is `role-heading-1`. The
 [Markdown and Word readers](export.md) mark headings, paragraphs, quotes, lists and links with these
 roles, so an imported document restyles with `doc.theme = ...`.
+
+## When a theme complains
+
+| Message | Fix |
+| --- | --- |
+| `UnknownNameError: unknown theme 'drakula'; did you mean 'dracula'?` | a name from `svg.themes.list()`, or register your theme ([Your own theme](custom-themes.md#your-own-theme)) |
+| `UnknownNameError: theme 'noir' is now theme='paper', color_scheme='dark'` | the old single-side names are sides of a family now; use what the message says |
+| `ValueError: color_scheme must be one of 'auto', 'light', 'dark', got 'night'; ...` | one of the three, or None |
+| `ThemeError: as_role('boxx'): theme 'default' has no role 'boxx'; did you mean 'box'?` | a [standard role](#standard-roles), or add the role to your theme |
+| `AttributeError: unknown palette role 'primaryy'` | the palette roles are listed [above](#built-in-themes) |
+
+Errors in themes you write, and in theme files, are in [Make your own theme](custom-themes.md#errors-and-safety).
+The [theme reference](../reference/theme.md) lists `Theme` and the catalog.

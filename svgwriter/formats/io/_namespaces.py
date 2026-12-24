@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..._internal._constants import COMPONENT_NS, COMPONENT_PREFIX, KNOWN_NAMESPACES, SVG_NS
+from ..._internal._constants import COMPONENT_NS, COMPONENT_PREFIX, KNOWN_NAMESPACES, SHEET_THEME_KEY, SVG_NS
 from ...model.elements.core import Element, UnknownElement
 from ._component import save_data
 from ._constants import FOREIGN_PREFIX, NAMESPACE_DECLARATION
@@ -21,7 +21,10 @@ __all__ = ["document_namespaces"]
 def document_namespaces(element: Element, options: SerializeOptions
                         ) -> tuple[dict[str, str], dict[str, str], dict[int, list[tuple[str, str]]]]:
     """The declarations written on the top element, each namespace URI's prefix, and the saved data of
-    each component by element id."""
+    each component by element id.
+
+    A file with component data also names the theme that wrote its theme sheet, on the sheet.
+    """
     declared: dict[str, str] = {}
     if element.tag == "svg" and not isinstance(element, UnknownElement):
         declared.update(options.namespaces)
@@ -30,6 +33,10 @@ def document_namespaces(element: Element, options: SerializeOptions
     components = save_data(found, options.precision) if found else {}
     if components:
         declared.setdefault(f"xmlns:{COMPONENT_PREFIX}", COMPONENT_NS)
+        sheet = next((child for child in element.children if isinstance(child, Element)
+                      and SHEET_THEME_KEY in child.__dict__), None)
+        if sheet is not None:
+            components[id(sheet)] = [("sheet-theme", sheet.__dict__[SHEET_THEME_KEY])]
     scope: Element | None = element
     while scope is not None:
         for key, value in scope.attributes.items():

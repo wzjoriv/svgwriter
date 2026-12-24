@@ -45,10 +45,11 @@ class _Adding:
         if isinstance(found, _Adding):
             return found
         owner = self.owner
+        from ...theme.theme import build_for
 
         @functools.wraps(found)
         def add(*args: Any, **kwargs: Any) -> Any:
-            return owner._place(found(*args, **kwargs))
+            return owner._place(build_for(owner, found, *args, **kwargs))
 
         if isinstance(found, type):
             add.__signature__ = inspect.signature(found).replace(  # type: ignore[attr-defined]
@@ -129,7 +130,7 @@ class AddedPaths(_Adding):
         if found is None:
             found = _drawing_names().get(name)
         if found is None:
-            raise SHAPES._missing(name)
+            raise SHAPES._missing(name, attribute=True)
         return found
 
     def _names(self) -> builtins.list[str]:
@@ -233,6 +234,7 @@ class AddedComponents(_Adding):
         Wave: type[svgwriter.library.paths.Wave]
         charts: svgwriter.library.components._ChartsComponents
         formats: svgwriter.library.components._FormatsComponents
+        geo: svgwriter.library.components._GeoComponents
         mockups: svgwriter.library.components._MockupsComponents
         scene3d: svgwriter.library.components._Scene3DComponents
         ui: svgwriter.library.components._UiComponents

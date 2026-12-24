@@ -19,6 +19,7 @@ doc.save("badges.svg")
 
 badge = svg.Document.open("badges.svg")[0]
 print(type(badge).__name__)  # Badge
+svg.show(doc, badge)
 ```
 
 That is the whole recipe: no registration, no extra methods. Every program draws the file as an ordinary
@@ -72,6 +73,7 @@ doc.line(110, 30, 170, 30, stroke="teal", stroke_width=2, marker_end="arrow")
 doc.add(svg.icon("arrows.right", size=32, color="teal")).translate(190, 14)
 doc.line(240, 30, 280, 30, stroke="crimson", stroke_width=2,
          marker_end=svg.icon("heart", filled=True))
+doc
 ```
 
 ## A shape with a property
@@ -97,11 +99,13 @@ class Square(svg.Rect):
 
 tile = Square(10, 10, 40, fill="gold")
 tile.size = 60            # width and height are both 60
-tile.explore(size=(10, 200))   # a slider that edits the square through its property
+print(tile.width, tile.height)
+tile
 ```
 
-`element.explore()` gives controls for the attributes the element holds and edits the element as they move;
-a keyword naming a property, as `size=` here, edits through the property. See {doc}`widgets`.
+`tile.explore(size=(10, 200))` gives a slider that edits the square through its property: `element.explore()`
+makes controls for the attributes an element holds, and a keyword naming a property edits through the
+property ([Exploring an element](widgets.md#exploring-an-element)).
 
 ## Function components
 
@@ -123,6 +127,7 @@ doc.add(badge("Sale", color="crimson")).place(75, 5, at="top_left")
 doc.save("labels.svg")
 
 opened = svg.Document.open("labels.svg")   # each badge is badge("New") and badge("Sale", color=...) again
+opened
 ```
 
 `@svg.component` without a name saves the function's module path (`"mypkg.labels.badge"`);
@@ -144,6 +149,7 @@ def tag(text: str) -> dict:
 
 sale = tag("Sale")
 sale.parts.plate.fill = "crimson"     # saved and reopened with the call
+sale
 ```
 
 The same goes for svgwriter's own classes: layouts (`VStack`, `HStack`, `Grid`, `Overlay`, `Cascade`, `TextBlock`,
@@ -160,6 +166,7 @@ card = svg.Document.open("card.svg")[0]
 star = card.slots[0]
 star.tips = 7          # still a Star: it redraws with seven tips
 card.gap = 10           # still a VStack: it lays out again
+svg.show(doc, card)
 ```
 
 ## What gets saved
@@ -219,6 +226,7 @@ gauge.value = 70          # redrawn now
 doc = svg.Document(100, 20)
 doc.add(gauge)
 doc.save("gauge.svg")     # opens as Gauge(value=70, width=80)
+doc
 ```
 
 A class without its own `__init__` gets a constructor taking the parameters in order or by name, plus the
@@ -239,6 +247,7 @@ class Thumb(svg.Image):
 
 thumb = Thumb(48, href="logo.png")
 thumb.size = 64           # width and height follow
+thumb
 ```
 
 On a layout, `draw()` fills it while its box stays. Give the class a constructor that takes its
@@ -260,6 +269,7 @@ class Deck(svg.Cascade):
 
 deck = Deck(4, offset=(6, 3), padding=4, fill="#f1f5f9")
 deck.count = 5            # five cards, same box
+deck
 ```
 
 A component with its own constructor draws once that constructor returns, and saves its current
@@ -302,10 +312,11 @@ print(type(svg.Document.from_string(doc.to_string())[0]).__name__)  # Meter, val
 
 flat = meter.plain()               # plain elements: edit freely, it no longer redraws
 del flat[0]
+svg.show(doc, flat)
 ```
 
-A class with its own `__init__` works too: its arguments are recorded when the object is made and passed
-again when the file opens, so nothing else is needed.
+`parts.reset("bar")` undoes the edits of one part. Asking for a part the component doesn't name raises an
+`AttributeError` listing the parts it has; `list(meter.parts)` names them.
 
 ## Animating parameters
 
@@ -336,6 +347,7 @@ load.animate.value(0.9, 1, ease="ease-out").value(0.5, 0.5, begin=1.5)
 print(doc.snapshot(1.0)[0][1].get("width"))               # 72: the end of the first tween
 chart = svg.charts.Bar([3, 1, 2])
 chart.animate.data([1, 2, 3], 0.8)                   # the bars grow and shrink into place
+svg.show(doc, chart)
 ```
 
 Outside a scene the component is drawn 30 times a second and only what changes is written as SMIL on
@@ -353,6 +365,7 @@ leaves. One component animates its parameters either on the clock or after one e
 ```python
 card = doc.add(Load(0.3))
 card.animate.on("hover").value(1.0, 0.4)             # fills while the pointer is over it
+doc
 ```
 
 In a [scene](scenes-and-video.md) that owns the component, the scene redraws it every frame instead, so
@@ -381,9 +394,10 @@ with `svg.registry.component.native_for(element, "pptx")`; attach one on the cla
 ## Categories and browsing
 
 `svg.components` browses every component like the other catalogs: `list()` names them, `get(name)`
-returns the class or function, and `swatches()` draws a sheet of them, one section per category.
-Only `@svg.component` classes and functions are listed. A component is listed under its qualified name (`avatar.parts.face`, or `__main__.dot` in a script), and
-`svg.registry.component.unregister(name)` removes it. `@svg.component` takes the category and a small
+returns the class or function, and `swatches()` draws a sheet of them, one section per category; both take a
+category and `tag=` to show one group. Only `@svg.component` classes and functions are listed. A component is listed under its qualified name (`avatar.parts.face`, or `__main__.dot` in a script), and
+`svg.registry.component.unregister(name)` removes it. A name another component already has raises an error
+naming its owner, and `replace=True` takes the name over. `@svg.component` takes the category and a small
 preview for the sheet:
 
 ```python
@@ -392,17 +406,18 @@ def pill(text: str) -> svg.Group:
     return svg.group(svg.rect(0, 0, 50, 16, rx=8, fill="#e2e8f0"), svg.text(text, x=25, y=12, text_anchor="middle"))
 
 
-svg.components.list("labels")        # ['brand.pill']
-svg.components.categories()          # ['charts', 'labels', 'layout', 'meters', 'office', 'other', 'shapes']
-svg.components.swatches()            # a document; a notebook shows it
+print(svg.components.list("labels"))             # ['brand.pill']
+print(svg.components.categories())
+print(svg.registry.component.describe("brand.pill"))
+svg.components.swatches("labels")               # one category; swatches() draws every one
 ```
 
 The preview is a function returning an element, or the arguments to call the component with: a dict of
 keywords (`preview={"text": "Draft"}`) or a tuple of positional ones. Without one the sheet calls the
-component with no arguments. svgwriter's own shape classes are listed under `"shapes"` and the layouts
-under `"layout"`; components that declare no category are under `"other"`. `tags=` sorts components
-finer within a category: the mockups are tagged `"device"` or `"window"`, and
-`svg.components.list("mockups", tag="device")` names the devices.
+component with no arguments. svgwriter's own shape classes are listed under `"shapes"`, the layouts
+under `"layout"` and the interface pieces under `"ui"`; components that declare no category are under
+`"other"`. `tags=` sorts components finer within a category: the mockups are tagged `"device"` or
+`"window"`, and `svg.components.list("mockups", tag="device")` names the devices.
 `svg.registry.component.describe(name)` says what one takes.
 
 Every component is also an attribute, under its name or its class name: `svg.components.vstack` and
@@ -417,6 +432,7 @@ every group has it too:
 doc = svg.Document(240, 160)
 chart = doc.components.charts.Bar({"Q1": 12, "Q2": 18, "Q3": 9})
 badge = doc.components.Star(200, 30, 20, fill="gold")
+doc
 ```
 
 A component can be as small as a styled shape, but `svg.paths.dot` and `dashed_line` are plain functions that
@@ -439,6 +455,20 @@ starts with it) or to spell it `@svg.component("avatar.face")`. A file whose pac
 opens as plain SVG with a warning naming the package: *"face comes from the avatar package, which isn't
 installed; opened as a plain Group. Install the package that provides avatar and open the file again to
 get face back."* [Write an extension](extending/packages.md) has a complete package template.
+
+## When a component complains
+
+| Message | Fix |
+| --- | --- |
+| `ValueError: component 'brand.pill' is already registered by __main__.pill; ...` | another class or function has the name: pick another, pass `replace=True` to take it over, or `svg.registry.component.unregister("brand.pill")` first. Running the same definition again (a notebook cell) is fine |
+| `UnknownNameError: unknown component 'brand.pil'; did you mean 'brand.pill'?` | `svg.components.get` and `doc.components` take a listed name; `svg.components.list()` names them |
+| `UnknownKeywordError: Gauge() got an unknown attribute keyword 'nope'` | a generated constructor takes the parameters and the element's attributes only |
+| `TypeError: Gauge takes 2 parameters, got 3` | too many positional arguments; pass the rest by name |
+| `AttributeError: Gauge has no part 'needle' (parts: ...)` | `list(component.parts)` names the parts |
+| `ComponentWarning: f(cb=...) can't be saved as a component (functions aren't data); ...` | the argument isn't [data](#what-gets-saved): pass plain values, or give the class a `to_params()` that returns them |
+| `ComponentWarning: Badge isn't loaded; opened as a plain Group. ...` | import the module that defines it before opening ([Opening a file](#opening-a-file)) |
+
+The [components reference](../reference/components.md) lists `svg.component`, the catalog and the registry.
 
 ## In the file
 

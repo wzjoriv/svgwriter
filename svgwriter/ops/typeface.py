@@ -342,7 +342,7 @@ class Typeface(Pictured):
         """
         return self.face(weight, style, axes=axes).measure(text, font_size=font_size)
 
-    def to_css(self, faces: Iterable[Face] | None = None, *, embed: bool = True) -> str:
+    def to_css(self, faces: Iterable[Face] | None = None, *, embed: bool = True, text: str | None = None) -> str:
         """``@font-face`` rules, the font files embedded as data URIs or referenced.
 
         Parameters
@@ -353,6 +353,9 @@ class Typeface(Pictured):
             Embed the files. Defaults to True; False writes ``local(...)`` for
             installed faces and ``url(path)`` for file faces, so an SVG kept
             next to its fonts stays small.
+        text : str, optional
+            Embed only the glyphs these characters need (see :meth:`Face.subset`). Defaults to None,
+            the whole files.
 
         Returns
         -------
@@ -366,7 +369,7 @@ class Typeface(Pictured):
         >>> sans.to_css([sans.face()]).count("@font-face")
         1
         """
-        return "\n".join(face.to_css(embed=embed) for face in (self.faces if faces is None else faces))
+        return "\n".join(face.to_css(embed=embed, text=text) for face in (self.faces if faces is None else faces))
 
     def svg_value(self, precision: int | None = None) -> str:
         """The family name as a ``font-family`` value (quoted when CSS needs it).

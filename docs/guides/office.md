@@ -2,10 +2,29 @@
 
 # PowerPoint, Word and Excel
 
-Write a drawing or a deck of drawings as native, editable Office shapes, text boxes, equations and slide effects,
-and read slides, Word documents and Excel sheets back as drawings. `pip install "pysvgwriter[office]"` adds the three formats;
-without the extra they raise an `ImportError` that names the install command. Filters and masks become pictures
-(see [Pictures where an effect has no shape](export.md#pictures-where-an-effect-has-no-shape)).
+Save a drawing as a `.pptx`, `.docx` or `.xlsx` file and it opens in Office as shapes, text boxes and
+connectors you can edit, not as a picture. Opening those files gives a drawing back:
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(320, 180)
+card = doc.rect(20, 20, 140, 80, rx=10, fill="teal")
+doc.text("Quarterly", font_size=18, fill="white").place(card.bbox.center)
+dot = doc.circle(30, fill="gold").right_of(card, gap=60)
+doc.line(card, dot, stroke="black", marker_end=svg.markers.arrow())   # a connector glued to both
+doc.save("figure.pptx")                  # one slide
+doc.save("figure.docx")                  # shapes floating in a Word page
+doc.save("figure.xlsx")                  # shapes on the first sheet
+svg.show(doc, svg.Document.open("figure.pptx"))
+```
+
+`pip install "pysvgwriter[office]"` adds the three formats; without the extra they raise an `ImportError`
+that names the install command. The writers take two options: filters and masks have no Office shape, so
+an element with one is drawn as a picture at `dpi=` (192 by default), or kept as shapes without the effect
+with `fallback="drop"` (see [Pictures where an effect has no shape](export.md#pictures-where-an-effect-has-no-shape)).
+What each Office format keeps of every feature is in the [export guide's table](export.md#what-each-format-keeps),
+and a list of documents makes a deck ([Pages and slides](export.md#pages-and-slides)).
 
 ## PowerPoint
 
@@ -24,8 +43,10 @@ PowerPoint line ends (sized small, medium or large, whichever is nearest) when t
 and other markers are drawn as shapes. Horizontal and vertical guides become the slide's guides, with
 their labels and colors.
 
-Reading a deck gives the shapes, pictures, text boxes and effects of a slide (`svg.Document.open("deck.pptx", slide=2)`) as native SVG elements and
-presets, with the same paints and links. Groups come back as groups (moved, resized, turned and
+Reading a deck gives the shapes, pictures, text boxes and effects of a slide as native SVG elements and
+presets, with the same paints and links. `slide=` picks one, counted from 0 (the first by default);
+`svg.Document.open_all("deck.pptx")` reads every slide, and a slide past the end raises `IndexError`
+(`the deck has 2 slides, not slide 2`). Groups come back as groups (moved, resized, turned and
 flipped as PowerPoint shows them), shapes keep their flips, names (as `label`), titles, alt text and
 hidden state, and freeforms keep their arcs and PowerPoint's even-odd fill.
 
@@ -54,15 +75,16 @@ import svgwriter as svg
 
 doc = svg.Document(480, 270)
 doc.add(svg.TextBlock("Reef fish gather where the current brings plankton past the coral heads.",
-                      width=200, padding=8, font_size=16)).translate(20, 20)
+                      width=200, padding=8, font_size=16)).align(doc, "top_left", offset=(20, 20))
 doc.export("pptx")   # one wrapping text box, 8 px insets
+doc
 ```
 
 ## Word
 
 `.docx` gets the drawing as native Word shapes floating in one paragraph as tall as the drawing,
 with the same outlines, paints, text outlines, pictures, names, alt text and links as the PowerPoint
-export. A drawing wider or taller than the page's text area gets a page that fits it (landscape when
+export. A list of documents is not a Word format: save each drawing on its own. A drawing wider or taller than the page's text area gets a page that fits it (landscape when
 it is wider than tall).
 
 Reading a Word file gives paragraphs, headings (`Title`, `Heading 1`-`6`), bulleted and numbered lists and line breaks laid out top to
@@ -74,6 +96,29 @@ A file svgwriter wrote comes back as the drawing in place, as tall as the drawin
 rightmost shape (Word records no width for it). Hyperlinks in text and on shapes come back as links,
 and shapes and pictures keep their turn, flips, clip, names and alt text.
 
+## 3D models
+
+An [`svg.Model3D`](3d.md#models-on-the-page) becomes a 3D model in PowerPoint and Word: the reader turns it
+with its handle and resizes it like one inserted there, and it looks as the drawing does until turned. The
+model goes in as a GLB part (the very bytes it was read from when it came from an unchanged GLB file) with
+the drawing as its picture, which programs without 3D models show. A painted background stays a shape behind
+it. `view3d="model"` makes every `scene3d.View3D` a 3D model too; the default, `"picture"`, keeps them as
+shapes.
+
+```python
+from svgwriter import scene3d
+
+doc = svg.Document(480, 270)
+crate = doc.add(svg.Model3D(scene3d.box(material=scene3d.Lambert("tomato")), width=240, height=200))
+doc.text("Turn me", font_size=16).below(crate, gap=6)
+doc.save("crate.pptx")
+back = svg.Document.open("crate.pptx")   # the model comes back as a Model3D, seen the same way
+doc
+```
+
+Reading a deck or document gives each 3D model as a `Model3D` with the camera it is seen through, whether
+svgwriter or PowerPoint and Word wrote it; a model whose file cannot be read comes back as its picture.
+
 ## Excel
 
 `.xlsx` gets the drawing as editable Excel shapes on the first sheet: the same shapes, text boxes,
@@ -82,8 +127,10 @@ cell A1 at the drawing's natural size. Slide effects and guides have no place on
 out (and reported).
 
 Reading a workbook gives the shapes, pictures and text boxes drawn on a sheet
-(`svg.Document.open("book.xlsx", sheet=1)`), read as from a slide and placed by their cell anchors
-with the sheet's column widths and row heights. Cell values are not read.
+(`svg.Document.open("book.xlsx", sheet=1)`, counted from 0; a sheet past the end raises `IndexError`), read
+as from a slide and placed by their cell anchors with the sheet's column widths and row heights. Cell values
+are not read; for a chart of cell data, read the cells with a spreadsheet library and draw it with
+{doc}`charts`.
 
 ## Equations
 
@@ -101,8 +148,9 @@ comes back as its characters.
 import svgwriter as svg
 
 slide = svg.Document(320, 120)
-slide.add(svg.latex(r"\int_0^1 x^2\,dx = \frac{1}{3}", display=True)).scale(2).place(160, 60)
+slide.add(svg.latex(r"\int_0^1 x^2\,dx = \frac{1}{3}", display=True)).scale(2).align(slide)
 slide.save("formula.pptx")      # an editable equation, not shapes
+slide
 ```
 
 ## Slide effects

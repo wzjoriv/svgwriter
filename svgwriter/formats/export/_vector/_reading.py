@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from ....model.elements.shapes import Path
     from ....model.transform.matrix import Matrix
 
-__all__ = ["Masked", "Outline", "Shape", "cmyk_to_rgb", "string_end", "to_document", "to_elements"]
+__all__ = ["Masked", "Outline", "Shape", "cmyk_color", "string_end", "to_document", "to_elements"]
 
 Op = tuple[str, tuple[float, ...]]
 RGB = tuple[float, float, float]
@@ -48,8 +48,12 @@ class Shape:
         Dash lengths; empty for a solid stroke.
     dash_offset : float
         Distance into the dash pattern at which the stroke starts.
+    clip : list of (str, tuple of float) or None
+        The outline the shape is clipped to, in the same coordinates.
     fill_paint : Element or None
         A gradient painting the fill; ``fill`` is then its solid stand-in.
+    blend : str
+        The CSS ``mix-blend-mode`` it is painted with.
 
     See Also
     --------
@@ -76,6 +80,7 @@ class Shape:
     dash_offset: float = 0.0
     clip: list[Op] | None = None
     fill_paint: Any = None
+    blend: str = "normal"
 
     @property
     def visible(self) -> bool:
@@ -210,9 +215,16 @@ def _xy(point: Any) -> tuple[float, float]:
     return x, y
 
 
-def cmyk_to_rgb(c: float, m: float, y: float, k: float) -> RGB:
-    """Naive device CMYK to RGB, as PostScript and PDF viewers do without a profile."""
-    return ((1 - c) * (1 - k), (1 - m) * (1 - k), (1 - y) * (1 - k))
+def cmyk_color(c: float, m: float, y: float, k: float) -> Color:
+    """Device CMYK values as ink: a ``"cmyk"`` color, shown through the same profile as the ink colors svgwriter writes.
+
+    Examples
+    --------
+    >>> from svgwriter.formats.export._vector._reading import cmyk_color
+    >>> cmyk_color(0, 0.5, 1.2, 0)
+    Color([0.0, 0.5, 1.0, 0.0], space="cmyk")
+    """
+    return Color([min(1.0, max(0.0, v)) for v in (c, m, y, k)], space="cmyk")
 
 
 def string_end(data: bytes, start: int) -> int:
@@ -273,6 +285,8 @@ def _path(shape: Shape) -> Path:
     from ....model.elements.shapes import Path
 
     path = Path(**_style(shape))
+    if shape.blend != "normal":
+        path.set("style", f"mix-blend-mode:{shape.blend}")
     for op, args in shape.ops:
         if op == "M":
             path.move_to(*args)

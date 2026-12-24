@@ -67,6 +67,9 @@ graph = [
 ]
 geo = [
     "shapely>=2.0",
+    "osmnx>=2.0",
+    "pyproj>=3.6",
+    "contourpy>=1.2",
 ]
 math = [
     "ziamath>=0.11",
@@ -122,7 +125,7 @@ docs = [
 ]
 dev = [
     "pysvgwriter[test,docs,notebook]",
-    "stubpy>=1.35.2",
+    "stubpy>=1.38.7",
     "typer>=0.12",
     "pytest-cov",
     "pytest-xdist",

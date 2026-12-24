@@ -1,8 +1,11 @@
 # Make a font
 
-`svg.FontBuilder` turns drawings into a font: letters from paths, strokes or text outlines, icons on
-private-use code points, color glyphs from colored drawings, kerning pairs, and files in OpenType (`.otf`), TrueType (`.ttf`) and web formats
-(`.woff`, `.woff2`). Compiling needs the `fonts` extra:
+Turn your drawings into a font file: a handwritten alphabet, an icon font for a web page, a set of color
+badges. `svg.FontBuilder` makes letters from paths, strokes or text outlines, icons on private-use code
+points, color glyphs from colored drawings and kerning pairs, and writes OpenType (`.otf`), TrueType (`.ttf`)
+and web formats (`.woff`, `.woff2`). The font is usable in svgwriter at once, so text, measurement, PNG and
+PDF output draw with it. Setting text in fonts you already have is in [Text](text.md#typography).
+Compiling needs the `fonts` extra; without it, compiling raises an `ImportError` naming the install command:
 
 ::::{tab-set}
 :sync-group: installer
@@ -50,8 +53,20 @@ The coordinate convention follows svgwriter, not the font file:
   joins), groups merge their children, and overlaps are removed, so hand-drawn strokes may cross freely.
   Text works too: `svg.text("Ж", font_size=1000)` brings a glyph from another font.
 
-`cap_height=`, `x_height=` and `line_gap=` fill the font's metrics. `fb.kern(left, right, value)` takes
-characters or icon names; negative values pull the pair together.
+`cap_height=`, `x_height=` and `line_gap=` fill the font's metrics, and `version=` the version string
+font managers show. `family`, `style` and `weight` are what font matching reads, so a bold font built with
+`weight=700` and the same family joins the regular one as its bold face. `fb.kern(left, right, value)` takes
+characters or icon names; negative values pull the pair together. `fb.advance(char)` reads a glyph's advance
+width back in font units.
+
+Mistakes raise at once, saying what to do:
+
+| Call | Error |
+| --- | --- |
+| `fb.glyph(" ")` without `advance=` | `ValueError`: the glyph has no outline; give it an advance |
+| `fb.glyph("ab", ...)` | `ValueError`: `glyph()` takes one character |
+| `fb.kern("a", "z", -10)` before both glyphs exist | `KeyError`: add the glyph with `glyph()` or `icon()` first |
+| `fb.save("font.svgfont")` | `ValueError`: unknown font format; expected otf, ttf, woff or woff2 |
 
 ## Using the font at once
 
@@ -60,9 +75,11 @@ hand = fb.typeface()                                  # svg.Typeface.from_files(
 doc = svg.Document(400, 100)
 doc.text("hello", x=20, y=70, font_family=hand, font_size=64)
 doc.embed_fonts()                                     # the SVG carries the font
+doc
 ```
 
-`fb.to_bytes(".ttf")` returns the file's content without writing it.
+`fb.to_bytes(".ttf")` returns the file's content without writing it. Characters the font has no glyph for
+fall back to other fonts, as in any text, which is why "hello" shows above with only `l` and `o` drawn.
 
 To reach the font by name everywhere, register the file (or its bytes) as a font preset; a plugin can
 ship it through the `svgwriter.font` entry-point group (see [Typography](text.md#registering-fonts-by-name)):
@@ -93,6 +110,7 @@ icons.save("Icons.woff")                             # .woff2 with brotli instal
 icons.save_css("icons.css", font="Icons.woff")
 sheet = icons.cheatsheet()
 sheet.save("icons.svg")
+sheet
 ```
 
 Each icon gets the next private-use code point from U+E000 in the order it is added, and adding a name
@@ -129,7 +147,8 @@ disc = svg.circle(0, 0, 10, fill=sun)
 badge.icon("sun", svg.group(disc, svg.circle(0, 0, 4, fill="#fff7ed")))
 badge.glyph("A", svg.text("A", font_size=900, fill="navy"), color=True)   # one color, kept on purpose
 badges = badge.typeface()
-svg.fonts.emoji(badge.icons["sun"], size=96, font=badges)                # the layers back as shapes
+layers = svg.fonts.emoji(badge.icons["sun"], size=96, font=badges)       # the layers back as shapes
+svg.show(layers, badge.cheatsheet())
 ```
 
 `color=None` (the default) decides from the drawing; `color=True` keeps even a one-color drawing in its

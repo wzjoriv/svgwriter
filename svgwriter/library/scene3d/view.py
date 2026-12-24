@@ -13,9 +13,9 @@ import numpy as np
 from ..._internal._component import component, keeps_constructor
 from ...model.elements import Group, Path, Rect
 from ._constants import (
+    CREASE_ANGLE,
     DEFAULT_HEIGHT,
     DEFAULT_WIDTH,
-    EDGE_CREASE,
     MAX_VECTOR_FACES,
     PREVIEW_AZIMUTH,
     PREVIEW_ELEVATION,
@@ -32,7 +32,15 @@ if TYPE_CHECKING:
 
     from ...model.elements.core import Element
     from ...model.transform import Point
-    from ...types import ColorLike, EdgeLines, HiddenEdges, HiddenFaces, Point3DLike, Visibility3D
+    from ...types import (
+        ColorLike,
+        EdgeLines,
+        HiddenEdges,
+        HiddenFaces,
+        Point3DLike,
+        View3DExport,
+        Visibility3D,
+    )
     from .camera import Camera
     from .materials import Material
     from .renderers import RenderJob, RenderResult
@@ -164,7 +172,7 @@ class View3D(Group):
                  visibility: Visibility3D = "exact", hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH,
                  fit: bool | Node | Iterable[Node] = False, light: Point3DLike | None = None,
                  renderer: str | None = None, max_vector_faces: int = MAX_VECTOR_FACES, dpi: float = RASTER_DPI,
-                 edges: EdgeLines | None = None, crease: float = EDGE_CREASE, hidden_edges: HiddenEdges | None = None,
+                 edges: EdgeLines | None = None, crease: float = CREASE_ANGLE, hidden_edges: HiddenEdges | None = None,
                  **kwargs: Any) -> None:
         from ...model.theme.theme import remember_redraw, theme_probe
         from .materials import later_names
@@ -454,6 +462,32 @@ class View3D(Group):
         eye = transform_points(np.linalg.inv(np.asarray(self._camera.world_matrix)), as_point_3d(point)[None])
         x, y = to_viewport(eye, self._camera, across / down, across, down)[0]
         return self.matrix.map(float(x), float(y))
+
+    def __svgwriter_model3d__(self, view3d: View3DExport) -> dict[str, Any] | None:
+        """The 3D model Office and HTML exports write in place of the drawing, or None to keep the drawing.
+
+        A view is a model when the export's ``view3d`` is ``"model"`` (a :class:`~svgwriter.Model3D` always is).
+
+        Parameters
+        ----------
+        view3d : {"picture", "model"}
+            The export's ``view3d`` option.
+
+        Returns
+        -------
+        dict or None
+            ``"glb"``: the model's GLB file, and ``"viewer"``: the camera, light and model for a page's viewer.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> view = scene3d.View3D(scene3d.box(), scene3d.PerspectiveCamera())
+        >>> view.__svgwriter_model3d__("picture") is None, view.__svgwriter_model3d__("model")["glb"][:4]
+        (True, b'glTF')
+        """
+        from ._web import model_data
+
+        return model_data(self) if view3d == "model" else None
 
 
 def _renderer(name: str | None) -> Callable[[RenderJob], RenderResult]:

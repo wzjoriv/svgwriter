@@ -1,5 +1,11 @@
 # Colors
 
+Give any `fill`, `stroke` or other color attribute a name, hex, CSS text or a tuple, and when you need more,
+work with the colors themselves: lighten and mix them, check contrast, map numbers onto a colormap, keep
+wide-gamut and print ink values exact, and recolor whole images as arrays. Palettes and themes that pick
+colors for a whole document are in [Themes](themes.md); color for print (profiles, ink, proofs) is in
+[Print and color](print-and-color.md).
+
 Colors are {class}`~svgwriter.Color` values. The usual ones are sRGB, with red, green, blue and alpha as
 floats in `0..1`; others keep the channels of their own space: CSS spaces such as
 OKLCH, CMYK ink and ICC profile colors (see [Ink and profile colors](#ink-and-profile-colors)).
@@ -17,15 +23,33 @@ swatches.rect(140, 5, 40, 40, fill=(1.0, 0.39, 0.28, 0.8))
 c = svg.Color.from_uint8(255, 99, 71)          # 0..255 values are explicit
 print(c.hex, c.rgba, c.uint8)
 print(c.lighten(0.2).hex, c.mix("navy").hex, (c * 0.5).hex)
+swatches
 ```
 
-Tuples are always `0..1`; a value above 1 raises and points to `Color.from_uint8`. SVG 1.1 has no alpha
+Tuples are always `0..1`; a value above 1 raises and points to `Color.from_uint8`
+(`fill=(255, 99, 71)`: "channel r=255.0 is outside 0..1; use Color.from_uint8 for 0..255 values"). A
+misspelled name raises a `ValueError` that suggests the closest one (`fill="tomatoe"`: "did you mean
+'tomato'?"). SVG 1.1 has no alpha
 in colors, so a translucent `fill`, `stroke`, `stop-color` or `flood-color` also writes the matching
 `*-opacity` attribute:
 
 ```python
 print(svg.rect(0, 0, 1, 1, fill=(1, 0, 0, 0.5)))     # fill="#ff0000" fill-opacity="0.5"
 ```
+
+A color reads back its parts and changes one at a time, each change giving a new color:
+
+```python
+c = svg.colors.tomato
+print(c.name, c.hex, c.hsl)               # tomato, '#ff6347', hue in degrees, saturation and lightness 0..1
+print(round(c.luminance, 3), c.is_light)  # WCAG relative luminance; whether black text reads better on it
+half = c.with_alpha(0.5)                  # the same color, half transparent
+print(half, half.opaque)                  # rgba(255, 99, 71, 0.5) and the color without its alpha
+print(svg.Color.from_hsl(200, 0.6, 0.5).hex, c.with_lightness(0.3).hex)   # from HSL; at an OKLCH lightness
+```
+
+`name` is the CSS keyword a color was parsed from, which the file keeps instead of the hex; `uint8`, `rgb`,
+`rgba` and `hex` are the sRGB values.
 
 ## Named colors
 
@@ -60,10 +84,10 @@ mixing, tints, shades, differences and `to_css` start from them:
 
 ```python
 green = svg.Color.from_string("color(display-p3 0 1 0)")
-green.hex, green.space, green.in_gamut            # ('#00ff00', 'display-p3', False)
-green.to("oklch").channels                        # exact OKLCH channels, unclipped
-green.mix("white", 0.5, space="display-p3").to_css("display-p3")   # 'color(display-p3 0.5 1 0.5)'
-svg.Color([0.7, 0.3, 145], space="oklch")         # build one directly
+print(green.hex, green.space, green.in_gamut)     # #00ff00 display-p3 False
+print(green.to("oklch").channels)                 # exact OKLCH channels, unclipped
+print(green.mix("white", 0.5, space="display-p3").to_css("display-p3"))   # color(display-p3 0.5 1 0.5)
+print(svg.Color([0.7, 0.3, 145], space="oklch").to_css("oklch"))         # build one directly
 ```
 
 Spaces are `srgb`, `srgb-linear`, `display-p3`, `a98-rgb`, `rec2020`, `xyz-d65`, `xyz-d50`, `lab`,
@@ -75,25 +99,38 @@ the name, hex or `rgba(...)`:
 
 ```python
 c = svg.Color.from_string("tomato")
-c.to_css(), c.to_css("oklch", precision=3), c.to_css("display-p3")
-# ('tomato', 'oklch(0.696 0.196 32.321)', 'color(display-p3 0.9283 0.4286 0.3199)')
+print(c.to_css(), c.to_css("oklch", precision=3), c.to_css("display-p3"))
+# tomato oklch(0.696 0.196 32.321) color(display-p3 0.9283 0.4286 0.3199)
 ```
+
+An unknown space name raises `svg.errors.UnknownNameError` with the closest names
+(`space="hsv"`: "did you mean 'hsl'?").
 
 ## Adjusting colors
 
+Each adjustment returns a new color; the original stays as it was:
+
 ```python
 c = svg.Color.from_string("#0f766e")
-c.lighten(0.1), c.darken(0.1)          # HSL lightness
-c.saturate(0.2), c.desaturate(0.2)     # HSL saturation
-c.hue_rotate(30), c.complement()        # HSL hue
-c.grayscale(), c.invert()              # same perceived lightness; negative
-c.tint(0.3), c.shade(0.3)              # mixed with white or black in OKLab
-c.mix("white", 0.3, space="oklch")     # mixed in OKLCH (see Mixing spaces below)
-c.posterize(4), c.sepia(0.8)           # 4 levels per channel; the CSS sepia() filter
-c.gamma(2.2)                           # every channel to a power, as feFuncX type="gamma"
-c.contrast("white"), c.is_dark         # WCAG ratio; whether white text reads better
-c.readable()                           # black or white, whichever has more contrast on c
-c.delta("#0f7a70"), c.delta("#0f7a70", formula="2000")   # OKLab distance; CIEDE2000
+looks = {
+    "c": c,
+    "lighten(0.2)": c.lighten(0.2), "darken(0.1)": c.darken(0.1),              # HSL lightness
+    "saturate(0.3)": c.saturate(0.3), "desaturate(0.4)": c.desaturate(0.4),    # HSL saturation
+    "hue_rotate(90)": c.hue_rotate(90), "complement()": c.complement(),       # HSL hue
+    "grayscale()": c.grayscale(), "invert()": c.invert(),                     # same perceived lightness; negative
+    "tint(0.4)": c.tint(0.4), "shade(0.4)": c.shade(0.4),                     # mixed with white or black in OKLab
+    "mix('gold', 0.5)": c.mix("gold", 0.5, space="oklch"),                    # see Mixing spaces below
+    "posterize(4)": c.posterize(4), "sepia(0.8)": c.sepia(0.8),               # 4 levels per channel; CSS sepia()
+    "gamma(2.2)": c.gamma(2.2),                                               # each channel to a power
+    "readable()": c.readable(),                                               # black or white, the better contrast
+}
+chips = [svg.VStack(svg.rect(0, 0, 76, 26, rx=4, fill=color, stroke="#ccc"), svg.text(name, font_size=9), gap=3, align="center")
+         for name, color in looks.items()]
+print(round(c.contrast("white"), 2), c.is_dark)                               # WCAG ratio; white text reads better
+print(round(c.delta("#0f7a70"), 4), round(c.delta("#0f7a70", formula="2000"), 2))   # OKLab distance; CIEDE2000
+sheet = svg.Document()
+sheet += svg.Grid(*chips, columns=8, gap=8, padding=6)
+sheet
 ```
 
 `lighten` and `darken` move HSL lightness: they reach pure white and black at the ends and keep the hue,
@@ -111,12 +148,12 @@ in between, not the ends:
 
 ```python
 spaces = ["srgb", "srgb-linear", "oklab", "lab", "oklch", "lch", "hsl"]
-doc = svg.Document(330, 24 * len(spaces))
-for row, space in enumerate(spaces):
-    doc.text(space, x=0, y=24 * row + 15, font_size=11)
-    for step in range(11):
-        color = svg.Color.from_string("red").mix("blue", step / 10, space=space)
-        doc.rect(90 + 22 * step, 24 * row + 2, 20, 20, fill=color)
+cells = []
+for space in spaces:                       # one row per space: its name, then red to blue in 11 steps
+    cells.append(svg.text(space, font_size=11))
+    cells += [svg.rect(0, 0, 20, 20, fill=svg.colors.red.mix("blue", step / 10, space=space)) for step in range(11)]
+doc = svg.Document()
+doc += svg.Grid(*cells, columns=["auto"] * 12, gap=2, justify="start", align="center")
 doc
 ```
 
@@ -129,8 +166,8 @@ do: `"shorter"` (the default), `"longer"`, `"increasing"` (degrees only go up) o
 
 ```python
 red = svg.Color.from_string("red")
-red.mix("blue", space="hsl").hex                   # '#ff00ff': 0 to 240 degrees the short way, by 300
-red.mix("blue", space="hsl", hue="longer").hex     # '#00ff00': the long way, by 120
+print(red.mix("blue", space="hsl").hex)                 # #ff00ff: 0 to 240 degrees the short way, by 300
+print(red.mix("blue", space="hsl", hue="longer").hex)   # #00ff00: the long way, by 120
 ```
 
 A gray has no hue, so mixing with white, black or a gray keeps the other color's hue and only
@@ -191,6 +228,7 @@ lab = palette.to("oklab")                   # channels in lab.channels, shape (3
 print(ramp.hex, palette[2].hex, lab.shape, palette.has_alpha)
 dots = svg.batch.circles(np.arange(5) * 12, 6, 5, fill=ramp)
 faded = svg.Color(np.random.default_rng(0).random((100, 3)), alpha=0.5)
+dots
 ```
 
 `np.asarray(colors)` gives the channels back, with alpha last when there is alpha. `fill=` and other
@@ -203,6 +241,7 @@ samples a gradient, so any gradient works as a color map:
 heat = svg.LinearGradient.from_colors(svg.Color(["black", "red", "yellow"]), offsets=[0, 0.4, 1])
 values = np.random.default_rng(1).random((32, 48))
 heatmap = svg.Image(heat.at(values))       # one color per value
+svg.show(heat, heatmap)
 ```
 
 ## Shapes, channels and alpha
@@ -222,11 +261,14 @@ every operation, `colors.alpha[mask] = 0.5` spreads it into an array when needed
 a uniform array back into one float.
 
 ```python
-grid = svg.Color(np.random.default_rng(2).random((40, 60, 3))).to("oklch")
-grid[grid["l"] < 0.3] = svg.colors.navy                 # replace the darkest colors
+y, x = np.mgrid[0:1:40j, 0:1:60j]
+grid = svg.Color(np.dstack([0.3 + 0.5 * y, np.full_like(x, 0.1), 300 * x]), space="oklch")   # lightness down, hue across
+grid[grid["l"] < 0.4] = svg.colors.navy                 # replace the darkest colors
 grid["c"] *= 1.3                                        # more chroma everywhere
 mirrored = np.flip(grid, axis=1)
 average = grid.mean()
+print(grid.shape, average.hex)
+svg.show(svg.Image(grid), svg.Image(mirrored))
 ```
 
 `image.color` is bound to the image's pixels, so the same statements edit an image in place:
@@ -238,15 +280,17 @@ average = grid.mean()
 converted to that space first. Numbers apply to every channel, an array whose last axis has three
 entries applies per channel, and any other array applies per color. Alpha always comes from the left
 color. Results may leave the space's range (a brighter-than-white sRGB color, a hue past 360);
-`clip()` clamps channels to the space's range and wraps hues, and `to_gamut()` brings colors inside the
+`clamp()` clamps channels to the space's range and wraps hues, and `to_gamut()` brings colors inside the
 sRGB gamut (or another RGB gamut) by reducing OKLCH chroma, as CSS Color 4 does. `in_gamut` tells whether
 colors fit sRGB, and `in_gamut_of(gamut)` whether they fit another RGB space or a printer's profile
 ([Colors the press cannot print](print-and-color.md#colors-the-press-cannot-print)).
 
 ```python
-warmer = grid + [0, 0, 20]                               # rotate hues by 20 degrees
+warmer = grid + [0, 0, 120]                              # rotate hues by 120 degrees
 lighter = (svg.Color(["teal", "tomato"]) * 1.2).clamp()
 vivid = svg.Color.from_string("color(display-p3 0 1 0)").to_gamut()
+print(lighter.hex, vivid.hex)
+svg.show(svg.Image(grid), svg.Image(warmer))
 ```
 
 `over` draws colors over others (source-over with alpha, and an optional `opacity=`), `composite`
@@ -273,10 +317,12 @@ temperatures = np.random.default_rng(4).uniform(-10, 30, (24, 36))
 image = svg.Image(heat.at(temperatures))                      # one color per value
 bar = svg.rect(0, 0, 240, 14, rx=7, fill=heat.gradient())      # the colormap as a bar
 today = svg.rect(0, 20, 240, 14, rx=7, fill=heat.between(4, 22).gradient())  # just today's range
+svg.show(image, bar, today)
 ```
 
 The same colormap colors everything that takes one: `svg.batch.colormap(heat, values, vmin=, vmax=)` colors a
-[batch](batches.md#colors-and-colormaps) (stretching the colormap to `vmin..vmax`), `svg.gradients.blend(heat)`
+[batch](batches.md#colors-and-colormaps) (stretching the colormap to `vmin..vmax`, so it is `heat.at` on
+the data, a `Color` array as well), `svg.gradients.blend(heat)`
 is its gradient, `svg.charts.Scatter(..., colormap=heat)` colors dots and `svg.charts.ColorBar(heat)` draws its
 key beside a chart or map ([Color bars](charts.md#color-bars)).
 
@@ -290,7 +336,12 @@ angles and times of day (`phase`, `day_night`), and categorical ones in hard-edg
 ```python
 change = svg.batch.colormap("red_blue", [-3, 0, 5], vmin=-5, vmax=5)       # red below zero, blue above
 kinds = svg.batch.colormap("colorblind", [0, 1, 2, 1])                     # one color per category
+print(change.hex, kinds.hex)                         # Color arrays, as colormap.at gives
+sheet = svg.colors.colormaps.swatches()
+sheet
 ```
+
+A name that is not registered raises `svg.errors.UnknownNameError` with the closest names.
 
 Register your own under a name with `svg.registry.colormap`, and every place
 that takes a colormap takes the name; packages ship them through the `svgwriter.colormap` entry-point group:
@@ -299,6 +350,7 @@ that takes a colormap takes the name; packages ship them through the `svgwriter.
 svg.registry.colormap(svg.colors.Colormap(["#08306b", "#6baed6", "#f7fbff"]), name="ice")
 dots = svg.batch.circles(np.arange(10) * 12, 0, 5, fill=svg.batch.colormap("ice", np.arange(10)))
 svg.registry.colormap.unregister("ice")
+dots
 ```
 
 ## Your own color spaces and profiles
@@ -338,6 +390,7 @@ ranges the profile gives. Ink profiles such as CMYK are not spaces; register tho
 ```python
 svg.registry.color_space("p3-icc", profile="display-p3")     # or a path such as "camera.icc"
 raw = svg.Color([0.8, 0.4, 0.2], space="p3-icc")
+print(raw.space.channels, raw.hex)
 ```
 
 `hue=` names a channel in degrees, which mixing takes round the wheel, and `css=` the CSS space
@@ -357,6 +410,7 @@ ink = svg.Color("tomato").to(profile="press")
 poster = svg.Document(100, 100)
 poster.rect(0, 0, 100, 100, fill=ink)
 pdf = poster.export("pdf", icc="press", standard="pdf/x-4")   # the press is the output intent
+poster
 ```
 
 `svg.colors.profiles.get(name)` answers with the loaded `lcms2.Profile`, so its `description`, `color_space`,
@@ -368,6 +422,7 @@ press = svg.colors.profiles.get("press")
 print(press.description, press.color_space, dict(press.metadata))
 print(round(svg.colors.profiles.get("display-p3").estimate_gamma(), 1))     # 2.2
 sheet = svg.colors.profiles.swatches()
+sheet
 ```
 
 Packages ship spaces and profiles through the `svgwriter.color_space` and `svgwriter.profile` entry
@@ -386,6 +441,7 @@ doc = svg.Document(100, 100)
 doc.add(svg.elements.ColorProfile("print", "press.icc", rendering_intent="relative-colorimetric"))
 ink = svg.Color.from_string("#2b6cb0 icc-color(print, 0.9, 0.4, 0, 0.1)")
 doc.rect(10, 10, 80, 80, fill=ink)
+doc
 ```
 
 `icc-color` works in `fill`, `stroke`, `stop-color`, `flood-color` and `lighting-color`. Browsers paint a
@@ -396,7 +452,12 @@ and the `icc-color` in `svgwriter:<paint>-ink`. The profile's
 (`APP2`), `sRGB` reads the stored values as sRGB, and a profile name or `url(#id)` assigns one:
 
 ```python
-doc.add(svg.Image("scan.png", 0, 0, 100, 100, color_profile="print"))
+import numpy as np
+
+scan = np.dstack([np.linspace(0, 1, 64)[None, :].repeat(64, 0), np.full((64, 64), 0.4), np.full((64, 64), 0.6)])
+photo = doc.add(svg.Image(scan, 0, 0, 40, 40, color_profile="print"))   # the values are in the print profile
+photo.align(doc.view_box, "bottom_right", to="bottom_right")
+doc
 ```
 
 `svg.Pixels.decode(data, profile=..., intent=...)` does the same for raw image bytes. To tag the files you export

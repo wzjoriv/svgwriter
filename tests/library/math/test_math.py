@@ -255,3 +255,42 @@ def test_ziamath_settings_made_elsewhere_do_not_change_equations(monkeypatch, as
 @pytest.mark.parametrize("source", ["ldots", "a quad b", "dot x", "a quad b quad c"])
 def test_composite_and_blank_glyphs_typeset(source, as_text):
     assert len(svg.math.asciimath(source, as_text=as_text)) >= 2
+
+
+@pytest.mark.parametrize("make", [
+    lambda: svg.math.latex(r"x^2 + 1", engine="ziamath"),
+    lambda: svg.math.latex(r"x^2 + 1", engine="mathtext"),
+    lambda: svg.math.latex(r"x^2 + 1", engine="ziamath", as_text=True),
+    lambda: svg.math.asciimath("x^2 + 1"),
+])
+def test_unstyled_equations_take_the_theme_text_color(make):
+    doc = svg.Document(60, 30, theme="dracula")
+    doc.rect(0, 0, 60, 30).as_role("background")
+    doc.add(make()).place(30, 15)
+    assert "fill=\"black\"" not in doc.to_string()
+    pixels = (doc.to_object("numpy", scale=3)[..., :3] * 255).astype(int)
+    light = pixels.sum(axis=2) > 600
+    assert light.any()
+
+
+@pytest.mark.parametrize("engine", ["ziamath", "mathtext"])
+def test_size_matches_a_text_size(engine):
+    plain = svg.math.latex(r"\frac{a}{b} + x", engine=engine).local_bbox
+    large = svg.math.latex(r"\frac{a}{b} + x", engine=engine, font_size=24)
+    box = large.local_bbox
+    assert plain is not None and box is not None
+    assert box.height == pytest.approx(plain.height * 2.4, rel=1e-3)
+    assert large.matrix.is_identity and float(str(large.get("data-math-size"))) == pytest.approx(24)
+    assert large.baseline_left.y == pytest.approx(0) and box.y < 0
+    with pytest.raises(ValueError, match="font_size"):
+        svg.math.asciimath("x", font_size=0)
+
+
+def test_equations_sit_on_a_text_baseline():
+    label = svg.text("The area is", x=10, y=40, font_size=20)
+    area = svg.math.latex(r"A = \pi r^2", font_size=20, engine="mathtext").right_of(label, gap=6, align="baseline")
+    box = label.bbox
+    assert box is not None and area.baseline_left == pytest.approx((box.x + box.width + 6, 40))
+    area.baseline_left = label.baseline_right
+    assert area.baseline_left == pytest.approx(label.baseline_right)
+    assert area.classes == ["role-text"] and area.update(fill="red").style["fill"] == "red"

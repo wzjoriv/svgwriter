@@ -112,7 +112,7 @@ def shading_png(shading: Shading, box: BBox, opacity: float) -> bytes:
               f'fy="{fy}" gradientTransform="matrix({m.a} {m.b} {m.c} {m.d} {m.e - box.x} {m.f - box.y})">{stops}'
               f'</radialGradient></defs><rect width="{box.width}" height="{box.height}" fill="url(#g)"/></svg>')
     side = max(box.width, box.height) or 1.0
-    pixels = Document.from_string(markup).rasterize(scale=min(GRADIENT_PIXELS / side, GRADIENT_SCALE))
+    pixels = Document.from_string(markup, "svg").rasterize(scale=min(GRADIENT_PIXELS / side, GRADIENT_SCALE))
     return Image(pixels, 0, 0, box.width, box.height).encode("png")
 
 

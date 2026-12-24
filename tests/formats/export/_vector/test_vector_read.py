@@ -113,7 +113,7 @@ class TestPdf:
         assert line.bbox.y == pytest.approx(10 * PT)
         assert square.get("fill") == "#00ff00" and square.get("opacity") == 0.5
         assert square.bbox == pytest.approx(tuple(v * PT for v in (10, 30, 20, 10)))
-        assert curve.get("fill") == "#00ffff" and curve.get("fill-rule") == "evenodd"
+        assert curve.get("fill") == svg.Color([1, 0, 0, 0], space="cmyk") and curve.get("fill-rule") == "evenodd"
         assert form.get("fill") == "#0000ff" and form.bbox == pytest.approx(tuple(v * PT for v in (50, 40, 10, 10)))
 
     def test_page_option(self, tmp_path) -> None:
@@ -160,7 +160,8 @@ class TestEps:
         box, circle, dashed, rotated = doc
         assert box.get("fill") == "#808080" and box.bbox == pytest.approx(tuple(v * PT for v in (10, 70, 20, 20)))
         assert circle.get("stroke") == "#0000ff" and circle.bbox == pytest.approx(tuple(v * PT for v in (40, 40, 20, 20)), abs=TOLERANCE)
-        assert dashed.get("stroke") == "#ff00ff" and dashed.get("stroke-dasharray") == "4 1.33333"
+        assert dashed.get("stroke") == svg.Color([0, 1, 0, 0], space="cmyk")
+        assert dashed.get("stroke-dasharray") == "4 1.33333"
         assert dashed.get("stroke-linecap") == "round" and dashed.get("stroke-width") == pytest.approx(2 * PT)
         assert rotated.bbox == pytest.approx(tuple(v * PT for v in (80, 80, 10, 10)))
 

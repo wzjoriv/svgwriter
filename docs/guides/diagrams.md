@@ -1,8 +1,18 @@
 # Diagrams and graphs
 
 Draw flowcharts and other diagrams from their source languages, graphs from the graph libraries, and diagrams
-that open and stay editable in draw.io. PowerPoint, Word and Excel files are in {doc}`office`; saving and the
-other formats are in [Export and import](export.md).
+that open and stay editable in draw.io and Excalidraw. PowerPoint, Word and Excel files are in {doc}`office`;
+saving and the other formats are in [Export and import](export.md).
+
+| To | Use |
+| --- | --- |
+| draw a `.dot`, `.mmd`, `.puml` or `.d2` file | `svg.Document.open(path)` ([Diagram languages](#diagram-languages)) |
+| turn shapes and connectors into DOT, Mermaid or D2 source | `doc.export("dot")`, `doc.save("flow.mmd")` ([below](#diagram-languages)) |
+| draw a networkx, igraph or rustworkx graph | `doc.add(G)` or `svg.graphs.draw(G, ...)` ([Graphs](#graphs)) |
+| hand a diagram to draw.io or Excalidraw, or read one | `doc.save("flow.drawio")`, `doc.save("flow.excalidraw")` ([draw.io](#drawio), [Excalidraw](#excalidraw)) |
+
+Diagrams here are shapes joined by connectors: `doc.line(a, b)` and `doc.path(a, b, kind="elbow")` draw a
+line glued to two shapes, which follows them when they move ([Connectors](documents.md#connectors)).
 
 (diagrams)=
 
@@ -37,12 +47,15 @@ import svgwriter as svg
 
 doc = svg.Document(300, 80)
 ask = doc.rect(0, 20, 80, 40, id="ask", fill="#a5d8ff", rx=6)
-doc.text("Ask", x=40, y=45, text_anchor="middle")
-done = doc.circle(260, 40, 25, id="done")
+doc.text("Ask", text_anchor="middle").center = ask.center   # a text centered on a shape is its label
+done = doc.circle(0, 0, 25, id="done").right_of(ask, gap=150)
 doc.line(ask, done, marker_end="arrow", label="yes")
 print(doc.export("mermaid"))
 doc
 ```
+
+`doc.export("dot")` and `doc.export("d2")` give the other two; `doc.save("flow.dot")` (`.gv`), `"flow.mmd"`
+and `"flow.d2"` write them to a file.
 
 ## Graphs
 
@@ -54,7 +67,9 @@ with arrowheads for directed graphs, and node or edge attributes (`fill`, `radiu
 `stroke`, `width`) style single items; `edge_labels=True` writes each edge's `label` or `weight`.
 The colors and the label font come from the theme's `graph.node`, `graph.edge`, `graph.arrow`,
 `graph.label` and `graph.edge.label` roles, so a theme and its dark side restyle the graph;
-`node_fill=`, `edge_stroke=` and `edge_width=` set them for one drawing.
+`node_fill=`, `edge_stroke=` and `edge_width=` set them for one drawing. The layout is fitted into a square
+`size=` units on a side (400); `node_radius=` sizes the nodes without a `radius` (12) and `labels=False`
+leaves the names out. `svg.graphs.is_graph(obj)` says whether an object is a graph svgwriter can draw.
 
 ```python
 import igraph as ig
@@ -76,7 +91,9 @@ attributes and any other node payload is the label (any other edge payload the w
 `"random"` work for all three, plus each library's others, such as networkx `"spectral"`, igraph
 `"sugiyama"` or rustworkx `"spiral"`; an unknown name lists the choices), ready positions
 (`{node: (x, y)}`, an igraph `Layout`, a rustworkx `Pos2DMapping`), or a function of the graph
-returning them. `seed=` makes random layouts reproducible.
+returning them. `seed=` makes random layouts reproducible (it is 0 by default, so a drawing comes out the
+same every run). An unknown layout name, or positions missing for some nodes, raise a `ValueError`; an
+object that is not a graph raises a `TypeError`.
 
 ## draw.io
 
@@ -87,13 +104,14 @@ import svgwriter as svg
 
 doc = svg.Document(260, 90)
 ask = doc.rect(10, 25, 80, 40, rx=6, fill="#dae8fc", stroke="#6c8ebf")
-doc.text("Ask", x=ask.bbox.center[0], y=50, font_size=14, text_anchor="middle")
-done = doc.ellipse(ask.bbox.right + 120, 45, 40, 22, fill="#d5e8d4", stroke="#82b366")
+doc.text("Ask", font_size=14, text_anchor="middle").center = ask.center
+done = doc.ellipse(0, 0, 40, 22, fill="#d5e8d4", stroke="#82b366").right_of(ask, gap=80)
 doc.line(ask, done, stroke="black", marker_end="arrow")
 
 doc.save("flow.drawio")          # open it in draw.io and move the boxes: the arrow follows
 doc.save("flow.drawio.svg")      # an SVG picture that draw.io also opens as the diagram
 again = svg.Document.open("flow.drawio")
+svg.show(doc, again)
 ```
 
 What the writer makes of each part:
@@ -141,13 +159,13 @@ import svgwriter as svg
 
 doc = svg.Document(260, 90)
 ask = doc.rect(10, 25, 80, 40, rx=6, fill="#a5d8ff", stroke="#1e1e1e")
-doc.text("Ask", x=ask.bbox.center[0], y=50, font_size=14, text_anchor="middle")
-done = doc.ellipse(ask.bbox.right + 120, 45, 40, 22, fill="#b2f2bb", stroke="#1e1e1e")
+doc.text("Ask", font_size=14, text_anchor="middle").center = ask.center
+done = doc.ellipse(0, 0, 40, 22, fill="#b2f2bb", stroke="#1e1e1e").right_of(ask, gap=80)
 doc.line(ask, done, stroke="#1e1e1e", marker_end="arrow", label="yes")
 
 doc.save("flow.excalidraw")       # drag a box in Excalidraw: the arrow stays bound
 again = svg.Document.open("flow.excalidraw")
-again
+svg.show(doc, again)
 ```
 
 - Rectangles (corners up to a quarter of the shorter side rounded), ellipses and diamonds stay Excalidraw

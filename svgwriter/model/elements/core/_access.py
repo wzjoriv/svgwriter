@@ -5,13 +5,14 @@ Attribute access for ``Element``: ids, references and ``set``/``get``/``has``/``
 from __future__ import annotations
 
 import dataclasses
-import difflib
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, cast, overload
 
 from ...._internal._constants import INKSCAPE_LABEL
 from ...._internal._generation import _CURRENT, _SHAPES
 from ...._internal._ids import next_id
+from ...._internal._messages import suggest
+from ...._internal._numbers import is_real
 from ...._internal._page import page_length, page_unit
 from ...._internal._registry import chainable
 from ...._internal._typing import ElementId, Self
@@ -30,7 +31,14 @@ from ...color import standard_name
 from ...color.color import Color, as_color
 from ...units.lengths import Length, Unit
 from ._categories import Category
-from ._constants import COLOR_ATTRIBUTES, COLOR_OPACITY, HREF_ATTRIBUTES, SWITCH_ATTRIBUTES, XML_NAME_RE
+from ._constants import (
+    COLOR_ATTRIBUTES,
+    COLOR_OPACITY,
+    HREF_ATTRIBUTES,
+    NON_NEGATIVE_ATTRIBUTES,
+    SWITCH_ATTRIBUTES,
+    XML_NAME_RE,
+)
 
 _set_item = dict.__setitem__
 
@@ -40,7 +48,11 @@ if TYPE_CHECKING:
 __all__ = ["AttributeAccess"]
 
 
+_NO_VALUE: Any = object()
+"""``set(name)`` without a value, told apart from ``set(name, None)``."""
+
 _MARKER_KEYS = frozenset({"marker", "marker-start", "marker-mid", "marker-end"})
+_PRESET_KEYS = _MARKER_KEYS | {"filter"}
 
 
 FOLLOWS_STROKE = "_follows_stroke"
@@ -103,24 +115,27 @@ def follow_strokes(root: Element) -> None:
             defs.remove(marker)
 
 
-def _marker_preset(text: str) -> Any:
-    """The marker a preset name stands for (``marker_end="arrow"``); other values (``url(#id)``, ``none``) as given.
+def _definition_preset(key: str, text: str) -> Any:
+    """The marker or filter a preset name stands for (``marker_end="arrow"``, ``filter="glow"``); other values
+    (``url(#id)``, ``none``, CSS filter functions such as ``blur(2px)``) as given.
 
     Raises
     ------
     UnknownNameError
-        If *text* is neither a reference, a keyword nor a registered marker; the message suggests names.
+        If *text* is a bare name but no registered marker or filter; the message suggests names.
     """
     word = text.strip()
-    if not word or word.startswith("url(") or word.lower() in {"none", "inherit", "initial", "unset"}:
+    if not word or "(" in word or word.lower() in {"none", "inherit", "initial", "unset"}:
         return text
-    from ...._internal._presets import MARKERS
+    from ...._internal._presets import FILTERS, MARKERS
 
-    found = MARKERS.find(word)
+    registry = FILTERS if key == "filter" else MARKERS
+    found = registry.find(word)
     if found is None:
-        raise MARKERS._missing(word)
+        raise registry._missing(word)
     preset = found()
-    object.__setattr__(preset, FOLLOWS_STROKE, True)
+    if registry is MARKERS:
+        object.__setattr__(preset, FOLLOWS_STROKE, True)
     return preset
 
 
@@ -160,6 +175,12 @@ def _colored(marker: Element, color: Color) -> Element:
     return copy
 
 
+def _negative(value: object) -> bool:
+    """Whether *value* is a number or length below zero."""
+    number = value if is_real(value) else getattr(value, "value", None)
+    return is_real(number) and number < 0  # type: ignore[operator]
+
+
 def _check_paint(key: str, text: str) -> None:
     """Raise a helpful ``ValueError`` when *text* is not a color or paint SVG understands."""
     from ...color import NAMED_COLORS
@@ -168,8 +189,8 @@ def _check_paint(key: str, text: str) -> None:
     try:
         parse_paint(text)
     except ValueError:
-        close = difflib.get_close_matches(text.strip().lower(), NAMED_COLORS, n=1)
-        hint = f"; did you mean {close[0]!r}?" if close else "; use a name, #rrggbb, rgb(...), a 0-1 tuple or url(#id)"
+        hint = (suggest(text.strip().lower(), NAMED_COLORS, n=1)
+                or "; use a name, #rrggbb, rgb(...), a 0-1 tuple or url(#id)")
         raise ValueError(f"{key}={text!r} is not a color{hint}") from None
 
 
@@ -314,9 +335,16 @@ class AttributeAccess(_Host):
         """
         return IRI("#" + self.ensure_id(), cast("Element", self))
 
+    @overload
+    def set(self, name: str, value: AttrValue, /, **attributes: AttrValue) -> Self: ...
+    @overload
+    def set(self, /, **attributes: AttrValue) -> Self: ...
     @chainable
-    def set(self, name: str, value: AttrValue) -> Self:
-        """Set one attribute; ``None`` removes it.
+    def set(self, name: str | None = None, value: Any = _NO_VALUE, /, **attributes: AttrValue) -> Self:
+        """Set attributes exactly as given: ``el.set("fill", "red")`` or ``el.set(fill="red", stroke=None)``; ``None`` removes.
+
+        :meth:`update` is the forgiving form: it skips ``None`` values, so optional arguments can be passed
+        straight through, while ``set`` removes what is ``None``.
 
         Attributes in other namespaces use Clark notation: ``"{uri}name"``.
         Colors with alpha are split into the color and its ``*-opacity``
@@ -326,16 +354,18 @@ class AttributeAccess(_Host):
 
         Parameters
         ----------
-        name : str
-            The attribute name, Python or SVG spelling.
-        value : object
-            The new value; None removes the attribute.
+        name : str, optional
+            One attribute name, Python or SVG spelling (dashed, or Clark notation for other namespaces).
+        value : object, optional
+            Its new value; None removes the attribute. Required with `name`.
+        **attributes
+            More attributes in Python spelling; None removes each.
 
         Raises
         ------
         TypeError
             If a length, angle or `~svgwriter.types.Quantity` has the wrong
-            dimension for the attribute (``width`` given an area).
+            dimension for the attribute (``width`` given an area), or `name` is given without a value.
         ValueError
             If the attribute is unsupported, a color string is not a valid
             color or paint, or a color with alpha is given to an attribute
@@ -352,12 +382,20 @@ class AttributeAccess(_Host):
         >>> _ = r.set("stroke_width", 3)
         >>> r.attributes["stroke-width"]
         3
+        >>> r.set(fill="red", stroke_width=None).get("fill"), r.has("stroke-width")
+        ('red', False)
         >>> styled = svg.rect(0, 0, 1, 1, style="fill:#ff0000")
         >>> styled.fill = "blue"
         >>> styled.attributes["style"], styled.has("fill")
         (Style({'fill': 'blue'}), False)
         """
-        self._set(name, value)
+        if name is not None:
+            if value is _NO_VALUE:
+                raise TypeError(f"set({name!r}) needs a value: set({name!r}, value), or set({name}=value); "
+                                "None removes the attribute")
+            self._set(name, value)
+        for key, given in attributes.items():
+            self._set(key, given)
         return self
 
     def _set(self, name: str, value: AttrValue) -> None:
@@ -387,10 +425,12 @@ class AttributeAccess(_Host):
         if isinstance(value, bool) and key in SWITCH_ATTRIBUTES:
             value = SWITCH_ATTRIBUTES[key][not value]
         check_dimension(key, value)
+        if key in NON_NEGATIVE_ATTRIBUTES and _negative(value) and self.category is not Category.ANIMATION:
+            raise ValueError(f"<{self.tag}> {key} must be >= 0, got {value}")
         if isinstance(value, str) and key in choices():
             value = normalize_choice(self.tag, key, value)
-        if key in _MARKER_KEYS and isinstance(value, str):
-            value = _marker_preset(value)
+        if key in _PRESET_KEYS and isinstance(value, str):
+            value = _definition_preset(key, value)
         elif key in _MARKER_KEYS and isinstance(value, AttributeAccess) and getattr(value, "tag", "marker") != "marker":
             from ._element_markers import as_marker
 

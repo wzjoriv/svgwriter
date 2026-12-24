@@ -8,22 +8,19 @@ import weakref
 from typing import TYPE_CHECKING, Any, Literal
 
 from ...._internal._frames import spaced, spaced_edge
+from ..._box_points import side_choice
 from ...transform.matrix import Point
 from ._constants import ACROSS_COLUMNS, ACROSS_ROWS
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from ...._internal._typing import Self
     from ....types import LengthLike, PointLike
     from ...pathdata.data import BBox
     from ..core import Element
 
 __all__ = ["BaselinePoints", "Points"]
-
-
-def _choice(value: str, choices: tuple[str, ...], method: str) -> str:
-    if value not in choices:
-        raise ValueError(f"{method}() takes align={' | '.join(repr(c) for c in choices)}, not {value!r}")
-    return value
 
 
 if TYPE_CHECKING:
@@ -75,6 +72,14 @@ class Points(_Host):
         kept = self.__dict__.get("_kept")
         return () if kept is None else (kept[1](),)
 
+    def _follow_copied(self, placed: Mapping[int, Element]) -> None:
+        """Make a clone's kept placement follow the copy of its source when the source was cloned with it."""
+        kept = self.__dict__.get("_kept")
+        source = None if kept is None else kept[1]()
+        moved = None if source is None else placed.get(id(source))
+        if moved is not None:
+            object.__setattr__(self, "_kept", (kept[0], weakref.ref(moved), *kept[2:]))  # type: ignore[index]
+
     def _follow_redo(self) -> None:
         kept = self.__dict__["_kept"]
         source = kept[1]()
@@ -93,7 +98,7 @@ class Points(_Host):
             point._origin = (weakref.ref(self), name, 0.0, 0.0)  # type: ignore[attr-defined]
         return point
 
-    def below(self, target: Element | BBox, *, gap: float = 0.0, align: Literal["center", "left", "right"] = "center", keep: bool = False) -> Self:
+    def below(self, target: Element | BBox, *, gap: float = 0.0, align: Literal["center", "middle", "left", "right", "start", "end"] = "center", keep: bool = False) -> Self:
         """Move the element under *target*, *gap* units below its bottom edge.
 
         Parameters
@@ -104,7 +109,8 @@ class Points(_Host):
         gap : float, optional
             Space between the two boxes. Defaults to 0 (touching).
         align : {"center", "left", "right"}, optional
-            Which vertical edges or centers line up. Defaults to ``"center"``.
+            Which vertical edges or centers line up; ``"start"`` and ``"end"`` say ``"left"`` and ``"right"``,
+            as in a :class:`~svgwriter.VStack`. Defaults to ``"center"``.
         keep : bool, optional
             Keep following *target*: when it moves, this element moves with it (see :meth:`align`).
             Defaults to False.
@@ -138,11 +144,13 @@ class Points(_Host):
         BBox(x=15.0, y=28.0, width=10.0, height=4.0)
         >>> svg.rect(0, 0, 10, 4).below(frame, align="left").bbox
         BBox(x=0.0, y=20.0, width=10.0, height=4.0)
+        >>> svg.rect(0, 0, 10, 4).below(frame, align="end").bbox
+        BBox(x=30.0, y=20.0, width=10.0, height=4.0)
         """
-        side = _choice(align, ACROSS_COLUMNS, "below")
+        side = side_choice(align, 0, ACROSS_COLUMNS, "below()")
         return self.align(target, f"top_{side}", to=f"bottom_{side}", offset=(0.0, gap), keep=keep)
 
-    def above(self, target: Element | BBox, *, gap: float = 0.0, align: Literal["center", "left", "right"] = "center", keep: bool = False) -> Self:
+    def above(self, target: Element | BBox, *, gap: float = 0.0, align: Literal["center", "middle", "left", "right", "start", "end"] = "center", keep: bool = False) -> Self:
         """Move the element over *target*, *gap* units above its top edge.
 
         Parameters
@@ -152,7 +160,8 @@ class Points(_Host):
         gap : float, optional
             Space between the two boxes. Defaults to 0.
         align : {"center", "left", "right"}, optional
-            Which vertical edges or centers line up. Defaults to ``"center"``.
+            Which vertical edges or centers line up; ``"start"`` and ``"end"`` say ``"left"`` and ``"right"``,
+            as in a :class:`~svgwriter.VStack`. Defaults to ``"center"``.
         keep : bool, optional
             Keep following *target*: when it moves, this element moves with it (see :meth:`align`).
             Defaults to False.
@@ -184,10 +193,10 @@ class Points(_Host):
         >>> svg.rect(0, 0, 10, 4).above(frame, gap=2, align="right").bbox
         BBox(x=30.0, y=14.0, width=10.0, height=4.0)
         """
-        side = _choice(align, ACROSS_COLUMNS, "above")
+        side = side_choice(align, 0, ACROSS_COLUMNS, "above()")
         return self.align(target, f"bottom_{side}", to=f"top_{side}", offset=(0.0, -gap), keep=keep)
 
-    def right_of(self, target: Element | BBox, *, gap: float = 0.0, align: Literal["center", "top", "bottom", "baseline"] = "center", keep: bool = False) -> Self:
+    def right_of(self, target: Element | BBox, *, gap: float = 0.0, align: Literal["center", "middle", "top", "bottom", "baseline", "start", "end"] = "center", keep: bool = False) -> Self:
         """Move the element beside *target*, *gap* units right of its right edge.
 
         Parameters
@@ -197,7 +206,8 @@ class Points(_Host):
         gap : float, optional
             Space between the two boxes. Defaults to 0.
         align : {"center", "top", "bottom", "baseline"}, optional
-            Which horizontal edges or centers line up. ``"baseline"`` lines up
+            Which horizontal edges or centers line up; ``"start"`` and ``"end"`` say
+            ``"top"`` and ``"bottom"``, as in an :class:`~svgwriter.HStack`. ``"baseline"`` lines up
             the first baselines of two texts (:class:`Text`,
             :class:`TextBlock`). Defaults to ``"center"``.
 
@@ -233,10 +243,10 @@ class Points(_Host):
         >>> round(value.baseline_left.y - name.baseline_left.y, 6)
         0.0
         """
-        side = _choice(align, ACROSS_ROWS, "right_of")
+        side = side_choice(align, 1, ACROSS_ROWS, "right_of()")
         return self.align(target, f"{side}_left", to=f"{side}_right", offset=(gap, 0.0), keep=keep)
 
-    def left_of(self, target: Element | BBox, *, gap: float = 0.0, align: Literal["center", "top", "bottom", "baseline"] = "center", keep: bool = False) -> Self:
+    def left_of(self, target: Element | BBox, *, gap: float = 0.0, align: Literal["center", "middle", "top", "bottom", "baseline", "start", "end"] = "center", keep: bool = False) -> Self:
         """Move the element beside *target*, *gap* units left of its left edge.
 
         Parameters
@@ -277,7 +287,7 @@ class Points(_Host):
         >>> svg.rect(0, 0, 10, 4).left_of(icon, gap=5, align="top").bbox
         BBox(x=15.0, y=0.0, width=10.0, height=4.0)
         """
-        side = _choice(align, ACROSS_ROWS, "left_of")
+        side = side_choice(align, 1, ACROSS_ROWS, "left_of()")
         return self.align(target, f"{side}_right", to=f"{side}_left", offset=(-gap, 0.0), keep=keep)
 
     @property

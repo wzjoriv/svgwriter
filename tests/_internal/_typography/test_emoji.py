@@ -145,6 +145,12 @@ def test_tikz_draws_every_emoji_and_keeps_text() -> None:
     assert "{hi}" in tikz and SMILE not in tikz
 
 
+@pytest.mark.filterwarnings("ignore::svgwriter.errors.ExportLossWarning")
+def test_tikz_outlines_text_beside_emoji_that_latex_cannot_set() -> None:
+    tikz = _text(export(_doc("日本 " + SMILE), "tikz"))
+    assert "\\node" not in tikz and tikz.count("\\path[") > len(EMOJI)
+
+
 @vector_emoji
 @pytest.mark.filterwarnings("ignore::svgwriter.errors.ExportLossWarning")
 def test_tikz_shades_the_gradient_layers_of_vector_emoji() -> None:

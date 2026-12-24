@@ -1,21 +1,16 @@
 """Eight planets: the orbits to scale, each planet circling the Sun."""
 
-import math
-
 from animations import orbit
-from animations.orbit import EARTH_TURN
 from data import read_planets
 
 import svgwriter as svg
 
-from .base import LessonSlide
+from .base import MARGIN, LessonSlide
 
-SUN = (130, 470)
-"""Where the Sun sits."""
-AU = 36
-"""Pixels per astronomical unit."""
 LABELED = 2
 """Planets beyond this many AU get a name that rides along; the inner four share one."""
+SCALE_BAR = 5
+"""Length of the scale bar, in AU."""
 
 
 class Planets(LessonSlide):
@@ -23,31 +18,29 @@ class Planets(LessonSlide):
 
     duration = 6.0
     title = "Eight planets"
-    subtitle = f"Orbit distances to scale: 1 AU = {AU} px"
+    subtitle = "Orbit distances to scale"
 
     def draw(self, doc: svg.Document) -> None:
-        sun_x, sun_y = SUN
-        orbits = doc.group()
-        bodies = doc.group()
-        self.labels = []
-        for index, planet in enumerate(read_planets()):
-            radius = planet.au * AU
-            orbits += svg.circle(sun_x, sun_y, radius).as_role("orbit")
-            body = svg.circle(sun_x + radius, sun_y, planet.radius, fill=planet.color)
-            bodies += body
-            self.attach(body, orbit, cx=sun_x, cy=sun_y, au=planet.au, speed=self.speed)
-            if planet.au > LABELED:
-                label = doc.text(planet.name, x=sun_x + radius, y=sun_y, text_anchor="middle").as_role("caption")
-                self.labels.append((label, planet.au, 22 + planet.radius + index % 2 * 22))
-        orbits.animate.stagger("fade_in", step=0.15, duration=0.6, begin=0.4)
-        sun = doc.circle(sun_x, sun_y, 9).as_role("sun")
+        planets = read_planets()
+        sun = doc.circle(0, 0, 9).as_role("sun")
+        sun.place(self.page.center_left + (MARGIN * 1.5, self.header.bbox.height * 0.6))
         sun.filter = svg.filters.glow(6, color=doc.theme.palette["primary"])
-        doc.text("Mercury to Mars", x=sun_x, y=sun_y - 70, text_anchor="middle").as_role("caption")
-        self.step(0.0)
+        au = (self.page.right - MARGIN - sun.center.x) / planets[-1].au
+        orbits, bodies = doc.group(), doc.group()
+        for index, planet in enumerate(planets):
+            ring = orbits.add(svg.circle(*sun.center, planet.au * au).as_role("orbit"))
+            body = bodies.add(svg.circle(0, 0, planet.radius, fill=planet.color))
+            body.place(ring.center_right)
+            self.attach(body, orbit, cx=sun.center.x, cy=sun.center.y, au=planet.au, speed=self.speed)
+            if planet.au > LABELED:
+                label = doc.text(planet.name).as_role("caption")
+                label.place(body.bottom_center + (0, 10 + index % 2 * 22), at="top_center", keep=True)
+            else:
+                inner = ring
+        doc.text("Mercury to Mars").as_role("caption").place(inner.top_center - (0, 12), at="bottom_center")
+        orbits.animate.stagger("fade_in", step=0.15, duration=0.6, begin=0.4)
+        sun.to_front()
 
-    def step(self, seconds: float) -> None:
-        sun_x, sun_y = SUN
-        for label, au, below in self.labels:
-            angle = math.radians(EARTH_TURN * self.speed * seconds / au ** 1.5)
-            label.x = sun_x + au * AU * math.cos(angle)
-            label.y = sun_y - au * AU * math.sin(angle) + below
+        bar = doc.add(svg.HStack(svg.line(0, 0, SCALE_BAR * au, 0).as_role("orbit"),
+                                 svg.text(f"{SCALE_BAR} AU").as_role("caption"), gap=12, align="center"))
+        bar.place(self.page.bottom_left + (MARGIN, -MARGIN * 0.6), at="bottom_left")

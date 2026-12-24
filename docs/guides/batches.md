@@ -15,10 +15,17 @@ doc = svg.Document(400, 400)
 dots = doc.add(svg.batch.points(x, y, 2, fill=svg.batch.colormap("viridis", np.hypot(x - 200, y - 200)),
                                 opacity=0.6))
 print(len(dots), dots.compact)
+doc
 ```
 
 The output is ordinary SVG: one `<circle>` per point inside a `<g>`, the same markup a loop of
 `doc.circle(...)` calls writes, so browsers, editors and every exporter see real shapes.
+
+Reach for a batch when there are hundreds of shapes or more of one kind, made from data. For a few
+dozen shapes, plain elements are as fast and simpler to edit; for a plot with axes and a legend, see
+[Charts](charts.md). A batch is a group (`svg.batch.Batch`), so it places, transforms and exports like
+one, and its items become ordinary elements whenever you need one
+([Items, expanding and animation](#items-expanding-and-animation)).
 
 ## Making batches
 
@@ -49,6 +56,7 @@ heights = np.array([12, 30, 22, 41, 18])
 bars = svg.batch.rects(np.arange(5) * 14, 50 - heights, 10, heights, rx=2,
                        fill="steelblue", stroke_width=[0, 0, 2, 0, 0], stroke="black")
 print(bars.item_markup()[2])
+bars
 ```
 
 A value given once goes on the batch's `<g>` when the property is inherited (`fill`, `stroke`,
@@ -59,8 +67,8 @@ makes overlapping dots darker, as it would for separate shapes.
 
 `fill`, `stroke` and the other color attributes take one paint, a list of colors (names, hex text or
 `svg.Color` objects such as `svg.colors.tomato`), a `Color` array, or an `(N, 3)` or `(N, 4)` array: floats in `0..1` or integers in `0..255`, with alpha written as `fill-opacity` or
-`stroke-opacity`. `svg.batch.colormap(colormap, values, vmin=None, vmax=None)` turns data into such an array
-from a [colormap](colors.md#colormaps): a built-in one by name (perceptual `viridis` or
+`stroke-opacity`. `svg.batch.colormap(colormap, values, vmin=None, vmax=None)` turns data into a `Color` array of the
+shape of the values (`colormap.at` stretched over `vmin..vmax`; `.rgb` gives the numbers) from a [colormap](colors.md#colormaps): a built-in one by name (perceptual `viridis` or
 `turbo`, diverging `red_blue`, categorical `colorblind`, ...; `svg.colors.colormaps.list()` lists them), a `svg.colors.Colormap`
 or a list of your own colors. A gradient or pattern applies to the whole batch: pass one, not one per
 item. For named colors and mixing whole runs of colors (`svg.colors.red.mix("blue", t)`), see
@@ -74,6 +82,7 @@ temperature = np.linspace(-5, 35, 9)
 swatches = svg.batch.rects(np.arange(9) * 12, 0, 10, 10,
                            fill=svg.batch.colormap("inferno", temperature, vmin=-10, vmax=40))
 print(swatches.column("fill")[:3].tolist())
+swatches
 ```
 
 ## Transforming and restyling
@@ -95,6 +104,7 @@ field = svg.batch.instances(svg.polygon([(-3, -1.5), (3, 0), (-3, 1.5)]), 200 + 
 field.scale(np.linspace(0.5, 2, n)).translate(0, -10)
 field.set(opacity=np.linspace(1, 0.3, n))
 print(field.bbox)
+field
 ```
 
 `batch.to_path()` joins every item's outline into one `<path>` without merging them (fast, a few
@@ -106,6 +116,34 @@ naming the per-item transforms. To turn items in 3D one by one, expand the batch
 item.
 
 The batch's own `<g>` transform is `batch.matrix`, and roles style the whole batch: `batch.as_role("dot")`.
+
+## Paint order and inspection
+
+Items paint in order, the first at the back. `batch.sort(key, reverse=False)` reorders them: `item_z`
+holds one depth per item (an element's `z_index`, never written to the SVG), and `sort(key="z_index")`
+reorders the columns and keeps the batch compact, so big dots can go behind small ones. Any other key, a
+function of an item or an attribute name such as `"r"`, expands the batch first:
+
+```python
+import numpy as np
+import svgwriter as svg
+
+rng = np.random.default_rng(1)
+bubbles = svg.batch.circles(rng.uniform(20, 180, 40), rng.uniform(20, 80, 40), rng.uniform(4, 18, 40),
+                            fill=svg.batch.colormap("viridis", np.arange(40)), stroke="white")
+bubbles.item_z = -bubbles.column("r")          # bigger is deeper
+bubbles.sort(key="z_index")
+print(bubbles.compact, bubbles.item_type.__name__, bubbles.item_attributes)
+bubbles
+```
+
+`item_type` is the element class of the items (`svg.Circle` for circles and dots, `svg.Use` for
+instances), and `item_attributes` the SVG attributes a compact batch writes on every item. An instance
+batch keeps the shapes it repeats in its `<defs>`: `batch.shape` is the first, `batch.shapes` all of them.
+
+Mistakes fail when the batch is made or changed, naming the culprit: arrays that do not broadcast to one
+value per item raise `ValueError` (`batch arguments do not broadcast together: cx (3,), cy (2,)`), a
+gradient given per item and a 3D transform given per item raise `TypeError` saying what to pass instead.
 
 ## Items, expanding and animation
 
@@ -127,6 +165,7 @@ dots = svg.batch.circles([10, 30, 50], 20, 6, fill="teal")
 dots[1].fill = "tomato"
 dots[1].animate.pulse()
 print(dots.compact, [item.get("fill") for item in dots])
+dots
 ```
 
 `batch.animate` runs any animation preset on every item. Array arguments with one value per item go to

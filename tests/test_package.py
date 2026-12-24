@@ -60,7 +60,8 @@ def test_bare_import_skips_heavy_modules() -> None:
     heavy = ("svgwriter.library.scene3d", "svgwriter.library.math", "svgwriter.library.charts", "svgwriter.ops",
              "svgwriter.motion.video", "svgwriter.tools.widgets", "skia", "numpy", "svgwriter.model.elements.text",
              "svgwriter.model.elements.animation", "svgwriter.model.elements._motion", "svgwriter.model.layout",
-             "svgwriter.model.theme", "svgwriter.model.batch", "svgwriter.types", "subprocess")
+             "svgwriter.model.theme", "svgwriter.model.batch", "svgwriter.types", "subprocess",
+             "svgwriter.library.geo", "osmnx", "geopandas", "pyproj", "shapely")
     assert _bare_import(f"print([name for name in {heavy!r} if name in sys.modules])").strip() == "[]"
 
 
@@ -239,15 +240,15 @@ def test_loader_guesses_say_what_to_write(name: str, hint: str) -> None:
 TOP_LEVEL = """
     A Angle Animate AnimateMotion AnimateTransform BBox Callout Cascade Catalog Circle ClipPath CodeBlock Color
     Connector Defs Desc Document Ease Element Ellipse Filter FontBuilder Grid Group Guide HStack Image Layer
-    Layout Length Line LinearGradient Marker Mask Matrix Matrix3D Overlay PageSize Path PathData Pattern
-    Pixels Point Polygon Polyline PreserveAspectRatio Project RadialGradient Rect Spacer Stop Style StyleTag
+    Layout Length Line LinearGradient Marker Mask Matrix Matrix3D Model3D MPath Overlay PageSize Path PathData Pattern
+    Pixels Point Polygon Polyline PreserveAspectRatio Project RadialGradient Rect Set Spacer Stop Style StyleTag
     Svg Symbol TSpan Text TextBlock TextPath Theme Title Transform Typeface Unit Use VStack Video ViewBox a
     angle animate animate_motion animate_transform animations batch callouts capabilities charts circle
     clip_path clipboard cm colors component components control controls converters defs deg desc drawing
     effects elements ellipse em errors events explore filter filters fonts formats geo gradients graphs
     group icon icons image inch interactions interpolators io latex length line linear_gradient marker markers mask
-    math mm mockups ops path path_effects paths pattern patterns percent polygon polyline pt px rad radial_gradient
-    rect registry renderers scene3d shapes3d show sizes stop style_tag svg sweep symbol text text_path
+    math mm mockups mpath ops path path_effects paths pattern patterns percent polygon polyline pt px rad radial_gradient
+    rect registry renderers scene3d set shapes3d show sizes stop style_tag svg sweep symbol text text_path
     themes title tspan turn types ui units use video widgets
 """.split()
 """The public top-level names; a change here is a change to the API (see the naming policy)."""
@@ -260,7 +261,7 @@ def test_top_level_names_are_the_snapshot():
 
 
 @pytest.mark.parametrize(("old", "new"), [
-    ("FeGaussianBlur", "svg.elements.FeGaussianBlur"), ("set", "svg.elements.Set"), ("BlendMode", "svg.types.BlendMode"),
+    ("FeGaussianBlur", "svg.elements.FeGaussianBlur"), ("AnimateColor", "svg.Animate(attribute_name='fill'"), ("Metadata", "svg.elements.Metadata"), ("BlendMode", "svg.types.BlendMode"),
     ("Scene", "svg.video.Scene"), ("Footage", "svg.video.Footage"), ("Catalogue", "svg.Catalog"),
     ("Registry", "svg.registry.Registry"), ("Format", "svg.formats.Format"), ("color", "svg.Color"),
 ])
@@ -276,3 +277,14 @@ def test_former_top_level_names_name_their_new_home(old, new):
 def test_former_ramp_names_name_the_colormap(module, old, new):
     with pytest.raises(AttributeError, match=re.escape(new)):
         getattr(getattr(svg, module), old)
+
+
+def test_messages_name_the_current_spelling_without_history() -> None:
+    import pathlib
+    import re
+
+    root = pathlib.Path(svg.__file__).parent
+    found = [f"{path.relative_to(root)}:{number}" for path in root.rglob("*.py")
+             for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
+             if re.search(r"\bformerly\b|\(the former ", line)]
+    assert not found

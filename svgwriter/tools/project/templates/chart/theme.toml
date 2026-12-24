@@ -1,5 +1,5 @@
 # The chart's look: `grid` and `caption` come from the built-in theme as they are, `line` and `dot` are
-# restyled here, and `area`, `highlight` and `label.value` are this project's own roles.
+# restyled here, and `plot`, `area`, `highlight` and `label.value` are this project's own roles.
 name = "{{ project_name }}"
 extends = "default"
 
@@ -10,6 +10,10 @@ on_primary = "=readable({palette.primary})"
 
 [fonts]
 family = "Inter, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif"
+
+[roles.plot]              # the plot's box: unpainted, the frame the chart is placed from
+fill = "none"
+stroke = "none"
 
 [roles.line]
 fill = "none"

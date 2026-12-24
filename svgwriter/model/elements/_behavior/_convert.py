@@ -334,6 +334,7 @@ class Convertible(Transformable):
     def _visual_bbox(self) -> BBox | None:
         """Compute :attr:`visual_bbox`; layout frames override this."""
         from ...._internal._boxes import cached_shape_box, shape_bounded
+        from ...._internal._constants import ANIMATION_TAGS, NOT_RENDERED
         from ...._internal._tree import settle_parent
         from ...._internal._visual import CONTAINER_TAGS, clipped_box, filter_box
 
@@ -346,7 +347,7 @@ class Convertible(Transformable):
             painted, members = geometry if own else None, False
             with settled(self):    # each child settles its parent: arrange every layout group once, not per child
                 for child in self.children:
-                    if not isinstance(child, Element):
+                    if not isinstance(child, Element) or child.tag in ANIMATION_TAGS or child.tag in NOT_RENDERED:
                         continue
                     members = True
                     measure = "visual_bbox" if hasattr(type(child), "visual_bbox") else "bbox"

@@ -1,5 +1,5 @@
 """
-Document size: auto-size from content, ``content_bbox`` and ``fit_to_content``.
+Document size: auto-size from content, ``content_bbox``, ``fit_to_content`` and the page ``background``.
 """
 
 from __future__ import annotations
@@ -8,6 +8,7 @@ from collections.abc import Generator
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, TypeVar
 
+from .._internal._constants import NON_CONTENT, PAGE_BACKGROUND_KEY, PAGE_BACKGROUND_ROLE, ROLE_CLASS_PREFIX
 from .._internal._typing import Self
 from ..model.elements.core import Element
 from ..model.pathdata.data import BBox
@@ -16,9 +17,10 @@ if TYPE_CHECKING:
     from collections.abc import Iterator
 
     from ..model.attributes.viewbox import ViewBox
+    from ..model.elements.shapes import Rect
     from ..model.elements.structure import Svg
     from ..model.units.lengths import Length
-    from ..types import LengthLike, ViewBoxLike
+    from ..types import LengthLike, PaintLike, ViewBoxLike
 
 
 E = TypeVar("E", bound=Element)
@@ -142,6 +144,92 @@ class Sizing:
     @view_box.setter
     def view_box(self, value: ViewBoxLike | None) -> None:
         self.root.view_box = value
+        self._fit_background()
+
+    @property
+    def background(self) -> Rect | None:
+        """The rect painting the whole page under the content, or None.
+
+        Assign what ``Document(background=)`` takes: True for the theme's ``background`` role, another role
+        name (``"surface"``), a color or a paint; None or False removes it. The rect is the first thing drawn,
+        always covers :attr:`view_box` (it follows :attr:`width`, :attr:`height`, :attr:`view_box` and
+        :meth:`fit_to_content`), and is page furniture rather than content: ``doc[0]``, ``len(doc)`` and
+        :meth:`content_bbox` leave it out. Style it like any rect (``doc.background.rx = 12``); it is saved with
+        a ``data-svgwriter-background`` attribute, so a reopened file has it again.
+
+        Raises
+        ------
+        ValueError
+            On assigning a string that is neither a role of the theme nor a color.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(200, 100, background=True)
+        >>> doc.background.classes, doc.background.bbox
+        (['role-background'], BBox(x=0.0, y=0.0, width=200.0, height=100.0))
+        >>> doc.width = 300
+        >>> doc.background.bbox.width
+        300.0
+        >>> doc.background = "#fdf6e3"
+        >>> str(doc.background.fill), doc.background.classes
+        ('#fdf6e3', [])
+        >>> doc.background = None
+        >>> doc.background is None
+        True
+        """
+        rect = self._background_rect()
+        if rect is not None:
+            self._fit_background()
+        return rect
+
+    @background.setter
+    def background(self, value: bool | PaintLike) -> None:
+        from ..model.elements.shapes import Rect
+
+        rect = self._background_rect()
+        if value is None or value is False:
+            if rect is not None:
+                rect.remove()
+            return
+        role = PAGE_BACKGROUND_ROLE if value is True else value if self._is_role(value) else None
+        if rect is None:
+            rect = Rect(0, 0, 0, 0)
+            rect.set(PAGE_BACKGROUND_KEY, "true")
+            children = list(self.root)
+            first = next((i for i, child in enumerate(children) if child.tag not in NON_CONTENT), len(children))
+            self.root.insert(first, rect)
+        kept = [name for name in rect.classes if not name.startswith(ROLE_CLASS_PREFIX)]
+        if kept:
+            rect.attributes["class"] = " ".join(kept)
+        else:
+            rect.attributes.pop("class", None)
+        if role is not None:
+            rect.attributes.pop("fill", None)
+            rect.as_role(str(role))
+        else:
+            rect.set("fill", value)
+        self._fit_background()
+
+    def _is_role(self, value: object) -> bool:
+        """Whether a background value names a theme role rather than a paint (a role wins over a CSS name)."""
+        return isinstance(value, str) and value in self.theme.roles  # type: ignore[attr-defined]
+
+    def _background_rect(self) -> Rect | None:
+        return next((child for child in self.root if PAGE_BACKGROUND_KEY in child.attributes), None)  # type: ignore[misc]
+
+    def _fit_background(self) -> None:
+        """Make the background rect cover the page again, when there is one and the page has a size."""
+        rect = self._background_rect()
+        if rect is None:
+            return
+        try:
+            box = self.view_box
+        except ValueError:
+            return
+        sides = {"x": box.min_x, "y": box.min_y, "width": box.width, "height": box.height}
+        if any(rect.get(name) != value for name, value in sides.items()):
+            rect.update(**sides)
 
     def _resize(self, side: int, value: LengthLike | None) -> None:
         """Set the width (*side* 0) or height (1), moving a ``viewBox`` side that matched the old size."""
@@ -162,6 +250,7 @@ class Sizing:
                 parts[2 + side] = new_length.value
                 root.view_box = ViewBox(*parts)
         root.set(name, value)
+        self._fit_background()
 
     @property
     def auto_size(self) -> bool:
@@ -212,7 +301,7 @@ class Sizing:
                 box = part if box is None else box.union(part)
         if box is None:
             return None
-        return BBox(box.x - padding, box.y - padding, box.width + 2 * padding, box.height + 2 * padding)
+        return box.grow(padding)
 
     def fit_to_content(self, *, padding: float = 0.0) -> Self:
         """Set ``viewBox``, ``width`` and ``height`` to the content bounds (plus *padding*) and return ``self``.
@@ -244,11 +333,13 @@ class Sizing:
         if box is not None:
             self.root.view_box = (box.x, box.y, box.width, box.height)
             self.root.update(width=box.width, height=box.height)
+            self._fit_background()
         return self
 
     @contextmanager
     def _sized(self) -> Generator[None, None, None]:
         if not self.auto_size:
+            self._fit_background()
             yield
             return
         saved = dict(self.root.attributes)

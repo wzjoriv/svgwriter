@@ -87,6 +87,8 @@ class _Shortcut(Generic[P, R]):
     def _build(self) -> Callable[..., Any]:
         module = self.module if self.module.startswith("svgwriter.") else f"..{self.module}"
         cls = getattr(importlib.import_module(module, __package__), self.name)
+        from ...theme.theme import build_for
+
         place = "_define" if self.define else "_place"
         where = "into ``<defs>`` (with an id)" if self.define else "at the insertion point"
 
@@ -96,7 +98,7 @@ class _Shortcut(Generic[P, R]):
                 kwargs = {**kept, **kwargs}
             if self.attribute in JOINING and _joins(args):
                 return _join(owner, self.attribute, *args, **kwargs)
-            return getattr(owner, place)(cls(*args, **kwargs))
+            return getattr(owner, place)(build_for(owner, cls, *args, **kwargs))
 
         shortcut.__name__ = shortcut.__qualname__ = self.attribute
         shortcut.__doc__ = (f"Add a :class:`~svgwriter.{self.name}` built from the same arguments, {where}.\n\n"

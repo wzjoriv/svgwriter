@@ -273,7 +273,7 @@
   "reportOptionalMemberAccess": 6
  },
  "tests/integration/test_typeface_layout.py": {
-  "reportOptionalMemberAccess": 2
+  "reportOptionalMemberAccess": 1
  },
  "tests/integration/test_units_layout.py": {
   "reportArgumentType": 2,
@@ -413,9 +413,6 @@
   "reportAttributeAccessIssue": 1,
   "reportOptionalMemberAccess": 2
  },
- "tests/model/elements/_behavior/test_relative_placement.py": {
-  "reportArgumentType": 1
- },
  "tests/model/elements/_behavior/test_transformable.py": {
   "reportArgumentType": 8,
   "reportOperatorIssue": 3
@@ -515,9 +512,6 @@
  "tests/model/elements/text/test_textkern.py": {
   "reportOptionalMemberAccess": 4
  },
- "tests/model/layout/test_baseline_align.py": {
-  "reportArgumentType": 1
- },
  "tests/model/layout/test_callout.py": {
   "reportOptionalMemberAccess": 15
  },
@@ -530,7 +524,7 @@
   "reportAttributeAccessIssue": 1
  },
  "tests/model/layout/test_layout.py": {
-  "reportArgumentType": 7,
+  "reportArgumentType": 6,
   "reportAttributeAccessIssue": 4,
   "reportOptionalMemberAccess": 33
  },

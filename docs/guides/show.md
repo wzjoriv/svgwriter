@@ -8,7 +8,10 @@ that show where every shape really is.
 ## Show a document or an element
 
 `doc.show()` shows a document now, and `element.show()` any element, component, chart or preset alone in a
-page fitted to it. `svg.show(a, b, c)` puts several side by side.
+page fitted to it. `svg.show(a, b, c)` puts several side by side, and takes anything a document can add too:
+figures, numpy arrays, images, colors, themes.
+In a notebook a drawing at the end of a cell shows without any call; `show()` is for pictures from the
+middle of a cell, from a loop, or from a script.
 
 ```python
 import svgwriter as svg
@@ -21,6 +24,14 @@ for radius in (10, 20, 30):
     svg.circle(0, 0, radius, fill="tomato").show()   # one picture per loop step
 
 svg.show(doc, svg.charts.Bar([3, 1, 2]))     # side by side
+```
+
+A row that would grow wider than 960 user units wraps into a grid, each column as wide as its widest
+picture. `columns=` sets how many pictures go in each row:
+
+```python
+colors = ["tomato", "gold", "teal", "steelblue", "orchid", "slategray"]
+svg.show(*(svg.circle(0, 0, 20, fill=color) for color in colors), columns=3)
 ```
 
 Where the picture goes depends on where the code runs:
@@ -42,6 +53,7 @@ closed. `viewer=` takes any function to hand the shown document to, as tests do:
 ```python
 shown = []
 doc.show(viewer=shown.append)
+print(len(shown), shown[0].width)
 ```
 
 `show()` shows a drawing; `element.animate.appear(at=2)` makes an element appear two seconds into its
@@ -97,4 +109,16 @@ doc = svg.Document(width=200, height=80)
 doc.rect(10, 10, 80, 60, rx=8, fill="teal", filter=svg.filters.drop_shadow())
 doc.circle(140, 40, 25, fill="gold").rotate(20)
 wire = doc.wireframe(bounds=True)        # the original is unchanged
+svg.show(doc, wire)
 ```
+
+## When show complains
+
+| Message | Fix |
+| --- | --- |
+| `TypeError: show() needs something to show, such as show(doc) or show(shape, other_shape)` | pass the drawings |
+| `TypeError: show() draws documents, elements, components, charts and other objects with a picture; got list` | unpack a list: `svg.show(*items)` |
+| `ValueError: show(columns=) takes 1 or more pictures per row, got 0` | one or more |
+| `ImportError` with `window=True` | Python has no Tk; the message says what to install |
+
+The [show reference](../reference/show.md) lists `show`, `wireframe` and the notebook pictures.

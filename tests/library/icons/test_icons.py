@@ -269,3 +269,13 @@ def test_a_file_saved_with_an_old_name_reopens_with_the_hint(old: str, new: str)
     text = doc.to_string().replace(new, old).replace(new.replace(".", "-"), old.replace(".", "-"))
     with pytest.warns(ComponentWarning, match=f"it is now '{new}'"):
         svg.Document.from_string(text)
+
+
+@pytest.mark.parametrize("size", [-3, 0, "big"])
+def test_an_icon_size_is_a_positive_length(size: object) -> None:
+    with pytest.raises(ValueError, match=r"an icon's size is a positive length, got"):
+        svg.icon("heart", size=size)  # type: ignore[arg-type]
+
+
+def test_an_icon_size_may_be_a_length() -> None:
+    assert svg.icon("heart", size=svg.mm(5))[0].get("width") == svg.mm(5)

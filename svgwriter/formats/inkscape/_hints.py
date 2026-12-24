@@ -25,7 +25,7 @@ class ExportHints:
     ----------
     dpi : float, optional
         Resolution of the last bitmap export (``inkscape:export-xdpi``); raster
-        exports use it when no ``scale``, ``dpi`` or ``size`` is given.
+        exports use it when no ``scale``, ``dpi`` or ``pixels`` is given.
         Defaults to None.
     filename : str, optional
         Where Inkscape last exported (``inkscape:export-filename``). Defaults to None.
@@ -54,7 +54,7 @@ def export_hints(target: Document | Element) -> ExportHints:
     """The export hints stored on a document's ``<svg>`` and ``<sodipodi:namedview>``.
 
     Raster exports (``doc.save("a.png")``) use the stored resolution when no
-    ``scale``, ``dpi`` or ``size`` is given.
+    ``scale``, ``dpi`` or ``pixels`` is given.
 
     Parameters
     ----------

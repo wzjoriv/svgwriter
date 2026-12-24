@@ -56,6 +56,7 @@ __all__ = [
     "PRIORITY_DIAGRAM",
     "PRIORITY_FALLBACK",
     "PRIORITY_MARKUP",
+    "PRIORITY_MARKUP_DIALECT",
     "PRIORITY_TEX",
     "PRIORITY_WEAK",
     "SNIFF_PREVIEW",
@@ -83,6 +84,8 @@ EXTENSION_DOT: Final = "."
 # Detection priorities: higher is consulted first, so the most specific signature wins.
 DEFAULT_PRIORITY: Final = 0
 PRIORITY_BINARY: Final = 100
+PRIORITY_MARKUP_DIALECT: Final = 90
+"""Markup that is also valid in a general format (an icon sprite is SVG), asked before that format."""
 PRIORITY_MARKUP: Final = 80
 PRIORITY_TEX: Final = 60
 PRIORITY_DIAGRAM: Final = 40

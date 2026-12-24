@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, Literal, TypeVar
 
 from ..._internal._component import CHILD_STATES, component
 from ..._internal._generation import bump
+from .._box_points import side_choice
 from ..elements.core import Element
 from ..pathdata.data import BBox
 from ._constants import ALIGN_SHARE, ALIGNMENTS, GRID_ALIGN, STRETCH, TRACKS, VISUAL
@@ -21,7 +22,6 @@ from ._measure import _child_bbox, move, resizable, resize
 from ._overflow import note_need
 from ._sizing import clamp, constrain, limits, prepare
 from ._spacer import Spacer
-from ._stack import check_choice
 from ._tracks import auto_place, parse_tracks, size_tracks, subdivide
 
 if TYPE_CHECKING:
@@ -81,9 +81,11 @@ class Grid(Layout):
     gap : length or (length, length), optional
         Space between cells: one length, or ``(column gap, row gap)``. Defaults to 0.
     align : {"start", "center", "end", "stretch"}, optional
-        Vertical placement in each cell, like CSS ``align-items``. Defaults to ``"stretch"``.
+        Vertical placement in each cell, like CSS ``align-items``; ``"top"`` and ``"bottom"`` say ``"start"``
+        and ``"end"``. Defaults to ``"stretch"``.
     justify : {"start", "center", "end", "stretch"}, optional
-        Horizontal placement in each cell, like CSS ``justify-items``. Defaults to ``"stretch"``.
+        Horizontal placement in each cell, like CSS ``justify-items``; ``"left"`` and ``"right"`` say
+        ``"start"`` and ``"end"``. Defaults to ``"stretch"``.
     sizing : {"visual", "geometry"}, optional
         The box children take up: ``"visual"`` counts stroke, markers and shadows so neighbors
         keep clear of them, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`. Defaults to ``"visual"``.
@@ -115,8 +117,8 @@ class Grid(Layout):
         columns: TracksLike,
         rows: TracksLike | None = None,
         gap: LayoutLength | tuple[LayoutLength, LayoutLength] = 0,
-        align: Literal["start", "center", "end", "stretch"] = GRID_ALIGN,
-        justify: Literal["start", "center", "end", "stretch"] = GRID_ALIGN,
+        align: Literal["start", "center", "middle", "end", "stretch", "top", "bottom"] = GRID_ALIGN,
+        justify: Literal["start", "center", "middle", "end", "stretch", "left", "right"] = GRID_ALIGN,
         sizing: SizingMode = VISUAL,
         **kwargs: Any,
     ) -> None:
@@ -200,7 +202,7 @@ class Grid(Layout):
 
     @align_items.setter
     def align_items(self, value: str) -> None:
-        self._align = check_choice(value, ALIGNMENTS, "align")
+        self._align = side_choice(value, 1, ALIGNMENTS, type(self).__name__)
 
     @property
     def justify_items(self) -> str:
@@ -217,7 +219,7 @@ class Grid(Layout):
 
     @justify_items.setter
     def justify_items(self, value: str) -> None:
-        self._justify = check_choice(value, ALIGNMENTS, "justify")
+        self._justify = side_choice(value, 0, ALIGNMENTS, type(self).__name__, "justify")
 
     def span(self, child: E, columns: float = 1, rows: float = 1, *, column: float | None = None,
              row: float | None = None) -> E:

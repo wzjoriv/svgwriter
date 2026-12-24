@@ -1,6 +1,7 @@
 # Presets: patterns, gradients, markers and effects
 
-svgwriter ships catalogs of ready-made looks: patterns and gradients to paint with, filters, line
+Paint a shape with stripes or a sunset, end a line with an arrowhead, or give text a fire or glass look in
+one call. svgwriter ships catalogs of ready-made looks: patterns and gradients to paint with, filters, line
 markers and effects. Each catalog is a module of functions that build an ordinary element, so the
 result is plain SVG you can inspect and edit, and each is open to presets of your own.
 
@@ -30,6 +31,7 @@ doc = svg.Document(220, 80)
 doc.rect(10, 10, 60, 60, fill=svg.patterns.stripes(angle=45, gap=6))
 doc.rect(80, 10, 60, 60, fill=svg.patterns.dots(gap=5, color="crimson", background="mistyrose"))
 doc.rect(150, 10, 60, 60, fill=svg.patterns.noise(seed=7, density=0.4))
+doc
 ```
 
 ```{svg-figure} pattern_catalog
@@ -54,6 +56,7 @@ heat = svg.gradients.blend("navy", "crimson", "gold", angle=90)
 bars = svg.Document(180, 90)                     # the three as bars, stacked
 bars += svg.VStack(*(svg.rect(0, 0, 160, 22, rx=4, fill=gradient) for gradient in (sky, brand, heat)),
                    gap=4, padding=10)
+bars
 ```
 
 ```{svg-figure} gradient_catalog
@@ -69,6 +72,35 @@ gradient presets sample extra stops in OKLCH, so `blend("red", "blue")` passes t
 stretch to the shape; `mesh` layers a radial blend from each corner. Stop colors are numbers, so theme
 defaults come from the current theme when the gradient is built (`with svg.themes.get("default").dark:`).
 
+### Gradients of your own
+
+For colors of your own, build the gradient directly. `svg.LinearGradient.horizontal(*colors)` and
+`.vertical(*colors)` space the colors evenly, `from_stops` takes `(offset, color)` or
+`(offset, color, opacity)` tuples, and `from_colors(colors, offsets=)` takes a list or a color array.
+A linear gradient runs from `(x1, y1)` to `(x2, y2)` and a radial one from its focus `(fx, fy)` out to the
+circle `(cx, cy, r)`, all in fractions of the shape's box unless `gradient_units="userSpaceOnUse"`.
+`spread_method="reflect"` or `"repeat"` continues the colors past the ends:
+
+```python
+fades = {
+    "horizontal": svg.LinearGradient.horizontal("navy", "gold"),
+    "vertical": svg.LinearGradient.vertical("#0ea5e9", "#f0f9ff"),
+    "from_stops": svg.LinearGradient.from_stops([(0, "crimson"), (0.5, "crimson", 0.2), (1, "crimson")]),
+    "radial, focus": svg.RadialGradient(svg.Stop(0, "white"), svg.Stop(1, "teal"), fx=0.3, fy=0.3),
+    "reflect": svg.LinearGradient(svg.Stop(0, "tomato"), svg.Stop(1, "gold"), x2=0.25, spread_method="reflect"),
+}
+chips = [svg.rect(0, 0, 70, 50, rx=6, fill=gradient) for gradient in fades.values()]
+sheet = svg.Document()
+sheet += svg.Grid(*chips, *(svg.text(name, font_size=10) for name in fades), columns=5, gap=(10, 6), padding=6,
+                  justify="center")
+sheet
+```
+
+Gradients are colors in a line of values, so a gradient also works as a colormap (`gradient.at(t)`), and a
+`svg.colors.Colormap` draws as one (`colormap.gradient()`; see [Colormaps](colors.md#colormaps)). A pattern of
+your own is `svg.Pattern(*shapes, width=, height=, pattern_units="userSpaceOnUse")`
+([Patterns](images.md#patterns)), or a registered preset ([Your own pattern](#your-own-pattern)).
+
 ## Filters
 
 ```python
@@ -81,6 +113,7 @@ with doc.group(fill="teal") as blobs:
     doc.circle(30, 60, 12)
     doc.circle(52, 60, 12)
 blobs.filter = svg.filters.goo()                 # the circles melt together
+doc
 ```
 
 ```{svg-figure} filter_catalog
@@ -100,6 +133,7 @@ Every filter, its options and the gallery of each one on the same sample are in
 doc = svg.Document(220, 90)
 doc.path("M10 70 L110 20 L210 70", fill="none", stroke="black", stroke_width=2,
          marker_start=svg.markers.dot(), marker_mid=svg.markers.diamond(), marker_end=svg.markers.arrow())
+doc
 ```
 
 A marker can be given by its preset name (`marker_end="arrow"`; an unknown name suggests the closest), and equal definitions are written once: three lines with `marker_end=svg.markers.arrow()` share one `<marker>`. The same holds for equal gradients, patterns and filters; ones that differ, or that you gave an `id=`, stay separate.
@@ -111,8 +145,8 @@ A marker can be given by its preset name (`marker_end="arrow"`; an unknown name 
 The catalog: `arrow`, `open_arrow`, `hollow_arrow`, `swept_arrow` and `harpoon` heads, `dot`, `ring`, `square`,
 `diamond`, `hollow_diamond`, `bar` and `cross` ends, and `crow_foot` for the "many" end of a diagram link.
 
-Markers are sized in stroke widths, so a thicker line gets a larger head, and turn with the line
-(`orient="auto"`). They take the theme role `arrow.head` unless you pass `color=`. An arrowhead covers
+Markers are sized in stroke widths, so a thicker line gets a larger head (`size=` sets how many, 5 by
+default for `arrow`), and turn with the line (`orient="auto"`). They take the theme role `arrow.head` unless you pass `color=`. An arrowhead covers
 the end of its line, butt or round, so the line never shows beside the narrowing tip; the tip reaches
 about one stroke width past the line's end. At the start of a line the arrowheads point backwards,
 away from the line. A marker given by name (`marker_end="arrow"`) is drawn in the line's stroke color
@@ -131,6 +165,7 @@ doc.path("M10 50 C60 0 120 60 200 14", fill="none", stroke="#be123c", stroke_wid
          marker_start=svg.circle(0, 0, 1), marker_end=svg.icon("heart", filled=True))
 tip = svg.Marker(svg.polygon([(0, 0), (6, 3), (0, 6)], fill="teal"), anchor="end", size=4, orient="auto")
 doc.line(10, 56, 200, 56, stroke="teal", stroke_width=1.5, marker_end=tip)
+doc
 ```
 
 ## Effects
@@ -142,6 +177,7 @@ line = doc.text("A bitter Wind carried sparks", x=15, y=60, font_size=44, fill="
 line[9:13].effect("wind")
 svg.effects.fire(line[22:28])               # the same, by function
 doc.save("sparks.gif")
+doc
 ```
 
 ```{svg-figure} effects
@@ -179,6 +215,7 @@ looks = svg.Document(640, 120)
 looks.rect(0, 0, 640, 120, fill=svg.gradients.blend("#7c3aed", "#db2777", "#f59e0b", angle=20))
 for column, look in enumerate(["glass", "embossed_metal", "sticker", "retro_print", "spotlight_sweep"]):
     looks.rect(16 + column * 125, 20, 108, 80, rx=12, fill="#0ea5e9").effect(look)
+looks
 ```
 
 ```{svg-figure} effect_looks
@@ -197,8 +234,9 @@ for column, look in enumerate(["glass", "embossed_metal", "sticker", "retro_prin
 
 Every preset renders to PNG and the raster formats through skia, and animated ones to GIF and video.
 PDF keeps patterns, gradients, markers and text and draws filtered elements as images. PowerPoint keeps
-patterns, gradients, markers and the text itself, and skips filters and the filter animations with a
-warning naming them.
+gradients and the text itself, draws patterns and markers as shapes and filtered elements as pictures, and
+drops animations, with a warning naming what changed. The feature-by-format table is in
+[What each format keeps](export.md#what-each-format-keeps).
 
 ## Presets of your own
 
@@ -224,6 +262,7 @@ wall = svg.Document(120, 60)
 wall.rect(10, 10, 100, 40, fill=svg.patterns.pavers(color="slategray"))
 print("pavers" in svg.patterns.list())
 svg.registry.pattern.unregister("pavers")
+wall
 ```
 
 ### Your own effect
@@ -244,6 +283,7 @@ title = sheet.text("still warm", x=10, y=50, font_size=44)
 title[6:].effect("ember")
 print("ember" in svg.effects.list())
 svg.registry.effect.unregister("ember")
+sheet
 ```
 
 ### Your own gradient
@@ -258,6 +298,7 @@ sky = svg.Document(60, 60)
 sky.rect(5, 5, 50, 50, fill=svg.gradients.dusk())
 print("dusk" in svg.gradients.list())
 svg.registry.gradient.unregister("dusk")
+sky
 ```
 
 ### Your own marker
@@ -273,6 +314,7 @@ link = svg.Document(120, 40)
 link.line(10, 20, 100, 20, stroke="black", marker_end=svg.markers.target(color="crimson"))
 print("target" in svg.markers.list())
 svg.registry.marker.unregister("target")
+link
 ```
 
 Filters are registered the same way; see [Your own filter](filters.md#your-own-filter).

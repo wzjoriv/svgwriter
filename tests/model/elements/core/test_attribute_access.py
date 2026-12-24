@@ -3,6 +3,7 @@ from __future__ import annotations
 import pytest
 
 import svgwriter as svg
+from tests.conftest import make
 
 
 class TestAttributeAccess:
@@ -41,6 +42,21 @@ class TestAttributeAccess:
         r.stroke_dashoffset = 3
         del r.stroke_dashoffset
         assert not r.has("stroke-dashoffset")
+
+    def test_set_takes_keywords_and_none_removes(self) -> None:
+        r = svg.Rect(0, 0, 1, 1, stroke="red", opacity=0.5)
+        assert r.set(fill="blue", stroke=None) is r
+        assert r.get("fill") == "blue" and not r.has("stroke") and r.get("opacity") == 0.5
+        r.set("stroke-width", 2, fill_opacity=0.25, opacity=None)
+        assert r.get("stroke-width") == 2 and r.get("fill-opacity") == 0.25 and not r.has("opacity")
+        r.update(fill=None, stroke="green")
+        assert r.get("fill") == "blue" and r.get("stroke") == "green"
+        r.set(name="swatch")
+        assert r.get("name") == "swatch"
+
+    def test_set_without_a_value_says_how(self) -> None:
+        with pytest.raises(TypeError, match=r"set\(fill=value\)"):
+            svg.Rect(0, 0, 1, 1).set("fill")  # pyright: ignore[reportCallIssue]
 
     def test_typo_suggests(self) -> None:
         with pytest.raises(AttributeError, match="did you mean 'stroke_width'"):
@@ -82,7 +98,7 @@ class TestReferences:
 
     def test_href_reads_an_xlink_elements_own_link(self) -> None:
         track = svg.Path("M0 0 L1 1", id="track")
-        mpath = svg.elements.MPath(track)
+        mpath = svg.MPath(track)
         assert str(mpath.href) == "#track" and mpath.id is None
         use = svg.Use()
         use.href = track
@@ -129,3 +145,70 @@ def test_an_attribute_error_inside_a_property_surfaces_as_itself() -> None:
     with pytest.raises(AttributeError) as raised:
         _ = Badge().label_width
     assert "missing_helper" in str(raised.value) and "label_width" not in str(raised.value)
+
+
+def _renamed_keywords():
+    layouts = [svg.VStack(), svg.HStack(), svg.Grid(columns=1), svg.Overlay(), svg.TextBlock("x"), svg.Callout("x"),
+               svg.ui.Card("x")]
+    for layout in layouts:
+        for klass in type(layout).__mro__:
+            for name, (attribute, _) in klass.__dict__.get("_parameters", {}).items():
+                if attribute != name and not attribute.startswith("_"):
+                    yield pytest.param(layout, name, attribute, id=f"{type(layout).__name__}.{name}")
+
+
+@pytest.mark.parametrize(("layout", "name", "attribute"), list(_renamed_keywords()))
+def test_assigning_a_keyword_stored_under_another_name_names_it(layout, name, attribute) -> None:
+    before = getattr(layout, attribute)
+    with pytest.raises(AttributeError, match=rf"the {name}= argument is stored as {attribute}: assign {attribute}"):
+        setattr(layout, name, before)
+    assert getattr(layout, attribute) == before
+    setattr(layout, attribute, before)
+
+
+@pytest.mark.parametrize(("make_layout", "keyword", "value", "attribute"), [
+    (svg.VStack, "align", "end", "align_items"), (svg.HStack, "justify", "center", "justify_content"),
+    (lambda: svg.TextBlock("x"), "align", "center", "text_align")])
+def test_a_layout_keeps_its_align_method_after_a_wrong_assignment(make_layout, keyword, value, attribute) -> None:
+    layout = make_layout()
+    with pytest.raises(AttributeError):
+        setattr(layout, keyword, value)
+    assert callable(layout.align)
+    setattr(layout, attribute, value)
+    assert getattr(layout, attribute) == value
+
+
+def test_assigning_any_element_method_is_refused(any_tag: str) -> None:
+    element = make(any_tag)
+    with pytest.raises(AttributeError, match=r"clone\(\) method; call it"):
+        element.clone = None  # type: ignore[method-assign]
+    assert callable(element.clone)
+
+
+def test_a_method_that_is_also_an_attribute_points_to_set() -> None:
+    rect = svg.rect(0, 0, 1, 1)
+    with pytest.raises(AttributeError, match=r"\.set\('clip', value\)"):
+        rect.clip = "auto"  # type: ignore[method-assign]
+    assert rect.set("clip", "auto").get("clip") == "auto"
+
+
+def test_a_users_own_subclass_may_still_override_its_methods() -> None:
+    class Badge(svg.Group):
+        def label(self) -> str:
+            return "own"
+
+    badge = Badge()
+    badge.label = lambda: "patched"  # type: ignore[method-assign]
+    assert badge.label() == "patched"
+
+
+@pytest.mark.parametrize(("make", "message"), [
+    (lambda: svg.circle(0, 0, -3), r"<circle> r must be >= 0, got -3"),
+    (lambda: svg.ellipse(0, 0, 2, -1), r"<ellipse> ry must be >= 0, got -1"),
+    (lambda: svg.Use(width=-3), r"<use> width must be >= 0, got -3"),
+    (lambda: svg.Image(href="a.png", width=10, height=svg.mm(-2)), r"<image> height must be >= 0, got -2mm"),
+    (lambda: svg.rect(0, 0, 1, 1).set("rx", -1), r"<rect> rx must be >= 0, got -1"),
+], ids=["circle", "ellipse", "use", "image", "rect-rx"])
+def test_a_negative_size_or_radius_is_refused(make, message: str) -> None:
+    with pytest.raises(ValueError, match=message):
+        make()

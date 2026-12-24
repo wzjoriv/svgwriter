@@ -64,13 +64,20 @@ def server(root: Path) -> Iterator[LiveServer]:
     live = LiveServer(LiveProject(root), 0)
     thread = threading.Thread(target=live.serve, kwargs={"open_browser": False}, daemon=True)
     thread.start()
-    deadline = time.monotonic() + WAIT
-    while live.version == 0:
-        assert time.monotonic() < deadline
-        time.sleep(0.05)
+    _settled(live)
     yield live
     live.close()
     thread.join(5)
+
+
+def _settled(live: LiveServer, since: int = 0) -> None:
+    """Wait until *live* has drawn its pages and its scenes after version *since*."""
+    deadline = time.monotonic() + WAIT
+    while live.version <= since or live.live.scenes_pending:
+        assert time.monotonic() < deadline
+        time.sleep(0.05)
+    with live._lock:
+        pass
 
 
 def _post(url: str, body: bytes, timeout: float = WAIT) -> tuple[int, dict]:
@@ -129,12 +136,38 @@ def test_page_answers_while_the_project_loads(root: Path, monkeypatch: pytest.Mo
         assert state["loading"] and state["views"] == [] and state["version"] == 0
         assert '"loading": true' in urllib.request.urlopen(live.url, timeout=WAIT).read().decode("utf-8")
         release.set()
+        _settled(live)
+        state = json.loads(urllib.request.urlopen(live.url + "state", timeout=WAIT).read())
+        assert not state["loading"] and [view["name"] for view in state["views"]] == ["knobs", "knobs-Spin"]
+    finally:
+        release.set()
+        live.close()
+        thread.join(5)
+
+
+def test_pages_show_before_the_scenes_are_drawn(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    release = threading.Event()
+    live = LiveServer(LiveProject(root), 0)
+    real_draw = live.live.draw_scenes
+
+    def held_draw(values: dict) -> list:
+        release.wait(WAIT)
+        return real_draw(values)
+
+    monkeypatch.setattr(live.live, "draw_scenes", held_draw)
+    thread = threading.Thread(target=live.serve, kwargs={"open_browser": False}, daemon=True)
+    thread.start()
+    try:
         deadline = time.monotonic() + WAIT
         while live.version == 0:
             assert time.monotonic() < deadline
             time.sleep(0.05)
         state = json.loads(urllib.request.urlopen(live.url + "state", timeout=WAIT).read())
-        assert not state["loading"] and [view["name"] for view in state["views"]] == ["knobs", "knobs-Spin"]
+        assert not state["loading"] and [view["name"] for view in state["views"]] == ["knobs"]
+        release.set()
+        _settled(live)
+        state = json.loads(urllib.request.urlopen(live.url + "state", timeout=WAIT).read())
+        assert [view["name"] for view in state["views"]] == ["knobs", "knobs-Spin"] and state["version"] == 2
     finally:
         release.set()
         live.close()
@@ -192,16 +225,14 @@ def test_file_save_reimports_and_builds(root: Path) -> None:
     thread = threading.Thread(target=live.serve, kwargs={"open_browser": False}, daemon=True)
     thread.start()
     try:
-        deadline = time.monotonic() + WAIT
-        while live.version == 0:
-            assert time.monotonic() < deadline
-            time.sleep(0.05)
+        _settled(live)
         assert _values(live, {"size": 30, "shape": 1})[0] == 200 and _outputs(root) == []
         version = live.version
         (root / "main.py").write_text(MAIN.replace("size=(10, 80)", "size=(10, 40)").replace("#0ea5e9", "#f43f5e"),
                                       encoding="utf-8")
+        _settled(live, version)
         deadline = time.monotonic() + WAIT
-        while live.version == version or "knobs.svg" not in _outputs(root):
+        while "knobs.svg" not in _outputs(root):
             assert time.monotonic() < deadline
             time.sleep(0.05)
         assert live.fields["size"].max == 40 and "#f43f5e" in live.views[0].svg
@@ -308,10 +339,7 @@ def two(tmp_path: Path) -> Iterator[LiveServer]:
     live = LiveServer(LiveProject(made.root), 0)
     thread = threading.Thread(target=live.serve, kwargs={"open_browser": False}, daemon=True)
     thread.start()
-    deadline = time.monotonic() + WAIT
-    while live.version == 0:
-        assert time.monotonic() < deadline
-        time.sleep(0.05)
+    _settled(live)
     yield live
     live.close()
     thread.join(5)
