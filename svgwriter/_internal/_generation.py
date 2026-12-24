@@ -113,7 +113,7 @@ def shape_generation() -> object:
     return current
 
 
-def moved(attributes: Attributes, key: str, value: Any) -> None:
+def moved(attributes: dict[str, Any], key: str, value: Any) -> None:
     """Write (or with *value* None, remove) the transform attribute *key*: the generation moves, the shape
     generation stays.
 

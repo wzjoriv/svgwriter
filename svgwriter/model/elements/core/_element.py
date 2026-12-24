@@ -27,7 +27,7 @@ from ...attributes.values import format_value
 from ._access import AttributeAccess
 from ._categories import Category, ContentModel
 from ._compose import Composable
-from ._constants import GEOMETRY_PROPERTIES, INSTANCE_FIELDS, OPEN_PREFIXES
+from ._constants import GEOMETRY_PROPERTIES, INSTANCE_FIELDS, MOVES, OPEN_PREFIXES
 from ._construct import Construction
 from ._display import Displayable
 from ._factory import _Shortcut
@@ -237,7 +237,9 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
             return
         if hasattr(type(self), name) and not (key in KNOWN_ATTRIBUTES and _shortcut(type(self), name)):
             object.__setattr__(self, name, value)
-            _CURRENT[0] = _SHAPES[0] = None
+            _CURRENT[0] = None
+            if name not in MOVES:
+                _SHAPES[0] = None
             return
         if key not in KNOWN_ATTRIBUTES and key not in self.attributes:
             if not type(self).__module__.startswith("svgwriter"):

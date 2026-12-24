@@ -19,6 +19,7 @@ __all__ = [
     "JOINING",
     "KEYWORD_KINDS",
     "LAZY_TAGS",
+    "MOVES",
     "OPEN_PREFIXES",
     "PREVIEW_MIN_PIXELS",
     "PREVIEW_PADDING",
@@ -57,6 +58,8 @@ SWITCH_ATTRIBUTES: Final = {"stitchTiles": ("stitch", "noStitch")}
 XML_NAME_RE: Final = re.compile(r"^[A-Za-z_][\w.\-]*$")
 OPEN_PREFIXES: Final = ("data-", "aria-", "inkscape:", "sodipodi:")
 INSTANCE_FIELDS: Final = frozenset({"attributes", "children", "parent"})
+MOVES: Final = frozenset({"matrix"})
+"""Properties whose writes only move an element: the shape generation stays (shapes keep their own boxes)."""
 KEYWORD_KINDS: Final = (inspect.Parameter.POSITIONAL_OR_KEYWORD, inspect.Parameter.KEYWORD_ONLY)
 """The parameter kinds a keyword argument can fill."""
 GEOMETRY_PROPERTIES: Final = frozenset({"bbox"})
