@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
 from ...._internal._losses import lost
+from .._nodes import nonzero, outline_of
 from ._constants import (
     GEOMETRY_TOLERANCE,
     LINE_HEIGHT,
@@ -18,6 +19,7 @@ from ._constants import (
     SHAPE_ELLIPSE,
     SHAPE_IMAGE,
     SHAPE_RECT,
+    SHAPE_RHOMBUS,
     SHAPE_STENCIL,
     SHAPE_TEXT,
 )
@@ -28,7 +30,7 @@ if TYPE_CHECKING:
     from ...._internal._flat._text_runs import TextRun
     from ....model.elements.core import Element
 
-__all__ = ["Cell", "font_style", "image_cell", "item_cell", "outline_points", "paint_style", "text_cell"]
+__all__ = ["Cell", "font_style", "image_cell", "item_cell", "paint_style", "text_cell"]
 
 Box = tuple[float, float, float, float]
 
@@ -53,6 +55,12 @@ class Cell:
         The cell's hyperlink.
     element : Element or None
         What the cell draws, in the flattened copy (ties connectors to the cells of their ends).
+    id, parent : str
+        The cell's id and its parent's, once known.
+    ends : tuple of str or None
+        The ids an edge's start and end are glued to.
+    offset : Point or None
+        How far an edge's label sits from the middle of the edge.
     """
 
     kind: str
@@ -65,6 +73,7 @@ class Cell:
     id: str = ""
     parent: str = ""
     ends: tuple[str | None, str | None] = (None, None)
+    offset: Point | None = None
 
 
 def paint_style(item: Item, closed: bool = True) -> dict[str, Any]:
@@ -105,58 +114,6 @@ def _gradient(item: Item) -> dict[str, Any]:
     return {"fillColor": first, "gradientColor": last, "gradientDirection": direction}
 
 
-def outline_points(item: Item) -> tuple[list[tuple[str, tuple[float, ...]]], list[Point]]:
-    """The ``M``/``L``/``C``/``Z`` operations of *item*'s outline and the point each one ends at."""
-    from ...._internal._flat._flatten import to_cubic
-
-    ops = to_cubic(item.data)
-    return ops, [(values[-2], values[-1]) for letter, values in ops if letter != "Z"]
-
-
-def _bounds(points: list[Point]) -> Box:
-    xs, ys = [p[0] for p in points], [p[1] for p in points]
-    return min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys)
-
-
-def _near(point: Point, targets: list[Point]) -> bool:
-    return any(math.dist(point, target) <= GEOMETRY_TOLERANCE for target in targets)
-
-
-def _rect(ops: list[Any], points: list[Point], box: Box) -> float | None:
-    """The corner radius when the outline is an upright (rounded) rectangle filling *box*, else None."""
-    x, y, w, h = box
-    if w <= 0 or h <= 0 or sum(letter == "M" for letter, _ in ops) != 1:
-        return None
-    top = [p[0] - x for p in points if abs(p[1] - y) <= GEOMETRY_TOLERANCE]
-    r = min(top) if top else 0.0
-    if r > min(w, h) / 2 + GEOMETRY_TOLERANCE:
-        return None
-    want = [(x + r, y), (x + w - r, y), (x + w, y + r), (x + w, y + h - r), (x + w - r, y + h), (x + r, y + h),
-            (x, y + h - r), (x, y + r)]
-    corners = [(x + r, y + r), (x + w - r, y + r), (x + w - r, y + h - r), (x + r, y + h - r)]
-
-    def fits(point: Point) -> bool:
-        return _near(point, want) or (r > 0 and any(abs(math.dist(point, c) - r) <= GEOMETRY_TOLERANCE * 10
-                                                    for c in corners))
-
-    if not all(fits(point) for point in points) or not all(_near(target, points) for target in want):
-        return None
-    curves = any(letter == "C" for letter, _ in ops)
-    return r if (r > GEOMETRY_TOLERANCE) == curves else None
-
-
-def _ellipse(ops: list[Any], points: list[Point], box: Box) -> bool:
-    """Whether the outline is an upright ellipse filling *box*: every point on it, spread over all four sides."""
-    x, y, w, h = box
-    if w <= 0 or h <= 0 or sum(letter == "M" for letter, _ in ops) != 1:
-        return False
-    a, b, cx, cy = w / 2, h / 2, x + w / 2, y + h / 2
-    on = all(abs(math.hypot((px - cx) / a, (py - cy) / b) - 1) <= GEOMETRY_TOLERANCE * 50 / min(a, b)
-             for px, py in points)
-    sides = {(px >= cx, py >= cy) for px, py in points}
-    return on and len(sides) == 4
-
-
 def item_cell(item: Item) -> Cell:
     """The cell drawing one painted outline: a rectangle or ellipse when it is one, a line, else a stencil.
 
@@ -170,36 +127,27 @@ def item_cell(item: Item) -> Cell:
     >>> [(cell.kind, cell.box) for cell in map(item_cell, flatten(doc).items)]
     [('rect', (2.0, 2.0, 10.0, 8.0)), ('ellipse', (25.0, 5.0, 10.0, 10.0))]
     """
-    ops, points = outline_points(item)
-    tag = getattr(item.source, "tag", "")
-    if not points:
+    found = outline_of(item)
+    if found.box is None:
         return Cell("line", paint_style(item, closed=False), points=[], element=item.source, link=item.link)
-    box = _bounds(points)
-    curved = item.data.bbox
-    if curved is not None and any(letter == "C" for letter, _ in ops):
-        box = (curved.x, curved.y, curved.width, curved.height)
-    closed = any(letter == "Z" for letter, _ in ops)
-    if tag == "rect" and closed:
-        radius = _rect(ops, points, box)
-        if radius is not None:
-            style: dict[str, Any] = {"rounded": 1 if radius else 0, "whiteSpace": "wrap", "html": 1}
-            if radius:
-                style.update(absoluteArcSize=1, arcSize=float(radius * 2))
-            return Cell(SHAPE_RECT, {**style, **paint_style(item)}, box, element=item.source, link=item.link)
-    if tag in ("circle", "ellipse", "path") and closed and _ellipse(ops, points, box):
-        return Cell(SHAPE_ELLIPSE, {"ellipse": "", "whiteSpace": "wrap", "html": 1, **paint_style(item)}, box,
+    if found.kind == "rect":
+        style: dict[str, Any] = {"rounded": 1 if found.radius else 0, "whiteSpace": "wrap", "html": 1}
+        if found.radius:
+            style.update(absoluteArcSize=1, arcSize=float(found.radius * 2))
+        return Cell(SHAPE_RECT, {**style, **paint_style(item)}, found.box, element=item.source, link=item.link)
+    if found.kind in ("ellipse", "diamond"):
+        shape = {"ellipse": {"ellipse": ""}, "diamond": {"rhombus": ""}}[found.kind]
+        return Cell(SHAPE_ELLIPSE if found.kind == "ellipse" else SHAPE_RHOMBUS,
+                    {**shape, "whiteSpace": "wrap", "html": 1, **paint_style(item)}, found.box,
                     element=item.source, link=item.link)
-    singles = sum(letter == "M" for letter, _ in ops) == 1
-    if not closed and singles and all(letter in "ML" for letter, _ in ops) and len(points) >= 2:
+    if found.kind == "line":
         style = {"endArrow": "none", "html": 1, "rounded": 0, **paint_style(item, closed=False)}
         style.pop("fillColor", None)
-        return Cell("line", style, points=points, element=item.source, link=item.link)
-    if item.evenodd:
-        lost("even-odd fill drawn with the nonzero rule", "even-odd fills drawn with the nonzero rule")
-    x, y, w, h = box
+        return Cell("line", style, points=found.points, element=item.source, link=item.link)
+    x, y, w, h = found.box
     size = (max(w, MIN_EXTENT), max(h, MIN_EXTENT))
-    style = {"shape": stencil_style(item.data, (x, y), size), "whiteSpace": "wrap", "html": 1,
-             **paint_style(item, closed=closed or item.fill is not None)}
+    style = {"shape": stencil_style(nonzero(item), (x, y), size), "whiteSpace": "wrap", "html": 1,
+             **paint_style(item, closed=found.closed or item.fill is not None)}
     return Cell(SHAPE_STENCIL, style, (x, y, *size), element=item.source, link=item.link)
 
 

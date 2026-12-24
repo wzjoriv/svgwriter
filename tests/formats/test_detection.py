@@ -12,7 +12,7 @@ from svgwriter.errors import UnknownNameError
 
 # Writer name -> the reader that reads its output back.
 READER_OF = {"svg": "svg", "svgz": "svg", "sprite": "svg", "html": "html", "pptx": "pptx", "docx": "docx",
-             "dxf": "dxf", "hpgl": "hpgl", "gcode": "gcode", "tiff": "tiff", "png": "png", "jpeg": "jpeg",
+             "dxf": "dxf", "hpgl": "hpgl", "gcode": "gcode", "fcm": "fcm", "tiff": "tiff", "png": "png", "jpeg": "jpeg",
              "webp": "webp", "bmp": "bmp", "gif": "gif", "pnm": "pnm", "ico": "ico", "icns": "icns",
              "excalidraw": "excalidraw", "drawio": "drawio", "geojson": "geojson", "wkt": "wkt", "pdf": "pdf", "tikz": "tikz", "eps": "eps"}
 # Hand-written samples of the read-only formats.
@@ -64,7 +64,7 @@ def test_each_sample_is_recognized_by_exactly_its_reader(samples: dict[str, tupl
 
 
 @pytest.mark.parametrize("writer", ["svg", "svgz", "png", "pdf", "eps", "tikz", "excalidraw", "drawio", "dxf",
-                                    "hpgl", "gcode", "html", "pptx", "tiff", "ico", "pnm"])
+                                    "hpgl", "gcode", "fcm", "html", "pptx", "tiff", "ico", "pnm"])
 def test_written_files_read_back_without_a_format(samples: dict[str, tuple[str, bytes]], writer: str) -> None:
     _, data = samples[writer]
     with warnings.catch_warnings():
@@ -89,6 +89,7 @@ def test_written_files_read_back_without_a_format(samples: dict[str, tuple[str, 
     (b"999\nmade by hand\n0\nSECTION\n", "dxf"),
     (b"N10 G0 X0\n", "gcode"),
     (b"\x1b.(IN;SP1;", "hpgl"),
+    (b"#VCM0100", "fcm"),
     (b"# note\nx -> y\n", "d2"),
 ])
 def test_detect_variants(data: bytes, name: str) -> None:

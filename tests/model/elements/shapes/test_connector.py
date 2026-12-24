@@ -144,6 +144,20 @@ class TestJoining:
         label = doc.line(a, b, label=svg.Text("no", font_size=10)).label
         assert label is not None and _box(label).left == pytest.approx(14)
 
+    def test_a_copy_keeps_the_label_it_copied_and_leaves_the_original_alone(self, doc: svg.Document) -> None:
+        wire = doc.line(doc.rect(0, 0, 20, 20), doc.rect(100, 0, 20, 20), label="yes")
+        copy = doc.clone()
+        [copied] = [e for e in copy.root.iter() if isinstance(e, svg.Connector)]
+        assert copied.label is not None and copied.label.root is copy.root and copied.label is not wire.label
+        copied.label = "no"
+        assert wire.label is not None and wire.label.parent is doc.root and wire.label.text_content == "yes"
+        assert wire.clone().label is None
+
+    def test_a_connector_is_a_line_left_unfilled(self, doc: svg.Document) -> None:
+        a, b = doc.rect(0, 0, 20, 20), doc.rect(80, 80, 20, 20)
+        assert doc.path(a, b, kind="elbow").get("fill") == "none"
+        assert doc.line(a, b, fill="red").get("fill") == "red"
+
 
 class TestFollowing:
     def test_follows_on_save_measure_and_read(self, doc: svg.Document) -> None:

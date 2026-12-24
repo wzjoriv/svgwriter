@@ -1,5 +1,6 @@
 """
-Diagram languages in: Graphviz DOT and Mermaid, drawn by their own command-line tools.
+Diagram languages: Graphviz DOT, Mermaid, PlantUML and D2 drawn by their own tools, and DOT, Mermaid and D2
+written from the shapes and connectors of a drawing.
 """
 
 from __future__ import annotations
@@ -186,7 +187,19 @@ def read_d2(data: bytes, *, timeout: float | None = None) -> Document:
         return svg_document(target.read_bytes())
 
 
-class DotFormat(Format, name="dot", mime="text/vnd.graphviz", extensions=(".dot", ".gv"), priority=PRIORITY_DIAGRAM):
+def _one(document: Document | list[Document]) -> Document:
+    if isinstance(document, list):
+        raise TypeError("diagram languages write one document, not a list")
+    return document
+
+
+class DotFormat(Format, name="dot", mime="text/vnd.graphviz", extensions=(".dot", ".gv"), binary=False, priority=PRIORITY_DIAGRAM):
+    def write(self, document: Document) -> str:
+        """Graphviz DOT of the shapes joined by connectors: nodes at their places, edges, clusters."""
+        from ._write import to_dot
+
+        return to_dot(_one(document))
+
     def read(self, data: bytes, *, engine: str = DOT, timeout: float | None = None) -> Document:
         """A Graphviz graph laid out and drawn by Graphviz, as a document."""
         return read_dot(data, engine=engine, timeout=timeout)
@@ -200,7 +213,13 @@ class DotFormat(Format, name="dot", mime="text/vnd.graphviz", extensions=(".dot"
         return DOT_RE.match(code) is not None
 
 
-class MermaidFormat(Format, name="mermaid", mime="text/vnd.mermaid", extensions=(".mmd", ".mermaid"), priority=PRIORITY_DIAGRAM):
+class MermaidFormat(Format, name="mermaid", mime="text/vnd.mermaid", extensions=(".mmd", ".mermaid"), binary=False, priority=PRIORITY_DIAGRAM):
+    def write(self, document: Document) -> str:
+        """A Mermaid flowchart of the shapes joined by connectors, with their labels, shapes and colors."""
+        from ._write import to_mermaid
+
+        return to_mermaid(_one(document))
+
     def read(self, data: bytes, *, theme: str = "default", timeout: float | None = None) -> Document:
         """A Mermaid diagram drawn by the Mermaid CLI, as a document."""
         return read_mermaid(data, theme=theme, timeout=timeout)
@@ -231,7 +250,13 @@ class PlantumlFormat(Format, name="plantuml", mime="text/x-plantuml", extensions
         return bool(lines) and PLANTUML_RE.match(lines[0]) is not None
 
 
-class D2Format(Format, name="d2", mime="text/x-d2", extensions=(".d2",), priority=PRIORITY_WEAK):
+class D2Format(Format, name="d2", mime="text/vnd.d2", extensions=(".d2",), binary=False, priority=PRIORITY_WEAK):
+    def write(self, document: Document) -> str:
+        """A D2 diagram of the shapes joined by connectors, with their labels, shapes and colors."""
+        from ._write import to_d2
+
+        return to_d2(_one(document))
+
     def read(self, data: bytes, *, timeout: float | None = None) -> Document:
         """A D2 diagram drawn by D2, as a document."""
         return read_d2(data, timeout=timeout)

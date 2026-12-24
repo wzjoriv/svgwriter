@@ -9,44 +9,39 @@ from collections import Counter
 from typing import TYPE_CHECKING, Any, cast
 from xml.etree import ElementTree
 
-from ...._internal._constants import CONNECTION_END, CONNECTION_START, CONNECTOR_TYPE, PLACED_MARKER
 from ...._internal._losses import lost
 from ....model.attributes.connectors import drawn_ids, head_kind
 from .._fallback import FALLBACK_DPI, Fallback, effect_scale, every_text
-from ._cells import Cell, font_style, image_cell, item_cell, outline_points, paint_style, text_cell
+from .._nodes import centered_on, connector_labels, is_wire, outline_points, wire_ends, wire_of
+from ._cells import Cell, font_style, image_cell, item_cell, paint_style, text_cell
 from ._codec import clipboard_text, compress, format_style, png_with_diagram, svg_with_diagram
 from ._constants import (
     ARROWS,
+    CELL_ID,
     HOST,
     LABEL_TOLERANCE,
     LAYER_ID,
     PAGE_NAME,
+    RESERVED_IDS,
     ROOT_ID,
     SHAPE_ELLIPSE,
     SHAPE_RECT,
+    SHAPE_RHOMBUS,
     SHAPE_STENCIL,
 )
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-    from ...._internal._flat._flatten import Item, Scene
+    from ...._internal._flat._flatten import Item, Point, Scene
     from ...._internal._flat._text_runs import TextRun
     from ....document import Document
     from ....model.elements.core import Element
 
 __all__ = ["drawio_model", "to_drawio"]
 
-_LABELLED = (SHAPE_RECT, SHAPE_ELLIPSE, SHAPE_STENCIL)
+_LABELLED = (SHAPE_RECT, SHAPE_ELLIPSE, SHAPE_RHOMBUS, SHAPE_STENCIL)
 _MARKER_ENDS = {"marker-start": "startArrow", "marker-end": "endArrow"}
-
-
-def _wire_of(item: Item) -> tuple[Element, str, Element] | None:
-    """The connector, marker property and marker an item of a placed marker belongs to, or None."""
-    node = item.source
-    while node is not None and PLACED_MARKER not in node.__dict__:
-        node = node.parent
-    return None if node is None else node.__dict__[PLACED_MARKER]
 
 
 def _edge(item: Item) -> Cell:
@@ -62,9 +57,8 @@ def _edge(item: Item) -> Cell:
         style["edgeStyle"] = "orthogonalEdgeStyle"
     elif kind == "curved":
         style.update(edgeStyle="orthogonalEdgeStyle", curved=1)
-    ends = tuple(str(source.attributes.get(name) or "").lstrip("#") or None for name in (CONNECTION_START, CONNECTION_END))
     return Cell("edge", style, points=points if kind == "elbow" else [points[0], points[-1]], element=source,
-                link=item.link, ends=ends)  # type: ignore[arg-type]
+                link=item.link, ends=wire_ends(source))
 
 
 def _arrow(cell: Cell, name: str, marker: Element) -> None:
@@ -83,26 +77,42 @@ def _label(cell: Cell | None, run: TextRun, single: bool) -> bool:
         return False
     if run.source is None or cell.element is None or run.source.parent is not cell.element.parent:
         return False
-    matrix = run.matrix
-    if abs(matrix.b) > 1e-9 or abs(matrix.c) > 1e-9:
-        return False
-    stretch = math.sqrt(abs(matrix.determinant))
-    size, width = run.size * stretch, run.width * stretch
-    x, y, w, h = cell.box
-    dx = matrix.e + width / 2 - (x + w / 2)
-    dy = matrix.f - size * 0.35 - (y + h / 2)
-    if abs(dx) > LABEL_TOLERANCE * w or abs(dy) > LABEL_TOLERANCE * h or width > w:
+    if not centered_on(run, cell.box, LABEL_TOLERANCE):
         return False
     cell.value = run.text
-    cell.style.update(font_style(run, size))
+    cell.style.update(font_style(run, run.size * math.sqrt(abs(run.matrix.determinant))))
     return True
 
 
+def _edge_label(cell: Cell, run: TextRun) -> None:
+    """Make a connector's one-run label the value of its edge, offset from the edge's middle to where it sits."""
+    size = run.size * math.sqrt(abs(run.matrix.determinant))
+    width = run.width * math.sqrt(abs(run.matrix.determinant))
+    center = (run.matrix.e + width / 2, run.matrix.f - size * 0.35)
+    middle = _middle(cell.points)
+    cell.value = run.text
+    cell.style.update(font_style(run, size), labelBackgroundColor="none")
+    cell.offset = (center[0] - middle[0], center[1] - middle[1])
+
+
+def _middle(points: list[Point]) -> Point:
+    """The point halfway along the polyline through *points*."""
+    lengths = [math.dist(a, b) for a, b in zip(points, points[1:], strict=False)]
+    goal = sum(lengths) / 2
+    for (a, b), length in zip(zip(points, points[1:], strict=False), lengths, strict=True):
+        if goal <= length and length > 0:
+            t = goal / length
+            return a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
+        goal -= length
+    return points[-1]
+
+
 def _cells(scene: Scene) -> list[Cell]:
-    """The cells of one page, in paint order, connectors and marker heads resolved."""
+    """The cells of one page, in paint order, connectors, their labels and marker heads resolved."""
     from ...._internal._flat._text_runs import TextRun
     sources = [entry[0] if isinstance(entry, tuple) else entry.source for entry in scene.painted_with_text()]
     drawn = drawn_ids(sources)
+    labels = connector_labels(sources)
     runs = Counter(id(run.source) for run in scene.texts)
     cells: list[Cell] = []
     wires: dict[int, Cell] = {}
@@ -112,29 +122,25 @@ def _cells(scene: Scene) -> list[Cell]:
             cells.append(image_cell(*entry))
             continue
         if isinstance(entry, TextRun):
-            if not _label(cells[-1] if cells else None, entry, runs[id(entry.source)] == 1):
+            wire = wires.get(id(labels.get(id(entry.source))))
+            if wire is not None and not wire.value and runs[id(entry.source)] == 1:
+                _edge_label(wire, entry)
+            elif not _label(cells[-1] if cells else None, entry, runs[id(entry.source)] == 1):
                 cells.append(text_cell(entry))
             continue
-        owner = _wire_of(entry)
+        owner = wire_of(entry)
         if owner is not None and id(owner[0]) in wires:
             if (id(owner[0]), owner[1]) not in heads:
                 heads.add((id(owner[0]), owner[1]))
                 _arrow(wires[id(owner[0])], owner[1], owner[2])
             continue
-        if _is_wire(entry.source, drawn):
+        if is_wire(entry.source, drawn):
             cell = _edge(entry)
             wires[id(entry.source)] = cell
             cells.append(cell)
             continue
         cells.append(item_cell(entry))
     return cells
-
-
-def _is_wire(source: Element | None, drawn: set[str]) -> bool:
-    if source is None or CONNECTOR_TYPE not in source.attributes:
-        return False
-    ends = [source.attributes.get(name) for name in (CONNECTION_START, CONNECTION_END)]
-    return all(end is not None and str(end).lstrip("#") in drawn for end in ends)
 
 
 def _groups(cells: list[Cell], layer_of: dict[int, str]) -> list[Cell]:
@@ -180,6 +186,9 @@ def _geometry(parent: ElementTree.Element, cell: Cell, offset: tuple[float, floa
                                                        "width": number(w), "height": number(h), "as": "geometry"})
         return
     geometry = ElementTree.SubElement(parent, "mxGeometry", {"relative": "1", "as": "geometry"})
+    if cell.offset is not None:
+        ElementTree.SubElement(geometry, "mxPoint", {"x": number(cell.offset[0]), "y": number(cell.offset[1]),
+                                                     "as": "offset"})
     if not cell.points:
         return
     for point, role in ((cell.points[0], "sourcePoint"), (cell.points[-1], "targetPoint")):
@@ -238,10 +247,14 @@ def _model(scene: Scene, bare: bool) -> ElementTree.Element:
     ordered = _groups(cells, layer_of)
     owner: dict[str, str] = {}
     renamed: dict[str, str] = {}
+    taken = {*RESERVED_IDS, *layers.values()}
     for number, cell in enumerate(ordered, start=2):
+        own = _own_id(cell)
+        name = own if own is not None and own not in taken else CELL_ID.format(number=number)
+        taken.add(name)
         if cell.id:
-            renamed[cell.id] = f"svgw-{number}"
-        cell.id = f"svgw-{number}"
+            renamed[cell.id] = name
+        cell.id = name
     for cell in ordered:
         cell.parent = renamed.get(cell.parent, cell.parent)
     for cell in ordered:
@@ -254,6 +267,14 @@ def _model(scene: Scene, bare: bool) -> ElementTree.Element:
     for cell in ordered:
         _write_cell(root, cell, owner, boxes)
     return model
+
+
+def _own_id(cell: Cell) -> str | None:
+    """The id of the element a shape or edge cell draws, kept as the cell's id; None for other cells."""
+    if cell.kind == "group" or cell.element is None:
+        return None
+    found = cell.element.attributes.get("id")
+    return None if found is None else str(found)
 
 
 def _write_cell(root: ElementTree.Element, cell: Cell, owner: dict[str, str], boxes: dict[str, Any]) -> None:
@@ -340,7 +361,7 @@ def to_drawio(documents: Document | Sequence[Document], *, compressed: bool = Fa
     >>> doc = svg.Document(100, 40)
     >>> wire = doc.line(doc.rect(0, 10, 20, 20, fill="gold"), doc.circle(85, 20, 10, fill="teal"), stroke="black")
     >>> text = to_drawio(doc)
-    >>> text.count('vertex="1"'), text.count('edge="1"'), 'source="svgw-' in text
+    >>> text.count('vertex="1"'), text.count('edge="1"'), 'source="rect1"' in text
     (2, 1, True)
     """
     from ...._internal._flat._flatten import flatten
