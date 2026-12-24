@@ -21,6 +21,7 @@ from ...._internal._constants import (
 from ...._internal._generation import _CURRENT, _IDS, Attributes, Children
 from ...._internal._parts import DRAWN, EDITED, EDITS, PARTS, edited, remember
 from ....errors import UnknownAttributeError, UnknownKeywordError
+from ...attributes._constants import COMPUTED_MEMO
 from ...attributes.names import KNOWN_ATTRIBUTES, UNSUPPORTED_ATTRIBUTES, svg_name
 from ...attributes.values import format_value
 from ._access import AttributeAccess
@@ -528,6 +529,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         duplicate.__dict__.pop(FOLLOWERS, None)  # the original's pending layers and isolation cache stay its own
         duplicate.__dict__.pop(ISOLATED_LAYERS, None)
         duplicate.__dict__.pop(BOXES, None)  # boxes are kept per element
+        duplicate.__dict__.pop(COMPUTED_MEMO, None)
         duplicate.__dict__.pop(DRAWN, None)
         duplicate.__dict__.pop("_id_index", None)
         if "_id_counts" in self.__dict__:

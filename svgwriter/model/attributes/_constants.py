@@ -18,6 +18,7 @@ __all__ = [
     "SELECTOR_CACHE_SIZE",
     "SHEET_CACHE_SIZE",
     "STYLE_MEMO",
+    "COMPUTED_MEMO",
     "TAG_KEY",
     "UNIVERSAL_KEY",
     "ROOT_RULES",
@@ -28,6 +29,7 @@ __all__ = [
     "IMPORT_DEPTH",
     "IMPORT_RE",
     "COMBINATORS",
+    "SIBLING_COMBINATORS",
     "COMMENT_RE",
     "COMPOUND_RE",
     "FUNC_IRI_RE",
@@ -101,6 +103,8 @@ FUNC_IRI_RE: Final = re.compile(r"""^\s*url\(\s*(['"]?)(.*?)\1\s*\)\s*$""")
 
 SEPARATORS: Final = re.compile(r"[\s,]+")
 COMBINATORS: Final = frozenset({">", "+", "~"})
+SIBLING_COMBINATORS: Final = frozenset({"+", "~"})
+"""Combinators that test the siblings before an element."""
 DESCENDANT: Final = " "
 ANY_TAG: Final = "*"
 FIRST_CHILD: Final = ":first-child"
@@ -116,3 +120,5 @@ INLINE_CACHE_SIZE: Final = 4096
 """Bounds of the caches of compiled selectors, parsed sheets, indexed rule sets and parsed inline styles."""
 STYLE_MEMO: Final = "_style_memo"
 """Element attribute holding its last matched declarations, with the key they are valid for."""
+COMPUTED_MEMO: Final = "_computed_memo"
+"""Element field holding its computed values by property, with the tree generation and rule set they hold for."""
