@@ -66,7 +66,7 @@ class HomePage(svg.video.Scene):
         super().__init__()
 
     def build(self, doc: svg.Document) -> None:
-        backdrop = doc.rect(0, 0, self.width, self.height).as_role("background")
+        doc.background = True
         inner = self.width - 2 * SIDE
         copy = hero_copy(self.headline, TAGLINE, self.action, href=SITE, learn="Read the docs")
         hero = svg.Overlay(copy, width=self.width, height=HERO, align="left", padding=(0, SIDE))
@@ -88,7 +88,7 @@ class HomePage(svg.video.Scene):
             if rx or ry:
                 self.attach(circle, drift, rx=rx, ry=ry, turns=turns, phase=phase, period=self.duration)
         doc += glint(circles[0])
-        doc.height = backdrop.height = page.bbox.bottom + 40
+        doc.height = page.bbox.bottom + 40
 
 
 # %% [markdown]
