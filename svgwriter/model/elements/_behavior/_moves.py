@@ -38,7 +38,7 @@ def fitted_box(box: Any, current: Any, mode: str, at: str, padding: PaddingLike 
     *box* is a :class:`BBox` or :class:`ViewBox`, a document (its page), an element (its ``bbox``) or
     ``(width, height)`` at *current*'s corner; *padding* is kept clear inside it.
     """
-    from ...pathdata._box import BoxPoints
+    from ..._box_points import BoxPoints
     from ...pathdata.data import BBox
     from ._placement import _area, _is_document
 

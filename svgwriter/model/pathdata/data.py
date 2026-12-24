@@ -11,9 +11,9 @@ from typing import TYPE_CHECKING, Any, NamedTuple, cast, overload
 from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._numbers import format_number
 from ..._internal._pictured import Pictured, box_picture, path_picture
+from .._box_points import BoxPoints, point_name
 from ..transform.matrix import Matrix, Point
-from ._box import BoxPoints
-from ._constants import IMPLIED, point_name
+from ._constants import IMPLIED
 from ._geometry import PathGeometry
 from .commands import (
     PathCommand,

@@ -14,8 +14,8 @@ from ...._internal._frames import convert, convert_edge, space_of, spaced, space
 from ...._internal._page import split_length
 from ...._internal._points import is_point
 from ...._internal._tree import settle_parent
+from ..._box_points import BoxPoints
 from ...attributes.viewbox import ViewBox
-from ...pathdata._box import BoxPoints
 from ...pathdata.data import BBox, point_name
 from ...transform.matrix import Point
 from ...units.lengths import Length

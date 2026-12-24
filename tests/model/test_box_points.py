@@ -5,7 +5,7 @@ import pickle
 import pytest
 
 import svgwriter as svg
-from svgwriter.model.pathdata._constants import BOX_POINTS
+from svgwriter.model._box_points import BOX_POINTS
 
 BOXES = [svg.BBox, svg.ViewBox]
 

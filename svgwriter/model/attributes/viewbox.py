@@ -11,7 +11,7 @@ from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._enums import Keyword
 from ..._internal._numbers import format_number
 from ..._internal._pictured import Pictured
-from ..pathdata._box import BoxPoints
+from .._box_points import BoxPoints
 from ._constants import SEPARATORS
 
 __all__ = ["Align", "MeetOrSlice", "PreserveAspectRatio", "ViewBox"]

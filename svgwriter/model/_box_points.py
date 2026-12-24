@@ -4,16 +4,39 @@ Named points, edges, insets and margins shared by every axis-aligned box: :class
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Final
 
-from ..transform.matrix import Point
-from ._constants import BOX_POINTS, point_name
+from .transform.matrix import Point
 
 if TYPE_CHECKING:
-    from ..._internal._typing import Self
-    from ...types import PaddingLike
+    from .._internal._typing import Self
+    from ..types import PaddingLike
 
-__all__ = ["BoxPoints"]
+__all__ = ["BOX_POINTS", "CENTER_SPELLINGS", "BoxPoints", "point_name"]
+
+BOX_POINTS: Final[dict[str, tuple[float, float]]] = {
+    "center": (0.5, 0.5),
+    "top_left": (0.0, 0.0), "top_center": (0.5, 0.0), "top_right": (1.0, 0.0),
+    "center_left": (0.0, 0.5), "center_right": (1.0, 0.5),
+    "bottom_left": (0.0, 1.0), "bottom_center": (0.5, 1.0), "bottom_right": (1.0, 1.0),
+    "top": (0.5, 0.0), "bottom": (0.5, 1.0), "left": (0.0, 0.5), "right": (1.0, 0.5),
+}
+"""Named points of a box as fractions of its width and height, from the top-left corner."""
+
+CENTER_SPELLINGS: Final = frozenset({"centre", "middle"})
+"""Other spellings of ``center`` in a point name (``"centre"``, ``"top_middle"``)."""
+
+
+def point_name(name: str) -> str:
+    """*name* with ``centre`` and ``middle`` spelled ``center``, as :data:`BOX_POINTS` names it.
+
+    Examples
+    --------
+    >>> from svgwriter.model._box_points import point_name
+    >>> point_name("centre"), point_name("top_middle"), point_name("left")
+    ('center', 'top_center', 'left')
+    """
+    return "_".join("center" if part in CENTER_SPELLINGS else part for part in name.split("_"))
 
 
 class BoxPoints:
@@ -200,10 +223,7 @@ class BoxPoints:
         >>> doc.view_box.inset(20)
         ViewBox(min_x=20.0, min_y=20.0, width=160.0, height=60.0)
         """
-        from ..layout._lengths import edges
-
-        sides = edges(by)
-        return self._moved(sides.top, sides.right, sides.bottom, sides.left)
+        return self._moved(*_sides(by))
 
     def grow(self, by: PaddingLike) -> Self:
         """The box with its edges moved outwards, for a margin or a highlight around something.
@@ -238,10 +258,8 @@ class BoxPoints:
         >>> svg.BBox(10, 10, 20, 20).grow(5)
         BBox(x=5.0, y=5.0, width=30.0, height=30.0)
         """
-        from ..layout._lengths import edges
-
-        sides = edges(by)
-        return self._moved(-sides.top, -sides.right, -sides.bottom, -sides.left)
+        top, right, bottom, left = _sides(by)
+        return self._moved(-top, -right, -bottom, -left)
 
     def _moved(self, top: float, right: float, bottom: float, left: float) -> Self:
         """The box with each edge moved inwards by its distance (negative: outwards), never below zero size."""
@@ -252,3 +270,25 @@ class BoxPoints:
         if height < 0:
             y, height = y + height / 2.0, 0.0
         return type(self)(x, y, width, height)  # type: ignore[call-arg]
+
+
+def _sides(by: PaddingLike) -> tuple[float, float, float, float]:
+    """*by* as ``(top, right, bottom, left)`` in user units, read like CSS ``padding``."""
+    from collections.abc import Sequence
+
+    from .units.lengths import Length, Unit
+
+    def units(value: object) -> float:
+        length = Length.from_string(value)  # type: ignore[arg-type]
+        return length.value if length.unit is Unit.NONE else length.to_user_units()
+
+    if isinstance(by, (str, Length)) or not isinstance(by, Sequence):
+        side = units(by)
+        return side, side, side, side
+    sides = [units(part) for part in by]
+    if len(sides) == 2:  # noqa: PLR2004
+        return sides[0], sides[1], sides[0], sides[1]
+    if len(sides) == 4:  # noqa: PLR2004
+        return sides[0], sides[1], sides[2], sides[3]
+    raise ValueError(f"padding is one length, (vertical, horizontal) or (top, right, bottom, left), not "
+                     f"{len(sides)} values")
