@@ -71,7 +71,7 @@ a change touches what that job covers (the diagram importers, the Inkscape exten
 | `dev.py svgwriter demo-notebooks build` / `check` | The same for the demos: `demos/<name>/<name>.ipynb`. |
 | `dev.py svgwriter demo-outputs` | The demos' committed outputs (SVG, PDF, PNG, PPTX). |
 | `dev.py svgwriter gallery` | Renders each tutorial step's picture and each demo's tile as a PNG (animations as GIF). |
-| `dev.py svgwriter snippets` | Pictures of what the docs' code snippets draw. |
+| `dev.py svgwriter snippets` | What the docs' code snippets show: their pictures and printed text. |
 | `dev.py svgwriter inkscape-install` | Copies `plugins/inkscape` into Inkscape's user extensions folder (`%APPDATA%/inkscape/extensions/svgwriter` on Windows, `~/.config/inkscape/extensions/svgwriter` on Linux); `--dry-run` lists the files, `--target DIR` picks another folder. |
 | `dev.py logo` | Renders the logo assets from the source function configured in `[tool.devkit.logo]`. |
 
@@ -102,6 +102,11 @@ a change touches what that job covers (the diagram importers, the Inkscape exten
 - Code lives in the `svgwriter` package; modules whose names start with `_` are private and imported only
   inside their own package. Public names are re-exported with an explicit `__all__`.
 - NumPy-style docstrings with type hints, and runnable examples for public functions.
+- A guide's Python blocks run in order as cells of one notebook, and the docs show under each block what
+  the notebook would: printed text, the pictures `show()` draws, and the value of the last bare expression.
+  A block that draws ends with what it shows (`doc`, `doc.show()`, `svg.show(a, b)`); a fragment that draws
+  nothing worth showing adds `no-picture` after `python` on its opening fence. `tests/docs/test_snippets.py`
+  checks both.
 - Named constants live in `_constants.py` modules.
 - Each module puts its public names first and its private `_helpers` after them. A helper that a
   public name needs while the module loads (a decorator, a default value, a base class, a table of

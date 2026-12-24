@@ -24,7 +24,7 @@ ext = _load(ROOT / "docs" / "_ext" / "snippet_images.py", "_snippet_images_test"
 
 
 def _draw(code: str) -> str:
-    return tool.render_blocks([code], "test")[0][0]
+    return tool.render_blocks([code], "test")[0].outputs[0].value
 
 
 HOVER = "import svgwriter as svg\ndoc = svg.Document(100, 100)\nr = doc.rect(10, 10, 50, 50, fill='teal')\nr.interact.hover(fill='red')\ndoc"
@@ -53,3 +53,13 @@ def test_figure_inlines_only_interactive(tmp_path: Path) -> None:
     kinds = [type(child).__name__ for child in figure.children]
     assert kinds == ["raw", "image"]
     assert 'role="img"' in figure.children[0].astext()
+
+
+def test_outputs_keep_their_order(tmp_path: Path) -> None:
+    (tmp_path / ext.FOLDER).mkdir()
+    (tmp_path / ext.FOLDER / "a.svg").write_text(_draw(STATIC), encoding="utf-8")
+    app = type("App", (), {"srcdir": str(tmp_path)})()
+    placed = ext._outputs(app, [("text", "before"), ("svg", "a.svg"), ("svg", "a.svg"), ("text", "after")])
+    assert [type(node).__name__ for node in placed] == ["literal_block", "figure", "literal_block"]
+    assert len(placed[1].children) == 2 and placed[2].astext() == "after"
+    assert ext.OUTPUT_CLASS in placed[0]["classes"]
