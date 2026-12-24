@@ -71,7 +71,8 @@ def test_a_sprite_reads_back_as_its_icons_and_writes_the_same_sprite() -> None:
 def test_a_sprite_file_opens_as_its_icons_and_a_plain_svg_file_as_the_sheet(tmp_path) -> None:
     icons = [_icon("dot", "shape"), _icon("ring", "shape")]
     source = str(svg.Document.export_all(icons, "sprite"))
-    assert svg.formats.detect(source.encode()).name == "sprite"
+    found = svg.formats.detect(source.encode())
+    assert found is not None and found.name == "sprite"
     assert svg.Document.from_string(source).root.get("id") == "dot"
     sprite = tmp_path / "icons.sprite.svg"
     sprite.write_text(source, encoding="utf-8")
@@ -91,5 +92,6 @@ def test_a_sprite_file_opens_as_its_icons_and_a_plain_svg_file_as_the_sheet(tmp_
     b'<svg xmlns="http://www.w3.org/2000/svg"><symbol><rect width="1" height="1"/></symbol></svg>',
 ])
 def test_a_drawing_that_holds_symbols_is_still_svg(source: bytes) -> None:
-    assert svg.formats.detect(source).name == "svg"
+    found = svg.formats.detect(source)
+    assert found is not None and found.name == "svg"
     assert not svg.formats.get("sprite").recognizes(source)
