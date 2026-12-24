@@ -27,6 +27,7 @@ __all__ = [
     "HALF_POINTS_PER_UNIT", "HEADING_STYLE_RE", "HEX_COLOR_RE", "INLINE_GAP", "JOINS", "KERN_ALL", "KERN_NONE", "WORD_KERN_ALL", "WORD_LIGATURES", "W14_NS", "LINE_HEIGHT", "LIST_STYLE", "MARGIN",
     "MATH_FONT", "MC_NS", "MOVIE_TYPES", "MITER_SCALE", "M_NS", "NUMBERED_STYLE", "OFF_VALUES", "PIC", "POINTS_PER_UNIT", "QUOTE_STYLES",
     "PPTX_SIZE_SCALE", "REL", "GRADIENT_PIXELS", "GRADIENT_SCALE", "BLOCK_PIXELS", "BLOCK_SCALE",
+    "AM3D_NS", "EMU_PER_METER", "GLB_CONTENT_TYPE", "MODEL3D_RELATIONSHIP", "MODEL_LIGHTS", "MODEL_REACH", "MODEL_UNIT",
     "MARKER_PROPERTIES", "GUIDE_EMU", "GUIDE_ORIENT", "HEAD_SIZES", "LINE_END_TAGS", "P15_NS", "SLIDE_GUIDES_URI", "ROUND_RECT_ADJUST", "SITE_BOTTOM", "SITE_LEFT", "SITE_RIGHT", "SITE_TOP", "SLIDE_MAX_EMU", "SLIDE_MIN_EMU", "TITLE_STYLE", "TWIPS_PER_UNIT", "WP", "WPS", "W_NS"
 ]
 
@@ -198,3 +199,25 @@ TEXT_DIGITS: Final = 4
 ROMAN_NUMERALS: Final = ((1000, "m"), (900, "cm"), (500, "d"), (400, "cd"), (100, "c"), (90, "xc"), (50, "l"),
                          (40, "xl"), (10, "x"), (9, "ix"), (5, "v"), (4, "iv"), (1, "i"))
 """Roman numeral letters by value, largest first, for automatic numbering."""
+AM3D_NS: Final = "http://schemas.microsoft.com/office/drawing/2017/model3d"
+"""Namespace and graphic data URI of 3D models in PowerPoint and Word."""
+MODEL3D_RELATIONSHIP: Final = "http://schemas.microsoft.com/office/2017/06/relationships/model3d"
+"""Relationship type from a slide or document to a 3D model part."""
+GLB_CONTENT_TYPE: Final = "model/gltf.binary"
+"""Content type Office gives the GLB parts of 3D models."""
+EMU_PER_METER: Final = 36_000_000
+"""Office units per meter: 3D model positions, offsets and directions are written in them."""
+MODEL_REACH: Final = 81_469_202
+"""How far Office stands its camera from a model it inserts (a 1 m cube, in :data:`EMU_PER_METER` units); models
+are scaled so the camera stands this far, keeping positions within Office's integers."""
+MODEL_UNIT: Final = 1_000_000
+"""The denominator of the scale and ratio values of a 3D model."""
+MODEL_LIGHTS: Final = (
+    '<am3d:ambientLight><am3d:clr><a:scrgbClr r="50000" g="50000" b="50000"/></am3d:clr>'
+    '<am3d:illuminance n="500000" d="1000000"/></am3d:ambientLight>',
+    (((100000, 75000, 50000), 9765625, (21959998, 70920001, 16344003)),
+     ((40000, 60000, 95000), 12250000, (-37964106, 51130435, 57631972)),
+     ((86837, 72700, 100000), 3125000, (-37739122, 58056624, -34769649))),
+)
+"""The lights Office gives a model it inserts: the ambient light, and point lights (color, intensity, position
+relative to a camera standing :data:`MODEL_REACH` in front of the model)."""

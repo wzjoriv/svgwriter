@@ -1,0 +1,12 @@
+# materials of two_parts.obj
+newmtl red
+Ka 0 0 0
+Kd 1 0 0
+d 1
+
+newmtl blue
+Kd 0 0 1
+Tr 0.25
+
+newmtl green
+Kd 0 1 0

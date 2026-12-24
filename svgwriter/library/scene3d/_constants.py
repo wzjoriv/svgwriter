@@ -19,7 +19,6 @@ __all__ = [
     "CURVE_MAX_SEGMENTS",
     "CURVE_SEGMENTS",
     "EDGE_COLOR",
-    "EDGE_CREASE",
     "EDGE_MODES",
     "EDGE_WIDTH",
     "HIDDEN_EDGE_DASH",
@@ -35,6 +34,8 @@ __all__ = [
     "BSP_CANDIDATES",
     "BSP_SPLIT_COST",
     "CENTER",
+    "CREASE_TOLERANCE",
+    "CREASE_ANGLE",
     "DEFAULT_COLOR",
     "LABEL_COLOR",
     "LABEL_ORDER",
@@ -66,6 +67,7 @@ __all__ = [
     "JOIN_CHECKS",
     "KEY_LIGHT",
     "LAYOUT_ALIGN",
+    "NORMAL_TOLERANCE",
     "PLANE_TOLERANCE",
     "PREVIEW_AZIMUTH",
     "PREVIEW_ELEVATION",
@@ -82,6 +84,7 @@ __all__ = [
     "SAVED_COMPRESSION_LEVEL",
     "SAVED_INLINE_VALUES",
     "SEAM_WIDTH",
+    "SHADINGS",
     "SPHERE_RINGS",
     "SPHERE_SEGMENTS",
     "STACK_AXIS",
@@ -243,6 +246,15 @@ SAVED_COMPRESSION_LEVEL: Final = 9
 
 EPSILON: Final = 1e-12
 """Lengths below this count as zero; outlines scale it by their size."""
+SHADINGS: Final = ("flat", "smooth")
+"""How a mesh's faces may shade: each one tone, or smoothly by vertex normals."""
+CREASE_ANGLE: Final = 30.0
+"""Angle in degrees between two neighbouring faces above which their shared edge is a hard edge: smooth
+shading keeps it sharp (``Mesh(crease=)``) and edge lines draw it as a fold (``View3D(crease=)``)."""
+CREASE_TOLERANCE: Final = 1e-9
+"""Radians past the crease angle that still count as within it, so faces turning by exactly the crease stay smooth."""
+NORMAL_TOLERANCE: Final = 1e-12
+"""How far from 1 the lengths of given vertex normals may be and still be kept as they are."""
 WELD_TOLERANCE: Final = 1e-9
 """Distance, relative to a mesh's size, within which corners count as one point for measures, edges and sections."""
 
@@ -263,8 +275,6 @@ EDGE_MODES: Final = ("silhouette", "crease", "all")
 """Lines a view draws along edges: outlines only, outlines and sharp folds, or every edge."""
 HIDDEN_EDGE_MODES: Final = ("dashed",)
 """How a view draws the hidden parts of its edge lines (None leaves them out)."""
-EDGE_CREASE: Final = 30.0
-"""Angle in degrees between two faces beyond which their shared edge counts as a crease."""
 EDGE_WIDTH: Final = 1.0
 """Stroke width of edge lines, in user units of the view."""
 EDGE_COLOR: Final = "foreground"

@@ -88,6 +88,9 @@ class Point3D(NamedTuple):
 class _Anchor:
     """A named point of a :class:`BBox3D`, read as a property."""
 
+    def __init__(self) -> None:
+        self.name = ""
+
     def __set_name__(self, owner: type, name: str) -> None:
         self.name = name
         self.__doc__ = f"The point {name!r} of the box (see :meth:`BBox3D.point`)."
@@ -328,6 +331,11 @@ class BBox3D(NamedTuple):
     bottom_right_back = _Anchor()
     bottom_right = _Anchor()
     bottom_right_front = _Anchor()
+
+
+for _name, _value in vars(BBox3D).items():
+    if isinstance(_value, _Anchor) and not _value.name:
+        _value.__set_name__(BBox3D, _name)
 
 
 def anchor_names() -> tuple[str, ...]:

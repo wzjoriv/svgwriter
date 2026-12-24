@@ -2,7 +2,8 @@
 
 Worlds of meshes seen through a camera, rendered as vector SVG or as one picture (`svg.scene3d`, the `[3d]`
 extra); see [3D](../guides/3d.md). New primitives register in `svg.registry.shape3d`, new materials in
-`svg.registry.material` and new renderers in `svg.registry.renderer3d` ({doc}`registry`).
+`svg.registry.material`, new renderers in `svg.registry.renderer3d` and new model file formats in
+`svg.registry.mesh_format` ({doc}`registry`).
 
 The world is right-handed with y up; the flip to the page's y down happens inside the view. Nothing here
 is imported until first used.
@@ -61,6 +62,19 @@ is imported until first used.
    :members:
 .. autoclass:: svgwriter.library.scene3d.View3D
    :members:
+.. autoclass:: svgwriter.Model3D
+   :members: save
+.. autofunction:: svgwriter.library.scene3d.load
+.. autoclass:: svgwriter.library.scene3d.MeshFormat
+   :members:
+.. autoclass:: svgwriter.library.scene3d.MeshSource
+   :members:
+.. autoclass:: svgwriter.library.scene3d.formats.Glb
+.. autoclass:: svgwriter.library.scene3d.formats.Gltf
+.. autoclass:: svgwriter.library.scene3d.formats.Obj
+.. autoclass:: svgwriter.library.scene3d.formats.Stl
+.. autoclass:: svgwriter.library.scene3d.formats.Ply
+.. autoclass:: svgwriter.library.scene3d.formats.Off
 .. autoclass:: svgwriter.library.scene3d.renderers.RenderJob
    :members:
 .. autoclass:: svgwriter.library.scene3d.renderers.RenderResult

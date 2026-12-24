@@ -1,0 +1,24 @@
+ply
+format ascii 1.0
+comment a quad and a triangle with vertex colors, and an edge list to skip
+element vertex 5
+property float x
+property float y
+property float z
+property uchar red
+property uchar green
+property uchar blue
+element face 2
+property list uchar int vertex_indices
+element edge 1
+property int vertex1
+property int vertex2
+end_header
+0 0 0 255 0 0
+1 0 0 255 0 0
+1 1 0 255 0 0
+0 1 0 255 0 0
+0.5 2 0 0 0 255
+4 0 1 2 3
+3 3 2 4
+0 1

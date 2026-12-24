@@ -7,10 +7,18 @@ from .hero import cta_button
 LINKS = ("Product", "Pricing", "Docs", "Blog")
 
 
-def logo(name: str) -> svg.HStack:
-    """A small drop mark beside the product *name*."""
-    drop = svg.path("M0 -13 C10 -2 12 4 12 8 A12 12 0 0 1 -12 8 C-12 4 -10 -2 0 -13 Z").as_role("logo")
-    return svg.HStack(drop, svg.text(name, font_size=26, font_weight="bold").as_role("title"), gap=12, align="center")
+def drop(radius: float) -> svg.Path:
+    """A drop: a circle of *radius* joined by a square standing on one corner at its center, pointing up."""
+    body = svg.circle(0, 0, radius)
+    tip = svg.rect(0, 0, radius, radius).rotate(-135, about=(0, 0))
+    return body | tip
+
+
+def logo(name: str, *, size: float = 26) -> svg.HStack:
+    """A small drop mark beside the product *name*, set *size* units tall."""
+    mark = drop(size * 0.42).as_role("logo")
+    return svg.HStack(mark, svg.text(name, font_size=size, font_weight="bold").as_role("title"), gap=size * 0.45,
+                      align="center")
 
 
 def nav(name: str, *, href: str, width: float) -> svg.HStack:

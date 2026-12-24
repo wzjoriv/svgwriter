@@ -25,9 +25,15 @@ What it shows:
   the card as they move; `svgwriter build` uses their starting values.
 - A dict entry (`outputs` in `main.py`): each page is named by its key, so one project writes the card, a file
   per animal, the back and both animations.
-- Drawings from plain shapes: each animal is one module in `components/animals/` whose `draw(doc)` uses a few
-  polygons, circles, ellipses and paths in a 120 x 120 box. The package collects the modules into `DRAWINGS`
-  by name.
+- Drawings built the way a designer builds them: each animal is one module in `components/animals/` whose
+  `draw(doc)` starts from one main shape (the fox's brow, the cat's head, the whale's body) and derives the rest
+  from it. Ears and tufts stand on points of its outline (`shape.at(t)`), one side is mirrored into a pair
+  (`flip_x`), and the parts come from boolean operations: the bee's stripes and the penguin's heart-shaped front
+  are the body intersected (`&`) with bands and circles, the frog's head is the union (`|`) of its face and eye
+  bumps, the shade on each body's far side is the body minus (`-`) a copy moved toward the light, and inner ears
+  are the ear shrunk with `offset`. The hedgehog's spines are its back's outline zigzagged (`zigzag`), and smiles
+  are pieces of circles (`between`). The package collects the modules into `DRAWINGS` by name. The habitat icons
+  and the emblem on the back (four pointed leaves, each two circles intersected) are built the same way.
 - Data in assets: the card text (habitat, rarity, stats, fun fact) is one row per animal in
   `assets/data/animals.csv`, read in `main.py`; the row order numbers the set. Adding an animal is one drawing
   module and one row.

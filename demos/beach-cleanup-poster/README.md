@@ -8,9 +8,9 @@ makes every coordinate a millimeter, so the PDF prints at true size (210 x 297 m
 
 What it shows:
 
-- Gradients (`sunset`, `ocean`) for the sky and the sea, the `waves` pattern sized in millimeters, a sand band whose surf line gets the `roughen` path effect (`components/landscape.py`); the title block and date panel as a `VStack` (`components/header.py`, with ligatures on the display title) and the footer as a `VStack` and `HStack` with a `Spacer` holding the sign-up and credit links (`components/footer.py`).
-- A route along the sand (`components/route.py`) with markers at every stop, sized in stroke widths.
-- Drawn icons of what to bring in an `HStack` (`components/bring.py`), each on a themed badge, and the
+- Shapes derived from simple ones: the sun is a circle cut by the sky (`&`), the sand a `wave` closed down to the paper, the wet band under the surf that shape minus itself moved down, all under `sunset` and `ocean` gradients with the `waves` pattern and a `roughen` path effect (`components/landscape.py`); the title block and date panel as a `VStack` (`components/header.py`, with ligatures on the display title) and the footer as a `VStack` and `HStack` with a `Spacer` holding the sign-up and credit links (`components/footer.py`).
+- A smooth route through stops given as shares of the sand band (`components/route.py`), with markers sized in stroke widths and a lifeguard flag built from two rectangles at the meeting point.
+- Icons of what to bring made with boolean operations on rounded rectangles, circles and ellipses, in an `HStack` (`components/bring.py`), each on a themed badge, and the
   morning's plan as a `Grid` with `auto` and `1fr` columns read from `assets/data/schedule.csv` (`components/schedule.py`).
 - `svg.Typeface` for the title and label faces, and the theme with its sizes in millimeters; every color is a
   palette entry or role in `theme.toml` (`sun`, `on_photo` for text on the sky, `route.marker`, `rule`).

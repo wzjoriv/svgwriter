@@ -105,6 +105,13 @@ print(svg.widgets.Slider(0, 1, format=".0%").text(0.25))                    # 25
 Values are checked: a slider refuses numbers outside its ends, an option control anything that is not an
 option, with a `ValueError` naming the problem.
 
+| Message | Fix |
+| --- | --- |
+| `ValueError: badge: control 'size' starts at 5.0 but the parameter defaults to 3; ...` | drop `value=` from the control, or change the default: the two must agree |
+| `ValueError: 'c' is not one of ['a', 'b']` | an option of the control, as given |
+| `TypeError: no control for <object ...>; pass a Control such as svg.widgets.Slider(...)` | the value is no [shorthand](#controls); give a control |
+
+
 ## Exploring a function
 
 `svg.explore(fn)` shows the controls next to the drawing `fn(**values)` returns, a `Document` or an
@@ -142,7 +149,12 @@ view.update(size=70, color="#f43f5e")            # set values from code as well
 print(view.values)
 print(view.code())                               # badge(size=70.0, color='#f43f5e', shape='box', outline=False)
 view.save("badge.svg")                           # the drawing for the current values
+view.document
 ```
+
+Where there is neither a notebook nor a display (a server, a container, or the build of this page),
+`explore` prints a note saying so and still returns the view, so `values`, `update()`, `code()` and `save()`
+work as above.
 
 The panel looks like the preview page: the drawing on the left, the controls in a column on the right
 (under the drawing when the cell is narrow), in the notebook's light or dark theme.
@@ -231,11 +243,15 @@ import svgwriter as svg
 
 grow = svg.sweep(badge, size=(10, 80), color=["#0ea5e9", "#f43f5e"], duration=2, fps=12, ease="ease-in-out")
 print(grow.values_at(1.0))
-grow.snapshot(1.0)              # the drawing half way through
-grow.save("badge.svg")    # baked SMIL: plays in a browser
-grow.save("badge.gif")    # frame by frame, no ffmpeg needed
-# grow.save("badge.mp4")  # through ffmpeg; .pptx works as well
+half = grow.snapshot(1.0)       # the drawing half way through
+grow.save("badge.svg")          # baked SMIL: plays in a browser
+grow.save("badge.gif")          # frame by frame, no ffmpeg needed
+# grow.save("badge.mp4")        # through ffmpeg; .pptx works as well
+svg.show(grow, half)
 ```
+
+`fps=` sets how many frames a second the function is called for (the scene's default without it) and
+`ease=` how the values move between the ends (`"linear"`, `"ease-in-out"`, an `svg.Ease`, ...).
 
 Each frame redraws the function and carries the result over onto the scene's drawing: elements that
 keep their place keep their identity and only take new attributes, so the baked SVG interpolates them

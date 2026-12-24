@@ -2,7 +2,7 @@
 
 Every kind is a registry: animations (keyframe and per-frame), shapes, patterns, filters, gradients, markers,
 effects, interactions, path effects, interpolators, converters, renderers, 3D shapes (``shape3d``),
-materials and 3D renderers (``renderer3d``) register by decorator (bare, or with ``name=`` and ``replace=``), themes, project presets and formats by a call with
+materials, 3D model file formats (``mesh_format``) and 3D renderers (``renderer3d``) register by decorator (bare, or with ``name=`` and ``replace=``), themes, project presets and formats by a call with
 the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.formats.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), color spaces by a call
 (``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)``), clipboard formats by a call
 (``svg.registry.clipboard_format(mime, windows=, format=, wrap=)``), ICC profiles by a call
@@ -68,6 +68,7 @@ profile: Final = _PROFILES
 colormap: Final = _COLORMAPS
 shape3d: Final = _presets.SHAPES3D
 material: Final = _presets.MATERIALS
+mesh_format: Final = _presets.MESH_FORMATS
 renderer3d: Final = _presets.RENDERERS3D
 
 if TYPE_CHECKING:
@@ -89,8 +90,8 @@ _TAGS: Final = {
     "presets": ("callout", "colormap", "gradient", "marker", "material", "pattern", "project_preset", "shape",
                 "shape3d", "size", "theme"),
     "effects": ("animation", "effect", "event", "filter", "interaction", "interpolator", "path_effect"),
-    "platform": ("clipboard_format", "color_space", "converter", "font", "format", "profile", "renderer",
-                 "renderer3d", "video_backend"),
+    "platform": ("clipboard_format", "color_space", "converter", "font", "format", "mesh_format", "profile",
+                 "renderer", "renderer3d", "video_backend"),
 }
 """The kinds of registry by tag."""
 
@@ -161,6 +162,7 @@ __all__ = [
     "list",
     "marker",
     "material",
+    "mesh_format",
     "path_effect",
     "pattern",
     "profile",

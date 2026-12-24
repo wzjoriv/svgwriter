@@ -29,6 +29,7 @@ from ._constants import (
     TITLE_PLACEHOLDERS,
 )
 from ._drawingml import _a
+from ._model3d_read import shape_items
 from ._pptx_guides import read_slide_guides
 from ._pptx_outline_read import _custom_path, outline
 from ._pptx_text_read import read_text_body
@@ -63,8 +64,7 @@ def read_pptx(data: bytes, index: int | None) -> Document | list[Document]:
             doc.root.view_box = (inset[0], inset[1], size[0] - 2 * inset[0], size[1] - 2 * inset[1])
         read_package(doc, deck.core_properties)
         drawn: dict[int, list[Any]] = {}
-        for shape in slide.shapes:
-            _read_shape(doc, shape, drawn)
+        _read_shapes(doc, slide.shapes, drawn)
         for spid, effect in read_timing(slide._element, size):
             for element in drawn.get(spid, []):
                 apply_effect(element, effect)
@@ -116,6 +116,15 @@ def _clicked_effect(element: Any, effect: Any, source: Any) -> None:
             node.attributes["begin"] = EventStart(source, "click", effect.begin)
 
 
+def _read_shapes(parent: Any, shapes: Any, drawn: dict[int, list[Any]]) -> None:
+    """Add a slide's or a group's *shapes* to *parent* in drawing order, 3D models as Model3D elements."""
+    for shape, model in shape_items(shapes):
+        if model is None:
+            _read_shape(parent, shape, drawn)
+        else:
+            drawn.setdefault(shape, []).append(parent.add(model))
+
+
 def _read_shape(parent: Any, shape: Any, drawn: dict[int, list[Any]]) -> None:
     """Add *shape* (recursing into groups) to *parent* as native elements, listed in *drawn* by shape id."""
     from ....model.elements.structure import A, Group, Image, Pixels
@@ -129,8 +138,7 @@ def _read_shape(parent: Any, shape: Any, drawn: dict[int, list[Any]]) -> None:
             group.transform = placement
         read_names(group, shape._element)
         drawn.setdefault(shape.shape_id, []).append(group)
-        for child in shape.shapes:
-            _read_shape(group, child, drawn)
+        _read_shapes(group, shape.shapes, drawn)
         return
     element: Any = None
     if hasattr(shape, "image"):

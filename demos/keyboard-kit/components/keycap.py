@@ -55,14 +55,16 @@ def keycap(label: str, shift: str, *, top: svg.Color, side: svg.Color, ink: svg.
     """The cap for *label*: a ``Grid`` cell that stretches to however many key units its grid cell spans.
 
     The skirt is the grid's box and the top face, the :func:`legends` stack, its one child, so the face
-    keeps its inset at any width or height. *width* is the cap's width in key units, which the legends
+    keeps its inset at any width or height. The skirt shades from a lit upper edge, tinted by the top
+    face, to a darker foot, as light from above falls on a real cap. *width* is the cap's width in key units, which the legends
     fit in, and *gap* the space between keys in px: a cap is its units' pitch less one gap.
     """
     above, beside, below = (share * style.size for share in PROFILES[style.profile])
     face = legends(label, shift, ink=ink, style=style, width=width * style.size - gap - 2 * beside,
                    height=style.size - above - below, corner_radius=max(style.radius - beside * 0.6, 0), fill=top)
+    skirt = svg.gradients.blend(side.mix(top, 0.4), side, side.shade(0.18), x1=0, y1=0, x2=0, y2=1)
     return svg.Grid(face, columns=1, padding=(above, beside, below, beside), height=style.size, sizing="geometry",
-                    corner_radius=style.radius, fill=side)
+                    corner_radius=style.radius, fill=skirt)
 
 
 def legends(label: str, shift: str, *, ink: svg.Color, style: Style, width: float, height: float,

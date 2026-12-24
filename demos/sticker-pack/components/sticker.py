@@ -47,7 +47,7 @@ def sticker(name: str, palette: Palette, caption: str | None = None, *, border: 
     if caption:
         words = svg.text(caption, font_size=CAPTION, font_family=FONT, font_weight="bold",
                          fill=palette["foreground"])
-        words.align(art, "top", to="bottom", offset=(0, 2))
+        words.below(art, gap=2)
         art = svg.group(art, words)
     edge = art.silhouette(holes=False).offset(border, join="round").as_role("sticker_border")
     return Sticker(name, art, edge, edge.d)

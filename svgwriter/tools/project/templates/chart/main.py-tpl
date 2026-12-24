@@ -11,27 +11,32 @@ from data import DATA, read_points
 import svgwriter as svg
 
 MARGIN = 64
-LEFT = 120         # room for the value labels
-TOP = 150          # the plot starts below the title
 
 # %% [markdown]
-# The page arranges the pieces: `data.py` reads the CSV, `components/line_chart.py` draws the chart and
-# returns its line and points, so the page can pick out the last point and label it.
+# The page arranges the pieces, each placed from another: the title block sits on the page's top margin,
+# the chart (`components/line_chart.py`) fills the room between it and the source line, and the latest
+# value is set just above its point. The chart returns its line and points, so the page can pick one out.
 
 # %%
 def build(doc: svg.Document) -> None:
     """Draw the title, the chart and its source."""
-    page = doc.root.get("viewBox")
+    box = doc.root.get("viewBox")
     points = read_points()
-    doc.rect(0, 0, page.width, page.height).as_role("background")
-    doc.text("{{ project_name }}", x=MARGIN, y=80).as_role("title")
-    doc.text("Monthly visits", x=MARGIN, y=118).as_role("subtitle")
-    chart = line_chart(points, x=LEFT, y=TOP, width=page.width - LEFT - MARGIN, height=page.height - TOP - 110)
+    page = doc.rect(0, 0, box.width, box.height).as_role("background")
+    heading = doc.add(svg.VStack(svg.text("{{ project_name }}").as_role("title"),
+                                 svg.text("Monthly visits").as_role("subtitle"), gap=10, align="start"))
+    heading.place(page.top_left + (MARGIN, MARGIN * 0.75), at="top_left")
+    source = doc.text(f"Source: {DATA.as_posix()}").as_role("caption")
+    source.place(page.bottom_left + (MARGIN, -MARGIN * 0.4), at="bottom_left")
+
+    room = source.top - heading.bottom - 2 * MARGIN
+    chart = line_chart(points, width=page.width - 2.6 * MARGIN, height=room)
     doc += chart.group
+    chart.group.place((page.right - MARGIN, heading.bottom + MARGIN * 0.8), at="top_right")
     last = chart.dots[-1].as_role("highlight")
     last.r = 7
-    doc.text(f"{points[-1].value:,.0f}", x=last.cx, y=last.cy - 18, text_anchor="middle").as_role("label.value")
-    doc.text(f"Source: {DATA.as_posix()}", x=MARGIN, y=page.height - 24).as_role("caption")
+    value = doc.text(f"{points[-1].value:,.0f}").as_role("label.value")
+    value.place(last.top_center - (0, 10), at="bottom_center")
 
 
 # %%
