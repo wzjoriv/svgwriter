@@ -17,6 +17,7 @@ from collections.abc import Sequence
 from typing import Any, ClassVar, Protocol, cast
 
 from ._parts import EDITS, Parts, capture, edited, fill, remember, saved_edits
+from ._theme_frames import in_theme
 
 __all__ = ["GENERATED", "OWNER", "READY", "Drawn", "give_parameters", "has_parameters", "mark_inherited", "parts",
            "redraw", "to_params", "unwrapped"]
@@ -256,7 +257,8 @@ def redraw(self: Drawn) -> None:
                           stacklevel=outside_stacklevel())
         capture(self)
         self.clear()
-    drawn = draw(self)
+    with in_theme(self):
+        drawn = draw(self)
     if drawn is not None:
         if not holds:
             raise TypeError(f"{type(self).__name__}.draw() returned content, but <{self.tag}> holds no children; "

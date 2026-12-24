@@ -8,8 +8,6 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any
 
-from ._constants import DOCUMENT_THEME_KEY
-
 if TYPE_CHECKING:
     from ...types import EaseLike
     from ..elements.core import Element
@@ -20,16 +18,15 @@ _LINEAR = "linear"
 
 
 def motion_of(element: Element) -> Mapping[str, Any]:
-    """The ``[motion]`` defaults for *element*: its document theme's, else the current theme's."""
-    from .theme import Theme
+    """The ``[motion]`` defaults for *element*: those of the theme in effect for it (see ``theme_for``)."""
+    from .theme import theme_for
 
-    theme = element.root.__dict__.get(DOCUMENT_THEME_KEY) or Theme.current()
-    return theme.motion
+    return theme_for(element).motion
 
 
 def motion_defaults(element: Element, duration: float | None, ease: EaseLike | None,
                     scale: float = 1.0) -> tuple[float, EaseLike | None]:
-    """*duration* and *ease*, or where None the motion defaults of *element*'s document theme (else the current theme).
+    """*duration* and *ease*, or where None the motion defaults of the theme in effect for *element*.
 
     *scale* multiplies the default duration (a shake takes half of it). A ``linear`` default easing is None, the
     plain SMIL timing.

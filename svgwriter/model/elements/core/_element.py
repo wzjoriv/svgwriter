@@ -21,6 +21,7 @@ from ...._internal._constants import (
 from ...._internal._follow import is_follower, track
 from ...._internal._generation import _CURRENT, _IDS, Attributes, Children
 from ...._internal._parts import DRAWN, EDITED, EDITS, PARTS, edited, remember
+from ...._internal._theme_frames import BUILT_IN, built_in
 from ....errors import UnknownAttributeError, UnknownKeywordError
 from ...attributes.names import KNOWN_ATTRIBUTES, UNSUPPORTED_ATTRIBUTES, svg_name
 from ...attributes.values import format_value
@@ -163,6 +164,9 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         fields["attributes"] = Attributes()
         fields["children"] = Children()
         fields["parent"] = None
+        frame = built_in()
+        if frame is not None:
+            fields[BUILT_IN] = frame
         self.attributes: dict[str, AttrValue]
         self.children: list[Child]
         self.parent: Element | None

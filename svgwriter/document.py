@@ -141,7 +141,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
         chosen = Theme.of(theme) if theme is not None else sheet_theme(root)
         self.theme = chosen or Theme.current()
         if chosen is None:
-            set_document_theme(root, None)  # the fallback may still change, so as_role waits for output
+            set_document_theme(root, self.theme, chosen=False)
         if color_scheme is not None:
             self.color_scheme = color_scheme
         self._stack: Stack[Element] = Stack([root])
