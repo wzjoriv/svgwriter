@@ -107,7 +107,7 @@
  },
  "tests/formats/export/_office/test_word.py": {
   "reportArgumentType": 6,
-  "reportAttributeAccessIssue": 9,
+  "reportAttributeAccessIssue": 8,
   "reportOptionalMemberAccess": 1,
   "reportOptionalOperand": 1,
   "reportPrivateImportUsage": 1
