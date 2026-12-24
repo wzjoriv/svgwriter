@@ -16,6 +16,7 @@ from ._constants import (
     GENERIC_CANDIDATES,
     MAC_FALLBACK_FAMILIES,
     MACOS,
+    METRIC_ALIASES,
     SUMMARY_FAMILY,
     SUMMARY_GENERICS,
 )
@@ -26,7 +27,8 @@ if TYPE_CHECKING:
 else:
     sk = lazy_backend(globals(), "font discovery")
 
-__all__ = ["FontSummary", "fallback_families", "font_dirs", "font_summary", "generic_candidates", "scans_fallback"]
+__all__ = ["FontSummary", "fallback_families", "font_dirs", "font_summary", "generic_candidates", "metric_aliases",
+           "scans_fallback"]
 
 _SUMMARY_GENERICS = ("sans-serif", "serif", "monospace")
 _EMOJI = "\U0001F600"
@@ -71,6 +73,33 @@ def generic_candidates(generic: str) -> tuple[str, ...]:
     True
     """
     return GENERIC_CANDIDATES.get(generic.lower(), ())
+
+
+def metric_aliases(family: str) -> tuple[str, ...]:
+    """The families tried, in order, in place of a named family that is not installed: the same advance widths.
+
+    Linux systems rarely have Arial or Helvetica, but carry Liberation Sans or Arimo, drawn to Arial's widths;
+    text set in one of them takes the same room, so layout matches across systems, as viewers substitute too.
+
+    Parameters
+    ----------
+    family : str
+        A family name (any case).
+
+    Returns
+    -------
+    tuple of str
+        Family names; the first one installed is used. Families without a known stand-in have none.
+
+    Examples
+    --------
+    >>> from svgwriter._internal._platform import metric_aliases
+    >>> metric_aliases("Arial")
+    ('Liberation Sans', 'Arimo')
+    >>> metric_aliases("Inter")
+    ()
+    """
+    return METRIC_ALIASES.get(family.lower(), ())
 
 
 def scans_fallback() -> bool:

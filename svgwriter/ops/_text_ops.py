@@ -17,7 +17,7 @@ from .._internal._typography._shaping import pair_kerning
 from .._internal._typography._variations import Axes, font_axes
 from ..model.pathdata.data import PathData
 from ..model.transform.matrix import Matrix
-from ._constants import DEFAULT_FAMILY, DEFAULT_FONT_SIZE, GLYPH_CACHE
+from ._constants import DEFAULT_FONT_SIZE, GLYPH_CACHE
 from ._text import GlyphBox, color_glyph_items, color_group, emoji_layers, layout_glyphs
 
 if TYPE_CHECKING:
@@ -115,9 +115,11 @@ def text_width(
         A theme role whose font sets the text (``"chart.tick"``): its family, size, weight and style, and the
         theme's body text font for what the role leaves unset. Defaults to None (no role).
     theme : Theme or str, optional
-        The theme *role* resolves in. Defaults to None, the theme in effect (:meth:`Theme.current`).
+        The theme *role* resolves in, and whose ``fonts.family`` sets text without *role* or *font_family*.
+        Defaults to None, the theme in effect (:meth:`Theme.current`).
     font_family : str, optional
-        Family name or comma-separated fallback list. Defaults to None: the role's, else "sans-serif".
+        Family name or comma-separated fallback list. Defaults to None: the role's, else the theme's
+        ``fonts.family``, as plain text draws in.
     font_size : float, optional
         Font size in user units. Defaults to None: the role's, else 16.0.
     font_weight : int or {"normal", "bold"}, optional
@@ -148,8 +150,6 @@ def text_width(
 
     Raises
     ------
-    ValueError
-        If *theme* is given without *role*.
     ThemeError
         If the theme has no such role.
 
@@ -170,7 +170,8 @@ def text_width(
     True
     >>> text_width("AV", font_size=100) < text_width("AV", font_size=100, font_kerning="none")
     True
-    >>> text_width("office", font_variant_ligatures="normal") <= text_width("office")
+    >>> text_width("office", font_family="DejaVu Sans", font_variant_ligatures="normal") < text_width(
+    ...     "office", font_family="DejaVu Sans")
     True
     >>> round(text_width("a b", letter_spacing=2, word_spacing=5) - text_width("a b"), 6)
     9.0
@@ -196,14 +197,16 @@ def text_width(
 
 def _font(role: str | None, theme: Theme | str | None, family: str | None, size: float | None,
           weight: FontWeight | None, style: FontStyle | None) -> tuple[str, float, FontWeight, FontStyle]:
-    """The font to set text in: the arguments given, then *role*'s font in *theme*, then the defaults."""
-    if role is None:
-        if theme is not None:
-            raise ValueError("theme= picks the theme a role resolves in; give role= too")
-        return (DEFAULT_FAMILY if family is None else family, DEFAULT_FONT_SIZE if size is None else size,
-                "normal" if weight is None else weight, "normal" if style is None else style)
+    """The font to set text in: the arguments given, then *role*'s font in *theme*, then plain text's."""
     from ..model.theme.theme import Theme, role_font
 
+    if role is None:
+        if family is None:
+            from ..model.theme.plain import theme_family
+
+            family = theme_family(Theme.of(theme))
+        return (family, DEFAULT_FONT_SIZE if size is None else size, "normal" if weight is None else weight,
+                "normal" if style is None else style)
     found = role_font(Theme.of(theme), role)
     return (found[0] if family is None else family, found[1] if size is None else size,
             found[2] if weight is None else weight, found[3] if style is None else style)  # type: ignore[return-value]
@@ -257,9 +260,11 @@ def text_outline(
     role : str, optional
         A theme role whose font sets the text, as :func:`text_width` reads it. Defaults to None (no role).
     theme : Theme or str, optional
-        The theme *role* resolves in. Defaults to None, the theme in effect.
+        The theme *role* resolves in, and whose ``fonts.family`` sets text without *role* or *font_family*.
+        Defaults to None, the theme in effect.
     font_family : str, optional
-        Family name or comma-separated fallback list. Defaults to None: the role's, else "sans-serif".
+        Family name or comma-separated fallback list. Defaults to None: the role's, else the theme's
+        ``fonts.family``, as plain text draws in.
     font_size : float, optional
         Font size in user units. Defaults to None: the role's, else 16.0.
     x, y : float, optional
@@ -293,8 +298,6 @@ def text_outline(
 
     Raises
     ------
-    ValueError
-        If *theme* is given without *role*.
     ThemeError
         If the theme has no such role.
 

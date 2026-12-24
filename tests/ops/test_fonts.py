@@ -1,9 +1,12 @@
 
+import warnings
+
 import pytest
 import skia
 
 import svgwriter as svg
 from svgwriter._internal._typography import _fonts, _shaping
+from svgwriter.model.theme.plain import theme_family
 from tests.conftest import box_font
 
 
@@ -81,8 +84,11 @@ def test_text_width_reads_a_role_font_and_given_arguments_win():
         assert svg.ops.text_width("AA", role="label") == pytest.approx(70, abs=0.5)
         box = svg.ops.text_outline("AA", role="label").bbox
         assert box is not None and box.height == pytest.approx(35, abs=0.5)
-    with pytest.raises(ValueError, match="role="):
-        svg.ops.text_width("AA", theme=theme)
+    paper = svg.themes.get("paper")
+    serif = svg.ops.text_width("AA", font_family=theme_family(paper))
+    assert svg.ops.text_width("AA", theme=paper) == serif != svg.ops.text_width("AA")
+    with paper:
+        assert svg.ops.text_width("AA") == serif
     with pytest.raises(svg.errors.ThemeError, match="no role"):
         svg.ops.text_width("AA", role="no.such.role")
 
@@ -91,3 +97,11 @@ def test_text_width_of_a_role_without_font_size_takes_the_theme_text_size():
     theme = svg.themes.get("default")
     plain = svg.ops.text_width("Hello", font_family=str(theme.fonts.family), font_size=theme.fonts.sizes["text"])
     assert svg.ops.text_width("Hello", role="ui.text", theme=theme) == plain
+
+
+@pytest.mark.parametrize(("named", "generic"), [("Arial", "sans-serif"), ("Times New Roman", "serif")])
+def test_a_missing_named_family_takes_a_stand_in_of_the_same_widths(named, generic):
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        width = svg.ops.text_width("Hamburgefonts", font_family=named, font_size=50)
+    assert width == svg.ops.text_width("Hamburgefonts", font_family=generic, font_size=50)

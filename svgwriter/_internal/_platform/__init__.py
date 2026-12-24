@@ -27,6 +27,7 @@ if TYPE_CHECKING:
         font_dirs,
         font_summary,
         generic_candidates,
+        metric_aliases,
         scans_fallback,
     )
     from ._hints import install_hint, layouts_hint, system_packages_hint
@@ -62,6 +63,7 @@ _LAZY: dict[str, str] = {
     "font_dirs": "._fonts",
     "font_summary": "._fonts",
     "generic_candidates": "._fonts",
+    "metric_aliases": "._fonts",
     "scans_fallback": "._fonts",
     "install_hint": "._hints",
     "layouts_hint": "._hints",
@@ -107,6 +109,7 @@ __all__ = [
     "javascript",
     "kill_tree",
     "layouts_hint",
+    "metric_aliases",
     "missing",
     "open_browser",
     "open_tree",

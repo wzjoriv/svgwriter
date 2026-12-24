@@ -9,6 +9,7 @@ import numpy as np
 import pytest
 
 import svgwriter as svg
+from svgwriter.model.theme.plain import plain_family
 
 
 def test_an_image_inside_a_mask_masks_by_its_luminance() -> None:
@@ -105,10 +106,11 @@ def test_typewriter_on_a_shape_says_it_types_text() -> None:
 def test_unstyled_text_names_the_font_it_is_drawn_in() -> None:
     doc = svg.Document(40, 20)
     doc.text("a", x=0, y=10)
-    assert 'font-family="sans-serif"' in doc.to_string() and doc.root.get("font-family") is None
+    family = plain_family(doc.root)
+    assert f'font-family="{family}"' in doc.to_string() and doc.root.get("font-family") is None
     styled = svg.Document(40, 20)
     styled.text("a", x=0, y=10, font_family="serif")
-    assert "sans-serif" not in styled.to_string()
+    assert family not in styled.to_string()
 
 
 def test_mixed_direction_text_in_pdf_keeps_each_glyph_in_place() -> None:

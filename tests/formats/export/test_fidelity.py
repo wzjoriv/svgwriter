@@ -202,7 +202,7 @@ def test_tikz_text_nodes_read_back_as_text():
     assert text.tag == "text" and text.text_content == "Hello"
     assert (text.get("x"), text.get("y"), text.get("font-size")) == pytest.approx((10, 50, 20), abs=1e-3)
     assert (text.get("fill"), text.get("font-weight"), text.get("font-style")) == ("#ff0000", "bold", "italic")
-    assert text.get("font-family") == "sans-serif" and text.get("text-anchor") == "start"
+    assert text.get("font-family") == "Helvetica, sans-serif" and text.get("text-anchor") == "start"
 
 
 def test_tikz_rotated_text_keeps_its_turn():

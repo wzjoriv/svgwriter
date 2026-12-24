@@ -13,6 +13,7 @@ from ..._internal._typography._variations import run_axes
 from .._box_points import side_choice
 from ..elements import BaselinePoints, Text, TSpan
 from ..elements.core import Element
+from ..theme.plain import text_family
 from ..theme.theme import theme_for
 from ..transform.matrix import Point
 from ._constants import CENTER, ELLIPSIS, END, TEXT_ALIGN, TEXT_ALIGNS, TOLERANCE
@@ -308,7 +309,7 @@ class TextBlock(Layout, BaselinePoints):
         return next((child for child in self.slots if isinstance(child, Text)), None)
 
     def _style(self, text: Element) -> tuple[object, ...]:
-        return tuple(text.computed(name) for name in STYLE)
+        return tuple(text_family(text) if name == "font-family" else text.computed(name) for name in STYLE)
 
     def _narrowest(self, axis: int) -> float:
         """The least outer size along *axis* the block can wrap to (its longest word across, its height down)."""
@@ -358,7 +359,7 @@ class TextBlock(Layout, BaselinePoints):
         if lines == [""]:
             lines = []
         size = font_size(text.computed("font-size", DEFAULT_FONT_SIZE))
-        font = resolve_font(str(text.computed("font-family", "sans-serif")), size,
+        font = resolve_font(text_family(text), size,
                             font_weight(text.computed("font-weight", "normal")),
                             str(text.computed("font-style", "")) in ("italic", "oblique"), run_axes(text, size))
         metrics = font.getMetrics()

@@ -59,7 +59,7 @@ def title_screen(doc: svg.Document, *, title: str = "Ember Keep", first: str = "
                  banner: str = "#c0392b") -> svg.Document:
     """Draw the scene, the title with an effect on each word, the menu with the knight, and the prompt."""
     width, height = doc.width - 2 * INSET, doc.height - 2 * INSET
-    doc += svg.rect(0, 0, doc.width, doc.height).as_role("background")
+    doc.background = True
     grass = snap(height * GRASS, 4)
     doc += scene(width, height, grass).translate(INSET, INSET)
     window = ui.menu(MENU)

@@ -371,9 +371,12 @@ def _rise(char: Char, rises: dict[int, float], rules: list[Rule]) -> float:
 
 
 def _font_key(source: Element, fonts: dict[int, tuple[Any, ...]], rules: list[Rule]) -> tuple[Any, ...]:
-    """``(family, size, weight, italic, language, axes)`` of *source*, cached in *fonts*."""
+    """``(family, size, weight, italic, language, axes)`` of *source*, cached in *fonts*; text nothing sets a family
+    for takes the theme's (:func:`~svgwriter.model.theme.plain.plain_family`)."""
     if id(source) not in fonts:
-        fonts[id(source)] = font_key(source, rules)
+        from ...theme.plain import plain_family
+
+        fonts[id(source)] = font_key(source, rules, plain_family)
     return fonts[id(source)]
 
 
