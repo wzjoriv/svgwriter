@@ -30,6 +30,7 @@ class Sizing:
     """Canvas sizing; mixed into :class:`~svgwriter.Document`."""
 
     root: Svg
+    _spare: Rect | None
 
     if TYPE_CHECKING:
         def __iter__(self) -> Iterator[Element]: ...
@@ -147,20 +148,27 @@ class Sizing:
         self._fit_background()
 
     @property
-    def background(self) -> Rect | None:
-        """The rect painting the whole page under the content, or None.
+    def background(self) -> Rect:
+        """The rect painting the whole page under the content.
 
         Assign what ``Document(background=)`` takes: True for the theme's ``background`` role, another role
-        name (``"surface"``), a color or a paint; None or False removes it. The rect is the first thing drawn,
+        name (``"surface"``), a color or a paint; None or False turns it off. The rect is the first thing drawn,
         always covers :attr:`view_box` (it follows :attr:`width`, :attr:`height`, :attr:`view_box` and
         :meth:`fit_to_content`), and is page furniture rather than content: ``doc[0]``, ``len(doc)`` and
         :meth:`content_bbox` leave it out. Style it like any rect (``doc.background.rx = 12``); it is saved with
         a ``data-svgwriter-background`` attribute, so a reopened file has it again.
 
+        The rect is there when the background is off too, as the page's box, but it is not drawn and not saved
+        (:attr:`has_background` is False); what is set on it shows once a background is assigned.
+
         Raises
         ------
         ValueError
             On assigning a string that is neither a role of the theme nor a color.
+
+        See Also
+        --------
+        has_background : Whether the background is drawn.
 
         Examples
         --------
@@ -175,30 +183,30 @@ class Sizing:
         >>> str(doc.background.fill), doc.background.classes
         ('#fdf6e3', [])
         >>> doc.background = None
-        >>> doc.background is None
-        True
+        >>> doc.has_background, doc.background.bottom_center
+        (False, Point(x=150.0, y=100.0))
         """
         rect = self._background_rect()
-        if rect is not None:
-            self._fit_background()
+        if rect is None:
+            rect = self._spare_background()
+        self._fit_background(rect)
         return rect
 
     @background.setter
     def background(self, value: bool | PaintLike) -> None:
-        from ..model.elements.shapes import Rect
-
         rect = self._background_rect()
         if value is None or value is False:
             if rect is not None:
                 rect.remove()
+                self._spare = rect
             return
         role = PAGE_BACKGROUND_ROLE if value is True else value if self._is_role(value) else None
         if rect is None:
-            rect = Rect(0, 0, 0, 0)
-            rect.set(PAGE_BACKGROUND_KEY, "true")
+            rect = self._spare_background()
             children = list(self.root)
             first = next((i for i, child in enumerate(children) if child.tag not in NON_CONTENT), len(children))
             self.root.insert(first, rect)
+            self._spare = None
         kept = [name for name in rect.classes if not name.startswith(ROLE_CLASS_PREFIX)]
         if kept:
             rect.attributes["class"] = " ".join(kept)
@@ -209,7 +217,19 @@ class Sizing:
             rect.as_role(str(role))
         else:
             rect.set("fill", value)
-        self._fit_background()
+        self._fit_background(rect)
+
+    @property
+    def has_background(self) -> bool:
+        """Whether the page :attr:`background` is drawn (and saved).
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.Document(10, 10).has_background, svg.Document(10, 10, background=True).has_background
+        (False, True)
+        """
+        return self._background_rect() is not None
 
     def _is_role(self, value: object) -> bool:
         """Whether a background value names a theme role rather than a paint (a role wins over a CSS name)."""
@@ -218,9 +238,21 @@ class Sizing:
     def _background_rect(self) -> Rect | None:
         return next((child for child in self.root if PAGE_BACKGROUND_KEY in child.attributes), None)  # type: ignore[misc]
 
-    def _fit_background(self) -> None:
-        """Make the background rect cover the page again, when there is one and the page has a size."""
-        rect = self._background_rect()
+    def _spare_background(self) -> Rect:
+        """The background rect kept while the background is off, made on first use."""
+        from ..model.elements.shapes import Rect
+
+        spare = getattr(self, "_spare", None)
+        if spare is None:
+            spare = Rect(0, 0, 0, 0)
+            spare.set(PAGE_BACKGROUND_KEY, "true")
+            self._spare = spare
+        return spare
+
+    def _fit_background(self, rect: Rect | None = None) -> None:
+        """Make the background rect (*rect*, else the drawn one) cover the page again, when the page has a size."""
+        if rect is None:
+            rect = self._background_rect()
         if rect is None:
             return
         try:
