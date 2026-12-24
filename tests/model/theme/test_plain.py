@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import TypeVar
+
 import pytest
 
 import svgwriter as svg
@@ -10,6 +12,7 @@ from svgwriter.model.theme.plain import plain_family, theme_family
 NAMES = svg.themes.list()
 DARK = svg.themes.get("dracula")
 PAPER = svg.themes.get("paper")
+E = TypeVar("E", bound=svg.Element)
 
 
 def lettering(theme: svg.Theme) -> str:
@@ -18,6 +21,18 @@ def lettering(theme: svg.Theme) -> str:
 
 def page(theme: svg.Theme | str | None = None) -> svg.Document:
     return svg.Document(200, 120, theme=theme)
+
+
+def width(element: svg.Element) -> float:
+    box = element.bbox
+    assert box is not None
+    return box.width
+
+
+def found(doc: svg.Document, kind: type[E]) -> E:
+    element = doc.root.find(kind)
+    assert element is not None
+    return element
 
 
 @pytest.mark.parametrize("name", NAMES)
@@ -56,7 +71,7 @@ class TestDocumentText:
         doc = page(name)
         plain = doc.text("Wide words", x=10, y=20, font_size=20)
         given = doc.text("Wide words", x=10, y=50, font_size=20, font_family=theme_family(doc.theme))
-        assert plain.bbox.width == pytest.approx(given.bbox.width)
+        assert width(plain) == pytest.approx(width(given))
 
     def test_writing_leaves_the_tree_as_it_was(self, name: str) -> None:
         doc = page(name)
@@ -113,10 +128,10 @@ class TestScopes:
     def test_a_side_with_its_own_fonts_measures_in_them(self) -> None:
         doc = page(PAPER)
         label = doc.text("Noir", x=10, y=20, font_size=20)
-        light = label.bbox.width
+        light = width(label)
         doc.color_scheme = "dark"
         assert plain_family(label) == theme_family(PAPER.dark) != theme_family(PAPER)
-        assert label.bbox.width != pytest.approx(light)
+        assert width(label) != pytest.approx(light)
 
     def test_a_with_block_scope_takes_its_family(self) -> None:
         doc = page(DARK)
@@ -139,8 +154,8 @@ class TestReopened:
         doc.text("Hi", x=10, y=20)
         doc.line(0, 0, 20, 20)
         again = svg.Document.from_string(doc.to_string())
-        again.root.find(svg.Text).fill = "red"
-        again.root.find(svg.Line).stroke = "blue"
+        found(again, svg.Text).fill = "red"
+        found(again, svg.Line).stroke = "blue"
         out = again.to_string()
         assert '<text x="10" y="20" fill="red">Hi</text>' in out
         assert '<line x1="0" y1="0" x2="20" y2="20" stroke="blue"/>' in out
@@ -157,7 +172,7 @@ class TestReopened:
         doc = page(DARK)
         doc.text("Hi", x=10, y=20, fill="red").as_role("lettering")
         again = svg.Document.from_string(doc.to_string())
-        assert again.root.find(svg.Text).classes == ["role-lettering"]
+        assert found(again, svg.Text).classes == ["role-lettering"]
 
     def test_a_file_written_before_keeps_its_family(self) -> None:
         old = ('<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20" font-family="sans-serif">'
