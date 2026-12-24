@@ -505,6 +505,7 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">DTypeLike</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">PointLike</span><span class="p">,</span> <span class="n">PointsLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..units.angles</span><span class="w"> </span><span class="kn">import</span> <span class="n">Angle</span>
 <span class="k">else</span><span class="p">:</span>
     <span class="n">np</span> <span class="o">=</span> <span class="n">lazy_numpy</span><span class="p">(</span><span class="nb">globals</span><span class="p">())</span>
 
@@ -580,6 +581,13 @@
 <span class="sd">    (Point(x=4.0, y=6.0), Point(x=2.0, y=4.0), Point(x=-1.0, y=-2.0))</span>
 <span class="sd">    &gt;&gt;&gt; abs(Point(3, 4))</span>
 <span class="sd">    5.0</span>
+
+<span class="sd">    As a vector it has a :attr:`length` and an :attr:`angle`, and turns with :meth:`rotate`:</span>
+
+<span class="sd">    &gt;&gt;&gt; hub = Point(50, 50)</span>
+<span class="sd">    &gt;&gt;&gt; spoke = hub + Point(20, 0).rotate(90)</span>
+<span class="sd">    &gt;&gt;&gt; spoke, (spoke - hub).angle.degrees</span>
+<span class="sd">    (Point(x=50.0, y=70.0), 90.0)</span>
 <span class="sd">    """</span>
 
     <span class="n">x</span><span class="p">:</span> <span class="nb">float</span>
@@ -660,6 +668,88 @@
         <span class="k">if</span> <span class="n">length</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the origin has no direction to normalize"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">Point</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">/</span> <span class="n">length</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">/</span> <span class="n">length</span><span class="p">)</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The distance from the origin, as ``abs(point)``; ``abs(b - a)`` is the distance between two points.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from svgwriter.model.transform import Point</span>
+<span class="sd">        &gt;&gt;&gt; Point(3, 4).length, (Point(1, 1) - (4, 5)).length</span>
+<span class="sd">        (5.0, 5.0)</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">angle</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Angle</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The direction of the vector, as the angle :meth:`rotate` turns by.</span>
+
+<span class="sd">        0 points along +x and 90 along +y (down the page, as SVG's y axis points down), so</span>
+<span class="sd">        ``Point(r, 0).rotate(v.angle)`` points the same way as *v*.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the point is the origin, which points nowhere.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from svgwriter.model.transform import Point</span>
+<span class="sd">        &gt;&gt;&gt; Point(0, 5).angle.degrees, Point(-1, -1).angle.degrees</span>
+<span class="sd">        (90.0, -135.0)</span>
+<span class="sd">        &gt;&gt;&gt; start, end = Point(10, 10), Point(40, 40)</span>
+<span class="sd">        &gt;&gt;&gt; (end - start).angle.degrees</span>
+<span class="sd">        45.0</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..units.angles</span><span class="w"> </span><span class="kn">import</span> <span class="n">Angle</span>
+
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">==</span> <span class="mi">0</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"the origin has no direction, so no angle"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Angle</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">)),</span> <span class="s2">"deg"</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Point.rotate">
+<a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.transform.Point.rotate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rotate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">degrees</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Angle</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">about</span><span class="p">:</span> <span class="n">PointLike</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">))</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The point turned by *degrees* (clockwise on screen) about another point.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        degrees : float, Angle or str</span>
+<span class="sd">            The turn (numbers are degrees); positive turns from +x towards +y, as an element's</span>
+<span class="sd">            :meth:`~svgwriter.model.elements.Transformable.rotate` does.</span>
+<span class="sd">        about : (float, float), optional</span>
+<span class="sd">            The point that stays put. Defaults to the origin, which turns the point as a vector.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Point</span>
+<span class="sd">            A new point; points are values and never change.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from svgwriter.model.transform import Point</span>
+<span class="sd">        &gt;&gt;&gt; Point(10, 0).rotate(90)</span>
+<span class="sd">        Point(x=0.0, y=10.0)</span>
+<span class="sd">        &gt;&gt;&gt; Point(60, 50).rotate(180, about=(50, 50))</span>
+<span class="sd">        Point(x=40.0, y=50.0)</span>
+<span class="sd">        &gt;&gt;&gt; center = Point(100, 100)</span>
+<span class="sd">        &gt;&gt;&gt; [center + Point(30, 0).rotate(k * 120) for k in range(3)][1]</span>
+<span class="sd">        Point(x=85.0, y=125.98076211353316)</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..units.angles</span><span class="w"> </span><span class="kn">import</span> <span class="n">Angle</span>
+
+        <span class="n">turn</span> <span class="o">=</span> <span class="n">Angle</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">degrees</span><span class="p">)</span><span class="o">.</span><span class="n">degrees</span>
+        <span class="n">ox</span><span class="p">,</span> <span class="n">oy</span> <span class="o">=</span> <span class="n">_pair</span><span class="p">(</span><span class="n">about</span><span class="p">)</span>
+        <span class="n">quarter</span><span class="p">,</span> <span class="n">rest</span> <span class="o">=</span> <span class="nb">divmod</span><span class="p">(</span><span class="n">turn</span><span class="p">,</span> <span class="mf">90.0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">rest</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">cos</span><span class="p">,</span> <span class="n">sin</span> <span class="o">=</span> <span class="p">((</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.0</span><span class="p">))[</span><span class="nb">int</span><span class="p">(</span><span class="n">quarter</span><span class="p">)</span> <span class="o">%</span> <span class="mi">4</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">radians</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">turn</span><span class="p">)</span>
+            <span class="n">cos</span><span class="p">,</span> <span class="n">sin</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">radians</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">radians</span><span class="p">)</span>
+        <span class="n">dx</span><span class="p">,</span> <span class="n">dy</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">ox</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">oy</span>
+        <span class="k">return</span> <span class="n">Point</span><span class="p">(</span><span class="n">ox</span> <span class="o">+</span> <span class="n">dx</span> <span class="o">*</span> <span class="n">cos</span> <span class="o">-</span> <span class="n">dy</span> <span class="o">*</span> <span class="n">sin</span><span class="p">,</span> <span class="n">oy</span> <span class="o">+</span> <span class="n">dx</span> <span class="o">*</span> <span class="n">sin</span> <span class="o">+</span> <span class="n">dy</span> <span class="o">*</span> <span class="n">cos</span><span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__array__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dtype</span><span class="p">:</span> <span class="n">DTypeLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">copy</span><span class="p">:</span> <span class="nb">object</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>

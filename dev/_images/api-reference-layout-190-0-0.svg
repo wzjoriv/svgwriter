@@ -1,6 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="166.6667" viewBox="-8 -8 24 20" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" width="189.1278" height="200" viewBox="-8.5 -8.5 48.1094 50.875" version="1.1" font-family="sans-serif">
+  <style id="s8208a6_svgwriter-theme" type="text/css">.s8208a6_role-raised { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
+.s8208a6_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <defs/>
   <g>
-    <circle cx="0" cy="0" r="2" transform="translate(6 2)"/>
-    <rect x="0" y="0" width="4" height="4"/>
+    <rect x="0" y="0" width="31.1094" height="33.875" class="s8208a6_role-raised" fill="#f4f6f8" stroke="#d2d5d7" stroke-width="1px"/>
+    <text transform="translate(8 22.4844)">Hi</text>
   </g>
 </svg>

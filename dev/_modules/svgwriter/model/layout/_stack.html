@@ -492,6 +492,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">TypeVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">listed</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._box_points</span><span class="w"> </span><span class="kn">import</span> <span class="n">side_choice</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -572,14 +573,18 @@
 <span class="sd">    gap : length, optional</span>
 <span class="sd">        Space between neighbors. Defaults to 0.</span>
 <span class="sd">    align : {"start", "center", "end", "stretch", "baseline"}, optional</span>
-<span class="sd">        Placement across the axis, like CSS ``align-items``. ``"stretch"`` resizes rects,</span>
+<span class="sd">        Placement across the axis, like CSS ``align-items``. The sides across the axis say the same:</span>
+<span class="sd">        ``"left"`` and ``"right"`` for a :class:`VStack`, ``"top"`` and ``"bottom"`` for an :class:`HStack`</span>
+<span class="sd">        (stored as ``"start"`` and ``"end"``). ``"stretch"`` resizes rects,</span>
 <span class="sd">        images and layout groups to the stack's cross size; other children stay at the start.</span>
 <span class="sd">        ``"baseline"`` (an :class:`HStack` only) lines the first baseline of text children up, so labels of</span>
 <span class="sd">        different sizes or with descenders sit on one line; children without text sit on that line with their</span>
 <span class="sd">        bottom edge. Defaults to ``"start"``.</span>
 <span class="sd">    justify : {"start", "center", "end", "space_between", "space_around", "space_evenly"}, optional</span>
 <span class="sd">        Distribution of free space along the axis when the stack is larger than its content,</span>
-<span class="sd">        like CSS ``justify-content``. Defaults to ``"start"``.</span>
+<span class="sd">        like CSS ``justify-content``; the sides along the axis say ``"start"`` and ``"end"`` too</span>
+<span class="sd">        (``"left"``/``"right"`` in an :class:`HStack`, ``"top"``/``"bottom"`` in a :class:`VStack`). Defaults to</span>
+<span class="sd">        ``"start"``.</span>
 <span class="sd">    sizing : {"visual", "geometry"}, optional</span>
 <span class="sd">        The box children take up: ``"visual"`` counts stroke, markers and shadows so neighbors</span>
 <span class="sd">        keep clear of them, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`. Defaults to ``"visual"``.</span>
@@ -611,8 +616,8 @@
         <span class="bp">self</span><span class="p">,</span>
         <span class="o">*</span><span class="n">children</span><span class="p">:</span> <span class="n">Child</span> <span class="o">|</span> <span class="n">Document</span><span class="p">,</span>
         <span class="n">gap</span><span class="p">:</span> <span class="n">LayoutLength</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="n">align</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"stretch"</span><span class="p">,</span> <span class="s2">"baseline"</span><span class="p">]</span> <span class="o">=</span> <span class="n">STACK_ALIGN</span><span class="p">,</span>
-        <span class="n">justify</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"space_between"</span><span class="p">,</span> <span class="s2">"space_around"</span><span class="p">,</span> <span class="s2">"space_evenly"</span><span class="p">,</span> <span class="s2">"space-between"</span><span class="p">,</span> <span class="s2">"space-around"</span><span class="p">,</span> <span class="s2">"space-evenly"</span><span class="p">]</span> <span class="o">=</span> <span class="n">START</span><span class="p">,</span>
+        <span class="n">align</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">,</span> <span class="s2">"middle"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"stretch"</span><span class="p">,</span> <span class="s2">"baseline"</span><span class="p">,</span> <span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">,</span> <span class="s2">"top"</span><span class="p">,</span> <span class="s2">"bottom"</span><span class="p">]</span> <span class="o">=</span> <span class="n">STACK_ALIGN</span><span class="p">,</span>
+        <span class="n">justify</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">,</span> <span class="s2">"middle"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"space_between"</span><span class="p">,</span> <span class="s2">"space_around"</span><span class="p">,</span> <span class="s2">"space_evenly"</span><span class="p">,</span> <span class="s2">"space-between"</span><span class="p">,</span> <span class="s2">"space-around"</span><span class="p">,</span> <span class="s2">"space-evenly"</span><span class="p">,</span> <span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">,</span> <span class="s2">"top"</span><span class="p">,</span> <span class="s2">"bottom"</span><span class="p">]</span> <span class="o">=</span> <span class="n">START</span><span class="p">,</span>
         <span class="n">sizing</span><span class="p">:</span> <span class="n">SizingMode</span> <span class="o">=</span> <span class="n">VISUAL</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -644,6 +649,9 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">align_items</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Placement across the axis (the `align` argument): start, center, end, stretch or baseline.</span>
 
+<span class="sd">        Assigning a side across the axis (``"left"`` on a :class:`VStack`, ``"bottom"`` on an :class:`HStack`)</span>
+<span class="sd">        stores it as ``"start"`` or ``"end"``.</span>
+
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
@@ -651,12 +659,15 @@
 <span class="sd">        &gt;&gt;&gt; column.align_items = "end"</span>
 <span class="sd">        &gt;&gt;&gt; column[1].bbox.x</span>
 <span class="sd">        10.0</span>
+<span class="sd">        &gt;&gt;&gt; column.align_items = "left"</span>
+<span class="sd">        &gt;&gt;&gt; column.align_items, column[1].bbox.x</span>
+<span class="sd">        ('start', 0.0)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_align</span>
 
     <span class="nd">@align_items</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">align_items</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">choice</span> <span class="o">=</span> <span class="n">check_choice</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">STACK_ALIGNMENTS</span><span class="p">,</span> <span class="s2">"align"</span><span class="p">)</span>
+        <span class="n">choice</span> <span class="o">=</span> <span class="n">side_choice</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">axis</span><span class="p">,</span> <span class="n">STACK_ALIGNMENTS</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">choice</span> <span class="o">==</span> <span class="n">BASELINE</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">axis</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"align='baseline' lines up the text of a row: use it on an HStack"</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_align</span> <span class="o">=</span> <span class="n">choice</span>
@@ -677,7 +688,7 @@
 
     <span class="nd">@justify_content</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">justify_content</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_justify</span> <span class="o">=</span> <span class="n">check_choice</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">DISTRIBUTIONS</span><span class="p">,</span> <span class="s2">"justify"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_justify</span> <span class="o">=</span> <span class="n">side_choice</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">axis</span><span class="p">,</span> <span class="n">DISTRIBUTIONS</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"justify"</span><span class="p">)</span>
 
     <span class="nd">@staticmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_baseline_drops</span><span class="p">(</span><span class="n">entries</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">float</span><span class="p">]:</span>

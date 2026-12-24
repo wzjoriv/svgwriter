@@ -1,9 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="60" viewBox="0 0 200 60" version="1.1">
-  <style id="s437cae_svgwriter-theme" type="text/css">.s437cae_role-surface { fill:#f4f6f8;stroke:none }
-/* theme scopes */
-.s437cae_theme-default-dark.s437cae_theme-default-dark.s437cae_role-surface { fill:#1f2937;stroke:none }
-.s437cae_theme-default-dark.s437cae_theme-default-dark.s437cae_role-scope { fill:#e5e7eb;color:#e5e7eb }</style>
-  <g svgwriter:color-scheme="dark" class="s437cae_role-scope s437cae_theme-default-dark" fill="#e5e7eb" color="#e5e7eb">
-    <rect x="0" y="0" width="200" height="60" class="s437cae_role-surface s437cae_theme-default-dark" fill="#1f2937" stroke="none"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" version="1.1">
+  <circle id="s8145c6_dot" cx="0" cy="0" r="5"/>
+  <circle id="s8145c6_dot-2" cx="0" cy="0" r="5"/>
 </svg>

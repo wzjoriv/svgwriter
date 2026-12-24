@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="148mm" height="105mm" viewBox="0 0 148 105" version="1.1">
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;padding&quot;:&quot;5mm&quot;,&quot;gap&quot;:{&quot;$length&quot;:[3.0,&quot;mm&quot;]}}" svgwriter:hash="eeac006454076ab2">
-    <rect x="0" y="0" width="40" height="10" transform="translate(5 5)"/>
-    <rect x="0" y="0" width="40" height="10" transform="translate(5 18)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="74.9533" viewBox="-8 -8 138.0859 51.75" version="1.1" font-family="sans-serif">
+  <style id="se9b01e_svgwriter-theme" type="text/css">.se9b01e_role-caption { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }</style>
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:6,&quot;align&quot;:&quot;baseline&quot;}" svgwriter:hash="0907fb91fba2f0ff">
+    <text font-size="32" font-weight="bold" transform="translate(0 28.9688)">$19</text>
+    <text style="font-size:12px" class="se9b01e_role-caption" transform="translate(59.3906 28.9688)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12px" font-weight="400">per month</text>
   </g>
 </svg>

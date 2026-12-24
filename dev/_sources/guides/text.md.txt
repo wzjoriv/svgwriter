@@ -63,8 +63,7 @@ take the same keywords as `doc.text`, and changing `doc.theme` restyles them all
 ```python
 import svgwriter as svg
 
-doc = svg.Document(320, 158, theme="paper")
-doc.rect(0, 0, 320, 158).as_role("background")
+doc = svg.Document(320, 158, theme="paper", background=True)
 doc.title("Quarterly report", x=16, y=38)
 doc.heading("Revenue", level=2, x=16, y=74)
 doc.body("Up 12% on the last quarter.", x=16, y=98)

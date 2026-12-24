@@ -497,6 +497,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">CHILD_STATES</span><span class="p">,</span> <span class="n">component</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">bump</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._box_points</span><span class="w"> </span><span class="kn">import</span> <span class="n">side_choice</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ALIGN_SHARE</span><span class="p">,</span> <span class="n">ALIGNMENTS</span><span class="p">,</span> <span class="n">GRID_ALIGN</span><span class="p">,</span> <span class="n">STRETCH</span><span class="p">,</span> <span class="n">TRACKS</span><span class="p">,</span> <span class="n">VISUAL</span>
@@ -506,7 +507,6 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._overflow</span><span class="w"> </span><span class="kn">import</span> <span class="n">note_need</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._sizing</span><span class="w"> </span><span class="kn">import</span> <span class="n">clamp</span><span class="p">,</span> <span class="n">constrain</span><span class="p">,</span> <span class="n">limits</span><span class="p">,</span> <span class="n">prepare</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._spacer</span><span class="w"> </span><span class="kn">import</span> <span class="n">Spacer</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._stack</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_choice</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._tracks</span><span class="w"> </span><span class="kn">import</span> <span class="n">auto_place</span><span class="p">,</span> <span class="n">parse_tracks</span><span class="p">,</span> <span class="n">size_tracks</span><span class="p">,</span> <span class="n">subdivide</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -568,9 +568,11 @@
 <span class="sd">    gap : length or (length, length), optional</span>
 <span class="sd">        Space between cells: one length, or ``(column gap, row gap)``. Defaults to 0.</span>
 <span class="sd">    align : {"start", "center", "end", "stretch"}, optional</span>
-<span class="sd">        Vertical placement in each cell, like CSS ``align-items``. Defaults to ``"stretch"``.</span>
+<span class="sd">        Vertical placement in each cell, like CSS ``align-items``; ``"top"`` and ``"bottom"`` say ``"start"``</span>
+<span class="sd">        and ``"end"``. Defaults to ``"stretch"``.</span>
 <span class="sd">    justify : {"start", "center", "end", "stretch"}, optional</span>
-<span class="sd">        Horizontal placement in each cell, like CSS ``justify-items``. Defaults to ``"stretch"``.</span>
+<span class="sd">        Horizontal placement in each cell, like CSS ``justify-items``; ``"left"`` and ``"right"`` say</span>
+<span class="sd">        ``"start"`` and ``"end"``. Defaults to ``"stretch"``.</span>
 <span class="sd">    sizing : {"visual", "geometry"}, optional</span>
 <span class="sd">        The box children take up: ``"visual"`` counts stroke, markers and shadows so neighbors</span>
 <span class="sd">        keep clear of them, ``"geometry"`` the bare :attr:`~svgwriter.Rect.bbox`. Defaults to ``"visual"``.</span>
@@ -602,8 +604,8 @@
         <span class="n">columns</span><span class="p">:</span> <span class="n">TracksLike</span><span class="p">,</span>
         <span class="n">rows</span><span class="p">:</span> <span class="n">TracksLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">gap</span><span class="p">:</span> <span class="n">LayoutLength</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">LayoutLength</span><span class="p">,</span> <span class="n">LayoutLength</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>
-        <span class="n">align</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"stretch"</span><span class="p">]</span> <span class="o">=</span> <span class="n">GRID_ALIGN</span><span class="p">,</span>
-        <span class="n">justify</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"stretch"</span><span class="p">]</span> <span class="o">=</span> <span class="n">GRID_ALIGN</span><span class="p">,</span>
+        <span class="n">align</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">,</span> <span class="s2">"middle"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"stretch"</span><span class="p">,</span> <span class="s2">"top"</span><span class="p">,</span> <span class="s2">"bottom"</span><span class="p">]</span> <span class="o">=</span> <span class="n">GRID_ALIGN</span><span class="p">,</span>
+        <span class="n">justify</span><span class="p">:</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">,</span> <span class="s2">"middle"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"stretch"</span><span class="p">,</span> <span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]</span> <span class="o">=</span> <span class="n">GRID_ALIGN</span><span class="p">,</span>
         <span class="n">sizing</span><span class="p">:</span> <span class="n">SizingMode</span> <span class="o">=</span> <span class="n">VISUAL</span><span class="p">,</span>
         <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -687,7 +689,7 @@
 
     <span class="nd">@align_items</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">align_items</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_align</span> <span class="o">=</span> <span class="n">check_choice</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">ALIGNMENTS</span><span class="p">,</span> <span class="s2">"align"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_align</span> <span class="o">=</span> <span class="n">side_choice</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">ALIGNMENTS</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">justify_items</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -704,7 +706,7 @@
 
     <span class="nd">@justify_items</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">justify_items</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_justify</span> <span class="o">=</span> <span class="n">check_choice</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">ALIGNMENTS</span><span class="p">,</span> <span class="s2">"justify"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_justify</span> <span class="o">=</span> <span class="n">side_choice</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">ALIGNMENTS</span><span class="p">,</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"justify"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Grid.span">
 <a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.Grid.span">[docs]</a>

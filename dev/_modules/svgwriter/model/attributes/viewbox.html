@@ -496,17 +496,29 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._enums</span><span class="w"> </span><span class="kn">import</span> <span class="n">Keyword</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_number</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._box_points</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoxPoints</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">SEPARATORS</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Align"</span><span class="p">,</span> <span class="s2">"MeetOrSlice"</span><span class="p">,</span> <span class="s2">"PreserveAspectRatio"</span><span class="p">,</span> <span class="s2">"ViewBox"</span><span class="p">]</span>
 
 
+<span class="k">class</span><span class="w"> </span><span class="nc">_ViewBoxFields</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The fields of :class:`ViewBox`."""</span>
+
+    <span class="n">min_x</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">min_y</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">width</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">height</span><span class="p">:</span> <span class="nb">float</span>
+
+
 <div class="viewcode-block" id="ViewBox">
 <a class="viewcode-back" href="../../../../reference/attributes.html#svgwriter.model.attributes.ViewBox">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">ViewBox</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">ViewBox</span><span class="p">(</span><span class="n">_ViewBoxFields</span><span class="p">,</span> <span class="n">BoxPoints</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""The ``viewBox`` rectangle in user units.</span>
 
-<span class="sd">    A named tuple, so it unpacks as ``min_x, min_y, width, height``.</span>
+<span class="sd">    A named tuple, so it unpacks as ``min_x, min_y, width, height``. It has the named points and edges of a</span>
+<span class="sd">    :class:`~svgwriter.BBox` (``center``, ``top_left``, ``right``, :meth:`point`), so a page is laid out with</span>
+<span class="sd">    the same words as an element's bounds.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -524,12 +536,12 @@
 <span class="sd">    &gt;&gt;&gt; from svgwriter.model.attributes import ViewBox</span>
 <span class="sd">    &gt;&gt;&gt; ViewBox(0, 0, 100, 50).svg_value()</span>
 <span class="sd">    '0 0 100 50'</span>
+<span class="sd">    &gt;&gt;&gt; page = ViewBox(0, 0, 100, 50)</span>
+<span class="sd">    &gt;&gt;&gt; page.center, page.bottom_right, page.right</span>
+<span class="sd">    (Point(x=50.0, y=25.0), Point(x=100.0, y=50.0), 100)</span>
 <span class="sd">    """</span>
 
-    <span class="n">min_x</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">min_y</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">width</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">height</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The box dashed, with its origin and numbers (``doc.add(view_box)``, notebook display)."""</span>
@@ -774,6 +786,10 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">svg_value</span><span class="p">()</span></div>
 
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._namespace</span><span class="w"> </span><span class="kn">import</span> <span class="n">public_dir</span> <span class="k">as</span> <span class="n">_public_dir</span>  <span class="c1"># noqa: E402</span>
+
+<span class="fm">__dir__</span> <span class="o">=</span> <span class="n">_public_dir</span><span class="p">(</span><span class="nb">globals</span><span class="p">())</span>
 </pre></div>
         </article>
       </div>

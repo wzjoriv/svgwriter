@@ -1140,9 +1140,11 @@ such as an open text file or <cite>io.StringIO</cite>.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.model.attributes.ViewBox">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ViewBox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">min_x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">min_y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/model/attributes/viewbox.html#ViewBox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.attributes.ViewBox" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.NamedTuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">NamedTuple</span></code></a></p>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">_ViewBoxFields</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">BoxPoints</span></code></p>
 <p>The <code class="docutils literal notranslate"><span class="pre">viewBox</span></code> rectangle in user units.</p>
-<p>A named tuple, so it unpacks as <code class="docutils literal notranslate"><span class="pre">min_x,</span> <span class="pre">min_y,</span> <span class="pre">width,</span> <span class="pre">height</span></code>.</p>
+<p>A named tuple, so it unpacks as <code class="docutils literal notranslate"><span class="pre">min_x,</span> <span class="pre">min_y,</span> <span class="pre">width,</span> <span class="pre">height</span></code>. It has the named points and edges of a
+<code class="xref py py-class docutils literal notranslate"><span class="pre">BBox</span></code> (<code class="docutils literal notranslate"><span class="pre">center</span></code>, <code class="docutils literal notranslate"><span class="pre">top_left</span></code>, <code class="docutils literal notranslate"><span class="pre">right</span></code>, <code class="xref py py-meth docutils literal notranslate"><span class="pre">point()</span></code>), so a page is laid out with
+the same words as an element’s bounds.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -1164,32 +1166,11 @@ such as an open text file or <cite>io.StringIO</cite>.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.attributes</span><span class="w"> </span><span class="kn">import</span> <span class="n">ViewBox</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ViewBox</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span><span class="o">.</span><span class="n">svg_value</span><span class="p">()</span>
 <span class="go">'0 0 100 50'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">page</span> <span class="o">=</span> <span class="n">ViewBox</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">page</span><span class="o">.</span><span class="n">center</span><span class="p">,</span> <span class="n">page</span><span class="o">.</span><span class="n">bottom_right</span><span class="p">,</span> <span class="n">page</span><span class="o">.</span><span class="n">right</span>
+<span class="go">(Point(x=50.0, y=25.0), Point(x=100.0, y=50.0), 100)</span>
 </pre></div>
 </div>
-<dl class="py attribute">
-<dt class="sig sig-object py" id="svgwriter.model.attributes.ViewBox.min_x">
-<span class="sig-name descname"><span class="pre">min_x</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.model.attributes.ViewBox.min_x" title="Link to this definition">¶</a></dt>
-<dd><p>Alias for field number 0</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="svgwriter.model.attributes.ViewBox.min_y">
-<span class="sig-name descname"><span class="pre">min_y</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.model.attributes.ViewBox.min_y" title="Link to this definition">¶</a></dt>
-<dd><p>Alias for field number 1</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="svgwriter.model.attributes.ViewBox.width">
-<span class="sig-name descname"><span class="pre">width</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.model.attributes.ViewBox.width" title="Link to this definition">¶</a></dt>
-<dd><p>Alias for field number 2</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="svgwriter.model.attributes.ViewBox.height">
-<span class="sig-name descname"><span class="pre">height</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.model.attributes.ViewBox.height" title="Link to this definition">¶</a></dt>
-<dd><p>Alias for field number 3</p>
-</dd></dl>
-
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.attributes.ViewBox.from_string">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_string</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.attributes.ViewBox" title="svgwriter.model.attributes.viewbox.ViewBox"><span class="pre">ViewBox</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/attributes/viewbox.html#ViewBox.from_string"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.attributes.ViewBox.from_string" title="Link to this definition">¶</a></dt>
@@ -2013,10 +1994,6 @@ default theme), so a layout built before it joins a document measures themed tex
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.attributes.ViewBox"><code class="docutils literal notranslate"><span class="pre">ViewBox</span></code></a><ul>
-<li><a class="reference internal" href="#svgwriter.model.attributes.ViewBox.min_x"><code class="docutils literal notranslate"><span class="pre">ViewBox.min_x</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.attributes.ViewBox.min_y"><code class="docutils literal notranslate"><span class="pre">ViewBox.min_y</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.attributes.ViewBox.width"><code class="docutils literal notranslate"><span class="pre">ViewBox.width</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.model.attributes.ViewBox.height"><code class="docutils literal notranslate"><span class="pre">ViewBox.height</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.attributes.ViewBox.from_string"><code class="docutils literal notranslate"><span class="pre">ViewBox.from_string()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.attributes.ViewBox.aspect_ratio"><code class="docutils literal notranslate"><span class="pre">ViewBox.aspect_ratio</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.attributes.ViewBox.svg_value"><code class="docutils literal notranslate"><span class="pre">ViewBox.svg_value()</span></code></a></li>

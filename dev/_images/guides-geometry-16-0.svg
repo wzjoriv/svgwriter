@@ -1,54 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="99.9305" viewBox="-10 20.0034 120 59.9583" version="1.1">
-  <g>
-    <circle cx="0" cy="50" r="2" fill="#e820d2"/>
-    <circle cx="2.0408" cy="54.0534" r="2" fill="#ae3d95"/>
-    <circle cx="4.0816" cy="57.9385" r="2" fill="#9a6999"/>
-    <circle cx="6.1224" cy="61.4941" r="2" fill="#4d58a9"/>
-    <circle cx="8.1633" cy="64.5727" r="2" fill="#2d8bf0"/>
-    <circle cx="10.2041" cy="67.0464" r="2" fill="#62bd08"/>
-    <circle cx="12.2449" cy="68.8127" r="2" fill="#081230"/>
-    <circle cx="14.2857" cy="69.7981" r="2" fill="#ca754f"/>
-    <circle cx="16.3265" cy="69.9617" r="2" fill="#e42a07"/>
-    <circle cx="18.3673" cy="69.2969" r="2" fill="#189b0c"/>
-    <circle cx="20.4082" cy="67.8312" r="2" fill="#e2a9e6"/>
-    <circle cx="22.449" cy="65.6254" r="2" fill="#2a2d66"/>
-    <circle cx="24.4898" cy="62.771" r="2" fill="#6b2153"/>
-    <circle cx="26.5306" cy="59.3866" r="2" fill="#4a89a2"/>
-    <circle cx="28.5714" cy="55.6126" r="2" fill="#72e65c"/>
-    <circle cx="30.6122" cy="51.6056" r="2" fill="#a579bc"/>
-    <circle cx="32.6531" cy="47.532" r="2" fill="#8b7c66"/>
-    <circle cx="34.6939" cy="43.5609" r="2" fill="#205278"/>
-    <circle cx="36.7347" cy="39.857" r="2" fill="#45fd0b"/>
-    <circle cx="38.7755" cy="36.574" r="2" fill="#fa9da2"/>
-    <circle cx="40.8163" cy="33.8484" r="2" fill="#533398"/>
-    <circle cx="42.8571" cy="31.7931" r="2" fill="#86746c"/>
-    <circle cx="44.898" cy="30.4934" r="2" fill="#236bbc"/>
-    <circle cx="46.9388" cy="30.0034" r="2" fill="#8a7472"/>
-    <circle cx="48.9796" cy="30.3434" r="2" fill="#8c6ff6"/>
-    <circle cx="51.0204" cy="31.4992" r="2" fill="#5ce4fe"/>
-    <circle cx="53.0612" cy="33.4228" r="2" fill="#4a9426"/>
-    <circle cx="55.102" cy="36.0346" r="2" fill="#7051b6"/>
-    <circle cx="57.1429" cy="39.2259" r="2" fill="#bbf669"/>
-    <circle cx="59.1837" cy="42.8644" r="2" fill="#696d40"/>
-    <circle cx="61.2245" cy="46.7991" r="2" fill="#d81bc4"/>
-    <circle cx="63.2653" cy="50.8666" r="2" fill="#cbedce"/>
-    <circle cx="65.3061" cy="54.8982" r="2" fill="#7ee1b4"/>
-    <circle cx="67.3469" cy="58.7265" r="2" fill="#1d5a7d"/>
-    <circle cx="69.3878" cy="62.1925" r="2" fill="#8464b2"/>
-    <circle cx="71.4286" cy="65.1526" r="2" fill="#53c51e"/>
-    <circle cx="73.4694" cy="67.4837" r="2" fill="#8d112d"/>
-    <circle cx="75.5102" cy="69.0891" r="2" fill="#b575b7"/>
-    <circle cx="77.551" cy="69.9023" r="2" fill="#3496a3"/>
-    <circle cx="79.5918" cy="69.8894" r="2" fill="#fc5130"/>
-    <circle cx="81.6327" cy="69.051" r="2" fill="#2669c8"/>
-    <circle cx="83.6735" cy="67.4219" r="2" fill="#1f745f"/>
-    <circle cx="85.7143" cy="65.0697" r="2" fill="#fe2001"/>
-    <circle cx="87.7551" cy="62.0921" r="2" fill="#8af28b"/>
-    <circle cx="89.7959" cy="58.6125" r="2" fill="#fa2362"/>
-    <circle cx="91.8367" cy="54.7755" r="2" fill="#7e0dd6"/>
-    <circle cx="93.8776" cy="50.7403" r="2" fill="#216ffc"/>
-    <circle cx="95.9184" cy="46.6743" r="2" fill="#a7ada1"/>
-    <circle cx="97.9592" cy="42.7464" r="2" fill="#2f3bc2"/>
-    <circle cx="100" cy="39.1196" r="2" fill="#bc14b1"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" version="1.1">
+  <circle cx="80" cy="80" r="60" fill="white" stroke="black" stroke-width="3"/>
+  <line x1="80" y1="29" x2="80" y2="20" stroke="black" stroke-width="2"/>
+  <line x1="105.5" y1="35.8327" x2="110" y2="28.0385" stroke="black" stroke-width="2"/>
+  <line x1="124.1673" y1="54.5" x2="131.9615" y2="50" stroke="black" stroke-width="2"/>
+  <line x1="131" y1="80" x2="140" y2="80" stroke="black" stroke-width="2"/>
+  <line x1="124.1673" y1="105.5" x2="131.9615" y2="110" stroke="black" stroke-width="2"/>
+  <line x1="105.5" y1="124.1673" x2="110" y2="131.9615" stroke="black" stroke-width="2"/>
+  <line x1="80" y1="131" x2="80" y2="140" stroke="black" stroke-width="2"/>
+  <line x1="54.5" y1="124.1673" x2="50" y2="131.9615" stroke="black" stroke-width="2"/>
+  <line x1="35.8327" y1="105.5" x2="28.0385" y2="110" stroke="black" stroke-width="2"/>
+  <line x1="29" y1="80" x2="20" y2="80" stroke="black" stroke-width="2"/>
+  <line x1="35.8327" y1="54.5" x2="28.0385" y2="50" stroke="black" stroke-width="2"/>
+  <line x1="54.5" y1="35.8327" x2="50" y2="28.0385" stroke="black" stroke-width="2"/>
+  <line x1="80" y1="80" x2="100" y2="45.359" stroke="tomato" stroke-width="4" stroke-linecap="round"/>
 </svg>

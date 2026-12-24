@@ -496,8 +496,9 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_PRECISION</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">format_number</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span><span class="p">,</span> <span class="n">box_picture</span><span class="p">,</span> <span class="n">path_picture</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._box_points</span><span class="w"> </span><span class="kn">import</span> <span class="n">BoxPoints</span><span class="p">,</span> <span class="n">point_name</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span><span class="p">,</span> <span class="n">Point</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">BOX_POINTS</span><span class="p">,</span> <span class="n">IMPLIED</span><span class="p">,</span> <span class="n">point_name</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">IMPLIED</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathGeometry</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.commands</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">PathCommand</span><span class="p">,</span>
@@ -505,8 +506,9 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.parser</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_path</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">PointLike</span><span class="p">,</span> <span class="n">TransformLike</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathOperand</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..units.angles</span><span class="w"> </span><span class="kn">import</span> <span class="n">Angle</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"BBox"</span><span class="p">,</span> <span class="s2">"PathData"</span><span class="p">,</span> <span class="s2">"point_name"</span><span class="p">]</span>
 
@@ -519,9 +521,18 @@
     <span class="k">return</span> <span class="n">text</span>
 
 
+<span class="k">class</span><span class="w"> </span><span class="nc">_BBoxFields</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""The fields of :class:`BBox`."""</span>
+
+    <span class="n">x</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">y</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">width</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="n">height</span><span class="p">:</span> <span class="nb">float</span>
+
+
 <div class="viewcode-block" id="BBox">
 <a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.pathdata.BBox">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">BBox</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">BBox</span><span class="p">(</span><span class="n">_BBoxFields</span><span class="p">,</span> <span class="n">BoxPoints</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Axis-aligned bounding box.</span>
 
 <span class="sd">    A named tuple, so it unpacks as ``x, y, width, height``.</span>
@@ -545,10 +556,7 @@
 <span class="sd">    (3, 4)</span>
 <span class="sd">    """</span>
 
-    <span class="n">x</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">y</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">width</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">height</span><span class="p">:</span> <span class="nb">float</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">()</span>
 
 <div class="viewcode-block" id="BBox.from_points">
 <a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.pathdata.BBox.from_points">[docs]</a>
@@ -577,138 +585,6 @@
             <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span>
         <span class="n">xs</span><span class="p">,</span> <span class="n">ys</span> <span class="o">=</span> <span class="nb">zip</span><span class="p">(</span><span class="o">*</span><span class="n">pairs</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">xs</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">ys</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">xs</span><span class="p">)</span> <span class="o">-</span> <span class="nb">min</span><span class="p">(</span><span class="n">xs</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">ys</span><span class="p">)</span> <span class="o">-</span> <span class="nb">min</span><span class="p">(</span><span class="n">ys</span><span class="p">))</span></div>
-
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">center</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The center of the box.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; from svgwriter.model.pathdata import BBox</span>
-<span class="sd">        &gt;&gt;&gt; BBox(0, 0, 4, 2).center</span>
-<span class="sd">        Point(x=2.0, y=1.0)</span>
-<span class="sd">        """</span>
-        <span class="k">return</span> <span class="n">Point</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span> <span class="o">/</span> <span class="mf">2.0</span><span class="p">)</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">left</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Smallest x."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">right</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Largest x."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">top</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Smallest y (SVG's y axis points down)."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">bottom</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Largest y."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">top_left</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Corner at ``(left, top)``."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">point</span><span class="p">(</span><span class="s2">"top_left"</span><span class="p">)</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">top_center</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Middle of the top edge."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">point</span><span class="p">(</span><span class="s2">"top_center"</span><span class="p">)</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">top_right</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Corner at ``(right, top)``."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">point</span><span class="p">(</span><span class="s2">"top_right"</span><span class="p">)</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">center_left</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Middle of the left edge."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">point</span><span class="p">(</span><span class="s2">"center_left"</span><span class="p">)</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">center_right</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Middle of the right edge."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">point</span><span class="p">(</span><span class="s2">"center_right"</span><span class="p">)</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">bottom_left</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Corner at ``(left, bottom)``."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">point</span><span class="p">(</span><span class="s2">"bottom_left"</span><span class="p">)</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">bottom_center</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Middle of the bottom edge."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">point</span><span class="p">(</span><span class="s2">"bottom_center"</span><span class="p">)</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">bottom_right</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Corner at ``(right, bottom)``."""</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">point</span><span class="p">(</span><span class="s2">"bottom_right"</span><span class="p">)</span>
-
-<div class="viewcode-block" id="BBox.point_names">
-<a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.pathdata.BBox.point_names">[docs]</a>
-    <span class="nd">@staticmethod</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">point_names</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""The names :meth:`point` accepts.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        tuple of str</span>
-<span class="sd">            Center, corners, edge middles and edge names.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; from svgwriter.model.pathdata import BBox</span>
-<span class="sd">        &gt;&gt;&gt; BBox.point_names()[:3]</span>
-<span class="sd">        ('center', 'top_left', 'top_center')</span>
-<span class="sd">        """</span>
-        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">BOX_POINTS</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="BBox.point">
-<a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.pathdata.BBox.point">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">point</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""A named point of the box.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        name : str</span>
-<span class="sd">            ``"center"``, a corner (``"top_left"``, ``"top_right"``,</span>
-<span class="sd">            ``"bottom_left"``, ``"bottom_right"``), an edge middle</span>
-<span class="sd">            (``"top_center"``, ``"center_left"``, ...), or an edge name</span>
-<span class="sd">            (``"top"``, ``"left"``, ...) meaning that edge's middle. ``centre`` and ``middle``</span>
-<span class="sd">            are read as ``center``.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        Point</span>
-<span class="sd">            The point in the box's coordinates.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        ValueError</span>
-<span class="sd">            If the name is unknown.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; from svgwriter.model.pathdata import BBox</span>
-<span class="sd">        &gt;&gt;&gt; box = BBox(0, 0, 4, 2)</span>
-<span class="sd">        &gt;&gt;&gt; box.point("top_right"), box.point("bottom"), box.bottom_left</span>
-<span class="sd">        (Point(x=4.0, y=0.0), Point(x=2.0, y=2.0), Point(x=0.0, y=2.0))</span>
-<span class="sd">        &gt;&gt;&gt; box.point("centre")</span>
-<span class="sd">        Point(x=2.0, y=1.0)</span>
-<span class="sd">        """</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="n">fx</span><span class="p">,</span> <span class="n">fy</span> <span class="o">=</span> <span class="n">BOX_POINTS</span><span class="p">[</span><span class="n">point_name</span><span class="p">(</span><span class="n">name</span><span class="p">)]</span>
-        <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown box point </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">; choose one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">BOX_POINTS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
-        <span class="k">return</span> <span class="n">Point</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">fx</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">fy</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">)</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
@@ -863,6 +739,58 @@
 <span class="sd">        """</span>
         <span class="n">points</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">extremes</span><span class="p">())</span>
         <span class="k">return</span> <span class="n">BBox</span><span class="o">.</span><span class="n">from_points</span><span class="p">(</span><span class="n">points</span><span class="p">)</span> <span class="k">if</span> <span class="n">points</span> <span class="k">else</span> <span class="kc">None</span></div>
+
+
+<div class="viewcode-block" id="PathData.at_angle">
+<a class="viewcode-back" href="../../../../reference/geometry.html#svgwriter.model.pathdata.PathData.at_angle">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">at_angle</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">degrees</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Angle</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">about</span><span class="p">:</span> <span class="n">PointLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The point of the outline at an angle from its center: where a ray from there leaves it.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        degrees : float, Angle or str</span>
+<span class="sd">            The ray's direction (numbers are degrees): 0 points along +x, 90 along +y (down the page), as</span>
+<span class="sd">            :meth:`~svgwriter.model.elements.Transformable.rotate` turns.</span>
+<span class="sd">        about : (float, float), optional</span>
+<span class="sd">            Where the ray starts. Defaults to None, the center of :attr:`bbox`.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Point</span>
+<span class="sd">            The farthest point of the outline along the ray, so a ray that crosses a wavy or hollow outline</span>
+<span class="sd">            several times gives the last crossing.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the ray misses the outline (an open path, or `about` outside it facing away).</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        svgwriter.model.elements.PathOperand.at_angle : The same on a drawn shape, exact for circles and</span>
+<span class="sd">            ellipses.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from svgwriter.model.pathdata import PathData</span>
+<span class="sd">        &gt;&gt;&gt; square = PathData("M0 0 H10 V10 H0 Z")</span>
+<span class="sd">        &gt;&gt;&gt; square.at_angle(0), square.at_angle(45), square.at_angle(-90)</span>
+<span class="sd">        (Point(x=10.0, y=5.0), Point(x=10.0, y=10.0), Point(x=5.0, y=0.0))</span>
+<span class="sd">        &gt;&gt;&gt; square.at_angle(180, about=(2, 2))</span>
+<span class="sd">        Point(x=0.0, y=2.0)</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..units.angles</span><span class="w"> </span><span class="kn">import</span> <span class="n">Angle</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._rays</span><span class="w"> </span><span class="kn">import</span> <span class="n">farthest_hit</span><span class="p">,</span> <span class="n">ray_direction</span>
+
+        <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span>
+        <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"empty path data has no outline to reach"</span><span class="p">)</span>
+        <span class="n">origin</span> <span class="o">=</span> <span class="n">box</span><span class="o">.</span><span class="n">center</span> <span class="k">if</span> <span class="n">about</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">Point</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">about</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">about</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+        <span class="n">turn</span> <span class="o">=</span> <span class="n">Angle</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">degrees</span><span class="p">)</span><span class="o">.</span><span class="n">degrees</span>
+        <span class="n">hit</span> <span class="o">=</span> <span class="n">farthest_hit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">origin</span><span class="p">,</span> <span class="n">ray_direction</span><span class="p">(</span><span class="n">turn</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">hit</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a ray at </span><span class="si">{</span><span class="n">turn</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2"> degrees from (</span><span class="si">{</span><span class="n">origin</span><span class="o">.</span><span class="n">x</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">origin</span><span class="o">.</span><span class="n">y</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">) misses the outline"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">hit</span></div>
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>

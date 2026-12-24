@@ -583,7 +583,7 @@ widest line, and the document sizes itself around the card.</p>
 <td><p>space inside the edges, as in CSS</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">align</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">&quot;start&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;end&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;stretch&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;baseline&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">HStack</span></code> only)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;start&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;end&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;stretch&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;baseline&quot;</span></code> (<code class="docutils literal notranslate"><span class="pre">HStack</span></code> only), or the sides across the axis</p></td>
 <td><p>placement across the axis (CSS <code class="docutils literal notranslate"><span class="pre">align-items</span></code>)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">justify</span></code></p></td>
@@ -631,6 +631,26 @@ pushes its last buttons to the right edge. Spacers share the space by their <cod
 <code class="docutils literal notranslate"><span class="pre">bar.padding</span> <span class="pre">=</span> <span class="pre">8</span></code>. The placement keywords are read back as <code class="docutils literal notranslate"><span class="pre">align_items</span></code> and <code class="docutils literal notranslate"><span class="pre">justify_content</span></code>, because
 <code class="docutils literal notranslate"><span class="pre">align()</span></code> is already every element’s method for lining it up with another: write <code class="docutils literal notranslate"><span class="pre">bar.align_items</span> <span class="pre">=</span> <span class="pre">&quot;end&quot;</span></code>,
 not <code class="docutils literal notranslate"><span class="pre">bar.align</span> <span class="pre">=</span> <span class="pre">&quot;end&quot;</span></code>.</p>
+<p>The sides of an axis say the same as <code class="docutils literal notranslate"><span class="pre">&quot;start&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;end&quot;</span></code>: <code class="docutils literal notranslate"><span class="pre">&quot;left&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;right&quot;</span></code> across a <code class="docutils literal notranslate"><span class="pre">VStack</span></code> (and
+along an <code class="docutils literal notranslate"><span class="pre">HStack</span></code>, in <code class="docutils literal notranslate"><span class="pre">justify</span></code>), <code class="docutils literal notranslate"><span class="pre">&quot;top&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;bottom&quot;</span></code> across an <code class="docutils literal notranslate"><span class="pre">HStack</span></code>. They are stored as <code class="docutils literal notranslate"><span class="pre">&quot;start&quot;</span></code> and
+<code class="docutils literal notranslate"><span class="pre">&quot;end&quot;</span></code>, and <code class="docutils literal notranslate"><span class="pre">&quot;middle&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;centre&quot;</span></code> as <code class="docutils literal notranslate"><span class="pre">&quot;center&quot;</span></code>; a side of the wrong axis (<code class="docutils literal notranslate"><span class="pre">VStack(align=&quot;top&quot;)</span></code>)
+raises an error naming the choices. The same words
+work in <code class="docutils literal notranslate"><span class="pre">Grid(align=,</span> <span class="pre">justify=)</span></code>, <code class="docutils literal notranslate"><span class="pre">TextBlock(align=)</span></code> and the placers (<code class="docutils literal notranslate"><span class="pre">below(card,</span> <span class="pre">align=&quot;right&quot;)</span></code>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">column</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Total"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"1 280"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">22</span><span class="p">),</span>
+                    <span class="n">padding</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"right"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"box"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">column</span><span class="o">.</span><span class="n">align_items</span><span class="p">)</span>          <span class="c1"># end</span>
+<span class="n">column</span><span class="o">.</span><span class="n">align_items</span> <span class="o">=</span> <span class="s2">"left"</span>
+<span class="n">column</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>end
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-layout-2-0.svg" />
+</figure>
 </section>
 <section id="grids">
 <h2>Grids<a class="headerlink" href="#grids" title="Link to this heading">¶</a></h2>
@@ -659,7 +679,7 @@ makes a keypad’s keys equal.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-3-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">gap</span></code> is one length or <code class="docutils literal notranslate"><span class="pre">(column</span> <span class="pre">gap,</span> <span class="pre">row</span> <span class="pre">gap)</span></code>. In a cell, <code class="docutils literal notranslate"><span class="pre">justify</span></code> places a child horizontally and <code class="docutils literal notranslate"><span class="pre">align</span></code>
 vertically (CSS <code class="docutils literal notranslate"><span class="pre">justify-items</span></code> and <code class="docutils literal notranslate"><span class="pre">align-items</span></code>, read back as <code class="docutils literal notranslate"><span class="pre">justify_items</span></code> and <code class="docutils literal notranslate"><span class="pre">align_items</span></code>); both
@@ -686,7 +706,7 @@ may be fractions of a cell, for layouts in key units: a <code class="docutils li
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-4-0.svg" />
 </figure>
 </section>
 <section id="the-box-fill-stroke-radius-and-shadow">
@@ -738,7 +758,7 @@ parameters.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-5-0.svg" />
 </figure>
 <p>An <code class="docutils literal notranslate"><span class="pre">Overlay</span></code> with one child is the plain box around it: the rect fits the child plus <code class="docutils literal notranslate"><span class="pre">padding</span></code> and fits
 again whenever the child changes. The shadow tokens are the theme’s <code class="docutils literal notranslate"><span class="pre">card</span></code>, <code class="docutils literal notranslate"><span class="pre">raised</span></code> and <code class="docutils literal notranslate"><span class="pre">overlay</span></code>
@@ -760,7 +780,7 @@ with the layout.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-6-0.svg" />
 </figure>
 <p>Other keywords of a layout (<code class="docutils literal notranslate"><span class="pre">id=</span></code>, <code class="docutils literal notranslate"><span class="pre">opacity=</span></code>, <code class="docutils literal notranslate"><span class="pre">transform=</span></code>, …) go to its <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code>, never to the box.</p>
 <section id="corners-and-sides-of-their-own">
@@ -784,7 +804,7 @@ with the layout.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-7-0.svg" />
 </figure>
 <p>With four different radii the box is a <code class="docutils literal notranslate"><span class="pre">Path</span></code> rather than a <code class="docutils literal notranslate"><span class="pre">Rect</span></code> (one radius, or four equal ones, keep
 the rect). Widths that differ between sides draw a second part, <code class="docutils literal notranslate"><span class="pre">layout.parts.border</span></code>: a path filled with
@@ -816,7 +836,7 @@ exactly. While the parent fits its content there is nothing to refer to, and the
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-8-0.svg" />
 </figure>
 <p>Children that need more room than a fixed size (or a <code class="docutils literal notranslate"><span class="pre">max_width</span></code>/<code class="docutils literal notranslate"><span class="pre">max_height</span></code>) still draw, past the
 layout’s edge, and when the document is written the layout warns once with
@@ -845,7 +865,7 @@ the text inherits them.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-9-0.svg" />
 </figure>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -942,7 +962,7 @@ with a gap that clears the ribbon, and a <code class="docutils literal notransla
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-10-0.svg" />
 </figure>
 </section>
 <section id="cascades">
@@ -965,7 +985,7 @@ keeps it, so the pile stays put and saves as it is).</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-10-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-11-0.svg" />
 </figure>
 </section>
 <section id="callouts">
@@ -986,7 +1006,7 @@ the padding or the tail changes.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-12-0.svg" />
 </figure>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -1032,7 +1052,7 @@ the shapes.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-13-0.svg" />
 </figure>
 <p>An outline is a function <code class="docutils literal notranslate"><span class="pre">outline(box,</span> <span class="pre">tail,</span> <span class="pre">radius)</span></code> (or <code class="docutils literal notranslate"><span class="pre">outline(box,</span> <span class="pre">tail)</span></code>) that returns a path, an
 element with an outline, or path data for the padded content <code class="docutils literal notranslate"><span class="pre">box</span></code> (a <code class="docutils literal notranslate"><span class="pre">BBox</span></code>) and the tip’s <code class="docutils literal notranslate"><span class="pre">tail</span></code> point.
@@ -1054,7 +1074,7 @@ Pass one as <code class="docutils literal notranslate"><span class="pre">shape=<
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-13-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-14-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">svg.callouts.list()</span></code> lists the outlines, <code class="docutils literal notranslate"><span class="pre">svg.registry.callout.unregister(&quot;sticker&quot;)</span></code> removes one, and packages
 add outlines through the <code class="docutils literal notranslate"><span class="pre">svgwriter.callout</span></code> entry-point group (see <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a>).</p>
@@ -1081,7 +1101,7 @@ callout.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-14-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-15-0.svg" />
 </figure>
 <p>A saved file links the callout to its target’s id (assigning a target gives it one when it has none), so
 the reopened callout points at the same element and follows it. A clone follows the same target, or the
@@ -1109,7 +1129,7 @@ a new child) all show on the next read.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-16-0.svg" />
 </figure>
 <p>Stacks nest freely: a grid in a card, a row of buttons in a panel. Arranging the outermost group arranges
 everything inside it, each group once.</p>
@@ -1131,7 +1151,7 @@ places the children at once, for code that reads a child’s <code class="docuti
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-16-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-17-0.svg" />
 </figure>
 <p>A clone of a layout is a live layout too: changing its gap re-lays out the copy only.</p>
 </section>
@@ -1157,7 +1177,7 @@ by the bare geometry instead, letting effects overlap neighbors.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-17-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-18-0.svg" />
 </figure>
 <section id="effects-and-layout-size">
 <h3>Effects and layout size<a class="headerlink" href="#effects-and-layout-size" title="Link to this heading">¶</a></h3>
@@ -1200,7 +1220,7 @@ the padding instead of pushing it out. Use it on the key itself to keep the glow
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-18-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-19-0.svg" />
 </figure>
 </section>
 </section>
@@ -1222,7 +1242,7 @@ with <code class="docutils literal notranslate"><span class="pre">align=&quot;ba
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-19-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-20-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">&quot;baseline&quot;</span></code> is for rows only: on a <code class="docutils literal notranslate"><span class="pre">VStack</span></code> it raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> saying to use an <code class="docutils literal notranslate"><span class="pre">HStack</span></code>. A child
 without text counts its bottom edge as its baseline. Fonts and how text is measured are in <a class="reference internal" href="fonts.html"><span class="doc">Make a font</span></a>.</p>
@@ -1245,7 +1265,7 @@ and path tools (<a class="reference internal" href="units.html"><span class="doc
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-20-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-21-0.svg" />
 </figure>
 </section>
 <section id="layout-order-and-drawing-order">
@@ -1268,7 +1288,7 @@ leaves the drawing order alone. It works for stacks and grids.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-21-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-22-0.svg" />
 </figure>
 </section>
 <section id="figures-graphs-pictures-and-documents">
@@ -1290,7 +1310,7 @@ objects with <code class="docutils literal notranslate"><span class="pre">_repr_
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-22-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-23-0.svg" />
 </figure>
 <p>A nested <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> is placed by its <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> (SVG 1.1 gives it no transform) and measured by its
 viewport. When pixels are wanted instead, <code class="docutils literal notranslate"><span class="pre">doc.to_image(scale=2)</span></code> is a picture of the page, sized to
@@ -1308,7 +1328,7 @@ up). The box is a <code class="docutils literal notranslate"><span class="pre">B
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-layout-23-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-23-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-24-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-24-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>Fitted into the dashed box, it shrinks to the box’s width and sits centered in it:</p>
@@ -1321,7 +1341,7 @@ up). The box is a <code class="docutils literal notranslate"><span class="pre">B
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-layout-24-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-24-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-layout-25-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-25-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -1345,7 +1365,7 @@ nothing of it is saved unless you add it to the document yourself.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-25-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-26-0.svg" />
 </figure>
 <p>The overlay is a snapshot: take a new one after changing the layout. For the outlines of plain shapes,
 <code class="docutils literal notranslate"><span class="pre">doc.wireframe(bounds=True)</span></code> draws every shape’s box (<a class="reference internal" href="show.html#seeing-the-geometry"><span class="std std-ref">See your drawing</span></a>).</p>
@@ -1380,7 +1400,7 @@ with <code class="docutils literal notranslate"><span class="pre">svg.Layout</sp
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-layout-26-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-layout-27-0.svg" />
 </figure>
 </section>
 <section id="output-and-export">

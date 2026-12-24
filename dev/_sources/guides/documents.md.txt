@@ -225,6 +225,23 @@ to lay things out against.
 print(sketch.root.bbox)            # BBox(x=70.0, y=70.0, width=60.0, height=60.0): no stroke
 ```
 
+## Background
+
+`Document(background=True)` paints the whole page in the theme's `background` role, so it changes with the
+theme and its dark side. Another role name (`"surface"`), a color or a gradient works too. `doc.background` is
+that rect: it is drawn first, always covers `doc.view_box` (it follows `width`, `height`, `view_box` and
+`fit_to_content()`), and is page furniture rather than content, so `doc[0]`, `len(doc)` and `content_bbox()`
+leave it out. Style it like any rect, assign a new value to restyle it, or `None` to remove it; it is saved
+with a `data-svgwriter-background` attribute, so a reopened file has it again:
+
+```python
+card = svg.Document(240, 120, theme="dracula", background=True)
+card.background.rx = 12
+card.width = 300                   # the background grows with the page
+card.text("Night mode", font_size=20).as_role("title").place(card.view_box.center, at="center")
+card
+```
+
 ## Documents inside documents
 
 A document has one outermost `<svg>`, its root. SVG allows further `<svg>` elements inside as their

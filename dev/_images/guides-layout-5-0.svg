@@ -1,37 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="91.8776" viewBox="-8.6425 -8.4545 148.8593 68.3842" version="1.1" font-family="sans-serif">
-  <style type="text/css">.s55fef8_filtered-1{filter:url(#s55fef8_filter1)}</style>
-  <style id="s55fef8_svgwriter-theme" type="text/css">.s55fef8_role-surface { fill:#f4f6f8;stroke:none }
-.s55fef8_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
-  <defs>
-    <linearGradient id="s55fef8_linearGradient1" x1="0.0904" y1="0.7868" x2="0.9096" y2="0.2132">
-      <stop offset="0" stop-opacity="0.45" stop-color="#f4f6f8"/>
-      <stop offset="0.1" stop-opacity="0.384" stop-color="#f4f6f8"/>
-      <stop offset="0.2" stop-opacity="0.318" stop-color="#f4f6f8"/>
-      <stop offset="0.3" stop-opacity="0.252" stop-color="#f4f6f8"/>
-      <stop offset="0.4" stop-opacity="0.186" stop-color="#f4f6f8"/>
-      <stop offset="0.5" stop-opacity="0.12" stop-color="#f4f6f8">
-        <animate attributeName="offset" values="0.1;0.9;0.1" dur="5s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="0.6" stop-opacity="0.186" stop-color="#f4f6f8"/>
-      <stop offset="0.7" stop-opacity="0.252" stop-color="#f4f6f8"/>
-      <stop offset="0.8" stop-opacity="0.318" stop-color="#f4f6f8"/>
-      <stop offset="0.9" stop-opacity="0.384" stop-color="#f4f6f8"/>
-      <stop offset="1" stop-opacity="0.45" stop-color="#f4f6f8"/>
-    </linearGradient>
-    <filter id="s55fef8_filter1" x="-0.9" y="-0.9" width="2.8" height="2.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur id="s55fef8_feGaussianBlur1" in="SourceAlpha" stdDeviation="0.312" result="feGaussianBlur1-out"/>
-      <feOffset id="s55fef8_feOffset1" in="feGaussianBlur1-out" dx="0" dy="0.188" result="feOffset1-out"/>
-      <feFlood id="s55fef8_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s55fef8_role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="s55fef8_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
-      <feMerge>
-        <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="238.0183" height="103.75" viewBox="0 0 238.0183 103.75" version="1.1" font-family="sans-serif">
+  <style id="se146df_svgwriter-theme" type="text/css">.se146df_role-overlay { fill:#ffffff;stroke:#d7d8da;stroke-width:1px }
+.se146df_role-shape { fill:#0f766e;stroke:none }
+.se146df_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <defs/>
   <g>
-    <rect x="0" y="0" width="132.2168" height="51.9297" rx="8" class="s55fef8_role-surface s55fef8_filtered-1" style="stroke:#fafbfc;stroke-dasharray:4 2;fill:url(#s55fef8_linearGradient1);stroke-opacity:0.7;stroke-width:0.037" fill="url(#s55fef8_linearGradient1) #f4f6f8" stroke="#fafbfc" stroke-dasharray="4 2" stroke-opacity="0.7" stroke-width="0.037"/>
-    <text font-size="14" transform="translate(12 24.6738)">Draft</text>
-    <text font-size="11" transform="translate(12 37.5986)">grows, the box follows</text>
+    <g transform="translate(20.5 20.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:12,&quot;fill&quot;:&quot;white&quot;,&quot;stroke&quot;:&quot;#d4d4d8&quot;,&quot;stroke_width&quot;:1,&quot;corner_radius&quot;:10,&quot;gap&quot;:4}" svgwriter:hash="d435744eca8fa71e">
+      <rect x="0" y="0" width="58.248" height="55.9297" rx="10" fill="white" stroke="#d4d4d8" stroke-width="1"/>
+      <text font-size="14" transform="translate(12 24.6738)">Inbox</text>
+      <text font-size="11" transform="translate(12 41.5986)">3 new</text>
+    </g>
+    <g transform="translate(99.748 20.5)">
+      <rect x="0" y="0" width="59.1406" height="61.75" class="se146df_role-overlay" fill="#ffffff" stroke="#d7d8da" stroke-width="1px"/>
+      <text transform="translate(10 24.4844)">Open</text>
+      <text transform="translate(10 48.3594)">Save</text>
+    </g>
+    <g transform="translate(179.3887 20)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:6,&quot;fill&quot;:&quot;white&quot;,&quot;corner_radius&quot;:4}" svgwriter:hash="b015a90c8e7ba7f3">
+      <rect x="0" y="0" width="38.6296" height="37.3262" rx="4" fill="white"/>
+      <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" class="se146df_role-shape" transform="translate(19.3148 20)" fill="#0f766e" stroke="none"/>
+    </g>
   </g>
 </svg>

@@ -1,7 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="92.0036" viewBox="-8.5 -8.5 97.041 44.6406" version="1.1" font-family="sans-serif">
-  <style id="sa2f951_svgwriter-theme" type="text/css">.sa2f951_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
-  <g>
-    <rect x="0" y="0" width="80.041" height="27.6406" class="sa2f951_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-    <text font-size="14" transform="translate(12 18.6738)">Continue</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="380" height="240" viewBox="0 0 380 240" version="1.1" font-family="sans-serif">
+  <style id="sc638fb_svgwriter-theme" type="text/css">.sc638fb_role-surface { fill:#f4f6f8;stroke:none }
+.sc638fb_role-shape { fill:#0f766e;stroke:none }</style>
+  <polygon id="sc638fb_polygon1" points="290,30 340,95 290,160 240,95" fill="#c4b5fd" stroke="#4c1d95"/>
+  <polygon id="sc638fb_polygon2" points="90,139 100.5801,160.4377 124.238,163.8754 107.119,180.5623 111.1603,204.1246 90,193 68.8397,204.1246 72.881,180.5623 55.762,163.8754 79.4199,160.4377" style="fill:#fde68a;stroke:#92400e" class="sc638fb_role-shape" transform="rotate(12 90 171.5623)" fill="#fde68a" stroke="#92400e"/>
+  <text id="sc638fb_text1" x="300" y="215" font-size="22" font-weight="bold" transform="rotate(-10 326.3882 207.4321)">NEW</text>
+  <g transform="translate(40 30)">
+    <path d="M0 8 A8 8 0 0 1 8 0 L112 0 A8 8 0 0 1 120 8 L120 43.52 L203.241 54.8569 L120 65.6 L120 65.6 A8 8 0 0 1 112 73.6 L8 73.6 A8 8 0 0 1 0 65.6 Z" class="sc638fb_role-surface" style="stroke:#475569" fill="#f4f6f8" stroke="#475569"/>
+    <g transform="translate(8 8)">
+      <text><tspan x="0" y="15.1469">A diamond:</tspan><tspan x="0" y="34.3469">the tail meets</tspan><tspan x="0" y="53.5469">its edge</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(160.2599 132.5931)">
+    <path d="M0 8 A8 8 0 0 1 8 0 L48.9062 0 A8 8 0 0 1 56.9062 8 L56.9062 27.2 A8 8 0 0 1 48.9062 35.2 L8 35.2 A8 8 0 0 1 0 27.2 L0 27.2 L-34.6816 37.0605 L0 16.64 Z" class="sc638fb_role-surface" style="stroke:#475569" fill="#f4f6f8" stroke="#475569"/>
+    <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;A star&quot;}" svgwriter:hash="035cef6ba7b863ef">
+      <text><tspan x="0" y="15.1469">A star</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(195.1923 189.8321)">
+    <path d="M0 14.08 A14.08 14.08 0 0 1 14.08 0 L31.2637 0 A14.08 14.08 0 0 1 45.3438 14.08 L45.3438 14.08 L101.895 17.6 L45.3438 21.12 L45.3438 21.12 A14.08 14.08 0 0 1 31.2637 35.2 L14.08 35.2 A14.08 14.08 0 0 1 0 21.12 Z" class="sc638fb_role-surface" style="stroke:#475569" fill="#f4f6f8" stroke="#475569"/>
+    <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Text&quot;}" svgwriter:hash="e57cc05553fb7fd6">
+      <text><tspan x="0" y="15.1469">Text</tspan></text>
+    </g>
   </g>
 </svg>

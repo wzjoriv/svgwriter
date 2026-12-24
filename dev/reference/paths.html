@@ -656,7 +656,7 @@ gives the built elements a theme role; <code class="docutils literal notranslate
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>True g
 </pre></div>
 </div>
-<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function badge at 0x7fe96cb177e0&gt;
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function badge at 0x7f8546046de0&gt;
 </pre></div>
 </div>
 <p>Follow the conventions of the built-in presets so yours feel the same: position and size as
@@ -1100,7 +1100,7 @@ editable ellipse in Inkscape, and a saved file opens as an <code class="docutils
 <li><p><strong>y</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Top-left corner.</p></li>
 <li><p><strong>width</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Size.</p></li>
 <li><p><strong>height</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Size.</p></li>
-<li><p><strong>corner_radius</strong> (<a class="reference internal" href="layout.html#svgwriter.model.layout.Layout.length" title="svgwriter.model.layout.Layout.length"><em>length</em></a><em> or </em><em>sequence</em><em> of </em><em>4 lengths</em><em>, </em><em>optional</em>) – One radius for every corner, or <code class="docutils literal notranslate"><span class="pre">(top_left,</span> <span class="pre">top_right,</span> <span class="pre">bottom_right,</span> <span class="pre">bottom_left)</span></code>; radii that do not
+<li><p><strong>corner_radius</strong> (<a class="reference internal" href="geometry.html#svgwriter.model.transform.Point.length" title="svgwriter.model.transform.Point.length"><em>length</em></a><em> or </em><em>sequence</em><em> of </em><em>4 lengths</em><em>, </em><em>optional</em>) – One radius for every corner, or <code class="docutils literal notranslate"><span class="pre">(top_left,</span> <span class="pre">top_right,</span> <span class="pre">bottom_right,</span> <span class="pre">bottom_left)</span></code>; radii that do not
 fit shrink together, as CSS <code class="docutils literal notranslate"><span class="pre">border-radius</span></code> does. Defaults to 0.</p></li>
 <li><p><strong>**kwargs</strong> – Presentation attributes.</p></li>
 </ul>
@@ -2162,7 +2162,7 @@ A point may replace <code class="docutils literal notranslate"><span class="pre"
 <li><p><strong>y</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Top-left corner.</p></li>
 <li><p><strong>width</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Size.</p></li>
 <li><p><strong>height</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – Size.</p></li>
-<li><p><strong>corner_radius</strong> (<a class="reference internal" href="layout.html#svgwriter.model.layout.Layout.length" title="svgwriter.model.layout.Layout.length"><em>length</em></a><em> or </em><em>sequence</em><em> of </em><em>4 lengths</em><em>, </em><em>optional</em>) – One radius for every corner, or <code class="docutils literal notranslate"><span class="pre">(top_left,</span> <span class="pre">top_right,</span> <span class="pre">bottom_right,</span> <span class="pre">bottom_left)</span></code> in CSS order, each
+<li><p><strong>corner_radius</strong> (<a class="reference internal" href="geometry.html#svgwriter.model.transform.Point.length" title="svgwriter.model.transform.Point.length"><em>length</em></a><em> or </em><em>sequence</em><em> of </em><em>4 lengths</em><em>, </em><em>optional</em>) – One radius for every corner, or <code class="docutils literal notranslate"><span class="pre">(top_left,</span> <span class="pre">top_right,</span> <span class="pre">bottom_right,</span> <span class="pre">bottom_left)</span></code> in CSS order, each
 a number of user units, a length string such as <code class="docutils literal notranslate"><span class="pre">&quot;2mm&quot;</span></code> or a <code class="xref py py-class docutils literal notranslate"><span class="pre">Length</span></code>. Radii that
 do not fit shrink together, as CSS <code class="docutils literal notranslate"><span class="pre">border-radius</span></code> does. Defaults to 0, square corners.</p></li>
 <li><p><strong>**kwargs</strong> – Presentation attributes forwarded to <code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code>.</p></li>
