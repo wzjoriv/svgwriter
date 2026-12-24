@@ -20,7 +20,9 @@ from ._space import SpaceMethods
 
 if TYPE_CHECKING:
     from ...._internal._typing import Self
+    from ....document import Document
     from ....types import Geometry, LengthLike, Pivot, TransformLike
+    from ...attributes.viewbox import ViewBox
     from ...pathdata.data import BBox
     from ...pathdata.frame import PathFrame
     from ..core import Element
@@ -33,9 +35,12 @@ FitMode = Literal["contain", "cover", "fill"]
 def fitted_box(box: Any, current: Any, mode: str, at: str) -> Any:
     """Where a thing with box *current* lands when fitted into *box* (see ``Transformable.fit``).
 
-    *box* is a :class:`BBox`, an element (its ``bbox``) or ``(width, height)`` at *current*'s corner.
+    *box* is a :class:`BBox`, a ``ViewBox``, a document (its page), an element (its ``bbox``) or
+    ``(width, height)`` at *current*'s corner.
     """
+    from ...attributes.viewbox import ViewBox
     from ...pathdata.data import BBox
+    from ._placement import _area, _is_document
 
     if current is None or current.width <= 0 or current.height <= 0:
         raise TypeError("fit() needs an element with a size")
@@ -43,10 +48,13 @@ def fitted_box(box: Any, current: Any, mode: str, at: str) -> Any:
         target = BBox(current.x, current.y, float(box[0]), float(box[1]))
     elif isinstance(box, BBox):
         target = box
+    elif isinstance(box, ViewBox) or _is_document(box):
+        target = _area(box)
     elif (bbox := getattr(box, "bbox", None)) is not None:
         target = bbox
     else:
-        raise TypeError(f"fit() takes a BBox, an element or (width, height), not {type(box).__name__}")
+        raise TypeError(f"fit() takes a BBox, a ViewBox, a document, an element or (width, height), "
+                        f"not {type(box).__name__}")
     sx, sy = target.width / current.width, target.height / current.height
     if mode in ("contain", "cover"):
         sx = sy = min(sx, sy) if mode == "contain" else max(sx, sy)
@@ -344,15 +352,16 @@ class TransformMethods(SpaceMethods, _Host):
             return self._compose_3d(transform, local, None, pivot=False)
         return self._compose(_as_matrix(transform), local, pivot=False)
 
-    def fit(self, box: BBox | Element | tuple[float, float], *, mode: FitMode = "contain",
+    def fit(self, box: BBox | ViewBox | Document | Element | tuple[float, float], *, mode: FitMode = "contain",
             at: str = "center") -> Self:
         """Scale the element into *box* (keeping its aspect by default) and place it there.
 
         Parameters
         ----------
-        box : BBox, Element or (width, height)
-            The box to fill, in parent coordinates; an element's :attr:`bbox`. A ``(width, height)``
-            pair scales in place, keeping the top-left corner.
+        box : BBox, ViewBox, Document, Element or (width, height)
+            The box to fill, in parent coordinates; an element's :attr:`bbox`, a document's page (its
+            ``viewBox``, or its width and height). A ``(width, height)`` pair scales in place, keeping the
+            top-left corner.
         mode : {"contain", "cover", "fill"}, optional
             ``"contain"`` fits the whole element inside (aspect kept), ``"cover"`` fills the box
             and may overflow it (aspect kept; clip it with :meth:`clip` if needed), ``"fill"``
@@ -389,6 +398,8 @@ class TransformMethods(SpaceMethods, _Host):
         BBox(x=0.0, y=25.0, width=100.0, height=50.0)
         >>> svg.rect(0, 0, 40, 20).fit((10, 10), mode="cover").bbox
         BBox(x=-5.0, y=0.0, width=20.0, height=10.0)
+        >>> svg.rect(0, 0, 40, 20).fit(svg.Document(100, 100)).bbox
+        BBox(x=0.0, y=25.0, width=100.0, height=50.0)
         """
         current = self.bbox  # type: ignore[attr-defined]
         if current is None:
