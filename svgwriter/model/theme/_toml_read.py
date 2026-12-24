@@ -5,6 +5,7 @@ Reading TOML theme files: checking their keys and turning their values into them
 from __future__ import annotations
 
 import math
+import warnings
 from collections.abc import Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
@@ -28,6 +29,7 @@ from ._constants import (
     REMOVED_THEMES,
     SCHEMES,
     SIDE_KEYS,
+    TABLE_FILE_KEYS,
     THEME_FILE_SUFFIX,
 )
 from ._specs import child_role_error
@@ -37,8 +39,8 @@ if TYPE_CHECKING:
 
     from .theme import Theme
 
-__all__ = ["parse_document", "read_property", "read_roles", "load_theme_file", "read_value", "side_changes",
-           "theme_from_data", "theme_from_toml"]
+__all__ = ["parse_document", "read_data", "read_data_value", "read_property", "read_roles", "load_theme_file", "read_value", "side_changes",
+           "theme_from_data", "theme_from_toml", "typo_hint"]
 
 
 def parse_document(text: str) -> tomlkit.TOMLDocument:
@@ -218,6 +220,7 @@ def _entry(entry: str | tuple[str, str], folder: Path | None, chain: tuple[Path,
         return found
     return current.replace(palette=dict(found.palette.sources), fonts=found.fonts, roles=found.roles,
                            motion=dict(found._motion_sources), dimensions=dict(found._dimension_sources),
+                           data=dict(found._data_sources),
                            dark=found._dark_source or "none", light=found._light_source or "none")
 
 
@@ -261,10 +264,11 @@ def theme_from_data(data: Mapping[str, Any], folder: Path | None = None, chain: 
     allowed = FILE_KEYS | PACKAGE_KEYS if package else FILE_KEYS
     for key in sorted(set(data) & PACKAGE_KEYS - allowed):
         raise ThemeError(f"{key}: only the built-in theme files use it; a theme file holds {sorted(FILE_KEYS)}")
-    unknown = sorted(set(data) - allowed)
-    if unknown:
-        raise ThemeError(f"unknown theme file keys {unknown}; expected {sorted(FILE_KEYS)}"
-                         f"{suggest(unknown[0], sorted(FILE_KEYS)) if len(unknown) == 1 else ''}")
+    own = {key: value for key, value in data.items() if key not in allowed}
+    for key, value in own.items():
+        hint = typo_hint(key, value)
+        if hint:
+            warnings.warn(f"theme file: [{key}] is read as a table of your own{hint}", UserWarning, stacklevel=2)
     names: tuple[str | tuple[str, str], ...] = _extends(data) or ()
     listed = isinstance(data.get("extends"), (list, tuple))
     if "extends" not in data and current is None:
@@ -274,6 +278,8 @@ def theme_from_data(data: Mapping[str, Any], folder: Path | None = None, chain: 
         base = _entry(name, folder, chain, base)
     assert base is not None
     changes = _changes(data, folder)
+    if own:
+        changes["data"] = read_data(own)
     for scheme in ("dark", "light"):
         if scheme in data:
             changes[scheme] = side_changes(data[scheme], scheme, folder)
@@ -287,6 +293,33 @@ def theme_from_data(data: Mapping[str, Any], folder: Path | None = None, chain: 
         return theme._from_file(names, text, base)  # type: ignore[arg-type]
     name, scheme = (names[0], None) if isinstance(names[0], str) else names[0]
     return theme._from_file(name, text, base if is_file else None, scheme)
+
+
+def typo_hint(key: str, value: object) -> str:
+    """``"; did you mean 'palette'?"`` when the table *key* of your own is named close to a known table, else ``""``."""
+    return suggest(key, TABLE_FILE_KEYS) if isinstance(value, Mapping) else ""
+
+
+def read_data(table: Mapping[str, Any]) -> dict[str, object]:
+    """The tables and keys of your own of a file, as dotted keys to values: text, numbers, true or false, lists."""
+    from .data import flat_data
+
+    return {key: read_data_value(key, value) for key, value in flat_data(table).items()}
+
+
+def read_data_value(where: str, value: object) -> object:
+    """One value of your own tables from a file: text, a finite number, true or false, or a list of them."""
+    if isinstance(value, list):
+        return [read_data_value(f"{where}.{index + 1}", item) for index, item in enumerate(value)]
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, Mapping):
+        raise ThemeError(f"{where}: a list of tables is not supported; use a table per entry")
+    try:
+        return read_value(where, value)
+    except ThemeError:
+        raise ThemeError(f"{where}: unsupported value {value!r}; use text, a number, true or false, or a list of "
+                         "them") from None
 
 
 def _typed_value(where: str, value: object) -> object:
@@ -328,8 +361,8 @@ def side_changes(value: object, scheme: str, folder: Path | None) -> str | dict[
                          "[dimensions] on the theme itself")
     unknown = sorted(set(table) - set(SIDE_KEYS))
     if unknown:
-        raise ThemeError(f"{scheme}: unknown key {unknown[0]!r}{suggest(unknown[0], SIDE_KEYS)}; a [{scheme}] table "
-                         f"holds {', '.join(SIDE_KEYS)}")
+        hint = suggest(unknown[0], SIDE_KEYS) or "; tables of your own go on the theme itself, for both sides"
+        raise ThemeError(f"{scheme}: unknown key {unknown[0]!r}{hint}; a [{scheme}] table holds {', '.join(SIDE_KEYS)}")
     changes: dict[str, Any] = {key: item for key, item in _changes(table, folder, f"{scheme}.").items()
                                if item and key != "dimensions"}
     if "label" in table:

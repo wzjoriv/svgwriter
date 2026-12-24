@@ -5,7 +5,7 @@ may be grouped (``tiger.base``, ``tiger.shade``).
 
 from __future__ import annotations
 
-from collections.abc import Iterator, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._messages import suggest
@@ -19,7 +19,7 @@ from ._expression import evaluate, is_expression
 if TYPE_CHECKING:
     from ...types import PaletteSource
 
-__all__ = ["Palette", "PaletteGroup", "flat_palette", "merged_sources"]
+__all__ = ["Palette", "PaletteGroup", "dotted_tables", "flat_palette", "merged_sources"]
 
 
 class Palette(Mapping[str, Color], Pictured):
@@ -81,7 +81,7 @@ class Palette(Mapping[str, Color], Pictured):
 
     def __init__(self, sources: Mapping[str, PaletteSource | Mapping[str, Any]]) -> None:
         flat = flat_palette(sources)
-        groups = _groups(flat)
+        groups = dotted_tables(flat)
         for name in [name for name in flat if name in groups]:
             if f"{name}.{PALETTE_BASE}" in flat:
                 raise ThemeError(f"palette: {name!r} is both a color and a group whose own color is "
@@ -293,6 +293,19 @@ def flat_palette(sources: Mapping[str, Any], prefix: str = "") -> dict[str, Any]
     return flat
 
 
+def dotted_tables(names: Iterable[str]) -> frozenset[str]:
+    """Every table (or group) the dotted *names* make: ``a.b.c`` makes ``a`` and ``a.b``.
+
+    Examples
+    --------
+    >>> from svgwriter.model.theme.palette import dotted_tables
+    >>> sorted(dotted_tables(["ink", "tiger.base", "tiger.eye.base"]))
+    ['tiger', 'tiger.eye']
+    """
+    parts = (name.split(".") for name in names)
+    return frozenset(".".join(split[:end]) for split in parts for end in range(1, len(split)))
+
+
 def merged_sources(current: Mapping[str, Any], changes: Mapping[str, Any],
                    inherited: Mapping[str, Any] | None = None) -> dict[str, Any]:
     """*current* palette sources with *changes* (dotted names or nested groups) merged in, key by key.
@@ -330,12 +343,6 @@ def merged_sources(current: Mapping[str, Any], changes: Mapping[str, Any],
                 merged.setdefault(f"{head}.{PALETTE_BASE}", merged.pop(head))
         merged[name] = source
     return merged
-
-
-def _groups(names: Mapping[str, Any]) -> frozenset[str]:
-    """Every group the dotted *names* make: ``a.b.c`` makes ``a`` and ``a.b``."""
-    parts = (name.split(".") for name in names)
-    return frozenset(".".join(split[:end]) for split in parts for end in range(1, len(split)))
 
 
 def _member(palette: Palette, name: str, attribute: str) -> Any:

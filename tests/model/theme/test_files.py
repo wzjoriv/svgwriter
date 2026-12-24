@@ -56,7 +56,7 @@ def test_quoted_keys_written() -> None:
 
 
 @pytest.mark.parametrize(("text", "message"), [
-    ("colour = 1", "unknown theme file keys"),
+    ("[[colour]]\nx = 1", "colour.1: a list of tables is not supported"),
     ('extends = "nope"', "unknown theme 'nope'"),
     ("[palette]\nprimary = true", "palette.primary: unsupported value"),
     ('[palette]\na = "{palette.b}"\nb = "{palette.a}"', "cycle"),

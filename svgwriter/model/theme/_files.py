@@ -106,13 +106,14 @@ class ThemeFiles:
         """Build a theme from TOML text.
 
         The file is a variant of ``extends`` (a registered name, default ``"default"``) with
-        ``name``, ``[palette]``, ``[fonts]`` (with ``[fonts.sizes]``, ``[fonts.weights]`` and the ``[fonts.scale]`` type scale) and
-        ``[roles.<name>]`` tables. Values are text, numbers, color arrays (``[r, g, b]`` or
-        ``[r, g, b, a]``: all floats from 0 to 1 or all integers from 0 to 255), ``{palette.name}``
-        / ``{fonts.sizes.name}`` references and expressions marked with a leading ``=``; nothing in
-        the file runs Python. ``fonts.family`` and ``fonts.monospace`` are a family name or a list
+        ``name``, ``[palette]`` (with groups such as ``[palette.tiger]``), ``[fonts]`` (with ``[fonts.sizes]``,
+        ``[fonts.weights]`` and the ``[fonts.scale]`` type scale) and ``[roles.<name>]`` tables. Values are text,
+        numbers, color arrays (``[r, g, b]`` or ``[r, g, b, a]``: all floats from 0 to 1 or all integers from 0 to
+        255), ``{palette.name}`` / ``{fonts.sizes.name}`` references and expressions marked with a leading ``=``;
+        nothing in the file runs Python. ``fonts.family`` and ``fonts.monospace`` are a family name or a list
         of font files (relative to the theme file when read with :meth:`open`), which become a
-        :class:`~svgwriter.Typeface`.
+        :class:`~svgwriter.Typeface`. Any other table or key is data of your own, kept in :attr:`data`; a table
+        named close to a known one (``[pallete]``) warns.
 
         Parameters
         ----------
@@ -127,7 +128,7 @@ class ThemeFiles:
         Raises
         ------
         ThemeError
-            On invalid TOML, unknown keys, unsupported values, unknown references or cycles.
+            On invalid TOML, unknown keys of a known table, unsupported values, unknown references or cycles.
 
         Examples
         --------

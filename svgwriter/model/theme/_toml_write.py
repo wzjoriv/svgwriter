@@ -12,7 +12,15 @@ from typing import TYPE_CHECKING, Any, Final
 from ...errors import ThemeError
 from ..attributes.style import Style
 from ..color.color import Color, as_color
-from ._constants import DEFAULT_THEME, EFFECT_KEY, FONT_TABLES, PALETTE_BASE, PATH_EFFECT_KEY
+from ._constants import (
+    DEFAULT_THEME,
+    EFFECT_KEY,
+    FILE_KEYS,
+    FONT_TABLES,
+    PACKAGE_KEYS,
+    PALETTE_BASE,
+    PATH_EFFECT_KEY,
+)
 from ._resolve import resolve_value
 from ._specs import RolePaint, is_paint_spec, role_effect, role_paint, role_path_effect
 from ._toml_read import parse_document, read_property
@@ -94,17 +102,20 @@ class _Table:
         """Whether the table is already in the document."""
         return self._table is not None
 
-    def put(self, key: str, source: object, value: TomlValue, implicit: object = _MISSING) -> None:
+    def put(self, key: str, source: object, value: TomlValue, implicit: object = _MISSING, *, raw: bool = False) -> None:
         """Write *value* unless the file already holds *source* or leaving the key out gives *implicit*.
 
         A key the file holds whose new value is *implicit* (what the theme it extends gives) is removed, so it follows
-        that theme again; a table left empty goes too.
+        that theme again; a table left empty goes too. *raw* compares the file's value as written, not read as a
+        theme property.
         """
         if self._table is not None and key not in self._table and key.replace("-", "_") in self._table:
             key = key.replace("-", "_")  # the file spells it path_effect
         if self._table is not None and key in self._table:
             try:
-                current = read_property(key, key, self._table[key].unwrap())
+                written = self._table[key]
+                written = written.unwrap() if hasattr(written, "unwrap") else written
+                current = written if raw else read_property(key, key, written)
             except ThemeError:
                 current = _MISSING
             if _same(current, source) or _same(current, value):
@@ -246,6 +257,33 @@ def _write_motion(theme: Theme, base: Theme | None, motion: _Table) -> None:
     _write_typed(theme, base, "motion", motion)
 
 
+def _write_data(theme: Theme, base: Theme | None, root: _Table, *, tables: bool) -> None:
+    """Write the keys of your own that differ from *base*'s: the top-level ones, or with *tables* those in tables."""
+    base_sources = base._data_sources if base is not None else {}
+    for key, value in theme._data_sources.items():
+        if ("." in key) == tables:
+            _nested(root, key).put(key.rpartition(".")[2], value, value, base_sources.get(key, _MISSING),  # type: ignore[arg-type]
+                                   raw=True)
+
+
+def _drop_data(document: Any, theme: Theme) -> None:
+    """Remove the keys of your own the file holds and the theme no longer has, and the tables they leave empty."""
+
+    def drop(table: Any, prefix: str) -> None:
+        for key in list(table):
+            name = f"{prefix}{key}"
+            if not prefix and key in FILE_KEYS | PACKAGE_KEYS:
+                continue
+            if isinstance(table[key], Mapping):
+                drop(table[key], f"{name}.")
+                if not len(table[key]):
+                    del table[key]
+            elif name not in theme._data_sources:
+                del table[key]
+
+    drop(document, "")
+
+
 def theme_to_toml(theme: Theme) -> str:
     """Write *theme* as TOML; see :meth:`Theme.to_toml`."""
 
@@ -281,11 +319,14 @@ def theme_to_toml(theme: Theme) -> str:
     if theme._label is not None:
         root.put("label", theme._label, theme._label, base.label if base is not None and base.name == theme.name
                  else _MISSING)
+    _write_data(theme, base, root, tables=False)
     _write_palette(theme, base, root.child("palette", super_table=True))
     _write_fonts(theme, base, root.child("fonts", super_table=True))
     _write_motion(theme, base, root.child("motion"))
     _write_typed(theme, base, "dimensions", root.child("dimensions"))
     _write_roles(theme, base, root.child("roles", super_table=True))
+    _write_data(theme, base, root, tables=True)
+    _drop_data(document, theme)
     for scheme in ("dark", "light"):
         _write_side(theme, base, root, scheme)
     return tomlkit.dumps(document)

@@ -82,7 +82,7 @@ class _Checker:
         """The keys of *section* that work, in order; *check* raises ThemeError for one that does not.
 
         Keys are worked out after the keys they use, and a key using a failed key reports that instead of its own
-        error.
+        error. An empty *section* is the tables of your own, whose keys are their full names.
         """
         state: dict[str, bool | None] = {}
 
@@ -91,19 +91,22 @@ class _Checker:
                 return state[key] is not False
             state[key] = None
             source = sources[key]
+            full = f"{section}.{key}" if section else key
             for path in REFERENCE_RE.findall(source) if isinstance(source, str) else ():
                 head, _, name = path.partition(".")
                 if head == section and name in sources:
                     visit(name)
+                if not section and path in sources:
+                    visit(path)
                 if path in self.failed:
-                    self.fail(Problem(f"{section}.{key}", f"uses {path}, which has an error"))
+                    self.fail(Problem(full, f"uses {path}, which has an error"))
                     state[key] = False
                     return False
             try:
                 check(key)
                 state[key] = True
             except ThemeError as error:
-                self.fail(_problem(f"{section}.{key}", error))
+                self.fail(_problem(full, error))
                 state[key] = False
             return bool(state[key])
 
@@ -114,11 +117,43 @@ def _read(checker: _Checker, section: str, table: Mapping[str, Any],
           read: Callable[[str, Any], object]) -> dict[str, object]:
     values: dict[str, object] = {}
     for key, value in table.items():
+        full = f"{section}.{key}" if section else key
         try:
-            values[key] = read(f"{section}.{key}", value)
+            values[key] = read(full, value)
         except ThemeError as error:
-            checker.fail(_problem(f"{section}.{key}", error))
+            checker.fail(_problem(full, error))
     return values
+
+
+def _own_keys(checker: _Checker, table: Mapping[str, Any], prefix: str = "") -> dict[str, Any]:
+    """The tables of your own as dotted keys, each invalid key reported and left out."""
+    from .data import flat_data
+
+    flat: dict[str, Any] = {}
+    for key, value in table.items():
+        name = f"{prefix}{key}"
+        try:
+            flat_data({key: None}, prefix)
+        except ThemeError as error:
+            checker.fail(_problem(name, error))
+            continue
+        if isinstance(value, Mapping):
+            flat.update(_own_keys(checker, value, f"{name}."))
+        else:
+            flat[name] = value
+    return flat
+
+
+def _working_data(checker: _Checker, theme: Theme, owned: Mapping[str, object]) -> dict[str, object]:
+    """The keys of your own *owned* that work over *theme*, each problem reported to *checker*."""
+    kept: dict[str, object] = {}
+
+    def check(key: str) -> None:
+        theme.replace(data={**kept, key: owned[key]})
+        kept[key] = owned[key]
+
+    checker.table("", owned, check)
+    return kept
 
 
 def _table(checker: _Checker, data: Mapping[str, Any], key: str) -> Mapping[str, Any]:
@@ -137,10 +172,12 @@ def check_file(path: PathLike) -> list[Problem]:
         _fonts,
         _typed_value,
         parse_document,
+        read_data_value,
         read_roles,
         read_value,
         side_changes,
         theme_from_data,
+        typo_hint,
     )
     from .palette import flat_palette
 
@@ -152,9 +189,14 @@ def check_file(path: PathLike) -> list[Problem]:
     except ThemeError as error:
         return [Problem("file", str(error))]
     checker = _Checker()
-    for key in sorted(set(data) - FILE_KEYS):
-        checker.fail(Problem(key, "only the built-in theme files use it" if key in PACKAGE_KEYS
-                             else f"unknown key{suggest(key, sorted(FILE_KEYS))}"))
+    for key in sorted(set(data) & PACKAGE_KEYS):
+        checker.fail(Problem(key, "only the built-in theme files use it"))
+    own = {key: value for key, value in data.items() if key not in FILE_KEYS | PACKAGE_KEYS}
+    for key, value in own.items():
+        hint = typo_hint(key, value)
+        if hint:
+            checker.fail(Problem(key, f"read as a table of your own{hint}"))
+    owned = _read(checker, "", _own_keys(checker, own), read_data_value)
     try:
         theme: Theme = theme_from_data({key: data[key] for key in ("name", "extends") if key in data}, file.parent)
     except ThemeError as error:
@@ -165,6 +207,7 @@ def check_file(path: PathLike) -> list[Problem]:
             theme = theme.replace(fonts=_fonts(_table(checker, data, "fonts"), file.parent))
         except ThemeError as error:
             checker.fail(_problem("fonts", error))
+    theme = theme.replace(data=_working_data(_Checker(), theme, owned))
     schema = standard().schema
     for section in ("palette", *TYPED_SECTIONS):
         table = _table(checker, data, section)
@@ -189,6 +232,7 @@ def check_file(path: PathLike) -> list[Problem]:
 
         checker.table(section, values, check)
         theme = theme.replace(**{section: kept})  # type: ignore[arg-type]
+    theme = theme.replace(data=_working_data(checker, theme, owned))
     try:
         roles = read_roles(_table(checker, data, "roles"))
     except ThemeError as error:
