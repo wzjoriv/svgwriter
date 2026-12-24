@@ -505,7 +505,10 @@ it can be moved and scaled; networkx, igraph and rustworkx graphs are drawn (see
 images, numpy pixel arrays and objects with only <code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code> or <code class="docutils literal notranslate"><span class="pre">_repr_jpeg_</span></code> (the IPython display
 protocol) become an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code>; a <code class="docutils literal notranslate"><span class="pre">skia.Path</span></code> becomes a <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> and a <code class="docutils literal notranslate"><span class="pre">skia.Picture</span></code> its drawing; shapely
 and geopandas geometries are drawn as shapes (see <a class="reference internal" href="#maps-and-geometry">Maps and geometry</a>).
-<code class="docutils literal notranslate"><span class="pre">from_object</span></code> makes a new document: one the size of the object’s own <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>, or fitted to the content.</p>
+<code class="docutils literal notranslate"><span class="pre">from_object</span></code> makes a new document: one the size of the object’s own <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>, or fitted to the content.
+An object no converter reads raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> (<code class="docutils literal notranslate"><span class="pre">no</span> <span class="pre">converter</span> <span class="pre">reads</span> <span class="pre">object</span></code>), and so does <code class="docutils literal notranslate"><span class="pre">add</span></code> with an
+object it cannot draw; give your class a <a class="reference internal" href="#your-own-classes"><code class="docutils literal notranslate"><span class="pre">__svgwriter__</span></code> method</a>, or register a
+converter.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
@@ -553,6 +556,9 @@ and geopandas geometries are drawn as shapes (see <a class="reference internal" 
 </tbody>
 </table>
 </div>
+<p><code class="docutils literal notranslate"><span class="pre">svg.converters.list()</span></code> names every converter. A misspelled name raises <code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownNameError</span></code>
+with the closest one, and an option the target does not take raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> suggesting the right
+spelling (<code class="docutils literal notranslate"><span class="pre">to_object(&quot;numpy&quot;,</span> <span class="pre">sclae=2)</span></code> asks for <code class="docutils literal notranslate"><span class="pre">scale</span></code>).</p>
 </section>
 <section id="drawing-onto-targets">
 <h2>Drawing onto targets<a class="headerlink" href="#drawing-onto-targets" title="Link to this heading">¶</a></h2>
@@ -667,8 +673,20 @@ can describe its own picture this way:</p>
 <section id="matplotlib-both-ways">
 <h2>matplotlib, both ways<a class="headerlink" href="#matplotlib-both-ways" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;matplotlib&quot;)</span></code> makes a figure of a drawing, and <code class="docutils literal notranslate"><span class="pre">doc.draw_on(ax)</span></code> draws onto axes you already have
-(see <a class="reference internal" href="#drawing-onto-targets">Drawing onto targets</a>), so svgwriter shapes can annotate plots and stay editable there. With <code class="docutils literal notranslate"><span class="pre">doc.add(fig)</span></code> in the other direction,
-figures and drawings move both ways.</p>
+(see <a class="reference internal" href="#drawing-onto-targets">Drawing onto targets</a>), so svgwriter shapes can annotate plots and stay editable there.
+In the other direction, <code class="docutils literal notranslate"><span class="pre">doc.add(fig)</span></code> puts a figure into a drawing as vector shapes, a group at the
+figure’s size (96 user units per inch) that places like any element:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">420</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">plot</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>                                        <span class="c1"># 288 by 192 units</span>
+<span class="n">page</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"peak at x = 2"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">plot</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">page</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-python-objects-6-0.svg" />
+</figure>
 </section>
 <section id="maps-and-geometry">
 <h2>Maps and geometry<a class="headerlink" href="#maps-and-geometry" title="Link to this heading">¶</a></h2>
@@ -699,7 +717,7 @@ path
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-python-objects-6-0.svg"><img alt="What the code above draws" src="../_images/guides-python-objects-6-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-python-objects-7-0.svg"><img alt="What the code above draws" src="../_images/guides-python-objects-7-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>Files go through the <code class="docutils literal notranslate"><span class="pre">geojson</span></code> and <code class="docutils literal notranslate"><span class="pre">wkt</span></code> formats (<a class="reference internal" href="export.html"><span class="std std-doc">Export</span></a>), which need no shapely:

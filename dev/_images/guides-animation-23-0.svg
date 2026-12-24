@@ -1,21 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="410.4211" height="200" viewBox="0 0 410.4211 200" version="1.1">
-  <g>
-    <svg x="0" y="0" width="44.7368" height="200" viewBox="-8.5 -8 17 76" version="1.1">
-      <line x1="0" y1="0" x2="0" y2="60" stroke="steelblue" stroke-width="1"/>
-    </svg>
-    <svg x="60.7368" y="0" width="73.6842" height="200" viewBox="-14 -8 28 76" version="1.1">
-      <line x1="0" y1="0" x2="0" y2="60" stroke="steelblue" stroke-width="12"/>
-    </svg>
-    <svg x="150.4211" y="0" width="260" height="80" viewBox="0 0 260 80" version="1.1">
-      <line x1="0" y1="0" x2="0" y2="60" stroke-width="1" stroke="#4682b4" transform="translate(20 10)"/>
-      <line x1="0" y1="0" x2="0" y2="60" stroke-width="2" stroke="#4682b4" transform="translate(48 10)"/>
-      <line x1="0" y1="0" x2="0" y2="60" stroke-width="4" stroke="#4682b4" transform="translate(76 10)"/>
-      <line x1="0" y1="0" x2="0" y2="60" stroke-width="5" stroke="#4682b4" transform="translate(104 10)"/>
-      <line x1="0" y1="0" x2="0" y2="60" stroke-width="6" stroke="#4682b4" transform="translate(132 10)"/>
-      <line x1="0" y1="0" x2="0" y2="60" stroke-width="8" stroke="#4682b4" transform="translate(160 10)"/>
-      <line x1="0" y1="0" x2="0" y2="60" stroke-width="9" stroke="#4682b4" transform="translate(188 10)"/>
-      <line x1="0" y1="0" x2="0" y2="60" stroke-width="11" stroke="#4682b4" transform="translate(216 10)"/>
-      <line x1="0" y1="0" x2="0" y2="60" stroke-width="12" stroke="#4682b4" transform="translate(244 10)"/>
-    </svg>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-4 -4 28 28" version="1.1">
+  <circle cx="10" cy="10" r="6" fill="teal">
+    <animate attributeName="fill" begin="1s" dur="1s" fill="freeze" values="teal;gold"/>
+  </circle>
 </svg>

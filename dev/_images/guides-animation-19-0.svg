@@ -1,5 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60" version="1.1">
-  <circle cx="30" cy="50" r="6" fill="tomato">
-    <animate attributeName="cy" values="50;10;50" keyTimes="0;0.5;1" calcMode="spline" keySplines="0 0 0.58 1;0.42 0 1 1" dur="1s" repeatCount="indefinite"/>
-  </circle>
+<svg xmlns="http://www.w3.org/2000/svg" width="632" height="40" viewBox="0 0 632 40" version="1.1">
+  <g>
+    <svg x="0" y="0" width="200" height="40" viewBox="0 0 200 40" version="1.1">
+      <rect x="10" y="18" width="180" height="4" fill="#ddd"/>
+      <rect x="10" y="10" width="20" height="20" fill="teal" transform="translate(20.6659)" opacity="0.949947"/>
+    </svg>
+    <svg x="216" y="0" width="200" height="40" viewBox="0 0 200 40" version="1.1">
+      <rect x="10" y="18" width="180" height="4" fill="#ddd"/>
+      <rect x="10" y="10" width="20" height="20" fill="teal" transform="translate(80)" opacity="1.0"/>
+    </svg>
+    <svg x="432" y="0" width="200" height="40" viewBox="0 0 200 40" version="1.1">
+      <rect x="10" y="18" width="180" height="4" fill="#ddd"/>
+      <rect x="10" y="10" width="20" height="20" fill="teal" transform="translate(160)" opacity="1.0"/>
+    </svg>
+  </g>
 </svg>

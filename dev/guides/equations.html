@@ -494,13 +494,15 @@
         <article role="main" id="furo-main-content">
           <section id="equations">
 <h1>Equations<a class="headerlink" href="#equations" title="Link to this heading">¶</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">svg.math</span></code> typesets formulas from LaTeX, MathML or AsciiMath into an equation group you can place,
-scale and color like any other group. The most common entry, <code class="docutils literal notranslate"><span class="pre">svg.math.latex</span></code>, is also <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code>.</p>
+<p>To put a formula in a drawing, typeset it with <code class="docutils literal notranslate"><span class="pre">svg.math.latex</span></code> (also <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code>), <code class="docutils literal notranslate"><span class="pre">svg.math.mathml</span></code> or
+<code class="docutils literal notranslate"><span class="pre">svg.math.asciimath</span></code>. Each returns an equation group you place, scale and color like any other group:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\sum_{n=1}^{\infty} \frac</span><span class="si">{1}</span><span class="s2">{n^2} = \frac{\pi^2}</span><span class="si">{6}</span><span class="s2">"</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">asciimath</span><span class="p">(</span><span class="s2">"x = (-b +- sqrt(b^2 - 4ac))/(2a)"</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"#1d4ed8"</span><span class="p">))</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">95</span><span class="p">)</span>
+<span class="n">basel</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\sum_{n=1}^{\infty} \frac</span><span class="si">{1}</span><span class="s2">{n^2} = \frac{\pi^2}</span><span class="si">{6}</span><span class="s2">"</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="n">basel</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="s2">"top"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>                  <span class="c1"># centered near the top of the page</span>
+<span class="n">roots</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">asciimath</span><span class="p">(</span><span class="s2">"x = (-b +- sqrt(b^2 - 4ac))/(2a)"</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"#1d4ed8"</span><span class="p">))</span>
+<span class="n">roots</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">basel</span><span class="p">,</span> <span class="s2">"top"</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">14</span><span class="p">))</span>  <span class="c1"># under the first one</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"formulas.svg"</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
@@ -508,31 +510,61 @@ scale and color like any other group. The most common entry, <code class="docuti
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-equations-0-0.svg" />
 </figure>
+<p>The equation is glyph outlines by default, so it needs no fonts and looks the same in every viewer and
+every export. The sections below cover the three notations, sizing and placing an equation next to
+text, the typesetting engines, real text instead of outlines, and what an equation keeps for
+conversion, screen readers and Office files.</p>
 <section id="three-ways-in">
 <h2>Three ways in<a class="headerlink" href="#three-ways-in" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">svg.math.latex(source,</span> <span class="pre">display=False,</span> <span class="pre">engine=&quot;auto&quot;,</span> <span class="pre">preamble=&quot;&quot;,</span> <span class="pre">as_text=False)</span></code>: LaTeX math
-without delimiters, or any LaTeX body when it already holds <code class="docutils literal notranslate"><span class="pre">$</span></code> or a display environment.</p></li>
+without delimiters, or any LaTeX body when it already holds <code class="docutils literal notranslate"><span class="pre">$</span></code> or a display environment.
+<code class="docutils literal notranslate"><span class="pre">preamble=</span></code> adds lines such as <code class="docutils literal notranslate"><span class="pre">\usepackage{...}</span></code> (real TeX only).</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">svg.math.mathml(source,</span> <span class="pre">display=False,</span> <span class="pre">as_text=False)</span></code>: a <code class="docutils literal notranslate"><span class="pre">&lt;math&gt;</span></code> element, with or without the
 MathML namespace. Its <code class="docutils literal notranslate"><span class="pre">alttext</span></code> becomes the equation’s label.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">svg.math.asciimath(source,</span> <span class="pre">display=False,</span> <span class="pre">as_text=False)</span></code>: AsciiMath (<code class="docutils literal notranslate"><span class="pre">sum_(i=1)^n</span> <span class="pre">i^3</span></code>,
 <code class="docutils literal notranslate"><span class="pre">[[a,b],[c,d]]</span></code>, <code class="docutils literal notranslate"><span class="pre">sqrt</span> <span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">a/b</span></code>), read by svgwriter itself and typeset through MathML.</p></li>
 </ul>
-<p>MathML and AsciiMath are typeset by Ziamath (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[math]&quot;</span></code>).</p>
+<p><code class="docutils literal notranslate"><span class="pre">display=True</span></code> sets the formula in display style: large operators with their limits above and below, and
+full-size fractions, as in a paragraph of its own. MathML and AsciiMath are typeset by Ziamath
+(<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[math]&quot;</span></code>); without it they raise an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> naming that extra.</p>
+</section>
+<section id="size-color-and-placement">
+<h2>Size, color and placement<a class="headerlink" href="#size-color-and-placement" title="Link to this heading">¶</a></h2>
+<p>An equation is typeset at a font size of 10 user units, with its baseline at <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">0</span></code> of its own
+coordinates, so <code class="docutils literal notranslate"><span class="pre">scale(size</span> <span class="pre">/</span> <span class="pre">10)</span></code> matches text of font size <code class="docutils literal notranslate"><span class="pre">size</span></code>. Color it with <code class="docutils literal notranslate"><span class="pre">fill=</span></code> on the
+equation (or on any group around it), as <code class="docutils literal notranslate"><span class="pre">update(fill=...)</span></code> does above; unstyled glyphs are black.</p>
+<p>To set a formula inside a line of text, anchor it at its origin, the start of its baseline, and place
+that on the text’s <code class="docutils literal notranslate"><span class="pre">baseline_right</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">line</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">70</span><span class="p">)</span>
+<span class="n">label</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"The area is"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="n">area</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="sa">r</span><span class="s2">"A = \pi r^2"</span><span class="p">,</span> <span class="n">engine</span><span class="o">=</span><span class="s2">"mathtext"</span><span class="p">))</span>
+<span class="n">area</span><span class="o">.</span><span class="n">anchor</span> <span class="o">=</span> <span class="s2">"origin"</span>                              <span class="c1"># scale and place about the baseline start</span>
+<span class="n">area</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">20</span> <span class="o">/</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">label</span><span class="o">.</span><span class="n">baseline_right</span> <span class="o">+</span> <span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">line</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-equations-1-0.svg" />
+</figure>
+<p>Equations place like any element otherwise: <code class="docutils literal notranslate"><span class="pre">align</span></code>, <code class="docutils literal notranslate"><span class="pre">right_of</span></code>, <code class="docutils literal notranslate"><span class="pre">below</span></code> and the layouts (<code class="docutils literal notranslate"><span class="pre">svg.HStack</span></code>,
+<code class="docutils literal notranslate"><span class="pre">svg.Grid</span></code>) use their outline box (see <a class="reference internal" href="layout.html"><span class="std std-doc">Layout</span></a>).</p>
 </section>
 <section id="engines">
 <h2>Engines<a class="headerlink" href="#engines" title="Link to this heading">¶</a></h2>
 <p>LaTeX has three typesetters. <code class="docutils literal notranslate"><span class="pre">engine=&quot;auto&quot;</span></code> takes the first available one that handles the formula:
 real TeX (<code class="docutils literal notranslate"><span class="pre">latex</span></code> and <code class="docutils literal notranslate"><span class="pre">dvisvgm</span></code>, exact, every package through <code class="docutils literal notranslate"><span class="pre">preamble</span></code>), then Ziamath (pure Python,
 the <code class="docutils literal notranslate"><span class="pre">math</span></code> extra), then matplotlib’s mathtext. <code class="docutils literal notranslate"><span class="pre">svg.math.engines</span></code> lists the ones usable now:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">engines</span>   <span class="c1"># ('tex', 'ziamath', 'mathtext') with all three installed</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">engines</span><span class="p">)</span>   <span class="c1"># ('tex', 'ziamath', 'mathtext') with all three installed</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>('ziamath', 'mathtext')
 </pre></div>
 </div>
-<p>Environments decide which engines can take a formula. <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> skips an engine that cannot; when none
-can, the error names the environment and the engine or extra that would handle it.</p>
+<p>Pick one with <code class="docutils literal notranslate"><span class="pre">engine=&quot;tex&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ziamath&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;mathtext&quot;</span></code>: TeX for the exact look of a paper and any
+package, Ziamath for pure-Python installs and for <code class="docutils literal notranslate"><span class="pre">as_text</span></code>, mathtext when
+only matplotlib is there. Environments decide which engines can take a formula. <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> skips an engine
+that cannot; when none can, the error names the environment and the engine or extra that would handle it.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -568,6 +600,12 @@ can, the error names the environment and the engine or extra that would handle i
 </div>
 <p>TeX numbers <code class="docutils literal notranslate"><span class="pre">align</span></code>, <code class="docutils literal notranslate"><span class="pre">gather</span></code> and <code class="docutils literal notranslate"><span class="pre">multline</span></code> at the right edge of the text width, as a document would;
 use the starred forms for a tight box. Ziamath numbers <code class="docutils literal notranslate"><span class="pre">align</span></code> next to the formula.</p>
+<p>The errors you may meet:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">svg.errors.DiagramToolError</span></code> when the chosen engine cannot take the formula (<code class="docutils literal notranslate"><span class="pre">\begin{eqnarray}</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">supported</span> <span class="pre">by</span> <span class="pre">engine='ziamath';</span> <span class="pre">it</span> <span class="pre">needs</span> <span class="pre">real</span> <span class="pre">TeX</span></code>), when <code class="docutils literal notranslate"><span class="pre">latex</span></code> or <code class="docutils literal notranslate"><span class="pre">dvisvgm</span></code> is missing for
+<code class="docutils literal notranslate"><span class="pre">engine=&quot;tex&quot;</span></code>, or when TeX fails to compile the source (the message carries TeX’s error);</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for an unknown engine name, or <code class="docutils literal notranslate"><span class="pre">as_text=True</span></code> with an engine other than Ziamath.</p></li>
+</ul>
 </section>
 <section id="outlines-or-text">
 <h2>Outlines or text<a class="headerlink" href="#outlines-or-text" title="Link to this heading">¶</a></h2>
@@ -576,35 +614,43 @@ viewer. <code class="docutils literal notranslate"><span class="pre">as_text=Tru
 where the typesetter put it, stretched brackets, radicals and arrows are the font’s own size variants
 and assembly pieces, and the glyphs used are embedded as an <code class="docutils literal notranslate"><span class="pre">&#64;font-face</span></code> subset (fontTools, part of
 the <code class="docutils literal notranslate"><span class="pre">math</span></code> extra). The equation then renders the same as the outlines, in svgwriter’s PNG and PDF
-output and in browsers, and its characters can be selected, copied and searched.</p>
+output and in browsers, and its characters can be selected, copied and searched. It needs Ziamath, so
+it takes <code class="docutils literal notranslate"><span class="pre">engine=&quot;auto&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;ziamath&quot;</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">formula</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\left(\frac</span><span class="si">{a}{b}</span><span class="s2">\right)^2"</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">as_text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">formula</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-equations-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-equations-3-0.svg" />
 </figure>
 </section>
 <section id="sources-conversion-and-accessibility">
 <h2>Sources, conversion and accessibility<a class="headerlink" href="#sources-conversion-and-accessibility" title="Link to this heading">¶</a></h2>
 <p>Every equation is a <code class="docutils literal notranslate"><span class="pre">svg.math.Equation</span></code> (a <code class="docutils literal notranslate"><span class="pre">Group</span></code>) that keeps its source and font size
 (<code class="docutils literal notranslate"><span class="pre">data-latex</span></code>, <code class="docutils literal notranslate"><span class="pre">data-mathml</span></code> or <code class="docutils literal notranslate"><span class="pre">data-asciimath</span></code>, and <code class="docutils literal notranslate"><span class="pre">data-math-size</span></code>) and opens again as an
-<code class="docutils literal notranslate"><span class="pre">Equation</span></code> from SVG files. It converts between notations:</p>
+<code class="docutils literal notranslate"><span class="pre">Equation</span></code> from SVG files. <code class="docutils literal notranslate"><span class="pre">eq.source</span></code> is the source and <code class="docutils literal notranslate"><span class="pre">eq.notation</span></code> its notation, and it converts
+between notations:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">eq</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">asciimath</span><span class="p">(</span><span class="s2">"a/sqrt(b)"</span><span class="p">)</span>
-<span class="n">eq</span><span class="o">.</span><span class="n">notation</span>      <span class="c1"># 'asciimath'</span>
-<span class="n">eq</span><span class="o">.</span><span class="n">to_latex</span><span class="p">()</span>    <span class="c1"># '\\frac{a}{\\sqrt{b}}'</span>
-<span class="n">eq</span><span class="o">.</span><span class="n">to_mathml</span><span class="p">()</span>   <span class="c1"># '&lt;math xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;mfrac&gt;...'</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">eq</span><span class="o">.</span><span class="n">notation</span><span class="p">,</span> <span class="n">eq</span><span class="o">.</span><span class="n">source</span><span class="p">)</span>   <span class="c1"># asciimath a/sqrt(b)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">eq</span><span class="o">.</span><span class="n">to_latex</span><span class="p">())</span>            <span class="c1"># \frac{a}{\sqrt{b}}</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">eq</span><span class="o">.</span><span class="n">to_mathml</span><span class="p">()[:</span><span class="mi">60</span><span class="p">])</span>      <span class="c1"># &lt;math xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;mfrac&gt;...</span>
 <span class="n">eq</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>asciimath a/sqrt(b)
+\frac{a}{\sqrt{b}}
+&lt;math xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;mfrac&gt;&lt;mi&gt;
+</pre></div>
+</div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-equations-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-equations-4-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">to_omml()</span></code> gives Office Math. Each equation carries a <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">role=&quot;img&quot;</span></code> and an <code class="docutils literal notranslate"><span class="pre">aria-label</span></code>
 with its source (or the MathML <code class="docutils literal notranslate"><span class="pre">alttext</span></code>), so screen readers announce it as one formula.</p>
 <p>PowerPoint and Word exports write equations from any of the three notations as native, editable Office
 equations, with the label as the shape’s alt text; see
-<a class="reference internal" href="office.html#equations"><span class="std std-ref">Equations in Office files</span></a>.</p>
+<a class="reference internal" href="office.html#equations"><span class="std std-ref">Equations in Office files</span></a>. Other formats keep the outlines (or the text, with
+<code class="docutils literal notranslate"><span class="pre">as_text=True</span></code>); see the <a class="reference internal" href="export.html#what-each-format-keeps"><span class="std std-ref">export guide’s format table</span></a>.</p>
 </section>
 </section>
 
@@ -665,6 +711,7 @@ equations, with the label as the shape’s alt text; see
             <ul>
 <li><a class="reference internal" href="#">Equations</a><ul>
 <li><a class="reference internal" href="#three-ways-in">Three ways in</a></li>
+<li><a class="reference internal" href="#size-color-and-placement">Size, color and placement</a></li>
 <li><a class="reference internal" href="#engines">Engines</a></li>
 <li><a class="reference internal" href="#outlines-or-text">Outlines or text</a></li>
 <li><a class="reference internal" href="#sources-conversion-and-accessibility">Sources, conversion and accessibility</a></li>

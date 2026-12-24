@@ -10,5 +10,5 @@
   <text font-size="28" opacity="0"><tspan x="104.9375" y="40">e</tspan></text>
   <text font-size="28" opacity="0"><tspan x="120.5098" y="40">r</tspan></text>
   <text font-size="28" opacity="0"><tspan x="129.834" y="40">e</tspan></text>
-  <text x="10" y="90" font-size="28"><tspan visibility="visible">T</tspan><tspan visibility="visible">y</tspan><tspan visibility="visible">p</tspan><tspan visibility="visible">e</tspan><tspan visibility="visible">d</tspan> <tspan visibility="hidden">i</tspan><tspan visibility="hidden">n</tspan> <tspan fill="tomato"><tspan visibility="hidden">p</tspan><tspan visibility="hidden">l</tspan><tspan visibility="hidden">a</tspan><tspan visibility="hidden">c</tspan><tspan visibility="hidden">e</tspan></tspan></text>
+  <text font-size="28" transform="translate(11.668 80.5625)"><tspan visibility="visible">T</tspan><tspan visibility="visible">y</tspan><tspan visibility="visible">p</tspan><tspan visibility="visible">e</tspan><tspan visibility="visible">d</tspan> <tspan visibility="hidden">i</tspan><tspan visibility="hidden">n</tspan> <tspan fill="tomato"><tspan visibility="hidden">p</tspan><tspan visibility="hidden">l</tspan><tspan visibility="hidden">a</tspan><tspan visibility="hidden">c</tspan><tspan visibility="hidden">e</tspan></tspan></text>
 </svg>

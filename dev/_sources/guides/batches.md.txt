@@ -21,6 +21,12 @@ doc
 The output is ordinary SVG: one `<circle>` per point inside a `<g>`, the same markup a loop of
 `doc.circle(...)` calls writes, so browsers, editors and every exporter see real shapes.
 
+Reach for a batch when there are hundreds of shapes or more of one kind, made from data. For a few
+dozen shapes, plain elements are as fast and simpler to edit; for a plot with axes and a legend, see
+[Charts](charts.md). A batch is a group (`svg.batch.Batch`), so it places, transforms and exports like
+one, and its items become ordinary elements whenever you need one
+([Items, expanding and animation](#items-expanding-and-animation)).
+
 ## Making batches
 
 Each factory takes scalars or arrays and broadcasts them together with numpy's rules, so a scalar applies
@@ -98,6 +104,7 @@ field = svg.batch.instances(svg.polygon([(-3, -1.5), (3, 0), (-3, 1.5)]), 200 + 
 field.scale(np.linspace(0.5, 2, n)).translate(0, -10)
 field.set(opacity=np.linspace(1, 0.3, n))
 print(field.bbox)
+field
 ```
 
 `batch.to_path()` joins every item's outline into one `<path>` without merging them (fast, a few
@@ -109,6 +116,34 @@ naming the per-item transforms. To turn items in 3D one by one, expand the batch
 item.
 
 The batch's own `<g>` transform is `batch.matrix`, and roles style the whole batch: `batch.as_role("dot")`.
+
+## Paint order and inspection
+
+Items paint in order, the first at the back. `batch.sort(key, reverse=False)` reorders them: `item_z`
+holds one depth per item (an element's `z_index`, never written to the SVG), and `sort(key="z_index")`
+reorders the columns and keeps the batch compact, so big dots can go behind small ones. Any other key, a
+function of an item or an attribute name such as `"r"`, expands the batch first:
+
+```python
+import numpy as np
+import svgwriter as svg
+
+rng = np.random.default_rng(1)
+bubbles = svg.batch.circles(rng.uniform(20, 180, 40), rng.uniform(20, 80, 40), rng.uniform(4, 18, 40),
+                            fill=svg.batch.colormap("viridis", np.arange(40)), stroke="white")
+bubbles.item_z = -bubbles.column("r")          # bigger is deeper
+bubbles.sort(key="z_index")
+print(bubbles.compact, bubbles.item_type.__name__, bubbles.item_attributes)
+bubbles
+```
+
+`item_type` is the element class of the items (`svg.Circle` for circles and dots, `svg.Use` for
+instances), and `item_attributes` the SVG attributes a compact batch writes on every item. An instance
+batch keeps the shapes it repeats in its `<defs>`: `batch.shape` is the first, `batch.shapes` all of them.
+
+Mistakes fail when the batch is made or changed, naming the culprit: arrays that do not broadcast to one
+value per item raise `ValueError` (`batch arguments do not broadcast together: cx (3,), cy (2,)`), a
+gradient given per item and a 3D transform given per item raise `TypeError` saying what to pass instead.
 
 ## Items, expanding and animation
 

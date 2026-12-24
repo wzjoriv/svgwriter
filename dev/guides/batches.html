@@ -518,6 +518,11 @@ keeps them as columns, so building, moving, recoloring and writing them are a fe
 </figure>
 <p>The output is ordinary SVG: one <code class="docutils literal notranslate"><span class="pre">&lt;circle&gt;</span></code> per point inside a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code>, the same markup a loop of
 <code class="docutils literal notranslate"><span class="pre">doc.circle(...)</span></code> calls writes, so browsers, editors and every exporter see real shapes.</p>
+<p>Reach for a batch when there are hundreds of shapes or more of one kind, made from data. For a few
+dozen shapes, plain elements are as fast and simpler to edit; for a plot with axes and a legend, see
+<a class="reference internal" href="charts.html"><span class="std std-doc">Charts</span></a>. A batch is a group (<code class="docutils literal notranslate"><span class="pre">svg.batch.Batch</span></code>), so it places, transforms and exports like
+one, and its items become ordinary elements whenever you need one
+(<a class="reference internal" href="#items-expanding-and-animation">Items, expanding and animation</a>).</p>
 <section id="making-batches">
 <h2>Making batches<a class="headerlink" href="#making-batches" title="Link to this heading">¶</a></h2>
 <p>Each factory takes scalars or arrays and broadcasts them together with numpy’s rules, so a scalar applies
@@ -627,9 +632,13 @@ matrices).</p>
 <span class="n">field</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">)</span>
 <span class="n">field</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">opacity</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span>
+<span class="n">field</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>BBox(x=58.66758173410582, y=42.253846043987515, width=295.1288656382043, height=282.6704194496614)
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;Batch g&gt;
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">batch.to_path()</span></code> joins every item’s outline into one <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> without merging them (fast, a few
@@ -639,6 +648,37 @@ on the whole batch’s <code class="docutils literal notranslate"><span class="p
 naming the per-item transforms. To turn items in 3D one by one, expand the batch and call them on each
 item.</p>
 <p>The batch’s own <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> transform is <code class="docutils literal notranslate"><span class="pre">batch.matrix</span></code>, and roles style the whole batch: <code class="docutils literal notranslate"><span class="pre">batch.as_role(&quot;dot&quot;)</span></code>.</p>
+</section>
+<section id="paint-order-and-inspection">
+<h2>Paint order and inspection<a class="headerlink" href="#paint-order-and-inspection" title="Link to this heading">¶</a></h2>
+<p>Items paint in order, the first at the back. <code class="docutils literal notranslate"><span class="pre">batch.sort(key,</span> <span class="pre">reverse=False)</span></code> reorders them: <code class="docutils literal notranslate"><span class="pre">item_z</span></code>
+holds one depth per item (an element’s <code class="docutils literal notranslate"><span class="pre">z_index</span></code>, never written to the SVG), and <code class="docutils literal notranslate"><span class="pre">sort(key=&quot;z_index&quot;)</span></code>
+reorders the columns and keeps the batch compact, so big dots can go behind small ones. Any other key, a
+function of an item or an attribute name such as <code class="docutils literal notranslate"><span class="pre">&quot;r&quot;</span></code>, expands the batch first:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">bubbles</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">circles</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span>
+                            <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">colormap</span><span class="p">(</span><span class="s2">"viridis"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">40</span><span class="p">)),</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+<span class="n">bubbles</span><span class="o">.</span><span class="n">item_z</span> <span class="o">=</span> <span class="o">-</span><span class="n">bubbles</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span>          <span class="c1"># bigger is deeper</span>
+<span class="n">bubbles</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">"z_index"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">bubbles</span><span class="o">.</span><span class="n">compact</span><span class="p">,</span> <span class="n">bubbles</span><span class="o">.</span><span class="n">item_type</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">bubbles</span><span class="o">.</span><span class="n">item_attributes</span><span class="p">)</span>
+<span class="n">bubbles</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>True Circle ['cx', 'cy', 'r', 'fill']
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-batches-4-0.svg" />
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">item_type</span></code> is the element class of the items (<code class="docutils literal notranslate"><span class="pre">svg.Circle</span></code> for circles and dots, <code class="docutils literal notranslate"><span class="pre">svg.Use</span></code> for
+instances), and <code class="docutils literal notranslate"><span class="pre">item_attributes</span></code> the SVG attributes a compact batch writes on every item. An instance
+batch keeps the shapes it repeats in its <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code>: <code class="docutils literal notranslate"><span class="pre">batch.shape</span></code> is the first, <code class="docutils literal notranslate"><span class="pre">batch.shapes</span></code> all of them.</p>
+<p>Mistakes fail when the batch is made or changed, naming the culprit: arrays that do not broadcast to one
+value per item raise <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> (<code class="docutils literal notranslate"><span class="pre">batch</span> <span class="pre">arguments</span> <span class="pre">do</span> <span class="pre">not</span> <span class="pre">broadcast</span> <span class="pre">together:</span> <span class="pre">cx</span> <span class="pre">(3,),</span> <span class="pre">cy</span> <span class="pre">(2,)</span></code>), a
+gradient given per item and a 3D transform given per item raise <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> saying what to pass instead.</p>
 </section>
 <section id="items-expanding-and-animation">
 <h2>Items, expanding and animation<a class="headerlink" href="#items-expanding-and-animation" title="Link to this heading">¶</a></h2>
@@ -664,7 +704,7 @@ items.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-batches-4-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-batches-5-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">batch.animate</span></code> runs any animation preset on every item. Array arguments with one value per item go to
 their own item, and <code class="docutils literal notranslate"><span class="pre">stagger</span></code> starts each item that many seconds after the previous one:</p>
@@ -682,7 +722,7 @@ their own item, and <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-batches-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-batches-6-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">batch.animate.whole</span></code> animates the batch as one unit and keeps it compact: <code class="docutils literal notranslate"><span class="pre">wave.animate.whole.spin(4)</span></code>
 turns the row around its center, and <code class="docutils literal notranslate"><span class="pre">wave.animate.whole.fade_out(1)</span></code> fades every dot together.</p>
@@ -787,6 +827,7 @@ a copy, so every item stays a separate shape there. Style sheet rules that selec
 <li><a class="reference internal" href="#making-batches">Making batches</a></li>
 <li><a class="reference internal" href="#colors-and-colormaps">Colors and colormaps</a></li>
 <li><a class="reference internal" href="#transforming-and-restyling">Transforming and restyling</a></li>
+<li><a class="reference internal" href="#paint-order-and-inspection">Paint order and inspection</a></li>
 <li><a class="reference internal" href="#items-expanding-and-animation">Items, expanding and animation</a></li>
 <li><a class="reference internal" href="#rendering-and-export">Rendering and export</a></li>
 </ul>

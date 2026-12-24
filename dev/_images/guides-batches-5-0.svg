@@ -1,14 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40" version="1.1">
-  <g fill="navy">
-    <circle cx="10" cy="20" r="6" opacity="1.0" transform="translate(0 -10)"/>
-    <circle cx="30" cy="20" r="6" opacity="1.0" transform="translate(0 -7.7778)"/>
-    <circle cx="50" cy="20" r="6" opacity="1.0" transform="translate(0 -5.5556)"/>
-    <circle cx="70" cy="20" r="6" opacity="1.0" transform="translate(0 -3.3334)"/>
-    <circle cx="90" cy="20" r="6" opacity="1.0" transform="translate(0 -1.1112)"/>
-    <circle cx="110" cy="20" r="6" opacity="1.0"/>
-    <circle cx="130" cy="20" r="6" opacity="1.0"/>
-    <circle cx="150" cy="20" r="6" opacity="1.0"/>
-    <circle cx="170" cy="20" r="6" opacity="1.0"/>
-    <circle cx="190" cy="20" r="6" opacity="1.0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="82.3529" viewBox="-4 6 68 28" version="1.1">
+  <g fill="teal">
+    <circle cx="10" cy="20" r="6"/>
+    <circle cx="30" cy="20" r="6" fill="tomato">
+      <animateTransform attributeName="transform" values="30 20;30 20" additive="sum" begin="0s" dur="1s" repeatCount="indefinite" type="translate"/>
+      <animateTransform attributeName="transform" values="1;1.1;1" additive="sum" begin="0s" dur="1s" repeatCount="indefinite" type="scale"/>
+      <animateTransform attributeName="transform" values="-30 -20;-30 -20" additive="sum" begin="0s" dur="1s" repeatCount="indefinite" type="translate"/>
+    </circle>
+    <circle cx="50" cy="20" r="6"/>
   </g>
 </svg>

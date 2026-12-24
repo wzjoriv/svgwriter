@@ -494,7 +494,8 @@
         <article role="main" id="furo-main-content">
           <section id="render-to-pixels">
 <h1>Render to pixels<a class="headerlink" href="#render-to-pixels" title="Link to this heading">¶</a></h1>
-<p>svgwriter renders with skia and returns numpy arrays.</p>
+<p>To get the pixels of a drawing, call <code class="docutils literal notranslate"><span class="pre">rasterize</span></code>: svgwriter renders with skia and returns a numpy array of
+shape <code class="docutils literal notranslate"><span class="pre">(height,</span> <span class="pre">width,</span> <span class="pre">4)</span></code>, RGBA floats from 0 to 1.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
@@ -504,15 +505,62 @@
 <span class="n">hires</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>                    <span class="c1"># (400, 800, 4)</span>
 <span class="n">thumb</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">pixels</span><span class="o">=</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="mi">64</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>  <span class="c1"># exact size, drawing fitted and centered</span>
 <span class="n">wide</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">pixels</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>                  <span class="c1"># one int is the longer side: shape (200, 400, 4)</span>
-<span class="n">flat</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">background</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
-<span class="n">png</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"png"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">flat</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">background</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>          <span class="c1"># transparent unless a background is given</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pixels</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">hires</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">thumb</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">wide</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">pixels</span><span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">])</span>
 <span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>(100, 200, 4) (400, 800, 4) (64, 64, 4) (200, 400, 4) [0.        0.5019608 0.5019608 1.       ]
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-rendering-0-0.svg" />
 </figure>
-<p>Single elements render on their own, over their stroke-inclusive bounds:</p>
+<p>The options are:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Keyword</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scale</span></code></p></td>
+<td><p>1</p></td>
+<td><p>pixels per user unit</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pixels</span></code></p></td>
+<td><p>the page size times <code class="docutils literal notranslate"><span class="pre">scale</span></code></p></td>
+<td><p>an exact <code class="docutils literal notranslate"><span class="pre">(width,</span> <span class="pre">height)</span></code>, or one int for the longer side; the drawing is fitted and centered</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">padding</span></code></p></td>
+<td><p>0</p></td>
+<td><p>a margin around the content, in user units</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">background</span></code></p></td>
+<td><p>transparent</p></td>
+<td><p>a color painted behind the drawing</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">rasterize</span></code> gives an array to compute with. For a file, <code class="docutils literal notranslate"><span class="pre">doc.export(&quot;png&quot;,</span> <span class="pre">scale=2)</span></code> returns PNG bytes and
+<code class="docutils literal notranslate"><span class="pre">doc.save(&quot;page.png&quot;)</span></code> writes one; JPEG, WebP, TIFF and the other raster formats take <code class="docutils literal notranslate"><span class="pre">dpi=</span></code>, <code class="docutils literal notranslate"><span class="pre">quality=</span></code>
+and their own options (see the <a class="reference internal" href="export.html#what-each-format-keeps"><span class="std std-ref">export guide</span></a>). For a picture to place
+in a drawing, <code class="docutils literal notranslate"><span class="pre">doc.to_image(scale=2)</span></code> returns an <code class="docutils literal notranslate"><span class="pre">svg.Image</span></code> element, and <code class="docutils literal notranslate"><span class="pre">svg.Image(array)</span></code> wraps any
+array, so pixels you computed can be placed, saved or rendered again
+(see <a class="reference internal" href="images.html"><span class="std std-doc">Images</span></a>):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">png</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"png"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>                  <span class="c1"># PNG bytes</span>
+<span class="n">picture</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_image</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>                   <span class="c1"># an &lt;image&gt; element of the page, 200 by 100 units</span>
+<span class="n">dimmed</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">pixels</span> <span class="o">*</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>       <span class="c1"># pixels you changed, as an element again</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">picture</span><span class="p">,</span> <span class="n">dimmed</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-rendering-1-0.svg" />
+</figure>
+<p>Single elements render on their own, over their stroke-inclusive bounds, with the same options:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">star</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">star</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 <span class="n">star</span>
@@ -522,8 +570,26 @@
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-rendering-1-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-rendering-2-0.svg" />
 </figure>
+<section id="animated-drawings">
+<h2>Animated drawings<a class="headerlink" href="#animated-drawings" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">rasterize</span></code> draws the drawing as written, without its animation. <code class="docutils literal notranslate"><span class="pre">svg.ops.rasterize(doc,</span> <span class="pre">seconds=1.5)</span></code>
+renders the moment 1.5 seconds in (the same as <code class="docutils literal notranslate"><span class="pre">doc.snapshot(1.5).rasterize()</span></code>), and also takes SVG text
+in place of a document:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">clock</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">hand</span> <span class="o">=</span> <span class="n">clock</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">29</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">)</span>
+<span class="n">hand</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">spin</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">quarter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">clock</span><span class="p">,</span> <span class="n">seconds</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>     <span class="c1"># the hand a quarter of the way round</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">quarter</span><span class="p">),</span> <span class="n">clock</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-rendering-3-0.svg" />
+</figure>
+<p>Animated GIF, APNG, WebP and video play every frame; see
+<a class="reference internal" href="animation.html#inspecting-and-saving"><span class="std std-ref">Inspecting and saving</span></a> and <a class="reference internal" href="scenes-and-video.html#video-files"><span class="std std-ref">Video files</span></a>.</p>
+</section>
 <section id="what-the-renderer-handles">
 <h2>What the renderer handles<a class="headerlink" href="#what-the-renderer-handles" title="Link to this heading">¶</a></h2>
 <p>skia’s SVG renderer does not load images, draw text or apply <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> sheets. svgwriter renders a working
@@ -539,17 +605,37 @@ pixels and the same file bytes.</p>
 </section>
 <section id="fonts">
 <h2>Fonts<a class="headerlink" href="#fonts" title="Link to this heading">¶</a></h2>
-<p>Text uses installed fonts through skia. <code class="docutils literal notranslate"><span class="pre">font-family</span></code> may list fallbacks (<code class="docutils literal notranslate"><span class="pre">&quot;Inter,</span> <span class="pre">Arial,</span> <span class="pre">sans-serif&quot;</span></code>);
-the first installed family wins and a warning names the substitute when none is found.</p>
+<p>Text renders with the fonts svgwriter measures with: families registered in <code class="docutils literal notranslate"><span class="pre">svg.registry.font</span></code> first,
+then installed ones, with per-character fallback for scripts and emoji the chosen font lacks
+(see <a class="reference internal" href="text.html#fonts-and-scripts"><span class="std std-ref">Fonts and scripts</span></a>). <code class="docutils literal notranslate"><span class="pre">font-family</span></code> may list fallbacks
+(<code class="docutils literal notranslate"><span class="pre">&quot;Inter,</span> <span class="pre">Arial,</span> <span class="pre">sans-serif&quot;</span></code>); the first one found wins, and a warning names the substitute when none is
+found. For pixels that are the same on every machine, use the bundled DejaVu Sans
+(<a class="reference internal" href="text.html#the-bundled-font"><span class="std std-ref">The bundled font</span></a>) or register the font files you use.</p>
 </section>
 <section id="many-documents-at-once">
 <h2>Many documents at once<a class="headerlink" href="#many-documents-at-once" title="Link to this heading">¶</a></h2>
 <p>skia holds Python’s global lock, so threads do not speed up rendering; processes do.
-<code class="docutils literal notranslate"><span class="pre">svg.ops.rasterize_many(documents,</span> <span class="pre">processes=None,</span> <span class="pre">dtype=&quot;uint8&quot;)</span></code> renders a batch in worker
-processes (each document travels as SVG text) and returns the arrays in order. Animated exports take
-<code class="docutils literal notranslate"><span class="pre">processes=</span></code> too: <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;clip.gif&quot;,</span> <span class="pre">processes=None)</span></code>. Pools start in about a second, so they pay off
-for batches of a few dozen non-trivial drawings; scripts on Windows and macOS need the usual
-<code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">__name__</span> <span class="pre">==</span> <span class="pre">&quot;__main__&quot;:</span></code> guard.</p>
+<code class="docutils literal notranslate"><span class="pre">svg.ops.rasterize_many(documents,</span> <span class="pre">processes=None,</span> <span class="pre">dtype=numpy.float32,</span> <span class="pre">**options)</span></code> renders a batch in
+worker processes (each document travels as SVG text) and returns the arrays in order; <code class="docutils literal notranslate"><span class="pre">options</span></code> are those
+of <code class="docutils literal notranslate"><span class="pre">rasterize</span></code>, and <code class="docutils literal notranslate"><span class="pre">dtype=numpy.uint8</span></code> returns 0 to 255 values, four times less data to move between
+processes. Animated exports take <code class="docutils literal notranslate"><span class="pre">processes=</span></code> too: <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;clip.gif&quot;,</span> <span class="pre">processes=None)</span></code>. Pools start
+in about a second, so they pay off for batches of a few dozen non-trivial drawings (smaller batches run in
+this process); scripts on Windows and macOS need the usual <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">__name__</span> <span class="pre">==</span> <span class="pre">&quot;__main__&quot;:</span></code> guard.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="n">frames</span> <span class="o">=</span> <span class="p">[</span><span class="n">clock</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span> <span class="k">for</span> <span class="n">seconds</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>
+<span class="n">arrays</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">rasterize_many</span><span class="p">(</span><span class="n">frames</span><span class="p">,</span> <span class="n">processes</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>   <span class="c1"># processes=None: one per CPU</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">arrays</span><span class="p">),</span> <span class="n">arrays</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">arrays</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="o">*</span><span class="n">frames</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>8 uint8 (60, 60, 4)
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-rendering-4-0.svg" />
+</figure>
+<p>For thousands of shapes in one drawing rather than many drawings, see <a class="reference internal" href="batches.html"><span class="std std-doc">Batches</span></a>.</p>
 </section>
 </section>
 
@@ -609,6 +695,7 @@ for batches of a few dozen non-trivial drawings; scripts on Windows and macOS ne
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Render to pixels</a><ul>
+<li><a class="reference internal" href="#animated-drawings">Animated drawings</a></li>
 <li><a class="reference internal" href="#what-the-renderer-handles">What the renderer handles</a></li>
 <li><a class="reference internal" href="#fonts">Fonts</a></li>
 <li><a class="reference internal" href="#many-documents-at-once">Many documents at once</a></li>
