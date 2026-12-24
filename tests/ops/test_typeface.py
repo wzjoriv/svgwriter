@@ -183,7 +183,7 @@ def test_embed_fonts_subsets_to_the_characters_used():
 def test_face_subset_keeps_a_font_skia_draws_the_same():
     face = svg.Typeface("sans-serif").face()
     subset = face.subset("Kerning AV")
-    original = skia.Font(face.typeface, 30)
+    original = skia.Font(skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(face.data)), 30)
     cut = skia.Font(skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(subset)), 30)
     assert cut.measureText("AV Kern") == pytest.approx(original.measureText("AV Kern"))
     assert face.to_css(text="Kerning").count("base64,") == 1
