@@ -41,15 +41,18 @@ from ._constants import (
     SIDE_KEYS,
 )
 from ._cycles import Resolving
+from ._data import check_data, data_value, flat_data
 from ._files import ThemeFiles
 from ._keys import ThemeKeys
 from ._motion import motion_defaults, motion_of
+from ._palette import dotted_tables, flat_palette, merged_sources
 from ._recipes import note_theme_read, remember_definition, remember_effect, remember_redraw, theme_probe
 from ._resolve import PAINTS, check_role_name, flatten_roles, resolve_role, role_source
 from ._standard import flat_table, standard
 from ._tables import LazyRoles, LazySpecials, RoleTables
 from ._typed import resolve_typed
 from ._validate import renamed_role, role_hint
+from .data import ThemeData
 from .fonts import Fonts
 from .palette import Palette
 
@@ -184,6 +187,8 @@ def _side_source(scheme: str, value: Theme | str | Mapping[str, Any] | None) -> 
         if "dimensions" in unknown:
             raise ThemeError(f"{scheme}: a {scheme} side keeps the dimensions of the theme it belongs to; set "
                              "[dimensions] on the theme itself")
+        if "data" in unknown:
+            raise ThemeError(f"{scheme}.data: both sides of a theme share its data; set data on the theme itself")
         if unknown:
             raise ThemeError(f"{scheme}: unknown key {unknown[0]!r}{suggest(unknown[0], SIDE_KEYS)}; a {scheme} table "
                              f"changes the {', '.join(SIDE_KEYS)} of the theme")
@@ -204,7 +209,9 @@ def _merged_side(old: dict[str, Any] | None, new: Theme | str | Mapping[str, Any
         checked = _side_source(scheme, new) or {}
         for key, value in checked.items():
             current = kept.get(key)
-            if key in ("palette", "motion") and isinstance(current, Mapping):
+            if key == "palette" and isinstance(current, Mapping):
+                kept[key] = {**flat_palette(current), **flat_palette(value)}
+            elif key == "motion" and isinstance(current, Mapping):
                 kept[key] = {**current, **value}
             elif key == "fonts" and isinstance(current, Mapping) and isinstance(value, Mapping):
                 kept[key] = {**current, **{k: {**current.get(k, {}), **v} if isinstance(v, Mapping) else v
@@ -223,15 +230,18 @@ def _merged_side(old: dict[str, Any] | None, new: Theme | str | Mapping[str, Any
 
 
 def _unset(current: Mapping[str, Any], changes: Mapping[str, Any] | None, inherited: Mapping[str, Any]) -> dict[str, Any]:
-    """*current* with *changes* merged in; a change of None takes the *inherited* source back, or drops the key."""
+    """*current* with *changes* merged in; a change of None takes the *inherited* source back, or drops the key, and
+    on a table's name (``code`` for ``code.padding``) does so for every key of the table."""
     merged = dict(current)
     for key, value in (changes or {}).items():
         if value is not None:
             merged[key] = value
-        elif key in inherited:
-            merged[key] = inherited[key]
-        else:
-            merged.pop(key, None)
+            continue
+        for name in dict.fromkeys(name for name in (*merged, *inherited) if name == key or name.startswith(f"{key}.")):
+            if name in inherited:
+                merged[name] = inherited[name]
+            else:
+                merged.pop(name, None)
     return merged
 
 
@@ -259,7 +269,8 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
     palette : Palette or mapping, optional
         Color roles (see :class:`Palette`), over the standard ones of the ``default`` theme: ``border``, ``muted``
         and ``shadow`` derive from ``foreground`` and ``background``, and ``on_primary`` from ``primary``, unless
-        given. Defaults to None (the standard colors).
+        given. A nested mapping is a group of colors (``{"tiger": {"base": ..., "shade": ...}}``). Defaults to
+        None (the standard colors).
     fonts : Fonts, optional
         Families, sizes and weights. Defaults to ``Fonts()``.
     roles : mapping of str to style or callable, optional
@@ -290,6 +301,9 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         dotted keys. Defaults to None (the standard values).
     label : str, optional
         The name shown in docs and menus. Defaults to None, the name in title case.
+    data : mapping, optional
+        Tables and keys of your own (see :attr:`data`): text, numbers, true or false and lists of them, nested
+        mappings giving dotted keys (``{"frame": {"size": "20in"}}`` is ``frame.size``). Defaults to None.
 
     Raises
     ------
@@ -322,7 +336,8 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
     'brand'
     """
 
-    __slots__ = ("_class_rules", "_dark", "_dark_source", "_dimension_sources", "_dimensions", "_document", "_effects",
+    __slots__ = ("_class_rules", "_dark", "_dark_source", "_data_sources", "_data_tables", "_data_values",
+                 "_dimension_sources", "_dimensions", "_document", "_effects",
                  "_extends", "_extends_scheme", "_extends_theme", "_fonts", "_label", "_light", "_light_source", "_motion", "_motion_sources",
                  "_name", "_origins", "_paints", "_palette", "_path_effects", "_resolving", "_role_fonts", "_roles",
                  "_styles")
@@ -333,17 +348,23 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
 
         return theme_picture(self)
 
-    def __init__(self, name: str, palette: Palette | Mapping[str, PaletteSource] | None = None, fonts: Fonts | None = None,
+    def __init__(self, name: str, palette: Palette | Mapping[str, PaletteSource | Mapping[str, Any]] | None = None,
+                 fonts: Fonts | None = None,
                  roles: Mapping[str, RoleSource] | None = None, motion: Mapping[str, Any] | None = None,
                  dark: Theme | str | Mapping[str, Any] | None = None, *, light: Theme | str | Mapping[str, Any] | None = None,
-                 dimensions: Mapping[str, Any] | None = None, label: str | None = None) -> None:
+                 dimensions: Mapping[str, Any] | None = None, label: str | None = None,
+                 data: Mapping[str, Any] | None = None) -> None:
         base = standard()
         sources = palette.sources if isinstance(palette, Palette) else palette or {}
         object.__setattr__(self, "_name", str(name))
         object.__setattr__(self, "_label", None if label is None else str(label))
-        object.__setattr__(self, "_palette", Palette({**base.palette, **sources}))
+        object.__setattr__(self, "_palette", Palette(merged_sources(base.palette, sources)))
         object.__setattr__(self, "_fonts", fonts if fonts is not None else Fonts())
         object.__setattr__(self, "_resolving", Resolving())
+        own = {key: check_data(key, value) for key, value in flat_data(data or {}).items() if value is not None}
+        object.__setattr__(self, "_data_sources", MappingProxyType(own))
+        object.__setattr__(self, "_data_tables", dotted_tables(own))
+        object.__setattr__(self, "_data_values", {})
         object.__setattr__(self, "_dimension_sources",
                            MappingProxyType({**base.dimensions, **flat_table(dimensions or {}, "dimensions")}))
         object.__setattr__(self, "_dimensions", None)
@@ -351,6 +372,8 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         object.__setattr__(self, "_motion", None)
         object.__setattr__(self, "_dimensions", MappingProxyType(resolve_typed(self, "dimensions")))
         object.__setattr__(self, "_motion", MappingProxyType(resolve_typed(self, "motion")))
+        for key in own:
+            data_value(self, key)
         merged = {check_role_name(k): v for k, v in {**base.roles, **flatten_roles(roles or {})}.items()}
         object.__setattr__(self, "_roles", MappingProxyType(merged))
         for role in merged:
@@ -419,8 +442,13 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
                     raise ThemeError(f"{scheme}: unknown theme {link!r}{suggest(link, themes.list())}") from None
             linked = link.side(scheme)
             side = linked.replace(**changes) if changes else linked
+            kept: dict[str, Any] = {}
             if dict(side._dimension_sources) != dict(self._dimension_sources):
-                side = side.replace(dimensions=self._dimension_sources)
+                kept["dimensions"] = self._dimension_sources
+            if dict(side._data_sources) != dict(self._data_sources):
+                kept["data"] = {**dict.fromkeys(side._data_sources), **self._data_sources}
+            if kept:
+                side = side.replace(**kept)
             if side is linked:
                 return side
         else:
@@ -472,6 +500,26 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
     def fonts(self) -> Fonts:
         """Font families, sizes and weights."""
         return self._fonts
+
+    @property
+    def data(self) -> ThemeData:
+        """The tables and keys of your own the theme carries, for the code that uses it (see :class:`ThemeData`).
+
+        A theme file's tables other than ``[palette]``, ``[fonts]``, ``[roles]``, ``[motion]``, ``[dimensions]``,
+        ``[dark]`` and ``[light]`` land here, nested tables as dotted keys, and so do its top-level keys other than
+        ``name``, ``label`` and ``extends``. Variants merge them key by key; both sides of a theme share them. A
+        role, a dimension or an expression references them by key (``{frame.size}``).
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> theme = svg.Theme.from_toml('[frame]\\nsize = "20in"\\ncolumns = 3\\n')
+        >>> theme.data.frame.size.to_user_units(), theme.data["frame.columns"]
+        (1920.0, 3)
+        >>> theme.replace(data={"frame": {"columns": 4}}).data.frame.columns
+        4
+        """
+        return ThemeData(self)
 
     @property
     def extends(self) -> str | tuple[str, ...] | None:
@@ -928,11 +976,12 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         """
         return {name: value for name, value in self.style(role).items() if name in ROLE_ATTRIBUTES}
 
-    def replace(self, *, name: str | None = None, palette: Mapping[str, PaletteSource | None] | None = None,
+    def replace(self, *, name: str | None = None,
+                palette: Mapping[str, PaletteSource | Mapping[str, Any] | None] | None = None,
                 fonts: Fonts | Mapping[str, Any] | None = None, roles: Mapping[str, RoleSource] | None = None,
                 motion: Mapping[str, Any] | None = None, dark: Theme | str | Mapping[str, Any] | None = None,
                 light: Theme | str | Mapping[str, Any] | None = None, dimensions: Mapping[str, Any] | None = None,
-                label: str | None = None) -> Theme:
+                label: str | None = None, data: Mapping[str, Any] | None = None) -> Theme:
         """A variant: palette entries, font values, dimensions and role properties merge into this theme's.
 
         A variant of a registered theme extends it; a variant of anything else keeps what that
@@ -943,8 +992,9 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         name : str, optional
             The variant's name. Defaults to None, which keeps this name.
         palette : mapping, optional
-            Palette sources to replace or add; derived roles follow. None for an entry takes the value of the theme
-            this one extends back (unsets it). Defaults to None.
+            Palette sources to replace or add; derived roles follow. A nested mapping merges into the group of that
+            name key by key (see :class:`Palette`). None for an entry, or a whole group, takes the value of the
+            theme this one extends back (unsets it). Defaults to None.
         fonts : Fonts or mapping, optional
             A whole :class:`Fonts`, or keywords of :meth:`Fonts.replace`. Defaults to None.
         roles : mapping, optional
@@ -964,6 +1014,9 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
             Dimension sources to replace (see :attr:`dimensions`), flat or nested; None unsets one. Defaults to None.
         label : str, optional
             The variant's label. Defaults to None: this label when the name stays, else the new name in title case.
+        data : mapping, optional
+            Keys of your own to replace or add (see :attr:`data`), flat or nested; None unsets a key, or a whole
+            table. Defaults to None.
 
         Returns
         -------
@@ -1006,7 +1059,8 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         if isinstance(fonts, Mapping):
             fonts = self._fonts.replace(**fonts)
         renamed = name is not None and name != self._name
-        sources = _unset(self._palette.sources, palette, parent.palette.sources if parent is not None else standard().palette)
+        sources = merged_sources(self._palette.sources, palette or {},
+                                 parent.palette.sources if parent is not None else standard().palette)
         variant = Theme(name if name is not None else self._name, sources, fonts if fonts is not None else self._fonts,
                         merged, _unset(self._motion_sources, motion, parent._motion_sources if parent is not None
                                        else standard().motion),
@@ -1014,7 +1068,9 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
                         light=_merged_side(self._light_source, light, "light", renamed),
                         dimensions=_unset(self._dimension_sources, flat_table(dimensions or {}, "dimensions"),
                                           parent._dimension_sources if parent is not None else standard().dimensions),
-                        label=label if label is not None else None if renamed else self._label)
+                        label=label if label is not None else None if renamed else self._label,
+                        data=_unset(self._data_sources, flat_data(data or {}),
+                                    parent._data_sources if parent is not None else {}))
         registered = THEMES.find(self._name, plugins=False)
         if registered is self:
             return variant._from_file(self._name, None)
@@ -1102,9 +1158,9 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         if not isinstance(other, Theme):
             return NotImplemented
         return (self._name, self.label, self._palette, self._fonts.to_dict(), self._style_texts(), dict(self.motion),
-                dict(self.dimensions), self._effects, self._path_effects, self._paints) == (
+                dict(self.dimensions), self._effects, self._path_effects, self._paints, dict(self._data_sources)) == (
             other._name, other.label, other._palette, other._fonts.to_dict(), other._style_texts(), dict(other.motion),
-            dict(other.dimensions), other._effects, other._path_effects, other._paints) and (
+            dict(other.dimensions), other._effects, other._path_effects, other._paints, dict(other._data_sources)) and (
             self._dark_source is None) == (other._dark_source is None) and (
             self._dark_source is None or self._own_side("dark") == other._own_side("dark"))
 

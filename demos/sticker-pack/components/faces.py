@@ -1,12 +1,8 @@
 """Faces the whole cast shares: eyes, mouths and blushing cheeks, each drawn from ellipses and arcs of them
 and placed around a face's middle."""
 
-from collections.abc import Mapping
-
 import svgwriter as svg
-
-Palette = Mapping[str, svg.Color]
-"""A theme palette: colors by name."""
+from svgwriter.model.theme import Palette
 
 EYE = 5.2
 """Radius of an open eye; the other measures of a face follow it."""
@@ -29,8 +25,8 @@ def eye(at: svg.Point, *, look: str, palette: Palette, size: float = EYE) -> svg
         return svg.paths.Arc(*at + (0, size * 0.5), size, size * 1.1, start=200, end=340, kind="arc", **_ink(palette))
     if look == "sleepy":
         return svg.paths.Arc(*at, size, size * 0.9, start=20, end=160, kind="arc", **_ink(palette))
-    ball = svg.ellipse(*at, size, size * 1.2, fill=palette["ink"])
-    shine = svg.circle(0, 0, size * 0.36, fill=palette["shine"]).place(ball.bbox.top_right, at="top_right")
+    ball = svg.ellipse(*at, size, size * 1.2, fill=palette.ink)
+    shine = svg.circle(0, 0, size * 0.36, fill=palette.shine).place(ball.bbox.top_right, at="top_right")
     shine.translate(-size * 0.28, size * 0.3)
     return svg.group(ball, shine)
 
@@ -40,11 +36,11 @@ def mouth(middle: svg.Point, *, width: float, palette: Palette, look: str = "smi
     ``"o"`` or a cat's ``"w"``."""
     half = width / 2
     if look == "grin":
-        lips = svg.paths.Arc(*middle, half, width * 0.62, start=0, end=180, kind="chord", fill=palette["ink"])
+        lips = svg.paths.Arc(*middle, half, width * 0.62, start=0, end=180, kind="chord", fill=palette.ink)
         tongue = svg.circle(*lips.bbox.bottom_center, half * 0.62) & lips
-        return svg.group(lips, svg.path(tongue, fill=palette["blush"]))
+        return svg.group(lips, svg.path(tongue, fill=palette.blush))
     if look == "o":
-        return svg.ellipse(*middle + (0, width * 0.3), half * 0.5, width * 0.32, fill=palette["ink"])
+        return svg.ellipse(*middle + (0, width * 0.3), half * 0.5, width * 0.32, fill=palette.ink)
     if look == "w":
         return svg.group(*(svg.paths.Arc(*middle + (side * half / 2, 0), half / 2, width * 0.36, start=0, end=180,
                                          kind="arc", **_ink(palette)) for side in (-1, 1)))
@@ -53,7 +49,7 @@ def mouth(middle: svg.Point, *, width: float, palette: Palette, look: str = "smi
 
 def cheeks(middle: svg.Point, *, apart: float, palette: Palette) -> svg.Group:
     """Two soft pink cheeks *apart* from each other, centered on *middle*."""
-    return svg.group(*(svg.ellipse(*middle + (side * apart / 2, 0), EYE * 1.25, EYE * 0.8, fill=palette["blush"],
+    return svg.group(*(svg.ellipse(*middle + (side * apart / 2, 0), EYE * 1.25, EYE * 0.8, fill=palette.blush,
                                    fill_opacity=0.75) for side in (-1, 1)))
 
 
@@ -67,4 +63,4 @@ def face(middle: svg.Point, *, size: float, palette: Palette, look: str = "open"
 
 def _ink(palette: Palette) -> dict[str, object]:
     """The look of an ink line: no fill and a round-capped stroke."""
-    return {"fill": "none", "stroke": palette["ink"], "stroke_width": LINE, "stroke_linecap": "round"}
+    return {"fill": "none", "stroke": palette.ink, "stroke_width": LINE, "stroke_linecap": "round"}

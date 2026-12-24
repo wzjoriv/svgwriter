@@ -24,13 +24,15 @@ def test_effect_by_name_or_table() -> None:
 @pytest.mark.parametrize(("roles", "message"), [
     ({"box": {"effect": "drop_shadw"}}, "unknown effect 'drop_shadw'; did you mean 'drop_shadow'"),
     ({"box": {"effect": {"name": "drop_shadow", "blurr": 2}}}, "has no option 'blurr'; did you mean 'blur'"),
-    ({"box": {"effect": {"blur": 2}}}, "an effect table needs a name"),
+    ({"box": {"effect": {"blur": 2}}}, "roles.box.effect: this table has no name key, so it looks like a child role"),
+    ({"box": {"effect": {"name": 2}}}, "an effect table needs a name"),
     ({"box": {"effect": 3}}, "expected an effect name"),
     ({"box": {"effect": {"name": "glow", "color": "{palette.nope}"}}}, "unknown reference {palette.nope}"),
     ({"box": {"effect": "glow", "filter": "blur(2px)"}}, "either 'filter' or 'effect'"),
     ({"box": {"fill": {"gradient": "thme"}}}, "unknown gradient 'thme'; did you mean 'theme'"),
     ({"box": {"fill": {"pattern": "dot"}}}, "unknown pattern 'dot'; did you mean 'dots'"),
-    ({"box": {"fill": {"angle": 90}}}, "a paint table names one preset"),
+    ({"box": {"fill": {"angle": 90}}}, "roles.box.fill: this table has no gradient or pattern key, so it looks like a "
+                                       "child role; but 'fill' is a reserved role key"),
     ({"box": {"fill": {"gradient": "theme", "pattern": "dots"}}}, "a paint table names one preset"),
     ({"box": {"fill": {"gradient": "theme", "angel": 90}}}, "has no option 'angel'; did you mean 'angle'"),
     ({"box": {"fill": {"gradient": "theme", "start": [1, 2]}}}, "unsupported option value"),
@@ -39,6 +41,22 @@ def test_effect_by_name_or_table() -> None:
 def test_bad_specs_name_the_role(roles: dict, message: str) -> None:
     with pytest.raises(ThemeError, match=message.replace("(", r"\(").replace("{", r"\{").replace("}", r"\}")):
         LIGHT.replace(roles=roles)
+
+
+@pytest.mark.parametrize(("text", "where", "example"), [
+    ("[roles.box.fill]\nstroke = 'red'\n", "roles.box.fill", '{gradient = "theme"}'),
+    ("[roles.box.stroke.hover]\nfill = 'red'\n", "roles.box.stroke", '{gradient = "theme"}'),
+    ("[roles.box.effect]\nblur = 2\n", "roles.box.effect", '{name = "drop_shadow"}'),
+    ("[roles.box.path_effect]\ndeviation = 2\n", "roles.box.path_effect", '{name = "roughen"}'),
+])
+def test_reserved_keys_cannot_be_child_roles(text: str, where: str, example: str) -> None:
+    with pytest.raises(ThemeError) as caught:
+        svg.Theme.from_toml(text)
+    message = str(caught.value)
+    assert message.startswith(f"{where}: this table has no ") and "so it looks like a child role" in message
+    assert f"like {example}." in message
+    assert message.endswith("The reserved keys are 'effect', 'path-effect', 'path_effect', 'fill', 'stroke'; give the "
+                            "child role another name")
 
 
 def test_effect_none_drops_an_inherited_effect() -> None:

@@ -22,6 +22,7 @@ if TYPE_CHECKING:
 __all__ = ["KeyRow", "ThemeKeys"]
 
 _SECTIONS = ("palette", "fonts", "dimensions", "motion", "roles")
+_DATA = "data"
 
 
 @dataclass(frozen=True)
@@ -77,6 +78,8 @@ def _sources(theme: Theme, section: str) -> dict[str, object]:
         return dict(theme._dimension_sources)
     if section == "motion":
         return dict(theme._motion_sources)
+    if section == _DATA:
+        return dict(theme._data_sources)
     if section == "fonts":
         fonts = theme.fonts.to_dict()
         found: dict[str, object] = {"family": fonts["family"], "monospace": fonts["monospace"]}
@@ -99,6 +102,8 @@ def _value(theme: Theme, section: str, key: str) -> object:
         return theme.dimensions[key]
     if section == "motion":
         return theme.motion[key]
+    if section == _DATA:
+        return theme.data[key]
     if section == "fonts":
         return theme.fonts.lookup(key)
     role, _, prop = key.rpartition(".")
@@ -106,6 +111,19 @@ def _value(theme: Theme, section: str, key: str) -> object:
         found = theme.effect(role) if prop == "effect" else theme.path_effect(role)
         return None if found is None else dict(found)
     return theme.style(role).get(prop, theme.attributes(role).get(prop))
+
+
+def _data_kind(value: object) -> str:
+    """The kind a key of your own holds: ``"length"``, ``"number"``, ``"text"``, ``"boolean"`` or ``"list"``."""
+    from ..units.lengths import Length
+
+    if isinstance(value, Length):
+        return "length"
+    if isinstance(value, bool):
+        return "boolean"
+    if isinstance(value, (int, float)):
+        return "number"
+    return "list" if isinstance(value, tuple) else "text"
 
 
 def _same(first: object, second: object) -> bool:
@@ -157,7 +175,8 @@ class ThemeKeys:
         Returns
         -------
         list of KeyRow
-            The rows, section by section (palette, fonts, dimensions, motion, roles).
+            The rows, section by section (palette, fonts, dimensions, motion, roles), then the keys of your own
+            tables (see :attr:`data`), named as references write them (``frame.size``).
 
         Examples
         --------
@@ -184,6 +203,10 @@ class ThemeKeys:
                 rows.append(KeyRow(full, kind, _plain(source) if not callable(source) else source,
                                    _plain(_value(theme, section, key)), self._origin(section, key, source),
                                    spec.note if spec is not None else ""))
+        for key, source in _sources(theme, _DATA).items():
+            if prefix is None or key.startswith(prefix):
+                value = _value(theme, _DATA, key)
+                rows.append(KeyRow(key, _data_kind(value), source, value, self._origin(_DATA, key, source), ""))
         return rows
 
     def explain(self, key: str) -> str:

@@ -55,10 +55,17 @@ def reference_lookup(theme: Theme, where: str, local: tuple[str, Callable[[str],
             values = theme._dimensions if section == "dimensions" else theme._motion
             if values is not None and key in values:
                 return values[key]
-            if values is None:
+            if values is None and section == "motion":
                 raise ThemeError(f"{where}: {{{path}}} is not ready here; dimensions cannot use motion values")
+            if values is None:
+                raise ThemeError(f"{where}: {{{path}}} is not ready here; a dimension cannot use a key of your own "
+                                 "tables that uses dimensions")
             raise ThemeError(f"{where}: unknown reference {{{path}}}{_close(path, [f'{section}.{k}' for k in values])}")
-        raise ThemeError(f"{where}: unknown reference {{{path}}}")
+        if path in theme._data_sources:
+            from ._data import data_reference
+
+            return data_reference(theme, path)
+        raise ThemeError(f"{where}: unknown reference {{{path}}}{_close(path, list(theme._data_sources))}")
 
     return lookup
 

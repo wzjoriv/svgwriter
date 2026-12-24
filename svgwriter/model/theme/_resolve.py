@@ -58,8 +58,12 @@ def _reference(theme: Theme, where: str, path: str) -> object:
         from ._typed import reference_lookup
 
         return reference_lookup(theme, where)(path)
+    if path in theme._data_sources:
+        from ._data import data_reference
+
+        return data_reference(theme, path)
     raise ThemeError(f"{where}: unknown reference {{{path}}}; use {{palette.name}}, {{fonts.name}}, "
-                     "{dimensions.name} or {motion.name}")
+                     "{dimensions.name}, {motion.name} or a key of your own tables")
 
 
 def resolve_value(theme: Theme, where: str, value: object) -> object:

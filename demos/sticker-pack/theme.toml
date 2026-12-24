@@ -15,38 +15,61 @@ border = "#ddd5ec"
 ink = "#2b2340"            # every character's eyes, mouths and outlines
 blush = "#ff8fa3"
 shine = "#ffffff"
-tiger = "#ff9a2e"
-tiger_shade = "#f07f1a"
-tiger_light = "#ffd8a8"
-stripe = "#3b2a1e"
-cloud = "#f4f8ff"
-cloud_shade = "#e1ebfa"
-cloud_line = "#c9dcf5"
-coffee = "#f7e7cf"
-coffee_shade = "#ecd3b0"
-sleeve = "#b9774a"
-sleeve_shade = "#9c5f37"
-brew = "#7a4a2c"
-steam = "#c7bdd8"
-heart = "#ff5f87"
-heart_shade = "#e8436f"
-star = "#ffc93c"
-star_shade = "#f5ab1b"
-moon = "#fff0a8"
-moon_shade = "#f5d873"
-night = "#5b4bb7"
-ghost = "#f7f2ff"
-ghost_shade = "#ebe4fa"
-ghost_line = "#d8cdf2"
-cactus = "#5cbf6a"
-cactus_dark = "#3e9b52"
-pot = "#e07a4f"
-pot_shade = "#c2603a"
-flower = "#ff6fb1"
+night = "#5b4bb7"          # the sleeping moon's z's
 border_white = "#ffffff"   # the sticker's white edge
 cut = "#ec008c"            # the cut line as drawn on screen; the print file uses magenta ink
 shadow = "#2b2340"
 screen = "#f7f5fb"         # the chat screen behind the messages
+
+# The cast: a group of colors per character. Each has its own color (base) and the shade along the edge away
+# from the light; a line goes around the pale ones, and the rest are the character's other parts.
+
+[palette.tiger]
+base = "#ff9a2e"
+shade = "#f07f1a"
+light = "#ffd8a8"          # ear insides and muzzle
+stripe = "#3b2a1e"
+
+[palette.cloud]
+base = "#f4f8ff"
+shade = "#e1ebfa"
+line = "#c9dcf5"
+
+[palette.coffee]
+base = "#f7e7cf"
+shade = "#ecd3b0"
+brew = "#7a4a2c"
+steam = "#c7bdd8"
+
+[palette.coffee.sleeve]    # a group in a group: palette.coffee.sleeve.shade
+base = "#b9774a"
+shade = "#9c5f37"
+
+[palette.heart]
+base = "#ff5f87"
+shade = "#e8436f"
+
+[palette.star]
+base = "#ffc93c"
+shade = "#f5ab1b"
+
+[palette.moon]
+base = "#fff0a8"
+shade = "#f5d873"
+
+[palette.ghost]
+base = "#f7f2ff"
+shade = "#ebe4fa"
+line = "#d8cdf2"
+
+[palette.cactus]
+base = "#5cbf6a"
+shade = "#3e9b52"
+flower = "#ff6fb1"
+
+[palette.pot]
+base = "#e07a4f"
+shade = "#c2603a"
 
 [fonts]
 family = "'Segoe UI', Helvetica, Arial, 'Pocket Pals', sans-serif"   # the pack's font draws the emoji
