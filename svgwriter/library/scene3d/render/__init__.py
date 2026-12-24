@@ -17,13 +17,16 @@ Examples
 
 from __future__ import annotations
 
+import hashlib
+from collections import OrderedDict
+from collections.abc import Callable
 from dataclasses import dataclass
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, Any, TypeVar
 
 import numpy as np
 
 from ....model.color import Color
-from .._constants import JOIN_CHECKS, KEY_LIGHT, PLANE_TOLERANCE, SEAM_WIDTH
+from .._constants import FLAT_CACHE_SIZE, JOIN_CHECKS, KEY_LIGHT, PLANE_TOLERANCE, SEAM_WIDTH
 from .._math import as_point_3d, transform_points, unit
 from .bsp import build, cached, convex, face_planes, geometry_key
 from .clip import clip, view_planes
@@ -42,6 +45,11 @@ __all__ = ["HIDDEN_MODES", "VISIBILITY_MODES", "Rendered", "render", "render_sha
 
 VISIBILITY_MODES = ("exact", "sort")
 HIDDEN_MODES = ("drop", "keep")
+
+T = TypeVar("T")
+
+_FLAT_RESULTS: OrderedDict[str, Any] = OrderedDict()
+"""The latest pictures' hidden faces and joined runs, by kind and a digest of their viewport polygons."""
 
 
 class _Shading:
@@ -276,14 +284,17 @@ def render_shaded(root: Node, camera: Camera, width: float, height: float, *, vi
     if hidden == "drop":
         from .occlusion import hidden as covered
 
-        gone = covered(flat, alpha[flat.source] >= 1, 1e-9 * max(width, height))
+        opaque, tolerance = alpha[flat.source] >= 1, 1e-9 * max(width, height)
+        gone = _kept("hidden", flat, opaque, tolerance, lambda: covered(flat, opaque, tolerance)).copy()
         flat = flat.take(~gone)
         fragments = fragments.take(~gone)
     if not len(flat):
         return Rendered([], [], shade)
     hexes = np.ravel(Color(shade()).hex)
     polygons = flat.split_list()
-    groups = _join_runs(flat, polygons, 1e-9 * max(width, height))
+    joined = _kept("joined", flat, np.zeros(0), 1e-9 * max(width, height),
+                   lambda: tuple(tuple(run) for run in _join_runs(flat, polygons, 1e-9 * max(width, height))))
+    groups = [list(run) for run in joined]
     whole = _whole_faces(Polygons.join(outlines), [int(flat.source[group[0]]) for group in groups
                                  if len(group) > 1 and len(group) == pieces[flat.source[group[0]]]],
                          view, camera, aspect, width, height, epsilon)
@@ -338,6 +349,23 @@ def _join_runs(flat: Polygons, polygons: list[np.ndarray], epsilon: float) -> li
             else:
                 anchor = later
     return [run for run in runs if run]
+
+
+def _kept(kind: str, flat: Polygons, extra: np.ndarray, epsilon: float, make: Callable[[], T]) -> T:
+    """*make*'s result for the viewport polygons *flat*, kept for the few latest pictures: a view drawn again from its
+    parameters, or a frame whose camera and meshes stayed put, has the same polygons."""
+    digest = hashlib.blake2b(kind.encode(), digest_size=16)
+    for array in (flat.points, flat.counts, flat.source, extra, np.array([epsilon])):
+        digest.update(np.ascontiguousarray(array).tobytes())
+        digest.update(f"{array.dtype}{array.shape}".encode())
+    key = digest.hexdigest()
+    if key in _FLAT_RESULTS:
+        _FLAT_RESULTS.move_to_end(key)
+        return _FLAT_RESULTS[key]  # type: ignore[no-any-return]
+    result = _FLAT_RESULTS[key] = make()
+    while len(_FLAT_RESULTS) > FLAT_CACHE_SIZE:
+        _FLAT_RESULTS.popitem(last=False)
+    return result
 
 
 def _perspective(camera: Camera) -> bool:

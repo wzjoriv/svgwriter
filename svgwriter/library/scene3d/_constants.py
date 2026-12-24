@@ -31,6 +31,7 @@ __all__ = [
     "ARC_RADIUS",
     "AXES",
     "BSP_CACHE_SIZE",
+    "FLAT_CACHE_SIZE",
     "BSP_CANDIDATES",
     "BSP_SPLIT_COST",
     "CENTER",
@@ -149,6 +150,8 @@ RASTER_LAYERS: Final = 4
 
 BSP_CACHE_SIZE: Final = 8
 """Partition trees kept for reuse while only the camera moves."""
+FLAT_CACHE_SIZE: Final = 8
+"""Pictures whose hidden faces and joined runs are kept, for a view drawn again with nothing moved."""
 BSP_CANDIDATES: Final = 6
 """Face planes tried as the splitter of each partition node."""
 BSP_SPLIT_COST: Final = 4

@@ -9,7 +9,7 @@ from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, cast, overload
 
 from ...._internal._constants import INKSCAPE_LABEL
-from ...._internal._generation import _CURRENT
+from ...._internal._generation import _CURRENT, _SHAPES
 from ...._internal._ids import next_id
 from ...._internal._messages import suggest
 from ...._internal._numbers import is_real
@@ -47,6 +47,9 @@ if TYPE_CHECKING:
 
 __all__ = ["AttributeAccess"]
 
+
+_NO_VALUE: Any = object()
+"""``set(name)`` without a value, told apart from ``set(name, None)``."""
 
 _MARKER_KEYS = frozenset({"marker", "marker-start", "marker-mid", "marker-end"})
 _PRESET_KEYS = _MARKER_KEYS | {"filter"}
@@ -332,9 +335,16 @@ class AttributeAccess(_Host):
         """
         return IRI("#" + self.ensure_id(), cast("Element", self))
 
+    @overload
+    def set(self, name: str, value: AttrValue, /, **attributes: AttrValue) -> Self: ...
+    @overload
+    def set(self, /, **attributes: AttrValue) -> Self: ...
     @chainable
-    def set(self, name: str, value: AttrValue) -> Self:
-        """Set one attribute; ``None`` removes it.
+    def set(self, name: str | None = None, value: Any = _NO_VALUE, /, **attributes: AttrValue) -> Self:
+        """Set attributes exactly as given: ``el.set("fill", "red")`` or ``el.set(fill="red", stroke=None)``; ``None`` removes.
+
+        :meth:`update` is the forgiving form: it skips ``None`` values, so optional arguments can be passed
+        straight through, while ``set`` removes what is ``None``.
 
         Attributes in other namespaces use Clark notation: ``"{uri}name"``.
         Colors with alpha are split into the color and its ``*-opacity``
@@ -344,16 +354,18 @@ class AttributeAccess(_Host):
 
         Parameters
         ----------
-        name : str
-            The attribute name, Python or SVG spelling.
-        value : object
-            The new value; None removes the attribute.
+        name : str, optional
+            One attribute name, Python or SVG spelling (dashed, or Clark notation for other namespaces).
+        value : object, optional
+            Its new value; None removes the attribute. Required with `name`.
+        **attributes
+            More attributes in Python spelling; None removes each.
 
         Raises
         ------
         TypeError
             If a length, angle or `~svgwriter.types.Quantity` has the wrong
-            dimension for the attribute (``width`` given an area).
+            dimension for the attribute (``width`` given an area), or `name` is given without a value.
         ValueError
             If the attribute is unsupported, a color string is not a valid
             color or paint, or a color with alpha is given to an attribute
@@ -370,12 +382,20 @@ class AttributeAccess(_Host):
         >>> _ = r.set("stroke_width", 3)
         >>> r.attributes["stroke-width"]
         3
+        >>> r.set(fill="red", stroke_width=None).get("fill"), r.has("stroke-width")
+        ('red', False)
         >>> styled = svg.rect(0, 0, 1, 1, style="fill:#ff0000")
         >>> styled.fill = "blue"
         >>> styled.attributes["style"], styled.has("fill")
         (Style({'fill': 'blue'}), False)
         """
-        self._set(name, value)
+        if name is not None:
+            if value is _NO_VALUE:
+                raise TypeError(f"set({name!r}) needs a value: set({name!r}, value), or set({name}=value); "
+                                "None removes the attribute")
+            self._set(name, value)
+        for key, given in attributes.items():
+            self._set(key, given)
         return self
 
     def _set(self, name: str, value: AttrValue) -> None:
@@ -475,7 +495,7 @@ class AttributeAccess(_Host):
         elif style is None or key not in style:
             if value is not None:
                 _set_item(self.attributes, key, value)  # the tracked dict's write, without its extra call
-                _CURRENT[0] = self.attributes.stamp = None  # type: ignore[attr-defined]
+                _CURRENT[0] = _SHAPES[0] = self.attributes.stamp = None  # type: ignore[attr-defined]
             return
         style[key] = value
         if style:

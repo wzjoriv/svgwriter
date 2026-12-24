@@ -22,10 +22,11 @@ else:
 __all__ = ["colormap", "hex_column", "is_color_column", "rgba_of"]
 
 
-def colormap(colormap: ColormapLike, values: Any, *, vmin: float | None = None, vmax: float | None = None) -> np.ndarray:
-    """Colors for *values* from a colormap, as an ``(..., 3)`` RGB array in ``0..1``.
+def colormap(colormap: ColormapLike, values: Any, *, vmin: float | None = None, vmax: float | None = None) -> Color:
+    """Colors for *values* from a colormap, scaled so *vmin* and *vmax* reach its ends.
 
-    Pass the result as ``fill`` or ``stroke`` of a batch; each item gets its own color.
+    The same as ``Colormap.at``, a color array of the shape of *values*, with the colormap first stretched
+    over the data. Pass the result as ``fill`` or ``stroke`` of a batch; each item gets its own color.
 
     Parameters
     ----------
@@ -41,8 +42,9 @@ def colormap(colormap: ColormapLike, values: Any, *, vmin: float | None = None, 
 
     Returns
     -------
-    numpy.ndarray
-        ``values.shape + (3,)`` RGB in ``0..1``.
+    Color
+        A color array of the shape of *values*; ``.rgb`` gives the ``values.shape + (3,)`` sRGB channels in
+        ``0..1`` and ``.hex`` the hex codes.
 
     Raises
     ------
@@ -51,18 +53,19 @@ def colormap(colormap: ColormapLike, values: Any, *, vmin: float | None = None, 
 
     See Also
     --------
-    svgwriter.colors.Colormap : Colors at values of your own units; ``colormap.at(values)`` reads it unscaled.
+    svgwriter.colors.Colormap.at : Colors at values in the colormap's own units, unscaled.
     svgwriter.colors.colormaps : The registered colormaps.
 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.batch.colormap("viridis", [0, 1]).round(3).tolist()
-    [[0.267, 0.004, 0.329], [0.992, 0.906, 0.145]]
+    >>> colors = svg.batch.colormap("viridis", [0, 1])
+    >>> colors.shape, colors.rgb.round(3).tolist()
+    ((2,), [[0.267, 0.004, 0.329], [0.992, 0.906, 0.145]])
     >>> dots = svg.batch.circles([0, 10, 20], 0, 2, fill=svg.batch.colormap("grays", [0, 5, 10]))
     >>> dots.column("fill").tolist()
     ['#000000', '#808080', '#ffffff']
-    >>> svg.batch.colormap(["navy", "gold"], [0, 1]).round(3).tolist()
+    >>> svg.batch.colormap(["navy", "gold"], [0, 1]).rgb.round(3).tolist()
     [[0.0, 0.0, 0.502], [1.0, 0.843, 0.0]]
     """
     data = np.asarray(values, dtype=float)
@@ -70,8 +73,9 @@ def colormap(colormap: ColormapLike, values: Any, *, vmin: float | None = None, 
     high = float(np.max(data)) if vmax is None else float(vmax)
     source = as_colormap(colormap)
     if high <= low:
-        return np.broadcast_to(source.at(source.domain[0]).rgb, (*data.shape, RGB)).copy()
-    return np.asarray(source.rescale(low, high).at(data.reshape(-1)).rgb).reshape(*data.shape, RGB)
+        end = source.at(source.domain[0])
+        return Color(np.broadcast_to(np.asarray(end), (*data.shape, *np.shape(np.asarray(end)))).copy(), space=end.space)
+    return source.rescale(low, high).at(data)
 
 
 def _is_numeric_color(value: Any) -> bool:

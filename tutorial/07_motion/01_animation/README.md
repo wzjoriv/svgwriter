@@ -131,9 +131,9 @@ blade.add(svg.AnimateTransform.spin(100, 100, dur=SPEED))
 
 track = blocks.define(svg.path().circle(100, 100, 70))
 dot = blocks.add(svg.circle(8, fill="tomato"))
-dot.add(svg.AnimateMotion(svg.elements.MPath(track), dur=SPEED * 2, repeat_count=float("inf")))
+dot.add(svg.AnimateMotion(svg.MPath(track), dur=SPEED * 2, repeat_count=float("inf")))
 dot.add(svg.Animate(attribute_name="r", values=[6, 10, 6], dur=1, repeat_count=float("inf")))
-dot.add(svg.elements.Set("visibility", "hidden", begin=SPEED * 4, fill=svg.types.AnimationFill.FREEZE))
+dot.add(svg.Set("visibility", "hidden", begin=SPEED * 4, fill=svg.types.AnimationFill.FREEZE))
 blocks
 ```
 

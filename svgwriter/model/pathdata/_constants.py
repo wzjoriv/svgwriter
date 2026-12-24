@@ -20,6 +20,7 @@ __all__ = [
     "NORMALIZED",
     "QUARTER_TURN",
     "SEPARATORS",
+    "TEXTS",
 ]
 
 FULL_TURN: Final = 2.0 * math.pi
@@ -29,6 +30,8 @@ QUARTER_TURN: Final = 90.0
 
 NORMALIZED: Final = "_normalized"
 """The instance field keeping a path's :meth:`~svgwriter.model.pathdata.PathData.normalize` result (paths never change)."""
+TEXTS: Final = "_texts"
+"""The instance field keeping a path's :meth:`~svgwriter.model.pathdata.PathData.svg_value` texts by ``(precision, compact)``."""
 
 CURVE_SAMPLES: Final = 16
 ARC_SAMPLES: Final = 32

@@ -230,8 +230,8 @@ def test_file_save_reimports_and_builds(root: Path) -> None:
         version = live.version
         (root / "main.py").write_text(MAIN.replace("size=(10, 80)", "size=(10, 40)").replace("#0ea5e9", "#f43f5e"),
                                       encoding="utf-8")
-        deadline = time.monotonic() + WAIT
         _settled(live, version)
+        deadline = time.monotonic() + WAIT
         while "knobs.svg" not in _outputs(root):
             assert time.monotonic() < deadline
             time.sleep(0.05)

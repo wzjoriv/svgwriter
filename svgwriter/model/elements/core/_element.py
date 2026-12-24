@@ -9,9 +9,10 @@ from collections.abc import Callable, Mapping
 from typing import TYPE_CHECKING, Any, ClassVar, Final, Literal, TypeVar, overload
 
 from ...._internal import _generation
-from ...._internal._boxes import BOXES
+from ...._internal._boxes import BOXES, SHAPE_BOXES
 from ...._internal._component import CALL, MADE_BY, declare, to_plain
 from ...._internal._constants import (
+    COMPUTED_MEMO,
     CONNECTOR_LABEL,
     DEFAULT_PRECISION,
     FOLLOWERS,
@@ -19,7 +20,7 @@ from ...._internal._constants import (
     ISOLATED_LAYERS,
 )
 from ...._internal._follow import is_follower, track
-from ...._internal._generation import _CURRENT, _IDS, Attributes, Children
+from ...._internal._generation import _CURRENT, _IDS, _SHAPES, Attributes, Children
 from ...._internal._parts import DRAWN, EDITED, EDITS, PARTS, edited, remember
 from ...._internal._theme_frames import BUILT_IN, built_in
 from ....errors import UnknownAttributeError, UnknownKeywordError
@@ -28,7 +29,7 @@ from ...attributes.values import format_value
 from ._access import AttributeAccess
 from ._categories import Category, ContentModel
 from ._compose import Composable
-from ._constants import GEOMETRY_PROPERTIES, INSTANCE_FIELDS, OPEN_PREFIXES
+from ._constants import GEOMETRY_PROPERTIES, INSTANCE_FIELDS, MOVES, OPEN_PREFIXES
 from ._construct import Construction
 from ._display import Displayable
 from ._factory import _Shortcut
@@ -228,7 +229,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
             elif name == "children" and type(value) is not Children:
                 value = Children(value)
             object.__setattr__(self, name, value)
-            _CURRENT[0] = None
+            _CURRENT[0] = _SHAPES[0] = None
             if name != "parent" and (self.__dict__.get("parent") is not None or self.tag == "svg"):
                 _IDS[0] = None
             return
@@ -245,11 +246,13 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         if hasattr(type(self), name) and not (key in KNOWN_ATTRIBUTES and _shortcut(type(self), name)):
             object.__setattr__(self, name, value)
             _CURRENT[0] = None
+            if name not in MOVES:
+                _SHAPES[0] = None
             return
         if key not in KNOWN_ATTRIBUTES and key not in self.attributes:
             if not type(self).__module__.startswith("svgwriter"):
                 object.__setattr__(self, name, value)  # a field of a user's own subclass (``self.label = ...``)
-                _CURRENT[0] = None
+                _CURRENT[0] = _SHAPES[0] = None
                 return
             raise UnknownAttributeError(type(self).__name__, name, type(self))
         self.set(key, value)
@@ -545,6 +548,8 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         duplicate.__dict__.pop(FOLLOWERS, None)  # the original's pending layers and isolation cache stay its own
         duplicate.__dict__.pop(ISOLATED_LAYERS, None)
         duplicate.__dict__.pop(BOXES, None)  # boxes are kept per element
+        duplicate.__dict__.pop(COMPUTED_MEMO, None)
+        duplicate.__dict__.pop(SHAPE_BOXES, None)
         duplicate.__dict__.pop(DRAWN, None)
         duplicate.__dict__.pop("_id_index", None)
         if "_id_counts" in self.__dict__:

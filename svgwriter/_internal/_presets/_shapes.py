@@ -10,7 +10,7 @@ from .._broadcast import broadcast_shape
 from .._points import centered as centered_shape
 from .._points import ended
 from .._registry import Registry
-from .._roles import with_role
+from .._roles import default_role, with_role
 from .._typing import P
 from ._samples import mark_sample
 
@@ -83,9 +83,22 @@ class ShapePresets(Registry[Callable[..., "Element"]]):
             if ends:
                 built = ended(built)
             built = built if centered is None else centered_shape(centered)(built)
+            built = _with_default_role(built, role)
             built.__svgwriter_role__ = role  # type: ignore[attr-defined]
             return self._add(label, mark_sample(built, sample), replace=replace)  # type: ignore[return-value]
 
         return decorate if item is None else decorate(item)
 
     __call__ = register
+
+
+def _with_default_role(function: Callable[..., E], role: str | None) -> Callable[..., E]:
+    """*function*, marking what it returns with its default *role* so ``as_role`` replaces it."""
+    if role is None:
+        return function
+
+    @functools.wraps(function)
+    def marked(*args: Any, **kwargs: Any) -> E:
+        return default_role(function(*args, **kwargs), role)
+
+    return marked

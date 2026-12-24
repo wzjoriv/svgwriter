@@ -39,7 +39,8 @@ class AlongPath:
         Parameters
         ----------
         t : float
-            Fraction of the total length, clamped to 0..1.
+            Fraction of the total length, clamped to 0..1: 0 is where the outline starts, 1 where it
+            ends (the same point again on a closed shape). See Notes for where each shape starts.
 
         Returns
         -------
@@ -53,13 +54,37 @@ class AlongPath:
 
         See Also
         --------
+        at_length : The same at a distance along.
         tangent_at : The direction there.
+
+        Notes
+        -----
+        *t* runs by arc length, the same distance for the same step of *t*, on every shape; it is not
+        an angle. Where it starts and which way it runs, on screen (y pointing down):
+
+        - circle and ellipse: t = 0 at the rightmost point ``(cx + rx, cy)``, running clockwise, so
+          t = 0.25 is the bottom, 0.5 the left and 0.75 the top. On an ellipse, t = 0.125 is an eighth
+          of the way round the outline, not the point at 45 degrees.
+        - rect: t = 0 at the top-left corner (``(x + rx, y)`` when the corners are rounded), running
+          clockwise: along the top edge to the right first.
+        - line: from ``(x1, y1)`` to ``(x2, y2)``.
+        - polyline and polygon: from the first point through the points in order; a polygon then closes
+          back to the first.
+        - path: from its first ``M`` along the commands in order, subpath after subpath; the jumps between
+          subpaths add no length.
+
+        Lengths are measured in parent coordinates, so a transform that stretches the shape changes them.
 
         Examples
         --------
         >>> import svgwriter as svg
         >>> svg.line(0, 0, 10, 0).at(0.25)
         Point(x=2.5, y=0.0)
+        >>> ring = svg.circle(0, 0, 10)
+        >>> [tuple(round(v) + 0 for v in ring.at(t)) for t in (0, 0.25, 0.5, 0.75)]  # right, bottom, left, top
+        [(10, 0), (0, 10), (-10, 0), (0, -10)]
+        >>> svg.rect(0, 0, 20, 10).at(0.1)  # along the top edge, rightwards
+        Point(x=6.0, y=0.0)
         """
         from ....ops.measure import at_length
 
@@ -71,7 +96,8 @@ class AlongPath:
         Parameters
         ----------
         t : float
-            Fraction of the total length, clamped to 0..1.
+            Fraction of the total length, clamped to 0..1; where it starts and which way it runs on each
+            shape is in the Notes of :meth:`at`.
 
         Returns
         -------
@@ -97,7 +123,7 @@ class AlongPath:
         Parameters
         ----------
         t : float
-            Fraction of the total length, clamped to 0..1.
+            Fraction of the total length, clamped to 0..1, as for :meth:`at`.
 
         Returns
         -------
@@ -118,7 +144,7 @@ class AlongPath:
         Parameters
         ----------
         t : float
-            Fraction of the total length, clamped to 0..1.
+            Fraction of the total length, clamped to 0..1, as for :meth:`at`.
 
         Returns
         -------

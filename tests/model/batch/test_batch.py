@@ -90,8 +90,8 @@ def test_one_value_for_all_sits_on_the_group_when_inherited():
 
 
 def test_colormaps():
-    assert svg.batch.colormap("grays", [0, 1, 2]).tolist() == [[0, 0, 0], [0.5, 0.5, 0.5], [1, 1, 1]]
-    assert svg.batch.colormap("magma", [5], vmin=0, vmax=1)[0] == pytest.approx(svg.Color.from_string("#fcfdbf").rgba[:3])
+    assert svg.batch.colormap("grays", [0, 1, 2]).rgb.tolist() == [[0, 0, 0], [0.5, 0.5, 0.5], [1, 1, 1]]
+    assert svg.batch.colormap("magma", [5], vmin=0, vmax=1)[0].rgb == pytest.approx(svg.Color.from_string("#fcfdbf").rgba[:3])
     assert set(svg.colors.colormaps.list()) >= {"viridis", "plasma", "inferno", "magma", "cividis", "turbo"}
     with pytest.raises(ValueError, match="viridis"):
         svg.batch.colormap("rainbow", [1])
@@ -105,15 +105,17 @@ def test_the_colormap_list_moved_to_the_colormaps_catalog():
 def test_a_colormap_takes_a_colormap_and_keeps_the_shape_of_the_values():
     colormap = svg.colors.Colormap(["black", "white"], stops=[-10, 30], space="srgb")
     colors = svg.batch.colormap(colormap, [[0, 5], [10, 15]], vmin=0, vmax=10)
-    assert colors.shape == (2, 2, 3)
-    assert colors[0, 1].tolist() == pytest.approx([0.5, 0.5, 0.5])
-    assert svg.batch.colormap("viridis", [4, 4, 4]).tolist() == [list(svg.colors.colormaps.viridis.colors[0].rgb)] * 3
+    assert isinstance(colors, svg.Color) and colors.shape == (2, 2) and colors.rgb.shape == (2, 2, 3)
+    assert colors[0, 1].rgb == pytest.approx((0.5, 0.5, 0.5))
+    assert colors.hex.tolist() == colormap.rescale(0, 10).at([[0, 5], [10, 15]]).hex.tolist()
+    flat = svg.batch.colormap("viridis", [4, 4, 4])
+    assert flat.shape == (3,) and flat.rgb.tolist() == [list(svg.colors.colormaps.viridis.colors[0].rgb)] * 3
 
 
 def test_a_colormap_of_your_own_colors_spaces_them_evenly():
     colormap = svg.batch.colormap(["black", "#ff0000", "white"], [0, 5, 10, 20], vmax=10)
-    assert colormap.tolist() == [[0, 0, 0], [1, 0, 0], [1, 1, 1], [1, 1, 1]]
-    assert svg.batch.colormap((svg.colors.navy, "navy"), [3]).tolist() == [list(svg.colors.navy.rgb)]
+    assert colormap.rgb.tolist() == [[0, 0, 0], [1, 0, 0], [1, 1, 1], [1, 1, 1]]
+    assert svg.batch.colormap((svg.colors.navy, "navy"), [3]).rgb.tolist() == [list(svg.colors.navy.rgb)]
     with pytest.raises(ValueError, match="at least two"):
         svg.batch.colormap(["red"], [1])
 

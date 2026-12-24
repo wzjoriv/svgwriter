@@ -28,6 +28,7 @@ __all__ = [
     "IMPORT_DEPTH",
     "IMPORT_RE",
     "COMBINATORS",
+    "SIBLING_COMBINATORS",
     "COMMENT_RE",
     "COMPOUND_RE",
     "FUNC_IRI_RE",
@@ -101,6 +102,8 @@ FUNC_IRI_RE: Final = re.compile(r"""^\s*url\(\s*(['"]?)(.*?)\1\s*\)\s*$""")
 
 SEPARATORS: Final = re.compile(r"[\s,]+")
 COMBINATORS: Final = frozenset({">", "+", "~"})
+SIBLING_COMBINATORS: Final = frozenset({"+", "~"})
+"""Combinators that test the siblings before an element."""
 DESCENDANT: Final = " "
 ANY_TAG: Final = "*"
 FIRST_CHILD: Final = ":first-child"

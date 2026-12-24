@@ -25,6 +25,7 @@ from ._constants import (
     RULE_SET_CACHE_SIZE,
     RULES_KEPT,
     SHEET_CACHE_SIZE,
+    SIBLING_COMBINATORS,
     TAG_KEY,
     UNIVERSAL_KEY,
 )
@@ -140,6 +141,9 @@ class RuleSet(list[Rule]):
         Candidates by ``(kind, name)``: the rightmost compound's id, first class or tag, else universal.
     attribute_names : tuple of str
         Every attribute an attribute selector of the set tests.
+    positional : bool
+        Whether a selector of the set tests an element's place among its siblings (``:first-child``, ``+``
+        or ``~``).
 
     See Also
     --------
@@ -157,13 +161,17 @@ class RuleSet(list[Rule]):
         super().__init__(rules)
         self.buckets: dict[tuple[str, str], list[Candidate]] = {}
         names: set[str] = set()
+        positional = False
         for position, rule in enumerate(self):
             selector = compile_selector(rule.selector)
             if selector is None:
                 continue
             self.buckets.setdefault(selector.key, []).append((position, rule, selector))
             names.update(name for compound in selector.compounds for name, _, _ in compound.attributes)
+            positional = positional or any(compound.first_child for compound in selector.compounds) or any(
+                combinator in SIBLING_COMBINATORS for combinator in selector.combinators)
         self.attribute_names = tuple(sorted(names))
+        self.positional = positional
 
     def candidates(self, tag: str, ident: str | None, classes: Iterable[str]) -> list[Candidate]:
         """The rules that can match an element, by its tag, id and classes, in set order.
