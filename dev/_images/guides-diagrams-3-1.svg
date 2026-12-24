@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="260" height="90" viewBox="0 0 260 90" version="1.1" font-family="sans-serif">
+  <defs>
+    <marker id="s4529a4_marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <polygon points="0,0 10,5 0,10" fill="#1e1e1e"/>
+    </marker>
+  </defs>
+  <rect id="s4529a4_rect1" x="10" y="25" width="80" height="40" rx="6" fill="#a5d8ff" stroke="#1e1e1e"/>
+  <text x="50" y="50" font-size="14" text-anchor="middle">Ask</text>
+  <ellipse id="s4529a4_ellipse1" cx="210" cy="45" rx="40" ry="22" fill="#b2f2bb" stroke="#1e1e1e"/>
+  <path d="M90 45 L170 45" marker-end="url(#s4529a4_marker1)" fill="none" stroke="#1e1e1e" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#s4529a4_rect1" inkscape:connection-end="#s4529a4_ellipse1"/>
+  <text transform="translate(117.8203 37.6797)">yes</text>
+</svg>

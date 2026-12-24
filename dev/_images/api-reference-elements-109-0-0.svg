@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="100" height="40" viewBox="0 0 100 40" version="1.1">
-  <rect id="sc06b13_rect1" x="0" y="10" width="20" height="20"/>
-  <rect id="sc06b13_rect2" x="80" y="10" width="20" height="20" transform="translate(0 10)"/>
-  <path d="M20 21.25 L80 28.75" stroke="black" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#sc06b13_rect1" inkscape:connection-end="#sc06b13_rect2"/>
+  <rect id="s0502db_rect1" x="0" y="10" width="20" height="20"/>
+  <rect id="s0502db_rect2" x="80" y="10" width="20" height="20" transform="translate(0 10)"/>
+  <path d="M20 21.25 L80 28.75" fill="none" stroke="black" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#s0502db_rect1" inkscape:connection-end="#s0502db_rect2"/>
 </svg>

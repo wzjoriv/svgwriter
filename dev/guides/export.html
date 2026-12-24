@@ -638,7 +638,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">.dxf</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>CAD polylines in mm, one DXF layer per <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code> (else per color); import reads lines, polylines, circles, arcs, ellipses and layers</p></td>
+<td><p>CAD drawing in mm: circles, polylines, dashes as line types, <code class="docutils literal notranslate"><span class="pre">text=True</span></code> for editable text; one DXF layer per <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code> (else per color); import reads lines, polylines, arcs, circles, ellipses, splines, fills, text, blocks, colors, line types and layers</p></td>
 </tr>
 <tr class="row-odd"><td><p>HPGL</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.hpgl</span></code> <code class="docutils literal notranslate"><span class="pre">.plt</span></code></p></td>
@@ -662,13 +662,13 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">.excalidraw</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>writes outlines, text, images and links; import reads shapes, arrows, text, images and groups (also <code class="docutils literal notranslate"><span class="pre">.json</span></code>)</p></td>
+<td><p>native rectangles, ellipses and diamonds, connectors as arrows bound to their shapes with arrowheads and labels, text, images, groups and links; import reads them back, bound arrows as connectors, frames as clipped groups (also <code class="docutils literal notranslate"><span class="pre">.json</span></code>) (<a class="reference internal" href="diagrams.html#excalidraw"><span class="std std-ref">Excalidraw</span></a>)</p></td>
 </tr>
 <tr class="row-odd"><td><p>draw.io</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.drawio</span></code> <code class="docutils literal notranslate"><span class="pre">.drawio.svg</span></code> <code class="docutils literal notranslate"><span class="pre">.drawio.png</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>editable cells: rectangles and ellipses stay native, other outlines become stencils that keep their curves, connectors become edges glued to their shapes, centered text becomes the shape’s label; groups, layers, links, one page per document (<code class="docutils literal notranslate"><span class="pre">page=None</span></code> reads all); <code class="docutils literal notranslate"><span class="pre">.drawio.svg</span></code> and <code class="docutils literal notranslate"><span class="pre">.drawio.png</span></code> are pictures that carry the diagram; <code class="docutils literal notranslate"><span class="pre">compressed=True</span></code>; import reads draw.io’s shapes, stencils, edges with waypoints, labels, groups and compressed pages (also <code class="docutils literal notranslate"><span class="pre">.dio</span></code>) (<a class="reference internal" href="diagrams.html#draw-io"><span class="std std-ref">draw.io</span></a>)</p></td>
+<td><p>editable cells: rectangles, ellipses and diamonds stay native, other outlines become stencils that keep their curves, connectors become edges glued to their shapes with their labels, element ids the cell ids, centered text becomes the shape’s label; groups, layers, links, one page per document (<code class="docutils literal notranslate"><span class="pre">page=None</span></code> reads all); <code class="docutils literal notranslate"><span class="pre">.drawio.svg</span></code> and <code class="docutils literal notranslate"><span class="pre">.drawio.png</span></code> are pictures that carry the diagram; <code class="docutils literal notranslate"><span class="pre">compressed=True</span></code>; import reads draw.io’s shapes, stencils, edges with waypoints, labels, groups and compressed pages (also <code class="docutils literal notranslate"><span class="pre">.dio</span></code>) (<a class="reference internal" href="diagrams.html#draw-io"><span class="std std-ref">draw.io</span></a>)</p></td>
 </tr>
 <tr class="row-even"><td><p>GeoJSON</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.geojson</span></code></p></td>
@@ -720,15 +720,15 @@
 </tr>
 <tr class="row-even"><td><p>Graphviz DOT</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.dot</span></code> <code class="docutils literal notranslate"><span class="pre">.gv</span></code></p></td>
-<td class="text-center"><p>—</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>laid out by Graphviz (<code class="docutils literal notranslate"><span class="pre">dot</span></code>, or <code class="docutils literal notranslate"><span class="pre">SVGWRITER_DOT</span></code>)</p></td>
+<td class="text-center"><p>✓</p></td>
+<td><p>import laid out by Graphviz (<code class="docutils literal notranslate"><span class="pre">dot</span></code>, or <code class="docutils literal notranslate"><span class="pre">SVGWRITER_DOT</span></code>); export writes the shapes joined by connectors as a digraph: nodes with their labels, outlines, colors and places (<code class="docutils literal notranslate"><span class="pre">pos</span></code>, for <code class="docutils literal notranslate"><span class="pre">neato</span> <span class="pre">-n</span></code>), edges with labels, arrowheads and dashes, groups as clusters (<a class="reference internal" href="diagrams.html#diagrams"><span class="std std-ref">diagram languages</span></a>)</p></td>
 </tr>
 <tr class="row-odd"><td><p>Mermaid</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.mmd</span></code> <code class="docutils literal notranslate"><span class="pre">.mermaid</span></code></p></td>
-<td class="text-center"><p>—</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>flowcharts need no tool (built-in parser and layout); other diagrams use <code class="docutils literal notranslate"><span class="pre">mmdc</span></code> (<code class="docutils literal notranslate"><span class="pre">SVGWRITER_MMDC</span></code>)</p></td>
+<td class="text-center"><p>✓</p></td>
+<td><p>flowcharts need no tool (built-in parser and layout); other diagrams use <code class="docutils literal notranslate"><span class="pre">mmdc</span></code> (<code class="docutils literal notranslate"><span class="pre">SVGWRITER_MMDC</span></code>); export writes a flowchart of the shapes joined by connectors, with node shapes, colors (<code class="docutils literal notranslate"><span class="pre">style</span></code>), edge labels, arrowheads and dashes, groups as subgraphs</p></td>
 </tr>
 <tr class="row-even"><td><p>PlantUML</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.puml</span></code> <code class="docutils literal notranslate"><span class="pre">.plantuml</span></code></p></td>
@@ -738,9 +738,9 @@
 </tr>
 <tr class="row-odd"><td><p>D2</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.d2</span></code></p></td>
-<td class="text-center"><p>—</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>drawn by <code class="docutils literal notranslate"><span class="pre">d2</span></code></p></td>
+<td class="text-center"><p>✓</p></td>
+<td><p>import drawn by <code class="docutils literal notranslate"><span class="pre">d2</span></code>; export writes the shapes joined by connectors: shapes, colors, edge labels, arrowheads and dashes, groups as containers</p></td>
 </tr>
 <tr class="row-even"><td><p>LaTeX math</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svg.latex(...)</span></code></p></td>
@@ -919,9 +919,9 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>yes</p></td>
 <td><p>yes</p></td>
 <td><p>picture</p></td>
-<td><p>dashed style</p></td>
+<td><p>dashed or dotted style (other patterns reported)</p></td>
 <td><p>yes</p></td>
-<td><p>no</p></td>
+<td><p>DXF line types</p></td>
 </tr>
 <tr class="row-odd"><td><p>caps, joins</p></td>
 <td><p>yes</p></td>
@@ -1010,9 +1010,9 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>text boxes</p></td>
 <td><p>text boxes</p></td>
 <td><p>picture</p></td>
-<td><p>text</p></td>
+<td><p>text, regular face (bold and italic reported)</p></td>
 <td><p>text and shape labels</p></td>
-<td><p>outlines</p></td>
+<td><p>outlines; DXF text with <code class="docutils literal notranslate"><span class="pre">text=True</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>images</p></td>
 <td><p>yes</p></td>
@@ -1049,7 +1049,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>shapes</p></td>
 <td><p>shapes</p></td>
 <td><p>picture</p></td>
-<td><p>shapes</p></td>
+<td><p>arrowheads on connectors and arrows, shapes elsewhere</p></td>
 <td><p>arrowheads on connectors, shapes elsewhere</p></td>
 <td><p>outlines</p></td>
 </tr>
@@ -1088,7 +1088,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>drawn flat</p></td>
 <td><p>drawn flat</p></td>
 <td><p>picture</p></td>
-<td><p>drawn flat</p></td>
+<td><p>kept in each element’s <code class="docutils literal notranslate"><span class="pre">customData</span></code>, locked ones locked, both ways</p></td>
 <td><p>draw.io layers, both ways</p></td>
 <td><p>DXF, HPGL and G-code layers, both ways</p></td>
 </tr>
@@ -1135,8 +1135,9 @@ again in the same format gives the same drawing.</p>
 <p>PowerPoint and Word place pictures by their bounding box, so a rotated or skewed image comes out upright, and
 group opacity is multiplied into each shape’s own transparency. A radial gradient becomes a
 PowerPoint path gradient centered on the gradient’s center, which matches circles and differs on
-ellipses. Excalidraw writes every outline as a <code class="docutils literal notranslate"><span class="pre">line</span></code> element, with Excalidraw’s own dash pattern;
-its elements have no holes, so the inside of a ring or of a letter such as “o” comes out filled.</p>
+ellipses. Excalidraw writes outlines it has no shape for as <code class="docutils literal notranslate"><span class="pre">line</span></code> elements, with Excalidraw’s own dash
+patterns; its elements have no holes, so the inside of a ring or of a letter such as “o” comes out filled,
+and the export reports it.</p>
 </section>
 <section id="pictures-where-an-effect-has-no-shape">
 <h2>Pictures where an effect has no shape<a class="headerlink" href="#pictures-where-an-effect-has-no-shape" title="Link to this heading">¶</a></h2>
@@ -1197,7 +1198,14 @@ Hidden layers are kept but switched off and frozen, locked layers are locked, an
 layer go on layer <code class="docutils literal notranslate"><span class="pre">0</span></code>. A layer inside a layer is named <code class="docutils literal notranslate"><span class="pre">Outer$Inner</span></code>, since DXF does not allow <code class="docutils literal notranslate"><span class="pre">/</span></code> in a
 layer name. Reading a DXF file gives each layer back as an <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code> (nested again for <code class="docutils literal notranslate"><span class="pre">Outer$Inner</span></code>)
 with its visibility and lock; layer <code class="docutils literal notranslate"><span class="pre">0</span></code> and layers named by a hex color stay plain paths. A document
-without layers writes one DXF layer per color, named by its hex code, as before.</p>
+without layers writes one DXF layer per color, named by its hex code.</p>
+<p>Circles stay DXF circles, dashed strokes get a line type of their dash pattern, and <code class="docutils literal notranslate"><span class="pre">text=True</span></code> writes
+text as DXF <code class="docutils literal notranslate"><span class="pre">TEXT</span></code> that stays editable in a CAD program (by default text is drawn as its outlines, exact
+everywhere and ready for a cutter). Reading a DXF file from a CAD program draws lines, polylines (with
+their arcs and widths), circles, arcs, ellipses, splines, <code class="docutils literal notranslate"><span class="pre">SOLID</span></code> and hatch fills, <code class="docutils literal notranslate"><span class="pre">TEXT</span></code> and <code class="docutils literal notranslate"><span class="pre">MTEXT</span></code>, and
+block references (<code class="docutils literal notranslate"><span class="pre">INSERT</span></code>, and the blocks dimensions draw) placed, scaled and turned, each in its true
+color, color index or layer color, with its line type’s dashes and its line weight. Entities it cannot
+draw (points, 3D solids, images) are named in the reading’s report: <code class="docutils literal notranslate"><span class="pre">reading</span> <span class="pre">dxf:</span> <span class="pre">1</span> <span class="pre">DXF</span> <span class="pre">entity</span> <span class="pre">skipped:</span> <span class="pre">POINT</span></code>.</p>
 <p><strong>HPGL and G-code.</strong> Each layer is one pass, in the order the layers are first drawn, and hidden layers
 are left out, so hiding a layer is how you keep guides off the machine. HPGL selects pen 1 for the first
 layer, pen 2 for the second and so on, after a <code class="docutils literal notranslate"><span class="pre">CO&quot;name&quot;</span></code> comment; <code class="docutils literal notranslate"><span class="pre">pens={&quot;name&quot;:</span> <span class="pre">number}</span></code> picks the pen of
@@ -1300,7 +1308,7 @@ same but are shapes. Only raster formats turn text into pixels.</p>
 <td><p>nothing</p></td>
 </tr>
 <tr class="row-odd"><td><p>Excalidraw</p></td>
-<td><p>everything, as text elements with size, color, opacity and rotation (Helvetica, Cascadia or Virgil)</p></td>
+<td><p>everything, as text elements with size, color, opacity and rotation (Helvetica, Cascadia or Virgil); a text centered on a shape, or a connector’s label, bound to it</p></td>
 <td><p>nothing</p></td>
 </tr>
 <tr class="row-even"><td><p>draw.io</p></td>

@@ -498,7 +498,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">SUGGESTIONS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._keywords</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rename</span><span class="p">,</span> <span class="n">renamed_keyword</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._losses</span><span class="w"> </span><span class="kn">import</span> <span class="n">reported</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._losses</span><span class="w"> </span><span class="kn">import</span> <span class="n">reported</span><span class="p">,</span> <span class="n">reporting</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Registry</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnknownNameError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -506,6 +506,7 @@
     <span class="n">DEFAULT_PRIORITY</span><span class="p">,</span>
     <span class="n">EXTENSION_DOT</span><span class="p">,</span>
     <span class="n">OPTION_REFERENCE</span><span class="p">,</span>
+    <span class="n">READ_REPORT</span><span class="p">,</span>
     <span class="n">SNIFF_PREVIEW</span><span class="p">,</span>
     <span class="n">WAYS</span><span class="p">,</span>
 <span class="p">)</span>
@@ -570,6 +571,18 @@
         <span class="k">return</span> <span class="n">function</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="nb">staticmethod</span><span class="p">)</span> <span class="k">else</span> <span class="n">function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">wrapper</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_reading</span><span class="p">(</span><span class="n">method</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Wrap a format's ``read`` (plain, or a ``staticmethod``) so what it could not keep is reported once."""</span>
+    <span class="n">function</span> <span class="o">=</span> <span class="n">method</span><span class="o">.</span><span class="vm">__func__</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="nb">staticmethod</span><span class="p">)</span> <span class="k">else</span> <span class="n">method</span>
+
+    <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">function</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">reporting</span><span class="p">(</span><span class="n">READ_REPORT</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)):</span>
+            <span class="k">return</span> <span class="n">function</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="nb">staticmethod</span><span class="p">(</span><span class="n">wrapper</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="nb">staticmethod</span><span class="p">)</span> <span class="k">else</span> <span class="n">wrapper</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_endings</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
@@ -724,7 +737,7 @@
             <span class="bp">cls</span><span class="o">.</span><span class="n">write</span> <span class="o">=</span> <span class="n">_checked</span><span class="p">(</span><span class="n">reported</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s2">"write"</span><span class="p">],</span> <span class="bp">cls</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">interactive</span><span class="p">,</span> <span class="n">animated</span><span class="p">,</span>  <span class="c1"># type: ignore[method-assign]</span>
                                           <span class="n">links</span><span class="p">),</span> <span class="s2">"write"</span><span class="p">)</span>
         <span class="k">if</span> <span class="s2">"read"</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">:</span>
-            <span class="bp">cls</span><span class="o">.</span><span class="n">read</span> <span class="o">=</span> <span class="n">_checked</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s2">"read"</span><span class="p">],</span> <span class="s2">"read"</span><span class="p">)</span>  <span class="c1"># type: ignore[method-assign]</span>
+            <span class="bp">cls</span><span class="o">.</span><span class="n">read</span> <span class="o">=</span> <span class="n">_checked</span><span class="p">(</span><span class="n">_reading</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s2">"read"</span><span class="p">],</span> <span class="bp">cls</span><span class="o">.</span><span class="n">name</span><span class="p">),</span> <span class="s2">"read"</span><span class="p">)</span>  <span class="c1"># type: ignore[method-assign]</span>
         <span class="bp">cls</span><span class="o">.</span><span class="n">extensions</span> <span class="o">=</span> <span class="n">_extensions</span><span class="p">(</span><span class="n">extensions</span><span class="p">)</span>
         <span class="bp">cls</span><span class="o">.</span><span class="n">read_extensions</span> <span class="o">=</span> <span class="n">_extensions</span><span class="p">(</span><span class="n">read_extensions</span><span class="p">)</span>
         <span class="bp">cls</span><span class="o">.</span><span class="n">binary</span> <span class="o">=</span> <span class="n">binary</span>

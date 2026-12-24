@@ -513,6 +513,26 @@ itself: <code class="docutils literal notranslate"><span class="pre">svg.latex(r
 outlines. Without TeX it falls back to Ziamath (pure Python, <code class="docutils literal notranslate"><span class="pre">pysvgwriter[math]</span></code>) and then to matplotlib’s
 mathtext; <code class="docutils literal notranslate"><span class="pre">engine=&quot;tex&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ziamath&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;mathtext&quot;</span></code> picks one. MathML, AsciiMath, text equations and
 conversions are in <a class="reference internal" href="equations.html"><span class="std std-doc">Equations</span></a>.</p>
+<p>The other way, a drawing of shapes joined by connectors saves as DOT, Mermaid or D2 source: each shape a
+connector joins (or that has text centered on it) becomes a node with that text as its label, its outline
+(box, rounded box, ellipse, circle, diamond) and colors; each connector an edge with its label, arrowheads and
+dashes; and each group holding two or more nodes a cluster, subgraph or container. DOT also keeps every node’s
+place, so <code class="docutils literal notranslate"><span class="pre">neato</span> <span class="pre">-n</span></code> draws the same layout while <code class="docutils literal notranslate"><span class="pre">dot</span></code> lays it out anew. Anything else on the page is left out
+and reported.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+<span class="n">ask</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"ask"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#a5d8ff"</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Ask"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span>
+<span class="n">done</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">260</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"done"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">ask</span><span class="p">,</span> <span class="n">done</span><span class="p">,</span> <span class="n">marker_end</span><span class="o">=</span><span class="s2">"arrow"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"yes"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"mermaid"</span><span class="p">))</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-diagrams-0-0.svg" />
+</figure>
 </section>
 <section id="graphs">
 <h2>Graphs<a class="headerlink" href="#graphs" title="Link to this heading">¶</a></h2>
@@ -537,7 +557,7 @@ The colors and the label font come from the theme’s <code class="docutils lite
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-diagrams-0-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-diagrams-1-0.svg" />
 </figure>
 <p>Each library reads its own way: networkx node and edge data; igraph vertex and edge attributes, with
 vertices keyed by <code class="docutils literal notranslate"><span class="pre">name</span></code> when set (else by index); rustworkx payloads, where a dict holds the
@@ -565,21 +585,23 @@ returning them. <code class="docutils literal notranslate"><span class="pre">see
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-diagrams-1-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-diagrams-1-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-diagrams-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-diagrams-2-1.svg" />
 </figcaption>
 </figure>
 <p>What the writer makes of each part:</p>
 <ul class="simple">
-<li><p>Rectangles (rounded ones too) and ellipses stay draw.io rectangles and ellipses. Any other outline
+<li><p>Rectangles (rounded ones too), ellipses and diamonds stay draw.io rectangles, ellipses and rhombuses. Any other outline
 becomes a shape of its own (an inline stencil) that keeps its curves and still takes draw.io’s fill,
-line color, line width and resizing. An open path of straight segments becomes a line.</p></li>
+line color, line width and resizing (an even-odd outline is turned so draw.io fills it the same, holes
+kept). An open path of straight segments becomes a line.</p></li>
 <li><p>A connector (<code class="docutils literal notranslate"><span class="pre">doc.line(a,</span> <span class="pre">b)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.path(a,</span> <span class="pre">b,</span> <span class="pre">kind=&quot;elbow&quot;)</span></code>) whose two ends are drawn becomes an edge
-glued to them, with its markers as draw.io arrowheads; an elbow keeps where it leaves and meets each
-shape and its bends.</p></li>
+glued to them, with its markers as draw.io arrowheads and its <code class="docutils literal notranslate"><span class="pre">label</span></code> as the edge’s label; an elbow keeps
+where it leaves and meets each shape and its bends.</p></li>
 <li><p>A text centered on the shape drawn just before it (a node and its name, in the same group) becomes that
 shape’s label; other text becomes text cells with its font, size, weight, style, color and rotation,
 set so the baseline stays where it was.</p></li>
+<li><p>Each shape and connector keeps its element id as its cell id, and reading gives the ids back.</p></li>
 <li><p>A group of two or more shapes becomes a draw.io group, each <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code> a draw.io layer (hidden and
 locked kept), each link a link, each picture a picture, and each document of a list a page named by
 its <code class="docutils literal notranslate"><span class="pre">accessible_title</span></code> (else <code class="docutils literal notranslate"><span class="pre">Page-1</span></code>, <code class="docutils literal notranslate"><span class="pre">Page-2</span></code>, …).</p></li>
@@ -595,10 +617,53 @@ and draw.io’s clipboard text, <code class="docutils literal notranslate"><span
 ellipses, rhombuses, triangles, hexagons, parallelograms, cylinders, documents, notes, clouds, actors and
 the other common shapes are drawn from their outlines, inline stencils from their paths, labels as text by
 their alignment and spacing, edges between two shapes as connectors glued to them, other edges as paths
-through their waypoints, with arrowheads as markers. Groups and containers become groups, layers
+through their waypoints, with arrowheads as markers and an edge’s label as the connector’s <code class="docutils literal notranslate"><span class="pre">label</span></code>. Groups and containers become groups, layers
 <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code>s, links links. Shapes from draw.io’s online libraries (AWS, Azure, …) come in as their boxes
-with their labels, and rich-text labels as plain text; the report lists them. A file svgwriter wrote
+with their labels, and rich-text labels as plain text; the reading’s one report lists them
+(<code class="docutils literal notranslate"><span class="pre">reading</span> <span class="pre">drawio:</span> <span class="pre">1</span> <span class="pre">draw.io</span> <span class="pre">shape</span> <span class="pre">drawn</span> <span class="pre">as</span> <span class="pre">its</span> <span class="pre">box:</span> <span class="pre">...</span></code>). A file svgwriter wrote
 keeps its page; any other diagram is fitted to its drawing.</p>
+</section>
+<section id="excalidraw">
+<h2>Excalidraw<a class="headerlink" href="#excalidraw" title="Link to this heading">¶</a></h2>
+<p>Excalidraw scenes go both ways too, and a diagram stays a diagram there: boxes are Excalidraw boxes and
+arrows stay bound to them.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">260</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
+<span class="n">ask</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#a5d8ff"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#1e1e1e"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Ask"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">ask</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">center</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">y</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span>
+<span class="n">done</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">ellipse</span><span class="p">(</span><span class="n">ask</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">right</span> <span class="o">+</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#b2f2bb"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#1e1e1e"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">ask</span><span class="p">,</span> <span class="n">done</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#1e1e1e"</span><span class="p">,</span> <span class="n">marker_end</span><span class="o">=</span><span class="s2">"arrow"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"yes"</span><span class="p">)</span>
+
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"flow.excalidraw"</span><span class="p">)</span>       <span class="c1"># drag a box in Excalidraw: the arrow stays bound</span>
+<span class="n">again</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"flow.excalidraw"</span><span class="p">)</span>
+<span class="n">again</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-diagrams-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-diagrams-3-1.svg" />
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>Rectangles (corners up to a quarter of the shorter side rounded), ellipses and diamonds stay Excalidraw
+shapes; other outlines become <code class="docutils literal notranslate"><span class="pre">line</span></code> elements, pictures image elements.</p></li>
+<li><p>A connector whose ends are drawn becomes an arrow bound to both shapes; elbow connectors keep their
+bends and curved ones curve. Markers become arrowheads (<code class="docutils literal notranslate"><span class="pre">svg.markers.arrow</span></code> a triangle, <code class="docutils literal notranslate"><span class="pre">open_arrow</span></code> an
+arrow, <code class="docutils literal notranslate"><span class="pre">dot</span></code>, <code class="docutils literal notranslate"><span class="pre">bar</span></code>, <code class="docutils literal notranslate"><span class="pre">diamond</span></code>, the hollow ones and <code class="docutils literal notranslate"><span class="pre">crow_foot</span></code> their Excalidraw kinds), and the
+connector’s <code class="docutils literal notranslate"><span class="pre">label</span></code> is text bound to the arrow.</p></li>
+<li><p>A text centered on the shape drawn just before it is bound to that shape as its label.</p></li>
+<li><p>Groups of two or more shapes become Excalidraw groups, element ids Excalidraw ids, links links, and a
+locked layer locks its elements. Each element’s layer, a connector’s kind and its arrowhead sizes go in
+the element’s <code class="docutils literal notranslate"><span class="pre">customData</span></code>, under <code class="docutils literal notranslate"><span class="pre">&quot;svgwriter&quot;</span></code>, which Excalidraw keeps.</p></li>
+<li><p>Gradients are drawn as their average color, holes filled, bold and italic text in its regular face, and
+dash patterns as Excalidraw’s dashed or dotted line; the export’s report says which.</p></li>
+</ul>
+<p>Reading takes scenes from Excalidraw and its clipboard JSON. Shapes, lines (curved where Excalidraw rounds
+them), freedraw, text and images come in as SVG; an arrow bound to two shapes becomes a connector glued
+to them (its bound text its <code class="docutils literal notranslate"><span class="pre">label</span></code>), arrowheads become markers, groups <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code>, frames groups clipped to
+the frame and named after it, and the layers svgwriter wrote <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code>s again. Sloppiness and hatch
+fills are drawn clean and solid; embeds come in as their boxes and the report says so.</p>
 </section>
 </section>
 
@@ -661,6 +726,7 @@ keeps its page; any other diagram is fitted to its drawing.</p>
 <li><a class="reference internal" href="#diagrams">Diagram languages</a></li>
 <li><a class="reference internal" href="#graphs">Graphs</a></li>
 <li><a class="reference internal" href="#draw-io">draw.io</a></li>
+<li><a class="reference internal" href="#excalidraw">Excalidraw</a></li>
 </ul>
 </li>
 </ul>
