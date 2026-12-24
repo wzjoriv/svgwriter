@@ -4,6 +4,7 @@ import functools
 import importlib.util
 import sys
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -19,6 +20,7 @@ GENERATED = ("_build", "tutorial")
 
 def _load(path: Path, name: str):
     spec = importlib.util.spec_from_file_location(name, path)
+    assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     sys.modules[name] = module
     spec.loader.exec_module(module)
@@ -46,7 +48,7 @@ def _params(pages: list[Path]) -> list:
 
 
 @functools.cache
-def _run(page: Path) -> tuple[list[tuple[str, str]], dict[int, object]]:
+def _run(page: Path) -> tuple[list[tuple[str, str]], dict[int, Any]]:
     blocks = tool.blocks_of(page.read_text(encoding="utf-8"))
     return blocks, tool.render_blocks([code for _, code in blocks], page.name, check=True, draw=False)
 
