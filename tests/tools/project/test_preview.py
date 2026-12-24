@@ -112,6 +112,35 @@ def test_page_and_values(server: LiveServer, root: Path) -> None:
     assert state["version"] == server.version and not state["partial"]
 
 
+def test_page_answers_while_the_project_loads(root: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    release = threading.Event()
+    live = LiveServer(LiveProject(root), 0)
+    real_load = live.live.load
+
+    def held_load() -> dict:
+        release.wait(WAIT)
+        return real_load()
+
+    monkeypatch.setattr(live.live, "load", held_load)
+    thread = threading.Thread(target=live.serve, kwargs={"open_browser": False}, daemon=True)
+    thread.start()
+    try:
+        state = json.loads(urllib.request.urlopen(live.url + "state", timeout=WAIT).read())
+        assert state["loading"] and state["views"] == [] and state["version"] == 0
+        assert '"loading": true' in urllib.request.urlopen(live.url, timeout=WAIT).read().decode("utf-8")
+        release.set()
+        deadline = time.monotonic() + WAIT
+        while live.version == 0:
+            assert time.monotonic() < deadline
+            time.sleep(0.05)
+        state = json.loads(urllib.request.urlopen(live.url + "state", timeout=WAIT).read())
+        assert not state["loading"] and [view["name"] for view in state["views"]] == ["knobs", "knobs-Spin"]
+    finally:
+        release.set()
+        live.close()
+        thread.join(5)
+
+
 def test_values_write_no_outputs_and_build_does(server: LiveServer, root: Path) -> None:
     for size in (30, 31, 32):
         assert _values(server, {"size": size})[0] == 200

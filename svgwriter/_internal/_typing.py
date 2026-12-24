@@ -56,6 +56,7 @@ __all__ = [
     "ChannelName",
     "Cap",
     "ElementId",
+    "Fallback",
     "FillRule",
     "Join",
     "LengthAdjust",
@@ -106,6 +107,8 @@ FillRule = Literal["nonzero", "evenodd", "inherit"]
 CoordinateUnits = Literal["userSpaceOnUse", "objectBoundingBox"]
 TransformKind = Literal["translate", "scale", "rotate", "skewX", "skewY"]
 SpreadMethod = Literal["pad", "reflect", "repeat"]
+Fallback = Literal["image", "drop"]
+"""What a vector export does with filters and masks: draw a picture of the element, or drop the effect."""
 BlendModeName = Literal[
     "normal", "multiply", "screen", "overlay", "darken", "lighten", "color-dodge", "color-burn", "hard-light",
     "soft-light", "difference", "exclusion", "hue", "saturation", "color", "luminosity",

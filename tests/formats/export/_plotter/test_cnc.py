@@ -237,3 +237,58 @@ def test_gcode_feed_is_modal(mode):
     feeds = [line.split(" F")[1] for line in lines if line.startswith("G1") and " F" in line]
     assert feeds == ["1000", "300"]
     assert sum(line.startswith("G1 X") for line in lines) > 10
+
+
+class TestDxfEntities:
+    def test_circles_dashes_and_text_are_native_for_cad(self, tmp_path) -> None:
+        ezdxf = pytest.importorskip("ezdxf")
+        doc = svg.Document(100, 60)
+        doc.circle(30, 30, 10, fill="none", stroke="black", stroke_dasharray="4 2")
+        doc.text("Label", x=50, y=40, font_size=12, fill="red")
+        source = doc.export("dxf", text=True)
+        assert isinstance(source, str)
+        (tmp_path / "x.dxf").write_text(source)
+        drawing = ezdxf.readfile(tmp_path / "x.dxf")
+        circle, label = list(drawing.modelspace())
+        assert circle.dxftype() == "CIRCLE" and circle.dxf.radius == pytest.approx(10 * MM_PER_USER_UNIT, abs=1e-3)
+        assert drawing.linetypes.get(circle.dxf.linetype).dxf.description == "Dashed"
+        assert label.dxftype() == "TEXT" and label.dxf.text == "Label" and drawing.header["$ACADVER"] == "AC1009"
+        back = svg.formats.reader("dxf").read((tmp_path / "x.dxf").read_bytes())
+        assert isinstance(back, svg.Document)
+        text = next(e for e in back.root.iter() if e.tag == "text")
+        assert text.characters == "Label" and float(str(text.get("font-size"))) == pytest.approx(12, abs=0.01)
+        dashed = next(e for e in back.root.iter() if e.tag == "path")
+        assert [float(v) for v in str(dashed.get("stroke-dasharray")).split()] == pytest.approx([4, 2], abs=0.01)
+
+    def test_text_is_drawn_as_outlines_unless_asked(self) -> None:
+        doc = svg.Document(60, 30)
+        doc.text("Hi", x=5, y=20, font_size=12)
+        assert "TEXT" not in str(doc.export("dxf")).split("ENTITIES")[1]
+
+    def test_blocks_text_splines_fills_and_colors_from_cad(self, tmp_path) -> None:
+        ezdxf = pytest.importorskip("ezdxf")
+        dxf = ezdxf.new("R2010", setup=True)
+        dxf.layers.add("Walls", color=1)
+        msp = dxf.modelspace()
+        msp.add_line((0, 0), (100, 0), dxfattribs={"layer": "Walls"})
+        msp.add_text("Hello", height=5, dxfattribs={"insert": (10, 20), "color": 5, "rotation": 30})
+        msp.add_mtext("Line one\\PLine {\\fArial;two}", dxfattribs={"insert": (50, 40), "char_height": 4})
+        bolt = dxf.blocks.new("BOLT")
+        bolt.add_circle((0, 0), 3)
+        msp.add_blockref("BOLT", (80, 20), dxfattribs={"xscale": 2, "yscale": 2})
+        msp.add_open_spline([(0, 50), (10, 70), (30, 40), (50, 60)])
+        hatch = msp.add_hatch(color=3)
+        hatch.paths.add_polyline_path([(60, 60), (90, 60), (90, 80), (60, 80)], is_closed=True)
+        msp.add_point((5, 5))
+        dxf.saveas(tmp_path / "cad.dxf")
+        with pytest.warns(svg.errors.ExportLossWarning, match="reading dxf: 1 DXF entity skipped: POINT"):
+            back = svg.Document.open(tmp_path / "cad.dxf", unit_mm=1.0)
+        paths = [e for e in back.root.iter() if e.tag == "path"]
+        texts = [e for e in back.root.iter() if e.tag == "text"]
+        assert str(paths[0].get("stroke")) == "#ff0000" and isinstance(paths[0].parent, svg.Layer)
+        assert [t.characters for t in texts] == ["Hello", "Line one", "Line two"]
+        assert str(texts[0].get("fill")) == "#0000ff" and "rotate(-30" in str(texts[0].get("transform"))
+        bolt_box = paths[1].exact_bbox
+        assert bolt_box.width == pytest.approx(12, abs=0.1) and bolt_box.center.x == pytest.approx(80, abs=0.1)
+        assert len(paths[2].d.nodes) > 10
+        assert str(paths[3].get("fill")) == "#00ff00"

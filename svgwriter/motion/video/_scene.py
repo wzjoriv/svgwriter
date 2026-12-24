@@ -249,7 +249,7 @@ class Scene(SceneMotion, SceneOutput):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.video.Scene().document.root.get("viewBox").width
+        >>> svg.video.Scene().document.view_box.width
         640.0
         """
         return self._document

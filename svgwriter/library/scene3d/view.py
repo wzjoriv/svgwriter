@@ -5,7 +5,8 @@
 from __future__ import annotations
 
 import math
-from typing import TYPE_CHECKING, Any
+from functools import partial
+from typing import TYPE_CHECKING, Any, cast
 
 import numpy as np
 
@@ -15,24 +16,26 @@ from ._constants import (
     DEFAULT_HEIGHT,
     DEFAULT_WIDTH,
     EDGE_CREASE,
+    MAX_VECTOR_FACES,
     PREVIEW_AZIMUTH,
     PREVIEW_ELEVATION,
     PREVIEW_FOV,
     PREVIEW_MARGIN,
     PREVIEW_SIZE,
+    RASTER_DPI,
     SEAM_WIDTH,
 )
 from ._math import as_point_3d, transform_points
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Callable, Iterable
 
     from ...model.elements.core import Element
     from ...model.transform import Point
     from ...types import ColorLike, EdgeLines, HiddenEdges, HiddenFaces, Point3DLike, Visibility3D
     from .camera import Camera
-    from .ground import Ground
     from .materials import Material
+    from .renderers import RenderJob, RenderResult
     from .world import Node
 
 __all__ = ["View3D"]
@@ -86,6 +89,16 @@ class View3D(Group):
         Move the camera before drawing so the world (``True``) or the given nodes fill the view, looking the
         same way it does (see :meth:`Camera.fit_to <svgwriter.scene3d.Camera.fit_to>`; it changes the camera).
         Defaults to False.
+    renderer : str, optional
+        How the faces become SVG: ``"vector"`` draws a path per visible face (sharp, editable), ``"raster"``
+        one picture of them at `dpi`, hidden surfaces resolved per pixel, with labels drawn on top as paths;
+        any name in ``svg.registry.renderer3d`` works. Defaults to None: vector for worlds of at most
+        `max_vector_faces` faces, raster above, with an :class:`~svgwriter.errors.ExportLossWarning` saying so.
+    max_vector_faces : int, optional
+        The most faces drawn as paths when `renderer` is None. Defaults to 20,000.
+    dpi : float, optional
+        Pixels per inch of the raster renderer's picture, 96 user units to the inch. Defaults to 192
+        (2 pixels per user unit).
     edges : {"silhouette", "crease", "all"}, optional
         Draw lines along edges over the faces, as a pen drawing would: ``"silhouette"`` the outlines (where a
         surface turns away, and open borders), ``"crease"`` those and the folds sharper than *crease*,
@@ -103,8 +116,10 @@ class View3D(Group):
     Raises
     ------
     ValueError
-        If the size is not positive, the seam is negative, a mode is unknown, `fit` finds nothing to frame,
-        or the light direction is not three numbers.
+        If the size or `dpi` is not positive, the seam is negative, a mode is unknown, `fit` finds nothing to
+        frame, or the light direction is not three numbers.
+    UnknownNameError
+        If `renderer` names no registered renderer.
 
     Examples
     --------
@@ -142,71 +157,74 @@ class View3D(Group):
     _size: tuple[float, float]
     _background: ColorLike | None
     _options: dict[str, Any]
+    _renderer: str
 
     def __init__(self, world: Node, camera: Camera, *, width: float = DEFAULT_WIDTH,
                  height: float = DEFAULT_HEIGHT, background: ColorLike | None = None,
                  visibility: Visibility3D = "exact", hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH,
                  fit: bool | Node | Iterable[Node] = False, light: Point3DLike | None = None,
+                 renderer: str | None = None, max_vector_faces: int = MAX_VECTOR_FACES, dpi: float = RASTER_DPI,
                  edges: EdgeLines | None = None, crease: float = EDGE_CREASE, hidden_edges: HiddenEdges | None = None,
                  **kwargs: Any) -> None:
         from ...model.theme.theme import remember_redraw, theme_probe
-        from ._shadow import shadow_outlines
         from .materials import later_names
-        from .render import check_modes, render_shaded
+        from .render import check_modes
         from .render.edges import check_edge_modes
-        from .render.emit import face_path
+        from .renderers import RenderJob
 
         across, down = float(width), float(height)
         if not (across > 0 and down > 0):
             raise ValueError(f"a view needs a positive size, got {width} by {height}")
         if not seam >= 0:
             raise ValueError(f"seam is a width of 0 or more, got {seam}")
+        if not dpi > 0:
+            raise ValueError(f"dpi is a positive number, got {dpi}")
         check_modes(visibility, hidden)
         check_edge_modes(edges, hidden_edges, crease)
+        render = _renderer(renderer)
         if fit is not False:
             camera.fit_to(world if fit is True else fit, aspect=across / down)  # type: ignore[arg-type]
         super().__init__(**kwargs)
+        name = renderer if renderer is not None else _automatic(world, max_vector_faces)
+        if renderer is None and name != "vector":
+            render = _renderer(name)
         paint = background if background is not None else getattr(world, "background", None)
-        ground: Ground | None = getattr(world, "ground", None)
-        level = ground.y if ground is not None and ground.shadow is not None else None
-        cast: tuple[list[np.ndarray], list[float]] = ([], [])
-        shadow: Group | None = None
+        job = RenderJob(world, camera, across, down, visibility=visibility, hidden=hidden, seam=float(seam), light=light,
+                        ground=getattr(world, "ground", None), dpi=float(dpi))
         with theme_probe() as themed, later_names() as waiting:
-            drawn = render_shaded(world, camera, across, down, visibility=visibility, hidden=hidden, seam=float(seam),
-                                  light=light, ground=level)
-            if ground is not None and level is not None:
-                cast = shadow_outlines(world, camera, across, down, ground, _light_in_world(camera, light))
-                if cast[0]:
-                    shadow = _shadow_group(cast[0], cast[1], ground)
+            drawn = render(job)
             lines = None if edges is None else _edge_group(world, camera, across, down, edges, crease, hidden_edges)
-        faces = drawn.faces
-        if paint is not None or not faces:
-            self.add(Rect(0, 0, across, down, fill="none" if paint is None else paint))
-        if seam > 0 and any(face.opacity >= 1 for face in faces):
-            self.attributes.setdefault("stroke-width", float(seam))
-            self.attributes.setdefault("stroke-linejoin", "round")
-        for number, face in enumerate(faces):
-            if number == drawn.under and shadow is not None:
-                self.add(shadow)
-            self.add(face_path(face, grouped=True))
-        if shadow is not None and drawn.under >= len(faces):
-            self.add(shadow)
+        backdrop = None
+        if paint is not None or not drawn.children:
+            backdrop = self.add(Rect(0, 0, across, down, fill="none" if paint is None else paint))
+        for key, value in drawn.attributes.items():
+            self.attributes.setdefault(key, value)
+        for child in drawn.children:
+            self.add(child)
         if lines is not None:
             self.add(lines)
-        self._shadow = shadow
-        self._edges = lines
-        if lines is not None:
             self._edge_stroke = lines.stroke
+        self._shadow = drawn.shadow
+        self._edges = lines
         if themed[0]:
-            self._painted = (faces, drawn.sources, drawn.shade, cast, ground)
-            remember_redraw(self, _repaint, always=bool(waiting))
+            redraw = cast("Callable[[Element], None]", drawn.repaint or partial(_rerender, render, job, backdrop))
+            if lines is not None:
+                redraw = partial(_with_edges, redraw)
+            remember_redraw(self, redraw, always=bool(waiting))
         self._world = world
         self._camera = camera
         self._size = (across, down)
         self._background = background
+        self._renderer = name
         self._options = {"visibility": visibility, "hidden": hidden, "seam": float(seam)}
         if light is not None:
             self._options["light"] = [float(value) for value in as_point_3d(light, "light direction")]
+        if renderer is not None:
+            self._options["renderer"] = renderer
+        if max_vector_faces != MAX_VECTOR_FACES:
+            self._options["max_vector_faces"] = int(max_vector_faces)
+        if dpi != RASTER_DPI:
+            self._options["dpi"] = float(dpi)
         if edges is not None:
             self._options.update(edges=edges, crease=float(crease), hidden_edges=hidden_edges)
 
@@ -297,6 +315,18 @@ class View3D(Group):
         True
         """
         return self._camera
+
+    @property
+    def renderer(self) -> str:
+        """The name of the renderer that drew the view: the one asked for, or the one ``renderer=None`` picked.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.View3D(scene3d.box(), scene3d.PerspectiveCamera()).renderer
+        'vector'
+        """
+        return self._renderer
 
     @property
     def faces(self) -> list[Path]:
@@ -426,110 +456,47 @@ class View3D(Group):
         return self.matrix.map(float(x), float(y))
 
 
-def _repaint(view: Element) -> None:
-    """Paint *view*'s faces again from their materials, under the theme in effect (a document's, as it is written).
+def _renderer(name: str | None) -> Callable[[RenderJob], RenderResult]:
+    """The registered 3D renderer called *name* (the vector one for None); unknown names raise with the closest ones."""
+    from ..._internal._presets import RENDERERS3D
 
-    A view whose face paths were added or removed since it was drawn keeps its colors; edge lines given
-    another stroke keep theirs.
-    """
-    from dataclasses import replace
+    if name is not None and not isinstance(name, str):
+        raise TypeError(f"renderer is a registered renderer name, got {name!r}")
+    return RENDERERS3D.get("vector" if name is None else name)
 
-    from ...model.color import Color
+
+def _automatic(world: Node, limit: int) -> str:
+    """``"vector"`` for a world of at most *limit* faces, else ``"raster"``, warning once that the view switched."""
+    import warnings
+
+    from ..._internal._errors import ExportLossWarning
+    from ..._internal._losses import outside_stacklevel
+    from .render.project import face_count
+
+    count = face_count(world)
+    if count <= limit:
+        return "vector"
+    warnings.warn(f"View3D: {count:,} faces, drawn as raster; pass renderer=\"vector\" to keep paths",
+                  ExportLossWarning, stacklevel=outside_stacklevel())
+    return "raster"
+
+
+def _rerender(render: Callable[[RenderJob], RenderResult], job: RenderJob, backdrop: Rect | None, view: Element) -> None:
+    """Draw *view* again with *render* under the theme in effect, over its *backdrop* (the background rectangle)."""
     from ...model.elements.core import Element
-    from ._constants import EDGE_COLOR
-    from .materials import Flat
-    from .render.emit import face_path
 
-    faces, sources, shade, cast, ground = view.__dict__["_painted"]
-    lines = view.__dict__.get("_edges")
-    if lines is not None and lines.stroke == view.__dict__.get("_edge_stroke"):
-        lines.stroke = view.__dict__["_edge_stroke"] = Color(Flat(EDGE_COLOR).rgb).hex
-    children = list(view.children)
-    places = [number for number, child in enumerate(children) if isinstance(child, Path)]
-    if len(places) != len(faces):
-        return
-    hexes = np.ravel(Color(shade()).hex)
-    for place, face, source in zip(places, faces, sources, strict=True):
-        children[place] = face_path(replace(face, fill=str(hexes[source])), grouped=True)
-    old = view.__dict__.get("_shadow")
-    if old is not None and any(child is old for child in children):
-        children[next(number for number, child in enumerate(children) if child is old)] = _shadow_group(cast[0], cast[1], ground)
+    drawn = render(job)
+    kept = [backdrop] if backdrop is not None else []
     for child in view.children:
         if isinstance(child, Element):
             child.parent = None
     view.children = []
-    for child in children:
+    for child in [*kept, *drawn.children]:
         view.add(child)
+    vars(view)["_shadow"] = drawn.shadow
 
 
-def _edge_group(world: Node, camera: Camera, width: float, height: float, edges: EdgeLines, crease: float,
-                hidden: HiddenEdges | None) -> Group | None:
-    """The edge lines as a group: the hidden parts (dashed, faint) under the visible ones, in the theme's text color."""
-    from ...model.color import Color
-    from ._constants import EDGE_COLOR, EDGE_WIDTH, HIDDEN_EDGE_DASH, HIDDEN_EDGE_OPACITY
-    from .materials import Flat
-    from .render.edges import edge_parts
-
-    parts = edge_parts(world, camera, width, height, edges=edges, crease=crease, hidden=hidden)
-    if not len(parts.visible) and not len(parts.hidden):
-        return None
-    group = Group(fill="none", stroke=Color(Flat(EDGE_COLOR).rgb).hex, stroke_width=EDGE_WIDTH,
-                  stroke_linecap="round", stroke_linejoin="round")
-    if len(parts.hidden):
-        group.add(Path(d=_segments_data(parts.hidden), stroke_dasharray=" ".join(f"{v:g}" for v in HIDDEN_EDGE_DASH),
-                       opacity=HIDDEN_EDGE_OPACITY))
-    if len(parts.visible):
-        group.add(Path(d=_segments_data(parts.visible)))
-    return group
-
-
-def _segments_data(segments: np.ndarray) -> str:
-    """Path data for viewport segments ``(N, 2, 2)``, joined into polylines where one ends where the next starts."""
-    from ..._internal._numbers import format_number
-
-    words: list[str] = []
-    rounded = np.round(segments, 3) + 0.0
-    last = None
-    for (x0, y0), (x1, y1) in rounded.tolist():
-        if last != (x0, y0):
-            words.append(f"M{format_number(x0, 3)} {format_number(y0, 3)}")
-        words.append(f"L{format_number(x1, 3)} {format_number(y1, 3)}")
-        last = (x1, y1)
-    return "".join(words)
-
-
-def _light_in_world(camera: Camera, light: Point3DLike | None) -> np.ndarray:
-    """The unit direction towards the light in world coordinates: *light*, or the key light that moves with *camera*."""
-    from ._constants import KEY_LIGHT
-    from ._math import unit
-
-    if light is not None:
-        return unit(as_point_3d(light, "light direction"))
-    return unit(np.asarray(camera.world_matrix)[:3, :3] @ np.asarray(KEY_LIGHT, dtype=float))
-
-
-def _shadow_group(outlines: list[np.ndarray], strengths: list[float], ground: Ground) -> Group:
-    """The shadows as a group: one path per strength, in the ground's color (read from the theme in effect),
-    its opacity and blur."""
-    from ...model.color import Color
-    from ..filters import blur
-    from .materials import Flat
-    from .render.emit import Face, face_path
-
-    color = Color(Flat(ground.color).rgb).hex
-    group = Group(fill=color, opacity=ground.opacity, stroke="none",
-                  filter=blur(ground.blur) if ground.blur > 0 else None)
-    for strength in sorted(set(strengths), reverse=True):
-        shapes = tuple(outline for outline, value in zip(outlines, strengths, strict=True) if value == strength)
-        path = face_path(Face(shapes, color, 1.0, seam=0.0))
-        path.attributes.pop("fill", None)
-        if strength < 1:
-            path.fill_opacity = round(strength, 4)
-        group.add(path)
-    return group
-
-
-def _framing(root: Node, size: float = PREVIEW_SIZE) -> View3D:
+def _framing(root: Node, size: float = PREVIEW_SIZE, renderer: str | None = None) -> View3D:
     """*root* from the preview angle, close enough that its meshes fill the view."""
     from .camera import PerspectiveCamera
     from .render.project import collect
@@ -541,7 +508,7 @@ def _framing(root: Node, size: float = PREVIEW_SIZE) -> View3D:
     distance = radius * PREVIEW_MARGIN / math.sin(math.radians(PREVIEW_FOV) / 2)
     camera = PerspectiveCamera(fov=PREVIEW_FOV).orbit(azimuth=PREVIEW_AZIMUTH, elevation=PREVIEW_ELEVATION,
                                                       distance=distance, target=center)
-    return View3D(root, camera, width=size, height=size)
+    return View3D(root, camera, width=size, height=size, renderer=renderer)
 
 
 def preview(node: Node) -> View3D:
@@ -581,6 +548,18 @@ def camera_preview(camera: Camera) -> View3D:
     return View3D(_sample_world(), camera, width=PREVIEW_SIZE, height=PREVIEW_SIZE)
 
 
+def renderer_preview(name: str) -> View3D:
+    """A floor, a box and a ball drawn by the renderer called *name*.
+
+    Examples
+    --------
+    >>> from svgwriter.library.scene3d.view import renderer_preview
+    >>> renderer_preview("vector").renderer
+    'vector'
+    """
+    return _framing(_sample_world(), renderer=name)
+
+
 def material_preview(material: Material) -> View3D:
     """A box and a ball painted with *material*.
 
@@ -598,6 +577,60 @@ def material_preview(material: Material) -> View3D:
     pair.add(box(material=material)).translate(-0.7, 0, 0)
     pair.add(sphere(material=material)).translate(0.7, 0, 0)
     return _framing(pair)
+
+def _with_edges(redraw: Callable[[Element], None], view: Element) -> None:
+    """Run the renderer's *redraw* of *view*, then repaint its edge lines in the theme's text color and keep them on top.
+
+    Edge lines given another stroke keep theirs.
+    """
+    from ...model.color import Color
+    from ._constants import EDGE_COLOR
+    from .materials import Flat
+
+    redraw(view)
+    lines = view.__dict__.get("_edges")
+    if lines is None:
+        return
+    if lines.stroke == view.__dict__.get("_edge_stroke"):
+        lines.stroke = view.__dict__["_edge_stroke"] = Color(Flat(EDGE_COLOR).rgb).hex
+    if not any(child is lines for child in view.children):
+        view.add(lines)
+
+
+def _edge_group(world: Node, camera: Camera, width: float, height: float, edges: EdgeLines, crease: float,
+                hidden: HiddenEdges | None) -> Group | None:
+    """The edge lines as a group: the hidden parts (dashed, faint) under the visible ones, in the theme's text color."""
+    from ...model.color import Color
+    from ._constants import EDGE_COLOR, EDGE_WIDTH, HIDDEN_EDGE_DASH, HIDDEN_EDGE_OPACITY
+    from .materials import Flat
+    from .render.edges import edge_parts
+
+    parts = edge_parts(world, camera, width, height, edges=edges, crease=crease, hidden=hidden)
+    if not len(parts.visible) and not len(parts.hidden):
+        return None
+    group = Group(fill="none", stroke=Color(Flat(EDGE_COLOR).rgb).hex, stroke_width=EDGE_WIDTH,
+                  stroke_linecap="round", stroke_linejoin="round")
+    if len(parts.hidden):
+        group.add(Path(d=_segments_data(parts.hidden), stroke_dasharray=" ".join(f"{v:g}" for v in HIDDEN_EDGE_DASH),
+                       opacity=HIDDEN_EDGE_OPACITY))
+    if len(parts.visible):
+        group.add(Path(d=_segments_data(parts.visible)))
+    return group
+
+
+def _segments_data(segments: np.ndarray) -> str:
+    """Path data for viewport segments ``(N, 2, 2)``, joined into polylines where one ends where the next starts."""
+    from ..._internal._numbers import format_number
+
+    words: list[str] = []
+    rounded = np.round(segments, 3) + 0.0
+    last = None
+    for (x0, y0), (x1, y1) in rounded.tolist():
+        if last != (x0, y0):
+            words.append(f"M{format_number(x0, 3)} {format_number(y0, 3)}")
+        words.append(f"L{format_number(x1, 3)} {format_number(y1, 3)}")
+        last = (x1, y1)
+    return "".join(words)
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

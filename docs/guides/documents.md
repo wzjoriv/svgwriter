@@ -173,7 +173,9 @@ sketch.fit_to_content(padding=10)
 
 `content_bbox()` is the painted bounds: strokes, markers and effects included, as the canvas needs.
 `sketch.root.bbox` is the geometric box of the content, like a group's `bbox` (a nested `<svg>`'s `bbox` is
-its viewport, as its parent sees it). The canvas itself is `root.width`, `root.height` and `root.view_box`.
+its viewport, as its parent sees it). The canvas itself is `doc.width`, `doc.height` and `doc.view_box`.
+`doc.view_box` is always a `ViewBox`, the page's area in user units, so `doc.view_box.width` is the number
+to lay things out against.
 
 ```python
 print(sketch.root.bbox)            # BBox(x=70.0, y=70.0, width=60.0, height=60.0): no stroke
@@ -249,9 +251,10 @@ print(isinstance(doc.layers["Shapes"], svg.Layer))   # True
 ```
 
 A layer is an `svg.Layer`, a `Group` subclass that writes a `<g>` with `inkscape:groupmode="layer"` and
-`inkscape:label`, so browsers and every exporter treat it as a plain group. It adds three properties:
-`name` (the label), `visible` (False writes `style="display:none"`, how Inkscape hides a layer) and
-`locked` (`sodipodi:insensitive="true"`). Files read back with their layers as `Layer` objects.
+`inkscape:label`, so browsers and every exporter treat it as a plain group. It adds these properties:
+`name` (the label), `visible` (False writes `style="display:none"`, how Inkscape hides a layer),
+`locked` (`sodipodi:insensitive="true"`) and `operation` (for cutting machines, below). Files read back with
+their layers as `Layer` objects.
 
 ```python
 import svgwriter as svg
@@ -266,6 +269,11 @@ print({name: (layer.visible, layer.locked) for name, layer in doc.layers.items()
 
 Layers are normally top-level. Inkscape also reads layers inside layers (sublayers), and a layer inside a
 plain group is allowed, but only top-level layers and sublayers appear in its Layers panel as a stack.
+
+A layer can also say what a cutting machine does with its lines: `operation="cut"` (cut along them) or
+`operation="draw"` (draw them with a pen), as in `doc.layer("Cut", operation="cut")`. Sublayers take it from
+their layer. Cutter files read it: an SVG saved with `cutter=` and the Brother ScanNCut FCM format
+([Cutting machines](export.md#cutting-machines)).
 
 ## Guides
 

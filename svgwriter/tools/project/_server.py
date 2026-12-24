@@ -186,6 +186,9 @@ class LiveServer:
     ``/build`` writes the output files, as does a file save once the project has been quiet for a moment
     (``[preview] build_on_save``). A failed drawing keeps the last drawings that worked, with the traceback.
 
+    The page is served from the start; until the project is first loaded and drawn (:attr:`version` 0) its
+    state says ``loading`` and lists no drawing, and the page picks the drawings up when they are ready.
+
     Parameters
     ----------
     live : LiveProject
@@ -327,8 +330,8 @@ class LiveServer:
             if form:
                 shown["form"] = controls_form(own, self.values, f"v{index}-")
             views.append(shown)
-        return {"version": self.version, "views": views, "partial": only is not None, "error": self.error,
-                "ms": self.milliseconds}
+        return {"version": self.version, "loading": self.version == 0, "views": views, "partial": only is not None,
+                "error": self.error, "ms": self.milliseconds}
 
     def page(self) -> str:
         """The whole page, with the current state inside it."""
@@ -343,6 +346,8 @@ class LiveServer:
             state=json.dumps(state).replace("</", "<\\/"))
 
     def _watch(self) -> None:
+        """Load and draw the project, then reload it whenever its files change until :attr:`stopped`."""
+        self.reload()
         seen = snapshot(self.live.root)
         due: float | None = None
         while not self.stopped.wait(POLL_SECONDS):
@@ -416,8 +421,10 @@ class LiveServer:
         return Handler
 
     def serve(self, open_browser: bool = True) -> None:
-        """Load and draw the project, open the page and serve until interrupted (Ctrl+C)."""
-        self.reload()
+        """Serve the page at once, load and draw the project behind it, and serve until interrupted (Ctrl+C).
+
+        The page answers while the project is still loading, so a slow first drawing never holds up the page.
+        """
         watcher = threading.Thread(target=self._watch, daemon=True)
         watcher.start()
         if open_browser:

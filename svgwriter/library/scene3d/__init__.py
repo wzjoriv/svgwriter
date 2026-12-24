@@ -22,7 +22,8 @@ Flat, Lambert, Material
     ``paper``, ``chalk``, ``rubber``, ``slate``, ``glass``, ``ghost``, ``silhouette``) and the catalog
     (``list()``, ``get(name)``, ``swatches()``) are in ``scene3d.materials``.
 View3D
-    The rendered element, with optional edge lines (``edges=``) and ``silhouette()``.
+    The rendered element: paths per face (``renderer="vector"``) or one picture (``renderer="raster"``),
+    with optional edge lines (``edges=``) and ``silhouette()``.
 Stack3D, Grid3D, Arc3D, Layout3D
     Groups that place their children from their boxes: a line, rows and columns, a fan or a circle.
 BBox3D, Point3D
@@ -36,9 +37,14 @@ box, sphere, plane, surface, prism, extrude, text, cylinder, cone, pyramid, toru
 distribute
     Spread nodes along an axis with even gaps.
 
+Modules
+-------
+materials, renderers
+    The catalogs of materials and of renderers (``svg.registry.material``, ``svg.registry.renderer3d``).
+
 Notes
 -----
-Nothing here is imported until first used. After back-face culling, faces are cut to the camera's view
+Nothing here is imported until first used. With the vector renderer, after back-face culling, faces are cut to the camera's view
 and painted back to front; by default the order is exact (faces are split along each other's planes
 where needed), and ``View3D(visibility="sort")`` paints by farthest corner instead.
 
@@ -113,12 +119,12 @@ def __getattr__(name: str) -> Any:
         value = getattr(importlib.import_module(f".{_LAZY[name]}", __name__), name)
         globals()[name] = value
         return value
-    if name == "materials":  # the material catalog: list(), get(name), swatches()
+    if name in ("materials", "renderers"):
         import importlib
 
-        return importlib.import_module(".materials", __name__)
+        return importlib.import_module(f".{name}", __name__)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def __dir__() -> list[str]:
-    return sorted([*__all__, "materials"])
+    return sorted([*__all__, "materials", "renderers"])

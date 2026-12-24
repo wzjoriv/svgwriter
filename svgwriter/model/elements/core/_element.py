@@ -11,7 +11,13 @@ from typing import TYPE_CHECKING, Any, ClassVar, Final, Literal, TypeVar, overlo
 from ...._internal import _generation
 from ...._internal._boxes import BOXES
 from ...._internal._component import CALL, MADE_BY, declare, to_plain
-from ...._internal._constants import DEFAULT_PRECISION, FOLLOWERS, HOVER_STYLE, ISOLATED_LAYERS
+from ...._internal._constants import (
+    CONNECTOR_LABEL,
+    DEFAULT_PRECISION,
+    FOLLOWERS,
+    HOVER_STYLE,
+    ISOLATED_LAYERS,
+)
 from ...._internal._generation import _CURRENT, _IDS, Attributes, Children
 from ...._internal._parts import DRAWN, EDITED, EDITS, PARTS, edited, remember
 from ....errors import UnknownAttributeError, UnknownKeywordError
@@ -489,6 +495,8 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
                 node.__dict__[HOVER_STYLE] = {key: _follow_copy(value, placed) for key, value in hover.items()}
             if "id" in node.attributes:
                 node.__dict__["_copied_id"] = True
+            if node.__dict__.get(CONNECTOR_LABEL) is not None:
+                node.__dict__[CONNECTOR_LABEL] = placed.get(id(node.__dict__[CONNECTOR_LABEL]))
             made = node.__dict__.get(MADE_BY)
             if made is not None:
                 node.__dict__[MADE_BY] = (made[0], *_follow_arguments(made[1:], placed))

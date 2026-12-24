@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING, Any, ClassVar, Final, cast
 
 from .._internal._constants import SUGGESTIONS
 from .._internal._keywords import Rename, renamed_keyword
-from .._internal._losses import reported
+from .._internal._losses import reported, reporting
 from .._internal._registry import Registry
 from ..errors import UnknownNameError
 from ._constants import (
@@ -23,6 +23,7 @@ from ._constants import (
     DEFAULT_PRIORITY,
     EXTENSION_DOT,
     OPTION_REFERENCE,
+    READ_REPORT,
     SNIFF_PREVIEW,
     WAYS,
 )
@@ -87,6 +88,18 @@ def _checked(method: Any, way: str) -> Callable[..., Any]:
         return function(data, **options) if isinstance(method, staticmethod) else function(self, data, **options)
 
     return wrapper
+
+
+def _reading(method: Any, name: str) -> Any:
+    """Wrap a format's ``read`` (plain, or a ``staticmethod``) so what it could not keep is reported once."""
+    function = method.__func__ if isinstance(method, staticmethod) else method
+
+    @functools.wraps(function)
+    def wrapper(*args: Any, **options: Any) -> Any:
+        with reporting(READ_REPORT.format(name=name)):
+            return function(*args, **options)
+
+    return staticmethod(wrapper) if isinstance(method, staticmethod) else wrapper
 
 
 def _endings(path: str) -> list[str]:
@@ -239,7 +252,7 @@ class Format:
             cls.write = _checked(reported(cls.__dict__["write"], cls.name, interactive, animated,  # type: ignore[method-assign]
                                           links), "write")
         if "read" in cls.__dict__:
-            cls.read = _checked(cls.__dict__["read"], "read")  # type: ignore[method-assign]
+            cls.read = _checked(_reading(cls.__dict__["read"], cls.name), "read")  # type: ignore[method-assign]
         cls.extensions = _extensions(extensions)
         cls.read_extensions = _extensions(read_extensions)
         cls.binary = binary

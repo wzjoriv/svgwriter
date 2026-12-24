@@ -12,6 +12,7 @@ from ..._internal._color._icc_constants import ICC_PAINTS
 from ..._internal._constants import (
     ASCIIMATH_SOURCE,
     COMPONENT_NS,
+    KEPT_ATTRIBUTES,
     LATEX_SOURCE,
     MATHML_SOURCE,
     MEDIA_DATA,
@@ -117,11 +118,12 @@ def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str],
         key_ns, key_local = split_name(key)
         if key_ns is not None and is_component_uri(key_ns) and _ink_of(key_local):
             inks[_ink_of(key_local)] = value
-        elif key_ns is not None and is_component_uri(key_ns) and key_local in SCOPE_ATTRIBUTES:
-            from ...model.theme.scopes import note_scope
-
+        elif key_ns is not None and is_component_uri(key_ns) and key_local in KEPT_ATTRIBUTES:
             attributes[f"{{{COMPONENT_NS}}}{key_local}"] = value
-            note_scope()
+            if key_local in SCOPE_ATTRIBUTES:
+                from ...model.theme.scopes import note_scope
+
+                note_scope()
         elif key_ns is None and key_local in UNSUPPORTED_ATTRIBUTES:
             _complain(f"dropping unsupported scripting attribute {key_local!r} on <{local}>", strictness)
         elif key_ns is None:
@@ -162,7 +164,7 @@ def _convert(node: ET.Element, strictness: Strictness, prefixes: dict[str, str],
         element = cls.from_attributes(attributes)
     if components is not None and any(
             key.startswith("{") and is_component_uri(key[1:]) and not _ink_of(split_name(key)[1])
-            and split_name(key)[1] not in SCOPE_ATTRIBUTES for key in node.attrib):
+            and split_name(key)[1] not in KEPT_ATTRIBUTES for key in node.attrib):
         components.append((element, node))
 
     _add_text(element, node.text)

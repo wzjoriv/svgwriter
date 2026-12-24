@@ -39,7 +39,7 @@ gets `viewBox="0 0 60 40"` and counts in millimeters, like `svg.Document(60 * sv
 
 The page size reads back as a length: `svg.Document(size="a4").width` is `svg.mm(210)`. Keep it a
 length to draw with it (`doc.width / 2` is `svg.mm(105)`, the middle of the page), or read the number
-in the unit you want: `doc.width.to("mm").value` is 210, and `doc.root.view_box.width` is the width in
+in the unit you want: `doc.width.to("mm").value` is 210, and `doc.view_box.width` is the width in
 user units. `float()` of a length always gives CSS pixels (`float(svg.mm(210))` is 793.7), which on a
 millimeter page are not the user units.
 

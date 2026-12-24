@@ -34,7 +34,7 @@ Controls (`svgwriter preview` shows them as a form): the `place` on all the scre
 Open the notebook, [weather-app.ipynb](weather-app.ipynb), to see the demo step by step with its pictures; run
 it to get a panel for the controls.
 
-```
-svgwriter preview    # the sheet, playing
-svgwriter build      # output/weather-app.svg (animated), .html (the radar's time line drags), .gif and .png
+```console
+$ svgwriter preview    # the sheet, playing
+$ svgwriter build      # output/weather-app.svg (animated), .html (the radar's time line drags), .gif and .png
 ```

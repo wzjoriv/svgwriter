@@ -9,6 +9,12 @@ from typing import Final
 
 __all__ = [
     "ARROW_LENGTH",
+    "D2_SHAPES",
+    "DOT_SHAPES",
+    "DRAWN_TAGS",
+    "IDENTIFIER_RE",
+    "MERMAID_SHAPES",
+    "POINTS_PER_UNIT",
     "ARROW_SPREAD",
     "DIRECTIONS",
     "EDGE_RE",
@@ -28,6 +34,8 @@ __all__ = [
     "RANK_GAP",
     "SHAPES",
     "SUBGRAPH_FILL",
+    "SUBGRAPH_RE",
+    "STATEMENT_END_RE",
     "SUBGRAPH_STROKE",
     "SWEEPS",
 ]
@@ -57,8 +65,23 @@ SHAPES: Final = [  # (opening, closing, shape) tried longest first
     ("[/", "\\]", "trapezoid"), ("[\\", "/]", "trapezoid-alt"), (">", "]", "flag"), ("{", "}", "diamond"),
     ("(", ")", "round"), ("[", "]", "rect"),
 ]
+SUBGRAPH_RE: Final = re.compile(r"^subgraph\s+(?P<id>[\w\-]+)\s*\[\s*\"?(?P<label>.*?)\"?\s*\]\s*$", re.I)
+STATEMENT_END_RE: Final = re.compile(r';(?=(?:[^"]*"[^"]*")*[^"]*$)')
+"""A ``;`` ending a Mermaid statement: one outside quoted labels, so ``#quot;`` inside them stays."""
 HEADER_RE: Final = re.compile(r"^\s*(?:graph|flowchart)\s*(TD|TB|BT|LR|RL)?\s*$", re.I)
 EDGE_RE: Final = re.compile(
     r"\s*(?P<arrow><-->|<==>|-\.->|-\.-|==>|===|-->|---|--o|--x|~~~)\s*(?:\|(?P<label>[^|]*)\|)?\s*"
     r"|\s*--\s*(?P<label2>[^->]+?)\s*-->\s*|\s*==\s*(?P<label3>[^=>]+?)\s*==>\s*|\s*-\.\s*(?P<label4>.+?)\s*\.->\s*")
 ID_RE: Final = re.compile(r"[A-Za-z0-9_][\w\-]*")
+DRAWN_TAGS: Final = frozenset({"rect", "circle", "ellipse", "polygon", "path", "polyline", "line"})
+"""The tags of the shapes a graph's nodes can be."""
+IDENTIFIER_RE: Final = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+"""A name every diagram language takes unquoted."""
+POINTS_PER_UNIT: Final = 0.75
+"""Graphviz points per user unit (72 per inch against 96)."""
+DOT_SHAPES: Final = {"rect": "box", "rounded": "box", "ellipse": "ellipse", "circle": "circle", "diamond": "diamond"}
+MERMAID_SHAPES: Final = {"rect": ("[", "]"), "rounded": ("(", ")"), "ellipse": ("([", "])"), "circle": ("((", "))"),
+                         "diamond": ("{", "}")}
+D2_SHAPES: Final = {"rect": "rectangle", "rounded": "rectangle", "ellipse": "oval", "circle": "circle",
+                    "diamond": "diamond"}
+"""Each graph node shape in Graphviz, Mermaid and D2."""

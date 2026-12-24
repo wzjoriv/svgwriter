@@ -111,3 +111,15 @@ def test_edge_lines_follow_the_document_theme_unless_restyled() -> None:
     assert view.edges is not None
     view.edges.stroke = "navy"
     assert 'stroke="navy"' in doc.to_string()
+
+
+def test_edge_lines_draw_as_paths_over_a_raster_view_and_survive_its_redraw() -> None:
+    dark = svg.themes.default.dark.palette["foreground"].hex.lower()
+    doc = svg.Document(100, 100, color_scheme="dark")
+    view = doc.add(scene3d.View3D(scene3d.box(material=scene3d.Lambert("accent")), _camera(), width=100, height=100,
+                                  renderer="raster", dpi=48, edges="crease", hidden_edges="dashed"))
+    assert view.edges is not None and view.children[-1] is view.edges
+    assert any(child.tag == "image" for child in view.children)
+    written = doc.to_string().lower()
+    assert f'stroke="{dark}"' in written and 'stroke-dasharray="3 2"' in written
+    assert view.children[-1] is view.edges and written.rindex("<image") < written.rindex("stroke-dasharray")

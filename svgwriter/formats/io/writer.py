@@ -206,6 +206,11 @@ class Writer:
         str
             Consecutive fragments of the document.
 
+        Raises
+        ------
+        ValueError
+            If the options ask for a ``cutter`` file, which only a document writes.
+
         See Also
         --------
         to_string : Join the chunks into one string.
@@ -218,6 +223,9 @@ class Writer:
         ['<circle cx="5" cy="5" r="2"', '/>']
         """
         opts = self.options
+        if opts.cutter is not None:
+            raise ValueError("cutter= rebuilds a whole document: write it with doc.to_string(cutter=...) or "
+                             "doc.save(path, cutter=...)")
         declaration = opts.xml_declaration if xml_declaration is MISSING else xml_declaration
         if declaration:
             yield f'<?xml version="1.0" encoding="{opts.encoding}" standalone="no"?>{opts.newline or chr(10)}'

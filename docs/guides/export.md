@@ -20,7 +20,7 @@ print(svg.formats.writers(), svg.formats.readers())
 
 | Format | Extension(s) | Export | Import | Notes |
 |---|---|:---:|:---:|---|
-| SVG | `.svg` | ✓ | ✓ | the native format; ids, links, `<style>`, animation and [Inkscape data](inkscape.md) kept; `pretty`, `precision`, `compact_paths`, `plain` (see below) |
+| SVG | `.svg` | ✓ | ✓ | the native format; ids, links, `<style>`, animation and [Inkscape data](inkscape.md) kept; `pretty`, `precision`, `compact_paths`, `plain` (see below); `cutter=` writes a file for cutting machines ([Cutting machines](#cutting-machines)) |
 | SVGZ | `.svgz` | ✓ | ✓ | gzip-compressed SVG |
 | Sprite | `.sprite.svg` | ✓ |  | a list of documents as `<symbol>` elements of one SVG, each named by its root `id`, for `<use href="icons.sprite.svg#home"/>` |
 | PNG | `.png` | ✓ | ✓ | `scale`, `size`, `padding`, `background`, `icc`; text becomes pixels; import is an `<image>` |
@@ -38,11 +38,12 @@ print(svg.formats.writers(), svg.formats.readers())
 | EMF | `.emf` | ✓ | — | Windows enhanced metafile for Office, LibreOffice and other Windows programs: GDI outlines with solid fills, lines, caps, joins and dashes, text as text, pictures alpha-blended; no transparency (translucent shapes written opaque, reported) and gradients as their average color (reported); `fallback=`, `dpi=` |
 | EPS / PostScript | `.eps` `.ps` | ✓ | ✓ | text kept as text (ASCII in standard fonts); no transparency; import is a small PostScript interpreter |
 | TikZ | `.tikz` `.tex` | ✓ | ✓ | `.tikz` is a `tikzpicture` to `\input`; `.tex` (or `standalone=True`) a compilable document; text kept as `\node`; import reads `\draw`, `\fill`, nodes, grids, shadings, `\foreach` |
-| DXF | `.dxf` | ✓ | ✓ | CAD polylines in mm, one DXF layer per `svg.Layer` (else per color); import reads lines, polylines, circles, arcs, ellipses and layers |
+| DXF | `.dxf` | ✓ | ✓ | CAD drawing in mm: circles, polylines, dashes as line types, `text=True` for editable text; one DXF layer per `svg.Layer` (else per color); import reads lines, polylines, arcs, circles, ellipses, splines, fills, text, blocks, colors, line types and layers |
 | HPGL | `.hpgl` `.plt` | ✓ | ✓ | pen plotters and cutters, one pen per layer (else per color), `pens` |
 | G-code | `.gcode` `.nc` `.ngc` | ✓ | ✓ | `mode="mill"` or `"laser"`, `feed`, `cut_z`, `tolerance`; one pass per layer, `feeds`, `powers` |
-| Excalidraw | `.excalidraw` | ✓ | ✓ | writes outlines, text, images and links; import reads shapes, arrows, text, images and groups (also `.json`) |
-| draw.io | `.drawio` `.drawio.svg` `.drawio.png` | ✓ | ✓ | editable cells: rectangles and ellipses stay native, other outlines become stencils that keep their curves, connectors become edges glued to their shapes, centered text becomes the shape's label; groups, layers, links, one page per document (`page=None` reads all); `.drawio.svg` and `.drawio.png` are pictures that carry the diagram; `compressed=True`; import reads draw.io's shapes, stencils, edges with waypoints, labels, groups and compressed pages (also `.dio`) ([draw.io](diagrams.md#drawio)) |
+| FCM | `.fcm` | ✓ | ✓ | Brother ScanNCut cut files: the lines of cut and draw layers (every outline without a cut layer), each element a piece, curves kept; `mat="12x12"` or `"12x24"`; import puts the pieces on `Cut` and `Draw` layers (`unit_mm=1` for millimeters) ([Cutting machines](#cutting-machines)) |
+| Excalidraw | `.excalidraw` | ✓ | ✓ | native rectangles, ellipses and diamonds, connectors as arrows bound to their shapes with arrowheads and labels, text, images, groups and links; import reads them back, bound arrows as connectors, frames as clipped groups (also `.json`) ([Excalidraw](diagrams.md#excalidraw)) |
+| draw.io | `.drawio` `.drawio.svg` `.drawio.png` | ✓ | ✓ | editable cells: rectangles, ellipses and diamonds stay native, other outlines become stencils that keep their curves, connectors become edges glued to their shapes with their labels, element ids the cell ids, centered text becomes the shape's label; groups, layers, links, one page per document (`page=None` reads all); `.drawio.svg` and `.drawio.png` are pictures that carry the diagram; `compressed=True`; import reads draw.io's shapes, stencils, edges with waypoints, labels, groups and compressed pages (also `.dio`) ([draw.io](diagrams.md#drawio)) |
 | GeoJSON | `.geojson` | ✓ | ✓ | each top-level element a Feature with its id and `data-*` properties; import draws geometries, Features and FeatureCollections (`flip`, `scale`, `radius`); no shapely needed |
 | WKT | `.wkt` | ✓ | ✓ | well-known text of every shape as one geometry (`flip`, `scale`, `tolerance`); import reads WKT and EWKT, dropping Z and M |
 | HTML | `.html` `.htm` | ✓ | ✓ | standalone page with the SVG inline (text kept as text), `css=`, `handlers=`; import reads the first inline `<svg>` |
@@ -51,10 +52,10 @@ print(svg.formats.writers(), svg.formats.readers())
 | Excel | `.xlsx` | ✓ | — | needs `pysvgwriter[office]`; the drawing as a picture |
 | Markdown | `.md` `.markdown` | — | ✓ | headings, lists, code and bold become `<text>` |
 | Plain text | `.txt` `.text` | — | ✓ | one `<text>` per line |
-| Graphviz DOT | `.dot` `.gv` | — | ✓ | laid out by Graphviz (`dot`, or `SVGWRITER_DOT`) |
-| Mermaid | `.mmd` `.mermaid` | — | ✓ | flowcharts need no tool (built-in parser and layout); other diagrams use `mmdc` (`SVGWRITER_MMDC`) |
+| Graphviz DOT | `.dot` `.gv` | ✓ | ✓ | import laid out by Graphviz (`dot`, or `SVGWRITER_DOT`); export writes the shapes joined by connectors as a digraph: nodes with their labels, outlines, colors and places (`pos`, for `neato -n`), edges with labels, arrowheads and dashes, groups as clusters ([diagram languages](diagrams.md#diagrams)) |
+| Mermaid | `.mmd` `.mermaid` | ✓ | ✓ | flowcharts need no tool (built-in parser and layout); other diagrams use `mmdc` (`SVGWRITER_MMDC`); export writes a flowchart of the shapes joined by connectors, with node shapes, colors (`style`), edge labels, arrowheads and dashes, groups as subgraphs |
 | PlantUML | `.puml` `.plantuml` | — | ✓ | drawn by `plantuml` |
-| D2 | `.d2` | — | ✓ | drawn by `d2` |
+| D2 | `.d2` | ✓ | ✓ | import drawn by `d2`; export writes the shapes joined by connectors: shapes, colors, edge labels, arrowheads and dashes, groups as containers |
 | LaTeX math | `svg.latex(...)` | — | ✓ | formulas as glyph outlines: TeX (`latex` + `dvisvgm`), else Ziamath (`pysvgwriter[math]`), else matplotlib mathtext |
 | Video | `.mp4` `.webm` `.mov` `.m4v` | ✓ | ✓ | needs a video backend (ffmpeg, PyAV, or WebCodecs in the browser; [Choosing a video backend](scenes-and-video.md#choosing-a-video-backend)): `doc.save("x.mp4")` and `to_video()` render the animation (`encoder=` picks the backend), `svg.video.Footage` reads frames back; an `svg.Video` in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills ([Video in a drawing](scenes-and-video.md#video-in-a-drawing)) |
 
@@ -147,20 +148,20 @@ in its `ExportLossWarning`.
 | linear, radial gradient | yes | yes | yes | yes (`shfill`) | yes (shading) | yes (radial approximate) | yes (radial approximate) | picture | average color (reported) | two colors along a side, or radial (more stops and slanted ones reported) | no |
 | pattern | yes | yes | yes | shapes | shapes | shapes | shapes | picture | shapes | shapes | outlines |
 | stroke width | yes | yes | yes | yes | yes | yes | yes | picture | yes | yes | no |
-| dashes | yes | yes | shapes | yes | yes | yes | yes | picture | dashed style | yes | no |
+| dashes | yes | yes | shapes | yes | yes | yes | yes | picture | dashed or dotted style (other patterns reported) | yes | DXF line types |
 | caps, joins | yes | yes | yes | yes | yes | yes | yes | picture | round | draw.io's own | no |
 | fill, stroke opacity | yes | yes | yes | opaque (reported) | yes | yes | yes | picture | one per element | yes | no |
 | group opacity | yes | yes | yes | opaque (reported) | per shape | per shape | per shape | picture | per element | per shape | no |
 | clipping | yes | yes | yes | shapes | shapes | shapes | shapes | picture | shapes | shapes | shapes |
 | masks | yes | yes | yes (pixels), read back as masks | picture (one-bit mask, edges blended onto white) | skipped (reported) | picture | picture | picture | picture | picture | skipped (reported) |
 | filters | yes | yes | yes (pixels) | picture (one-bit mask, edges blended onto white) | skipped (reported) | picture | picture | picture | picture | picture | skipped (reported) |
-| text | text | pixels | text or outlines | text or outlines | text | text boxes | text boxes | picture | text | text and shape labels | outlines |
+| text | text | pixels | text or outlines | text or outlines | text | text boxes | text boxes | picture | text, regular face (bold and italic reported) | text and shape labels | outlines; DXF text with `text=True` |
 | images | yes | yes | yes | yes | skipped | pictures | pictures | picture | yes | yes | skipped (reported) |
 | transforms | yes | yes | yes | applied | applied | applied | applied | picture | applied | applied | applied |
-| markers | yes | shapes | shapes | shapes | shapes | shapes | shapes | picture | shapes | arrowheads on connectors, shapes elsewhere | outlines |
+| markers | yes | shapes | shapes | shapes | shapes | shapes | shapes | picture | arrowheads on connectors and arrows, shapes elsewhere | arrowheads on connectors, shapes elsewhere | outlines |
 | LaTeX formulas | outlines | pixels | outlines | outlines | outlines | equations | equations | picture | outlines | outlines | outlines |
 | SMIL animation | yes | as written (reported); animated GIF, APNG, WebP play it | as written (reported) | as written (reported) | as written (reported) | slide effects, both ways | as written (reported) | as written (reported) | as written (reported) | as written (reported) | as written (reported) |
-| layers (`svg.Layer`) | yes | drawn (hidden ones hidden) | optional content groups, both ways | drawn flat | drawn flat | drawn flat | drawn flat | picture | drawn flat | draw.io layers, both ways | DXF, HPGL and G-code layers, both ways |
+| layers (`svg.Layer`) | yes | drawn (hidden ones hidden) | optional content groups, both ways | drawn flat | drawn flat | drawn flat | drawn flat | picture | kept in each element's `customData`, locked ones locked, both ways | draw.io layers, both ways | DXF, HPGL and G-code layers, both ways |
 | links | yes | no (reported) | yes, both ways | no (reported) | no (reported) | on shapes, both ways | no (reported) | no (reported) | yes, both ways | yes, both ways | no (reported) |
 | page size | yes | in pixels | yes | yes | yes | slide size | height (width ends at the drawing) | picture | yes | yes | yes |
 
@@ -181,8 +182,9 @@ PowerPoint keeps SMIL as slide effects; the table of what carries over is under
 PowerPoint and Word place pictures by their bounding box, so a rotated or skewed image comes out upright, and
 group opacity is multiplied into each shape's own transparency. A radial gradient becomes a
 PowerPoint path gradient centered on the gradient's center, which matches circles and differs on
-ellipses. Excalidraw writes every outline as a `line` element, with Excalidraw's own dash pattern;
-its elements have no holes, so the inside of a ring or of a letter such as "o" comes out filled.
+ellipses. Excalidraw writes outlines it has no shape for as `line` elements, with Excalidraw's own dash
+patterns; its elements have no holes, so the inside of a ring or of a letter such as "o" comes out filled,
+and the export reports it.
 
 ## Pictures where an effect has no shape
 
@@ -243,7 +245,15 @@ Hidden layers are kept but switched off and frozen, locked layers are locked, an
 layer go on layer `0`. A layer inside a layer is named `Outer$Inner`, since DXF does not allow `/` in a
 layer name. Reading a DXF file gives each layer back as an `svg.Layer` (nested again for `Outer$Inner`)
 with its visibility and lock; layer `0` and layers named by a hex color stay plain paths. A document
-without layers writes one DXF layer per color, named by its hex code, as before.
+without layers writes one DXF layer per color, named by its hex code.
+
+Circles stay DXF circles, dashed strokes get a line type of their dash pattern, and `text=True` writes
+text as DXF `TEXT` that stays editable in a CAD program (by default text is drawn as its outlines, exact
+everywhere and ready for a cutter). Reading a DXF file from a CAD program draws lines, polylines (with
+their arcs and widths), circles, arcs, ellipses, splines, `SOLID` and hatch fills, `TEXT` and `MTEXT`, and
+block references (`INSERT`, and the blocks dimensions draw) placed, scaled and turned, each in its true
+color, color index or layer color, with its line type's dashes and its line weight. Entities it cannot
+draw (points, 3D solids, images) are named in the reading's report: `reading dxf: 1 DXF entity skipped: POINT`.
 
 **HPGL and G-code.** Each layer is one pass, in the order the layers are first drawn, and hidden layers
 are left out, so hiding a layer is how you keep guides off the machine. HPGL selects pen 1 for the first
@@ -254,6 +264,64 @@ pass with a `(layer name)` comment and takes `feeds={"name": mm_per_min}` and, w
 `"Outer/Inner"` for a layer in a layer and `"0"` for shapes outside every layer. Reading HPGL or G-code back
 puts each pass in an `svg.Layer` again. Without layers HPGL takes one pen per color and G-code one pass
 over everything.
+
+## Cutting machines
+
+Craft cutters (Cricut, Silhouette, Brother ScanNCut) import SVG through their apps, which want a plain file
+at its real size. Put each piece's cut line on a layer with `operation="cut"` (pen lines on one with
+`operation="draw"`), then save with `cutter=`:
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(100 * svg.mm, 60 * svg.mm)
+with doc.layer("Art"):
+    badge = doc.circle(30, 30, 18, fill="white")
+    face = doc.circle(30, 28, 11, fill="tomato", stroke="navy", stroke_width=0.8)
+    doc.text("Hi", font_size=4, font_weight="bold", fill="navy").below(face, gap=1)
+with doc.layer("Cut", operation="cut"):
+    doc.add(badge.copy().update(fill="none", stroke="magenta"))
+
+doc.save("badge-print.svg", cutter="print-then-cut")   # art grouped with its cut line, for print then cut
+doc.save("badge-cut.svg", cutter="cut-only")            # the cut lines alone, for cutting vinyl or card
+```
+
+The layer's operation is saved with the drawing (`svgwriter:operation`), so a reopened file keeps it, and
+PDF writes the cut layer as a layer of its own, the way print shops take a `CutContour` layer.
+
+What the cutter file holds:
+
+- **Real size.** `width` and `height` are in millimeters for a metric document and in inches otherwise
+  (96 user units per inch, as drawn), so Cricut Design Space and Silhouette Studio import it at the size
+  you drew instead of guessing pixels per inch.
+- **Plain filled paths only.** Text is outlined, strokes become filled outlines of the same width,
+  patterns their tiles, clipping is worked into the shapes, and a gradient becomes its average color
+  (reported): cutter apps take no fonts, CSS classes, gradients, patterns or clip paths.
+- **`"print-then-cut"`** writes one group per piece, `id="piece-1"`, `"piece-2"`, ...: its cut path first,
+  filled white (`id="cut-1"`, ...), then the art printed on it. A cut line inside another (a hole) belongs
+  to the same piece. Art belongs to the smallest piece whose box holds it; art that reaches past its cut
+  line is trimmed to it, and art on no piece (a sheet's title) is left out, each reported. In Cricut
+  Design Space select a piece's group and choose Flatten: the piece becomes one printable image whose
+  outline, the white cut path, is the cut. Design Space prints pieces up to 9.25 x 6.75 in; larger ones
+  are reported.
+- **`"cut-only"`** keeps the cut lines alone, closed ones filled black (even-odd, so holes show) and open
+  ones stroked, then the draw lines in a group `id="draw"`. A document without a cut layer cuts every
+  shape's outline.
+- **Effects.** Print-then-cut art with a filter or mask is drawn as a picture at `dpi=` (300 by default)
+  so it prints as it looks; Cricut Design Space refuses SVG files with pictures, so the export reports each
+  one, and `fallback="drop"` keeps the shapes without the effect instead.
+- Animation, hovers and links are left out and reported, as in any still format.
+
+Registration marks are the cutter app's job: it adds them when it prints the page. The same options go to
+`doc.to_string(cutter=...)` and `svg.io.SerializeOptions(cutter=...)`.
+
+**Brother ScanNCut.** `doc.save("badge.fcm")` writes the machine's own FCM file: the lines of the cut layers
+cut (and of draw layers drawn with the pen), each element one piece the machine moves as a unit, its curves
+kept as curves, the page's top-left corner on the mat's. Without a cut layer every outline is written and the
+machine is told it may cut or draw it. The mat is the 12 x 12 in one when the page fits it, else the
+12 x 24 in one (`mat=` picks one); a page larger than the mat raises `ValueError`. Opening an FCM file gives
+its pieces back as paths on `Cut` and `Draw` layers, the size of the file's cut area, in CSS pixels like the
+other plotter files; `svg.Document.open("badge.fcm", unit_mm=1)` gives a document in millimeters.
 
 ## Text stays text
 
@@ -268,7 +336,7 @@ same but are shapes. Only raster formats turn text into pixels.
 | TikZ | everything, as `\node` with size, family kind (serif, sans, monospace; a named font in a trailing `% font-family:` comment, read back), weight, style, color, opacity and rotation | nothing |
 | EPS | ASCII text in Helvetica, Times or Courier | other characters |
 | PowerPoint | everything, as text boxes with font, size, weight, style, color, opacity and rotation | nothing |
-| Excalidraw | everything, as text elements with size, color, opacity and rotation (Helvetica, Cascadia or Virgil) | nothing |
+| Excalidraw | everything, as text elements with size, color, opacity and rotation (Helvetica, Cascadia or Virgil); a text centered on a shape, or a connector's label, bound to it | nothing |
 | draw.io | everything, as text cells with font, size, weight, style, color, opacity and rotation; a text centered on a shape as its label | nothing |
 
 Pass `text=False` to `pdf`, `tikz` or `eps` to get exact outlines everywhere, for example when the

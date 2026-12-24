@@ -105,7 +105,7 @@ def test_a_plugin_taking_any_option_stays_unchecked_unless_it_declares() -> None
         svg.registry.format.unregister("strict-test")
 
 
-@pytest.mark.parametrize("key", ["markdown", "notes.md", "dot"])
+@pytest.mark.parametrize("key", ["markdown", "notes.md", "plantuml"])
 def test_writing_a_read_only_format_says_so(key: str) -> None:
     with pytest.raises(svg.errors.UnknownNameError, match=r"format is read-only: no format can write"):
         svg.formats.writer(key)

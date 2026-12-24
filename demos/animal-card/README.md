@@ -52,8 +52,8 @@ notebook adds `svg.explore` and stills of other cards.
 Open the notebook, [animal-card.ipynb](animal-card.ipynb), to see the demo step by step with its pictures; run it
 to get a panel for the controls.
 
-```
-svgwriter preview    # the card with its controls, live
-svgwriter build      # output/animal-card-{card,fox,...,back}.{svg,png}, animal-card.pdf,
-                     # output/animal-card-sweep.{svg,gif,...} and output/animal-card-table.{svg,gif,...}
+```console
+$ svgwriter preview    # the card with its controls, live
+$ svgwriter build      # output/animal-card-{card,fox,...,back}.{svg,png}, animal-card.pdf,
+                       # output/animal-card-sweep.{svg,gif,...} and output/animal-card-table.{svg,gif,...}
 ```

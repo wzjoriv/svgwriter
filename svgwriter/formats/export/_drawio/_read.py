@@ -4,12 +4,13 @@ draw.io diagrams in: every page a document of native shapes, text, pictures and 
 
 from __future__ import annotations
 
+import contextlib
 import re
 from typing import TYPE_CHECKING, Any
 
 from ...._internal._losses import lost
 from ._codec import diagram_models
-from ._constants import HOST, STENCIL_PREFIX
+from ._constants import CELL_ID_PREFIX, HOST, PAGE_NAME_RE, STENCIL_PREFIX
 from ._edges import edge_element, edge_label, edge_text
 from ._model import Cell, absolute_box, page_cells
 from ._paint import label_texts, paints
@@ -131,9 +132,20 @@ def _vertex(cell: Cell, box: tuple[float, float, float, float]) -> tuple[Element
     return element, glue
 
 
+def _keep_id(element: Element | None, name: str) -> None:
+    """Give *element* the id of the cell it draws, when that is a valid id (draw.io's own ``"2"`` is not) that
+    svgwriter did not make up."""
+    if element is None or not name or name.startswith(CELL_ID_PREFIX) or element.attributes.get("id") is not None:
+        return
+    with contextlib.suppress(ValueError):
+        element.id = name
+
+
 def _page(model: ElementTree.Element, sized: bool) -> Document:
     from ....document import Document
+    from ....model.elements.shapes import Connector
     from ....model.elements.structure import A, Group, Layer
+    from ....model.elements.text import Text
 
     width, height = float(model.get("pageWidth") or 0), float(model.get("pageHeight") or 0)
     doc = Document(width, height) if sized and width > 0 and height > 0 else Document()
@@ -161,6 +173,7 @@ def _page(model: ElementTree.Element, sized: bool) -> Document:
             continue
         box = absolute_box(cell, by_id, boxes)
         element, end = _vertex(cell, box)
+        _keep_id(end if end is not None else element, cell.id)
         if "group" in cell.style or _shape_name(cell.style) == "swimlane" or cell.id in nesting:
             group = holder.add(Group(element) if element is not None else Group())
             containers[cell.id] = group
@@ -178,7 +191,12 @@ def _page(model: ElementTree.Element, sized: bool) -> Document:
             origin = absolute_box(parent, by_id, boxes)[:2] if parent is not None and parent.vertex else (0.0, 0.0)
             made, route = edge_element(cell, glue, by_id, boxes, origin)
             routes[cell.id] = route
+            _keep_id(made, cell.id)
             label = edge_text(cell, route)
+            if isinstance(made, Connector) and isinstance(label, Text):
+                holder.insert(index, A(made, href=cell.link) if cell.link else made)
+                made.label = label
+                continue
             if label is not None:
                 holder.insert(index, label)
         else:
@@ -238,8 +256,14 @@ def read_drawio(data: bytes, *, page: int | None = 0) -> Document | list[Documen
     except ElementTree.ParseError as error:
         raise ValueError(f"not a readable draw.io diagram ({error})") from error
     if page is None:
-        return [_page(model, sized) for _, model in pages]
+        return [_named(_page(model, sized), name) for name, model in pages]
     if not 0 <= page < len(pages):
         raise ValueError(f"the diagram has {len(pages)} page{'s' if len(pages) != 1 else ''}, not a page {page}")
-    return _page(pages[page][1], sized)
+    return _named(_page(pages[page][1], sized), pages[page][0])
 
+
+def _named(doc: Document, name: str | None) -> Document:
+    """*doc* titled with its page's name, unless that is the name draw.io or svgwriter makes up (``Page-1``)."""
+    if name and not PAGE_NAME_RE.fullmatch(name):
+        doc.accessible_title(name)
+    return doc

@@ -47,7 +47,7 @@ class PageSize(Pictured):
     PageSize(width=210.0, height=297.0, unit=<Unit.MM: 'mm'>)
     >>> str(a4.landscape), a4.landscape.portrait == a4
     ('297mm x 210mm', True)
-    >>> svg.Document(size=a4.landscape).root.get("viewBox").width
+    >>> svg.Document(size=a4.landscape).view_box.width
     297.0
     """
 

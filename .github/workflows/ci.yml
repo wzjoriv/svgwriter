@@ -15,6 +15,9 @@ name: Tests
 # `pyodide-tests` label to a pull request; it needs the network for Pyodide and CanvasKit from jsDelivr.
 # ffmpeg: the tests marked ffmpeg (video encoding) run in their own small job, weekly, by hand, or when a
 # maintainer adds the `ffmpeg-tests` label to a pull request; no other job installs ffmpeg, so they skip there.
+# gpu: the optional 3D renderers (opengl through Mesa's software OpenGL and EGL, open3d's ray casting on the
+# processor; the runners have no graphics card) against the raster renderer, weekly, by hand, or when a maintainer
+# adds the `gpu-tests` label to a pull request.
 # tools: the tests marked tool run Graphviz, D2, the Mermaid CLI, PlantUML, Inkscape and TeX for real (other jobs
 # skip them), weekly, by hand, or when a maintainer adds the `tools-tests` label to a pull request.
 
@@ -249,6 +252,29 @@ jobs:
         run: uv pip install -e ".[test]" pytest-xdist
       - name: ffmpeg tests
         run: pytest -q -p no:cacheprovider -n auto --dist loadgroup -m ffmpeg
+
+  gpu:
+    if: >-
+      github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'gpu-tests'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: true
+          cache-dependency-glob: pyproject.toml
+      - name: System libraries for skia and Mesa's software OpenGL through EGL
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri libegl-mesa0 libfontconfig1 fonts-dejavu-core fonts-noto-color-emoji
+      - name: Install
+        run: uv pip install -e ".[test,opengl,open3d]"
+      - name: The opengl and open3d renderers against the raster renderer
+        run: pytest -q -p no:cacheprovider -rs tests/library/scene3d/test_gpu_renderers.py
 
   pyodide:
     if: >-
