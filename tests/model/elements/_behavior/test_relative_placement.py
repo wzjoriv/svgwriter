@@ -264,3 +264,56 @@ class TestAlignWords:
     def test_a_side_of_the_other_axis_says_so(self, frame, method, wrong) -> None:
         with pytest.raises(ValueError, match=rf"{method}\(\) takes align=.*not '{wrong}', which is a"):
             getattr(svg.rect(0, 0, 1, 1), method)(frame, align=wrong)
+
+
+SHAPES = {"rect": lambda: svg.rect(0, 0, 40, 10), "circle": lambda: svg.circle(5, 5, 8),
+          "ellipse": lambda: svg.ellipse(0, 0, 20, 6), "path": lambda: svg.path("M0 0 L30 0 L20 15 Z"),
+          "text": lambda: svg.text("Tilt", font_size=12),
+          "group": lambda: svg.group(svg.rect(0, 0, 10, 10), svg.circle(30, 0, 4))}
+TURNS = {"rotate30": lambda e: e.rotate(30), "rotate90": lambda e: e.rotate(90), "rotate-135": lambda e: e.rotate(-135),
+         "skew": lambda e: e.skew(20, 0), "flip": lambda e: e.flip_x()}
+
+
+class TestPlaceAtOnTurnedElements:
+    @pytest.mark.parametrize("shape", list(SHAPES))
+    @pytest.mark.parametrize("turn", list(TURNS))
+    @pytest.mark.parametrize("name", ["top_left", "bottom_right", "top", "center_left", "center"])
+    def test_the_named_point_of_the_element_itself_lands(self, shape, turn, name) -> None:
+        element = TURNS[turn](SHAPES[shape]())
+        element.place((100, 50), at=name)
+        drawn = element.matrix.map(*element.local_bbox.point(name))
+        assert drawn == pytest.approx((100, 50))
+
+    @pytest.mark.parametrize("shape", list(SHAPES))
+    @pytest.mark.parametrize("name", ["top_left", "bottom_right", "top", "center"])
+    def test_upright_elements_still_use_their_bbox(self, shape, name) -> None:
+        element = SHAPES[shape]().translate(7, -3).scale(2)
+        element.place(100, 50, at=name)
+        assert element.bbox.point(name) == pytest.approx((100, 50))
+
+    def test_a_turned_label_hangs_from_its_own_corner(self) -> None:
+        doc = svg.Document(200, 200)
+        post = doc.rect(95, 20, 10, 160)
+        sign = doc.rect(0, 0, 60, 16).rotate(20).place(post.top_right, at="top_left")
+        assert sign.matrix.map(0, 0) == pytest.approx(post.bbox.top_right)
+        assert sign.bbox.top_left != pytest.approx(post.bbox.top_right)
+
+    def test_turned_text_keeps_its_baseline_point(self) -> None:
+        label = svg.text("Axis", font_size=12).rotate(-90)
+        label.place(20, 80, at="baseline_left")
+        assert label.matrix.map(*label._local_point("baseline_left")) == pytest.approx((20, 80))
+
+    def test_keep_follows_with_the_turned_point(self) -> None:
+        doc = svg.Document(200, 200)
+        base = doc.rect(10, 10, 20, 20)
+        tag = doc.rect(0, 0, 30, 8).rotate(45).place(base.bottom_right, at="top_left", keep=True)
+        base.translate(50, 0)
+        assert tag.bbox is not None
+        assert tag.matrix.map(0, 0) == pytest.approx(base.bbox.bottom_right)
+
+    def test_inside_a_moved_group(self) -> None:
+        doc = svg.Document(200, 200)
+        frame = doc.add(svg.Group()).translate(40, 40)
+        anchor = doc.circle(150, 150, 2)
+        arrow = frame.add(svg.rect(0, 0, 20, 4)).rotate(60).place(anchor.center, at="center_right")
+        assert arrow.to_page(arrow.local_bbox.center_right) == pytest.approx((150, 150))

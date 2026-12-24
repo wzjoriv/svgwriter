@@ -182,8 +182,11 @@ class Placement(Points, _Host):
             converts from that element's coordinate space, as the
             :attr:`position` and :attr:`center` setters do.
         at : str, optional
-            A named point of :attr:`bbox` (``"top_left"``, ``"center"``,
-            ``"bottom"``, ...; see :meth:`BBox.point`). Defaults to None, which
+            A named point of the element (``"top_left"``, ``"center"``,
+            ``"bottom"``, ...; see :meth:`BBox.point`). On a turned, skewed or
+            mirrored element it is read on the element's own box and carried
+            with it, as ``about=`` reads it: ``at="top_left"`` is the corner that
+            was the top-left before the element turned. Defaults to None, which
             uses the anchor.
         keep : bool, optional
             Keep the element on the point when the element it was read from moves
@@ -210,7 +213,7 @@ class Placement(Points, _Host):
 
         See Also
         --------
-        align : Place relative to another element.
+        align : Place relative to another element; its points are those of the upright :attr:`bbox`.
 
         Notes
         -----
@@ -225,6 +228,9 @@ class Placement(Points, _Host):
         Point(x=10.0, y=20.0)
         >>> svg.rect(0, 0, 4, 2).place(10, 10, at="bottom_right").bbox
         BBox(x=6.0, y=8.0, width=4.0, height=2.0)
+        >>> flag = svg.rect(0, 0, 40, 10).rotate(90).place(0, 0, at="top_left")
+        >>> flag.matrix.map(0, 0), round(flag.bbox.left, 6), round(flag.bbox.bottom, 6)
+        (Point(x=0.0, y=0.0), -10.0, 40.0)
         >>> doc = svg.Document(100, 100)
         >>> big = doc.add(svg.Group()).scale(2).add(svg.rect(5, 5))
         >>> dot = doc.add(svg.circle(1)).place(big.center)
@@ -257,7 +263,21 @@ class Placement(Points, _Host):
         if at is None:
             self.position = (x, y)  # type: ignore[assignment]
             return
-        self._move_to((x, y), self._named_point(at))
+        self._move_to((x, y), self._drawn_point(at))
+
+    def _drawn_point(self, name: str) -> Point:
+        """The named point in parent coordinates, read on the element's own box and carried by its transform.
+
+        An upright element (no turn, skew or mirror) reads it on :attr:`bbox`, which is the same point.
+        """
+        m = self.matrix
+        space = self.__dict__.get(MATRIX_3D)
+        if (space is None or space.is_affine) and m.b == 0 and m.c == 0 and m.a > 0 and m.d > 0:
+            return self._named_point(name)
+        settle_parent(self)  # type: ignore[arg-type]
+        follow_one(self)  # type: ignore[arg-type]
+        local = self._local_point(name)
+        return (space if space is not None and not space.is_affine else m).map(*local)  # type: ignore[no-any-return]
 
     def align(self, target: Element | Document | BBox | ViewBox | PointLike, at: str = "center", *,
               to: str | None = None, offset: PointLike = (0.0, 0.0), keep: bool = False) -> Self:
