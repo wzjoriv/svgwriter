@@ -18,6 +18,7 @@ from ...._internal._constants import (
     HOVER_STYLE,
     ISOLATED_LAYERS,
 )
+from ...._internal._follow import is_follower, track
 from ...._internal._generation import _CURRENT, _IDS, Attributes, Children
 from ...._internal._parts import DRAWN, EDITED, EDITS, PARTS, edited, remember
 from ....errors import UnknownAttributeError, UnknownKeywordError
@@ -458,6 +459,11 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         afresh in every document. Definitions outside the copy (gradients,
         filters, effects) stay shared; those inside it are copied with it.
 
+        A copy of an element that follows others (a connector, a callout with
+        a ``target``, a placement made with ``keep=True``) follows too: the
+        copies of what it follows when those were copied with it, the same
+        elements otherwise.
+
         A linked clone needs the original in the same document: placed
         anywhere, or unplaced, in which case it moves into ``<defs>`` when
         the ``<use>`` joins the document. ``copy.copy`` and ``copy.deepcopy``
@@ -513,6 +519,10 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
                 copy.__dict__[DRAWN] = EDITED
             else:
                 remember(copy)
+        for node in [node for node in self.iter() if is_follower(node)]:
+            copy = placed[id(node)]
+            copy._follow_copied(placed)  # type: ignore[attr-defined]
+            track(copy)
         return duplicate
 
     def _duplicate(self) -> Element:
