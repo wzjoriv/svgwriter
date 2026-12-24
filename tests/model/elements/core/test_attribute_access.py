@@ -55,7 +55,7 @@ class TestAttributeAccess:
 
     def test_set_without_a_value_says_how(self) -> None:
         with pytest.raises(TypeError, match=r"set\(fill=value\)"):
-            svg.Rect(0, 0, 1, 1).set("fill")
+            svg.Rect(0, 0, 1, 1).set("fill")  # pyright: ignore[reportCallIssue]
 
     def test_typo_suggests(self) -> None:
         with pytest.raises(AttributeError, match="did you mean 'stroke_width'"):

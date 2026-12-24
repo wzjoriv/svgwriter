@@ -43,13 +43,16 @@ def test_embed_fonts_after_layout_writes_each_used_face_once(typeface, font_file
                       svg.text("A", font_family=typeface, font_size=SIZE, font_weight=700),
                       svg.text("A", font_family=typeface, font_size=SIZE), gap=GAP)
     sheet = doc.embed_fonts(typeface)
+    assert sheet is not None
     text = doc.to_string()
     sources = re.findall(r"base64,([A-Za-z0-9+/=]+)", sheet.css)
     assert text.count("@font-face") == 2 and len(sources) == 2
     for source in sources:
         font = skia.Font(skia.Typeface.MakeFromData(skia.Data.MakeWithCopy(base64.b64decode(source))), SIZE)
         assert font.textToGlyphs("A")[0] != 0
-    whole = re.findall(r"base64,([A-Za-z0-9+/=]+)", doc.embed_fonts(typeface, subset=False).css)
+    whole_sheet = doc.embed_fonts(typeface, subset=False)
+    assert whole_sheet is not None
+    whole = re.findall(r"base64,([A-Za-z0-9+/=]+)", whole_sheet.css)
     assert {base64.b64decode(s) for s in whole} == {path.read_bytes() for path in font_files}
 
 

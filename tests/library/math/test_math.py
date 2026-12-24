@@ -275,11 +275,13 @@ def test_unstyled_equations_take_the_theme_text_color(make):
 
 @pytest.mark.parametrize("engine", ["ziamath", "mathtext"])
 def test_size_matches_a_text_size(engine):
-    plain = svg.math.latex(r"\frac{a}{b} + x", engine=engine)
+    plain = svg.math.latex(r"\frac{a}{b} + x", engine=engine).local_bbox
     large = svg.math.latex(r"\frac{a}{b} + x", engine=engine, size=24)
-    assert large.local_bbox.height == pytest.approx(plain.local_bbox.height * 2.4, rel=1e-3)
-    assert large.matrix.is_identity and float(large.get("data-math-size")) == pytest.approx(24)
-    assert large.baseline_left.y == pytest.approx(0) and large.local_bbox.y < 0
+    box = large.local_bbox
+    assert plain is not None and box is not None
+    assert box.height == pytest.approx(plain.height * 2.4, rel=1e-3)
+    assert large.matrix.is_identity and float(str(large.get("data-math-size"))) == pytest.approx(24)
+    assert large.baseline_left.y == pytest.approx(0) and box.y < 0
     with pytest.raises(ValueError, match="size"):
         svg.math.asciimath("x", size=0)
 
@@ -287,7 +289,8 @@ def test_size_matches_a_text_size(engine):
 def test_equations_sit_on_a_text_baseline():
     label = svg.text("The area is", x=10, y=40, font_size=20)
     area = svg.math.latex(r"A = \pi r^2", size=20, engine="mathtext").right_of(label, gap=6, align="baseline")
-    assert area.baseline_left == pytest.approx((label.bbox.x + label.bbox.width + 6, 40))
+    box = label.bbox
+    assert box is not None and area.baseline_left == pytest.approx((box.x + box.width + 6, 40))
     area.baseline_left = label.baseline_right
     assert area.baseline_left == pytest.approx(label.baseline_right)
     assert area.classes == ["role-text"] and area.update(fill="red").style["fill"] == "red"

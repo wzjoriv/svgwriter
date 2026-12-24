@@ -52,15 +52,16 @@ def test_profile_cards_are_readable() -> None:
     for text in texts:
         matrix = text.parent.parent.matrix if text.parent.parent is not None else None
         scale = 1.0 if matrix is None else matrix.a
-        assert float(text.get("font-size")) * scale >= 7
+        assert float(str(text.get("font-size"))) * scale >= 7
 
 
 def test_long_names_never_reach_the_next_cell() -> None:
     sheet = svg.icons.swatches()
     rows: dict[float, list[svg.BBox]] = {}
     for text in sheet.find_all(svg.Text)[1:]:
-        assert float(text.get("font-size")) >= 9 * 0.85 - 1e-6
-        rows.setdefault(round(text.bbox.y), []).append(text.bbox)
+        box = text.bbox
+        assert box is not None and float(str(text.get("font-size"))) >= 9 * 0.85 - 1e-6
+        rows.setdefault(round(box.y), []).append(box)
     for boxes in rows.values():
         boxes.sort(key=lambda box: box.x)
         assert all(left.x + left.width < right.x for left, right in zip(boxes, boxes[1:], strict=False))
