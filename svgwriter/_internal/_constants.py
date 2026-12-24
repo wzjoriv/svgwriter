@@ -103,6 +103,7 @@ __all__ = [
     "CONNECTOR_CURVATURE",
     "CONNECTOR_CURVED",
     "CONNECTOR_LABEL",
+    "COMPUTED_MEMO",
     "CONNECTOR_KINDS",
     "CONNECTOR_TYPE",
     "CONTAINERS",
@@ -467,6 +468,9 @@ CONNECTOR_KINDS: Final = {"straight": "polyline", "elbow": "orthogonal", "curved
 CONNECTOR_CURVED: Final = 1
 CONNECTOR_LABEL: Final = "_connector_label"
 """The instance field holding a connector's label, an element of the same parent."""
+COMPUTED_MEMO: Final = "_computed_memo"
+"""The instance field holding an element's computed style values by property, with the tree generation and rule set
+they hold for."""
 FOLLOW_KEY: Final = "_follow_key_seen"
 """The instance field holding what a follower was last drawn from."""
 FOLLOW_LOST: Final = "_follow_lost"

@@ -8,9 +8,9 @@ from collections.abc import Iterable
 from functools import lru_cache
 from typing import TYPE_CHECKING, Final
 
+from ..._internal._constants import COMPUTED_MEMO
 from ..._internal._generation import generation
 from ._constants import (
-    COMPUTED_MEMO,
     CSS_DIMENSION_RE,
     INLINE_CACHE_SIZE,
     MARKER_LONGHANDS,

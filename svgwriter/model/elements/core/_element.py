@@ -12,6 +12,7 @@ from ...._internal import _generation
 from ...._internal._boxes import BOXES, SHAPE_BOXES
 from ...._internal._component import CALL, MADE_BY, declare, to_plain
 from ...._internal._constants import (
+    COMPUTED_MEMO,
     CONNECTOR_LABEL,
     DEFAULT_PRECISION,
     FOLLOWERS,
@@ -21,7 +22,6 @@ from ...._internal._constants import (
 from ...._internal._generation import _CURRENT, _IDS, _SHAPES, Attributes, Children
 from ...._internal._parts import DRAWN, EDITED, EDITS, PARTS, edited, remember
 from ....errors import UnknownAttributeError, UnknownKeywordError
-from ...attributes._constants import COMPUTED_MEMO
 from ...attributes.names import KNOWN_ATTRIBUTES, UNSUPPORTED_ATTRIBUTES, svg_name
 from ...attributes.values import format_value
 from ._access import AttributeAccess

@@ -18,7 +18,6 @@ __all__ = [
     "SELECTOR_CACHE_SIZE",
     "SHEET_CACHE_SIZE",
     "STYLE_MEMO",
-    "COMPUTED_MEMO",
     "TAG_KEY",
     "UNIVERSAL_KEY",
     "ROOT_RULES",
@@ -120,5 +119,3 @@ INLINE_CACHE_SIZE: Final = 4096
 """Bounds of the caches of compiled selectors, parsed sheets, indexed rule sets and parsed inline styles."""
 STYLE_MEMO: Final = "_style_memo"
 """Element attribute holding its last matched declarations, with the key they are valid for."""
-COMPUTED_MEMO: Final = "_computed_memo"
-"""Element field holding its computed values by property, with the tree generation and rule set they hold for."""
