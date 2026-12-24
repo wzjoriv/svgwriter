@@ -71,3 +71,24 @@ fill = "none"
 stroke = "{palette.surf}"
 stroke-width = 0.7
 opacity = 0.9
+
+[roles.glow]
+fill = "{palette.sun}"
+opacity = 0.22
+
+[roles.shimmer]
+fill = "{palette.on_photo}"
+opacity = 0.7
+
+[roles.wet]
+fill = "{palette.on_photo}"
+opacity = 0.2
+
+[roles.pole]
+fill = "{palette.foreground}"
+
+[roles."flag.top"]
+fill = "{palette.secondary}"
+
+[roles."flag.bottom"]
+fill = "{palette.accent}"

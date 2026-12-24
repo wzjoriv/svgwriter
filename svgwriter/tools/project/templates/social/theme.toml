@@ -14,3 +14,7 @@ family = "Inter, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif"
 [roles.eyebrow]           # the small line above the headline
 fill = "{palette.accent}"
 font-weight = "bold"
+
+[roles.ring]              # the faint ring behind the card's corner
+fill = "{palette.accent}"
+opacity = 0.08

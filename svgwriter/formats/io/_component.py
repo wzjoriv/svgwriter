@@ -167,17 +167,15 @@ def _unthemed(node: Element) -> Element:
 
 
 def _released(node: Element) -> Element:
-    """A copy of a reopened *node* without the filters a theme gave its role elements (the theme adds them again)."""
+    """A copy of a reopened *node* without the filters a theme gave its role elements (the theme adds them again).
+
+    A role's filter is written as the ``filter`` attribute; a filter in the inline ``style`` is the element's
+    own (a text effect, say), which beats the role, so it stays.
+    """
     copy = node.clone()
     for element in copy.iter():
-        if not any(name.startswith(ROLE_CLASS_PREFIX) for name in element.classes):
-            continue
-        if "filter" in element.attributes:
+        if "filter" in element.attributes and any(name.startswith(ROLE_CLASS_PREFIX) for name in element.classes):
             del element.attributes["filter"]
-        style = element.style
-        if "filter" in style:
-            del style["filter"]
-            element.style = style
     return copy
 
 

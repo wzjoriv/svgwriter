@@ -1,4 +1,5 @@
-"""The animal drawings: one module per animal, each with ``draw(doc)`` that draws it in a 120 x 120 box.
+"""The animal drawings: one module per animal, each with ``draw(doc)`` that draws it in a 120 x 120 box, built from
+one main shape with boolean operations, offsets and points on its outline (see ``_parts``).
 
 Adding an animal is one module here and one row in ``assets/data/animals.csv``; the module's name, capitalized,
 is the animal's name on the card.

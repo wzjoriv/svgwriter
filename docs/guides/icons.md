@@ -8,11 +8,14 @@ shapes, mockups and layouts is in [Shapes, icons, mockups and components](compon
 ```python
 import svgwriter as svg
 
-doc = svg.Document(200, 40)
-for index, name in enumerate(["sun", "rain", "storm", "search", "settings", "arrows.right"]):
-    doc.add(svg.icon(name, size=32, color="#1f2937")).translate(4 + 33 * index, 4)
+doc = svg.Document()
+names = ["sun", "rain", "storm", "search", "settings", "arrows.right"]
+doc += svg.HStack(*(svg.icon(name, size=32, color="#1f2937") for name in names), gap=4, padding=4)
 doc
 ```
+
+An icon is a group whose top left corner is at the origin, so place it like any element: in a stack or grid,
+`right_of(...)`, `place(...)` or `align(...)` ([Place, transform and measure](geometry.md)).
 
 ## Every icon
 
@@ -49,7 +52,9 @@ Names have a set and a name, joined by a dot: `weather.rain`, `ui.search`, `arro
 
 The name alone finds an icon when no other icon ends with it, so `svg.icon("rain")` is
 `svg.icon("weather.rain")`; a name two icons share raises an error that lists both. A misspelled name
-suggests the closest ones.
+raises `svg.errors.UnknownNameError` with the closest ones (`svg.icon("rian")`: "did you mean 'weather.rain'
+or 'travel.train' ...?"). `svg.icons.get(name)` looks an icon up from a variable, and `icon.name` is the full
+name of a placed one.
 
 ## Light, dark and system
 
@@ -73,9 +78,9 @@ variant. A short name gives way to the other sets: `"heart"` and `"star"` are `u
 while `"spiral"` finds `shapes.spiral`.
 
 ```python
-doc = svg.Document(200, 40)
-for index, name in enumerate(["shapes.heart", "shapes.star", "gear", "spiral", "wave", "shapes.arrow"]):
-    doc.add(svg.icon(name, size=28, color="#0f766e")).translate(6 + 33 * index, 6)
+doc = svg.Document()
+names = ["shapes.heart", "shapes.star", "gear", "spiral", "wave", "shapes.arrow"]
+doc += svg.HStack(*(svg.icon(name, size=28, color="#0f766e") for name in names), gap=5, padding=6)
 doc
 ```
 
@@ -87,9 +92,8 @@ icons holds the drawing once. The solid variant is a second symbol. Everything e
 boxes, layouts, `fit`, export to PNG, PDF, PowerPoint and the other formats.
 
 ```python
-doc = svg.Document(120, 24)
-for index in range(5):
-    doc.add(svg.icon("rain", size=20, color="steelblue")).translate(24 * index, 2)
+doc = svg.Document()
+doc += svg.HStack(*(svg.icon("rain", size=20, color="steelblue") for _ in range(5)), gap=4, padding=2)
 print(doc.to_string().count("<symbol"), doc.to_string().count("<use"))  # 1 5
 doc
 ```
@@ -105,10 +109,11 @@ lines twice as thick as a 24-unit one, and `stroke_width=` changes the weight at
 takes any presentation attribute:
 
 ```python
-doc = svg.Document(160, 48)
-doc.add(svg.icon("heart", size=40, color="crimson")).translate(4, 4)
-doc.add(svg.icon("heart", size=40, color="crimson", filled=True)).translate(58, 4)
-doc.add(svg.icon("heart", size=40, stroke="slateblue", stroke_width=1.25)).translate(112, 4)
+doc = svg.Document()
+doc += svg.HStack(svg.icon("heart", size=40, color="crimson"),
+                  svg.icon("heart", size=40, color="crimson", filled=True),
+                  svg.icon("heart", size=40, stroke="slateblue", stroke_width=1.25),
+                  svg.icon("heart", size=24, color="crimson", opacity=0.5), gap=14, padding=4, align="center")
 doc
 ```
 
@@ -166,12 +171,13 @@ def badge(*, filled: bool = False) -> dict[str, svg.Element]:
     return {"ring": svg.circle(12, 12, 9, fill="currentColor" if filled else None),
             "mark": svg.path("M8 12.5L11 15.5L16.5 9", stroke="white" if filled else None)}
 
-doc = svg.Document(64, 32)
-doc.add(svg.icon("badge", size=28, color="teal")).translate(2, 2)
-doc.add(svg.icon("brand.badge", size=28, color="teal", filled=True)).translate(34, 2)
+doc = svg.Document()
+doc += svg.HStack(svg.icon("badge", size=28, color="teal"), svg.icon("brand.badge", size=28, color="teal", filled=True),
+                  gap=4, padding=2)
 svg.registry.icon.unregister("brand.badge")
 doc
 ```
 
-Start a package's icon names with the package's import name (`brand.badge`). A package adds icons for
+Start a package's icon names with the package's import name (`brand.badge`). A name already taken raises
+`ValueError` unless you pass `replace=True`. A package adds icons for
 everyone who installs it through the `svgwriter.icon` entry-point group ({doc}`extending/packages`).

@@ -4,11 +4,13 @@ import numpy as np
 
 import svgwriter as svg
 
-from ..pixels import sprite
+from ..pixels import pixelate, sprite
 
-MOON = (852, 82, 9)     # center and radius in moon pixels
 MOON_CELL = 4
-CRATERS = ((-3, -2, 2.2), (3, 3, 1.6), (2, -4, 1.1), (-2, 4, 1.2))   # offsets and radii in moon pixels
+MOON_RADIUS = 10        # in moon pixels
+CRATERS = ((0.6, 0.45, 0.25), (0.15, 0.42, 0.17), (0.78, 0.2, 0.16))
+"""Each crater: where its center lies along the moon's outline, how far in from the rim, and its radius, as
+shares of the moon's radius."""
 STARS = 90
 STAR_SEED = 11
 TWINKLE = 3.0           # seconds for one star to dim and brighten
@@ -20,27 +22,22 @@ def sky(width: float, height: float) -> svg.Group:
     return svg.Group(svg.rect(0, 0, width, height, fill=gradient))
 
 
-def moon() -> svg.Group:
-    """A full moon of square pixels with a few craters and a soft halo."""
-    cx, cy, radius = MOON
-    span = range(-radius, radius + 1)
-    rows = []
-    for y in span:
-        row = ""
-        for x in span:
-            if x * x + y * y > radius * radius + radius:
-                row += "."
-            elif any((x - a) ** 2 + (y - b) ** 2 <= r * r for a, b, r in CRATERS):
-                row += "c"
-            else:
-                row += "r" if x + y > radius else "m"
-        rows.append(row)
-    disc = sprite(rows, {"m": "#f6efd2", "r": "#d9cfa9", "c": "#c7bd97"}, cell=MOON_CELL)
-    size = len(rows) * MOON_CELL
-    disc.place(cx, cy, at="center")
-    halo = svg.circle(cx, cy, size * 0.85, fill="#f6efd2", opacity=0.06)
-    glow = svg.circle(cx, cy, size * 0.65, fill="#f6efd2", opacity=0.08)
-    return svg.Group(halo, glow, disc)
+def moon(center: svg.Point) -> svg.Group:
+    """A full moon of square pixels around *center*: a disc, its shaded rim and craters, in a soft halo."""
+    disc = svg.circle(*center, MOON_RADIUS * MOON_CELL)
+    lit = disc.clone().translate(-disc.r * 0.22, -disc.r * 0.22)
+    rim = disc - lit
+    craters = []
+    for along, inward, size in CRATERS:
+        spot = disc.center + (disc.at(along) - disc.center) * (1 - inward)
+        craters.append(svg.circle(*spot, disc.r * size) & disc)
+    rows = pixelate([("m", disc), ("r", rim), *(("c", crater) for crater in craters)], area=disc.bbox,
+                    cell=MOON_CELL)
+    face = sprite(rows, {"m": "#f6efd2", "r": "#d9cfa9", "c": "#c7bd97"}, cell=MOON_CELL)
+    face.place(disc.center, at="center")
+    halo = svg.circle(*center, disc.r * 1.7, fill="#f6efd2", opacity=0.06)
+    glow = svg.circle(*center, disc.r * 1.3, fill="#f6efd2", opacity=0.08)
+    return svg.Group(halo, glow, face)
 
 
 def stars(width: float, height: float) -> svg.batch.Batch:
