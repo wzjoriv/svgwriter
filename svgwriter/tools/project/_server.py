@@ -107,7 +107,7 @@ class LiveProject:
         self.config: ProjectConfig = read_config(root)
         self._items: list[Item] = []
         self._theme: Theme | None = None
-        self._scenes: list[View] = []
+        self._scenes: list[View] | None = None
         self.view_controls: dict[str, dict[str, Control]] = {}
         self._scope = ExitStack()
 
@@ -119,7 +119,8 @@ class LiveProject:
     def load(self) -> dict[str, Control]:
         """Import the project's current files and return the controls its pages and scenes declare.
 
-        :attr:`view_controls` then says which of them each page or scene (by tab name) declares itself.
+        :attr:`view_controls` then says which of them each page or scene (by tab name) declares itself. Scenes
+        are drawn by :meth:`draw_scenes`, so the pages can show before the scenes have played through.
         """
         self.close()
         self.config = read_config(self.root)
@@ -133,7 +134,7 @@ class LiveProject:
         self._scope.enter_context(project_scope(self.root))
         with self._theme if self._theme is not None else nullcontext():
             self._items = items_of(self.config, load_object(self.config))
-        self._scenes = scene_views(self.config, self._items, self._theme)
+        self._scenes = None
         found: dict[str, Control] = {}
         for name, item in view_items(self.config, self._items):
             if not isinstance(item, Scene):
@@ -142,11 +143,23 @@ class LiveProject:
                 found.update(own)
         return found
 
+    @property
+    def scenes_pending(self) -> bool:
+        """Whether the project has scenes that :meth:`draw_scenes` has not drawn since the last :meth:`load`."""
+        return self._scenes is None and any(isinstance(item, Scene) or isinstance(item, type) and
+                                            issubclass(item, Scene) for item in self._items)
+
+    def draw_scenes(self, values: Mapping[str, Any]) -> list[View]:
+        """Draw every scene, those that declare controls with *values*, and return them; :meth:`render` lists
+        the scenes from then on, drawing again only those that declare controls."""
+        self._scenes = scene_views(self.config, self._items, self._theme, values)
+        return list(self._scenes)
+
     def render(self, values: Mapping[str, Any], only: Collection[str] | None = None) -> list[View]:
         """The SVG of every page drawn with *values*, then every scene; no file is written.
 
         With *only*, just the pages and scenes of those names are drawn. Scenes without controls of their own
-        are drawn once, when the project loads.
+        are drawn once, by :meth:`draw_scenes`; until then no scene is listed.
 
         A notebook entry has no importable code, so it is built in its kernel and its SVG outputs are read back.
         """
@@ -155,6 +168,8 @@ class LiveProject:
 
             return [View(path.stem, path.read_text(encoding="utf-8"))
                     for path in Project(self.config).build(["svg"]) if path.suffix == ".svg"]
+        if self._scenes is None:
+            return page_views(self.config, self._items, self._theme, values, only)
         own = {name for name, controls in self.view_controls.items() if controls}
         wanted = own if only is None else own & set(only)
         fresh = {view.name: view for view in scene_views(self.config, self._items, self._theme, values, wanted)} \
@@ -174,7 +189,7 @@ class LiveProject:
     def close(self) -> None:
         """Forget the imported modules and go back to the folder that was current before :meth:`load`."""
         self._scope.close()
-        self._items, self._scenes = [], []
+        self._items, self._scenes = [], None
 
 
 class LiveServer:
@@ -187,7 +202,8 @@ class LiveServer:
     (``[preview] build_on_save``). A failed drawing keeps the last drawings that worked, with the traceback.
 
     The page is served from the start; until the project is first loaded and drawn (:attr:`version` 0) its
-    state says ``loading`` and lists no drawing, and the page picks the drawings up when they are ready.
+    state says ``loading`` and lists no drawing, and the page picks the drawings up when they are ready. The
+pages come first and the scenes, which play through to be drawn, one version later.
 
     Parameters
     ----------
@@ -210,6 +226,8 @@ class LiveServer:
         self._stale: set[str] = set()
         self._asked = self._drawn = 0
         self._unloaded = False
+        self._scene_names: set[str] = set()
+        """The scenes among :attr:`views`: a reload shows their last drawings until it has drawn them again."""
         self._lock = threading.Lock()
         self._pending = threading.Lock()
         self.stopped = threading.Event()
@@ -227,6 +245,8 @@ class LiveServer:
             return views
         named = {view.name: view for view in views}
         missing = [name for name in chosen if name not in named]
+        if self.live.scenes_pending:
+            return [named[name] for name in chosen if name in named]
         if missing:
             raise ValueError(f"{self.live.config.source}: preview.pages names {', '.join(map(repr, missing))}; "
                              f"the project draws {', '.join(map(repr, named))}")
@@ -244,6 +264,8 @@ class LiveServer:
         try:
             drawn = self.live.render(values, only)
             if only is None:
+                if self.live.scenes_pending:
+                    drawn += [view for view in self.views if view.name in self._scene_names]
                 self.views = self._shown(drawn)
             else:
                 fresh = {view.name: view for view in drawn}
@@ -254,7 +276,11 @@ class LiveServer:
         self.milliseconds = round((time.perf_counter() - start) * MILLISECONDS)
 
     def reload(self) -> None:
-        """Import the project's files again, read its controls and draw; the page picks it up as a new version."""
+        """Import the project's files again, read its controls and draw; the page picks it up as a new version.
+
+        The pages are drawn and shown first, next to the scenes' last drawings; the scenes follow as one more
+        version, so a scene that takes long to play through never holds up the pages.
+        """
         with self._lock:
             try:
                 self.fields = self.live.load()
@@ -269,6 +295,19 @@ class LiveServer:
                 self._draw(values)
             with self._pending:
                 self._stale.clear()
+            self.version += 1
+        if self._unloaded or not self.live.scenes_pending:
+            return
+        with self._lock:
+            start = time.perf_counter()
+            try:
+                scenes = self.live.draw_scenes(self.values)
+                kept = [view for view in self.views if view.name not in self._scene_names]
+                self._scene_names = {view.name for view in scenes}
+                self.views = self._shown([*kept, *scenes])
+            except Exception:
+                self.error = traceback.format_exc()
+            self.milliseconds = round((time.perf_counter() - start) * MILLISECONDS)
             self.version += 1
 
     def submit(self, raw: Mapping[str, Any], view: str | None = None) -> tuple[int, dict[str, Any]]:
@@ -315,6 +354,11 @@ class LiveServer:
         return {"files": [path.name for path in written],
                 "ms": round((time.perf_counter() - start) * MILLISECONDS)}
 
+    @property
+    def loading(self) -> bool:
+        """Whether the page has nothing to show yet: the project is loading, or only its scenes are left to draw."""
+        return self.version == 0 or not self.views and not self._unloaded and self.live.scenes_pending
+
     def state(self, *, form: bool = False, only: Collection[str] | None = None) -> dict[str, Any]:
         """What the page shows, as JSON: the drawings, the error, the readouts, and with *form* the controls.
 
@@ -330,7 +374,7 @@ class LiveServer:
             if form:
                 shown["form"] = controls_form(own, self.values, f"v{index}-")
             views.append(shown)
-        return {"version": self.version, "loading": self.version == 0, "views": views, "partial": only is not None,
+        return {"version": self.version, "loading": self.loading, "views": views, "partial": only is not None,
                 "error": self.error, "ms": self.milliseconds}
 
     def page(self) -> str:
