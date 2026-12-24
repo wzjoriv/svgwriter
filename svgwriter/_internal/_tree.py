@@ -14,7 +14,8 @@ if TYPE_CHECKING:
     from ..model.elements.core import Element
     from ..model.pathdata.data import PathData
 
-__all__ = ["ancestors", "attach_cursor", "clip_outline", "cursor_of", "element_list", "replace_in_parent", "resolve", "settle_parent"]
+__all__ = ["ancestors", "attach_cursor", "clip_outline", "cursor_of", "element_list", "link_id", "linked", "replace_in_parent",
+           "resolve", "settle_parent"]
 
 
 def resolve(element: Element, value: Any, *, paint: bool = False) -> Element | None:
@@ -62,6 +63,52 @@ def resolve(element: Element, value: Any, *, paint: bool = False) -> Element | N
         return target if isinstance(target, Element) else None
     found = root.get_element_by_id(text[1:]) if text.startswith("#") else None
     return found if found is not None or not isinstance(target, Element) else target
+
+
+def link_id(target: Element, *holders: Element | None) -> str:
+    """The id *target* is linked by, given now if it has none: numbered in its document, else in the first
+    document one of *holders* (the elements linking to it) is in.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._tree import link_id
+    >>> doc = svg.Document(10, 10)
+    >>> holder = doc.rect(0, 0, 1, 1)
+    >>> link_id(svg.circle(0, 0, 1), holder)
+    'circle1'
+    """
+    if target.id is None and target.root.tag != "svg":
+        home = next((node.root for node in holders if node is not None and node.root.tag == "svg"), None)
+        if home is not None:
+            target.id = home._auto_id_for(target.tag or "el")
+            object.__setattr__(target, "_id_owner", home)
+            object.__setattr__(target, "_auto_id", True)
+    return str(target.ensure_id())
+
+
+def linked(holder: Element, held: Element | None, name: Any = None) -> Element | None:
+    """The element *holder* links to: *held* while it is in *holder*'s tree (and still has the id *name*, when
+    given), else the element of that id in *holder*'s tree (a rebuilt or reopened copy), else *held*.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._tree import linked
+    >>> doc = svg.Document(10, 10)
+    >>> holder, shown = doc.rect(0, 0, 1, 1), doc.rect(0, 0, 2, 2, id="a")
+    >>> gone = svg.rect(0, 0, 3, 3, id="a")
+    >>> linked(holder, gone) is shown, linked(holder, shown) is shown
+    (True, True)
+    """
+    text = None if name is None else str(name)
+    if held is not None and (text is None or f"#{held.id}" == text) and (
+            holder.parent is None or held.root is holder.root):
+        return held
+    if text is None and held is not None and held.id:
+        text = f"#{held.id}"
+    found = resolve(holder, text) if text is not None else None
+    return found if found is not None else held
 
 
 def clip_outline(element: Element) -> PathData | None:

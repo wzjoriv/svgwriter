@@ -64,6 +64,7 @@ from ..._internal._lazy import lazy_numpy
 from ..._internal._losses import outside_stacklevel
 from ..._internal._numbers import format_number
 from ..._internal._parts import OWN_PARTS, PARTS, apply_edits, edited, saved_edits
+from ..._internal._tree import resolve
 from ...model.attributes.names import PRESENTATION_ATTRIBUTES
 from ...model.color import NAMED_COLORS, Color, parse_color
 from ...model.color.colormap import Colormap
@@ -323,10 +324,22 @@ def _describe(value: object) -> str:
 
 
 class _Encoder:
-    """Turns parameter values into JSON: elements inside the object by position, others as markup."""
+    """Turns parameter values into JSON: elements inside the object by position, others as markup, and the
+    elements a link parameter names by id (``$ref``)."""
 
     def __init__(self, element: Element) -> None:
+        self.element = element
         self.paths = {id(node): path for node, path in _descendants(element)}
+
+    def link(self, value: Any) -> Any:
+        """A link parameter's value: None, or ``{"$ref": id}`` for an element in the object's document."""
+        if value is None:
+            return None
+        if not isinstance(value, Element):
+            raise _Unsupported(f"it links to an element, not to {type(value).__name__} values")
+        if value.root is not self.element.root:
+            raise _Unsupported("the element it links to is not in the same document")
+        return {"$ref": str(value.ensure_id())}
 
     def encode(self, value: Any, depth: int = 0) -> Any:
         if depth > COMPONENT_LIMITS["depth"]:
@@ -408,6 +421,11 @@ class _Decoder:
             return {key: self.decode(item, depth + 1) for key, item in value.items()}
         tag = tags[0]
         body = value[tag]
+        if tag == "$ref":
+            found = resolve(self.source, f"#{body}") if isinstance(body, str) and body else None
+            if found is None:
+                raise _Damaged(f"a link names the id {body!r}, which the file does not have")
+            return found
         if tag == "$tuple" and isinstance(body, list):
             return tuple(self.decode(item, depth + 1) for item in body)
         if tag == "$dict" and isinstance(body, dict):
@@ -576,10 +594,11 @@ def _encoded(element: Element, cls: Maker, notes: set[str]) -> str | None:
     if params is None:
         return None
     encoder = _Encoder(element)
+    links = getattr(cls, "_references", frozenset())
     data: dict[str, Any] = {}
     for name, value in params.items():
         try:
-            data[name] = encoder.encode(value)
+            data[name] = encoder.link(value) if name in links else encoder.encode(value)
         except _Unsupported as reason:
             notes.add(f"{_label(cls)}({name}=...) can't be saved as a component ({reason}); it was saved as "
                       f"plain SVG. Give {_label(cls)} a to_params() that returns plain values to keep it a component.")
@@ -856,6 +875,7 @@ def _swap(old: Element, new: Element, references: _References, *, final: bool = 
     index = next(i for i, child in enumerate(parent.children) if child is old)
     parent.children[index] = new
     object.__setattr__(new, "parent", parent)
+    object.__setattr__(old, "parent", None)
     place: tuple[Element, int, set[int]] | None = None
     if final:
         kept = {ref for node in new.iter() for ref in _pointed(node, named=True)}
@@ -884,15 +904,16 @@ def restore(root: Element, found: list[tuple[Element, ET.Element]], prefixes: se
     """Rebuild the components of a parsed tree (or, with *plain*, only drop their data); returns the root.
 
     *found* lists each element carrying svgwriter data with its source node, in document order. Inner objects
-    are rebuilt first. One that draws differently only because a layout component around it sizes it stays
-    rebuilt while that layout is rebuilt and checks out with it; otherwise it goes back to plain SVG.
+    are rebuilt first, and an object another one links to (a callout's target) before the one linking to it.
+    One that draws differently only because a layout component around it sizes it stays rebuilt while that
+    layout is rebuilt and checks out with it; otherwise it goes back to plain SVG.
     """
     notes: Counter[str] = Counter()
     component_ids = {id(element) for element, _ in found}
     pending: dict[int, list[tuple[Element, Element, str]]] = {}
     references = _References(root)
     reshaped: frozenset[str] | None = None
-    for element, node in reversed(found):
+    for element, node in (reversed(found) if plain else _rebuild_order(root, found)):
         _strip(element, prefixes)
         if plain:
             continue
@@ -920,3 +941,63 @@ def restore(root: Element, found: list[tuple[Element, ET.Element]], prefixes: se
             notes[outcome.note] += 1
     warn_notes(notes)
     return root
+
+
+def _rebuild_order(root: Element, found: list[tuple[Element, ET.Element]]) -> list[tuple[Element, ET.Element]]:
+    """*found* in the order to rebuild it: each object after the objects inside it and after the objects it links
+    to (or that hold what it links to), so a linking object is checked against them as rebuilt; a loop of links
+    falls back to document order, last first."""
+    ids = {id(element) for element, _ in found}
+    needs: dict[int, set[int]] = {id(element): set() for element, _ in found}
+    for element, node in found:
+        holder = next((id(parent) for parent in _parents(element) if id(parent) in ids), None)
+        if holder is not None:
+            needs[holder].add(id(element))
+        names = _linked_ids(node)
+        if not names:
+            continue
+        own = {id(element), *(id(parent) for parent in _parents(element))}
+        for name in names:
+            target = root.get_element_by_id(name)
+            for item in () if target is None else (target, *_parents(target)):
+                if id(item) in ids and id(item) not in own:
+                    needs[id(element)].add(id(item))
+    order: list[tuple[Element, ET.Element]] = []
+    done: set[int] = set()
+    waiting = list(reversed(found))
+    while waiting:
+        rest = []
+        for entry in waiting:
+            if needs[id(entry[0])] <= done:
+                order.append(entry)
+                done.add(id(entry[0]))
+            else:
+                rest.append(entry)
+        if len(rest) == len(waiting):
+            order.append(rest[0])
+            done.add(id(rest[0][0]))
+            rest = rest[1:]
+        waiting = rest
+    return order
+
+
+def _linked_ids(node: ET.Element) -> list[str]:
+    """The ids the saved parameters of *node* link to (``{"$ref": id}``); none when they are unreadable."""
+    text = _read(node)[1].get("params", "")
+    if "$ref" not in text:
+        return []
+    try:
+        params = json.loads(text)
+    except ValueError:
+        return []
+    found: list[str] = []
+    stack = [params]
+    while stack:
+        value = stack.pop()
+        if isinstance(value, dict):
+            if isinstance(value.get("$ref"), str):
+                found.append(value["$ref"])
+            stack.extend(value.values())
+        elif isinstance(value, list):
+            stack.extend(value)
+    return found

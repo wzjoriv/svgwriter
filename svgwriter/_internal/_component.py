@@ -37,6 +37,7 @@ from ._component_state import (
     renamed_keyword,
     renamed_parameters,
 )
+from ._follow import untrack
 from ._typing import P, dataclass_transform
 
 __all__ = ["CALL", "CHILD_STATES", "COMPONENTS", "MADE_BY", "RENAMED_PARAMETERS", "ComponentRegistry", "Preview",
@@ -316,6 +317,7 @@ def to_plain(element: Any) -> Any:
         core = core_class(type(node))
         if core is type(node):
             continue
+        untrack(node)
         fields = {key: value for key, value in node.__dict__.items() if key != CALL}
         try:
             object.__setattr__(node, "__class__", core)
