@@ -261,7 +261,8 @@ _INSTEAD = {
     **{name: f"use svg.elements.{name}" for name in _ELEMENTS},
     **{name: f"use svg.elements.{cls}" for name, cls in _FACTORIES.items()},
     **{name: f"use svg.types.{name}" for name in _TYPES},
-    **dict.fromkeys(("AnimateColor", "animate_color"), "use svg.Animate(attribute_name='fill', ...), which animates colors too; svg.elements.AnimateColor " "writes the SVG 1.1 element"),
+    **dict.fromkeys(("AnimateColor", "animate_color"), "use svg.Animate(attribute_name='fill', ...), which animates "
+                    "colors too; svg.elements.AnimateColor writes the SVG 1.1 element"),
     "Catalogue": "use svg.Catalog", "Scene": "use svg.video.Scene", "Footage": "use svg.video.Footage",
     "Registry": "use svg.registry.Registry", "Converter": "use svg.formats.Converter",
     "Format": "use svg.formats.Format", "SerializeOptions": "use svg.io.SerializeOptions",
