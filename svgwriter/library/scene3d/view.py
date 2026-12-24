@@ -13,9 +13,9 @@ import numpy as np
 from ..._internal._component import component, keeps_constructor
 from ...model.elements import Group, Path, Rect
 from ._constants import (
+    CREASE_ANGLE,
     DEFAULT_HEIGHT,
     DEFAULT_WIDTH,
-    EDGE_CREASE,
     MAX_VECTOR_FACES,
     PREVIEW_AZIMUTH,
     PREVIEW_ELEVATION,
@@ -172,7 +172,7 @@ class View3D(Group):
                  visibility: Visibility3D = "exact", hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH,
                  fit: bool | Node | Iterable[Node] = False, light: Point3DLike | None = None,
                  renderer: str | None = None, max_vector_faces: int = MAX_VECTOR_FACES, dpi: float = RASTER_DPI,
-                 edges: EdgeLines | None = None, crease: float = EDGE_CREASE, hidden_edges: HiddenEdges | None = None,
+                 edges: EdgeLines | None = None, crease: float = CREASE_ANGLE, hidden_edges: HiddenEdges | None = None,
                  **kwargs: Any) -> None:
         from ...model.theme.theme import remember_redraw, theme_probe
         from .materials import later_names

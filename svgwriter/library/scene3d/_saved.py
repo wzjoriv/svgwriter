@@ -17,7 +17,7 @@ import numpy as np
 
 from ...model.color import Color
 from ...model.transform.matrix3d import Matrix3D
-from ._constants import DEFAULT_CREASE, SAVED_COMPRESSION_LEVEL, SAVED_INLINE_VALUES
+from ._constants import CREASE_ANGLE, SAVED_COMPRESSION_LEVEL, SAVED_INLINE_VALUES
 
 if TYPE_CHECKING:
     from .camera import Camera
@@ -312,7 +312,7 @@ def read_node(data: dict[str, Any], materials: list[Material]) -> Node:
                    render_order=int(data.get("render_order", 0)),
                    vertex_normals=None if normals is None else _read_array(normals, _FLOAT),
                    shading="smooth" if smooth is not None else None,
-                   crease=float(smooth["crease"]) if smooth is not None else DEFAULT_CREASE)
+                   crease=float(smooth["crease"]) if smooth is not None else CREASE_ANGLE)
     elif "near" in data:
         lens = {"fov": float(data["fov"])} if "fov" in data else {"height": float(data["height"])}
         node = cls(**lens, near=float(data["near"]), far=float(data["far"]), up=tuple(data["up"]), name=name)

@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from .._constants import DEFAULT_CREASE, NORMAL_TOLERANCE, SHADINGS
+from .._constants import CREASE_ANGLE, NORMAL_TOLERANCE, SHADINGS
 from .._math import as_matrix_3d, face_normals, transform_normals, transform_points, unit
 from ..materials import Material, as_material
 from ..world import Node
@@ -115,7 +115,7 @@ class Mesh(Node):
     def __init__(self, vertices: ArrayLike, faces: ArrayLike, *, material: Material | str | None = None,
                  name: str | None = None, face_colors: Sequence[ColorLike] | ArrayLike | None = None,
                  visible: bool = True, render_order: int = 0, vertex_normals: ArrayLike | None = None,
-                 shading: MeshShading | None = None, crease: float = DEFAULT_CREASE) -> None:
+                 shading: MeshShading | None = None, crease: float = CREASE_ANGLE) -> None:
         super().__init__(name=name, visible=visible)
         self.render_order: int = int(render_order)
         points = np.array(vertices, dtype=float)
