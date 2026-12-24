@@ -85,14 +85,20 @@ def svgz(document: Document, **options: Any) -> bytes:
     return gzip.compress(svg_text(document, **options).encode("utf-8"), mtime=0)
 
 
-def sprite(documents: Document | Sequence[Document], **options: Any) -> str:
+def sprite(documents: Document | Sequence[Document], *, names: Sequence[str] | None = None, **options: Any) -> str:
     """One SVG holding each document as a ``<symbol>``: an icon sprite for ``<use href="sprite.svg#name"/>``.
+
+    Every id in the sprite is unique: an id inside a symbol that another symbol's name or an id in an earlier
+    symbol holds is renamed ``<id>-2``, ``<id>-3``, ..., and the references to it inside that symbol follow
+    (``url(#id)``, ``href="#id"``, ``begin="id.click"``, ``aria-labelledby``).
 
     Parameters
     ----------
     documents : Document or sequence of Document
-        The icons; each keeps its view box, and its root ``id`` names the symbol (``symbol-1``,
-        ``symbol-2``, ... for documents without one).
+        The icons; each keeps its view box.
+    names : sequence of str, optional
+        The symbol name of each document, in order. Defaults to each document's root ``id``, and
+        ``symbol-1``, ``symbol-2``, ... for documents without one.
     **options
         Serialization options, as for the ``svg`` format.
 
@@ -101,6 +107,11 @@ def sprite(documents: Document | Sequence[Document], **options: Any) -> str:
     str
         The sprite's SVG source, styled by the first document's theme (one sheet for every symbol).
 
+    Raises
+    ------
+    ValueError
+        If *names* holds a different number of names than there are documents, or two symbols share a name.
+
     See Also
     --------
     svg_text : One document as SVG.
@@ -108,31 +119,41 @@ def sprite(documents: Document | Sequence[Document], **options: Any) -> str:
     Notes
     -----
     A project whose entry is a dict of page functions names each page, so ``formats = ["svg", "sprite"]``
-    writes every icon on its own and the sprite with one symbol per name.
+    writes every icon on its own and the sprite with one symbol per name; the icon files stay as drawn.
 
     Examples
     --------
     >>> import svgwriter as svg
     >>> icon = svg.Document(24, 24)
-    >>> _ = icon.circle(12, 12, 8)
-    >>> _ = icon.root.set("id", "dot")
-    >>> '<symbol id="dot" viewBox="0 0 24 24">' in svg.Document.export_all([icon], "sprite")
-    True
+    >>> _ = icon.circle(12, 12, 8, id="dot")
+    >>> text = svg.Document.export_all([icon], "sprite", names=["dot"])
+    >>> '<symbol id="dot" viewBox="0 0 24 24">' in text, 'id="dot-2"' in text
+    (True, True)
     """
     from ...document import Document
+    from ...model.elements.core import rename_ids
     from ...model.elements.structure import Symbol
     from ...model.theme.sheet import STYLE_ID
 
     pages = [documents] if isinstance(documents, Document) else list(documents)
+    if names is not None and len(names) != len(pages):
+        raise ValueError(f"sprite() takes one name per document: {len(pages)} documents, {len(names)} names")
+    given = [str(name) for name in names] if names is not None else [str(page.root.get("id") or "") for page in pages]
+    labels = _symbol_names(given)
+    taken = set(labels)
     sheet = Document(theme=pages[0].theme if pages else None)
     sheet.root.set("width", None)
     sheet.root.set("height", None)
-    for index, page in enumerate(pages, 1):
+    for page, label in zip(pages, labels, strict=True):
         copy = Document.from_string(page.to_string(), "svg")
         content = [child.clone() for child in copy.root.children
                    if not isinstance(child, str) and child.get("id") != STYLE_ID]
-        name = page.root.get("id") or SPRITE_ID.format(index)
-        sheet.add(Symbol(*content, id=name, view_box=copy.root.get("viewBox")))
+        symbol = Symbol(*content, view_box=copy.root.get("viewBox"))
+        nodes = [node for node in symbol.iter() if node is not symbol]
+        rename_ids(symbol, nodes, taken)
+        taken.update(str(node.get("id")) for node in nodes if node.get("id") is not None)
+        symbol.set("id", label)
+        sheet.add(symbol)
     return sheet.to_string(**options)
 
 
@@ -299,9 +320,10 @@ class SvgFormat(Format, name="svg", mime="image/svg+xml", mimes=("image/x-inksca
 class SpriteFormat(Format, name="sprite", mime="image/x-svg-sprite+xml", extensions=(".sprite.svg",), binary=False, multipage=True,
                    interactive=True, animated=True, links=True, priority=PRIORITY_MARKUP_DIALECT,
                    write_options=SERIALIZE_OPTIONS, read_options=("page", *SVG_READ_OPTIONS)):
-    def write(self, documents: Document | Sequence[Document], **options: Any) -> str:
+    def write(self, documents: Document | Sequence[Document], *, names: Sequence[str] | None = None,
+              **options: Any) -> str:
         """One SVG holding each document as a ``<symbol>``: an icon sprite for ``<use href="sprite.svg#name"/>``."""
-        return sprite(documents, **options)
+        return sprite(documents, names=names, **options)
 
     def read(self, data: bytes, *, page: int | None = 0, **options: Any) -> Document | list[Document]:
         """The icons of a sprite: each ``<symbol>`` as a document sized to its view box."""
@@ -318,3 +340,21 @@ class SvgzFormat(Format, name="svgz", extensions=(".svgz",), interactive=True, a
         """Gzip-compressed SVG."""
         return svgz(document, **options)
 
+
+def _symbol_names(given: Sequence[str]) -> list[str]:
+    """The symbol names for *given* names: ``symbol-<position>`` for an empty one; ValueError for a shared name."""
+    named = [name for name in given if name]
+    shared = sorted({name for name in named if named.count(name) > 1})
+    if shared:
+        raise ValueError(f"two sprite symbols are named {shared[0]!r}; give each document its own name")
+    labels: list[str] = []
+    taken = set(named)
+    for position, name in enumerate(given, 1):
+        if not name:
+            number = position
+            while SPRITE_ID.format(number) in taken:
+                number += len(given)
+            name = SPRITE_ID.format(number)
+        taken.add(name)
+        labels.append(name)
+    return labels

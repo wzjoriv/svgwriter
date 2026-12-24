@@ -4,8 +4,8 @@
 white edge and its cut line follow the drawing and its caption, the drawing's silhouette (`silhouette()`)
 grown with `offset()`. The print sheet is a CMYK PDF with the cut lines in magenta ink on a cut layer of their
 own, for a print-and-cut shop, and the same sheet goes to home cutters: a print-then-cut SVG for Cricut Design
-Space and Silhouette Studio and an FCM file for a Brother ScanNCut. Each sticker is also a 512-pixel PNG with a
-clear background, as messaging apps take them; and `svg.FontBuilder` turns the cast into a color font that draws each character on its emoji, so
+Space and Silhouette Studio and an FCM file for a Brother ScanNCut. Each sticker is also an SVG and a 512-pixel PNG
+with a clear background, as messaging apps take them; and `svg.FontBuilder` turns the cast into a color font that draws each character on its emoji, so
 typing 🐯 shows the pack's tiger. The showcase puts it all in a chat inside the built-in phone mockup
 (`svg.mockups.Phone`), its messages `svg.ui.ChatBubble`s.
 """
@@ -115,7 +115,7 @@ def showcase(doc: svg.Document, *, border: float = BORDER, cut_lines: bool = Tru
 # apps, and the font itself. `svgwriter.toml` gives each its own formats under `[outputs.pages]`: the sheet
 # as a PDF/X-4 in CMYK, as a print-then-cut SVG (`cutter="print-then-cut"`: sized in millimeters, every sticker
 # a group of its white cut path and its art, ready to flatten in Cricut Design Space) and as a ScanNCut FCM
-# file of the cut lines; the stickers as PNGs, the font as OTF and WOFF2 files.
+# file of the cut lines; the stickers as SVGs and PNGs, the font as OTF and WOFF2 files.
 
 # %%
 def sheet(doc: svg.Document) -> svg.Document:

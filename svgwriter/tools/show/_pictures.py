@@ -58,14 +58,13 @@ def side_by_side(pages: Sequence[Document], columns: int | None = None) -> Docum
     cells = [_cell(page) for page in pages]
     count = min(columns, len(cells)) if columns is not None else _fitting_columns([w for _, w, _ in cells])
     widths, heights = _tracks(cells, count)
-    row = Group()
+    sheet = Document(sum(widths) + GAP * (len(widths) - 1), sum(heights) + GAP * (len(heights) - 1))
+    row = sheet.add(Group())
     for index, (root, _, _) in enumerate(cells):
         column, line = index % count, index // count
         root.set("x", sum(widths[:column]) + GAP * column)
         root.set("y", sum(heights[:line]) + GAP * line)
         row.add(root)
-    sheet = Document(sum(widths) + GAP * (len(widths) - 1), sum(heights) + GAP * (len(heights) - 1))
-    sheet.add(row)
     return sheet
 
 

@@ -14,7 +14,7 @@ from ...._internal._frames import PENDING_SPACE, settle_space
 from ...._internal._generation import _CURRENT, _SHAPES
 from ...._internal._theme_frames import THEMED
 from ._categories import ContentModel
-from ._constants import FILTER_INPUTS
+from ._constants import FILTER_INPUTS, ID_LIST_ATTRIBUTES
 from ._query import id_index, note_ids, write_id
 
 _append = list.append
@@ -24,7 +24,7 @@ if TYPE_CHECKING:
     from ._element import C, Element
 
 __all__ = ["TreeEditing", "check_same_document", "define_references", "document_of", "foreign_definition",
-           "references_of", "refresh_from", "refresh_shared", "share_definition"]
+           "references_of", "refresh_from", "refresh_shared", "rename_ids", "share_definition"]
 
 
 def references_of(element: Element) -> Iterator[Element]:
@@ -155,15 +155,78 @@ def define_references(element: Element, root: Element) -> None:
     _localize(element, root)
 
 
-def _rename_copies(subtree: Element, root: Element, index: dict[str, Element] | None) -> None:
-    """Give the ids a cloned *subtree* brought along fresh ones where *root*'s document already uses them.
+def rename_ids(subtree: Element, nodes: Iterable[Element], taken: Container[str], *, root: Element | None = None,
+               suffixes: dict[str, int] | None = None) -> dict[str, str]:
+    """Give each of *nodes* whose id is already in use a fresh ``<id>-<n>``, and point *subtree*'s references at it.
 
-    References inside the subtree written as text (``url(#a)``, ``#a``, ``begin="a.click"``) follow;
-    references held as elements follow by themselves. *index* is *root*'s id index from before the subtree
-    was placed, or None to walk the document.
+    An id is in use when *taken* holds it, when a node of *subtree* outside *nodes* has it, or when an earlier
+    node of *nodes* kept it. References written as text follow: ``url(#a)``, ``#a``, ``begin="a.click"`` and
+    the id lists of ``aria-labelledby`` and its kind; throughout *subtree* for an id *taken* holds, and only
+    inside the child of *subtree* holding the node for an id used within *subtree*, so references to the
+    first holder stay. References held as elements follow by themselves.
+
+    Parameters
+    ----------
+    subtree : Element
+        The tree holding *nodes* and the references to rewrite.
+    nodes : iterable of Element
+        The elements of *subtree* that may be renamed, in order; the first holder of an id keeps it.
+    taken : container of str
+        Ids used outside *subtree*.
+    root : Element, optional
+        The document root whose id index records the renames; None for a tree outside a document.
+    suffixes : dict of str to int, optional
+        The next number to try for each id, kept across calls so repeated renames count on.
+
+    Returns
+    -------
+    dict of str to str
+        Each renamed id and its new name.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.elements.core import rename_ids
+    >>> icon = svg.io.parse('<g><circle id="dot" r="2"/><use href="#dot"/></g>')
+    >>> rename_ids(icon, icon.iter(), {"dot"})
+    {'dot': 'dot-2'}
+    >>> 'id="dot-2"' in icon.to_string() and 'href="#dot-2"' in icon.to_string()
+    True
     """
-    import re
+    chosen = [node for node in nodes if "id" in node.attributes]
+    inside = {id(node) for node in chosen}
+    used = {str(node.attributes["id"]) for node in subtree.iter() if id(node) not in inside and "id" in node.attributes}
+    counts = {} if suffixes is None else suffixes
+    renamed: dict[str, str] = {}
+    scopes: dict[int, tuple[Element, dict[str, str]]] = {}
+    for node in chosen:
+        old = str(node.attributes["id"])
+        if old not in taken and old not in used:
+            used.add(old)
+            continue
+        count = counts.get(old, 2)
+        while f"{old}-{count}" in taken or f"{old}-{count}" in used:
+            count += 1
+        new = f"{old}-{count}"
+        counts[old] = count + 1
+        used.add(new)
+        scope = subtree if old in taken else _top_child(subtree, node)
+        scopes.setdefault(id(scope), (scope, {}))[1].setdefault(old, new)
+        renamed.setdefault(old, new)
+        if root is None:
+            node.attributes["id"] = new
+        else:
+            write_id(root, node, new)
+    for scope, names in scopes.values():
+        _follow_renames(scope, names)
+    return renamed
 
+
+def _rename_copies(subtree: Element, root: Element, index: dict[str, Element] | None) -> None:
+    """Give the ids a cloned *subtree* brought along fresh ones where *root*'s document or the subtree already uses them.
+
+    *index* is *root*'s id index from before the subtree was placed, or None to walk the document.
+    """
     flagged = [node for node in subtree.iter()
                if node.__dict__.pop("_copied_id", False) and not node._auto_id and "id" in node.attributes]
     if not flagged:
@@ -179,33 +242,34 @@ def _rename_copies(subtree: Element, root: Element, index: dict[str, Element] | 
         if owner is not index:
             suffixes = {}
             root.__dict__["_id_suffixes"] = (index, suffixes)
-    fresh: set[str] = set()
-    renamed: dict[str, str] = {}
-    for node in flagged:
-        old = str(node.attributes.get("id"))
-        mine = index is not None and index.get(old) is node
-        if (old not in taken or mine) and old not in fresh:
-            continue
-        count = suffixes.get(old, 2)
-        while f"{old}-{count}" in taken or f"{old}-{count}" in fresh:
-            count += 1
-        new = f"{old}-{count}"
-        suffixes[old] = count + 1
-        fresh.add(new)
-        renamed[old] = new
-        write_id(root, node, new)
-    if not renamed:
-        return
+        flagged = [node for node in flagged if index.get(str(node.attributes["id"])) is not node]
+    rename_ids(subtree, flagged, taken, root=root, suffixes=suffixes)
+
+
+def _top_child(subtree: Element, node: Element) -> Element:
+    """The child of *subtree* that holds *node*, or *node* when it is *subtree*."""
+    while node.parent is not None and node.parent is not subtree and node is not subtree:
+        node = node.parent
+    return node
+
+
+def _follow_renames(scope: Element, renamed: Mapping[str, str]) -> None:
+    """Point the references written as text inside *scope* at the *renamed* ids."""
+    import re
+
     names = "|".join(re.escape(old) for old in sorted(renamed, key=len, reverse=True))
     link = re.compile(rf"(url\(\s*#|^#)({names})(?=\s*\)|$)")
     timing = re.compile(rf"(^|[;\s])({names})(?=\.)")
-    for node in subtree.iter():
+    for node in scope.iter():
         for key, value in list(node.attributes.items()):
             if not isinstance(value, str):
                 continue
-            text = link.sub(lambda m: m.group(1) + renamed[m.group(2)], value)
-            if key in ("begin", "end"):
-                text = timing.sub(lambda m: m.group(1) + renamed[m.group(2)], text)
+            if key in ID_LIST_ATTRIBUTES:
+                text = " ".join(renamed.get(part, part) for part in value.split())
+            else:
+                text = link.sub(lambda m: m.group(1) + renamed[m.group(2)], value)
+                if key in ("begin", "end"):
+                    text = timing.sub(lambda m: m.group(1) + renamed[m.group(2)], text)
             if text != value:
                 node.attributes[key] = text
 

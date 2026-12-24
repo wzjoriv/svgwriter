@@ -13,6 +13,7 @@ __all__ = [
     "COLOR_ATTRIBUTES",
     "COLOR_OPACITY",
     "HREF_ATTRIBUTES",
+    "ID_LIST_ATTRIBUTES",
     "GEOMETRY_PROPERTIES",
     "CONTAINER_SHORTCUTS",
     "INSTANCE_FIELDS",
@@ -76,3 +77,7 @@ REPR_WIDTH: Final = 120
 
 FILTER_INPUTS: Final = ("in", "in2")
 """Filter primitive attributes that name another primitive's result."""
+
+ID_LIST_ATTRIBUTES: Final = frozenset({"aria-activedescendant", "aria-controls", "aria-describedby", "aria-details",
+                                       "aria-errormessage", "aria-flowto", "aria-labelledby", "aria-owns"})
+"""Attributes holding bare ids (a space-separated list), which follow when those ids are renamed."""

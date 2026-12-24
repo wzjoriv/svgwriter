@@ -15,6 +15,7 @@ from ._tree import (
     references_of,
     refresh_from,
     refresh_shared,
+    rename_ids,
     share_definition,
 )
 from ._unknown import UnknownElement
@@ -35,6 +36,7 @@ __all__ = [
     "refresh_shared",
     "refresh_from",
     "define_references",
+    "rename_ids",
     "share_definition",
 ]
 

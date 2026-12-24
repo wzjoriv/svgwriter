@@ -39,7 +39,7 @@ def chat(messages: Iterable[Mapping[str, str]], stickers: Mapping[str, Sticker],
 def _message(row: Mapping[str, str], stickers: Mapping[str, Sticker], width: float) -> svg.ui.ChatBubble:
     time = row["time"] or None
     if row["kind"] == "sticker":
-        drawing = stickers[row["content"]].drawing()
+        drawing = stickers[row["content"]].drawing(named=False)
         box = drawing.bbox
         drawing.scale(min(STICKER / math.sqrt(box.width * box.height), STICKER_MOST / max(box.width, box.height)))
         return svg.ui.ChatBubble(drawing, side=row["side"], variant="ghost", time=time, width=width)

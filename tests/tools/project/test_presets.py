@@ -291,7 +291,7 @@ class TestBuildFeatures:
                                           "pages = {'first': a, 'second': b}\n", 'formats = ["svg"]')
         first, second = project.build()
         assert (first.name, second.name) == ("named-first.svg", "named-second.svg")
-        assert 'id="first"' in first.read_text(encoding="utf-8")
+        assert 'id="first"' not in first.read_text(encoding="utf-8")   # the key names the file, not the drawing
 
     def test_list_entry_stays_numbered(self, tmp_path: Path) -> None:
         project = self._project(tmp_path, "def a(doc): pass\npages = [a, a]\n", 'formats = ["svg"]')
