@@ -7,8 +7,9 @@ from __future__ import annotations
 from numbers import Real
 from typing import TYPE_CHECKING, Any, ClassVar, TypeVar
 
-from ...._internal._boxes import cached_box
+from ...._internal._boxes import cached_box, cached_shape_box, shape_bounded
 from ...._internal._constants import MATRIX_3D
+from ...._internal._generation import moved
 from ...._internal._lazy import lazy_numpy
 from ...pathdata.data import BBox
 from ...transform.matrix import IDENTITY, Matrix, Point
@@ -169,10 +170,7 @@ class Transformable(Placement, TransformMethods, Element):
         matrix = None if value is None else _as_matrix(value)
         self.__dict__.pop("_page_late", None)
         self.__dict__.pop(MATRIX_3D, None)
-        if matrix is None or matrix.is_identity:
-            self.attributes.pop(self._transform_attribute, None)
-        else:
-            self.attributes[self._transform_attribute] = matrix
+        moved(self.attributes, self._transform_attribute, None if matrix is None or matrix.is_identity else matrix)
 
     @property
     def transform(self) -> Matrix:
@@ -208,6 +206,8 @@ class Transformable(Placement, TransformMethods, Element):
         >>> svg.rect(1, 2, 3, 4).local_bbox
         BBox(x=1.0, y=2.0, width=3.0, height=4.0)
         """
+        if shape_bounded(self):
+            return cached_shape_box(self, "local", self._local_bbox)
         return cached_box(self, "local", self._local_bbox)
 
     def _local_bbox(self) -> BBox | None:

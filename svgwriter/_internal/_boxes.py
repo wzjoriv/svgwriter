@@ -15,12 +15,12 @@ from collections.abc import Callable
 from typing import TYPE_CHECKING, Any, TypeVar
 
 from ._errors import RelativeLengthError
-from ._generation import LAYOUT_PASS, generation
+from ._generation import LAYOUT_PASS, generation, shape_generation
 
 if TYPE_CHECKING:
     from ..model.elements.core import Element
 
-__all__ = ["BOXES", "PASS_BOXES", "cached_box"]
+__all__ = ["BOXES", "PASS_BOXES", "SHAPE_BOXES", "cached_box", "cached_shape_box", "shape_bounded"]
 
 T = TypeVar("T")
 
@@ -28,6 +28,11 @@ BOXES = "_boxes"
 """The instance field holding an element's kept boxes: ``(generation, theme, static_fonts, {kind: box}, None)``."""
 PASS_BOXES = "_pass_boxes"
 """Boxes measured inside a layout pass, kept apart and reused only in that pass: ``(..., pass)``."""
+SHAPE_BOXES = "_shape_boxes"
+"""The instance field holding a shape's boxes in its own coordinates: ``(shape generation, theme, static_fonts,
+{kind: box})``."""
+LEAF_TAGS = frozenset({"rect", "circle", "ellipse", "line", "polyline", "polygon", "path", "image", "text"})
+"""Tags whose boxes in their own coordinates can rest on their own state alone (see :func:`shape_bounded`)."""
 
 _CONTEXT: list[Any] = []
 """Readers of the layout pass, the active theme and the static-fonts switch, bound on first use."""
@@ -98,3 +103,91 @@ def cached_box(element: Element, kind: str, compute: Callable[[], T]) -> T:
         else:
             fields[field] = (marker, active, fonts, {kind: value}, open_pass)
     return value
+
+
+def shape_bounded(element: Element) -> bool:
+    """Whether *element*'s boxes in its own coordinates rest only on what the shape generation tracks.
+
+    That holds for the built-in shapes, images and texts (a text without ``<textPath>`` or transformable
+    content): their own attributes and children, their ancestors' styles, the style sheets, and the markers and
+    filters they name, but no other element's transform. Classes that measure themselves differently do not count.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._boxes import shape_bounded
+    >>> shape_bounded(svg.rect(0, 0, 1, 1)), shape_bounded(svg.group()), shape_bounded(svg.text("a"))
+    (True, False, True)
+    """
+    if element.tag not in LEAF_TAGS or not _measured_plainly(type(element)):
+        return False
+    if element.tag != "text":
+        return True
+    return not any(node.tag == "textPath" or hasattr(type(node), "_transform_attribute")
+                   for node in element.iter() if node is not element)
+
+
+def cached_shape_box(element: Element, kind: str, compute: Callable[[], T]) -> T:
+    """*element*'s box of *kind* in its own coordinates, kept until anything but a move changes.
+
+    For elements :func:`shape_bounded` accepts: moving elements (their transforms) and arranging layouts leave
+    the shape generation alone, so a shape keeps its own box while the layouts around it place things.
+
+    Parameters
+    ----------
+    element : Element
+        A shape that :func:`shape_bounded` accepts.
+    kind : str
+        Which box.
+    compute : callable
+        Computes the box when it is not kept.
+
+    Returns
+    -------
+    object
+        The box.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter._internal._boxes import cached_shape_box
+    >>> calls = []
+    >>> dot = svg.circle(0, 0, 1)
+    >>> first = cached_shape_box(dot, "test", lambda: calls.append(1) or len(calls))
+    >>> _ = dot.translate(4, 0)
+    >>> cached_shape_box(dot, "test", lambda: calls.append(1) or len(calls)), len(calls)
+    (1, 1)
+    >>> dot.r = 2
+    >>> cached_shape_box(dot, "test", lambda: calls.append(1) or len(calls))
+    2
+    """
+    _, theme, static = _context()
+    marker, active, fonts = shape_generation(), theme(), static()
+    fields = element.__dict__
+    kept = fields.get(SHAPE_BOXES)
+    if kept is not None and kept[0] is marker and kept[1] is active and kept[2] is fonts:
+        boxes = kept[3]
+        if kind in boxes:
+            return boxes[kind]  # type: ignore[no-any-return]
+    value = _measure(compute)
+    if shape_generation() is marker:
+        kept = fields.get(SHAPE_BOXES)
+        if kept is not None and kept[0] is marker and kept[1] is active and kept[2] is fonts:
+            kept[3][kind] = value
+        else:
+            fields[SHAPE_BOXES] = (marker, active, fonts, {kind: value})
+    return value
+
+
+_PLAIN: dict[type, bool] = {}
+"""Whether each class measures itself with the built-in shape, image and text methods."""
+
+
+def _measured_plainly(cls: type) -> bool:
+    """Whether *cls* computes its own and its visual box with svgwriter's element methods, unchanged."""
+    known = _PLAIN.get(cls)
+    if known is None:
+        local, visual = getattr(cls, "_local_bbox", None), getattr(cls, "_visual_bbox", None)
+        known = _PLAIN[cls] = (getattr(local, "__module__", "").startswith("svgwriter.model.elements.")
+                               and getattr(visual, "__module__", "") == "svgwriter.model.elements._behavior._convert")
+    return known
