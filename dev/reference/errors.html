@@ -890,17 +890,39 @@ so <code class="docutils literal notranslate"><span class="pre">getattr(element,
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="svgwriter.errors.UnknownNameError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UnknownNameError</span></span><a class="headerlink" href="#svgwriter.errors.UnknownNameError" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeyError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#AttributeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AttributeError</span></code></a></p>
-<p>A name that no registry entry has; the message suggests the closest names and what adds one.</p>
-<p>It is a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> (a failed lookup), a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> (a bad argument value) and an
-<code class="docutils literal notranslate"><span class="pre">AttributeError</span></code> (<code class="docutils literal notranslate"><span class="pre">element.effect.neonn</span></code>), so whichever way the name was looked up, the natural
-<code class="docutils literal notranslate"><span class="pre">except</span></code> catches it.</p>
+<dt class="sig sig-object py" id="svgwriter.errors.UnknownMemberError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UnknownMemberError</span></span><a class="headerlink" href="#svgwriter.errors.UnknownMemberError" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#svgwriter.errors.UnknownNameError" title="svgwriter.errors.UnknownNameError"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnknownNameError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#AttributeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AttributeError</span></code></a></p>
+<p>An unknown name read as an attribute of a catalog (<code class="docutils literal notranslate"><span class="pre">svg.icons.hart</span></code>, <code class="docutils literal notranslate"><span class="pre">element.effect.neonn</span></code>).</p>
+<p>It is an <a class="reference internal" href="#svgwriter.errors.UnknownNameError" title="svgwriter.errors.UnknownNameError"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnknownNameError</span></code></a> and an <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>, so <code class="docutils literal notranslate"><span class="pre">hasattr</span></code> and <code class="docutils literal notranslate"><span class="pre">getattr</span></code> with a
+default treat the name as missing.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">isinstance</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">UnknownNameError</span><span class="p">(</span><span class="s2">"x"</span><span class="p">),</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">))</span>
-<span class="go">True</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">hasattr</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icons</span><span class="p">,</span> <span class="s2">"hart"</span><span class="p">),</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icons</span><span class="p">,</span> <span class="s2">"heart"</span><span class="p">)</span>
+<span class="go">(False, True)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">icons</span><span class="o">.</span><span class="n">hart</span>
+<span class="gp">... </span><span class="k">except</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">UnknownNameError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"did you mean"</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">))</span>
+<span class="go">UnknownMemberError True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="svgwriter.errors.UnknownNameError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UnknownNameError</span></span><a class="headerlink" href="#svgwriter.errors.UnknownNameError" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeyError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
+<p>A name that no registry entry has; the message suggests the closest names and what adds one.</p>
+<p>It is a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> (a failed lookup) and a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> (a bad argument value). It is not an
+<code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>, so a property that looks a name up does not vanish into <code class="docutils literal notranslate"><span class="pre">getattr(obj,</span> <span class="pre">name,</span>
+<span class="pre">default)</span></code>; a name read as an attribute (<code class="docutils literal notranslate"><span class="pre">svg.icons.hart</span></code>, <code class="docutils literal notranslate"><span class="pre">element.effect.neonn</span></code>) raises the
+<a class="reference internal" href="#svgwriter.errors.UnknownMemberError" title="svgwriter.errors.UnknownMemberError"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnknownMemberError</span></code></a> subclass, which is one.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">isinstance</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">UnknownNameError</span><span class="p">(</span><span class="s2">"x"</span><span class="p">),</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)),</span> <span class="nb">isinstance</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">UnknownNameError</span><span class="p">(</span><span class="s2">"x"</span><span class="p">),</span> <span class="ne">AttributeError</span><span class="p">)</span>
+<span class="go">(True, False)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -983,6 +1005,7 @@ so <code class="docutils literal notranslate"><span class="pre">getattr(element,
 <li><a class="reference internal" href="#svgwriter.errors.ThemeError"><code class="docutils literal notranslate"><span class="pre">ThemeError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.UnknownAttributeError"><code class="docutils literal notranslate"><span class="pre">UnknownAttributeError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.UnknownKeywordError"><code class="docutils literal notranslate"><span class="pre">UnknownKeywordError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.UnknownMemberError"><code class="docutils literal notranslate"><span class="pre">UnknownMemberError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.UnknownNameError"><code class="docutils literal notranslate"><span class="pre">UnknownNameError</span></code></a></li>
 </ul>
 </li>

@@ -98,8 +98,18 @@ SMIL animation survives in SVG, HTML, PowerPoint (as slide effects) and animated
 links survive in SVG, HTML, PDF, PowerPoint, Excalidraw and draw.io. Other formats draw the document as written
 (`seconds=` picks a frame instead) and report the animations and links they dropped; the
 [table below](#what-each-format-keeps) goes feature by feature.
-`warnings.filterwarnings("ignore", category=svg.errors.ExportLossWarning)` silences these reports alone, and a
-[project](projects.md#expected-losses) names the losses it expects per format.
+A loss that is there by design can be named instead, so the warning keeps reporting anything else:
+
+```python
+with svg.formats.expect_losses("hover", "links"):
+    card.save("card.png")          # no warning: both losses were expected
+card
+```
+
+A name matches the start of a loss's description by whole words, ignoring case (`"animations"` covers
+"animations dropped" and "animations started by an event ..."). A [project](projects.md#expected-losses)
+names the same per format with `expected_losses`, and
+`warnings.filterwarnings("ignore", category=svg.errors.ExportLossWarning)` silences every report.
 
 The other mistakes stop before anything is written or read:
 

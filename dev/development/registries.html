@@ -511,7 +511,7 @@ walk through writing entries of each kind; this page is the map.</p>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['default', 'paper', 'print']
 35 formats
-&lt;function glow at 0x7f38f7ae53a0&gt;
+&lt;function glow at 0x7fe9b59f5d00&gt;
 </pre></div>
 </div>
 <p>The catalogs you browse (<code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.filters</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.effects</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.components</span></code>,
@@ -553,12 +553,13 @@ walk through writing entries of each kind; this page is the map.</p>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"ember"</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function ember at 0x7f38f7007100&gt;
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function ember at 0x7fe9b4fb3920&gt;
 </pre></div>
 </div>
 <p>A taken name raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming the function or module that owns it, built-ins included;
-<code class="docutils literal notranslate"><span class="pre">replace=True</span></code> replaces one on purpose. <code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownNameError</span></code> is a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code>, a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> and an
-<code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>, and every lookup raises it with one message, whether by call or attribute:
+<code class="docutils literal notranslate"><span class="pre">replace=True</span></code> replaces one on purpose. <code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownNameError</span></code> is a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> and a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>, and every lookup raises it with one
+message, whether by call or attribute; read as an attribute it is the <code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownMemberError</span></code> subclass,
+also an <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>, so <code class="docutils literal notranslate"><span class="pre">hasattr</span></code> works while a property that looks a name up never hides the error:
 <code class="docutils literal notranslate"><span class="pre">el.effect.neonn</span></code> and <code class="docutils literal notranslate"><span class="pre">el.effect(&quot;neonn&quot;)</span></code> both say
 <code class="docutils literal notranslate"><span class="pre">unknown</span> <span class="pre">effect</span> <span class="pre">'neonn';</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'neon'?</span> <span class="pre">(svg.registry.effect</span> <span class="pre">adds</span> <span class="pre">one)</span></code>.</p>
 <p>A package adds entries for everyone who installs it through entry points in the group

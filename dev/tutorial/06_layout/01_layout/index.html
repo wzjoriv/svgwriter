@@ -612,7 +612,7 @@ of thin rects, and a ribbon pinned on each tag’s corner with <code class="docu
                     <span class="n">padding</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">corner_radius</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
     <span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Overlay</span><span class="p">(</span><span class="n">body</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">18</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">176</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">paper</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">INK</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
                    <span class="n">corner_radius</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">shadow</span><span class="o">=</span><span class="s2">"raised"</span><span class="p">)</span>
-    <span class="n">card</span><span class="o">.</span><span class="n">pin</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="s2">"top-left"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+    <span class="n">card</span><span class="o">.</span><span class="n">pin</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="s2">"top_left"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">card</span>
 
 
@@ -627,7 +627,7 @@ of thin rects, and a ribbon pinned on each tag’s corner with <code class="docu
 <span class="n">shelf</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/15-12.png"><img alt="Figure 7 of Layout" class="align-center" src="../../../_images/15-12.png" style="width: 480px;" />
+<a class="reference internal image-reference" href="../../../_images/15-14.svg"><img alt="Figure 7 of Layout" class="align-center" src="../../../_images/15-14.svg" style="width: 480px;" />
 </a>
 <p>A layout can float a child, too. <code class="docutils literal notranslate"><span class="pre">display.pin</span></code> puts a memory badge on the display’s top-right corner
 without changing the display’s size, and a <code class="docutils literal notranslate"><span class="pre">TextBlock</span></code> wraps a long note to the card’s width,
@@ -635,7 +635,7 @@ at most two lines.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">badge</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Overlay</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"M"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">11</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"text"</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span>
                 <span class="n">fill</span><span class="o">=</span><span class="s2">"accent"</span><span class="p">,</span> <span class="n">corner_radius</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
 <span class="n">display</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">badge</span><span class="p">)</span>
-<span class="n">display</span><span class="o">.</span><span class="n">pin</span><span class="p">(</span><span class="n">badge</span><span class="p">,</span> <span class="p">(</span><span class="s2">"center"</span><span class="p">,</span> <span class="s2">"top-right"</span><span class="p">),</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">display</span><span class="o">.</span><span class="n">pin</span><span class="p">(</span><span class="n">badge</span><span class="p">,</span> <span class="p">(</span><span class="s2">"center"</span><span class="p">,</span> <span class="s2">"top_right"</span><span class="p">),</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">8</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
 <span class="n">note</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">(</span><span class="s2">"Memory holds 3.14159265358979; press M again to recall it, or C twice to clear "</span>
                      <span class="s2">"both the display and the memory. Long-press any key to see what it does, and swipe the display "</span>
                      <span class="s2">"left to delete the last digit."</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">max_lines</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"caption"</span><span class="p">)</span>
@@ -644,7 +644,7 @@ at most two lines.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/17-1.png"><img alt="Figure 8 of Layout" class="align-center" src="../../../_images/17-1.png" style="width: 352px;" />
+<a class="reference internal image-reference" href="../../../_images/17-13.svg"><img alt="Figure 8 of Layout" class="align-center" src="../../../_images/17-13.svg" style="width: 352px;" />
 </a>
 <p>Two more layouts. A <code class="docutils literal notranslate"><span class="pre">Cascade</span></code> piles its children, each one <code class="docutils literal notranslate"><span class="pre">offset</span></code> further on and turned by an angle from
 the <code class="docutils literal notranslate"><span class="pre">rotate</span></code> range, like notes dropped on a desk. A <code class="docutils literal notranslate"><span class="pre">Callout</span></code> is a speech bubble: its outline fits the text
@@ -662,7 +662,7 @@ the <code class="docutils literal notranslate"><span class="pre">rotate</span></
 <span class="n">desk</span>
 </pre></div>
 </div>
-<a class="reference internal image-reference" href="../../../_images/19-1.png"><img alt="Figure 9 of Layout" class="align-center" src="../../../_images/19-1.png" style="width: 438px;" />
+<a class="reference internal image-reference" href="../../../_images/19-11.svg"><img alt="Figure 9 of Layout" class="align-center" src="../../../_images/19-11.svg" style="width: 438px;" />
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">shape=</span></code> picks the bubble’s outline: <code class="docutils literal notranslate"><span class="pre">&quot;speech&quot;</span></code> (the default), <code class="docutils literal notranslate"><span class="pre">&quot;rect&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;round&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;thought&quot;</span></code> and
 <code class="docutils literal notranslate"><span class="pre">&quot;shout&quot;</span></code>. Each one fits the text and follows the tail, and <code class="docutils literal notranslate"><span class="pre">svg.paths.callout(shape=...)</span></code> draws the same

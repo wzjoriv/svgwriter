@@ -504,12 +504,13 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._data</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_pandas</span><span class="p">,</span> <span class="n">plain</span><span class="p">,</span> <span class="n">times_of</span><span class="p">,</span> <span class="n">values_of</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._parts</span><span class="w"> </span><span class="kn">import</span> <span class="n">Legend</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._plot_area</span><span class="w"> </span><span class="kn">import</span> <span class="n">Axes</span><span class="p">,</span> <span class="n">PlotArea</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._scale</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_format</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._style</span><span class="w"> </span><span class="kn">import</span> <span class="n">box</span><span class="p">,</span> <span class="n">series_role</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Chart"</span><span class="p">,</span> <span class="s2">"PlotLayer"</span><span class="p">,</span> <span class="s2">"nan_range"</span><span class="p">,</span> <span class="s2">"paint"</span><span class="p">,</span> <span class="s2">"value_text"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Chart"</span><span class="p">,</span> <span class="s2">"PlotLayer"</span><span class="p">,</span> <span class="s2">"check_log"</span><span class="p">,</span> <span class="s2">"nan_range"</span><span class="p">,</span> <span class="s2">"paint"</span><span class="p">,</span> <span class="s2">"value_text"</span><span class="p">]</span>
 
 <span class="n">TIMED</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">)</span>
 <span class="sd">"""Parameters that may hold datetimes, kept as numpy ``datetime64`` arrays so files save them."""</span>
@@ -586,6 +587,8 @@
         <span class="n">fields</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"dict[str, Any]"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">parameters</span><span class="p">:</span>
             <span class="n">value</span> <span class="o">=</span> <span class="n">fields</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">name</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"format"</span><span class="p">):</span>
+                <span class="n">check_format</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
             <span class="n">times</span> <span class="o">=</span> <span class="n">times_of</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">TIMED</span> <span class="k">else</span> <span class="kc">None</span>
             <span class="k">if</span> <span class="n">times</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="ow">not</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span><span class="o">.</span><span class="n">dtype</span> <span class="o">==</span> <span class="n">times</span><span class="o">.</span><span class="n">dtype</span><span class="p">):</span>
                 <span class="n">fields</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">times</span>
@@ -784,6 +787,26 @@
         <span class="k">return</span> <span class="n">area</span><span class="o">.</span><span class="n">axes</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">_marks</span><span class="p">(</span><span class="n">area</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span></div>
 </div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">check_log</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">owner</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Raise a ValueError when *owner*'s *name* is ``"log"`` and *values* hold numbers at or below zero.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; check_log([1, 10], "Bar", "value_scale")</span>
+<span class="sd">    &gt;&gt;&gt; try:</span>
+<span class="sd">    ...     check_log([1, -2, 0], "Bar", "value_scale")</span>
+<span class="sd">    ... except ValueError as error:</span>
+<span class="sd">    ...     print(error)</span>
+<span class="sd">    Bar value_scale='log' shows only values above zero, got -2; leave out the values at or below zero, or use \</span>
+<span class="sd">value_scale='linear'</span>
+<span class="sd">    """</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="n">low</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">isfinite</span><span class="p">(</span><span class="n">data</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">data</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="n">low</span><span class="o">.</span><span class="n">size</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">owner</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">='log' shows only values above zero, got </span><span class="si">{</span><span class="n">low</span><span class="o">.</span><span class="n">min</span><span class="p">()</span><span class="si">:</span><span class="s2">g</span><span class="si">}</span><span class="s2">; leave out the values "</span>
+                         <span class="sa">f</span><span class="s2">"at or below zero, or use </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">='linear'"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">nan_range</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">include_zero</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>

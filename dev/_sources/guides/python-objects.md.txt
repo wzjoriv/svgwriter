@@ -16,8 +16,8 @@ protocol) become an `<image>`; a `skia.Path` becomes a `<path>` and a `skia.Pict
 and geopandas geometries are drawn as shapes (see [Maps and geometry](#maps-and-geometry)), and osmnx street
 graphs and GeoDataFrames with a CRS as maps (see [Maps](maps.md)).
 `from_object` makes a new document: one the size of the object's own `<svg>`, or fitted to the content.
-An object no converter reads raises a `TypeError` (`no converter reads object`), and so does `add` with an
-object it cannot draw; give your class a [`__svgwriter__` method](#your-own-classes), or register a
+An object nothing can draw raises a `TypeError` naming what `add` and `from_object` take
+(`cannot draw float objects: add() takes elements, documents, ...`); give your class a [`__svgwriter__` method](#your-own-classes), or register a
 converter.
 
 ```python

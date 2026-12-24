@@ -498,7 +498,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Concatenate</span><span class="p">,</span> <span class="n">Generic</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">overload</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ENTRY_POINT_PREFIX</span><span class="p">,</span> <span class="n">LIST_ALL_NAMES</span><span class="p">,</span> <span class="n">SUGGESTIONS</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnknownNameError</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnknownMemberError</span><span class="p">,</span> <span class="n">UnknownNameError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">bump</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">P</span>
@@ -820,12 +820,13 @@
             <span class="n">hint</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"; there are </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">names</span><span class="p">)</span><span class="si">}</span><span class="s2">, among them </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">names</span><span class="p">[:</span><span class="n">LIST_ALL_NAMES</span><span class="p">]))</span><span class="si">}</span><span class="s2">"</span>
         <span class="k">return</span> <span class="sa">f</span><span class="s2">"unknown </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">kind</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">name</span><span class="si">!r}{</span><span class="n">hint</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">adds</span><span class="si">}</span><span class="s2"> adds one)"</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_missing</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UnknownNameError</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The error every lookup of an unknown *name* raises (``get``, attribute access, ``unregister``).</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_missing</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">attribute</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">UnknownNameError</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The error every lookup of an unknown *name* raises (``get``, ``unregister``, attribute access).</span>
 
-<span class="sd">        It is an ``AttributeError``, a ``KeyError`` and a ``ValueError``, so each access style catches it.</span>
+<span class="sd">        It is a ``KeyError`` and a ``ValueError``; read as an *attribute* (``svg.icons.hart``) it is the</span>
+<span class="sd">        :class:`~svgwriter.errors.UnknownMemberError` subclass, also an ``AttributeError``.</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="n">UnknownNameError</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_unknown</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">UnknownMemberError</span> <span class="k">if</span> <span class="n">attribute</span> <span class="k">else</span> <span class="n">UnknownNameError</span><span class="p">)(</span><span class="bp">self</span><span class="o">.</span><span class="n">_unknown</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
 
 <div class="viewcode-block" id="Registry.state">
 <a class="viewcode-back" href="../../../reference/registry.html#svgwriter.registry.Registry.state">[docs]</a>
@@ -1014,7 +1015,7 @@
             <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="o">.</span><span class="n">_missing</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">raise</span> <span class="bp">self</span><span class="o">.</span><span class="n">_registry</span><span class="o">.</span><span class="n">_missing</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">attribute</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">found</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__dir__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">builtins</span><span class="o">.</span><span class="n">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>

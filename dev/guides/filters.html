@@ -512,9 +512,9 @@ animation are in the <a class="reference internal" href="presets.html#effects"><
 <img alt="What the code above draws" src="../_images/guides-filters-0-0.svg" />
 </figure>
 <p>The <code class="docutils literal notranslate"><span class="pre">&lt;filter&gt;</span></code> goes into <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code> by itself, and equal filters are written once. <code class="docutils literal notranslate"><span class="pre">el.filter</span> <span class="pre">=</span> <span class="pre">None</span></code> removes
-it. Give the filter itself, not its name: <code class="docutils literal notranslate"><span class="pre">filter=&quot;glow&quot;</span></code> is written into the file as it is, which no viewer
-reads as the preset; when the name is data, <code class="docutils literal notranslate"><span class="pre">el.effect(name)</span></code> looks it up (an unknown name suggests the
-closest).</p>
+it. A preset’s name works too: <code class="docutils literal notranslate"><span class="pre">filter=&quot;glow&quot;</span></code> draws <code class="docutils literal notranslate"><span class="pre">svg.filters.glow()</span></code> with its defaults, as
+<code class="docutils literal notranslate"><span class="pre">marker_end=&quot;arrow&quot;</span></code> draws the arrow preset, and an unknown name suggests the closest. CSS filter functions
+(<code class="docutils literal notranslate"><span class="pre">filter=&quot;blur(2px)&quot;</span></code>) and references (<code class="docutils literal notranslate"><span class="pre">url(#id)</span></code>) are written as they are.</p>
 <p>Filters are pixels at heart: SVG viewers, PNG and PDF draw them, while PowerPoint, Word, EPS and the other
 vector formats draw a filtered element as a picture, and TikZ and the plotter formats drop the filter (see
 <a class="reference internal" href="export.html#what-each-format-keeps"><span class="std std-ref">What each format keeps</span></a> and

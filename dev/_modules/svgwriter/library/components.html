@@ -775,25 +775,45 @@
 
 <div class="viewcode-block" id="swatches">
 <a class="viewcode-back" href="../../../reference/components.html#svgwriter.library.components.swatches">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">swatches</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Document</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""A sheet of every component drawn from its preview, one section per category.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">swatches</span><span class="p">(</span><span class="n">category</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">tag</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Document</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A sheet of every component drawn from its preview, one section per category; or those of one category or tag.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    category : str, optional</span>
+<span class="sd">        Only the components that declared this category, as :func:`list` takes it. Defaults to None, all of them.</span>
+<span class="sd">    tag : str, optional</span>
+<span class="sd">        Only the components that declared this tag. Defaults to None, any.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    Document</span>
 <span class="sd">        The sheet; a notebook shows it.</span>
 
+<span class="sd">    Raises</span>
+<span class="sd">    ------</span>
+<span class="sd">    ValueError</span>
+<span class="sd">        If no component has the category and tag; the message names the close categories.</span>
+
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; svg.components.swatches().width &gt; 0</span>
 <span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; svg.components.swatches("mockups", tag="device").width &gt; 0</span>
+<span class="sd">    True</span>
 <span class="sd">    """</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._messages</span><span class="w"> </span><span class="kn">import</span> <span class="n">suggest</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._previews</span><span class="w"> </span><span class="kn">import</span> <span class="n">registry_picture</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
 
     <span class="n">margin</span><span class="p">,</span> <span class="n">gap</span> <span class="o">=</span> <span class="mf">8.0</span><span class="p">,</span> <span class="mf">16.0</span>
-    <span class="n">pictures</span> <span class="o">=</span> <span class="p">[</span><span class="n">registry_picture</span><span class="p">(</span><span class="n">COMPONENTS</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="nb">list</span><span class="p">(</span><span class="n">name</span><span class="p">),</span> <span class="n">title</span><span class="o">=</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">categories</span><span class="p">()]</span>
+    <span class="n">groups</span> <span class="o">=</span> <span class="p">[(</span><span class="n">name</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="n">tag</span><span class="p">))</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">categories</span><span class="p">()</span> <span class="k">if</span> <span class="n">category</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">name</span> <span class="o">==</span> <span class="n">category</span><span class="p">]</span>
+    <span class="n">pictures</span> <span class="o">=</span> <span class="p">[</span><span class="n">registry_picture</span><span class="p">(</span><span class="n">COMPONENTS</span><span class="p">,</span> <span class="n">names</span><span class="o">=</span><span class="n">names</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="n">name</span><span class="p">)</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">names</span> <span class="ow">in</span> <span class="n">groups</span> <span class="k">if</span> <span class="n">names</span><span class="p">]</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">pictures</span><span class="p">:</span>
+        <span class="n">hint</span> <span class="o">=</span> <span class="n">suggest</span><span class="p">(</span><span class="n">category</span><span class="p">,</span> <span class="n">categories</span><span class="p">())</span> <span class="k">if</span> <span class="n">category</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">tag</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">""</span>
+        <span class="n">asked</span> <span class="o">=</span> <span class="s2">" and "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">kind</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">value</span><span class="si">!r}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"category"</span><span class="p">,</span> <span class="n">category</span><span class="p">),</span> <span class="p">(</span><span class="s2">"tag"</span><span class="p">,</span> <span class="n">tag</span><span class="p">))</span> <span class="k">if</span> <span class="n">value</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no component has </span><span class="si">{</span><span class="n">asked</span><span class="si">}{</span><span class="n">hint</span><span class="si">}</span><span class="s2"> (svg.components.categories() lists the categories)"</span><span class="p">)</span>
     <span class="n">boxes</span> <span class="o">=</span> <span class="p">[</span><span class="n">picture</span><span class="o">.</span><span class="n">visual_bbox</span> <span class="k">for</span> <span class="n">picture</span> <span class="ow">in</span> <span class="n">pictures</span><span class="p">]</span>
     <span class="n">width</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">width</span> <span class="k">for</span> <span class="n">box</span> <span class="ow">in</span> <span class="n">boxes</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">margin</span>
     <span class="n">height</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">height</span> <span class="k">for</span> <span class="n">box</span> <span class="ow">in</span> <span class="n">boxes</span><span class="p">)</span> <span class="o">+</span> <span class="n">gap</span> <span class="o">*</span> <span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">boxes</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">margin</span>
@@ -824,7 +844,7 @@
             <span class="k">return</span> <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">start</span> <span class="o">+</span> <span class="n">entry</span><span class="p">)</span>
     <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">."</span><span class="p">)</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">local</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">_ComponentGroup</span><span class="p">(</span><span class="n">full</span><span class="p">)</span>
-    <span class="k">raise</span> <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">_missing</span><span class="p">(</span><span class="n">full</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="n">COMPONENTS</span><span class="o">.</span><span class="n">_missing</span><span class="p">(</span><span class="n">full</span><span class="p">,</span> <span class="n">attribute</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_listing</span><span class="p">(</span><span class="n">prefix</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">builtins</span><span class="o">.</span><span class="n">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>

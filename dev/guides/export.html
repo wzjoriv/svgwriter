@@ -807,8 +807,25 @@ SMIL animation survives in SVG, HTML, PowerPoint (as slide effects) and animated
 links survive in SVG, HTML, PDF, PowerPoint, Excalidraw and draw.io. Other formats draw the document as written
 (<code class="docutils literal notranslate"><span class="pre">seconds=</span></code> picks a frame instead) and report the animations and links they dropped; the
 <a class="reference internal" href="#what-each-format-keeps">table below</a> goes feature by feature.
-<code class="docutils literal notranslate"><span class="pre">warnings.filterwarnings(&quot;ignore&quot;,</span> <span class="pre">category=svg.errors.ExportLossWarning)</span></code> silences these reports alone, and a
-<a class="reference internal" href="projects.html#expected-losses"><span class="std std-ref">project</span></a> names the losses it expects per format.</p>
+A loss that is there by design can be named instead, so the warning keeps reporting anything else:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">expect_losses</span><span class="p">(</span><span class="s2">"hover"</span><span class="p">,</span> <span class="s2">"links"</span><span class="p">):</span>
+    <span class="n">card</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"card.png"</span><span class="p">)</span>          <span class="c1"># no warning: both losses were expected</span>
+<span class="n">card</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="60" viewBox="0 0 120 60" version="1.1" font-family="sans-serif">
+  <style id="s695b50_svgwriter-hover" type="text/css">#s695b50_rect1:hover { fill:gold !important }</style>
+  <rect id="s695b50_rect1" x="10" y="10" width="50" height="40" fill="teal"/>
+  <a xlink:href="https://example.com" transform="translate(68.8516 34.7476)">
+    <text font-size="14">Docs</text>
+  </a>
+</svg>
+</div></figure>
+<p>A name matches the start of a loss’s description by whole words, ignoring case (<code class="docutils literal notranslate"><span class="pre">&quot;animations&quot;</span></code> covers
+“animations dropped” and “animations started by an event …”). A <a class="reference internal" href="projects.html#expected-losses"><span class="std std-ref">project</span></a>
+names the same per format with <code class="docutils literal notranslate"><span class="pre">expected_losses</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">warnings.filterwarnings(&quot;ignore&quot;,</span> <span class="pre">category=svg.errors.ExportLossWarning)</span></code> silences every report.</p>
 <p>The other mistakes stop before anything is written or read:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -921,7 +938,7 @@ pass <code class="docutils literal notranslate"><span class="pre">plain=True</sp
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-export-3-0.svg"><img alt="What the code above draws" src="../_images/guides-export-3-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-export-4-0.svg"><img alt="What the code above draws" src="../_images/guides-export-4-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>Plain output leaves out every element and attribute outside the standard SVG, XLink and XML namespaces,
@@ -944,7 +961,7 @@ components as the plain elements they draw, and <code class="docutils literal no
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-export-4-0.svg"><img alt="What the code above draws" src="../_images/guides-export-4-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-export-5-0.svg"><img alt="What the code above draws" src="../_images/guides-export-5-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </section>
@@ -974,7 +991,7 @@ are pixels. <code class="docutils literal notranslate"><span class="pre">dpi=</s
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-5-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-6-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">svg.sizes.&lt;name&gt;</span></code> gives a <code class="docutils literal notranslate"><span class="pre">PageSize</span></code> for every registered size with the name turned into an identifier
 (<code class="docutils literal notranslate"><span class="pre">svg.sizes.slide_16_9</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.sizes.instagram_story</span></code>), so an editor completes it; <code class="docutils literal notranslate"><span class="pre">.landscape</span></code> and <code class="docutils literal notranslate"><span class="pre">.portrait</span></code>
@@ -1036,7 +1053,7 @@ bytes instead), and <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-6-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-7-0.svg" />
 </figure>
 <p>A PDF page takes the size of its document. A PowerPoint deck has one slide size, so it fits the
 widest and the tallest drawing, and smaller drawings are centered on their slides. An icon sprite
@@ -1062,7 +1079,7 @@ stays static: <code class="docutils literal notranslate"><span class="pre">css=<
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-export-7-0.svg"><img alt="What the code above draws" src="../_images/guides-export-7-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-export-8-0.svg"><img alt="What the code above draws" src="../_images/guides-export-8-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>Each <a class="reference internal" href="3d.html#models-on-the-page"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">svg.Model3D</span></code></span></a> on the page turns when the reader drags it and zooms with
@@ -1087,7 +1104,7 @@ requirement:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-9-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">Document.open(path)</span></code> and <code class="docutils literal notranslate"><span class="pre">Document.open_all</span></code> choose like this:</p>
 <ol class="arabic simple">
@@ -1454,7 +1471,7 @@ effect and the report says so: <code class="docutils literal notranslate"><span 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-10-0.svg" />
 </figure>
 </section>
 <section id="cad-plotters-and-machines">
@@ -1478,7 +1495,7 @@ to change it), with curves cut into segments no more than <code class="docutils 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-10-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-11-0.svg" />
 </figure>
 <p><strong>DXF.</strong> Each layer becomes a DXF layer of the same name with its shapes on it, in their own colors.
 Hidden layers are kept but switched off and frozen, locked layers are locked, and shapes outside every
@@ -1524,7 +1541,7 @@ at its real size. Put each piece’s cut line on a layer with <code class="docut
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-11-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-12-0.svg" />
 </figure>
 <p>The layer’s operation is saved with the drawing (<code class="docutils literal notranslate"><span class="pre">svgwriter:operation</span></code>), so a reopened file keeps it, and
 PDF writes the cut layer as a layer of its own, the way print shops take a <code class="docutils literal notranslate"><span class="pre">CutContour</span></code> layer.</p>
@@ -1618,7 +1635,7 @@ reader of the file may lack the fonts:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-13-0.svg" />
 </figure>
 <p>PDF, EPS and TikZ read back as filled and stroked <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> elements with solid colors or gradients,
 stroke width, dashes, caps, joins and opacity, in user units with y pointing down (see
@@ -1662,7 +1679,7 @@ not change the picture.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-13-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-14-0.svg" />
 </figure>
 </section>
 <section id="logos-and-app-icons">
@@ -1689,7 +1706,7 @@ so regenerating and comparing bytes tells whether checked-in assets are stale.</
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-14-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-export-15-0.svg" />
 </figure>
 <p>Variants are themes and their sides (<a class="reference internal" href="themes.html"><span class="std std-doc">Themes</span></a>): <code class="docutils literal notranslate"><span class="pre">logo(color_scheme=&quot;dark&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">logo(&quot;mono&quot;)</span></code>, or any
 <code class="docutils literal notranslate"><span class="pre">svg.themes.get(&quot;default&quot;).replace(palette={...})</span></code>. <code class="docutils literal notranslate"><span class="pre">tutorial/12_capstone/02_logo/logo.py</span></code> in the repository is a complete version with light, dark and mono variants and the full

@@ -707,7 +707,7 @@
 <span class="sd">"""The cutting-machine file an SVG is written as (``doc.save("x.svg", cutter=)``): printed art with its cut</span>
 <span class="sd">lines, or the cut lines alone."""</span>
 <span class="n">Pivot</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">PointLike</span> <span class="o">|</span> <span class="nb">str</span>
-<span class="sd">"""A point or an anchor name (``"center"``, ``"top-left"``)."""</span>
+<span class="sd">"""A point or an anchor name (``"center"``, ``"top_left"``)."""</span>
 <span class="n">PathDataLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"_PathData | str | Iterable[_PathCommand] | PathOperand"</span>
 <span class="sd">"""A :class:`~svgwriter.PathData`, a ``d`` string, path commands, or a shape (its outline)."""</span>
 <span class="n">TransformLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_Transform</span> <span class="o">|</span> <span class="n">_TransformOp</span> <span class="o">|</span> <span class="n">_Matrix</span> <span class="o">|</span> <span class="nb">str</span>

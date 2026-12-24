@@ -512,28 +512,52 @@
     <span class="s2">"ThemeError"</span><span class="p">,</span>
     <span class="s2">"UnknownAttributeError"</span><span class="p">,</span>
     <span class="s2">"UnknownKeywordError"</span><span class="p">,</span>
+    <span class="s2">"UnknownMemberError"</span><span class="p">,</span>
     <span class="s2">"UnknownNameError"</span><span class="p">,</span>
 <span class="p">]</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">UnknownNameError</span><span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">UnknownNameError</span><span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A name that no registry entry has; the message suggests the closest names and what adds one.</span>
 
-<span class="sd">    It is a ``KeyError`` (a failed lookup), a ``ValueError`` (a bad argument value) and an</span>
-<span class="sd">    ``AttributeError`` (``element.effect.neonn``), so whichever way the name was looked up, the natural</span>
-<span class="sd">    ``except`` catches it.</span>
+<span class="sd">    It is a ``KeyError`` (a failed lookup) and a ``ValueError`` (a bad argument value). It is not an</span>
+<span class="sd">    ``AttributeError``, so a property that looks a name up does not vanish into ``getattr(obj, name,</span>
+<span class="sd">    default)``; a name read as an attribute (``svg.icons.hart``, ``element.effect.neonn``) raises the</span>
+<span class="sd">    :class:`UnknownMemberError` subclass, which is one.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; isinstance(svg.errors.UnknownNameError("x"), (KeyError, ValueError, AttributeError))</span>
-<span class="sd">    True</span>
+<span class="sd">    &gt;&gt;&gt; isinstance(svg.errors.UnknownNameError("x"), (KeyError, ValueError)), isinstance(</span>
+<span class="sd">    ...     svg.errors.UnknownNameError("x"), AttributeError)</span>
+<span class="sd">    (True, False)</span>
 <span class="sd">    """</span>
 
     <span class="vm">__module__</span> <span class="o">=</span> <span class="s2">"svgwriter.errors"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">args</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">args</span> <span class="k">else</span> <span class="s2">""</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">UnknownMemberError</span><span class="p">(</span><span class="n">UnknownNameError</span><span class="p">,</span> <span class="ne">AttributeError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""An unknown name read as an attribute of a catalog (``svg.icons.hart``, ``element.effect.neonn``).</span>
+
+<span class="sd">    It is an :class:`UnknownNameError` and an ``AttributeError``, so ``hasattr`` and ``getattr`` with a</span>
+<span class="sd">    default treat the name as missing.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; hasattr(svg.icons, "hart"), hasattr(svg.icons, "heart")</span>
+<span class="sd">    (False, True)</span>
+<span class="sd">    &gt;&gt;&gt; try:</span>
+<span class="sd">    ...     svg.icons.hart</span>
+<span class="sd">    ... except svg.errors.UnknownNameError as error:</span>
+<span class="sd">    ...     print(type(error).__name__, "did you mean" in str(error))</span>
+<span class="sd">    UnknownMemberError True</span>
+<span class="sd">    """</span>
+
+    <span class="vm">__module__</span> <span class="o">=</span> <span class="s2">"svgwriter.errors"</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">UnknownAttributeError</span><span class="p">(</span><span class="ne">AttributeError</span><span class="p">):</span>

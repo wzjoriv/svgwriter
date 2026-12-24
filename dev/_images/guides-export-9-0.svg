@@ -1,17 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100" version="1.1">
-  <style type="text/css">.s70b3f0_filtered-1{filter:url(#s70b3f0_filter1)}</style>
-  <style id="s70b3f0_svgwriter-theme" type="text/css">.s70b3f0_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
-  <defs>
-    <filter id="s70b3f0_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s70b3f0_feGaussianBlur1" in="SourceAlpha" stdDeviation="2" result="feGaussianBlur1-out"/>
-      <feOffset id="s70b3f0_feOffset1" in="feGaussianBlur1-out" dx="2" dy="2" result="feOffset1-out"/>
-      <feFlood id="s70b3f0_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s70b3f0_role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="s70b3f0_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
-      <feMerge>
-        <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-  <rect x="10" y="10" width="80" height="50" rx="8" fill="teal" class="s70b3f0_filtered-1"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="261.6758" height="53" viewBox="0 0 261.6758 53" version="1.1">
+  <g>
+    <svg x="0" y="0" width="100" height="50" viewBox="0 0 100 50" version="1.1">
+      <g inkscape:groupmode="layer" inkscape:label="Shapes">
+        <path d="M10 10 L40 10 L40 30 L10 30 Z" fill="#000000"/>
+      </g>
+    </svg>
+    <svg x="116" y="0" width="145.6758" height="53" viewBox="-10.5 -26.5 145.6758 53" version="1.1">
+      <g class="flowchart" font-family="sans-serif" font-size="14">
+        <g class="subgraphs"/>
+        <g class="edges" fill="none" stroke="#333333">
+          <line x1="37.3379" y1="0" x2="87.3379" y2="0" stroke-width="1.2"/>
+          <polygon points="80.2743,3.7558 87.3379,0 80.2743,-3.7558" fill="#333333" stroke="none"/>
+        </g>
+        <g class="nodes">
+          <rect x="0" y="-16" width="37.3379" height="32" fill="#ececff" stroke="#9370db" stroke-width="1"/>
+          <text x="18.6689" y="4.9" text-anchor="middle">A</text>
+          <rect x="87.3379" y="-16" width="37.3379" height="32" fill="#ececff" stroke="#9370db" stroke-width="1"/>
+          <text x="106.0068" y="4.9" text-anchor="middle">B</text>
+        </g>
+      </g>
+    </svg>
+  </g>
 </svg>

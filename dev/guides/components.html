@@ -1006,9 +1006,10 @@ with <code class="docutils literal notranslate"><span class="pre">svg.registry.c
 <section id="categories-and-browsing">
 <h2>Categories and browsing<a class="headerlink" href="#categories-and-browsing" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">svg.components</span></code> browses every component like the other catalogs: <code class="docutils literal notranslate"><span class="pre">list()</span></code> names them, <code class="docutils literal notranslate"><span class="pre">get(name)</span></code>
-returns the class or function, and <code class="docutils literal notranslate"><span class="pre">swatches()</span></code> draws a sheet of them, one section per category.
-Only <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> classes and functions are listed. A component is listed under its qualified name (<code class="docutils literal notranslate"><span class="pre">avatar.parts.face</span></code>, or <code class="docutils literal notranslate"><span class="pre">__main__.dot</span></code> in a script), and
-<code class="docutils literal notranslate"><span class="pre">svg.registry.component.unregister(name)</span></code> removes it. <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> takes the category and a small
+returns the class or function, and <code class="docutils literal notranslate"><span class="pre">swatches()</span></code> draws a sheet of them, one section per category; both take a
+category and <code class="docutils literal notranslate"><span class="pre">tag=</span></code> to show one group. Only <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> classes and functions are listed. A component is listed under its qualified name (<code class="docutils literal notranslate"><span class="pre">avatar.parts.face</span></code>, or <code class="docutils literal notranslate"><span class="pre">__main__.dot</span></code> in a script), and
+<code class="docutils literal notranslate"><span class="pre">svg.registry.component.unregister(name)</span></code> removes it. A name another component already has raises an error
+naming its owner, and <code class="docutils literal notranslate"><span class="pre">replace=True</span></code> takes the name over. <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> takes the category and a small
 preview for the sheet:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"brand.pill"</span><span class="p">,</span> <span class="n">category</span><span class="o">=</span><span class="s2">"labels"</span><span class="p">,</span> <span class="n">preview</span><span class="o">=</span><span class="k">lambda</span><span class="p">:</span> <span class="n">pill</span><span class="p">(</span><span class="s2">"Draft"</span><span class="p">))</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">pill</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">:</span>
@@ -1018,7 +1019,7 @@ preview for the sheet:</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="s2">"labels"</span><span class="p">))</span>             <span class="c1"># ['brand.pill']</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">categories</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">component</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"brand.pill"</span><span class="p">))</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">swatches</span><span class="p">()</span>                        <span class="c1"># a sheet of every component, one section per category</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">swatches</span><span class="p">(</span><span class="s2">"labels"</span><span class="p">)</span>               <span class="c1"># one category; swatches() draws every one</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['brand.pill']
@@ -1027,7 +1028,8 @@ brand.pill: __docs__.pill(text)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-13-0.svg" />
+<a class="reference internal image-reference" href="../_images/guides-components-13-0.svg"><img alt="What the code above draws" src="../_images/guides-components-13-0.svg" style="width: 122px;" />
+</a>
 </figure>
 <p>The preview is a function returning an element, or the arguments to call the component with: a dict of
 keywords (<code class="docutils literal notranslate"><span class="pre">preview={&quot;text&quot;:</span> <span class="pre">&quot;Draft&quot;}</span></code>) or a tuple of positional ones. Without one the sheet calls the
@@ -1081,7 +1083,7 @@ get face back.”</em> <a class="reference internal" href="extending/packages.ht
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">component</span> <span class="pre">'brand.pill'</span> <span class="pre">is</span> <span class="pre">already</span> <span class="pre">registered</span> <span class="pre">by</span> <span class="pre">__main__.pill;</span> <span class="pre">...</span></code></p></td>
-<td><p>another class or function has the name: pick another, or <code class="docutils literal notranslate"><span class="pre">svg.registry.component.unregister(&quot;brand.pill&quot;)</span></code> first. Running the same definition again (a notebook cell) is fine</p></td>
+<td><p>another class or function has the name: pick another, pass <code class="docutils literal notranslate"><span class="pre">replace=True</span></code> to take it over, or <code class="docutils literal notranslate"><span class="pre">svg.registry.component.unregister(&quot;brand.pill&quot;)</span></code> first. Running the same definition again (a notebook cell) is fine</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UnknownNameError:</span> <span class="pre">unknown</span> <span class="pre">component</span> <span class="pre">'brand.pil';</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'brand.pill'?</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">svg.components.get</span></code> and <code class="docutils literal notranslate"><span class="pre">doc.components</span></code> take a listed name; <code class="docutils literal notranslate"><span class="pre">svg.components.list()</span></code> names them</p></td>
