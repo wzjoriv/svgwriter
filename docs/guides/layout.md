@@ -419,7 +419,6 @@ def sticker(box, tail, radius):
 
 sale = svg.Callout("Sale", shape="sticker", fill="#fde68a")
 print("sticker" in svg.callouts.list())
-svg.registry.callout.unregister("sticker")
 sale
 ```
 
