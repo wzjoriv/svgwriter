@@ -7,6 +7,7 @@ output and ``Document.add`` places it.
 
 from __future__ import annotations
 
+import importlib
 import math
 import re
 from typing import Any
@@ -24,6 +25,7 @@ from ._constants import (
     PAGE_PREVIEW,
     PREVIEW_FONT,
     PROFILE_CARD_CHARACTERS,
+    RENDERER_3D_LIBRARY,
     RULER_MAX,
     RULER_MIN,
     RULER_TICKS,
@@ -556,6 +558,8 @@ def _registry_sample(registry: Any, name: str) -> Any:
         return entry.__svgwriter__()
     if kind in ("shape3d", "material"):
         return entry().__svgwriter__()
+    if kind == "renderer3d":
+        return importlib.import_module(RENDERER_3D_LIBRARY)._preview(name)
     if kind == "component":
         return registry.preview(name)
     if kind == "icon":

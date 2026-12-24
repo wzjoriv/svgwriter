@@ -80,6 +80,12 @@ fonts = [
     "numpy>=1.24",
     "pillow>=10",
 ]
+opengl = [
+    "moderngl>=5.8",
+]
+open3d = [
+    "open3d>=0.18",
+]
 widget = [
     "ipywidgets>=8",
 ]
