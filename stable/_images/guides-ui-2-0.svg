@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="360" height="70" viewBox="0 0 360 70" version="1.1">
+  <style id="s5d038f_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s5d038f_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s5d038f_role-ui-muted { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s5d038f_role-ui-knob { fill:#ffffff;stroke:none }
+.s5d038f_role-ui-key { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s5d038f_role-ui-key-edge { fill:#bcbfc2;stroke:none;stroke-width:1px }
+.s5d038f_role-ui-primary-soft { fill:#e2efee;stroke:none;color:#0f766e }
+.s5d038f_role-ui-primary-ink { fill:#145f5c;stroke:none;color:#145f5c;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s5d038f_role-ui-success { fill:#15803d;stroke:none;color:#15803d }
+.s5d038f_role-ui-warning { fill:#b45309;stroke:none;color:#b45309 }</style>
+  <g transform="translate(16 22)" svgwriter:component="ui.kbd" svgwriter:params="{&quot;keys&quot;:&quot;Ctrl+Shift+P&quot;}" svgwriter:hash="b4baafa8dd36ba0a">
+    <g>
+      <g>
+        <rect x="0" y="0" width="30.5723" height="20.9" rx="3.3" class="s5d038f_role-ui-key-edge" fill="#bcbfc2" stroke="none" stroke-width="1px"/>
+        <rect x="0" y="0" width="30.5723" height="19.36" rx="3.3" class="s5d038f_role-ui-key" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <text x="15.2861" y="13.53" style="font-size:11px;text-anchor:middle" class="s5d038f_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.0" text-anchor="middle">Ctrl</text>
+      </g>
+      <g>
+        <rect x="46.3891" y="0" width="36.0024" height="20.9" rx="3.3" class="s5d038f_role-ui-key-edge" fill="#bcbfc2" stroke="none" stroke-width="1px"/>
+        <rect x="46.3891" y="0" width="36.0024" height="19.36" rx="3.3" class="s5d038f_role-ui-key" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <text x="64.3903" y="13.53" style="font-size:11px;text-anchor:middle" class="s5d038f_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.0" text-anchor="middle">Shift</text>
+      </g>
+      <g>
+        <rect x="98.2083" y="0" width="20.9" height="20.9" rx="3.3" class="s5d038f_role-ui-key-edge" fill="#bcbfc2" stroke="none" stroke-width="1px"/>
+        <rect x="98.2083" y="0" width="20.9" height="19.36" rx="3.3" class="s5d038f_role-ui-key" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <text x="108.6583" y="13.53" style="font-size:11px;text-anchor:middle" class="s5d038f_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.0" text-anchor="middle">P</text>
+      </g>
+    </g>
+    <g>
+      <text x="33.8723" y="13.53" style="font-size:11px" class="s5d038f_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.0">+</text>
+      <text x="85.6915" y="13.53" style="font-size:11px" class="s5d038f_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.0">+</text>
+    </g>
+  </g>
+  <g transform="translate(159.1083 11.3789)">
+    <g>
+      <circle cx="20" cy="20" r="20" class="s5d038f_role-ui-primary-soft" fill="#e2efee" stroke="none" color="#0f766e"/>
+      <text x="20" y="25.6" style="font-size:16px;text-anchor:middle;font-weight:bold" class="s5d038f_role-ui-primary-ink" fill="#145f5c" stroke="none" color="#145f5c" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16.0" text-anchor="middle" font-weight="bold">AL</text>
+      <g>
+        <circle cx="34.1421" cy="34.1421" r="8" class="s5d038f_role-ui-knob" fill="#ffffff" stroke="none"/>
+        <circle cx="34.1421" cy="34.1421" r="6" class="s5d038f_role-ui-success" fill="#15803d" stroke="none" color="#15803d"/>
+      </g>
+    </g>
+    <g transform="translate(50.1421)">
+      <circle cx="20" cy="20" r="20" class="s5d038f_role-ui-primary-soft" fill="#e2efee" stroke="none" color="#0f766e"/>
+      <text x="20" y="25.6" style="font-size:16px;text-anchor:middle;font-weight:bold" class="s5d038f_role-ui-primary-ink" fill="#145f5c" stroke="none" color="#145f5c" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16.0" text-anchor="middle" font-weight="bold">GH</text>
+      <g>
+        <circle cx="34.1421" cy="34.1421" r="8" class="s5d038f_role-ui-knob" fill="#ffffff" stroke="none"/>
+        <circle cx="34.1421" cy="34.1421" r="6" class="s5d038f_role-ui-warning" fill="#b45309" stroke="none" color="#b45309"/>
+      </g>
+    </g>
+    <g transform="translate(100.2843)">
+      <rect x="0" y="0" width="40" height="40" rx="10" class="s5d038f_role-ui-primary-soft" fill="#e2efee" stroke="none" color="#0f766e"/>
+      <text x="20" y="25.6" style="font-size:16px;text-anchor:middle;font-weight:bold" class="s5d038f_role-ui-primary-ink" fill="#145f5c" stroke="none" color="#145f5c" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16.0" text-anchor="middle" font-weight="bold">AT</text>
+    </g>
+  </g>
+</svg>

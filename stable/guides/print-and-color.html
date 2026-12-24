@@ -3,17 +3,18 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Diagrams and Office files" href="diagrams-and-office.html"><link rel="prev" title="Performance and batches" href="batches.html">
+
+<script>(function(){var m={"channel-names": "images.html", "color-grading-with-luts": "images.html", "color-spaces-and-channels": "images.html", "compositing-images": "images.html", "images-and-pixels": "images.html", "images-are-numpy-arrays": "images.html", "patterns": "images.html", "put-a-picture-in-a-drawing": "images.html"},h=location.hash,t=m[decodeURIComponent(h.slice(1))];if(t)location.replace(t+h);else if("")location.replace("");})();</script><link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="PowerPoint, Word and Excel" href="office.html"><link rel="prev" title="Render to pixels" href="rendering.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Print and color - svgwriter</title>
+        <title>Print at real size and in press colors - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d2634137" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -198,7 +199,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.49.0</span>
+  <span class="sidebar-versions-label">2.50.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -317,44 +318,62 @@
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
 <ul class="current">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../sections/drawing.html">Drawing</a><input aria-label="Toggle navigation of Drawing" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="geometry.html">Geometry and transforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documents.html">Build and edit documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="show.html">See your drawing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="geometry.html">Place, transform and measure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="paths.html">Paths, boolean operations and measurement</a></li>
-<li class="toctree-l2"><a class="reference internal" href="text.html">Text</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fonts.html">Making fonts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="colors-and-images.html">Colors and images</a></li>
-<li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="presets.html">Presets</a></li>
-<li class="toctree-l2"><a class="reference internal" href="icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="units.html">Units and angles</a></li>
-<li class="toctree-l2"><a class="reference internal" href="layout.html">Layout</a></li>
-<li class="toctree-l2"><a class="reference internal" href="components.html">Components</a></li>
-<li class="toctree-l2"><a class="reference internal" href="charts.html">Charts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="3d.html">3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="presets.html">Presets: patterns, gradients, markers and effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="icons.html">Icons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3d.html">3D scenes</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current has-children"><a class="reference internal" href="../sections/output.html">Documents &amp; output</a><input aria-label="Toggle navigation of Documents &amp; output" checked="" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="documents.html">Documents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="themes.html">Themes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="projects.html">Projects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="rendering.html">Rendering</a></li>
-<li class="toctree-l2"><a class="reference internal" href="export.html">Export and import</a></li>
-<li class="toctree-l2"><a class="reference internal" href="clipboard.html">Clipboard</a></li>
-<li class="toctree-l2"><a class="reference internal" href="batches.html">Performance and batches</a></li>
-<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Print and color</a></li>
-<li class="toctree-l2"><a class="reference internal" href="diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/text.html">Text and fonts</a><input aria-label="Toggle navigation of Text and fonts" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="text.html">Text</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fonts.html">Make a font</a></li>
 <li class="toctree-l2"><a class="reference internal" href="equations.html">Equations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="inkscape.html">Working with Inkscape files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="logos.html">Logos and icons</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/motion.html">Motion</a><input aria-label="Toggle navigation of Motion" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/color.html">Color and themes</a><input aria-label="Toggle navigation of Color and themes" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="colors.html">Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="images.html">Images and pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="themes.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom-themes.html">Make your own theme</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/layout.html">Layout and components</a><input aria-label="Toggle navigation of Layout and components" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="layout.html">Layout: stacks, grids and boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components.html">Reusable components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui.html">Interface components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mockups.html">Device and window mockups</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/motion.html">Motion and interaction</a><input aria-label="Toggle navigation of Motion and interaction" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="animation.html">Animation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="scenes-and-video.html">Scenes and video</a></li>
-<li class="toctree-l2"><a class="reference internal" href="widgets.html">Widgets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="widgets.html">Widgets: controls on a drawing</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="extending/index.html">Extending</a><input aria-label="Toggle navigation of Extending" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/data.html">Data graphics</a><input aria-label="Toggle navigation of Data graphics" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="charts.html">Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="maps.html">Maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagrams.html">Diagrams and graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-objects.html">Python objects in and out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="batches.html">Thousands of elements: batches</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../sections/output.html">Output and formats</a><input aria-label="Toggle navigation of Output and formats" checked="" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rendering.html">Render to pixels</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Print at real size and in press colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="office.html">PowerPoint, Word and Excel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clipboard.html">Copy and paste through the clipboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects.html">Projects: a folder per design</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="extending/index.html">Extending</a><input aria-label="Toggle navigation of Extending" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="extending/drawing.html">Shapes, presets, fonts and themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="extending/motion.html">Animations, events and interpolators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="extending/formats.html">Formats, converters and renderers</a></li>
@@ -368,8 +387,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../development/key-ideas.html">Key ideas</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../development/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../development/registries.html">Registries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/formats-and-clipboard.html">Formats, detection and the clipboard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../development/cli.html">Command line</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../reference/document.html">Document</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/elements.html">Elements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/geometry.html">Geometry</a></li>
@@ -394,6 +414,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/widgets.html">Widgets</a></li>
@@ -410,6 +431,28 @@
 </ul>
 
 </div></div>
+<script>
+  (() => {
+    const scroller = document.currentScript.previousElementSibling;
+    const place = (top) => scroller.scrollTo({ top, behavior: "instant" });
+    const current = scroller.querySelector(".current-page > a");
+    const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
+      place(inside(current) - saved.offset);
+    } else if (saved) {
+      place(saved.top);
+    }
+    if (current) {
+      const box = current.getBoundingClientRect();
+      const view = scroller.getBoundingClientRect();
+      if (box.top < view.top || box.bottom > view.bottom) {
+        place(inside(current) - (view.height - box.height) / 2);
+      }
+    }
+  })();
+</script>
       </div>
       
     </div>
@@ -447,10 +490,12 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="print-and-color">
-<h1>Print and color<a class="headerlink" href="#print-and-color" title="Link to this heading">¶</a></h1>
+          <section id="print-at-real-size-and-in-press-colors">
+<h1>Print at real size and in press colors<a class="headerlink" href="#print-at-real-size-and-in-press-colors" title="Link to this heading">¶</a></h1>
 <p>How a drawing keeps its real size on paper, and how its colors are written for a screen or a press.
-Saving and the formats themselves are in <a class="reference internal" href="export.html"><span class="std std-doc">Export and import</span></a>.</p>
+Saving and the formats themselves are in <a class="reference internal" href="export.html"><span class="std std-doc">Export and import</span></a>; ink colors inside a drawing are in
+<a class="reference internal" href="colors.html#ink-and-profile-colors"><span class="std std-ref">Ink and profile colors</span></a>, and the ink channels of CMYK and press images by
+name in <a class="reference internal" href="images.html#channel-names"><span class="std std-ref">Channel names</span></a>.</p>
 <section id="physical-size">
 <h2>Physical size<a class="headerlink" href="#physical-size" title="Link to this heading">¶</a></h2>
 <p>A user unit is a CSS pixel, 96 to the inch, so a point is 4/3 of a unit and a millimeter is
@@ -464,9 +509,10 @@ exact pixel size instead.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">a4</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">210</span> <span class="o">*</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">,</span> <span class="mi">297</span> <span class="o">*</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">)</span>   <span class="c1"># user units are millimeters through the viewBox</span>
-<span class="n">a4</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">170</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
-<span class="n">a4</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A4"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">52</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+<span class="n">band</span> <span class="o">=</span> <span class="n">a4</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">170</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
+<span class="n">a4</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A4"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">band</span><span class="p">,</span> <span class="s2">"center_left"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
 <span class="n">a4</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"a4.pdf"</span><span class="p">)</span>                               <span class="c1"># prints at 100% on A4</span>
+<span class="n">a4</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -481,9 +527,10 @@ When the numbers are meant as points (one unit, one point, as in many plotting t
 <code class="docutils literal notranslate"><span class="pre">units_per_inch=72</span></code> to <code class="docutils literal notranslate"><span class="pre">pdf</span></code>, <code class="docutils literal notranslate"><span class="pre">eps</span></code>, <code class="docutils literal notranslate"><span class="pre">tikz</span></code> or, together with <code class="docutils literal notranslate"><span class="pre">dpi=</span></code>, to a raster format; sizes in <code class="docutils literal notranslate"><span class="pre">mm</span></code>, <code class="docutils literal notranslate"><span class="pre">cm</span></code>, <code class="docutils literal notranslate"><span class="pre">in</span></code>, <code class="docutils literal notranslate"><span class="pre">pt</span></code> or <code class="docutils literal notranslate"><span class="pre">pc</span></code> stay as they are:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">chart</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">144</span><span class="p">,</span> <span class="mi">72</span><span class="p">)</span>                     <span class="c1"># meant as 2 x 1 inches</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">144</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"aliceblue"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
-<span class="n">chart</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"2 × 1 in"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">72</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span>
+<span class="n">chart</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"2 × 1 in"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">chart</span><span class="p">)</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"chart.pdf"</span><span class="p">,</span> <span class="n">units_per_inch</span><span class="o">=</span><span class="mi">72</span><span class="p">)</span>          <span class="c1"># 144 x 72 pt</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"chart.pdf"</span><span class="p">)</span>                          <span class="c1"># 108 x 54 pt: CSS pixels</span>
+<span class="n">chart</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -494,7 +541,7 @@ When the numbers are meant as points (one unit, one point, as in many plotting t
 <section id="color-profiles">
 <h2>Color profiles<a class="headerlink" href="#color-profiles" title="Link to this heading">¶</a></h2>
 <p>This section is about the files you write; for ink and ICC colors inside a drawing, see
-<a class="reference internal" href="colors-and-images.html#ink-and-profile-colors"><span class="std std-ref">Colors and images</span></a>. Exports draw in sRGB, except that ink
+<a class="reference internal" href="colors.html#ink-and-profile-colors"><span class="std std-ref">Ink and profile colors</span></a>. Exports draw in sRGB, except that ink
 and profile colors keep their values where the format can hold them (see
 <a class="reference internal" href="#ink-colors-in-exports">Ink colors in exports</a>). <code class="docutils literal notranslate"><span class="pre">icc=</span></code>
 attaches an ICC profile, converting the pixels when it is not sRGB (LittleCMS does it in one pass and
@@ -504,6 +551,7 @@ profiles are parsed once):</p>
 <span class="n">swatch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"swatch.png"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="s2">"srgb"</span><span class="p">)</span>               <span class="c1"># tagged sRGB, pixels unchanged</span>
 <span class="n">swatch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"swatch.png"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="s2">"display-p3"</span><span class="p">)</span>         <span class="c1"># pixels converted to Display P3, profile in iCCP</span>
 <span class="n">swatch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"swatch.jpg"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="s2">"display-p3"</span><span class="p">)</span>         <span class="c1"># profile in APP2 segments</span>
+<span class="n">swatch</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -530,31 +578,24 @@ correctly tagged Display P3 image of the sRGB rendering, not one that reaches th
 <td><p>the same, or CMYK profile bytes: the file is CMYK, flattened on white since ink has no alpha</p></td>
 </tr>
 <tr class="row-even"><td><p>PDF</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">&quot;srgb&quot;</span></code> keeps sRGB and adds an sRGB output intent (as PDF/A expects); CMYK profile bytes make a CMYK print file (see <a class="reference internal" href="#printing">Printing</a>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&quot;srgb&quot;</span></code> keeps sRGB and adds an sRGB output intent (as PDF/A expects); a CMYK profile makes a CMYK print file (see <a class="reference internal" href="#printing">Printing</a>)</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Without the extra, <code class="docutils literal notranslate"><span class="pre">icc=</span></code> raises an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> naming it.</p>
-</section>
-<section id="channel-names">
-<h2>Channel names<a class="headerlink" href="#channel-names" title="Link to this heading">¶</a></h2>
-<p>Ink channels have names. CMYK pixels read as <code class="docutils literal notranslate"><span class="pre">c</span></code>, <code class="docutils literal notranslate"><span class="pre">m</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">k</span></code>, so the black plate is
-<code class="docutils literal notranslate"><span class="pre">img.to_array(&quot;cmyk&quot;,</span> <span class="pre">channel=&quot;k&quot;)</span></code>. With the printer’s ICC profile (<code class="docutils literal notranslate"><span class="pre">profile=</span></code>) the names come from
-the profile itself: a spot-color or DeviceN profile that lists its inks gives
-<code class="docutils literal notranslate"><span class="pre">img.to_array(profile=press,</span> <span class="pre">channel=&quot;PANTONE</span> <span class="pre">185</span> <span class="pre">C&quot;)</span></code>, in any case, and one without ink names has <code class="docutils literal notranslate"><span class="pre">ch1</span></code>,
-<code class="docutils literal notranslate"><span class="pre">ch2</span></code>, and so on. Values run <code class="docutils literal notranslate"><span class="pre">0..1</span></code> per ink (<code class="docutils literal notranslate"><span class="pre">1</span></code> is full ink). A wrong name raises a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> that lists
-the names the space or profile has, and a wrong channel count in <code class="docutils literal notranslate"><span class="pre">svg.Image(array,</span> <span class="pre">space=&quot;cmyk&quot;)</span></code> says
-which channels it expects.</p>
+<p><code class="docutils literal notranslate"><span class="pre">icc=</span></code> takes a profile name, the profile’s bytes or an <code class="docutils literal notranslate"><span class="pre">lcms2.Profile</span></code>. Three names are built in: <code class="docutils literal notranslate"><span class="pre">&quot;srgb&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;display-p3&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;coated-cmyk&quot;</span></code>, a standard coated press (ISO 12647-2). <code class="docutils literal notranslate"><span class="pre">svg.registry.profile(name,</span> <span class="pre">&quot;press.icc&quot;)</span></code> registers a profile file under a name of your own, read the first time it is used, and
+<code class="docutils literal notranslate"><span class="pre">svg.colors.profiles.list()</span></code> lists the names (see
+<a class="reference internal" href="colors.html#your-own-color-spaces-and-profiles"><span class="std std-ref">Your own color spaces and profiles</span></a>). Other raster formats have
+no place for a profile, and <code class="docutils literal notranslate"><span class="pre">icc=</span></code> there raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming the formats that take one (<code class="docutils literal notranslate"><span class="pre">bmp</span> <span class="pre">cannot</span> <span class="pre">embed</span> <span class="pre">an</span> <span class="pre">ICC</span> <span class="pre">profile;</span> <span class="pre">use</span> <span class="pre">one</span> <span class="pre">of</span> <span class="pre">png,</span> <span class="pre">jpeg</span> <span class="pre">or</span> <span class="pre">tiff</span></code>); vector formats other than PDF have no <code class="docutils literal notranslate"><span class="pre">icc=</span></code> option.</p>
 </section>
 <section id="printing">
 <h2>Printing<a class="headerlink" href="#printing" title="Link to this heading">¶</a></h2>
 <p>A print shop asks for CMYK: the four inks of the press, not the red, green and blue of a screen. Ask
 the shop for its ICC profile (or use the standard one it names, such as FOGRA39 for coated paper in
-Europe or GRACoL in North America) and pass its bytes as <code class="docutils literal notranslate"><span class="pre">icc=</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">lcms2</span><span class="w"> </span><span class="kn">import</span> <span class="n">Profile</span><span class="p">,</span> <span class="n">spaces</span>
-
-<span class="n">press</span> <span class="o">=</span> <span class="n">Profile</span><span class="o">.</span><span class="n">from_space</span><span class="p">(</span><span class="n">spaces</span><span class="o">.</span><span class="n">cmyk</span><span class="p">)</span><span class="o">.</span><span class="n">to_bytes</span><span class="p">()</span>   <span class="c1"># a stand-in; use open("press.icc", "rb").read()</span>
+Europe or GRACoL in North America), register it by name and pass the name as <code class="docutils literal notranslate"><span class="pre">icc=</span></code>. The built-in
+<code class="docutils literal notranslate"><span class="pre">&quot;coated-cmyk&quot;</span></code> stands in for it here; its first use takes a few seconds to build:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">press</span> <span class="o">=</span> <span class="s2">"coated-cmyk"</span>            <span class="c1"># or svg.registry.profile("press", "press.icc"), then press = "press"</span>
 
 <span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"business-card"</span><span class="p">)</span>
 <span class="n">card</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0b3d91"</span><span class="p">)</span>
@@ -564,12 +605,11 @@ Europe or GRACoL in North America) and pass its bytes as <code class="docutils l
 <span class="n">card</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"card.tif"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="n">press</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>             <span class="c1"># CMYK TIFF at print resolution</span>
 <span class="n">preview</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">proof</span><span class="p">(</span><span class="n">press</span><span class="p">,</span> <span class="n">gamut_warning</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>       <span class="c1"># what the paper will show, unprintable colors in magenta</span>
 <span class="n">preview</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"card-proof.png"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">preview</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-print-and-color-3-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-print-and-color-3-1.svg" />
-</figcaption>
 </figure>
 <p>The PDF is written in the press’s ink: every fill, stroke and gradient becomes CMYK values, images are
 converted to CMYK pixels, and the profile is attached as the PDF/X output intent, so the shop’s RIP
@@ -605,7 +645,7 @@ screen colors) are brought into its range; the same option works for the PDF, th
 paper, converts it to the press’s ink and back, and returns a document of the same size holding that
 preview. <code class="docutils literal notranslate"><span class="pre">gamut_warning=True</span></code> paints every color the press cannot reproduce in flat magenta (or
 pass a color), so you can adjust them while they are still yours to choose; <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> renders it at
-print resolution.</p>
+print resolution (or <code class="docutils literal notranslate"><span class="pre">scale=</span></code> multiplies the screen size), and <code class="docutils literal notranslate"><span class="pre">intent=</span></code> is the one the print will use.</p>
 <p>Photos keep their print data. An image opened with <code class="docutils literal notranslate"><span class="pre">svg.Image.open</span></code> from a CMYK JPEG and left
 unedited goes into the PDF as the original file: its ink values reach the press unchanged, with its
 own profile attached when it came from another press. An unedited JPEG with its own RGB profile
@@ -619,7 +659,11 @@ and <code class="docutils literal notranslate"><span class="pre">doc.out_of_gamu
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">brand</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="s2">"#0b3d91"</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">,</span> <span class="s2">"#00c853"</span><span class="p">,</span> <span class="s2">"tomato"</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">in_gamut_of</span><span class="p">(</span><span class="s2">"coated-cmyk"</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>          <span class="c1"># [False, True, False, True]</span>
 <span class="k">for</span> <span class="n">element</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">card</span><span class="o">.</span><span class="n">out_of_gamut</span><span class="p">(</span><span class="n">press</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">to_gamut</span><span class="p">(</span><span class="s2">"srgb"</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">profile</span><span class="o">=</span><span class="n">press</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">to_gamut</span><span class="p">(</span><span class="s2">"srgb"</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">profile</span><span class="o">=</span><span class="n">press</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span><span class="p">)</span>   <span class="c1"># rect fill #0b3d91 -&gt; #2e4391</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>[False, True, False, True]
+rect fill #0b3d91 -&gt; #2e4391
 </pre></div>
 </div>
 <p>The test is the one the proof paints in magenta: each color goes to the press’s ink and back, and it fits
@@ -634,13 +678,10 @@ for those.</p>
 <p>Most print shops ask for PDF/X-4, the print standard that keeps transparency live. Add
 <code class="docutils literal notranslate"><span class="pre">standard=&quot;pdf/x-4&quot;</span></code> to a CMYK export and the file carries everything a preflight check looks for:
 the press profile as its output intent, the standard’s version keys and matching XMP metadata, a
-title, a trim and bleed box on every page and a file identifier.</p>
+title (and <code class="docutils literal notranslate"><span class="pre">author=</span></code> when given), a trim and bleed box on every page and a file identifier.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"card.pdf"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="n">press</span><span class="p">,</span> <span class="n">standard</span><span class="o">=</span><span class="s2">"pdf/x-4"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Business card"</span><span class="p">)</span>
 </pre></div>
 </div>
-<figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-print-and-color-5-0.svg" />
-</figure>
 <p>The page is the finished size: the trim and bleed boxes are both the document’s page, with no bleed
 beyond it, so a design printed to the edge of the paper needs its bleed agreed with the shop. PDF/X requires a title, so a file saved without one is titled
 <code class="docutils literal notranslate"><span class="pre">&quot;Untitled&quot;</span></code>. The dates come from <code class="docutils literal notranslate"><span class="pre">SOURCE_DATE_EPOCH</span></code> when it is set (else 1 January 1980), so two
@@ -656,6 +697,7 @@ plates: <code class="docutils literal notranslate"><span class="pre">svg.Color([
 <span class="n">plates</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"cmyk"</span><span class="p">))</span>   <span class="c1"># a 40% black tint</span>
 <span class="n">plates</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"plates.pdf"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="n">press</span><span class="p">)</span>                   <span class="c1"># written as 0 0.6 0.9 0 k and 0 0 0 0.4 k</span>
 <span class="n">plates</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"plates-screen.pdf"</span><span class="p">)</span>                       <span class="c1"># DeviceCMYK on screen too</span>
+<span class="n">plates</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -709,23 +751,23 @@ the file holds no RGB at all.</p>
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="diagrams-and-office.html">
+          <a class="next-page" href="office.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Diagrams and Office files</div>
+                <div class="title">PowerPoint, Word and Excel</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="batches.html">
+          <a class="prev-page" href="rendering.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Performance and batches</div>
+                <div class="title">Render to pixels</div>
                 
               </div>
             </a>
@@ -759,10 +801,9 @@ the file holds no RGB at all.</p>
         <div class="toc-tree-container">
           <div class="toc-tree">
             <ul>
-<li><a class="reference internal" href="#">Print and color</a><ul>
+<li><a class="reference internal" href="#">Print at real size and in press colors</a><ul>
 <li><a class="reference internal" href="#physical-size">Physical size</a></li>
 <li><a class="reference internal" href="#color-profiles">Color profiles</a></li>
-<li><a class="reference internal" href="#channel-names">Channel names</a></li>
 <li><a class="reference internal" href="#printing">Printing</a><ul>
 <li><a class="reference internal" href="#colors-the-press-cannot-print">Colors the press cannot print</a></li>
 <li><a class="reference internal" href="#pdf-x">PDF/X</a></li>
@@ -780,13 +821,15 @@ the file holds no RGB at all.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=c6678d38"></script>
+</div><script src="../_static/documentation_options.js?v=43e19987"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=88e9563c"></script>
+    <script src="../_static/replay.js?v=416ed1e6"></script>
+    <script src="../_static/sidebar.js?v=ba92317a"></script>
+    <script src="../_static/navigation.js?v=6ccee884"></script>
     </body>
 </html>

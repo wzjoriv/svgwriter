@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="244.4816" height="67.2121" viewBox="-5.3545 -8 244.4816 67.2121" version="1.1">
+  <style id="s20cda2_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s20cda2_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s20cda2_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }
+.s20cda2_role-ui-primary-on { fill:#ffffff;stroke:none;color:#ffffff;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
+  <g svgwriter:component="ui.steps" svgwriter:params="{&quot;steps&quot;:[&quot;Cart&quot;,&quot;Shipping&quot;,&quot;Payment&quot;],&quot;current&quot;:3,&quot;spacing&quot;:null,&quot;tone&quot;:&quot;primary&quot;}" svgwriter:hash="6f4422c96e5781ad">
+    <g>
+      <line x1="29.9592" y1="13.3" x2="95.4379" y2="13.3" style="stroke:currentColor;stroke-width:2;stroke-linecap:round" class="s20cda2_role-ui-primary" fill="#0f766e" stroke="currentColor" color="#0f766e" stroke-width="2.0" stroke-linecap="round"/>
+      <line x1="122.0379" y1="13.3" x2="187.5166" y2="13.3" style="stroke:currentColor;stroke-width:2;stroke-linecap:round" class="s20cda2_role-ui-primary" fill="#0f766e" stroke="currentColor" color="#0f766e" stroke-width="2.0" stroke-linecap="round"/>
+    </g>
+    <g>
+      <g>
+        <circle cx="16.6592" cy="13.3" r="13.3" class="s20cda2_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+        <path d="M12.0414 13.7948 L15.3398 16.9282 L21.2769 10.0016" style="fill:none;stroke:currentColor;stroke-width:2.52;stroke-linecap:round;stroke-linejoin:round" class="s20cda2_role-ui-primary-on" fill="none" stroke="currentColor" color="#ffffff" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" stroke-width="2.52" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g>
+        <circle cx="108.7379" cy="13.3" r="13.3" class="s20cda2_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+        <path d="M104.12 13.7948 L107.419 16.9282 L113.356 10.0016" style="fill:none;stroke:currentColor;stroke-width:2.52;stroke-linecap:round;stroke-linejoin:round" class="s20cda2_role-ui-primary-on" fill="none" stroke="currentColor" color="#ffffff" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" stroke-width="2.52" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g>
+        <circle cx="200.8166" cy="13.3" r="13.3" class="s20cda2_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+        <path d="M196.199 13.7948 L199.497 16.9282 L205.434 10.0016" style="fill:none;stroke:currentColor;stroke-width:2.52;stroke-linecap:round;stroke-linejoin:round" class="s20cda2_role-ui-primary-on" fill="none" stroke="currentColor" color="#ffffff" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" stroke-width="2.52" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g>
+      <text x="16.6592" y="48.3" style="font-size:14px;text-anchor:middle" class="s20cda2_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle">Cart</text>
+      <text x="108.7379" y="48.3" style="font-size:14px;text-anchor:middle" class="s20cda2_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle">Shipping</text>
+      <text x="200.8166" y="48.3" style="font-size:14px;text-anchor:middle" class="s20cda2_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle">Payment</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="1128.1719" height="510.6562" viewBox="0 0 1128.1719 510.6562" version="1.1">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:48,&quot;fill&quot;:&quot;#e2e8f0&quot;,&quot;gap&quot;:24,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e11876e3947122fc">
+    <rect x="0" y="0" width="1128.1719" height="510.6562" fill="#e2e8f0"/>
+    <g transform="translate(48 68)">
+      <svg width="264.0156" height="374.6562" viewBox="0 0 264.0156 374.6562">
+        <defs/>
+        <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:16,&quot;fill&quot;:&quot;background&quot;,&quot;corner_radius&quot;:20,&quot;gap&quot;:12,&quot;align&quot;:&quot;stretch&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#111827;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="29955ce5c16b4b3a">
+          <rect x="0" y="0" width="264.0156" height="374.6562" rx="20" style="fill:#111827;stroke:none"/>
+          <g transform="translate(16 16)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[10,14]},&quot;fill&quot;:&quot;surface&quot;,&quot;corner_radius&quot;:10,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="19993856c435df46">
+            <rect x="0" y="0" width="232.0156" height="57.25" rx="10" style="fill:#1f2937;stroke:none"/>
+            <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
+            <text style="font-size:32px;fill:#99f6e4;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:700" transform="translate(82.375 39.7031)">1,234.5</text>
+          </g>
+          <g transform="translate(16 85.25)" svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16],&quot;state&quot;:{&quot;span&quot;:[2,1,null,null]}},{&quot;$child&quot;:[17]},{&quot;$child&quot;:[18]}],&quot;columns&quot;:4,&quot;gap&quot;:8}" svgwriter:hash="177da6248182cd28">
+            <g transform="translate(0.5 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="740292cb836fe575">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(18.5195 30.5645)">C</text>
+            </g>
+            <g transform="translate(60.5039 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="425c1e39574f2401">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(17.123 30.5645)">±</text>
+            </g>
+            <g transform="translate(120.5078 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="0388f598a7a0a48d">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(16 30.5645)">%</text>
+            </g>
+            <g transform="translate(180.0117)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="9db44584ef9aa372">
+              <rect x="0" y="0" width="52.0039" height="48.2812" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(17.623 30.5645)">÷</text>
+            </g>
+            <g transform="translate(0.5 56.7812)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="1a189ce6ce455027">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.1396 30.5645)">7</text>
+            </g>
+            <g transform="translate(60.5039 56.7812)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="6059a6999eea508f">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.1396 30.5645)">8</text>
+            </g>
+            <g transform="translate(120.5078 56.7812)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="1afa014a518780b0">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.1396 30.5645)">9</text>
+            </g>
+            <g transform="translate(180.0117 56.2812)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="1ce1d06d28e5e12b">
+              <rect x="0" y="0" width="52.0039" height="48.2812" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(17.623 30.5645)">×</text>
+            </g>
+            <g transform="translate(0.5 113.0625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="81c82831ef34bc30">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.1396 30.5645)">4</text>
+            </g>
+            <g transform="translate(60.5039 113.0625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="28308b6536b94a30">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.1396 30.5645)">5</text>
+            </g>
+            <g transform="translate(120.5078 113.0625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="1d51d8e9ed545773">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.1396 30.5645)">6</text>
+            </g>
+            <g transform="translate(180.0117 112.5625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="0ee0414c38ec5fad">
+              <rect x="0" y="0" width="52.0039" height="48.2812" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(17.623 30.5645)">−</text>
+            </g>
+            <g transform="translate(0.5 169.3438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="6479c32b2eaa5d3d">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.1396 30.5645)">1</text>
+            </g>
+            <g transform="translate(60.5039 169.3438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="8a729b45e87dc761">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.1396 30.5645)">2</text>
+            </g>
+            <g transform="translate(120.5078 169.3438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="65c353abc7499a53">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.1396 30.5645)">3</text>
+            </g>
+            <g transform="translate(180.0117 168.8438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="02777df2473d7668">
+              <rect x="0" y="0" width="52.0039" height="48.2812" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(17.623 30.5645)">+</text>
+            </g>
+            <g transform="translate(0.5 225.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="73c3479aa2583681">
+              <rect x="0" y="0" width="111.0078" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(49.1416 30.5645)">0</text>
+            </g>
+            <g transform="translate(120.5078 225.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="1a96d60ce417197a">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(22.3232 30.5645)">.</text>
+            </g>
+            <g transform="translate(180.0117 225.125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="2ba90b9e94aa8bb1">
+              <rect x="0" y="0" width="52.0039" height="48.2812" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(17.623 30.5645)">=</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g transform="translate(336.0156 48)">
+      <svg width="298.0156" height="414.6562" viewBox="0 0 298.0156 414.6562">
+        <defs/>
+        <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:24,&quot;fill&quot;:&quot;background&quot;,&quot;corner_radius&quot;:20,&quot;gap&quot;:12,&quot;align&quot;:&quot;stretch&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#111827;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="dc52e562a7036a1c">
+          <rect x="0" y="0" width="298.0156" height="414.6562" rx="20" style="fill:#111827;stroke:none"/>
+          <g transform="translate(24 24)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[10,14]},&quot;fill&quot;:&quot;surface&quot;,&quot;corner_radius&quot;:10,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="2b99e6a5cff8226f">
+            <rect x="0" y="0" width="250.0156" height="57.25" rx="10" style="fill:#1f2937;stroke:none"/>
+            <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
+            <text style="font-size:32px;fill:#99f6e4;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:700" transform="translate(100.375 39.7031)">1,234.5</text>
+          </g>
+          <g transform="translate(24 93.25)" svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16],&quot;state&quot;:{&quot;span&quot;:[2,1,null,null]}},{&quot;$child&quot;:[17]},{&quot;$child&quot;:[18]}],&quot;columns&quot;:4,&quot;gap&quot;:14}" svgwriter:hash="04af5d2c2f5ce1e3">
+            <g transform="translate(0.5 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="740292cb836fe575">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(18.5195 30.5645)">C</text>
+            </g>
+            <g transform="translate(66.5039 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="425c1e39574f2401">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(17.123 30.5645)">±</text>
+            </g>
+            <g transform="translate(132.5078 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="0388f598a7a0a48d">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(16 30.5645)">%</text>
+            </g>
+            <g transform="translate(198.0117)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="9db44584ef9aa372">
+              <rect x="0" y="0" width="52.0039" height="48.2812" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(17.623 30.5645)">÷</text>
+            </g>
+            <g transform="translate(0.5 62.7812)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="1a189ce6ce455027">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.1396 30.5645)">7</text>
+            </g>
+            <g transform="translate(66.5039 62.7812)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="6059a6999eea508f">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.1396 30.5645)">8</text>
+            </g>
+            <g transform="translate(132.5078 62.7812)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="1afa014a518780b0">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.1396 30.5645)">9</text>
+            </g>
+            <g transform="translate(198.0117 62.2812)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="1ce1d06d28e5e12b">
+              <rect x="0" y="0" width="52.0039" height="48.2812" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(17.623 30.5645)">×</text>
+            </g>
+            <g transform="translate(0.5 125.0625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="81c82831ef34bc30">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.1396 30.5645)">4</text>
+            </g>
+            <g transform="translate(66.5039 125.0625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="28308b6536b94a30">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.1396 30.5645)">5</text>
+            </g>
+            <g transform="translate(132.5078 125.0625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="1d51d8e9ed545773">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.1396 30.5645)">6</text>
+            </g>
+            <g transform="translate(198.0117 124.5625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="0ee0414c38ec5fad">
+              <rect x="0" y="0" width="52.0039" height="48.2812" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(17.623 30.5645)">−</text>
+            </g>
+            <g transform="translate(0.5 187.3438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="6479c32b2eaa5d3d">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.1396 30.5645)">1</text>
+            </g>
+            <g transform="translate(66.5039 187.3438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="8a729b45e87dc761">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.1396 30.5645)">2</text>
+            </g>
+            <g transform="translate(132.5078 187.3438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="65c353abc7499a53">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.1396 30.5645)">3</text>
+            </g>
+            <g transform="translate(198.0117 186.8438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="02777df2473d7668">
+              <rect x="0" y="0" width="52.0039" height="48.2812" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(17.623 30.5645)">+</text>
+            </g>
+            <g transform="translate(0.5 249.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="de106e3d7c863156">
+              <rect x="0" y="0" width="117.0078" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(52.1416 30.5645)">0</text>
+            </g>
+            <g transform="translate(132.5078 249.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="1a96d60ce417197a">
+              <rect x="0" y="0" width="51.0039" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(22.3232 30.5645)">.</text>
+            </g>
+            <g transform="translate(198.0117 249.125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="2ba90b9e94aa8bb1">
+              <rect x="0" y="0" width="52.0039" height="48.2812" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(17.623 30.5645)">=</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g transform="translate(658.0312 48)">
+      <svg width="422.1406" height="414.6562" viewBox="0 0 422.1406 414.6562">
+        <defs/>
+        <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:24,&quot;fill&quot;:&quot;background&quot;,&quot;corner_radius&quot;:20,&quot;gap&quot;:12,&quot;align&quot;:&quot;stretch&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#111827;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="59ffef4825753e95">
+          <rect x="0" y="0" width="422.1406" height="414.6562" rx="20" style="fill:#111827;stroke:none"/>
+          <g transform="translate(24 24)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[10,14]},&quot;fill&quot;:&quot;surface&quot;,&quot;corner_radius&quot;:10,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="aa1eda80ea1b3e4d">
+            <rect x="0" y="0" width="374.1406" height="57.25" rx="10" style="fill:#1f2937;stroke:none"/>
+            <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
+            <text style="font-size:32px;fill:#99f6e4;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:700" transform="translate(14 39.7031)">3.14159265358979</text>
+          </g>
+          <g transform="translate(24 93.25)" svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16],&quot;state&quot;:{&quot;span&quot;:[2,1,null,null]}},{&quot;$child&quot;:[17]},{&quot;$child&quot;:[18]}],&quot;columns&quot;:4,&quot;gap&quot;:14}" svgwriter:hash="69cbb67471d7fdea">
+            <g transform="translate(0.5 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="68f0578686fe0a2b">
+              <rect x="0" y="0" width="82.0352" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(34.0352 30.5645)">C</text>
+            </g>
+            <g transform="translate(97.5352 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="4aac49bbe6e0eadd">
+              <rect x="0" y="0" width="82.0352" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(32.6387 30.5645)">±</text>
+            </g>
+            <g transform="translate(194.5703 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="b0ad4931fdda2571">
+              <rect x="0" y="0" width="82.0352" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(31.5156 30.5645)">%</text>
+            </g>
+            <g transform="translate(291.1055)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="3ed2eda8e907c864">
+              <rect x="0" y="0" width="83.0352" height="48.2812" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(33.1387 30.5645)">÷</text>
+            </g>
+            <g transform="translate(0.5 62.7812)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="e760a02a475832de">
+              <rect x="0" y="0" width="82.0352" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(34.6553 30.5645)">7</text>
+            </g>
+            <g transform="translate(97.5352 62.7812)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="45132a65a3e17f0f">
+              <rect x="0" y="0" width="82.0352" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(34.6553 30.5645)">8</text>
+            </g>
+            <g transform="translate(194.5703 62.7812)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="4b3b954f7312a134">
+              <rect x="0" y="0" width="82.0352" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(34.6553 30.5645)">9</text>
+            </g>
+            <g transform="translate(291.1055 62.2812)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="89de0a4b8bd1f4b3">
+              <rect x="0" y="0" width="83.0352" height="48.2812" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(33.1387 30.5645)">×</text>
+            </g>
+            <g transform="translate(0.5 125.0625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="3d48adee38ae0ad0">
+              <rect x="0" y="0" width="82.0352" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(34.6553 30.5645)">4</text>
+            </g>
+            <g transform="translate(97.5352 125.0625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="9afe9e333d840a99">
+              <rect x="0" y="0" width="82.0352" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(34.6553 30.5645)">5</text>
+            </g>
+            <g transform="translate(194.5703 125.0625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="0de2d4e9a311ce45">
+              <rect x="0" y="0" width="82.0352" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(34.6553 30.5645)">6</text>
+            </g>
+            <g transform="translate(291.1055 124.5625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="5ca1b6194cf3acf0">
+              <rect x="0" y="0" width="83.0352" height="48.2812" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(33.1387 30.5645)">−</text>
+            </g>
+            <g transform="translate(0.5 187.3438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="065d5843bcd12fbe">
+              <rect x="0" y="0" width="82.0352" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(34.6553 30.5645)">1</text>
+            </g>
+            <g transform="translate(97.5352 187.3438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="57fce2d4082ee4bb">
+              <rect x="0" y="0" width="82.0352" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(34.6553 30.5645)">2</text>
+            </g>
+            <g transform="translate(194.5703 187.3438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="e0c8c6e333100f37">
+              <rect x="0" y="0" width="82.0352" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(34.6553 30.5645)">3</text>
+            </g>
+            <g transform="translate(291.1055 186.8438)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="72b1463bd6bb250b">
+              <rect x="0" y="0" width="83.0352" height="48.2812" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(33.1387 30.5645)">+</text>
+            </g>
+            <g transform="translate(0.5 249.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="fe5d8855519e042f">
+              <rect x="0" y="0" width="179.0703" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(83.1729 30.5645)">0</text>
+            </g>
+            <g transform="translate(194.5703 249.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" svgwriter:hash="b0cfff88d20372f0">
+              <rect x="0" y="0" width="82.0352" height="47.2812" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(37.8389 30.5645)">.</text>
+            </g>
+            <g transform="translate(291.1055 249.125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" svgwriter:hash="6683f161dd2720af">
+              <rect x="0" y="0" width="83.0352" height="48.2812" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(33.1387 30.5645)">=</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="684" height="100.1094" viewBox="0 0 684 100.1094" version="1.1" font-family="sans-serif">
+  <g svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]}],&quot;padding&quot;:6,&quot;columns&quot;:8,&quot;gap&quot;:8}" svgwriter:hash="54d1b0f9b551aa22">
+    <g transform="translate(6 6)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:3,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="fbd7b6cb269713f2">
+      <rect x="0" y="0" width="76" height="26" rx="4" fill="#0f766e" stroke="#ccc" transform="translate(0.5 0.5)"/>
+      <text font-size="9" transform="translate(36.25 38.1475)">c</text>
+    </g>
+    <g transform="translate(91 6)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:3,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="306677ec60167a89">
+      <rect x="0" y="0" width="76" height="26" rx="4" fill="#1bd0c2" stroke="#ccc" transform="translate(0.5 0.5)"/>
+      <text font-size="9" transform="translate(15.9868 38.1475)">lighten(0.2)</text>
+    </g>
+    <g transform="translate(176 6)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:3,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4dd5bc82f515a687">
+      <rect x="0" y="0" width="76" height="26" rx="4" fill="#094944" stroke="#ccc" transform="translate(0.5 0.5)"/>
+      <text font-size="9" transform="translate(15.488 38.1475)">darken(0.1)</text>
+    </g>
+    <g transform="translate(261 6)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:3,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="0982cc3249d9fd4e">
+      <rect x="0" y="0" width="76" height="26" rx="4" fill="#00857b" stroke="#ccc" transform="translate(0.5 0.5)"/>
+      <text font-size="9" transform="translate(12.9875 38.1475)">saturate(0.3)</text>
+    </g>
+    <g transform="translate(346 6)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:3,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="41f2e9ade4b4a78e">
+      <rect x="0" y="0" width="76" height="26" rx="4" fill="#2a5b58" stroke="#ccc" transform="translate(0.5 0.5)"/>
+      <text font-size="9" transform="translate(7.9822 38.1475)">desaturate(0.4)</text>
+    </g>
+    <g transform="translate(431 6)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:3,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ef8b591bf3b6616a">
+      <rect x="0" y="0" width="76" height="26" rx="4" fill="#3a0f76" stroke="#ccc" transform="translate(0.5 0.5)"/>
+      <text font-size="9" transform="translate(8.9797 38.1475)">hue_rotate(90)</text>
+    </g>
+    <g transform="translate(516 6)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:3,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="2837117727401c8f">
+      <rect x="0" y="0" width="76" height="26" rx="4" fill="#760f17" stroke="#ccc" transform="translate(0.5 0.5)"/>
+      <text font-size="9" transform="translate(10.9924 38.1475)">complement()</text>
+    </g>
+    <g transform="translate(601 6)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:3,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b0d08a5a7f64dd39">
+      <rect x="0" y="0" width="76" height="26" rx="4" fill="#666666" stroke="#ccc" transform="translate(0.5 0.5)"/>
+      <text font-size="9" transform="translate(16.2439 38.1475)">grayscale()</text>
+    </g>
+    <g transform="translate(6 54.0547)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:3,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="9140e458e0a7c3bf">
+      <rect x="0" y="0" width="76" height="26" rx="4" fill="#f08991" stroke="#ccc" transform="translate(0.5 0.5)"/>
+      <text font-size="9" transform="translate(24.499 38.1475)">invert()</text>
+    </g>
+    <g transform="translate(91 54.0547)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:3,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8cae5ee8ff158318">
+      <rect x="0" y="0" width="76" height="26" rx="4" fill="#7caba5" stroke="#ccc" transform="translate(0.5 0.5)"/>
+      <text font-size="9" transform="translate(23.2444 38.1475)">tint(0.4)</text>
+    </g>
+    <g transform="translate(176 54.0547)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:3,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a41c3bf17a954fb6">
+      <rect x="0" y="0" width="76" height="26" rx="4" fill="#033833" stroke="#ccc" transform="translate(0.5 0.5)"/>
+      <text font-size="9" transform="translate(16.9866 38.1475)">shade(0.4)</text>
+    </g>
+    <g transform="translate(261 54.0547)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:3,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="5df8067c45734e61">
+      <rect x="0" y="0" width="76" height="26" rx="4" fill="#6db261" stroke="#ccc" transform="translate(0.5 0.5)"/>
+      <text font-size="9" transform="translate(9.5225 38.1475)">mix('gold', 0.5)</text>
+    </g>
+    <g transform="translate(346 54.0547)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:3,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="5e26a0e8eba1ebe3">
+      <rect x="0" y="0" width="76" height="26" rx="4" fill="#005555" stroke="#ccc" transform="translate(0.5 0.5)"/>
+      <text font-size="9" transform="translate(14.741 38.1475)">posterize(4)</text>
+    </g>
+    <g transform="translate(431 54.0547)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:3,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d7aab6e413bd83d5">
+      <rect x="0" y="0" width="76" height="26" rx="4" fill="#616b57" stroke="#ccc" transform="translate(0.5 0.5)"/>
+      <text font-size="9" transform="translate(18.4895 38.1475)">sepia(0.8)</text>
+    </g>
+    <g transform="translate(516 54.0547)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:3,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="5e6efd882ab634e9">
+      <rect x="0" y="0" width="76" height="26" rx="4" fill="#012f28" stroke="#ccc" transform="translate(0.5 0.5)"/>
+      <text font-size="9" transform="translate(14.2422 38.1475)">gamma(2.2)</text>
+    </g>
+    <g transform="translate(601 54.0547)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:3,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d269562bf532dd64">
+      <rect x="0" y="0" width="76" height="26" rx="4" fill="white" stroke="#ccc" transform="translate(0.5 0.5)"/>
+      <text font-size="9" transform="translate(17.9885 38.1475)">readable()</text>
+    </g>
+  </g>
+</svg>

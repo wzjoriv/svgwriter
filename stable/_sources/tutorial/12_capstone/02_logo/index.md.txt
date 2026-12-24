@@ -21,7 +21,7 @@ arch.
 ```python
 SIZE = 100.0
 PADDING = 4.0
-VARIANTS = ("light", "dark", "mono")
+VARIANTS = {"light": {}, "dark": {"color_scheme": "dark"}, "mono": {"theme": "mono"}}
 CORNER = 0.22
 STROKE = 0.12
 DOT = 0.07
@@ -30,13 +30,16 @@ STANDING = ((-0.22, 0.18), (0.0, -0.24), (0.22, 0.18))
 STRIDE = ((-0.24, 0.20), (0.05, -0.24), (0.22, 0.14))
 
 
-def logo(theme: svg.Theme | str = "light", *, stride: bool = False) -> svg.Document:
+def logo(theme: svg.Theme | str = "default", *, color_scheme: str | None = None,
+         stride: bool = False) -> svg.Document:
     """The logo as a document, colored by a theme.
 
     Parameters
     ----------
     theme : Theme or str
-        A theme or the name of a registered one (``"light"``, ``"dark"``, ``"mono"``, ...).
+        A theme or the name of a registered one (``"default"``, ``"paper"``, ``"mono"``, ...).
+    color_scheme : {"light", "dark"}, optional
+        The side of the theme to color the logo with. Defaults to None, the theme as it is.
     stride : bool, optional
         Draw the occasional alternative mark, leaning forward mid-stride. Defaults to False.
 
@@ -45,7 +48,8 @@ def logo(theme: svg.Theme | str = "light", *, stride: bool = False) -> svg.Docum
     Document
         A ``SIZE x SIZE`` drawing centered on the origin.
     """
-    palette = svg.Theme.of(theme).palette
+    chosen = svg.Theme.of(theme)
+    palette = (chosen if color_scheme is None else chosen.side(color_scheme)).palette
     doc = svg.Document(root=svg.Svg(view_box=(-SIZE / 2, -SIZE / 2, SIZE, SIZE)))
     ground = svg.rect(width=SIZE, height=SIZE, rx=SIZE * CORNER)
     ground.center = (0, 0)
@@ -78,7 +82,7 @@ logo()
 The dark variant.
 
 ```python
-logo("dark")
+logo(color_scheme="dark")
 ```
 
 ```{image} outputs/07-1.svg
@@ -114,7 +118,7 @@ logo(stride=True)
 Any theme works, including a variant made on the spot.
 
 ```python
-logo(svg.themes.get("light").replace(palette={"primary": "#7c3aed", "accent": "#f472b6"}))
+logo(svg.themes.get("default").replace(palette={"primary": "#7c3aed", "accent": "#f472b6"}))
 ```
 
 ```{image} outputs/13-1.svg
@@ -129,13 +133,13 @@ kit](../03_project_brand_kit/index.md) puts the whole course together in a brand
 
 ```python
 if __name__ == "__main__":
-    for variant in VARIANTS:
-        logo(variant).save(f"02_logo-{variant}.svg")
+    for variant, options in VARIANTS.items():
+        logo(**options).save(f"02_logo-{variant}.svg")
     logo(stride=True).save("02_logo-stride.svg")
     light = logo()
     for size in (16, 32, 48, 64, 128, 256, 512, 1024):
         light.save(f"02_logo-{size}.png", pixels=(size, size), padding=PADDING)
     light.save("02_favicon.ico", padding=PADDING, sizes=(16, 32, 48))
     light.save("02_logo.icns", padding=PADDING)
-    light.save("02_apple-touch-icon.png", padding=PADDING, pixels=(180, 180), background=svg.themes.get("light").palette.primary)
+    light.save("02_apple-touch-icon.png", padding=PADDING, pixels=(180, 180), background=svg.themes.get("default").palette.primary)
 ```

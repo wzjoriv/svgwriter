@@ -1,10 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="60" viewBox="0 0 200 60" version="1.1" font-family="sans-serif">
-  <style id="sac397a_svgwriter-theme" type="text/css">.sac397a_role-background { fill:#ffffff;stroke:none }
-/* theme scopes */
-.sac397a_theme-dark.sac397a_theme-dark.sac397a_role-background { fill:#111827;stroke:none }
-.sac397a_theme-dark.sac397a_theme-dark.sac397a_role-scope { fill:#e5e7eb;color:#e5e7eb }</style>
-  <g svgwriter:theme="dark" class="sac397a_role-scope sac397a_theme-dark" fill="#e5e7eb" color="#e5e7eb">
-    <rect x="0" y="0" width="200" height="60" class="sac397a_role-background sac397a_theme-dark" fill="#111827" stroke="none"/>
-    <text x="10" y="36">Night</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="2.32" height="2.32" viewBox="-1.16 -1.16 2.32 2.32" version="1.1">
+  <style id="s878bc5_svgwriter-theme" type="text/css">.s878bc5_role-ink { stroke:#1f2933 }</style>
+  <g>
+    <line x1="0" y1="0" x2="1" y2="1" class="s878bc5_role-ink" stroke="#1f2933"/>
+    <circle cx="0" cy="0" r="1"/>
+    <rect x="0" y="0" width="1" height="1"/>
   </g>
 </svg>

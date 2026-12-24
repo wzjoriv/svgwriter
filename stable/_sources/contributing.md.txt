@@ -22,6 +22,7 @@ $ python scripts/dev.py --help
 | `dev.py check` | Lint (ruff), the tests, the docs build with warnings as errors and the project's own checks; exits 1 when a check finds problems, 2 on a usage or config error. `--no-docs` skips the docs. |
 | `dev.py test [tier] [-- pytest args]` | Runs a test tier, memory-capped and logged to `build/test-logs`. |
 | `dev.py svgwriter signatures check` | Fails when a generated element `__init__` is out of date; `write` regenerates them. |
+| `dev.py svgwriter order check` | Lists modules whose private helpers come before their public names; `write` reorders them, keeping what import time needs above. |
 | `dev.py svgwriter typing sources` | Pyright (basic) on the `.py` files: no errors beyond `scripts/svgwriter_tools/pyright_baseline.json`. `--update` rewrites the baseline. |
 | `dev.py svgwriter typing stubs` | Pyright on the generated `.pyi` files: no errors allowed. |
 | `dev.py svgwriter typing tests` | Pyright on the test files: no errors beyond `scripts/svgwriter_tools/pyright_baseline_tests.json`. `--update` rewrites the baseline. |
@@ -39,6 +40,29 @@ $ python scripts/dev.py --help
 Pass more pytest arguments after `--`, for example `dev.py test fast -- tests/model -k transform`.
 `--dry-run` prints the commands without running them.
 
+Tests that run an external program for real carry a marker and skip, with the install command, where the
+program is missing: `@pytest.mark.ffmpeg` for video encoding and `@pytest.mark.tool("dot")` (any of
+`dot`, `d2`, `mmdc`, `plantuml`, `inkscape`, `latex`, `dvisvgm`) for the diagram tools, TeX and Inkscape.
+Select them with `-m ffmpeg` or `-m tool`. Tests of the calling contract use stand-in programs instead
+and run everywhere.
+
+#### Continuous integration
+
+`.github/workflows/ci.yml` runs these jobs:
+
+| Job | Runs | When |
+|---|---|---|
+| `quick` | Lint, stubs, type checks, notebook checks and the suite on one Python (pull requests skip `slow`) | Every pull request and push |
+| `core` | An install without extras, and the `pure` tests with skia and uharfbuzz blocked, as in Pyodide | Every pull request and push |
+| `full` | The suite on every supported Python on Linux, the oldest and newest on Windows and macOS | Pushes to main (unless the merged pull request already passed it), by hand, and the `full-tests` label |
+| `coverage` | The suite with a coverage report | Pushes to main and by hand |
+| `ffmpeg` | The `ffmpeg` tests, with ffmpeg installed | Weekly, by hand, and the `ffmpeg-tests` label |
+| `tools` | The `tool` tests, with Graphviz, D2, the Mermaid CLI, PlantUML, Inkscape (under a virtual display) and TeX installed | Weekly, by hand, and the `tools-tests` label |
+
+The `test` extra includes every optional library, `fonts` (brotli) and `video` (PyAV) among them, so their
+tests run in every job. A label runs its job on a pull request without the rest of the matrix; add it when
+a change touches what that job covers (the diagram importers, the Inkscape extensions, TeX math).
+
 ### Generated content
 
 | Command | What it does |
@@ -47,7 +71,7 @@ Pass more pytest arguments after `--`, for example `dev.py test fast -- tests/mo
 | `dev.py svgwriter demo-notebooks build` / `check` | The same for the demos: `demos/<name>/<name>.ipynb`. |
 | `dev.py svgwriter demo-outputs` | The demos' committed outputs (SVG, PDF, PNG, PPTX). |
 | `dev.py svgwriter gallery` | Renders each tutorial step's picture and each demo's tile as a PNG (animations as GIF). |
-| `dev.py svgwriter snippets` | Pictures of what the docs' code snippets draw. |
+| `dev.py svgwriter snippets` | What the docs' code snippets show: their pictures and printed text. |
 | `dev.py svgwriter inkscape-install` | Copies `plugins/inkscape` into Inkscape's user extensions folder (`%APPDATA%/inkscape/extensions/svgwriter` on Windows, `~/.config/inkscape/extensions/svgwriter` on Linux); `--dry-run` lists the files, `--target DIR` picks another folder. |
 | `dev.py logo` | Renders the logo assets from the source function configured in `[tool.devkit.logo]`. |
 
@@ -78,7 +102,16 @@ Pass more pytest arguments after `--`, for example `dev.py test fast -- tests/mo
 - Code lives in the `svgwriter` package; modules whose names start with `_` are private and imported only
   inside their own package. Public names are re-exported with an explicit `__all__`.
 - NumPy-style docstrings with type hints, and runnable examples for public functions.
+- A guide's Python blocks run in order as cells of one notebook, and the docs show under each block what
+  the notebook would: printed text, the pictures `show()` draws, and the value of the last bare expression.
+  A block that draws ends with what it shows (`doc`, `doc.show()`, `svg.show(a, b)`); a fragment that draws
+  nothing worth showing adds `no-picture` after `python` on its opening fence. `tests/docs/test_snippets.py`
+  checks both.
 - Named constants live in `_constants.py` modules.
+- Each module puts its public names first and its private `_helpers` after them. A helper that a
+  public name needs while the module loads (a decorator, a default value, a base class, a table of
+  handlers) stays above it; when many public names need one, move it to a private module instead.
+  `dev.py svgwriter order check` lists modules out of order and `order write` reorders them.
 - The live page of `explore()`, `show()` and `svgwriter preview` is plain files, not Python strings: edit
   `svgwriter/tools/_live/assets/page.html`, `page.css` and `page.js`. Python only fills the `{name}`
   places of `page.html` (title, state, controls). The notebook gallery and drawing styles are

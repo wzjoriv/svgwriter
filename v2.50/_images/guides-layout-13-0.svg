@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="1064" height="416" viewBox="0 0 1064 416" version="1.1" font-family="sans-serif">
+  <style id="s30c7a1_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s30c7a1_role-surface { fill:#f4f6f8;stroke:none }</style>
+  <g>
+    <svg x="0" y="0" width="200" height="151.7207" viewBox="-8.5 -8.5 87.2656 66.2" version="1.1">
+      <g>
+        <path d="M0 8 A8 8 0 0 1 8 0 L62.2656 0 A8 8 0 0 1 70.2656 8 L70.2656 27.2 A8 8 0 0 1 62.2656 35.2 L21.28 35.2 L16 49.2 L10.72 35.2 L8 35.2 A8 8 0 0 1 0 27.2 Z" class="s30c7a1_role-surface" style="stroke:#44403c" fill="#f4f6f8" stroke="#44403c"/>
+        <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Speech&quot;}" svgwriter:hash="3c31c3fc4ed72a4e">
+          <text><tspan x="0" y="15.1469">Speech</tspan></text>
+        </g>
+      </g>
+    </svg>
+    <svg x="216" y="0" width="199.0888" height="200" viewBox="-8.5 -8.5 65.8984 66.2" version="1.1">
+      <g>
+        <path d="M0 0 L48.8984 0 L48.8984 35.2 L21.28 35.2 L16 49.2 L10.72 35.2 L0 35.2 Z" class="s30c7a1_role-surface" style="stroke:#44403c" fill="#f4f6f8" stroke="#44403c"/>
+        <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Rect&quot;}" svgwriter:hash="078473624c2542ff">
+          <text><tspan x="0" y="15.1469">Rect</tspan></text>
+        </g>
+      </g>
+    </svg>
+    <svg x="432" y="0" width="200" height="165.1936" viewBox="-8.5 -8.5 80.1484 66.2" version="1.1">
+      <g>
+        <path d="M0 14.08 A14.08 14.08 0 0 1 14.08 0 L49.0684 0 A14.08 14.08 0 0 1 63.1484 14.08 L63.1484 21.12 A14.08 14.08 0 0 1 49.0684 35.2 L24.64 35.2 L16 49.2 L14.08 35.2 L14.08 35.2 A14.08 14.08 0 0 1 0 21.12 Z" class="s30c7a1_role-surface" style="stroke:#44403c" fill="#f4f6f8" stroke="#44403c"/>
+        <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Round&quot;}" svgwriter:hash="7f5937c27021d715">
+          <text><tspan x="0" y="15.1469">Round</tspan></text>
+        </g>
+      </g>
+    </svg>
+    <svg x="648" y="0" width="200" height="152.8836" viewBox="-11.6485 -12.5096 98.008 74.9191" version="1.1">
+      <g>
+        <path d="M0 0 A8.9653 8.9653 0 0 1 14.9422 0 A8.9653 8.9653 0 0 1 29.8844 0 A8.9653 8.9653 0 0 1 44.8266 0 A8.9653 8.9653 0 0 1 59.7687 0 A8.9653 8.9653 0 0 1 74.7109 0 A7.04 7.04 0 0 1 74.7109 11.7333 A7.04 7.04 0 0 1 74.7109 23.4667 A7.04 7.04 0 0 1 74.7109 35.2 A8.9653 8.9653 0 0 1 59.7687 35.2 A8.9653 8.9653 0 0 1 44.8266 35.2 A8.9653 8.9653 0 0 1 29.8844 35.2 A8.9653 8.9653 0 0 1 14.9422 35.2 A8.9653 8.9653 0 0 1 0 35.2 A7.04 7.04 0 0 1 0 23.4667 A7.04 7.04 0 0 1 0 11.7333 A7.04 7.04 0 0 1 0 0 Z M23.3748 47.6095 A6.3 6.3 0 1 0 10.7748 47.6095 A6.3 6.3 0 1 0 23.3748 47.6095 Z M20.7374 48.4048 A4.2 4.2 0 1 0 12.3374 48.4048 A4.2 4.2 0 1 0 20.7374 48.4048 Z M18.52 49.2 A2.52 2.52 0 1 0 13.48 49.2 A2.52 2.52 0 1 0 18.52 49.2 Z" class="s30c7a1_role-surface" style="stroke:#44403c" fill="#f4f6f8" stroke="#44403c"/>
+        <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Thought&quot;}" svgwriter:hash="c6f35ed5582ddd49">
+          <text><tspan x="0" y="15.1469">Thought</tspan></text>
+        </g>
+      </g>
+    </svg>
+    <svg x="864" y="0" width="200" height="136.3347" viewBox="-28.6493 -20.7682 115.1111 78.4682" version="1.1">
+      <g>
+        <path d="M77.9618 17.6 L69.0004 22.4558 L74.2277 29.0301 L62.8964 31.4282 L63.5937 38.72 L51.6177 38.2954 L47.679 45.1946 L36.8815 42.0119 L28.9063 47.4682 L20.931 42.0119 L16 49.2 L6.1948 38.2954 L-5.7812 38.72 L-5.0839 31.4282 L-16.4152 29.0301 L-11.1879 22.4558 L-20.1493 17.6 L-11.1879 12.7442 L-16.4152 6.1699 L-5.0839 3.7718 L-5.7812 -3.52 L6.1948 -3.0954 L10.1335 -9.9946 L20.931 -6.8119 L28.9062 -12.2682 L36.8815 -6.8119 L47.679 -9.9946 L51.6177 -3.0954 L63.5937 -3.52 L62.8964 3.7718 L74.2277 6.1699 L69.0004 12.7442 Z" class="s30c7a1_role-surface" style="stroke:#44403c" fill="#f4f6f8" stroke="#44403c"/>
+        <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Shout&quot;}" svgwriter:hash="0ce8beb5e385d8fe">
+          <text><tspan x="0" y="15.1469">Shout</tspan></text>
+        </g>
+      </g>
+    </svg>
+    <svg x="0" y="216" width="200" height="170.6044" viewBox="-18.6273 -15.7902 86.1528 73.4902" version="1.1">
+      <g>
+        <path d="M24.0145 42.4882 L16 49.2 L12.0191 40.8262 A34.5764 24.8902 0 1 1 24.0145 42.4882 Z" class="s30c7a1_role-surface" style="stroke:#44403c" fill="#f4f6f8" stroke="#44403c"/>
+        <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Oval&quot;}" svgwriter:hash="cedd95008dfc28f6">
+          <text><tspan x="0" y="15.1469">Oval</tspan></text>
+        </g>
+      </g>
+    </svg>
+    <svg x="216" y="216" width="200" height="158.1929" viewBox="-8.5 -8.5 83.6953 66.2" version="1.1">
+      <g>
+        <path d="M0 8 A8 8 0 0 1 8 0 L58.6953 0 A8 8 0 0 1 66.6953 8 L66.6953 27.2 A8 8 0 0 1 58.6953 35.2 L17.408 35.2 L16 49.2 L14.592 35.2 L8 35.2 A8 8 0 0 1 0 27.2 Z" class="s30c7a1_role-surface" style="stroke:#44403c" fill="#f4f6f8" stroke="#44403c"/>
+        <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Pointer&quot;}" svgwriter:hash="9e3371c47df2196b">
+          <text><tspan x="0" y="15.1469">Pointer</tspan></text>
+        </g>
+      </g>
+    </svg>
+    <svg x="432" y="216" width="177.6341" height="200" viewBox="-8.5 -8.5 58.7969 66.2" version="1.1">
+      <g>
+        <path d="M0 8 A8 8 0 0 1 8 0 L33.7969 0 A8 8 0 0 1 41.7969 8 L41.7969 30.4394 A8 8 0 0 1 37.6128 37.4707 L16 49.2 L2.732 37.5905 A8 8 0 0 1 0 31.5699 Z" class="s30c7a1_role-surface" style="stroke:#44403c" fill="#f4f6f8" stroke="#44403c"/>
+        <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Tag&quot;}" svgwriter:hash="43d3c1c43da32ffc">
+          <text><tspan x="0" y="15.1469">Tag</tspan></text>
+        </g>
+      </g>
+    </svg>
+    <svg x="648" y="216" width="200" height="181.1756" viewBox="-9.25 -9.25 73.9062 66.95" version="1.1">
+      <g>
+        <path d="M0 0 Q9.2344 -1.5 18.4688 0 Q27.7031 1.5 36.9375 0 Q46.1719 -1.5 55.4062 0 Q56.9062 8.8 55.4062 17.6 Q53.9062 26.4 55.4062 35.2 Q46.8747 36.7 38.3431 35.2 Q29.8116 33.7 21.28 35.2 L16 49.2 L10.72 35.2 Q8.04 36.7 5.36 35.2 Q2.68 33.7 0 35.2 Q-1.5 26.4 0 17.6 Q1.5 8.8 0 0 Z" class="s30c7a1_role-surface" style="stroke:#44403c" fill="#f4f6f8" stroke="#44403c"/>
+        <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Wavy&quot;}" svgwriter:hash="f3e5c77c0dc22e07">
+          <text><tspan x="0" y="15.1469">Wavy</tspan></text>
+        </g>
+      </g>
+    </svg>
+  </g>
+</svg>

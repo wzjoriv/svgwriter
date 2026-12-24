@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="417.6" height="239.6" viewBox="-28.8 -28.8 417.6 239.6" version="1.1">
+  <style id="s8d6b84_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s8d6b84_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s8d6b84_role-ui-success { fill:#15803d;stroke:none;color:#15803d }
+.s8d6b84_role-ui-success-soft { fill:#e3f0e8;stroke:none;color:#15803d }
+.s8d6b84_role-ui-success-ink { fill:#1a5939;stroke:none;color:#1a5939;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
+  <defs>
+    <symbol id="s8d6b84_icon-ui-check" viewBox="0 0 24 24">
+      <path d="M4.5 12.5 L9.5 17.5 L19.5 6.5"/>
+    </symbol>
+  </defs>
+  <g>
+    <rect x="0" y="0" width="360" height="64.4" rx="8" class="s8d6b84_role-ui-success" fill="#15803d" stroke="none" color="#15803d"/>
+    <path d="M4 0 H352 A8 8 0 0 1 360 8 V56.4 A8 8 0 0 1 352 64.4 H4 Z" class="s8d6b84_role-ui-success-soft" fill="#e3f0e8" stroke="none" color="#15803d"/>
+    <g class="s8d6b84_role-ui-success-ink" fill="#1a5939" stroke="none" color="#1a5939" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(16.6 13.3)">
+        <use width="18.2" height="18.2" xlink:href="#s8d6b84_icon-ui-check"/>
+      </g>
+    </g>
+    <text x="44.6" y="27.3" style="font-size:14px;font-weight:bold" class="s8d6b84_role-ui-success-ink" fill="#1a5939" stroke="none" color="#1a5939" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold">Saved</text>
+    <g>
+      <text x="44.6" y="46.9" style="font-size:14px" class="s8d6b84_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Your changes were saved.</text>
+    </g>
+  </g>
+</svg>

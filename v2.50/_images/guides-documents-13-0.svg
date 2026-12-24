@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" version="1.1">
+  <style type="text/css">.s943a27_filtered-1{filter:url(#s943a27_filter1)}</style>
+  <style id="s943a27_svgwriter-theme" type="text/css">.s943a27_role-background { fill:#282a36;stroke:none }
+.s943a27_role-title { fill:#bd93f9;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }</style>
+  <defs>
+    <filter id="s943a27_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s943a27_feGaussianBlur1" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur1-out"/>
+      <feFlood id="s943a27_feFlood1" flood-color="#bd93f9" flood-opacity="0.35" result="feFlood1-out"/>
+      <feComposite id="s943a27_feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="300" height="120" rx="12" data-svgwriter-background="true" class="s943a27_role-background" fill="#282a36" stroke="none"/>
+  <text style="font-size:20px" class="s943a27_role-title s943a27_filtered-1" transform="translate(83.999 65.4395)" fill="#bd93f9" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="20px" font-weight="700">Night mode</text>
+</svg>

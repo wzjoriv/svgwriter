@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="200" viewBox="0 0 420 200" version="1.1">
+  <rect x="0" y="0" width="420" height="200" fill="white"/>
+  <text x="16" y="36" style="font-variation-settings:&quot;wght&quot; 300" font-family="Bahnschrift" font-size="28" font-variation-settings="&quot;wght&quot; 300">River 300</text>
+  <text x="16" y="72" style="font-variation-settings:&quot;wght&quot; 400" font-family="Bahnschrift" font-size="28" font-variation-settings="&quot;wght&quot; 400">River 400</text>
+  <text x="16" y="108" style="font-variation-settings:&quot;wght&quot; 500" font-family="Bahnschrift" font-size="28" font-variation-settings="&quot;wght&quot; 500">River 500</text>
+  <text x="16" y="144" style="font-variation-settings:&quot;wght&quot; 600" font-family="Bahnschrift" font-size="28" font-variation-settings="&quot;wght&quot; 600">River 600</text>
+  <text x="16" y="180" style="font-variation-settings:&quot;wght&quot; 700" font-family="Bahnschrift" font-size="28" font-variation-settings="&quot;wght&quot; 700">River 700</text>
+</svg>

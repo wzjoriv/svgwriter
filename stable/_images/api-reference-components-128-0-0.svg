@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="254.2324" height="52.4" viewBox="6.7861 -8 254.2324 52.4" version="1.1">
+  <style id="sd4a80f_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sd4a80f_role-ui-muted { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.sd4a80f_role-ui-primary-soft { fill:#e2efee;stroke:none;color:#0f766e }
+.sd4a80f_role-ui-primary-ink { fill:#145f5c;stroke:none;color:#145f5c;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
+  <g>
+    <rect x="93.9121" y="0" width="88.3682" height="36.4" rx="7" class="sd4a80f_role-ui-primary-soft" fill="#e2efee" stroke="none" color="#0f766e"/>
+    <g>
+      <text x="46.9561" y="23.1" style="font-size:14px;text-anchor:middle" class="sd4a80f_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle">Overview</text>
+      <text x="138.0962" y="23.1" style="font-size:14px;text-anchor:middle;font-weight:bold" class="sd4a80f_role-ui-primary-ink" fill="#145f5c" stroke="none" color="#145f5c" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle" font-weight="bold">Activity</text>
+      <text x="224.9912" y="23.1" style="font-size:14px;text-anchor:middle" class="sd4a80f_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle">Settings</text>
+    </g>
+  </g>
+</svg>

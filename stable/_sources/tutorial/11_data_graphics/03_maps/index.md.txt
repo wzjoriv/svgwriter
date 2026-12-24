@@ -64,7 +64,7 @@ for town in places:
     name = world.text(town.label, font_size=12, fill="#1f2937", font_family=FONT)
     name.center_left = town.center_right + (4, 0)
 world.fit_to_content(padding=30)
-box = world.root.view_box
+box = world.view_box
 world.rect(box.min_x, box.min_y, box.width, box.height, fill="#e0f2fe").to_back()
 world
 ```
@@ -93,6 +93,29 @@ print(svg.geo.features(town_map, scale=60)["features"][0]["geometry"])
 ```text
 ['Northport', 'Mill End', 'Saltby']
 {'type': 'Point', 'coordinates': [2.0, 3.5]}
+```
+
+`draw` keeps the coordinates as they are. `svg.geo.Map` projects longitude and latitude onto the page
+instead, so distances come out true, and stacks land, water and places in layers styled by the theme.
+`add_layer(..., role=)` picks the look of data that has no map tags (the first layer also sets the region
+shown), `marker` puts a named dot on a place, and the scale bar measures the real distance. The Maps guide
+draws real towns from OpenStreetMap the same way.
+
+```python
+atlas = svg.geo.Map(width=420, padding=24)
+atlas.add_layer(island, role="map.park")
+atlas.add_layer(river, role="map.waterway")
+for town in towns["features"]:
+    atlas.marker(town["geometry"]["coordinates"], town["properties"]["name"])
+atlas.scale_bar()
+atlas.north_arrow()
+atlas
+```
+
+```{image} outputs/11-1.svg
+:alt: Figure 3 of Maps
+:width: 436px
+:align: center
 ```
 
 Next: [12.1 Project files](../../12_capstone/01_project_files/index.md) starts a whole design project

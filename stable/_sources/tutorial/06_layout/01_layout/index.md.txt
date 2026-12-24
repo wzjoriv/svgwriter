@@ -61,7 +61,7 @@ display = svg.HStack(svg.Spacer(), svg.text("1,234.5", font_size=32).as_role("ti
                      padding=(10, 14), fill="surface", corner_radius=10)
 card = svg.VStack(display, keypad, gap=12, padding=16, align="stretch",
                   fill="background", corner_radius=20)
-doc = svg.Document(theme="dark")
+doc = svg.Document(color_scheme="dark")
 doc += card
 doc.save("01_calculator.svg")
 states = [doc.clone()]
@@ -159,11 +159,11 @@ def tag(name: str, dollars: int, cents: int, unit: str, ribbon: str, paper: str,
                     padding=(3, 8), fill=color, corner_radius=3)
     card = svg.Overlay(body, label, padding=(12, 18, 14, 18), width=176, fill=paper, stroke=INK, stroke_width=2,
                    corner_radius=8, shadow="raised")
-    card.pin(label, "top-left", offset=(8, 8))
+    card.pin(label, "top_left", offset=(8, 8))
     return card
 
 
-shelf = svg.Document(theme="light")
+shelf = svg.Document(theme="default")
 shelf += svg.HStack(
     tag("Honeycrisp apples", 2, 49, "$0.16 / oz", "LOCAL", "#dcfce7", "#15803d", 1),
     tag("Sourdough loaf", 5, 99, "$0.25 / oz", "FRESH", "#e0f2fe", "#1d4ed8", 2),
@@ -174,7 +174,7 @@ shelf.save("01_shelf_tags.svg")
 shelf
 ```
 
-```{image} outputs/15-1.png
+```{image} outputs/15-1.svg
 :alt: Figure 7 of Layout
 :width: 480px
 :align: center
@@ -188,7 +188,7 @@ at most two lines.
 badge = svg.Overlay(svg.text("M", font_size=11).as_role("text"), padding=(2, 6),
                 fill="accent", corner_radius=8)
 display.add(badge)
-display.pin(badge, ("center", "top-right"), offset=(-8, 0))
+display.pin(badge, ("center", "top_right"), offset=(-8, 0))
 note = svg.TextBlock("Memory holds 3.14159265358979; press M again to recall it, or C twice to clear "
                      "both the display and the memory. Long-press any key to see what it does, and swipe the display "
                      "left to delete the last digit.", font_size=12, max_lines=2).as_role("caption")
@@ -197,7 +197,7 @@ doc.save("01_calculator_note.svg")
 doc
 ```
 
-```{image} outputs/17-1.png
+```{image} outputs/17-1.svg
 :alt: Figure 8 of Layout
 :width: 352px
 :align: center
@@ -215,13 +215,13 @@ notes = svg.Cascade(
 )
 bubble = svg.Callout("Three things before noon, and the tags come first.", width=150, tail="left",
                      tail_offset=(-18, 10), stroke="#44403c", font_size=13)
-desk = svg.Document(theme="light")
+desk = svg.Document(theme="default")
 desk += svg.HStack(notes, bubble, gap=40, padding=24, align="center", fill="#f5f5f4")
 desk.save("01_callouts.svg")
 desk
 ```
 
-```{image} outputs/19-1.png
+```{image} outputs/19-1.svg
 :alt: Figure 9 of Layout
 :width: 438px
 :align: center
@@ -233,7 +233,7 @@ outline as a plain path. Next: [6.2 Components](../02_components/index.md) makes
 that survive saving.
 
 ```python
-kinds = svg.Document(theme="light")
+kinds = svg.Document(theme="default")
 kinds += svg.HStack(*(svg.Callout(name.title(), shape=name, stroke="#44403c", font_size=13, tail_offset=(18, 22))
                       for name in ("speech", "rect", "round", "thought", "shout")),
                     gap=28, padding=(20, 24, 40, 24), align="start", fill="#f5f5f4")

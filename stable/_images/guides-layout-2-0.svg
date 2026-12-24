@@ -1,45 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="124.2167" height="200" viewBox="-8 -8 117.6953 189.5" version="1.1" font-family="sans-serif">
-  <style id="s93d52a_svgwriter-theme" type="text/css">.s93d52a_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="165.7724" viewBox="-8.5 -8.5 88.0537 72.9844" version="1.1" font-family="sans-serif">
+  <style id="sd0b5d9_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sd0b5d9_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
   <g>
-    <g transform="translate(0.5 0.5)">
-      <rect x="0" y="0" width="28.8984" height="37.875" class="s93d52a_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-      <text font-size="16" transform="translate(10 24.4844)">7</text>
-    </g>
-    <g transform="translate(36.3984 0.5)">
-      <rect x="0" y="0" width="28.8984" height="37.875" class="s93d52a_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-      <text font-size="16" transform="translate(10 24.4844)">8</text>
-    </g>
-    <g transform="translate(72.2969 0.5)">
-      <rect x="0" y="0" width="28.8984" height="37.875" class="s93d52a_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-      <text font-size="16" transform="translate(10 24.4844)">9</text>
-    </g>
-    <g transform="translate(0.5 45.375)">
-      <rect x="0" y="0" width="28.8984" height="37.875" class="s93d52a_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-      <text font-size="16" transform="translate(10 24.4844)">4</text>
-    </g>
-    <g transform="translate(36.3984 45.375)">
-      <rect x="0" y="0" width="28.8984" height="37.875" class="s93d52a_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-      <text font-size="16" transform="translate(10 24.4844)">5</text>
-    </g>
-    <g transform="translate(72.2969 45.375)">
-      <rect x="0" y="0" width="28.8984" height="37.875" class="s93d52a_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-      <text font-size="16" transform="translate(10 24.4844)">6</text>
-    </g>
-    <g transform="translate(0.5 90.25)">
-      <rect x="0" y="0" width="28.8984" height="37.875" class="s93d52a_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-      <text font-size="16" transform="translate(10 24.4844)">1</text>
-    </g>
-    <g transform="translate(36.3984 90.25)">
-      <rect x="0" y="0" width="28.8984" height="37.875" class="s93d52a_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-      <text font-size="16" transform="translate(10 24.4844)">2</text>
-    </g>
-    <g transform="translate(72.2969 90.25)">
-      <rect x="0" y="0" width="28.8984" height="37.875" class="s93d52a_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-      <text font-size="16" transform="translate(10 24.4844)">3</text>
-    </g>
-    <g transform="translate(0.5 135.125)">
-      <rect x="0" y="0" width="100.6953" height="37.875" class="s93d52a_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-      <text font-size="16" transform="translate(45.8984 24.4844)">0</text>
-    </g>
+    <rect x="0" y="0" width="71.0537" height="55.9844" class="sd0b5d9_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+    <text font-size="12" transform="translate(8 18.8633)">Total</text>
+    <text font-size="22" transform="translate(8 43.3223)">1 280</text>
   </g>
 </svg>

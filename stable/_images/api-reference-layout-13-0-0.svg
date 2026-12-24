@@ -1,10 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="152" viewBox="-8 -8 50 38" version="1.1">
-  <g svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;columns&quot;:3,&quot;gap&quot;:2}" svgwriter:hash="7f85287f4f3eb8d8">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="167.7419" viewBox="-8 -8 31 26" version="1.1">
+  <g svgwriter:component="cascade" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;offset&quot;:{&quot;$tuple&quot;:[-5,0]},&quot;seed&quot;:1698988391}" svgwriter:hash="c9c69096647e44ba">
+    <rect x="0" y="0" width="10" height="10" transform="translate(5)"/>
     <rect x="0" y="0" width="10" height="10"/>
-    <rect x="0" y="0" width="10" height="10" transform="translate(12)"/>
-    <rect x="0" y="0" width="10" height="10" transform="translate(24)"/>
-    <rect x="0" y="0" width="10" height="10" transform="translate(0 12)"/>
-    <rect x="0" y="0" width="10" height="10" transform="translate(12 12)"/>
-    <rect x="0" y="0" width="10" height="10" transform="translate(24 12)"/>
   </g>
 </svg>

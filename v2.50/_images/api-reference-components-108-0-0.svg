@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="232" height="32" viewBox="-8 -8 232 32" version="1.1">
+  <style id="s8e2553_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s8e2553_role-ui-track { fill:#dddfe0;stroke:none;color:#dddfe0 }
+.s8e2553_role-ui-knob { fill:#ffffff;stroke:none }
+.s8e2553_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }</style>
+  <g>
+    <rect x="0" y="6" width="216" height="4" rx="2" class="s8e2553_role-ui-track" fill="#dddfe0" stroke="none" color="#dddfe0"/>
+    <rect x="0" y="6" width="58" height="4" rx="2" class="s8e2553_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+    <g>
+      <circle cx="58" cy="8" r="8" class="s8e2553_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+      <circle cx="58" cy="8" r="6" class="s8e2553_role-ui-knob" fill="#ffffff" stroke="none"/>
+    </g>
+  </g>
+</svg>

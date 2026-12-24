@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="54.12" height="124.12" viewBox="-10.56 -15.56 54.12 124.12" version="1.1">
-  <style id="s5c91cb_svgwriter-theme" type="text/css">.s5c91cb_role-ink { stroke:#1f2933 }</style>
-  <line x1="0" y1="0" x2="0" y2="100" class="s5c91cb_role-ink" stroke="#1f2933"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" version="1.1">
+  <defs>
+    <pattern id="sac8ff2_pattern1" width="10" height="10"/>
+  </defs>
 </svg>

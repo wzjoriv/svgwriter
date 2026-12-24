@@ -1,25 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-8 -8 96 96" version="1.1">
-  <style type="text/css">.sc5d4b6_filtered-1{filter:url(#sc5d4b6_filter1)}.sc5d4b6_filtered-2{filter:url(#sc5d4b6_filter1)}</style>
-  <style id="sc5d4b6_svgwriter-theme" type="text/css">.sc5d4b6_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="141.6058" viewBox="-8.5 -8.5 137 97" version="1.1">
+  <defs>
+    <radialGradient id="s34e6bf_radialGradient1" cx="0" cy="0" r="0.9">
+      <stop offset="0" stop-color="red"/>
+      <stop offset="1" stop-color="red" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="s34e6bf_radialGradient2" cx="1" cy="0" r="0.9">
+      <stop offset="0" stop-color="gold"/>
+      <stop offset="1" stop-color="gold" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="s34e6bf_radialGradient3" cx="1" cy="1" r="0.9">
+      <stop offset="0" stop-color="teal"/>
+      <stop offset="1" stop-color="teal" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="s34e6bf_radialGradient4" cx="0" cy="1" r="0.9">
+      <stop offset="0" stop-color="navy"/>
+      <stop offset="1" stop-color="navy" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
   <g>
-    <filter id="sc5d4b6_filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="sc5d4b6_feGaussianBlur1" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur1-out"/>
-      <feOffset id="sc5d4b6_feOffset1" in="feGaussianBlur1-out" dx="0" dy="1" result="feOffset1-out"/>
-      <feColorMatrix id="sc5d4b6_feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
-      <feFlood id="sc5d4b6_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sc5d4b6_role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="sc5d4b6_feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
-      <feGaussianBlur id="sc5d4b6_feGaussianBlur2" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur2-out"/>
-      <feOffset id="sc5d4b6_feOffset2" in="feGaussianBlur2-out" dx="0" dy="4" result="feOffset2-out"/>
-      <feFlood id="sc5d4b6_feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="sc5d4b6_role-filter-shadow" result="feFlood2-out"/>
-      <feComposite id="sc5d4b6_feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
-      <feMerge>
-        <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="feComposite2-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <rect x="0" y="0" width="80" height="80" fill="none"/>
-    <circle cx="40" cy="40" r="20" fill="steelblue" class="sc5d4b6_filtered-1"/>
-    <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="sc5d4b6_filtered-2">Aa</text>
+    <pattern id="s34e6bf_pattern1" x="0" y="0" width="1" height="1" patternContentUnits="objectBoundingBox">
+      <rect x="0" y="0" width="1" height="1" fill="#3a8e32"/>
+      <rect x="0" y="0" width="1" height="1" fill="url(#s34e6bf_radialGradient1) #ff0000"/>
+      <rect x="0" y="0" width="1" height="1" fill="url(#s34e6bf_radialGradient2) #ffd700"/>
+      <rect x="0" y="0" width="1" height="1" fill="url(#s34e6bf_radialGradient3) #008080"/>
+      <rect x="0" y="0" width="1" height="1" fill="url(#s34e6bf_radialGradient4) #000080"/>
+    </pattern>
+    <rect x="0" y="0" width="120" height="80" fill="url(#s34e6bf_pattern1) #3a8e32" stroke="#bbbbbb" stroke-width="1"/>
   </g>
 </svg>

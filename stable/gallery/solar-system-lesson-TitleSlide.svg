@@ -3,13 +3,172 @@
   <style id="svgwriter-theme" type="text/css">.role-background { fill:#05060f;stroke:none }
 .role-text { fill:#e6e9f5;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:20px;font-weight:400 }
 .role-title { fill:#ffd166;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:64px;font-weight:700 }
-.role-subtitle { fill:#8a91b4;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:26px;font-weight:400 }</style>
+.role-subtitle { fill:#8a91b4;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:26px;font-weight:400 }
+.role-orbit { fill:none;stroke:#2b3150;stroke-width:1.5px }
+.role-sun { fill:#ffd166 }
+.role-stardust { fill:#e6e9f5 }</style>
+  <defs>
+    <filter id="filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="feGaussianBlur1" in="SourceAlpha" stdDeviation="25.92" result="feGaussianBlur1-out"/>
+      <feFlood id="feFlood1" flood-color="#ffd166" flood-opacity="1" result="feFlood1-out"/>
+      <feComposite id="feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
   <rect x="0" y="0" width="1280" height="720" class="role-background"/>
-  <text x="80" y="340" style="font-size:36px" class="role-subtitle">Today we will learn</text>
-  <text x="100" y="410" style="font-size:32px;opacity:0" class="role-text">•  How far the planets are from the Sun<animate attributeName="opacity" from="0" to="1" begin="0.8s" dur="0.6s" fill="freeze"/></text>
-  <text x="100" y="474" style="font-size:32px;opacity:0" class="role-text">•  How big the Sun is next to another star<animate attributeName="opacity" from="0" to="1" begin="1.4s" dur="0.6s" fill="freeze"/></text>
-  <text x="100" y="538" style="font-size:32px;opacity:0" class="role-text">•  Why scale models help us compare<animate attributeName="opacity" from="0" to="1" begin="2s" dur="0.6s" fill="freeze"/></text>
-  <g transform="translate(80 160)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:10}" svgwriter:hash="1542985bace9beac">
+  <g class="role-stardust">
+    <circle cx="388.2222" cy="519.2762" r="0.6" opacity="0.37"/>
+    <circle cx="85.1393" cy="289.1455" r="0.6" opacity="0.56"/>
+    <circle cx="284.0681" cy="386.4096" r="0.6" opacity="0.27"/>
+    <circle cx="1058.3957" cy="188.4381" r="0.6" opacity="0.57"/>
+    <circle cx="1061.0177" cy="580.7897" r="0.6" opacity="0.51"/>
+    <circle cx="210.9674" cy="208.5413" r="0.6" opacity="0.54"/>
+    <circle cx="110.9994" cy="436.2134" r="0.9" opacity="0.45"/>
+    <circle cx="227.5714" cy="340.9833" r="0.6" opacity="0.19"/>
+    <circle cx="9.2305" cy="210.198" r="0.9" opacity="0.47"/>
+    <circle cx="1085.4964" cy="366.0281" r="0.9" opacity="0.34"/>
+    <circle cx="551.7351" cy="116.1508" r="0.9" opacity="0.29"/>
+    <circle cx="103.7766" cy="333.1222" r="0.6" opacity="0.6"/>
+    <circle cx="897.1248" cy="104.4452" r="1.3" opacity="0.45"/>
+    <circle cx="528.3772" cy="145.9228" r="0.6" opacity="0.43"/>
+    <circle cx="235.1407" cy="313.8655" r="0.9" opacity="0.41"/>
+    <circle cx="1157.5233" cy="72.7052" r="0.6" opacity="0.18"/>
+    <circle cx="355.1729" cy="419.1843" r="0.6" opacity="0.54"/>
+    <circle cx="423.7658" cy="127.8286" r="0.6" opacity="0.36"/>
+    <circle cx="457.0676" cy="59.4794" r="0.6" opacity="0.58"/>
+    <circle cx="940.6438" cy="691.1047" r="0.9" opacity="0.16"/>
+    <circle cx="411.7454" cy="110.0949" r="0.9" opacity="0.44"/>
+    <circle cx="375.5651" cy="137.8189" r="0.6" opacity="0.35"/>
+    <circle cx="320.0606" cy="431.143" r="0.6" opacity="0.22"/>
+    <circle cx="465.0558" cy="327.4454" r="0.6" opacity="0.31"/>
+    <circle cx="1276.3971" cy="411.4481" r="0.9" opacity="0.35"/>
+    <circle cx="542.6592" cy="149.7001" r="0.6" opacity="0.18"/>
+    <circle cx="943.5154" cy="428.7851" r="0.6" opacity="0.59"/>
+    <circle cx="699.1745" cy="419.5189" r="0.6" opacity="0.29"/>
+    <circle cx="156.5098" cy="381.0539" r="0.6" opacity="0.5"/>
+    <circle cx="834.0636" cy="144.1882" r="1.3" opacity="0.24"/>
+    <circle cx="525.5968" cy="26.5458" r="1.3" opacity="0.34"/>
+    <circle cx="828.7176" cy="308.0426" r="0.6" opacity="0.25"/>
+    <circle cx="40.5125" cy="183.1634" r="0.6" opacity="0.26"/>
+    <circle cx="988.564" cy="300.337" r="0.6" opacity="0.27"/>
+    <circle cx="65.6304" cy="668.1839" r="0.9" opacity="0.4"/>
+    <circle cx="1232.3267" cy="470.1366" r="1.3" opacity="0.54"/>
+    <circle cx="632.6887" cy="66.8942" r="0.6" opacity="0.24"/>
+    <circle cx="430.8347" cy="472.9745" r="0.6" opacity="0.51"/>
+    <circle cx="1042.9775" cy="380.1772" r="0.9" opacity="0.44"/>
+    <circle cx="433.3192" cy="282.3709" r="0.9" opacity="0.37"/>
+    <circle cx="1231.0705" cy="481.2134" r="0.9" opacity="0.17"/>
+    <circle cx="981.53" cy="193.9979" r="0.6" opacity="0.54"/>
+    <circle cx="880.4515" cy="334.4949" r="0.6" opacity="0.36"/>
+    <circle cx="1187.1756" cy="157.3499" r="1.3" opacity="0.15"/>
+    <circle cx="16.7812" cy="631.025" r="0.6" opacity="0.2"/>
+    <circle cx="1123.6837" cy="396.438" r="1.3" opacity="0.55"/>
+    <circle cx="207.2339" cy="437.9601" r="0.6" opacity="0.52"/>
+    <circle cx="1171.5006" cy="316.5425" r="1.3" opacity="0.19"/>
+    <circle cx="625.704" cy="622.5983" r="0.6" opacity="0.42"/>
+    <circle cx="52.9616" cy="57.3767" r="0.6" opacity="0.55"/>
+    <circle cx="380.0812" cy="249.7771" r="0.6" opacity="0.18"/>
+    <circle cx="487.8823" cy="566.919" r="1.3" opacity="0.29"/>
+    <circle cx="971.1509" cy="615.9418" r="0.6" opacity="0.33"/>
+    <circle cx="146.4974" cy="447.0924" r="0.6" opacity="0.55"/>
+    <circle cx="532.3428" cy="512.0888" r="1.3" opacity="0.35"/>
+    <circle cx="815.2793" cy="669.4198" r="0.6" opacity="0.37"/>
+    <circle cx="1021.8866" cy="120.5114" r="0.6" opacity="0.54"/>
+    <circle cx="904.6083" cy="235.1195" r="0.6" opacity="0.54"/>
+    <circle cx="693.5847" cy="650.9321" r="0.9" opacity="0.47"/>
+    <circle cx="829.5735" cy="87.0861" r="0.6" opacity="0.2"/>
+    <circle cx="673.6761" cy="374.9145" r="1.3" opacity="0.34"/>
+    <circle cx="456.6919" cy="552.0023" r="0.9" opacity="0.59"/>
+    <circle cx="866.2187" cy="438.8651" r="0.6" opacity="0.29"/>
+    <circle cx="1001.54" cy="409.2042" r="1.3" opacity="0.57"/>
+    <circle cx="784.6394" cy="318.2872" r="1.3" opacity="0.21"/>
+    <circle cx="1261.9468" cy="244.8317" r="0.9" opacity="0.35"/>
+    <circle cx="864.496" cy="447.9245" r="0.6" opacity="0.28"/>
+    <circle cx="252.7835" cy="571.6044" r="0.9" opacity="0.45"/>
+    <circle cx="98.6385" cy="464.8912" r="0.6" opacity="0.56"/>
+    <circle cx="837.4433" cy="235.2042" r="0.9" opacity="0.29"/>
+    <circle cx="772.8248" cy="377.2331" r="0.6" opacity="0.49"/>
+    <circle cx="1025.4137" cy="581.2201" r="0.6" opacity="0.58"/>
+    <circle cx="233.4739" cy="710.6669" r="0.6" opacity="0.45"/>
+    <circle cx="973.1224" cy="697.3008" r="0.6" opacity="0.2"/>
+    <circle cx="864.5075" cy="536.5452" r="1.3" opacity="0.43"/>
+    <circle cx="1091.5516" cy="495.1867" r="0.9" opacity="0.55"/>
+    <circle cx="1147.9996" cy="506.5844" r="0.6" opacity="0.29"/>
+    <circle cx="954.4616" cy="386.8032" r="0.6" opacity="0.39"/>
+    <circle cx="1150.7428" cy="288.1562" r="1.3" opacity="0.33"/>
+    <circle cx="363.2272" cy="296.3264" r="0.9" opacity="0.16"/>
+    <circle cx="1148.6472" cy="330.1453" r="0.6" opacity="0.4"/>
+    <circle cx="517.3711" cy="279.8253" r="0.9" opacity="0.16"/>
+    <circle cx="586.4902" cy="694.8438" r="0.6" opacity="0.43"/>
+    <circle cx="772.8686" cy="224.8105" r="0.9" opacity="0.19"/>
+    <circle cx="618.821" cy="460.756" r="0.9" opacity="0.36"/>
+    <circle cx="190.3706" cy="171.6116" r="0.6" opacity="0.28"/>
+    <circle cx="209.0491" cy="569.1185" r="0.6" opacity="0.46"/>
+    <circle cx="23.7149" cy="176.6777" r="0.9" opacity="0.49"/>
+    <circle cx="40.6387" cy="227.8932" r="0.6" opacity="0.2"/>
+    <circle cx="1124.7582" cy="463.2033" r="0.6" opacity="0.42"/>
+    <circle cx="936.0978" cy="471.7291" r="0.6" opacity="0.58"/>
+    <circle cx="716.7462" cy="499.5086" r="0.6" opacity="0.48"/>
+    <circle cx="643.263" cy="111.025" r="0.6" opacity="0.53"/>
+    <circle cx="649.7196" cy="270.6979" r="1.3" opacity="0.22"/>
+    <circle cx="658.991" cy="386.8941" r="0.9" opacity="0.29"/>
+    <circle cx="420.3803" cy="278.5" r="1.3" opacity="0.34"/>
+    <circle cx="356.6084" cy="486.8732" r="0.6" opacity="0.29"/>
+    <circle cx="109.8493" cy="83.4957" r="0.6" opacity="0.42"/>
+    <circle cx="296.9833" cy="398.5382" r="0.6" opacity="0.36"/>
+    <circle cx="1133.4013" cy="325.6622" r="0.6" opacity="0.48"/>
+    <circle cx="430.3746" cy="124.2535" r="1.3" opacity="0.39"/>
+    <circle cx="137.168" cy="445.8578" r="0.6" opacity="0.56"/>
+  </g>
+  <circle cx="1344.8" cy="360" r="302.4" class="role-orbit" style="opacity:0">
+    <animate attributeName="opacity" from="0" to="1" begin="0.3s" dur="0.6s" fill="freeze"/>
+  </circle>
+  <circle cx="0" cy="0" r="15.4" fill="#d9b38c" transform="translate(1100.2046 537.6694)" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="0.3s" dur="0.6s" fill="freeze"/>
+  </circle>
+  <circle cx="1344.8" cy="360" r="378" class="role-orbit" style="opacity:0">
+    <animate attributeName="opacity" from="0" to="1" begin="0.45s" dur="0.6s" fill="freeze"/>
+  </circle>
+  <circle cx="0" cy="0" r="12.6" fill="#e6d29b" transform="translate(985.2985 476.8016)" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="0.45s" dur="0.6s" fill="freeze"/>
+  </circle>
+  <circle cx="1344.8" cy="360" r="464.4" class="role-orbit" style="opacity:0">
+    <animate attributeName="opacity" from="0" to="1" begin="0.6s" dur="0.6s" fill="freeze"/>
+  </circle>
+  <circle cx="0" cy="0" r="9.8" fill="#9fd8e3" transform="translate(891.6144 258.7199)" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="0.6s" dur="0.6s" fill="freeze"/>
+  </circle>
+  <circle cx="1344.8" cy="360" r="561.6" class="role-orbit" style="opacity:0">
+    <animate attributeName="opacity" from="0" to="1" begin="0.75s" dur="0.6s" fill="freeze"/>
+  </circle>
+  <circle cx="0" cy="0" r="9.8" fill="#4f6fe0" transform="translate(861.4061 74.1243)" opacity="0">
+    <animate attributeName="opacity" from="0" to="1" begin="0.75s" dur="0.6s" fill="freeze"/>
+  </circle>
+  <circle cx="0" cy="0" r="216" class="role-sun" transform="translate(1344.8 360)" style="filter:url(#filter1)"/>
+  <g transform="translate(80 330.8965)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:34}" svgwriter:hash="9449ee48560d5ef1">
+    <text style="font-size:34px" class="role-subtitle" transform="translate(0 32.9375)">Today we will learn</text>
+    <g transform="translate(0 75.1387)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[0,0,0,6]},&quot;gap&quot;:26}" svgwriter:hash="154d3afb9c648b66">
+      <g transform="translate(6)" opacity="0" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:22,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="1d68df1cacb257d1">
+        <circle cx="0" cy="0" r="7" fill="#e8c27a" transform="translate(7 18.1494)"/>
+        <text style="font-size:30px" class="role-text" transform="translate(36 29.0625)">How far the planets are from the Sun</text>
+        <animate attributeName="opacity" from="0" to="1" begin="0.8s" dur="0.6s" fill="freeze"/>
+      </g>
+      <g transform="translate(6 62.2988)" opacity="0" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:22,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="0abf425227c285d3">
+        <circle cx="0" cy="0" r="7" fill="#4f9be8" transform="translate(7 18.1494)"/>
+        <text style="font-size:30px" class="role-text" transform="translate(36 29.0625)">How big the Sun is next to another star</text>
+        <animate attributeName="opacity" from="0" to="1" begin="1.4s" dur="0.6s" fill="freeze"/>
+      </g>
+      <g transform="translate(6 124.5977)" opacity="0" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:22,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="36a7e2dde9aa391a">
+        <circle cx="0" cy="0" r="7" fill="#d9673c" transform="translate(7 18.1494)"/>
+        <text style="font-size:30px" class="role-text" transform="translate(36 29.0625)">Why scale models help us compare</text>
+        <animate attributeName="opacity" from="0" to="1" begin="2s" dur="0.6s" fill="freeze"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(80 140)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:10}" svgwriter:hash="1542985bace9beac">
     <text class="role-title" transform="translate(0 62)">The Solar System</text>
     <text class="role-subtitle" transform="translate(0 112.625)">Science, lesson 4: distances and sizes</text>
     <animate attributeName="opacity" from="0" to="1" begin="0s" dur="0.8s" fill="freeze"/>

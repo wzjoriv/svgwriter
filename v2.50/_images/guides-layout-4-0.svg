@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="111.8644" viewBox="-8 -8 118 66" version="1.1" font-family="sans-serif">
+  <style id="s686faf_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s686faf_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
+  <g>
+    <g transform="translate(0.5 0.5)">
+      <rect x="0" y="0" width="36" height="23" class="s686faf_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="10" transform="translate(9.9385 13.0527)">Tab</text>
+    </g>
+    <g transform="translate(39.5 0.5)">
+      <rect x="0" y="0" width="23" height="23" class="s686faf_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="10" transform="translate(7.6108 13.0527)">Q</text>
+    </g>
+    <g transform="translate(65.5 0.5)">
+      <rect x="0" y="0" width="23" height="23" class="s686faf_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="10" transform="translate(6.7808 13.0527)">W</text>
+    </g>
+    <g transform="translate(0.5 26.5)">
+      <rect x="0" y="0" width="42.5" height="23" class="s686faf_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="10" transform="translate(9.5776 13.0527)">Caps</text>
+    </g>
+    <g transform="translate(46 26.5)">
+      <rect x="0" y="0" width="23" height="23" class="s686faf_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="10" transform="translate(8.165 13.0527)">A</text>
+    </g>
+    <g transform="translate(72 26.5)">
+      <rect x="0" y="0" width="29.5" height="23" class="s686faf_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="10" transform="translate(2.7993 13.0527)">Enter</text>
+    </g>
+  </g>
+</svg>

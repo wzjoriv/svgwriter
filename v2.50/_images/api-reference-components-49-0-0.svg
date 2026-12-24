@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="29.2537" viewBox="-6.626 -5.3367 183.51 26.8417" version="1.1">
+  <style id="s24a446_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s24a446_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s24a446_role-ui-muted { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
+  <g svgwriter:component="ui.breadcrumbs" svgwriter:params="{&quot;items&quot;:[&quot;Home&quot;,&quot;Docs&quot;,&quot;Guides&quot;],&quot;separator&quot;:&quot;chevron&quot;}" svgwriter:hash="def2382fd4b056a5">
+    <g>
+      <text x="0" y="13.3" style="font-size:14px" class="s24a446_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Home</text>
+      <text x="61.2238" y="13.3" style="font-size:14px" class="s24a446_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Docs</text>
+      <text x="115.4407" y="13.3" style="font-size:14px;font-weight:bold" class="s24a446_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold">Guides</text>
+    </g>
+    <g>
+      <path d="M49.0438 3.92 L53.5238 8.4 L49.0438 12.88" style="fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round" class="s24a446_role-ui-muted" fill="none" color="#575e66" stroke="currentColor" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M103.261 3.92 L107.741 8.4 L103.261 12.88" style="fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round" class="s24a446_role-ui-muted" fill="none" color="#575e66" stroke="currentColor" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

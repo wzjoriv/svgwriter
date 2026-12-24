@@ -1,0 +1,33 @@
+# Module 1: Basics
+
+After this module you can:
+
+- draw shapes and text on a canvas and save the picture
+- measure in millimeters, points and inches, and turn by any angle unit
+- turn, flip, scale and move shapes, also in 3D
+- line shapes up by their centers, edges and corners
+
+| # | Lesson | You will build |
+|--:|---|---|
+| 1.1 | [Your first drawing](01_first_drawing/index.md) | A little house under a sunny sky |
+| 1.2 | [Units](02_units/index.md) | A 10 cm ruler drawn in millimeters and a compass turned in fractions of a turn |
+| 1.3 | [Transforms](03_transforms/index.md) | A potted flower from one petal turned, one leaf mirrored and a pot moved, and cards tilted in 3D |
+| 1.4 | [Alignment and points](04_alignment/index.md) | A product card whose tab, price tag and icon snap into place |
+| 1.5 | [Project: name badge](05_project_name_badge/index.md) | A conference name badge |
+
+**Needs:** Nothing extra. Builds on nothing: start here.
+
+Next module: [2 Shapes and paths](../02_shapes_and_paths/index.md).
+
+Each lesson folder holds a script, a notebook of the same name and its sample files. Run a script from its folder, for example `python first_drawing.py`.
+
+```{toctree}
+:hidden:
+:maxdepth: 1
+
+01_first_drawing/index
+02_units/index
+03_transforms/index
+04_alignment/index
+05_project_name_badge/index
+```

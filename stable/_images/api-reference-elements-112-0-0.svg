@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="100" height="40" viewBox="0 0 100 40" version="1.1">
-  <style id="sb92a96_svgwriter-theme" type="text/css">.sb92a96_role-ink { stroke:#1f2933 }</style>
-  <rect id="sb92a96_rect1" x="0" y="0" width="20" height="20"/>
-  <rect id="sb92a96_rect2" x="80" y="0" width="20" height="20"/>
-  <path d="M20 8.5714 L80 0" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#sb92a96_rect1" inkscape:connection-end="#sb92a96_rect2" class="sb92a96_role-ink" stroke="#1f2933"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="50" height="10" viewBox="0 0 50 10" version="1.1">
+  <style id="sd97918_svgwriter-theme" type="text/css">.sd97918_role-ink { stroke:#1f2933 }</style>
+  <circle id="sd97918_circle1" cx="5" cy="5" r="5"/>
+  <circle id="sd97918_circle2" cx="45" cy="5" r="5"/>
+  <path d="M10 5 L40 5" fill="none" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#sd97918_circle1" inkscape:connection-end="#sd97918_circle2" class="sd97918_role-ink" stroke="#1f2933"/>
 </svg>

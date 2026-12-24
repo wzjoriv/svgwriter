@@ -1,15 +1,15 @@
-# Projects
+# Projects: a folder per design
 
 A project is a folder for one design: the code that draws it, its theme, its assets and the files it
 builds. `svgwriter new` starts one from a preset, `svgwriter build` writes every output, and
 `svgwriter preview` shows them on a live browser page that redraws as you move its controls or save a file.
 
 ```console
-svgwriter new my-poster --preset poster
-cd my-poster
-svgwriter preview      # live page: redraws on every control change and save (Ctrl+C stops)
-svgwriter build        # writes every output listed in svgwriter.toml into output/
-svgwriter presets      # the presets, one line each
+$ svgwriter new my-poster --preset poster
+$ cd my-poster
+$ svgwriter preview      # live page: redraws on every control change and save (Ctrl+C stops)
+$ svgwriter build        # writes every output listed in svgwriter.toml into output/
+$ svgwriter presets      # the presets, one line each
 ```
 
 `svgwriter new --help` lists every preset with a line on what it starts. Without `--preset`, `svgwriter new`
@@ -28,8 +28,8 @@ input that is not a terminal never prompts, so scripts stay non-interactive.
 :sync: cli
 
 ```console
-svgwriter new my-poster --preset poster --theme dracula --size a3
-svgwriter new my-deck --preset slides --notebook --size 1920,1080
+$ svgwriter new my-poster --preset poster --theme dracula --size a3
+$ svgwriter new my-deck --preset slides --notebook --size 1920,1080
 ```
 
 :::
@@ -116,7 +116,7 @@ current for a block, as a build does.
 name = "my-poster"          # output files are named after it; defaults to the folder name
 entry = "main:build"        # module:object; also "main.ipynb:build"
 size = "a4"                 # a size name (`svgwriter sizes`) or [width, height], e.g. ["50cm", "70cm"]
-theme = "theme.toml"        # a theme file in the project, or a built-in theme name such as "dark"
+theme = "theme.toml"        # a theme file in the project, or a built-in theme name such as "paper"
 fonts = "assets/fonts"      # folder whose .ttf/.otf/.ttc files are registered
 assets = "assets"           # folder that Project.asset() resolves against
 
@@ -136,7 +136,7 @@ pptx = { deck = true }      # every scene as one slide of a single deck
 |---|---|---|
 | `project.name` | folder name | The project name; outputs are `output/<name>.<ext>` |
 | `project.entry` | `"main:build"` | What draws the project (see below) |
-| `project.size` | none (fits the content) | A [named size](export.md#page-sizes) or `[width, height]`; `ProjectConfig(size=svg.sizes.a4)` takes a `PageSize` |
+| `project.size` | none (fits the content) | A [named size](export.md#page-sizes) or `[width, height]`; `svgwriter.tools.project.ProjectConfig(size=svg.sizes.a4)` takes a `PageSize` |
 | `project.theme` | first of `[themes]`, else none | A theme file or a registered theme name |
 | `project.fonts` | `"assets/fonts"` | Font folder |
 | `project.assets` | `"assets"` | The folder `Project.asset()` resolves against |
@@ -147,6 +147,7 @@ pptx = { deck = true }      # every scene as one slide of a single deck
 | `outputs.<format>.deck` | `false` | For formats with several pages (PowerPoint, PDF): write every scene of the project into one file, one page or slide each, instead of one file per scene |
 | `outputs.<format>.sizes` | none | For PNG, JPEG and WebP: one file per width, `<name>-<width>.png`, keeping the page's proportions (`png = { sizes = [16, 32, 180] }`) |
 | `outputs.<format>.expected_losses` | none | Losses that format is known to have, left out of its `ExportLossWarning` (see below) |
+| `outputs.pages.<pattern>` | none | Formats and options of some pages only (see [Outputs per page](#outputs-per-page)) |
 | `outputs.webmanifest` | none | Any [web app manifest](https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest) keys, over the defaults (see below) |
 
 A `[preview]` table configures `svgwriter preview`; see [Live preview](#live-preview). A `[tool.<name>]`
@@ -156,7 +157,7 @@ table holds settings of other tools and is ignored, as in `pyproject.toml`.
 
 `[themes]` names the looks a project offers. Each value is a theme file or a registered theme name, and a
 variant file can `extends = "theme.toml"` to hold only what differs (see
-[Theme files](themes.md#theme-files)). `project.theme` is the default look (the manifest's `project.theme`,
+[Theme files](custom-themes.md#theme-files)). `project.theme` is the default look (the manifest's `project.theme`,
 else the first entry) and `project.themes["dark"]` any other. `svg.widgets.ThemePicker()` offers them as a
 control, handing the page function the chosen `svg.Theme`:
 
@@ -222,7 +223,8 @@ The entry object decides what gets drawn:
 | A function taking a `Document` | One page: `output/<name>.<ext>` per format |
 | A list of such functions | One page each: one PDF or PowerPoint file, numbered files (`<name>-1.svg`) for other formats |
 | A dict of such functions | One page each, named by its key: `<name>-<key>.svg`; a page function may return a document of its own size |
-| A `Scene` class (or a list) | GIF frames rendered in Python (no ffmpeg), animated SVG and PowerPoint with `step` and per-frame animations baked into SMIL, `mp4`/`webm`/`mov` through ffmpeg |
+| A `svg.FontBuilder` in a dict | The font in each font format listed (`otf`, `ttf`, `woff`, `woff2`): `<name>-<key>.otf`; other formats write its cheatsheet as a page |
+| A `Scene` class (or a list) | GIF frames rendered in Python (no ffmpeg), animated SVG and PowerPoint with `step` and per-frame animations baked into SMIL, `mp4`/`webm`/`mov` through a video backend (the output option `encoder` picks one) |
 
 Still formats such as PDF and PNG show a page or scene once its animations (and a scene's clock) have
 ended; `png = { seconds = 0 }` shows the start instead. SVG, GIF and PowerPoint keep the animations.
@@ -233,7 +235,40 @@ Two outputs exist for sets of files. `sprite` writes every page as a `<symbol>` 
 `theme_color` and `background_color` from the theme's `primary` and `background`; keys in
 `[outputs] webmanifest = { ... }` replace any default.
 
-A logo kept as a function that writes every size and variant of its assets is a good first entry; see [Logos and icons](logos.md).
+### Outputs per page
+
+Pages of one project often go to different places: a sheet to the printer, small pictures to an app, a
+font to a web page. An `[outputs.pages.<pattern>]` table gives the pages whose names match `<pattern>` (their
+keys in the entry's dict, or their numbers from 1 in a list; `*` and `?` are wildcards) formats and options of
+their own. `formats` replaces `[outputs] formats` for those pages, and each format table is laid over the one
+in `[outputs]` key by key. Every matching table applies, in the order of the file; a page no table names is
+written in every format, as before.
+
+```toml
+[project]
+entry = "main:outputs"          # {"showcase": ..., "print": ..., "sticker-tiger": ..., "font": FontBuilder}
+
+[outputs]
+formats = ["svg", "png"]
+png = { scale = 2 }
+
+[outputs.pages."sticker-*"]
+formats = ["png"]
+png = { pixels = 512 }          # with scale = 2 left in place: pixels wins
+
+[outputs.pages.print]
+formats = ["pdf"]
+pdf = { icc = "coated-cmyk", standard = "pdf/x-4" }
+
+[outputs.pages.font]
+formats = ["otf", "woff2", "png"]   # the font, and its cheatsheet as a picture
+```
+
+A format that holds several pages (PDF, PowerPoint) writes the pages that take it into one `<name>.pdf`, so
+they must share their options; when a rule gives it to a single page, that page keeps its own name
+(`<name>-print.pdf`).
+
+A logo kept as a function that writes every size and variant of its assets is a good first entry; see [Logos and app icons](export.md#logos-and-app-icons).
 
 ## Presets
 
@@ -249,26 +284,42 @@ A logo kept as a function that writes every size and variant of its assets is a 
 | `diagram` ![](../_static/presets/diagram.png) | boxes and arrows placed on a grid from `assets/data/flow.toml` | svg, png, pdf |
 | `chart` ![](../_static/presets/chart.png) | a line chart from `assets/data/visits.csv` drawn with svgwriter shapes: grid, value labels, area, points and the latest value | svg, png, pdf |
 
-Every preset builds out of the box, with no other choice (`svgwriter new NAME --preset logo`). Presets are a registry, so a team can ship its own starter folder;
-`extends=` lays it over another preset, so the folder only holds what differs:
+Every preset builds out of the box, with no other choice (`svgwriter new NAME --preset logo`). Presets are a
+registry, so a team can ship its own starter folder, laid over a built-in one: see
+{doc}`extending/project-presets`.
+
+## Projects from Python
+
+Everything the commands do, `svg.Project` does from Python, so a test, a notebook or another tool can
+build a project:
 
 ```python
-import pathlib
+import svgwriter as svg
 
-folder = pathlib.Path("badge-preset")
-folder.mkdir(exist_ok=True)
-(folder / "svgwriter.toml").write_text('[project]\nname = "{{ project_name }}"\nsize = "icon"\n'
-                                       '[outputs]\nformats = ["svg", "png"]\n', encoding="utf-8")
-svg.registry.project_preset.register(svg.Project.Preset("badge", "A 512 x 512 app icon", folder, extends="blank"))
-print(svg.Project.presets.list())
-svg.registry.project_preset.unregister("badge")
+card = svg.Project.new("card", preset="blank")    # svgwriter new card --preset blank
+card = svg.Project.load("card")                    # the folder, or one inside it
+print(card.name, card.root.name, card.output.name, list(card.controls()))
+print([path.name for path in card.build(["svg"])])
 ```
 
-Packages ship presets through the `svgwriter.project_preset` entry-point group (see [Write an extension](extending/packages.md)).
+| Command | Python |
+| --- | --- |
+| `svgwriter new NAME --preset P --theme T --size S` | `svg.Project.new(NAME, preset=P, theme=T, size=S)`; `name=` names the project apart from its folder |
+| `svgwriter build`, `-f png`, `--path FOLDER` | `svg.Project.load(FOLDER).build()`, `build(["png"])`; `build(values={...})` sets control values |
+| `svgwriter preview --port 8001 --no-open` | `project.serve(8001, open_browser=False)`, which runs until Ctrl+C |
+| in a notebook | `project.preview()`, `project.draw(page)`, `project.explore(page)` (below) |
 
-In a preset folder, a `-tpl` suffix is dropped from file names (`main.py-tpl` becomes `main.py`, so the
-templates are not importable modules), a `dot-` prefix becomes a dot (`dot-gitignore`), and
-`{{ project_name }}` and `{{ preset }}` are replaced in text files.
+`project.controls()` gives the controls the entry's pages declare, `project.theme` and `project.themes`
+the loaded themes, and `project.output` the output folder. Every problem raises
+`svg.errors.ProjectError` with the fix in its message:
+
+| Problem | Message |
+| --- | --- |
+| no project here | `no svgwriter.toml (or [tool.svgwriter] in pyproject.toml) in ... or above; create a project with svgwriter new NAME` |
+| the folder of `new` is taken | `card already exists and is not empty; choose a new folder name` |
+| a misspelled preset | `unknown preset 'postr'; did you mean 'poster'? ... presets: blank, poster, ...` |
+| a missing asset | the asset's folder and what it holds |
+| an unknown key or a bad value in `svgwriter.toml` | the file and the key |
 
 ## Notebook projects
 

@@ -3,17 +3,17 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Performance and batches" href="batches.html"><link rel="prev" title="Export and import" href="export.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Working with Inkscape files" href="inkscape.html"><link rel="prev" title="PowerPoint, Word and Excel" href="office.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Clipboard - svgwriter</title>
+        <title>Copy and paste through the clipboard - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d2634137" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.49.0</span>
+  <span class="sidebar-versions-label">2.50.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -317,44 +317,62 @@
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
 <ul class="current">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../sections/drawing.html">Drawing</a><input aria-label="Toggle navigation of Drawing" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="geometry.html">Geometry and transforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documents.html">Build and edit documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="show.html">See your drawing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="geometry.html">Place, transform and measure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="paths.html">Paths, boolean operations and measurement</a></li>
-<li class="toctree-l2"><a class="reference internal" href="text.html">Text</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fonts.html">Making fonts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="colors-and-images.html">Colors and images</a></li>
-<li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="presets.html">Presets</a></li>
-<li class="toctree-l2"><a class="reference internal" href="icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="units.html">Units and angles</a></li>
-<li class="toctree-l2"><a class="reference internal" href="layout.html">Layout</a></li>
-<li class="toctree-l2"><a class="reference internal" href="components.html">Components</a></li>
-<li class="toctree-l2"><a class="reference internal" href="charts.html">Charts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="3d.html">3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="presets.html">Presets: patterns, gradients, markers and effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="icons.html">Icons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3d.html">3D scenes</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current has-children"><a class="reference internal" href="../sections/output.html">Documents &amp; output</a><input aria-label="Toggle navigation of Documents &amp; output" checked="" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
-<li class="toctree-l2"><a class="reference internal" href="documents.html">Documents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="themes.html">Themes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="projects.html">Projects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="rendering.html">Rendering</a></li>
-<li class="toctree-l2"><a class="reference internal" href="export.html">Export and import</a></li>
-<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Clipboard</a></li>
-<li class="toctree-l2"><a class="reference internal" href="batches.html">Performance and batches</a></li>
-<li class="toctree-l2"><a class="reference internal" href="print-and-color.html">Print and color</a></li>
-<li class="toctree-l2"><a class="reference internal" href="diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/text.html">Text and fonts</a><input aria-label="Toggle navigation of Text and fonts" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="text.html">Text</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fonts.html">Make a font</a></li>
 <li class="toctree-l2"><a class="reference internal" href="equations.html">Equations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="inkscape.html">Working with Inkscape files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="logos.html">Logos and icons</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/motion.html">Motion</a><input aria-label="Toggle navigation of Motion" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/color.html">Color and themes</a><input aria-label="Toggle navigation of Color and themes" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="colors.html">Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="images.html">Images and pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="themes.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom-themes.html">Make your own theme</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/layout.html">Layout and components</a><input aria-label="Toggle navigation of Layout and components" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="layout.html">Layout: stacks, grids and boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components.html">Reusable components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui.html">Interface components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mockups.html">Device and window mockups</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/motion.html">Motion and interaction</a><input aria-label="Toggle navigation of Motion and interaction" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="animation.html">Animation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="scenes-and-video.html">Scenes and video</a></li>
-<li class="toctree-l2"><a class="reference internal" href="widgets.html">Widgets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="widgets.html">Widgets: controls on a drawing</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="extending/index.html">Extending</a><input aria-label="Toggle navigation of Extending" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/data.html">Data graphics</a><input aria-label="Toggle navigation of Data graphics" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="charts.html">Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="maps.html">Maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagrams.html">Diagrams and graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-objects.html">Python objects in and out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="batches.html">Thousands of elements: batches</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../sections/output.html">Output and formats</a><input aria-label="Toggle navigation of Output and formats" checked="" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rendering.html">Render to pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="print-and-color.html">Print at real size and in press colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="office.html">PowerPoint, Word and Excel</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Copy and paste through the clipboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects.html">Projects: a folder per design</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="extending/index.html">Extending</a><input aria-label="Toggle navigation of Extending" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="extending/drawing.html">Shapes, presets, fonts and themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="extending/motion.html">Animations, events and interpolators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="extending/formats.html">Formats, converters and renderers</a></li>
@@ -368,8 +386,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../development/key-ideas.html">Key ideas</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../development/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../development/registries.html">Registries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/formats-and-clipboard.html">Formats, detection and the clipboard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../development/cli.html">Command line</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../reference/document.html">Document</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/elements.html">Elements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/geometry.html">Geometry</a></li>
@@ -394,6 +413,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/widgets.html">Widgets</a></li>
@@ -410,6 +430,28 @@
 </ul>
 
 </div></div>
+<script>
+  (() => {
+    const scroller = document.currentScript.previousElementSibling;
+    const place = (top) => scroller.scrollTo({ top, behavior: "instant" });
+    const current = scroller.querySelector(".current-page > a");
+    const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
+      place(inside(current) - saved.offset);
+    } else if (saved) {
+      place(saved.top);
+    }
+    if (current) {
+      const box = current.getBoundingClientRect();
+      const view = scroller.getBoundingClientRect();
+      if (box.top < view.top || box.bottom > view.bottom) {
+        place(inside(current) - (view.height - box.height) / 2);
+      }
+    }
+  })();
+</script>
       </div>
       
     </div>
@@ -447,22 +489,28 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="clipboard">
-<h1>Clipboard<a class="headerlink" href="#clipboard" title="Link to this heading">¶</a></h1>
+          <section id="copy-and-paste-through-the-clipboard">
+<h1>Copy and paste through the clipboard<a class="headerlink" href="#copy-and-paste-through-the-clipboard" title="Link to this heading">¶</a></h1>
 <p><code class="docutils literal notranslate"><span class="pre">svg.clipboard.copy(drawing)</span></code> puts a drawing on the system clipboard so you can paste it straight into
 PowerPoint, Word, Inkscape, a browser or a chat; <code class="docutils literal notranslate"><span class="pre">svg.clipboard.paste()</span></code> reads back whatever another
 application copied.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">box</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
 
-<span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
-<span class="c1"># ['image/svg+xml', 'application/x-office-drawing', 'image/png', 'text/html', 'text/plain']</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">))</span>   <span class="c1"># the formats written, richest first</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['image/svg+xml', 'application/x-office-drawing', 'image/png', 'text/html', 'text/plain']
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-clipboard-0-0.svg" />
+</figure>
 <section id="copying">
 <h2>Copying<a class="headerlink" href="#copying" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">copy</span></code> takes a document, an element (an image included), a list of elements (copied as one group), anything
@@ -504,9 +552,9 @@ a <code class="docutils literal notranslate"><span class="pre">str</span></code>
 </tbody>
 </table>
 </div>
-<p>Some applications paste their own shapes only from their own data. Those formats are opt-in: <code class="docutils literal notranslate"><span class="pre">copy</span></code>
-writes them only when you name them, since they travel in the same system slot as plain text (or as
-SVG) and copying them by default would replace it:</p>
+<p>Some applications paste their own shapes only from their own data. <code class="docutils literal notranslate"><span class="pre">copy</span></code> writes those formats only when
+you name them, since they travel in the same system slot as plain text (or as SVG) and copying them by
+default would replace it:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -532,6 +580,10 @@ SVG) and copying them by default would replace it:</p>
 <td><p>the EMF export, as a Windows metafile (<code class="docutils literal notranslate"><span class="pre">CF_ENHMETAFILE</span></code>; <code class="docutils literal notranslate"><span class="pre">image/x-emf</span></code> on Linux)</p></td>
 <td><p>a vector picture in Windows programs that take metafiles (LibreOffice, older Office, Inkscape)</p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">image/jpeg</span></code>, <code class="docutils literal notranslate"><span class="pre">image/tiff</span></code>, <code class="docutils literal notranslate"><span class="pre">image/gif</span></code>, <code class="docutils literal notranslate"><span class="pre">image/webp</span></code></p></td>
+<td><p>the export in that format</p></td>
+<td><p>a picture in programs that want one of these</p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -539,14 +591,21 @@ SVG) and copying them by default would replace it:</p>
 <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"application/vnd.jgraph.mxfile"</span><span class="p">])</span>              <span class="c1"># then paste in draw.io</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['application/vnd.jgraph.mxfile']
+</pre></div>
+</div>
 <p>Copy them on their own: Excalidraw and draw.io paste a picture first whenever the clipboard has one, and
 two formats that share a slot can’t go together (<code class="docutils literal notranslate"><span class="pre">copy</span></code> raises <code class="docutils literal notranslate"><span class="pre">ClipboardError</span></code> naming both). Pasting goes
 the other way without asking: what Excalidraw or draw.io copied arrives as text, and <code class="docutils literal notranslate"><span class="pre">clip.to(svg.Document)</span></code>
 recognizes it and reads their shapes.</p>
 <p>Pick formats with <code class="docutils literal notranslate"><span class="pre">formats=</span></code>, a list of MIME types; the order does not matter, since they are always
-written richest first:</p>
+written richest first. A name svgwriter does not know raises <code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownNameError</span></code> with the
+closest ones (<code class="docutils literal notranslate"><span class="pre">unknown</span> <span class="pre">clipboard_format</span> <span class="pre">'image/pngg';</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'image/png'</span> <span class="pre">...</span></code>):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"image/png"</span><span class="p">])</span>          <span class="c1"># a picture only</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="s2">"plain words"</span><span class="p">)</span>                       <span class="c1"># text only</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['text/plain']
 </pre></div>
 </div>
 <p>The Office drawing data needs the <code class="docutils literal notranslate"><span class="pre">office</span></code> extra (<a class="reference internal" href="../start/extras.html"><span class="doc">Optional extras</span></a>); without it <code class="docutils literal notranslate"><span class="pre">copy</span></code> leaves that
@@ -566,15 +625,29 @@ and nothing read until you ask. Formats svgwriter does not know are there too, u
 <span class="n">clip</span><span class="o">.</span><span class="n">as_dict</span><span class="p">()</span>               <span class="c1"># {'image/svg+xml': 694, 'image/png': 3645, ...}</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>{'application/x-office-drawing': 4445,
+ 'image/png': 2058,
+ 'image/svg+xml': 392,
+ 'text/html': 2817,
+ 'text/plain': 392}
+</pre></div>
+</div>
 <p><code class="docutils literal notranslate"><span class="pre">clip.to(T)</span></code> converts the richest format that can become <code class="docutils literal notranslate"><span class="pre">T</span></code>, so a drawing copied from Inkscape,
 Excalidraw, draw.io or PowerPoint comes back as a document and a screenshot as an image:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">drawing</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span>                         <span class="c1"># SVG, then PDF, PNG, ..., then text it recognizes</span>
 <span class="n">photo</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">)</span>                              <span class="c1"># PNG, JPEG, TIFF, GIF, a Windows bitmap</span>
 <span class="n">words</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>                                    <span class="c1"># text</span>
 <span class="n">picture</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">,</span> <span class="n">mime</span><span class="o">=</span><span class="s2">"image/png"</span><span class="p">)</span>       <span class="c1"># this format only</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">drawing</span><span class="p">,</span> <span class="n">photo</span><span class="p">,</span> <span class="n">picture</span><span class="p">)</span>
 </pre></div>
 </div>
-<p>When nothing on offer converts, the error lists each format and what it can become. A <code class="docutils literal notranslate"><span class="pre">Clip</span></code> is a snapshot:
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-clipboard-4-0.svg" />
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">clip[mime]</span></code> for a format that is not on offer raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> listing what is, and when nothing on
+offer converts, <code class="docutils literal notranslate"><span class="pre">clip.to(T)</span></code> raises <code class="docutils literal notranslate"><span class="pre">svg.errors.ClipboardError</span></code> listing each format and what it can become
+(<code class="docutils literal notranslate"><span class="pre">nothing</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">clipboard</span> <span class="pre">becomes</span> <span class="pre">Image;</span> <span class="pre">...</span> <span class="pre">On</span> <span class="pre">offer:</span> <span class="pre">text/plain</span> <span class="pre">-&gt;</span> <span class="pre">Document,</span> <span class="pre">str</span></code>). <code class="docutils literal notranslate"><span class="pre">clip.show()</span></code> shows
+the clip’s picture now, as <code class="docutils literal notranslate"><span class="pre">doc.show()</span></code> does. A <code class="docutils literal notranslate"><span class="pre">Clip</span></code> is a snapshot:
 if the clipboard changes before a format is read, reading it raises <code class="docutils literal notranslate"><span class="pre">svg.errors.ClipboardError</span></code>; paste
 again. <code class="docutils literal notranslate"><span class="pre">svg.clipboard.clear()</span></code> empties the clipboard.</p>
 </section>
@@ -597,34 +670,59 @@ again. <code class="docutils literal notranslate"><span class="pre">svg.clipboar
 <tr class="row-even"><td><p>Linux</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">wl-clipboard</span></code> (Wayland) or <code class="docutils literal notranslate"><span class="pre">xclip</span></code> (X11), found at runtime</p></td>
 </tr>
+<tr class="row-odd"><td><p>Browser (Pyodide)</p></td>
+<td><p>a page served over HTTPS or from <code class="docutils literal notranslate"><span class="pre">localhost</span></code>; paste with <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">svg.clipboard.paste_async()</span></code></p></td>
+</tr>
 </tbody>
 </table>
 </div>
 <p>Without a display (a server, a container, <code class="docutils literal notranslate"><span class="pre">SVGWRITER_HEADLESS</span></code> set) every call raises
 <code class="docutils literal notranslate"><span class="pre">svg.errors.ClipboardError</span></code> at once rather than waiting.</p>
+<section id="in-the-browser">
+<h3>In the browser<a class="headerlink" href="#in-the-browser" title="Link to this heading">¶</a></h3>
+<p>In a Pyodide page the clipboard is the page’s own (<code class="docutils literal notranslate"><span class="pre">navigator.clipboard</span></code>). Browsers let a page copy only
+while it handles a click or key press, so call <code class="docutils literal notranslate"><span class="pre">copy</span></code> from one; it writes PNG, HTML and text, and SVG where
+the browser takes it. Pasting waits for the page, so await it:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">clip</span> <span class="o">=</span> <span class="k">await</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste_async</span><span class="p">()</span>
+<span class="n">drawing</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span>
+<span class="n">drawing</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-clipboard-5-0.svg" />
+</figure>
+<p>The browser may ask the user to allow pasting first (a permission prompt in Chrome and Edge, a “Paste”
+button in Firefox and Safari); <code class="docutils literal notranslate"><span class="pre">paste_async</span></code> waits for the answer and raises <code class="docutils literal notranslate"><span class="pre">svg.errors.ClipboardError</span></code> if
+pasting is refused. It reads every format at once, so the <code class="docutils literal notranslate"><span class="pre">Clip</span></code> it returns reads and converts without
+waiting again. The plain <code class="docutils literal notranslate"><span class="pre">paste()</span></code> works only where Pyodide can wait synchronously (code run with
+<code class="docutils literal notranslate"><span class="pre">pyodide.runPythonAsync</span></code> in a browser with JavaScript Promise Integration) and otherwise raises, naming
+<code class="docutils literal notranslate"><span class="pre">paste_async</span></code>. A Web Worker has no clipboard, nor does a page served over plain HTTP from another host.</p>
+</section>
 </section>
 <section id="formats-of-your-own">
 <h2>Formats of your own<a class="headerlink" href="#formats-of-your-own" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">svg.clipboard.known</span></code> lists the formats, richest first; show it in a notebook for a table of what each
-becomes and where <code class="docutils literal notranslate"><span class="pre">copy</span></code> writes it. Register another with <code class="docutils literal notranslate"><span class="pre">svg.registry.clipboard_format</span></code>, keyed by MIME
-type: its names on each system, a writer taking a <code class="docutils literal notranslate"><span class="pre">Document</span></code> or a <code class="docutils literal notranslate"><span class="pre">str</span></code> (return None when it does not fit),
-converters from the raw bytes, and a rank.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-
-<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">clipboard_format</span><span class="p">(</span>
-    <span class="s2">"application/vnd.example.shapes+json"</span><span class="p">,</span>
-    <span class="n">write</span><span class="o">=</span><span class="k">lambda</span> <span class="n">source</span><span class="p">:</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"svg"</span><span class="p">:</span> <span class="n">source</span><span class="o">.</span><span class="n">to_string</span><span class="p">()})</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">converts</span><span class="o">=</span><span class="p">{</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">data</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">data</span><span class="p">)[</span><span class="s2">"svg"</span><span class="p">])},</span>
-    <span class="n">rank</span><span class="o">=</span><span class="mi">95</span><span class="p">,</span>
-<span class="p">)</span>
+<p><code class="docutils literal notranslate"><span class="pre">svg.clipboard.known</span></code> lists the clipboard entries, richest first; show it in a notebook for a table of what
+each becomes and where <code class="docutils literal notranslate"><span class="pre">copy</span></code> writes it. Every format svgwriter reads and writes travels on the clipboard
+through its MIME type: a format of your own with <code class="docutils literal notranslate"><span class="pre">mime=</span></code> copies and pastes with no clipboard code at all
+(<code class="docutils literal notranslate"><span class="pre">svg.clipboard.copy(doc,</span> <span class="pre">formats=[&quot;application/vnd.example.shapes+json&quot;])</span></code>), and pasting reads every format
+through the same reader <code class="docutils literal notranslate"><span class="pre">svg.Document.open</span></code> uses.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">clip</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">item</span><span class="o">.</span><span class="n">mime</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">clip</span><span class="o">.</span><span class="n">formats</span><span class="p">])</span>
+<span class="n">clip</span>
 </pre></div>
 </div>
-<p>Names default to the MIME type on Windows (a registered clipboard format) and Linux; give <code class="docutils literal notranslate"><span class="pre">macos=</span></code> the
-uniform type identifiers for macOS, and <code class="docutils literal notranslate"><span class="pre">platforms=</span></code> to limit where <code class="docutils literal notranslate"><span class="pre">copy</span></code> writes it (formats are read
-wherever their names appear). <code class="docutils literal notranslate"><span class="pre">opt_in=True</span></code> makes <code class="docutils literal notranslate"><span class="pre">copy</span></code> write it only when named in <code class="docutils literal notranslate"><span class="pre">formats=</span></code>; a format
-that shares system names with another should be opt-in, and on paste the shared name is listed under the
-format that is not. Packages register formats through the <code class="docutils literal notranslate"><span class="pre">svgwriter.clipboard_format</span></code> entry-point
-group, whose object is a <code class="docutils literal notranslate"><span class="pre">ClipboardFormat</span></code>.</p>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['image/svg+xml', 'application/x-office-drawing', 'image/png', 'text/html', 'text/plain']
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-clipboard-6-0.svg" />
+</figure>
+<p>An entry in <code class="docutils literal notranslate"><span class="pre">svg.registry.clipboard_format</span></code> adds the names other systems give a format, the systems <code class="docutils literal notranslate"><span class="pre">copy</span></code>
+writes it on (<code class="docutils literal notranslate"><span class="pre">platforms=</span></code>, <code class="docutils literal notranslate"><span class="pre">()</span></code> for only when named), a different envelope around the format’s bytes
+(<code class="docutils literal notranslate"><span class="pre">format=</span></code>, <code class="docutils literal notranslate"><span class="pre">wrap=</span></code>, <code class="docutils literal notranslate"><span class="pre">unwrap=</span></code>), or a writer and reader of its own for content with no file format.
+<a class="reference internal" href="extending/formats.html#the-clipboard"><span class="std std-ref">Formats of your own: the clipboard</span></a> builds each kind on one example
+format, and <a class="reference internal" href="../development/formats-and-clipboard.html"><span class="doc">Formats, detection and the clipboard</span></a> explains how formats, detection and the clipboard
+fit.</p>
 </section>
 </section>
 
@@ -633,23 +731,23 @@ group, whose object is a <code class="docutils literal notranslate"><span class=
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="batches.html">
+          <a class="next-page" href="inkscape.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Performance and batches</div>
+                <div class="title">Working with Inkscape files</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
-          <a class="prev-page" href="export.html">
+          <a class="prev-page" href="office.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">
                 <div class="context">
                   <span>Previous</span>
                 </div>
                 
-                <div class="title">Export and import</div>
+                <div class="title">PowerPoint, Word and Excel</div>
                 
               </div>
             </a>
@@ -683,10 +781,13 @@ group, whose object is a <code class="docutils literal notranslate"><span class=
         <div class="toc-tree-container">
           <div class="toc-tree">
             <ul>
-<li><a class="reference internal" href="#">Clipboard</a><ul>
+<li><a class="reference internal" href="#">Copy and paste through the clipboard</a><ul>
 <li><a class="reference internal" href="#copying">Copying</a></li>
 <li><a class="reference internal" href="#pasting">Pasting</a></li>
-<li><a class="reference internal" href="#platforms">Platforms</a></li>
+<li><a class="reference internal" href="#platforms">Platforms</a><ul>
+<li><a class="reference internal" href="#in-the-browser">In the browser</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#formats-of-your-own">Formats of your own</a></li>
 </ul>
 </li>
@@ -699,13 +800,15 @@ group, whose object is a <code class="docutils literal notranslate"><span class=
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=c6678d38"></script>
+</div><script src="../_static/documentation_options.js?v=43e19987"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=88e9563c"></script>
+    <script src="../_static/replay.js?v=416ed1e6"></script>
+    <script src="../_static/sidebar.js?v=ba92317a"></script>
+    <script src="../_static/navigation.js?v=6ccee884"></script>
     </body>
 </html>

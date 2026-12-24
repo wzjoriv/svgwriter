@@ -96,7 +96,20 @@ Outputs: true-size PDF, 300 dpi PNG and SVG · [Notebook](https://github.com/wzj
 
 A weather app concept: phone screens with drawn icons, a week of temperature range bars and a rain radar, an hourly chart with rain on a second axis, and a 3D height-field map colored by temperature with its towns pinned on it. Rain falls and drifts on a seamless loop.
 
-Outputs: animated SVG, GIF and PNG · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/weather-app/weather-app.ipynb)
+Outputs: animated SVG, web page (drag the radar's time line), GIF and PNG · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/weather-app/weather-app.ipynb)
+:::
+
+:::{container} demo-card
+(sticker-pack)=
+**[Sticker pack](https://github.com/wzjoriv/svgwriter/tree/main/demos/sticker-pack)**
+
+```{svg-figure} sticker-pack-showcase
+:alt: Eight die-cut stickers with dashed cut lines, the same characters as emoji in running text, and a chat in a phone where two of them are sent as stickers
+```
+
+Eight original characters as a sticker pack: die-cut stickers whose white edge and cut line follow each drawing, a CMYK print sheet with the cut lines on their own layer, 512-pixel PNGs for chat apps, and a color emoji font that draws the cast on their emoji, all shown in a chat inside a phone.
+
+Outputs: SVG and PNG showcase, PDF/X-4 print sheet, sticker PNGs, OTF and WOFF2 font · [Notebook](https://github.com/wzjoriv/svgwriter/blob/main/demos/sticker-pack/sticker-pack.ipynb)
 :::
 
 ::::

@@ -3,17 +3,17 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Extending" href="extending/index.html"><link rel="prev" title="Scenes and video" href="scenes-and-video.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Data graphics" href="../sections/data.html"><link rel="prev" title="Scenes and video" href="scenes-and-video.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Widgets - svgwriter</title>
+        <title>Widgets: controls on a drawing - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d2634137" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.49.0</span>
+  <span class="sidebar-versions-label">2.50.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -317,44 +317,62 @@
 <p class="caption" role="heading"><span class="caption-text">Guides</span></p>
 <ul class="current">
 <li class="toctree-l1 has-children"><a class="reference internal" href="../sections/drawing.html">Drawing</a><input aria-label="Toggle navigation of Drawing" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="geometry.html">Geometry and transforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="documents.html">Build and edit documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="show.html">See your drawing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="geometry.html">Place, transform and measure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="paths.html">Paths, boolean operations and measurement</a></li>
-<li class="toctree-l2"><a class="reference internal" href="text.html">Text</a></li>
-<li class="toctree-l2"><a class="reference internal" href="fonts.html">Making fonts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="colors-and-images.html">Colors and images</a></li>
-<li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
-<li class="toctree-l2"><a class="reference internal" href="presets.html">Presets</a></li>
-<li class="toctree-l2"><a class="reference internal" href="icons.html">Icons</a></li>
-<li class="toctree-l2"><a class="reference internal" href="frames.html">Frames</a></li>
 <li class="toctree-l2"><a class="reference internal" href="units.html">Units and angles</a></li>
-<li class="toctree-l2"><a class="reference internal" href="layout.html">Layout</a></li>
-<li class="toctree-l2"><a class="reference internal" href="components.html">Components</a></li>
-<li class="toctree-l2"><a class="reference internal" href="charts.html">Charts</a></li>
-<li class="toctree-l2"><a class="reference internal" href="3d.html">3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="presets.html">Presets: patterns, gradients, markers and effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="filters.html">Filters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="icons.html">Icons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3d.html">3D scenes</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/output.html">Documents &amp; output</a><input aria-label="Toggle navigation of Documents &amp; output" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
-<li class="toctree-l2"><a class="reference internal" href="documents.html">Documents</a></li>
-<li class="toctree-l2"><a class="reference internal" href="themes.html">Themes</a></li>
-<li class="toctree-l2"><a class="reference internal" href="projects.html">Projects</a></li>
-<li class="toctree-l2"><a class="reference internal" href="rendering.html">Rendering</a></li>
-<li class="toctree-l2"><a class="reference internal" href="export.html">Export and import</a></li>
-<li class="toctree-l2"><a class="reference internal" href="clipboard.html">Clipboard</a></li>
-<li class="toctree-l2"><a class="reference internal" href="batches.html">Performance and batches</a></li>
-<li class="toctree-l2"><a class="reference internal" href="print-and-color.html">Print and color</a></li>
-<li class="toctree-l2"><a class="reference internal" href="diagrams-and-office.html">Diagrams and Office files</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/text.html">Text and fonts</a><input aria-label="Toggle navigation of Text and fonts" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="text.html">Text</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fonts.html">Make a font</a></li>
 <li class="toctree-l2"><a class="reference internal" href="equations.html">Equations</a></li>
-<li class="toctree-l2"><a class="reference internal" href="inkscape.html">Working with Inkscape files</a></li>
-<li class="toctree-l2"><a class="reference internal" href="logos.html">Logos and icons</a></li>
 </ul>
 </li>
-<li class="toctree-l1 current has-children"><a class="reference internal" href="../sections/motion.html">Motion</a><input aria-label="Toggle navigation of Motion" checked="" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/color.html">Color and themes</a><input aria-label="Toggle navigation of Color and themes" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="colors.html">Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="images.html">Images and pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="themes.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="custom-themes.html">Make your own theme</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/layout.html">Layout and components</a><input aria-label="Toggle navigation of Layout and components" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="layout.html">Layout: stacks, grids and boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="components.html">Reusable components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ui.html">Interface components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mockups.html">Device and window mockups</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../sections/motion.html">Motion and interaction</a><input aria-label="Toggle navigation of Motion and interaction" checked="" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="animation.html">Animation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="scenes-and-video.html">Scenes and video</a></li>
-<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Widgets</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">Widgets: controls on a drawing</a></li>
 </ul>
 </li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="extending/index.html">Extending</a><input aria-label="Toggle navigation of Extending" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/data.html">Data graphics</a><input aria-label="Toggle navigation of Data graphics" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="charts.html">Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="maps.html">Maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagrams.html">Diagrams and graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="python-objects.html">Python objects in and out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="batches.html">Thousands of elements: batches</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../sections/output.html">Output and formats</a><input aria-label="Toggle navigation of Output and formats" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="rendering.html">Render to pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="print-and-color.html">Print at real size and in press colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="office.html">PowerPoint, Word and Excel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="clipboard.html">Copy and paste through the clipboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="projects.html">Projects: a folder per design</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="extending/index.html">Extending</a><input aria-label="Toggle navigation of Extending" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="extending/drawing.html">Shapes, presets, fonts and themes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="extending/motion.html">Animations, events and interpolators</a></li>
 <li class="toctree-l2"><a class="reference internal" href="extending/formats.html">Formats, converters and renderers</a></li>
@@ -368,8 +386,9 @@
 <li class="toctree-l1"><a class="reference internal" href="../development/key-ideas.html">Key ideas</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../development/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../development/registries.html">Registries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/formats-and-clipboard.html">Formats, detection and the clipboard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../development/cli.html">Command line</a></li>
-<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../reference/document.html">Document</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/elements.html">Elements</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/geometry.html">Geometry</a></li>
@@ -394,6 +413,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../reference/presets.html">Preset catalogs</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/registry.html">Registries</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/theme-keys.html">Theme keys</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/video.html">Animation export</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/show.html">Show</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../reference/widgets.html">Widgets</a></li>
@@ -410,6 +430,28 @@
 </ul>
 
 </div></div>
+<script>
+  (() => {
+    const scroller = document.currentScript.previousElementSibling;
+    const place = (top) => scroller.scrollTo({ top, behavior: "instant" });
+    const current = scroller.querySelector(".current-page > a");
+    const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
+      place(inside(current) - saved.offset);
+    } else if (saved) {
+      place(saved.top);
+    }
+    if (current) {
+      const box = current.getBoundingClientRect();
+      const view = scroller.getBoundingClientRect();
+      if (box.top < view.top || box.bottom > view.bottom) {
+        place(inside(current) - (view.height - box.height) / 2);
+      }
+    }
+  })();
+</script>
       </div>
       
     </div>
@@ -447,8 +489,8 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="widgets">
-<h1>Widgets<a class="headerlink" href="#widgets" title="Link to this heading">¶</a></h1>
+          <section id="widgets-controls-on-a-drawing">
+<h1>Widgets: controls on a drawing<a class="headerlink" href="#widgets-controls-on-a-drawing" title="Link to this heading">¶</a></h1>
 <p>A drawing function with parameters becomes adjustable: <code class="docutils literal notranslate"><span class="pre">svg.explore</span></code> puts sliders, buttons and color
 pickers beside the drawing, in a notebook or in a script’s browser tab, <code class="docutils literal notranslate"><span class="pre">element.explore()</span></code> does the same
 for one element’s attributes, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code> shows the same controls as a form above a
@@ -559,6 +601,9 @@ for a fixed palette, where the color itself is the label; <code class="docutils 
 <span class="nb">print</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">initial</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">ring</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Recorder</span><span class="p">())</span><span class="o">.</span><span class="n">controls</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>{'size': 40.0, 'glow': False, 'ink': '#0ea5e9'}
+</pre></div>
+</div>
 <p>A control may still give <code class="docutils literal notranslate"><span class="pre">value=</span></code> (a parameter without a default needs one). If the parameter has a
 default as well, the two must agree; a mismatch raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming both when the function is
 decorated. Shorthands that are values themselves (<code class="docutils literal notranslate"><span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;#ff0000&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;Title&quot;</span></code>) count as a given value.</p>
@@ -609,8 +654,33 @@ becomes.</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Slider</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">".0%"</span><span class="p">)</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.25</span><span class="p">))</span>                    <span class="c1"># 25%</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>Slider(label=None, units=None, format=None, min=0, max=360, step=1, value=None, integer=True)
+Dropdown
+25%
+</pre></div>
+</div>
 <p>Values are checked: a slider refuses numbers outside its ends, an option control anything that is not an
 option, with a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming the problem.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Message</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">badge:</span> <span class="pre">control</span> <span class="pre">'size'</span> <span class="pre">starts</span> <span class="pre">at</span> <span class="pre">5.0</span> <span class="pre">but</span> <span class="pre">the</span> <span class="pre">parameter</span> <span class="pre">defaults</span> <span class="pre">to</span> <span class="pre">3;</span> <span class="pre">...</span></code></p></td>
+<td><p>drop <code class="docutils literal notranslate"><span class="pre">value=</span></code> from the control, or change the default: the two must agree</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">'c'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">one</span> <span class="pre">of</span> <span class="pre">['a',</span> <span class="pre">'b']</span></code></p></td>
+<td><p>an option of the control, as given</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TypeError:</span> <span class="pre">no</span> <span class="pre">control</span> <span class="pre">for</span> <span class="pre">&lt;object</span> <span class="pre">...&gt;;</span> <span class="pre">pass</span> <span class="pre">a</span> <span class="pre">Control</span> <span class="pre">such</span> <span class="pre">as</span> <span class="pre">svg.widgets.Slider(...)</span></code></p></td>
+<td><p>the value is no <a class="reference internal" href="#controls">shorthand</a>; give a control</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 </section>
 <section id="exploring-a-function">
@@ -636,7 +706,7 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 </div>
 </div>
 <p>From a script, the controls are HTML inputs beside the picture in the same browser tab <code class="docutils literal notranslate"><span class="pre">doc.show()</span></code> uses
-(see <a class="reference internal" href="documents.html"><span class="doc">Documents</span></a>): sliders, color pickers, menus, text boxes and switches, nothing to install. The
+(see <a class="reference internal" href="documents.html"><span class="doc">Build and edit documents</span></a>): sliders, color pickers, menus, text boxes and switches, nothing to install. The
 script keeps serving them when it reaches its end, until Ctrl+C.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
@@ -645,8 +715,21 @@ script keeps serving them when it reaches its end, until Ctrl+C.</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">code</span><span class="p">())</span>                               <span class="c1"># badge(size=70.0, color='#f43f5e', shape='box', outline=False)</span>
 <span class="n">view</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badge.svg"</span><span class="p">)</span>                           <span class="c1"># the drawing for the current values</span>
+<span class="n">view</span><span class="o">.</span><span class="n">document</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>svgwriter: no display here, so explore shows no controls; run it in a notebook or on a desktop, or read .values and .code() from the returned view
+{'size': 70.0, 'color': '#f43f5e', 'shape': 'box', 'outline': False}
+badge(size=70.0, color='#f43f5e', shape='box', outline=False)
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-widgets-3-0.svg"><img alt="What the code above draws" src="../_images/guides-widgets-3-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<p>Where there is neither a notebook nor a display (a server, a container, or the build of this page),
+<code class="docutils literal notranslate"><span class="pre">explore</span></code> prints a note saying so and still returns the view, so <code class="docutils literal notranslate"><span class="pre">values</span></code>, <code class="docutils literal notranslate"><span class="pre">update()</span></code>, <code class="docutils literal notranslate"><span class="pre">code()</span></code> and <code class="docutils literal notranslate"><span class="pre">save()</span></code>
+work as above.</p>
 <p>The panel looks like the preview page: the drawing on the left, the controls in a column on the right
 (under the drawing when the cell is narrow), in the notebook’s light or dark theme.</p>
 <p>Controls are inferred from the function’s parameters: a keyword default with a shorthand gives its control
@@ -669,6 +752,9 @@ drawing, and <code class="docutils literal notranslate"><span class="pre">record
 <span class="nb">print</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="s2">"shape"</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">drawings</span><span class="p">))</span>  <span class="c1"># dot 2</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>dot 2
+</pre></div>
+</div>
 </section>
 <section id="exploring-an-element">
 <h2>Exploring an element<a class="headerlink" href="#exploring-an-element" title="Link to this heading">¶</a></h2>
@@ -680,6 +766,11 @@ and edits that element as the controls move, so a document holding it changes wi
 <span class="n">card</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
 <span class="n">view</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">180</span><span class="p">))</span>          <span class="c1"># width gets the given range; the rest are inferred</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">code</span><span class="p">())</span>  <span class="c1"># Rect(fill='#008080', opacity=0.9, x=20, y=20, width=160, height=80, rx=8)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>svgwriter: no display here, so explore shows no controls; run it in a notebook or on a desktop, or read .values and .code() from the returned view
+Rect(fill='#008080', opacity=0.9, x=20, y=20, width=160, height=80, rx=8)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -728,13 +819,14 @@ outputs in place. <code class="docutils literal notranslate"><span class="pre">s
 
 <span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">140</span><span class="p">)</span>
 <span class="n">build</span><span class="p">(</span><span class="n">page</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="mi">280</span><span class="p">,</span> <span class="n">corners</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span>                  <span class="c1"># still a plain function, so it draws on any document</span>
+<span class="n">page</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-widgets-6-0.svg" />
 </figure>
 <p>The form is plain HTML inputs and the server only the standard library. Editing <code class="docutils literal notranslate"><span class="pre">main.py</span></code> keeps the
-values that still fit the edited controls. See <a class="reference internal" href="projects.html"><span class="doc">Projects</span></a>.</p>
+values that still fit the edited controls. See <a class="reference internal" href="projects.html"><span class="doc">Projects: a folder per design</span></a>.</p>
 </section>
 <section id="sweeps">
 <h2>Sweeps<a class="headerlink" href="#sweeps" title="Link to this heading">¶</a></h2>
@@ -746,16 +838,21 @@ and a control runs through its range or options; anything else is passed unchang
 
 <span class="n">grow</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">sweep</span><span class="p">(</span><span class="n">badge</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"#0ea5e9"</span><span class="p">,</span> <span class="s2">"#f43f5e"</span><span class="p">],</span> <span class="n">duration</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="s2">"ease-in-out"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">grow</span><span class="o">.</span><span class="n">values_at</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
-<span class="n">grow</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>              <span class="c1"># the drawing half way through</span>
-<span class="n">grow</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badge.svg"</span><span class="p">)</span>    <span class="c1"># baked SMIL: plays in a browser</span>
-<span class="n">grow</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badge.gif"</span><span class="p">)</span>    <span class="c1"># frame by frame, no ffmpeg needed</span>
-<span class="c1"># grow.save("badge.mp4")  # through ffmpeg; .pptx works as well</span>
+<span class="n">half</span> <span class="o">=</span> <span class="n">grow</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>       <span class="c1"># the drawing half way through</span>
+<span class="n">grow</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badge.svg"</span><span class="p">)</span>          <span class="c1"># baked SMIL: plays in a browser</span>
+<span class="n">grow</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badge.gif"</span><span class="p">)</span>          <span class="c1"># frame by frame, no ffmpeg needed</span>
+<span class="c1"># grow.save("badge.mp4")        # through ffmpeg; .pptx works as well</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">grow</span><span class="p">,</span> <span class="n">half</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>{'shape': 'box', 'outline': False, 'size': 45.0, 'color': '#f43f5e'}
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-widgets-7-0.svg"><img alt="What the code above draws" src="../_images/guides-widgets-7-0.svg" style="width: 160px;" />
-</a>
+<img alt="What the code above draws" src="../_images/guides-widgets-7-0.svg" />
 </figure>
+<p><code class="docutils literal notranslate"><span class="pre">fps=</span></code> sets how many frames a second the function is called for (the scene’s default without it) and
+<code class="docutils literal notranslate"><span class="pre">ease=</span></code> how the values move between the ends (<code class="docutils literal notranslate"><span class="pre">&quot;linear&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ease-in-out&quot;</span></code>, an <code class="docutils literal notranslate"><span class="pre">svg.Ease</span></code>, …).</p>
 <p>Each frame redraws the function and carries the result over onto the scene’s drawing: elements that
 keep their place keep their identity and only take new attributes, so the baked SVG interpolates them
 with a few keyframes instead of swapping whole copies. A function that returns an element gets a canvas
@@ -771,12 +868,12 @@ and names the output <code class="docutils literal notranslate"><span class="pre
       <footer>
         
         <div class="related-pages">
-          <a class="next-page" href="extending/index.html">
+          <a class="next-page" href="../sections/data.html">
               <div class="page-info">
                 <div class="context">
                   <span>Next</span>
                 </div>
-                <div class="title">Extending</div>
+                <div class="title">Data graphics</div>
               </div>
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
             </a>
@@ -821,7 +918,7 @@ and names the output <code class="docutils literal notranslate"><span class="pre
         <div class="toc-tree-container">
           <div class="toc-tree">
             <ul>
-<li><a class="reference internal" href="#">Widgets</a><ul>
+<li><a class="reference internal" href="#">Widgets: controls on a drawing</a><ul>
 <li><a class="reference internal" href="#controls">Controls</a><ul>
 <li><a class="reference internal" href="#defaults-live-in-the-function">Defaults live in the function</a></li>
 </ul>
@@ -841,13 +938,15 @@ and names the output <code class="docutils literal notranslate"><span class="pre
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=c6678d38"></script>
+</div><script src="../_static/documentation_options.js?v=43e19987"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=88e9563c"></script>
+    <script src="../_static/replay.js?v=416ed1e6"></script>
+    <script src="../_static/sidebar.js?v=ba92317a"></script>
+    <script src="../_static/navigation.js?v=6ccee884"></script>
     </body>
 </html>

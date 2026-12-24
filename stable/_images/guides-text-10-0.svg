@@ -1,3 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40.9127" viewBox="-8.0938 7.6875 199.2812 40.7656" version="1.1">
-  <text x="0" y="40" font-family="DejaVu Sans" font-size="32">Total: 42 &#176;C</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="55.2378" viewBox="0 0 416 55.2378" version="1.1" font-family="sans-serif">
+  <g>
+    <svg x="0" y="0" width="200" height="55.2378" viewBox="-7.9297 7.2324 147.6074 40.7676" version="1.1">
+      <text x="0" y="40" font-size="36">AVATAR</text>
+    </svg>
+    <svg x="216" y="0" width="200" height="51.5084" viewBox="-7.9297 47.2324 158.2949 40.7676" version="1.1">
+      <text x="0" y="80" style="font-kerning:none" font-size="36" font-kerning="none">AVATAR</text>
+    </svg>
+  </g>
 </svg>

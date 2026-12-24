@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="497" height="355" viewBox="-8.5 -8.5 497 355" version="1.1" font-family="sans-serif">
+  <style id="s347679_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s347679_role-mockup-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s347679_role-mockup-screen { fill:#ffffff;stroke:none }
+.s347679_role-mockup-chrome { fill:#edeeef;stroke:none }
+.s347679_role-mockup-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.s347679_role-mockup-control { fill:#bcbfc2;stroke:none }</style>
+  <defs>
+    <clipPath id="s347679_clipPath1">
+      <rect x="0" y="0" width="480" height="338" rx="10"/>
+    </clipPath>
+    <clipPath id="s347679_clipPath2">
+      <rect x="0" y="38" width="480" height="300"/>
+    </clipPath>
+  </defs>
+  <g>
+    <rect x="0" y="0" width="480" height="338" rx="10" class="s347679_role-mockup-chrome" fill="#edeeef" stroke="none"/>
+    <g clip-path="url(#s347679_clipPath1)">
+      <g clip-path="url(#s347679_clipPath2)">
+        <rect x="0" y="38" width="480" height="300" class="s347679_role-mockup-screen" fill="#ffffff" stroke="none"/>
+        <g transform="translate(0 38)">
+          <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;padding&quot;:24,&quot;width&quot;:480,&quot;height&quot;:300}" svgwriter:hash="3f9fb068aa5f17f3">
+            <text font-size="22" transform="translate(24 43.916)">Settings</text>
+          </g>
+        </g>
+      </g>
+      <rect x="0" y="37" width="480" height="1" class="s347679_role-mockup-control" fill="#bcbfc2" stroke="none"/>
+      <g>
+        <g class="s347679_role-mockup-control" fill="#bcbfc2" stroke="none">
+          <circle cx="20" cy="19" r="6"/>
+          <circle cx="40" cy="19" r="6"/>
+          <circle cx="60" cy="19" r="6"/>
+        </g>
+        <text x="240" y="23.55" style="font-size:13px;text-anchor:middle" class="s347679_role-mockup-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0" text-anchor="middle">Settings</text>
+      </g>
+    </g>
+    <rect x="0" y="0" width="480" height="338" rx="10" class="s347679_role-mockup-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
+  </g>
+</svg>

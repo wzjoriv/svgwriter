@@ -1,3 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-6 -5 17 17" version="1.1">
-  <rect x="0" y="0" width="1" height="1" transform="translate(2 3)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="60" viewBox="0 0 200 60" version="1.1" font-family="sans-serif">
+  <style id="scb0c81_svgwriter-theme" type="text/css">.scb0c81_role-background { fill:#ffffff;stroke:none }
+/* theme scopes */
+.scb0c81_theme-dracula.scb0c81_theme-dracula.scb0c81_role-background { fill:#282a36;stroke:none }
+.scb0c81_theme-dracula.scb0c81_theme-dracula.scb0c81_role-scope { fill:#f8f8f2;color:#f8f8f2 }</style>
+  <g svgwriter:theme="dracula" class="scb0c81_role-scope scb0c81_theme-dracula" fill="#f8f8f2" color="#f8f8f2">
+    <rect x="0" y="0" width="200" height="60" class="scb0c81_role-background scb0c81_theme-dracula" fill="#282a36" stroke="none"/>
+    <text x="10" y="36">Night</text>
+  </g>
 </svg>

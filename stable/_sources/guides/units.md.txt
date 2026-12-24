@@ -1,5 +1,9 @@
 # Units and angles
 
+Draw in millimeters, points or inches, size pages for print, and turn things by degrees, radians or turns.
+Lengths and angles carry their unit, convert on demand and combine across units, so `5 * svg.inch - 7 * svg.mm`
+just works. Named page sizes (`size="a4"`) are in [Page sizes](export.md#page-sizes).
+
 | Kind | On `svg` | Under `svg.units` |
 |---|---|---|
 | Length | `px`, `pt`, `mm`, `cm`, `inch`, `em`, `percent` | `pc`, `q`, `ex`, `m`, `km`, `um`, `nmi`, `ft`, `yd`, `mi`, `furlong`, `mil` |
@@ -15,12 +19,13 @@ unless you change it; see [Default units](#default-units). Units also size pages
 import svgwriter as svg
 
 width = 5 * svg.inch - 7 * svg.mm            # 4.7244in
-print(width.to("mm"), svg.inch(1) / svg.mm(25.4))
-page = svg.Document(210 * svg.mm, 297 * svg.mm)   # A4; coordinates inside are millimeters
-page.rect(10, 10, 190, 40, fill="steelblue")
-page.text("A4, in mm", x=20, y=36, font_size=18, fill="white")
-# page.save("print.png", dpi=300)
-spin = svg.rect(0, 0, 4, 2, fill="tomato") @ svg.turn(0.25)  # angles: deg, rad, turn (svg.units.grad too)
+print(width.to("mm"), round(svg.inch(1) / svg.mm(25.4), 6))   # 120mm 1.0
+page = svg.Document(85 * svg.mm, 55 * svg.mm)    # a business card; coordinates inside are millimeters
+band = page.rect(5, 5, 75, 20, fill="steelblue")
+page.text("85 x 55 mm", font_size=8, fill="white").place(band.center, at="center")
+# page.save("card.png", dpi=300)                # 1004 x 650 pixels
+spin = svg.rect(0, 0, 40, 20, fill="tomato") @ svg.turn(0.125)  # angles: deg, rad, turn (svg.units.grad too)
+svg.show(page, spin)
 ```
 
 Lengths read as text build a length too: `svg.Length("10mm") == svg.mm(10)`, `svg.Length("50%")`.
@@ -39,7 +44,7 @@ gets `viewBox="0 0 60 40"` and counts in millimeters, like `svg.Document(60 * sv
 
 The page size reads back as a length: `svg.Document(size="a4").width` is `svg.mm(210)`. Keep it a
 length to draw with it (`doc.width / 2` is `svg.mm(105)`, the middle of the page), or read the number
-in the unit you want: `doc.width.to("mm").value` is 210, and `doc.root.view_box.width` is the width in
+in the unit you want: `doc.width.to("mm").value` is 210, and `doc.view_box.width` is the width in
 user units. `float()` of a length always gives CSS pixels (`float(svg.mm(210))` is 793.7), which on a
 millimeter page are not the user units.
 
@@ -50,13 +55,11 @@ angle, it is in degrees. The result keeps the length's or angle's unit whichever
 on, and comparisons and `==` read the number the same way:
 
 ```python
-import svgwriter as svg
-
-svg.inch(1) + 96          # 2in, and 96 + svg.inch(1) is 2in too
-svg.mm(10) > 5            # True: 10 mm is about 38 px
-svg.inch(1) == 96         # True
-svg.deg(10) + 5           # 15deg; svg.rad(1) + 90 is 2.5708rad
-svg.turn(0.5) == 180      # True
+print(svg.inch(1) + 96, 96 + svg.inch(1))   # 2in 2in
+print(svg.mm(10) > 5)                       # True: 10 mm is about 38 px
+print(svg.inch(1) == 96)                    # True
+print(svg.deg(10) + 5, svg.rad(1) + 90)     # 15deg 2.5708rad
+print(svg.turn(0.5) == 180)                 # True
 ```
 
 `svg.units.default(...)` changes those units. A length unit sets the length default, an angle unit
@@ -65,9 +68,11 @@ every thread:
 
 ```python
 svg.units.default("mm")           # plain numbers next to lengths are millimeters
+print(svg.mm(10) + 5)             # 15mm
 svg.units.default("rad")          # ... next to angles, radians
 svg.units.default("mm", "rad")    # both at once
 svg.units.default("", "deg")      # back to user units and degrees
+print(svg.mm(10) == 10)           # False: 10 is user units again
 ```
 
 As a context manager it applies inside the block only, in the current thread or async task, and the
@@ -76,12 +81,10 @@ one kind keeps the outer block's other one:
 
 ```python
 with svg.units.default("mm", "turn"):
-    svg.cm(1) + 5         # 1.5cm
-    svg.mm(5) == 5        # True
-    svg.deg(0) + 0.25     # 90deg
+    print(svg.cm(1) + 5, svg.mm(5) == 5, svg.deg(0) + 0.25)     # 1.5cm True 90deg
     with svg.units.default("in"):
-        svg.mm(0) + 1     # 25.4mm; angles still count turns
-svg.mm(5) == 5            # False again: 5 is user units
+        print(svg.mm(0) + 1, svg.deg(0) + 0.5)                  # 25.4mm 180deg: angles still count turns
+print(svg.mm(5) == 5)                                           # False again: 5 is user units
 ```
 
 Scaling is unchanged (`svg.mm(10) * 3`, `svg.mm(10) / 4`), a length and an angle never add, and
@@ -120,6 +123,7 @@ auto = svg.Document()
 auto.rect(0, 0, "100%", "100%", fill="whitesmoke")
 auto.circle(20, 20, 20)
 print(auto.content_bbox())                   # the circle only; the backdrop fills the 40 by 40 page
+svg.show(page, label, auto)
 ```
 
 ## Units in transforms and motion
@@ -137,6 +141,7 @@ label = svg.rect(0, 0, 20, 10, fill="teal").translate(svg.mm(5), svg.mm(5))  # n
 page.add(label)
 print(label.matrix)                                # translate(5): five millimeters
 page.circle(0, 0, 3, fill="tomato").place(svg.cm(5), svg.mm(25)).animate.slide_in(distance=svg.mm(30))
+page
 ```
 
 The everyday units are on `svg` itself: `px`, `pt`, `mm`, `cm`, `inch`, `em`, `percent`, `deg`, `rad` and
@@ -162,8 +167,15 @@ print(svg.length(1.2, "meters"), svg.length(2, "ft"), svg.Length.from_string("3 
 print(svg.angle(0.25, "turns"), svg.angle(100, "gon").to("deg"), svg.Angle.from_string("30'"))
 ```
 
+An unknown unit raises a `ValueError` that lists every unit it knows (`svg.Length("5 parsecs")`). A length's
+`value` and `unit` are its parts, `absolute` says whether it converts without context (not `em`, `ex` or `%`),
+and `to_user_units(units_per_inch=, font_size=, reference=)` resolves any length to a number yourself,
+relative ones included: `svg.Length("2em").to_user_units(font_size=12)` is 24 and
+`svg.Length("50%").to_user_units(reference=300)` is 150. An angle reads back as `degrees` or `radians`.
+
 `em`, `ex` and `%` only combine with themselves, because converting them needs a font size or a
-reference length. `dpi=` on raster exports sets pixels per inch (96 is `scale=1`).
+reference length. A length and an angle never add: `svg.mm(1) + svg.deg(1)` raises `TypeError`.
+`dpi=` on raster exports sets pixels per inch (96 is `scale=1`).
 
 ## Calculating with units
 
@@ -184,6 +196,7 @@ try:
 except TypeError as error:
     print(error)                             # width needs a length, got length²
 tip = svg.mm(10) @ svg.deg(30)               # a Point: 10mm at 30 degrees from +x
+box
 ```
 
 Quantities keep the unit of the first length and angle in them, with the number in that unit:
@@ -230,6 +243,7 @@ ys = np.array([0, 5, 0, 5, 0]) * svg.mm      # the same, written the other way r
 zigzag = svg.polyline(np.column_stack([xs, ys]), fill="none", stroke="black")
 dots = svg.batch.circles(xs, ys, 2).rotate(svg.turn([0, 0.1, 0.2, 0.3, 0.4]))
 print(svg.inch([1, 2]), svg.rad([np.pi]))    # [ 96. 192.] [180.]
+svg.show(zigzag, dots)
 ```
 
 Single numbers still give a `Length` or `Angle`. `em`, `ex` and `percent` raise

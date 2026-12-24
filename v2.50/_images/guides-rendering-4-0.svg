@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="592" height="60" viewBox="0 0 592 60" version="1.1">
+  <g>
+    <svg x="0" y="0" width="60" height="60" viewBox="0 0 60 60" version="1.1">
+      <rect x="29" y="8" width="2" height="22" fill="black"/>
+    </svg>
+    <svg x="76" y="0" width="60" height="60" viewBox="0 0 60 60" version="1.1">
+      <rect x="29" y="8" width="2" height="22" fill="black" transform="rotate(45 30 30)"/>
+    </svg>
+    <svg x="152" y="0" width="60" height="60" viewBox="0 0 60 60" version="1.1">
+      <rect x="29" y="8" width="2" height="22" fill="black" transform="rotate(90 30 30)"/>
+    </svg>
+    <svg x="228" y="0" width="60" height="60" viewBox="0 0 60 60" version="1.1">
+      <rect x="29" y="8" width="2" height="22" fill="black" transform="rotate(135 30 30)"/>
+    </svg>
+    <svg x="304" y="0" width="60" height="60" viewBox="0 0 60 60" version="1.1">
+      <rect x="29" y="8" width="2" height="22" fill="black" transform="rotate(180 30 30)"/>
+    </svg>
+    <svg x="380" y="0" width="60" height="60" viewBox="0 0 60 60" version="1.1">
+      <rect x="29" y="8" width="2" height="22" fill="black" transform="rotate(-135 30 30)"/>
+    </svg>
+    <svg x="456" y="0" width="60" height="60" viewBox="0 0 60 60" version="1.1">
+      <rect x="29" y="8" width="2" height="22" fill="black" transform="rotate(-90 30 30)"/>
+    </svg>
+    <svg x="532" y="0" width="60" height="60" viewBox="0 0 60 60" version="1.1">
+      <rect x="29" y="8" width="2" height="22" fill="black" transform="rotate(-45 30 30)"/>
+    </svg>
+  </g>
+</svg>

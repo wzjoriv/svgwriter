@@ -1,3 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="200" viewBox="-7 -9 18 20" version="1.1">
-  <rect x="0" y="0" width="4" height="2" fill="tomato" transform="rotate(90 2 1)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="537.2598" height="207.874" viewBox="0 0 537.2598 207.874" version="1.1" font-family="sans-serif">
+  <g>
+    <svg x="0" y="0" width="321.2598" height="207.874" viewBox="0 0 85 55" version="1.1">
+      <rect x="5" y="5" width="75" height="20" fill="steelblue"/>
+      <text fill="white" font-size="8" transform="translate(21.6934 17.7539)">85 x 55 mm</text>
+    </svg>
+    <svg x="337.2598" y="0" width="200" height="200" viewBox="-9.2132 -19.2132 58.4264 58.4264" version="1.1">
+      <rect x="0" y="0" width="40" height="20" fill="tomato" transform="rotate(45 20 10)"/>
+    </svg>
+  </g>
 </svg>

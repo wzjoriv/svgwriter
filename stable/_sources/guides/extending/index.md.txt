@@ -24,6 +24,7 @@ doc = svg.Document(100, 60)
 doc.circle(50, 30, 20).effect.ember(color="#dc2626")
 print("ember" in svg.registry.effect.list())
 svg.registry.effect.unregister("ember")          # tests and notebooks can clean up
+doc
 ```
 
 The first positional parameter is what the entry works on, and every option is keyword-only with a
@@ -41,11 +42,28 @@ names. {doc}`../../development/registries` has the details.
 
 ## By kind
 
+These pages build entries of several kinds side by side:
+
 - {doc}`drawing`: shapes, sizes, patterns, interactions, fonts and themes
 - {doc}`motion`: animations, events and interpolators
-- {doc}`formats`: file formats, objects that draw themselves, converters and renderers
+- {doc}`formats`: file formats, clipboard entries, objects that draw themselves, converters and renderers
 - {doc}`project-presets`: starter folders for `svgwriter new`
 - {doc}`packages`: ship your entries as a pip-installable package
+
+The other kinds are shown next to the built-in entries they join:
+
+| Registry | Guide |
+| --- | --- |
+| `svg.registry.component` | [Components from packages](../components.md#components-from-packages) |
+| `svg.registry.icon` | [Your own icon](../icons.md#your-own-icon) |
+| `svg.registry.gradient`, `marker`, `pattern`, `effect` | [Presets of your own](../presets.md#presets-of-your-own) |
+| `svg.registry.filter` | [Your own filter](../filters.md#your-own-filter) |
+| `svg.registry.path_effect` | [Path effects](../paths.md#path-effects) |
+| `svg.registry.callout` | [Callouts](../layout.md#callouts) |
+| `svg.registry.colormap` | [Colormaps](../colors.md#colormaps) |
+| `svg.registry.color_space`, `profile` | [Your own color spaces and profiles](../colors.md#your-own-color-spaces-and-profiles) |
+| `svg.registry.shape3d`, `material`, `renderer3d` | [Meshes](../3d.md#meshes), [Materials](../3d.md#materials), [Renderers](../3d.md#renderers) |
+| `svg.registry.video_backend` | [Choosing a video backend](../scenes-and-video.md#choosing-a-video-backend) |
 
 ```{toctree}
 :hidden:

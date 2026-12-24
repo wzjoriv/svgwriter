@@ -1,3 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="87.9636" viewBox="-4.8594 7.6875 92.6875 40.7656" version="1.1">
-  <text x="0" y="40" font-family="Brand Sans" font-size="32">Hello</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="60" viewBox="0 0 240 60" version="1.1">
+  <text x="10" y="25" font-family="Arial" font-size="18">Regular</text>
+  <text x="10" y="50" font-family="Arial" font-style="italic" font-size="18" font-weight="bold">Bold italic</text>
 </svg>

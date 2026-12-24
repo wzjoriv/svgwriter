@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="54.6667" height="27.3333" viewBox="0 0 54.6667 27.3333" version="1.1">
+  <defs>
+    <symbol id="sa1fda5_icon-brand-badge" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M8 12.5 L11 15.5 L16.5 9"/>
+    </symbol>
+    <symbol id="sa1fda5_icon-brand-badge-filled" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="currentColor"/>
+      <path d="M8 12.5 L11 15.5 L16.5 9" stroke="white"/>
+    </symbol>
+  </defs>
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;padding&quot;:2,&quot;gap&quot;:4}" svgwriter:hash="f8bd2d616da146f3">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="teal" transform="translate(-0.3333 -0.3333)">
+      <use width="28" height="28" xlink:href="#sa1fda5_icon-brand-badge"/>
+    </g>
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="teal" transform="translate(27 -0.3333)">
+      <use width="28" height="28" xlink:href="#sa1fda5_icon-brand-badge-filled"/>
+    </g>
+  </g>
+</svg>

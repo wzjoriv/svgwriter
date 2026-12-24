@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120" viewBox="0 0 200 120" version="1.1" font-family="sans-serif">
+  <rect x="10" y="10" width="80" height="50" rx="6" fill="tomato"/>
+  <circle cx="0" cy="0" r="30" fill="teal" transform="translate(150 35)"/>
+  <text transform="translate(31.4492 91.5938)">Hello</text>
+</svg>

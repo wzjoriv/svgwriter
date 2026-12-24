@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="100" height="40" viewBox="0 0 100 40" version="1.1">
-  <style id="s78a3f5_svgwriter-theme" type="text/css">.s78a3f5_role-ink { stroke:#1f2933 }</style>
-  <rect id="s78a3f5_rect1" x="0" y="10" width="20" height="20"/>
-  <rect id="s78a3f5_rect2" x="80" y="10" width="20" height="20" transform="translate(0 10)"/>
-  <path d="M20 21.25 L80 28.75" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#s78a3f5_rect1" inkscape:connection-end="#s78a3f5_rect2" class="s78a3f5_role-ink" stroke="#1f2933"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="100" height="40" viewBox="0 0 100 40" version="1.1" font-family="sans-serif">
+  <style id="s59d5fe_svgwriter-theme" type="text/css">.s59d5fe_role-ink { stroke:#1f2933 }</style>
+  <rect id="s59d5fe_rect1" x="0" y="10" width="20" height="20"/>
+  <rect id="s59d5fe_rect2" x="80" y="10" width="20" height="20"/>
+  <path d="M20 20 L80 20" fill="none" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#s59d5fe_rect1" inkscape:connection-end="#s59d5fe_rect2" class="s59d5fe_role-ink" stroke="#1f2933"/>
+  <text transform="translate(37.8203 12.6797)">yes</text>
 </svg>

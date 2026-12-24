@@ -1,8 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="360" height="140" viewBox="0 0 360 140" version="1.1">
-  <style id="s841c7a_svgwriter-theme" type="text/css">.s841c7a_role-body { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:12px;font-weight:400 }
-.s841c7a_role-heading-1 { fill:#0f766e;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:60.75px;font-weight:700 }
-.s841c7a_role-heading-3 { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:27px;font-weight:700 }</style>
-  <text x="12" y="62" class="s841c7a_role-heading-1" fill="#0f766e" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="60.75px" font-weight="700">Bold claim</text>
-  <text x="12" y="100" class="s841c7a_role-heading-3" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="27px" font-weight="700">Supporting point</text>
-  <text x="12" y="126" class="s841c7a_role-body" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12px" font-weight="400">Details in body text.</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="420" height="140" viewBox="0 0 420 140" version="1.1" font-family="sans-serif">
+  <style id="s8c5c69_svgwriter-theme" type="text/css">.s8c5c69_role-background { fill:#ffffff;stroke:none }
+.s8c5c69_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s8c5c69_role-title { fill:#0f766e;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }
+/* theme scopes */
+.s8c5c69_theme-default-dark.s8c5c69_theme-default-dark.s8c5c69_role-box { fill:#1f2937;stroke:#515662;stroke-width:1px }
+.s8c5c69_theme-default-dark.s8c5c69_theme-default-dark.s8c5c69_role-scope { fill:#e5e7eb;color:#e5e7eb }
+.s8c5c69_theme-default-dark.s8c5c69_theme-default-dark.s8c5c69_role-title { fill:#99f6e4;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }</style>
+  <rect x="0" y="0" width="420" height="140" data-svgwriter-background="true" class="s8c5c69_role-background" fill="#ffffff" stroke="none"/>
+  <g>
+    <rect x="16" y="16" width="180" height="108" rx="10" class="s8c5c69_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+    <text x="32" y="56" class="s8c5c69_role-title" fill="#0f766e" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="24px" font-weight="700">Day</text>
+    <text x="32" y="96">plain text</text>
+  </g>
+  <g svgwriter:color-scheme="dark" class="s8c5c69_role-scope s8c5c69_theme-default-dark" fill="#e5e7eb" color="#e5e7eb">
+    <rect x="224" y="16" width="180" height="108" rx="10" class="s8c5c69_role-box s8c5c69_theme-default-dark" fill="#1f2937" stroke="#515662" stroke-width="1px"/>
+    <text x="240" y="56" class="s8c5c69_role-title s8c5c69_theme-default-dark" fill="#99f6e4" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="24px" font-weight="700">Night</text>
+    <text x="240" y="96">plain text</text>
+  </g>
 </svg>

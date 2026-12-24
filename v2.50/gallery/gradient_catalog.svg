@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="800" height="404.2188" viewBox="0 0 800 404.2188" version="1.1" font-family="sans-serif">
+  <defs>
+    <linearGradient id="linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#120b33"/>
+      <stop offset="0.04" stop-color="#1a1142"/>
+      <stop offset="0.08" stop-color="#221752"/>
+      <stop offset="0.12" stop-color="#2b1d63"/>
+      <stop offset="0.16" stop-color="#342374"/>
+      <stop offset="0.2" stop-color="#3d2a85"/>
+      <stop offset="0.24" stop-color="#294696"/>
+      <stop offset="0.28" stop-color="#00609e"/>
+      <stop offset="0.32" stop-color="#00779e"/>
+      <stop offset="0.36" stop-color="#008c98"/>
+      <stop offset="0.4" stop-color="#1f9e8f"/>
+      <stop offset="0.44" stop-color="#2cae98"/>
+      <stop offset="0.48" stop-color="#3abf9f"/>
+      <stop offset="0.52" stop-color="#4acfa6"/>
+      <stop offset="0.56" stop-color="#5ce0ab"/>
+      <stop offset="0.6" stop-color="#6ff0b0"/>
+      <stop offset="0.64" stop-color="#4acaa2"/>
+      <stop offset="0.68" stop-color="#2fa48f"/>
+      <stop offset="0.72" stop-color="#1e7e78"/>
+      <stop offset="0.76" stop-color="#175b5d"/>
+      <stop offset="0.8" stop-color="#123a3f"/>
+      <stop offset="0.84" stop-color="#0e323a"/>
+      <stop offset="0.88" stop-color="#0b2a35"/>
+      <stop offset="0.92" stop-color="#092330"/>
+      <stop offset="0.96" stop-color="#081b2a"/>
+      <stop offset="1" stop-color="#071423"/>
+    </linearGradient>
+    <linearGradient id="linearGradient2" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="0.1" stop-color="#007885"/>
+      <stop offset="0.2" stop-color="#0075a1"/>
+      <stop offset="0.3" stop-color="#006dbe"/>
+      <stop offset="0.4" stop-color="#005dd6"/>
+      <stop offset="0.5" stop-color="#4f46e5"/>
+      <stop offset="0.6" stop-color="#a045d5"/>
+      <stop offset="0.7" stop-color="#dc4caa"/>
+      <stop offset="0.8" stop-color="#ff6473"/>
+      <stop offset="0.9" stop-color="#ff8e37"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+    <linearGradient id="linearGradient3" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0" stop-color="#fff3b0"/>
+      <stop offset="0.05" stop-color="#feea9c"/>
+      <stop offset="0.1" stop-color="#fde187"/>
+      <stop offset="0.15" stop-color="#fdd771"/>
+      <stop offset="0.2" stop-color="#fecd59"/>
+      <stop offset="0.25" stop-color="#ffc23d"/>
+      <stop offset="0.3" stop-color="#ffb22b"/>
+      <stop offset="0.35" stop-color="#ffa21b"/>
+      <stop offset="0.4" stop-color="#fd9212"/>
+      <stop offset="0.45" stop-color="#fa8215"/>
+      <stop offset="0.5" stop-color="#f6711f"/>
+      <stop offset="0.55" stop-color="#ed6319"/>
+      <stop offset="0.6" stop-color="#e45513"/>
+      <stop offset="0.65" stop-color="#db4710"/>
+      <stop offset="0.7" stop-color="#d2370e"/>
+      <stop offset="0.75" stop-color="#c8250e"/>
+      <stop offset="0.8" stop-color="#b11f10"/>
+      <stop offset="0.85" stop-color="#9a1910"/>
+      <stop offset="0.9" stop-color="#84140f"/>
+      <stop offset="0.95" stop-color="#6f0f0d"/>
+      <stop offset="1" stop-color="#5a0a0a"/>
+    </linearGradient>
+    <linearGradient id="linearGradient4" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#d6e8a4"/>
+      <stop offset="0.0667" stop-color="#c7de96"/>
+      <stop offset="0.1333" stop-color="#b7d488"/>
+      <stop offset="0.2" stop-color="#a7cb7b"/>
+      <stop offset="0.2667" stop-color="#97c16e"/>
+      <stop offset="0.3333" stop-color="#86b862"/>
+      <stop offset="0.4" stop-color="#77ac5a"/>
+      <stop offset="0.4667" stop-color="#69a052"/>
+      <stop offset="0.5333" stop-color="#5b944b"/>
+      <stop offset="0.6" stop-color="#4d8943"/>
+      <stop offset="0.6667" stop-color="#3f7d3c"/>
+      <stop offset="0.7333" stop-color="#367039"/>
+      <stop offset="0.8" stop-color="#2e6335"/>
+      <stop offset="0.8667" stop-color="#275631"/>
+      <stop offset="0.9333" stop-color="#20492c"/>
+      <stop offset="1" stop-color="#1b3d26"/>
+    </linearGradient>
+    <linearGradient id="linearGradient5" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="white" stop-opacity="0.6"/>
+      <stop offset="0.48" stop-color="white" stop-opacity="0.25"/>
+      <stop offset="0.5" stop-color="white" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="white" stop-opacity="0.16"/>
+    </linearGradient>
+    <linearGradient id="linearGradient6" x1="0.067" y1="0.25" x2="0.933" y2="0.75">
+      <stop offset="0" stop-color="#4cdbe3"/>
+      <stop offset="0.1667" stop-color="#86caff"/>
+      <stop offset="0.3333" stop-color="#d0b2ff"/>
+      <stop offset="0.5" stop-color="#ffa3cf"/>
+      <stop offset="0.6667" stop-color="#ffa988"/>
+      <stop offset="0.8333" stop-color="#e2c162"/>
+      <stop offset="1" stop-color="#9ad78c"/>
+    </linearGradient>
+    <pattern id="pattern1" x="0" y="0" width="1" height="1" patternContentUnits="objectBoundingBox">
+      <rect x="0" y="0" width="1" height="1" fill="#60b7c0"/>
+      <rect x="0" y="0" width="1" height="1" fill="url(#radialGradient1)"/>
+      <rect x="0" y="0" width="1" height="1" fill="url(#radialGradient2)"/>
+      <rect x="0" y="0" width="1" height="1" fill="url(#radialGradient3)"/>
+      <rect x="0" y="0" width="1" height="1" fill="url(#radialGradient4)"/>
+    </pattern>
+    <radialGradient id="radialGradient1" cx="0" cy="0" r="0.9">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="1" stop-color="#0f766e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radialGradient2" cx="1" cy="0" r="0.9">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="1" stop-color="#4f46e5" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radialGradient3" cx="1" cy="1" r="0.9">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="1" stop-color="#fbbf24" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="radialGradient4" cx="0" cy="1" r="0.9">
+      <stop offset="0" stop-color="#f4f6f8"/>
+      <stop offset="1" stop-color="#f4f6f8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="linearGradient7" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.22" stop-color="#666d78"/>
+      <stop offset="0.45" stop-color="#ffffff"/>
+      <stop offset="0.5" stop-color="#8c939e"/>
+      <stop offset="0.72" stop-color="#dfe1e4"/>
+      <stop offset="1" stop-color="#4e545c"/>
+    </linearGradient>
+    <linearGradient id="linearGradient8" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#ff2bd6"/>
+      <stop offset="0.1" stop-color="#e72be5"/>
+      <stop offset="0.2" stop-color="#cd2bf1"/>
+      <stop offset="0.3" stop-color="#b22bf9"/>
+      <stop offset="0.4" stop-color="#972bfe"/>
+      <stop offset="0.5" stop-color="#7b2bff"/>
+      <stop offset="0.6" stop-color="#5d63ff"/>
+      <stop offset="0.7" stop-color="#278dff"/>
+      <stop offset="0.8" stop-color="#00afff"/>
+      <stop offset="0.9" stop-color="#00cdff"/>
+      <stop offset="1" stop-color="#00e5ff"/>
+    </linearGradient>
+    <linearGradient id="linearGradient9" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#e0f7fa"/>
+      <stop offset="0.05" stop-color="#c7f0f5"/>
+      <stop offset="0.1" stop-color="#ade8f0"/>
+      <stop offset="0.15" stop-color="#92e0eb"/>
+      <stop offset="0.2" stop-color="#73d8e6"/>
+      <stop offset="0.25" stop-color="#4dd0e1"/>
+      <stop offset="0.3" stop-color="#36c3df"/>
+      <stop offset="0.35" stop-color="#1db5dc"/>
+      <stop offset="0.4" stop-color="#00a6d9"/>
+      <stop offset="0.45" stop-color="#0097d6"/>
+      <stop offset="0.5" stop-color="#0288d1"/>
+      <stop offset="0.55" stop-color="#027ec6"/>
+      <stop offset="0.6" stop-color="#0274bb"/>
+      <stop offset="0.65" stop-color="#026ab1"/>
+      <stop offset="0.7" stop-color="#0160a6"/>
+      <stop offset="0.75" stop-color="#01579b"/>
+      <stop offset="0.8" stop-color="#0c4985"/>
+      <stop offset="0.85" stop-color="#0f3c6f"/>
+      <stop offset="0.9" stop-color="#0f3059"/>
+      <stop offset="0.95" stop-color="#0d2445"/>
+      <stop offset="1" stop-color="#0a1931"/>
+    </linearGradient>
+    <linearGradient id="linearGradient10" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#a9eee5"/>
+      <stop offset="0.1" stop-color="#a6ecf4"/>
+      <stop offset="0.2" stop-color="#abe9ff"/>
+      <stop offset="0.3" stop-color="#b5e5ff"/>
+      <stop offset="0.4" stop-color="#c2e0ff"/>
+      <stop offset="0.5" stop-color="#d2dbff"/>
+      <stop offset="0.6" stop-color="#edd2ff"/>
+      <stop offset="0.7" stop-color="#ffccea"/>
+      <stop offset="0.8" stop-color="#ffcccd"/>
+      <stop offset="0.9" stop-color="#ffd2b5"/>
+      <stop offset="1" stop-color="#f4dba9"/>
+    </linearGradient>
+    <radialGradient id="radialGradient5" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fbbf24"/>
+      <stop offset="0.2" stop-color="#c4b931"/>
+      <stop offset="0.4" stop-color="#8daf4b"/>
+      <stop offset="0.6" stop-color="#5a9f5f"/>
+      <stop offset="0.8" stop-color="#2e8c6b"/>
+      <stop offset="1" stop-color="#0f766e"/>
+    </radialGradient>
+    <linearGradient id="linearGradient11" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#1f6fc2"/>
+      <stop offset="0.0667" stop-color="#2b79c9"/>
+      <stop offset="0.1333" stop-color="#3784cf"/>
+      <stop offset="0.2" stop-color="#438ed6"/>
+      <stop offset="0.2667" stop-color="#4e98dc"/>
+      <stop offset="0.3333" stop-color="#5aa2e3"/>
+      <stop offset="0.4" stop-color="#6aace6"/>
+      <stop offset="0.4667" stop-color="#79b5e9"/>
+      <stop offset="0.5333" stop-color="#89bfec"/>
+      <stop offset="0.6" stop-color="#98c8ef"/>
+      <stop offset="0.6667" stop-color="#a8d1f2"/>
+      <stop offset="0.7333" stop-color="#b4d8f4"/>
+      <stop offset="0.8" stop-color="#c1def6"/>
+      <stop offset="0.8667" stop-color="#cde5f7"/>
+      <stop offset="0.9333" stop-color="#d9ecf9"/>
+      <stop offset="1" stop-color="#e6f2fb"/>
+    </linearGradient>
+    <linearGradient id="linearGradient12" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#3a5c9e"/>
+      <stop offset="0.05" stop-color="#4a6ba9"/>
+      <stop offset="0.1" stop-color="#5b7ab4"/>
+      <stop offset="0.15" stop-color="#6c8ac0"/>
+      <stop offset="0.2" stop-color="#7d99cb"/>
+      <stop offset="0.25" stop-color="#8fa9d6"/>
+      <stop offset="0.3" stop-color="#b1a8da"/>
+      <stop offset="0.35" stop-color="#cfa9d2"/>
+      <stop offset="0.4" stop-color="#e6aec2"/>
+      <stop offset="0.45" stop-color="#f2b8b1"/>
+      <stop offset="0.5" stop-color="#f4c6a5"/>
+      <stop offset="0.55" stop-color="#f6c29d"/>
+      <stop offset="0.6" stop-color="#f9bf94"/>
+      <stop offset="0.65" stop-color="#fbbb8c"/>
+      <stop offset="0.7" stop-color="#fdb783"/>
+      <stop offset="0.75" stop-color="#ffb37a"/>
+      <stop offset="0.8" stop-color="#ffba7b"/>
+      <stop offset="0.85" stop-color="#ffc27e"/>
+      <stop offset="0.9" stop-color="#ffc981"/>
+      <stop offset="0.95" stop-color="#ffd185"/>
+      <stop offset="1" stop-color="#ffd88a"/>
+    </linearGradient>
+    <linearGradient id="linearGradient13" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#2b1055"/>
+      <stop offset="0.05" stop-color="#481866"/>
+      <stop offset="0.1" stop-color="#691e72"/>
+      <stop offset="0.15" stop-color="#8c2477"/>
+      <stop offset="0.2" stop-color="#b12a74"/>
+      <stop offset="0.25" stop-color="#d53369"/>
+      <stop offset="0.3" stop-color="#df4365"/>
+      <stop offset="0.35" stop-color="#e85262"/>
+      <stop offset="0.4" stop-color="#f16160"/>
+      <stop offset="0.45" stop-color="#f86f5f"/>
+      <stop offset="0.5" stop-color="#ff7e5f"/>
+      <stop offset="0.55" stop-color="#ff8961"/>
+      <stop offset="0.6" stop-color="#ff9565"/>
+      <stop offset="0.65" stop-color="#ff9f6b"/>
+      <stop offset="0.7" stop-color="#ffaa72"/>
+      <stop offset="0.75" stop-color="#feb47b"/>
+      <stop offset="0.8" stop-color="#ffbd80"/>
+      <stop offset="0.85" stop-color="#ffc786"/>
+      <stop offset="0.9" stop-color="#ffd08d"/>
+      <stop offset="0.95" stop-color="#ffd996"/>
+      <stop offset="1" stop-color="#ffe29f"/>
+    </linearGradient>
+    <linearGradient id="linearGradient14" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="0.2" stop-color="#2e8c6b"/>
+      <stop offset="0.4" stop-color="#5a9f5f"/>
+      <stop offset="0.6" stop-color="#8daf4b"/>
+      <stop offset="0.8" stop-color="#c4b931"/>
+      <stop offset="1" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <g svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16]}],&quot;padding&quot;:16,&quot;fill&quot;:&quot;white&quot;,&quot;sizing&quot;:&quot;geometry&quot;,&quot;columns&quot;:7,&quot;gap&quot;:16,&quot;align&quot;:&quot;start&quot;,&quot;justify&quot;:&quot;center&quot;}" svgwriter:hash="2ae0dc400d010ab4">
+    <rect x="0" y="0" width="800" height="404.2188" fill="white"/>
+    <g transform="translate(16 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="cfa8673ecf2e85b0">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient1)"/>
+      <text fill="#475569" font-size="12" transform="translate(30.6562 110.8633)">aurora</text>
+    </g>
+    <g transform="translate(128 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="71607b63d0900a0e">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient2)"/>
+      <text fill="#475569" font-size="12" transform="translate(33.3193 110.8633)">blend</text>
+    </g>
+    <g transform="translate(240 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="42c61cb73870bda1">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient3)"/>
+      <text fill="#475569" font-size="12" transform="translate(39.665 110.8633)">fire</text>
+    </g>
+    <g transform="translate(352 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="843db286b033c0b5">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient4)"/>
+      <text fill="#475569" font-size="12" transform="translate(32.9941 110.8633)">forest</text>
+    </g>
+    <g transform="translate(464 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8c18cbe9d4921b29">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient5)"/>
+      <text fill="#475569" font-size="12" transform="translate(33.9932 110.8633)">glass</text>
+    </g>
+    <g transform="translate(576 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="bdccccffa91f121b">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient6)"/>
+      <text fill="#475569" font-size="12" transform="translate(22.3213 110.8633)">iridescent</text>
+    </g>
+    <g transform="translate(688 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="967051bbd96eff70">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#pattern1)"/>
+      <text fill="#475569" font-size="12" transform="translate(33.3281 110.8633)">mesh</text>
+    </g>
+    <g transform="translate(16 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="da9fe715af67d93e">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient7)"/>
+      <text fill="#475569" font-size="12" transform="translate(27.6621 110.8633)">metallic</text>
+    </g>
+    <g transform="translate(128 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d70c8a37c3c3bacb">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient8)"/>
+      <text fill="#475569" font-size="12" transform="translate(34.6523 110.8633)">neon</text>
+    </g>
+    <g transform="translate(240 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="51cb5d28a09b1c9d">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient9)"/>
+      <text fill="#475569" font-size="12" transform="translate(31.6523 110.8633)">ocean</text>
+    </g>
+    <g transform="translate(352 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="bf493fde5050e7a7">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient10)"/>
+      <text fill="#475569" font-size="12" transform="translate(31.9893 110.8633)">pastel</text>
+    </g>
+    <g transform="translate(464 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8f56740b46521201">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#radialGradient5)"/>
+      <text fill="#475569" font-size="12" transform="translate(33.3252 110.8633)">radial</text>
+    </g>
+    <g transform="translate(576 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4688e71ba4869933">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient11)"/>
+      <text fill="#475569" font-size="12" transform="translate(39 110.8633)">sky</text>
+    </g>
+    <g transform="translate(688 145.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="fabdc168dff0998d">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient12)"/>
+      <text fill="#475569" font-size="12" transform="translate(28.6582 110.8633)">sunrise</text>
+    </g>
+    <g transform="translate(16 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4b5da0d5c3e6c3e2">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient13)"/>
+      <text fill="#475569" font-size="12" transform="translate(30.3223 110.8633)">sunset</text>
+    </g>
+    <g transform="translate(128 274.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4b2ca0bfcb054a2d">
+      <rect x="0" y="0" width="96" height="96" rx="10" fill="url(#linearGradient14)"/>
+      <text fill="#475569" font-size="12" transform="translate(31.3242 110.8633)">theme</text>
+    </g>
+  </g>
+</svg>

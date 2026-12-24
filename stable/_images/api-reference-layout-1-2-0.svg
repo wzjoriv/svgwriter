@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="300" height="200" viewBox="0 0 300 200" version="1.1" font-family="sans-serif">
-  <style id="sb2b885_svgwriter-theme" type="text/css">.sb2b885_role-surface { fill:#f4f6f8;stroke:none }
-.sb2b885_role-shape { fill:#0f766e;stroke:none }</style>
-  <polygon points="250,130 255.8779,141.9098 269.0211,143.8197 259.5106,153.0902 261.7557,166.1803 250,160 238.2443,166.1803 240.4894,153.0902 230.9789,143.8197 244.1221,141.9098" class="sb2b885_role-shape" fill="#0f766e" stroke="none"/>
+  <style id="se7c572_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.se7c572_role-surface { fill:#f4f6f8;stroke:none }
+.se7c572_role-shape { fill:#0f766e;stroke:none }</style>
+  <polygon id="se7c572_polygon1" points="250,130 255.8779,141.9098 269.0211,143.8197 259.5106,153.0902 261.7557,166.1803 250,160 238.2443,166.1803 240.4894,153.0902 230.9789,143.8197 244.1221,141.9098" class="se7c572_role-shape" fill="#0f766e" stroke="none"/>
   <g>
-    <path d="M0 8 A8 8 0 0 1 8 0 L47.1406 0 A8 8 0 0 1 55.1406 8 L55.1406 16.64 L227.5178 135.0653 L55.1406 27.2 L55.1406 27.2 A8 8 0 0 1 47.1406 35.2 L8 35.2 A8 8 0 0 1 0 27.2 Z" class="sb2b885_role-surface" fill="#f4f6f8" stroke="none"/>
+    <path d="M0 8 A8 8 0 0 1 8 0 L47.1406 0 A8 8 0 0 1 55.1406 8 L55.1406 16.64 L236.8315 140.4611 L55.1406 27.2 L55.1406 27.2 A8 8 0 0 1 47.1406 35.2 L8 35.2 A8 8 0 0 1 0 27.2 Z" class="se7c572_role-surface" fill="#f4f6f8" stroke="none"/>
     <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Look!&quot;}" svgwriter:hash="df7caa960dec7194">
       <text><tspan x="0" y="15.1469">Look!</tspan></text>
     </g>

@@ -1,4 +1,23 @@
-# Geometry and transforms
+# Place, transform and measure
+
+Put elements where you want them: beside, under or centered on other elements, turned, scaled or tipped in 3D,
+and measure where they ended up. To place many things at once, stacks and grids are in [Layout](layout.md);
+outlines, boolean operations and measuring along paths are in [Paths](paths.md).
+
+The quickest way to place something is next to something else:
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(220, 90)
+card = doc.rect(10, 10, 80, 50, rx=6, fill="steelblue")
+badge = doc.circle(0, 0, 8, fill="tomato").right_of(card, gap=6, align="top")
+note = doc.rect(0, 0, 80, 12, fill="gold").below(card, gap=4, align="left")
+doc
+```
+
+The rest of this page explains what those calls change (the element's transform), the anchor things turn
+about, and every way to move, align and measure.
 
 ## Local geometry, one transform
 
@@ -7,14 +26,13 @@ exactly as given. Everything that places the element afterwards edits its transf
 affine {class}`~svgwriter.Matrix`.
 
 ```python
-import svgwriter as svg
-
 c = svg.circle(50, 50, 10, fill="tomato")
 c.translate(20, 0).rotate(90)
 print(c.cx)          # 50.0: the local geometry never changes
 print(c.position)    # Point(x=70.0, y=50.0): where the anchor (center) is now
 print(c.matrix)      # the transform as one matrix
 print(c)             # <circle cx="50" cy="50" r="10" transform="..."/>
+c
 ```
 
 ## The anchor
@@ -26,7 +44,7 @@ is the center of the element's bounding box and follows geometry edits; set it t
 doc = svg.Document(140, 140)
 doc.rect(30, 40, 40, 20, fill="#ccc")        # the original, for comparison
 r = doc.rect(30, 40, 40, 20, fill="steelblue")
-print(r.anchor)              # Point(x=20.0, y=10.0)
+print(r.anchor)              # Point(x=50.0, y=50.0): the center, in the rect's own coordinates
 r.anchor = (0, 0)            # pivot on the top-left corner from now on
 r.rotate(30)
 r.anchor = None              # back to the center
@@ -45,6 +63,7 @@ doc.rect(20, 20, 20, 20, fill="#ccc")                                       # wh
 a = doc.rect(20, 20, 20, 20, fill="tomato").rotate(90).translate(20, 0)            # right on screen
 b = doc.rect(20, 20, 20, 20, fill="royalblue").rotate(90).translate(20, 0, local=True)   # its own x axis: down
 print(a.position, b.position)
+doc
 ```
 
 | method | effect |
@@ -53,10 +72,11 @@ print(a.position, b.position)
 | `rotate(degrees, about=None)` | rotate, positive turns from +x towards +y |
 | `scale(sx, sy=None, about=None)` | scale; negative factors mirror |
 | `skew(x_degrees, y_degrees)` | shear |
-| `flip_x()`, `flip_y()` | mirror about the anchor |
+| `flip_x()`, `flip_y()` | mirror about the anchor (or `about=`) |
 | `apply(M)` | compose any matrix |
 | `place(x, y)` / `position = (x, y)` | move the anchor to a point |
 | `reset()` | drop the transform |
+| `transformed(M)` | a new `<path>` with the transform and then `M` baked into its coordinates |
 
 All return the element, so they chain. Gradients and patterns have the same methods; they edit
 `gradientTransform` and `patternTransform`.
@@ -161,6 +181,7 @@ results = [
 row = svg.Document(340, 60)
 row += svg.HStack(*results, gap=24, padding=10, align="center")  # the results side by side
 dot += (1, 1)                   # in place
+row
 ```
 
 `*` and `@` never bake coordinates. To fold the transform into the geometry, convert:
@@ -186,6 +207,7 @@ print(box.bbox)             # after it, in parent coordinates
 print(box.exact_bbox)       # tight box of the transformed outline
 for found, color in ((box.local_bbox, "tomato"), (box.bbox, "seagreen"), (box.exact_bbox, "purple")):
     doc.rect(*found, fill="none", stroke=color, stroke_width=1.5)      # the three boxes drawn on the shape
+doc
 ```
 
 `el.visual_bbox` is the box of what you see: `bbox` grown by half the stroke width, markers and filter
@@ -205,11 +227,81 @@ logo = svg.Polygon.regular(0, 0, 10, 5, fill="seagreen").place(100, 100, at="bot
 print(note.bbox.top, badge.bbox.left)
 placed = svg.Document(110, 110, view_box=(-5, -5, 110, 110))
 placed += [title, badge, note, logo]
+placed
 ```
 
 `place(x, y, at=...)` moves a named point onto a coordinate (or a point: `place(a.center)`, which
 converts from `a`'s coordinate space like the setters below); `align(target, at, to=...)` moves it onto a
 point of another element, box or `(x, y)`, so `a.align(b, "top", to="bottom")` stacks `a` under `b`.
+The names are `center`, the corners `top_left`, `top_right`, `bottom_left` and `bottom_right`, the edge
+middles `top_center`, `center_left`, `center_right` and `bottom_center`, and the edges `top`, `bottom`,
+`left` and `right` (each edge's middle). Text adds `baseline_left`, `baseline_center` and `baseline_right`,
+on the line its letters sit on, so `label.place(x, y, at="baseline_left")` puts text the way SVG's `x`
+and `y` do. An unknown name raises a `ValueError` listing the names.
+
+A document's page has the same edges and points: `doc.view_box` is a `ViewBox`, read like a `BBox`
+(`doc.view_box.center`, `doc.view_box.top_right`, `doc.view_box.point("bottom")`), and `align(doc, ...)`
+lines an element up with the page.
+
+On a turned, skewed or mirrored element, `place(..., at=)` reads the name on the element's own box and
+carries it along, the way `rotate(about=)` does: `at="top_left"` is the corner that was the top-left before
+it turned, so a tilted sign hangs from its own corner. `align`, `right_of` and the point attributes use the
+upright `bbox` instead:
+
+```python
+yard = svg.Document(160, 120)
+post = yard.rect(70, 20, 8, 90, fill="sienna")
+sign = yard.rect(0, 0, 60, 18, rx=3, fill="gold").rotate(15).place(post.top_right, at="top_left")
+yard.circle(*post.top_right, 2.5, fill="tomato")
+yard
+```
+
+### Margins and insets
+
+`box.inset(d)` moves every edge of a box inwards and `box.grow(d)` outwards, with `d` written like CSS
+padding: one distance, `(vertical, horizontal)` or `(top, right, bottom, left)`. Both return a box of the
+same kind, so `doc.view_box.inset(20)` is the page inside a 20-unit margin. `fit(box, padding=)` keeps that
+space clear when scaling into a box (or into a document's page):
+
+```python
+poster = svg.Document(240, 140)
+frame = poster.rect(*poster.view_box.inset(10), rx=8, fill="none", stroke="steelblue", stroke_width=2)
+art = poster.add(svg.paths.star(5, 30, 12, fill="gold")).fit(poster, padding=(22, 60, 46, 60))
+label = poster.text("Sale", font_size=14).place(poster.view_box.bottom_center + (0, -24), at="baseline_center")
+poster.rect(*label.bbox.grow((2, 6)), rx=4, fill="tomato").to_back()
+poster
+```
+
+### Beside another element
+
+`right_of`, `left_of`, `below` and `above` put an element next to another one (or a box), `gap=` units away
+from its edge. `align=` lines them up across: `"center"` (the default; `"middle"` and `"centre"` say the same), `"top"` or `"bottom"` beside,
+`"left"` or `"right"` above and below. `"start"` and `"end"` name the same edges (the top or left, the
+bottom or right), the words stacks use, so `below(card, align="end")` and `VStack(..., align="right")` both
+line up right edges; a side of the other axis (`below(align="top")`) raises an error saying so. Beside text,
+`align="baseline"` sets two texts on one line whatever their sizes:
+
+```python
+tag = svg.Document(200, 70)
+box = tag.rect(10, 10, 60, 30, rx=4, fill="steelblue")
+price = tag.text("42", font_size=28).right_of(box, gap=10)
+unit = tag.text("EUR", font_size=12).right_of(price, gap=3, align="baseline")   # sits on price's baseline
+tag
+```
+
+These moves happen once: moving `card` later leaves the badge where it was. With `keep=True` (on `place`,
+`align`, `right_of` and the others) the placement is kept, and the element follows its target whenever the
+target moves, until the document is written or measured:
+
+```python
+pinned = tag.circle(0, 0, 4, fill="seagreen").below(box, gap=4, keep=True)
+box.translate(0, 10)                         # the green dot moves along
+print(pinned.top - box.bottom)               # 4.0
+tag
+```
+
+To scale an element into a box, `el.fit(box, mode=, padding=)` keeps its aspect and centers it ([Layout](layout.md#figures-graphs-pictures-and-documents)).
+Drawing order (which element paints over which) is in [Drawing order](documents.md#drawing-order).
 
 Elements also have the box's edges and points as attributes. Reading one gives the edge (a number) or
 point of the element's bounds; assigning one moves the element so that edge or point lands there:
@@ -224,6 +316,41 @@ pin.center = card.bottom_right            # on the card's corner
 print(heading.top_left, pin.center)
 sheet = svg.Document(140, 90)
 sheet += [card, heading, pin]
+sheet
+```
+
+## Points as vectors
+
+A `Point` is also a vector: `+` and `-` add and subtract, `*` scales, `p.length` (or `abs(p)`) is its
+length, `p.angle` its direction (0 to the right, 90 down the page, as `rotate` turns), `p.normalize()` the
+same direction at length 1 and `p.rotate(degrees, about=)` a turned copy. Together they build things from
+proportions instead of coordinates:
+
+```python
+clock = svg.Document(160, 160)
+face = clock.circle(*clock.view_box.center, 60, fill="white", stroke="black", stroke_width=3)
+hub = face.center
+for hour in range(12):
+    tick = hub + svg.Point(0, -60).rotate(hour * 30)
+    clock.line(*(hub + (tick - hub) * 0.85), *tick, stroke="black", stroke_width=2)
+hand = hub + (face.at_angle(-60) - hub).normalize() * 40
+clock.line(*hub, *hand, stroke="tomato", stroke_width=4, stroke_linecap="round")
+clock
+```
+
+### A point on the outline at an angle
+
+`el.at(t)` walks an outline by length; `el.at_angle(degrees)` aims instead: it casts a ray from the
+element's center (or from `about=`) and returns where the ray leaves the outline, on any shape, text or
+`PathData`. It is exact for circles, ellipses, curves and arcs, under any transform, so labels and
+connectors can sit around a shape at even angles:
+
+```python
+wheel = svg.Document(220, 160)
+blob = wheel.ellipse(110, 80, 70, 40, fill="lightsteelblue").rotate(-15)
+for degrees in range(0, 360, 45):
+    wheel.circle(*blob.at_angle(degrees), 4, fill="tomato")
+wheel
 ```
 
 ## Coordinate spaces
@@ -234,7 +361,7 @@ that space, and assigning them to another element converts them, so things line 
 when they sit in differently transformed groups:
 
 ```python
-doc = svg.Document(200, 200)
+doc = svg.Document(120, 60)
 g1 = doc.add(svg.Group())
 g1.translate(50, 0).scale(2)
 g2 = doc.add(svg.Group())
@@ -246,6 +373,7 @@ label = g2.add(svg.rect(20, 4, fill="gold"))
 label.top = a.bottom + 4        # 4 units of a's space below a (8 on the page, since g1 doubles)
 link = doc.line(a.center_right, b.center_left, stroke="gray")
 print(b.center, a.to_page(a.center), b.to_page(b.center))
+doc
 ```
 
 - Arithmetic keeps the space: `a.center + (0, 8)` and `a.bottom + 4` still convert, with the offset
@@ -304,6 +432,7 @@ import numpy as np
 xs = np.linspace(0, 100, 50)
 cloud = svg.batch.circles(xs, 50 + 20 * np.sin(xs / 10), 2, fill=np.random.rand(50, 3))
 dots = cloud.items                       # ordinary elements, when you need to edit one by one
+cloud
 ```
 
 See [Performance and batches](batches.md) for every factory.
@@ -315,8 +444,8 @@ import numpy as np
 
 m = svg.Matrix.rotate(90) @ svg.Matrix.scale(2)
 points = np.array([[1.0, 0.0], [0.0, 1.0]])
-print(m @ points)                    # maps (..., 2) arrays in one step
-print(m.map(1, 0), m.map(points))   # the same as a method: a point, a pair or an array
+print((m @ points).round(6))         # maps (..., 2) arrays in one step
+print(m.map(1, 0), m.map(points).round(6))   # the same as a method: a point, a pair or an array
 print(svg.Matrix.rotate(90, about=(5, 5)).map(10, 5))  # rotate about a point, like el.rotate(about=)
 print(np.asarray(m).shape)           # (3, 3) homogeneous matrix
 ```

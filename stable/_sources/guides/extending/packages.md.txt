@@ -50,7 +50,7 @@ class Badge(svg.Group):
 # avatar/looks.py
 import svgwriter as svg
 
-theme = svg.themes.get("light").replace(name="avatar", palette={"primary": "#f59e0b"})
+theme = svg.themes.get("default").replace(name="avatar", palette={"primary": "#f59e0b"})
 
 
 def blush(element: svg.Element, *, color: str = "#fda4af") -> None:
@@ -111,7 +111,7 @@ way; {doc}`../../development/registries` lists every registry, and each one's gr
 ## When entries load
 
 Entry points load the first time a registry is listed or asked for a name it does not have, so they
-cost nothing until then, and a built-in lookup such as `svg.themes.get("dark")` never loads them. A plugin
+cost nothing until then, and a built-in lookup such as `svg.themes.get("default").dark` never loads them. A plugin
 that fails to import is reported once as a `RuntimeWarning` naming the entry point, and the rest of
 svgwriter keeps working.
 

@@ -1,10 +1,10 @@
-# Motion
+# Motion and interaction
 
-Animation in the file, and video driven by Python.
+Animation written into the file, video driven by Python, and controls on a drawing.
 
-- {doc}`/guides/animation`: SMIL animation for browsers, PowerPoint and GIF
-- {doc}`/guides/scenes-and-video`: scenes, per-frame updates and video
-- {doc}`/guides/widgets`: sliders and buttons on a drawing function
+- {doc}`/guides/animation`: SMIL animation, hover and click interactions, for browsers, PowerPoint and GIF
+- {doc}`/guides/scenes-and-video`: scenes, per-frame updates and video files in and out
+- {doc}`/guides/widgets`: sliders, buttons and pickers on a drawing function
 
 ```{toctree}
 :hidden:

@@ -1,3 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-8.5 -12.5 21 21" version="1.1">
-  <path d="M0 0 L4 0 L4 -4 L0 -4 L0 0 Z" fill="#9ecae1" fill-rule="evenodd" stroke="#3182bd" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="152.5874" viewBox="-8.25 -8.25 75.1045 57.3" version="1.1">
+  <style id="saab92d_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.saab92d_role-map-water { fill:#aed1ec;stroke:none }
+.saab92d_role-map-route { fill:none;stroke:#0f766e;stroke-width:3px;stroke-linecap:round;stroke-linejoin:round }
+.saab92d_role-map-text { fill:#1f2933;stroke:#ffffff;stroke-opacity:0.85;stroke-width:2px;stroke-linejoin:round;paint-order:stroke;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px }
+.saab92d_role-map-panel { fill:#ffffff;fill-opacity:0.85;stroke:#bcbfc2;stroke-width:0.5px }</style>
+  <g>
+    <rect x="0" y="0" width="58.6045" height="40.8" rx="3" fill="#ffffff" fill-opacity="0.85" stroke="#bcbfc2" stroke-width="0.5px" class="saab92d_role-map-panel"/>
+    <g>
+      <rect x="6" y="8.7" width="14" height="9" fill="#aed1ec" stroke="none" class="saab92d_role-map-water"/>
+      <line x1="6" y1="27.6" x2="20" y2="27.6" fill="none" stroke="#0f766e" stroke-width="3px" stroke-linecap="round" stroke-linejoin="round" class="saab92d_role-map-route"/>
+    </g>
+    <g>
+      <text x="26" y="16.35" fill="#1f2933" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2px" stroke-linejoin="round" paint-order="stroke" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" class="saab92d_role-map-text">Water</text>
+      <text x="26" y="30.75" fill="#1f2933" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2px" stroke-linejoin="round" paint-order="stroke" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" class="saab92d_role-map-text">Route</text>
+    </g>
+  </g>
 </svg>

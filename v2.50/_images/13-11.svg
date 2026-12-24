@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="330" viewBox="0 0 480 330" version="1.1">
+  <rect x="0" y="0" width="480" height="330" fill="#eef2f6"/>
+  <rect x="150" y="30" width="180" height="270" rx="14" fill="white" stroke="#cbd5e1"/>
+  <rect x="0" y="0" width="160" height="110" rx="8" fill="#e0f2fe" transform="translate(160 40)"/>
+  <polygon points="0,30 52,30 38,0 14,0" fill="#0369a1" transform="translate(214 58)"/>
+  <rect x="0" y="0" width="5" height="40" fill="#334155" transform="translate(237.5 88)"/>
+  <rect x="0" y="0" width="48" height="8" rx="4" fill="#334155" transform="translate(216 128)"/>
+  <circle cx="0" cy="0" r="7" fill="#fbbf24" transform="translate(240 88)"/>
+  <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="bold" transform="translate(158.6992 174.8848)">Desk lamp</text>
+  <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(159.8657 192.3418)">Warm LED, dimmable, 40 cm</text>
+  <text fill="#0369a1" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" transform="translate(159.3164 219.3682)">$24</text>
+  <rect x="0" y="0" width="118" height="32" rx="16" fill="#0369a1" transform="translate(160 258)"/>
+  <text fill="white" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" transform="translate(184.7734 278.5767)">Add to cart</text>
+  <rect x="0" y="0" width="34" height="32" rx="16" fill="white" stroke="#cbd5e1" transform="translate(286 258)"/>
+  <text fill="#e11d48" font-family="Arial, Helvetica, sans-serif" font-size="16" transform="translate(298.25 278.7148)">&#9829;</text>
+  <line x1="150" y1="300" x2="120" y2="300" stroke="#e11d48" stroke-width="1" stroke-dasharray="3 2"/>
+  <circle cx="150" cy="300" r="4" fill="#e11d48" stroke="white" stroke-width="1.5"/>
+  <text fill="#e11d48" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(37.2061 302.9111)">card.bottom_left</text>
+  <line x1="278" y1="274" x2="360" y2="274" stroke="#e11d48" stroke-width="1" stroke-dasharray="3 2"/>
+  <circle cx="278" cy="274" r="4" fill="#e11d48" stroke="white" stroke-width="1.5"/>
+  <text fill="#e11d48" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(363.2803 276.7795)">button.center_right</text>
+</svg>
