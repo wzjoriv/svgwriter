@@ -19,7 +19,7 @@ from .._constants import RASTER_CHUNK
 
 if TYPE_CHECKING:
     from . import RenderJob, RenderResult
-    from ._raster._shade import SampleGrid
+    from ._raster import SampleGrid
 
 __all__ = ["open3d_nearest", "render_open3d", "rays"]
 

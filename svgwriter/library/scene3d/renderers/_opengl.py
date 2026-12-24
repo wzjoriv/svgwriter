@@ -14,7 +14,7 @@ import numpy as np
 
 if TYPE_CHECKING:
     from . import RenderJob, RenderResult
-    from ._raster._shade import SampleGrid
+    from ._raster import SampleGrid
 
 __all__ = ["opengl_nearest", "render_opengl"]
 

@@ -16,6 +16,7 @@ import numpy as np
 
 from ..._constants import RASTER_LAYERS, RASTER_SUPERSAMPLING
 from ..._math import as_point_3d, unit
+from ._shade import SampleGrid
 
 if TYPE_CHECKING:
     from ...camera import Camera
@@ -23,7 +24,7 @@ if TYPE_CHECKING:
     from ._shade import Nearest
     from ._triangles import Triangles
 
-__all__ = ["downsample", "render_raster"]
+__all__ = ["SampleGrid", "downsample", "render_raster"]
 
 
 def render_raster(job: RenderJob, find: Nearest | None = None) -> RenderResult:
@@ -44,7 +45,7 @@ def render_raster(job: RenderJob, find: Nearest | None = None) -> RenderResult:
     """
     from .....model.elements import Image
     from .. import RenderResult
-    from ._shade import SampleGrid, composite, nearest, shadow_cover
+    from ._shade import composite, nearest, shadow_cover
     from ._triangles import gather, near_clip
 
     camera = job.camera

@@ -189,3 +189,10 @@ list, get, swatches = _browsing(RENDERERS3D, __name__, "scene3d.renderers")  # n
 from ...._internal._namespace import public_dir as _public_dir  # noqa: E402
 
 __dir__ = _public_dir(globals())
+
+
+def _preview(name: str) -> Element:
+    """A floor, a box and a ball drawn by the renderer *name*, for the ``svg.registry.renderer3d`` catalog."""
+    from ..view import renderer_preview
+
+    return renderer_preview(name)
