@@ -12,6 +12,8 @@ from typing import Any
 
 import numpy as np
 
+from ..._internal._messages import count
+
 __all__ = ["Table", "is_pandas", "plain", "series_table", "times_of", "values_of"]
 
 HINT = "pass a list of numbers, a dict of series, a numpy array or a pandas Series or DataFrame"
@@ -153,5 +155,5 @@ def series_table(data: Any, labels: Sequence[Any] | None, owner: str) -> Table:
     elif categories is None:
         categories = index if index is not None else [str(index + 1) for index in range(values.shape[1])]
     if len(categories) != values.shape[1]:
-        raise ValueError(f"{owner} has {values.shape[1]} values per series but {len(categories)} labels")
+        raise ValueError(f"{owner} has {count(values.shape[1], 'value')} per series but {count(len(categories), 'label')}")
     return Table(names, categories, values)

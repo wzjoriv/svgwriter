@@ -289,11 +289,11 @@ class LayoutChildren(LayoutBox):
         child : Element
             A child of this layout, or an element to add to it.
         point : str or (str, str)
-            One point for both boxes (``"top-right"`` puts the child's top-right corner on the layout's),
-            or a ``(child point, layout point)`` pair (``("center", "top-right")`` puts the child's center
-            on the layout's top-right corner). Points: ``"top-left"``, ``"top"``, ``"top-right"``,
-            ``"left"``, ``"center"``, ``"right"``, ``"bottom-left"``, ``"bottom"``, ``"bottom-right"``
-            (underscores work too).
+            One point for both boxes (``"top_right"`` puts the child's top-right corner on the layout's),
+            or a ``(child point, layout point)`` pair (``("center", "top_right")`` puts the child's center
+            on the layout's top-right corner). Points: ``"top_left"``, ``"top"``, ``"top_right"``,
+            ``"left"``, ``"center"``, ``"right"``, ``"bottom_left"``, ``"bottom"``, ``"bottom_right"``
+            (hyphens work too).
         offset : (length, length), optional
             Shift right and down. Defaults to ``(0, 0)``.
 
@@ -316,7 +316,7 @@ class LayoutChildren(LayoutBox):
         >>> import svgwriter as svg
         >>> badge = svg.circle(0, 0, 5)
         >>> card = svg.VStack(svg.rect(0, 0, 40, 20))
-        >>> _ = card.pin(badge, ("center", "top-right"))
+        >>> _ = card.pin(badge, ("center", "top_right"))
         >>> card.visual_bbox, badge.bbox.center
         (BBox(x=0.0, y=0.0, width=40.0, height=20.0), Point(x=40.0, y=0.0))
         """
@@ -351,7 +351,7 @@ class LayoutChildren(LayoutBox):
         >>> import svgwriter as svg
         >>> a, b = svg.rect(0, 0, 10, 10), svg.rect(0, 0, 10, 10)
         >>> row = svg.HStack(a, b)
-        >>> _ = row.pin(b, "top-right")
+        >>> _ = row.pin(b, "top_right")
         >>> _ = row.unpin(b)
         >>> b.bbox.x
         10.0

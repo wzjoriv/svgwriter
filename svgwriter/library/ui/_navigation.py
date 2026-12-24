@@ -8,6 +8,7 @@ from collections.abc import Sequence
 from typing import Any, Literal
 
 from ..._internal._component import component
+from ..._internal._messages import count
 from ...model.elements import Circle, Element, Group, Line, Rect
 from ._constants import BREADCRUMBS, LINE_BOX, STEPS, TAB_VARIANTS, TABS
 from ._style import (
@@ -296,7 +297,7 @@ class Steps(Group):
             raise ValueError("Steps has no steps: pass their names")
         current = int(self.current)
         if not 0 <= current <= len(names):
-            raise ValueError(f"steps current {self.current!r} is out of range for {len(names)} steps")
+            raise ValueError(f"steps current {self.current!r} is out of range for {count(len(names), 'step')}")
         tone = check_tone("steps", self.tone)
         size = font_of(self, "text")
         radius = size * STEPS["radius"]

@@ -142,7 +142,7 @@ def test_unknown_names_raise_one_error_with_one_message(registry: Registry[objec
     message = str(raised.value)
     assert message.startswith(f"unknown {registry.kind} 'zzz_unknown'") and message.endswith(f"({registry.adds} adds one)")
     assert isinstance(raised.value, KeyError) and isinstance(raised.value, ValueError)
-    assert isinstance(raised.value, AttributeError)
+    assert not isinstance(raised.value, AttributeError)
 
 
 def test_every_access_style_raises_the_same_error() -> None:
@@ -174,3 +174,34 @@ def test_unknown_callout_shape_lists_every_preset(make) -> None:
 
 def test_large_registry_suggests_without_listing_every_name() -> None:
     assert "one of" not in svg.registry.effect._unknown("neonn")
+
+
+@pytest.mark.parametrize("lookup", [lambda: svg.registry.icon.get("hart"), lambda: svg.registry.filter.get("glw"),
+                                    lambda: svg.rect(0, 0, 1, 1, filter="glw"), lambda: svg.colors.get("tomatoe")],
+                         ids=["icon", "filter", "filter-keyword", "color"])
+def test_a_name_lookup_is_no_attribute_error(lookup) -> None:
+    with pytest.raises(svg.errors.UnknownNameError) as caught:
+        lookup()
+    assert isinstance(caught.value, (KeyError, ValueError)) and not isinstance(caught.value, AttributeError)
+
+
+@pytest.mark.parametrize(("owner", "name"), [(lambda: svg.icons, "hart"), (lambda: svg.filters, "glw"),
+                                             (lambda: svg.colors, "tomatoe"), (lambda: svg.components, "nope"),
+                                             (lambda: svg.rect(0, 0, 1, 1).effect, "neonn"),
+                                             (lambda: svg.text("a").animate, "fade_inn"), (lambda: svg.themes, "nah")],
+                         ids=["icons", "filters", "colors", "components", "effect", "animate", "themes"])
+def test_a_name_read_as_an_attribute_is_a_member_error(owner, name: str) -> None:
+    catalog = owner()
+    assert not hasattr(catalog, name) and getattr(catalog, name, None) is None
+    with pytest.raises(svg.errors.UnknownMemberError, match="did you mean|unknown"):
+        getattr(catalog, name)
+
+
+def test_a_property_looking_a_name_up_does_not_hide_the_error() -> None:
+    class Holder:
+        @property
+        def shape(self) -> object:
+            return svg.registry.callout.get("missing")
+
+    with pytest.raises(svg.errors.UnknownNameError):
+        getattr(Holder(), "shape", None)

@@ -27,28 +27,52 @@ __all__ = [
     "ThemeError",
     "UnknownAttributeError",
     "UnknownKeywordError",
+    "UnknownMemberError",
     "UnknownNameError",
 ]
 
 
-class UnknownNameError(KeyError, ValueError, AttributeError):
+class UnknownNameError(KeyError, ValueError):
     """A name that no registry entry has; the message suggests the closest names and what adds one.
 
-    It is a ``KeyError`` (a failed lookup), a ``ValueError`` (a bad argument value) and an
-    ``AttributeError`` (``element.effect.neonn``), so whichever way the name was looked up, the natural
-    ``except`` catches it.
+    It is a ``KeyError`` (a failed lookup) and a ``ValueError`` (a bad argument value). It is not an
+    ``AttributeError``, so a property that looks a name up does not vanish into ``getattr(obj, name,
+    default)``; a name read as an attribute (``svg.icons.hart``, ``element.effect.neonn``) raises the
+    :class:`UnknownMemberError` subclass, which is one.
 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> isinstance(svg.errors.UnknownNameError("x"), (KeyError, ValueError, AttributeError))
-    True
+    >>> isinstance(svg.errors.UnknownNameError("x"), (KeyError, ValueError)), isinstance(
+    ...     svg.errors.UnknownNameError("x"), AttributeError)
+    (True, False)
     """
 
     __module__ = "svgwriter.errors"
 
     def __str__(self) -> str:
         return str(self.args[0]) if self.args else ""
+
+
+class UnknownMemberError(UnknownNameError, AttributeError):
+    """An unknown name read as an attribute of a catalog (``svg.icons.hart``, ``element.effect.neonn``).
+
+    It is an :class:`UnknownNameError` and an ``AttributeError``, so ``hasattr`` and ``getattr`` with a
+    default treat the name as missing.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> hasattr(svg.icons, "hart"), hasattr(svg.icons, "heart")
+    (False, True)
+    >>> try:
+    ...     svg.icons.hart
+    ... except svg.errors.UnknownNameError as error:
+    ...     print(type(error).__name__, "did you mean" in str(error))
+    UnknownMemberError True
+    """
+
+    __module__ = "svgwriter.errors"
 
 
 class UnknownAttributeError(AttributeError):

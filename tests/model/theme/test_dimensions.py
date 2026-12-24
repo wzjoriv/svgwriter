@@ -163,6 +163,13 @@ class TestCheck:
         assert any(line.startswith("dimensions.radiuss: unknown key; did you mean 'radius'") for line in found)
         assert any(line.startswith("dimensions.radius: -1 is out of range") for line in found)
 
+    def test_a_role_problem_names_the_property_path_once(self, tmp_path) -> None:
+        path = tmp_path / "brand.toml"
+        path.write_text('[roles.box]\nfil = "red"\n', encoding="utf-8")
+        (problem,) = svg.Theme.check(path)
+        assert problem.key == "roles.box.fil"
+        assert str(problem) == "roles.box.fil: unknown property 'fil'; did you mean 'fill' or 'filter'?"
+
     def test_a_good_file_has_no_problems(self, tmp_path) -> None:
         path = tmp_path / "soft.toml"
         DEFAULT.replace(name="soft", dimensions={"radius": 14}).save(path)

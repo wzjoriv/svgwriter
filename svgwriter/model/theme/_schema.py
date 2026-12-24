@@ -10,6 +10,7 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from typing import Any, Final
 
+from ..._internal._messages import suggest
 from ...errors import ThemeError
 from ._constants import (
     EXPRESSION_MARK,
@@ -22,7 +23,6 @@ from ._constants import (
     UNIT_DIGITS,
     UNIT_FACTORS,
 )
-from ._validate import suggest
 
 __all__ = ["KeySpec", "check_typed", "read_schema", "unit_factors"]
 

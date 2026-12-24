@@ -8,6 +8,7 @@ from collections.abc import Callable, Iterator, Mapping
 from typing import Any, ClassVar, Generic, Literal, TypeVar, overload
 
 from ..._internal._constants import ELEVATION_ROLES
+from ..._internal._messages import one_of, suggest
 from ..._internal._parts import BASE, EDITS, PARTS, adopt, capture, saved_edits
 from ..._internal._roles import role_name
 from ...model.elements import Group, Rect
@@ -70,7 +71,8 @@ def sample(width: float, height: float) -> Element:
 
 def _check_fit(mockup: Mockup, value: Any) -> FitMode:
     if value not in FITS:
-        raise ValueError(f"fit is \"contain\", \"cover\", \"fill\" or \"none\" (formerly None for \"none\"), got {value!r}")
+        hint = suggest(value, FITS, n=1) if isinstance(value, str) else ""
+        raise ValueError(f"fit is {one_of(FITS)}, got {value!r}{hint}")
     return value  # type: ignore[no-any-return]
 
 

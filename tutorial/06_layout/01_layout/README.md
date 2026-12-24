@@ -133,7 +133,7 @@ def tag(name: str, dollars: int, cents: int, unit: str, ribbon: str, paper: str,
                     padding=(3, 8), fill=color, corner_radius=3)
     card = svg.Overlay(body, label, padding=(12, 18, 14, 18), width=176, fill=paper, stroke=INK, stroke_width=2,
                    corner_radius=8, shadow="raised")
-    card.pin(label, "top-left", offset=(8, 8))
+    card.pin(label, "top_left", offset=(8, 8))
     return card
 
 
@@ -148,7 +148,7 @@ shelf.save("01_shelf_tags.svg")
 shelf
 ```
 
-<p align="center"><img src="outputs/15-1.png" alt="Figure 7 of Layout" width="480"></p>
+<p align="center"><img src="outputs/15-1.svg" alt="Figure 7 of Layout" width="480"></p>
 
 A layout can float a child, too. `display.pin` puts a memory badge on the display's top-right corner
 without changing the display's size, and a `TextBlock` wraps a long note to the card's width,
@@ -158,7 +158,7 @@ at most two lines.
 badge = svg.Overlay(svg.text("M", font_size=11).as_role("text"), padding=(2, 6),
                 fill="accent", corner_radius=8)
 display.add(badge)
-display.pin(badge, ("center", "top-right"), offset=(-8, 0))
+display.pin(badge, ("center", "top_right"), offset=(-8, 0))
 note = svg.TextBlock("Memory holds 3.14159265358979; press M again to recall it, or C twice to clear "
                      "both the display and the memory. Long-press any key to see what it does, and swipe the display "
                      "left to delete the last digit.", font_size=12, max_lines=2).as_role("caption")
@@ -167,7 +167,7 @@ doc.save("01_calculator_note.svg")
 doc
 ```
 
-<p align="center"><img src="outputs/17-1.png" alt="Figure 8 of Layout" width="352"></p>
+<p align="center"><img src="outputs/17-1.svg" alt="Figure 8 of Layout" width="352"></p>
 
 Two more layouts. A `Cascade` piles its children, each one `offset` further on and turned by an angle from
 the `rotate` range, like notes dropped on a desk. A `Callout` is a speech bubble: its outline fits the text
@@ -187,7 +187,7 @@ desk.save("01_callouts.svg")
 desk
 ```
 
-<p align="center"><img src="outputs/19-1.png" alt="Figure 9 of Layout" width="438"></p>
+<p align="center"><img src="outputs/19-1.svg" alt="Figure 9 of Layout" width="438"></p>
 
 `shape=` picks the bubble's outline: `"speech"` (the default), `"rect"`, `"round"`, `"thought"` and
 `"shout"`. Each one fits the text and follows the tail, and `svg.paths.callout(shape=...)` draws the same

@@ -9,6 +9,7 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._lazy import lazy_numpy
+from ..._internal._messages import count
 from ..._internal._pictured import Pictured
 from ..._internal._registry import Registry
 from ._constants import (
@@ -88,7 +89,7 @@ class Colormap(Pictured):
         places = tuple(float(stop) for stop in stops) if stops is not None else tuple(
             index / (len(points) - 1) for index in range(len(points)))
         if len(places) != len(points):
-            raise ValueError(f"a colormap needs one stop per color: {len(points)} colors, {len(places)} stops")
+            raise ValueError(f"a colormap needs one stop per color: {count(len(points), 'color')}, {count(len(places), 'stop')}")
         if any(later < earlier for earlier, later in zip(places, places[1:], strict=False)) or places[0] == places[-1]:
             raise ValueError(f"colormap stops must increase from first to last, got {list(places)}")
         self.colors = points

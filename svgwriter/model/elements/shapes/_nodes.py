@@ -8,6 +8,7 @@ import operator
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any, SupportsIndex, cast
 
+from ...._internal._messages import count
 from ...._internal._pictured import Pictured
 from ...pathdata.commands import ClosePath, CurveTo, MoveTo, PathCommand, QuadTo, SmoothCurveTo, SmoothQuadTo
 from ...pathdata.data import PathData
@@ -144,7 +145,7 @@ class PathNode(Pictured):
         """The number of this node's command in ``d``."""
         numbers = node_commands(self.path.d)
         if self.index >= len(numbers):
-            raise IndexError(f"the path has {len(numbers)} nodes now, node {self.index} is gone")
+            raise IndexError(f"the path has {count(len(numbers), 'node')} now, node {self.index} is gone")
         return numbers[self.index]
 
     def _rewrite(self, number: int, command: PathCommand) -> None:

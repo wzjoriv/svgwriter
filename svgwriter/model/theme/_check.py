@@ -12,9 +12,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._messages import suggest
 from ...errors import ThemeError
 from ._constants import FILE_KEYS, PACKAGE_KEYS, REFERENCE_RE, TYPED_SECTIONS
-from ._validate import suggest
 
 if TYPE_CHECKING:
     from ...types import PathLike
@@ -54,7 +54,11 @@ class Problem:
 
 
 def _problem(key: str, error: ThemeError) -> Problem:
+    """The problem *error* reports for *key*, or for the key inside it that the message names (``roles.box.fil``)."""
     message = str(error)
+    inner, colon, rest = message.partition(": ")
+    if colon and inner.startswith(f"{key}.") and " " not in inner:
+        key, message = inner, rest
     for prefix in (f"{key}: ", f"{key.partition('.')[0]}: "):
         if message.startswith(prefix):
             message = message[len(prefix):]

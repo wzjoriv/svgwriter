@@ -42,8 +42,9 @@ svg.registry.effect.unregister("ember")
 ```
 
 A taken name raises `ValueError` naming the function or module that owns it, built-ins included;
-`replace=True` replaces one on purpose. `svg.errors.UnknownNameError` is a `KeyError`, a `ValueError` and an
-`AttributeError`, and every lookup raises it with one message, whether by call or attribute:
+`replace=True` replaces one on purpose. `svg.errors.UnknownNameError` is a `KeyError` and a `ValueError`, and every lookup raises it with one
+message, whether by call or attribute; read as an attribute it is the `svg.errors.UnknownMemberError` subclass,
+also an `AttributeError`, so `hasattr` works while a property that looks a name up never hides the error:
 `el.effect.neonn` and `el.effect("neonn")` both say
 `unknown effect 'neonn'; did you mean 'neon'? (svg.registry.effect adds one)`.
 

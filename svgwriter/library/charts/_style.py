@@ -7,6 +7,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, TypeVar
 
+from ..._internal._messages import count
 from ..._internal._roles import themed_role
 from ...model.elements.core import Element
 from ...model.elements.text import Text
@@ -38,7 +39,7 @@ def highlighted(highlight: Any, names: Sequence[str], owner: str) -> set[int]:
     for pick in picks:
         if isinstance(pick, int) and not isinstance(pick, bool):
             if not -len(names) <= pick < len(names):
-                raise ValueError(f"{owner} highlight index {pick} is out of range for {len(names)} items")
+                raise ValueError(f"{owner} highlight index {pick} is out of range for {count(len(names), 'item')}")
             found.add(pick % len(names))
         elif str(pick) in names:
             found.add(names.index(str(pick)))

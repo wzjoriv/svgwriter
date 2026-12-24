@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any
 
 from ...._internal._constants import PX_PER_INCH
 from ...._internal._magic import PNG_SIGNATURE
+from ...._internal._messages import count
 from ._constants import ANIMATION_MIN_DELAY, ANIMATION_SHORT_DELAY, KEY_TIME_DIGITS
 
 if TYPE_CHECKING:
@@ -72,7 +73,7 @@ def read_raster(data: bytes, *, frame: int | None = None) -> Document:
     if frame is None:
         return _animated(frames, seconds, plays, info)
     if not -len(frames) <= frame < len(frames):
-        raise ValueError(f"the animation has {len(frames)} frames, so frame={frame} does not exist")
+        raise ValueError(f"the animation has {count(len(frames), 'frame')}, so frame={frame} does not exist")
     return _still(Pixels.from_array(frames[frame]), info)
 
 
@@ -141,7 +142,7 @@ def read_tiff(data: bytes, *, page: int | None = 0) -> Document | list[Document]
 
     pages = decode_tiff_pages(data, limit=None if page is None or page < 0 else page + 1)
     if page is not None and not -len(pages) <= page < len(pages):
-        raise ValueError(f"the TIFF file has {len(pages)} pages, so page={page} does not exist")
+        raise ValueError(f"the TIFF file has {count(len(pages), 'page')}, so page={page} does not exist")
     chosen = pages if page is None else [pages[page]]
     documents = [_still(_tiff_pixels(found), RasterInfo(found.dpi, found.name, found.description)) for found in chosen]
     return documents if page is None else documents[0]

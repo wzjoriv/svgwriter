@@ -12,6 +12,7 @@ import math
 from collections.abc import Iterable
 from typing import TYPE_CHECKING, Any, NamedTuple, overload
 
+from ..._internal._messages import count
 from ._constants import ALIGN_SHARE, ALIGNMENTS, ANCHOR_AXES, ANCHOR_WORDS, AXES, CENTER_WORDS
 
 if TYPE_CHECKING:
@@ -381,7 +382,7 @@ def anchor_shares(name: str) -> tuple[float, float, float]:
 
 def _places(where: tuple[str | float, ...]) -> tuple[float, float, float]:
     if len(where) != 3:
-        raise TypeError(f"point() takes one name or three places (x, y, z), got {len(where)} values")
+        raise TypeError(f"point() takes one name or three places (x, y, z), got {count(len(where), 'value')}")
     shares = []
     for place, axis in zip(where, AXES, strict=True):
         if isinstance(place, str):

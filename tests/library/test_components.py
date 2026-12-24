@@ -81,10 +81,30 @@ class TestFunctionComponents:
         def first() -> svg.Group:
             return svg.group()
 
-        with pytest.raises(ValueError, match="already registered"):
+        with pytest.raises(ValueError, match="already registered.*pass replace=True"):
             @svg.component("test.taken")
             def second() -> svg.Group:
                 return svg.group()
+
+    @pytest.mark.parametrize("kind", ["function", "class"])
+    def test_replace_takes_a_name_from_another_owner(self, kind: str) -> None:
+        @svg.component("test.taken")
+        def first() -> svg.Group:
+            return svg.group()
+
+        if kind == "function":
+            @svg.component("test.taken", replace=True)
+            def second() -> svg.Group:
+                return svg.group(svg.circle(0, 0, 1))
+
+            assert svg.registry.component.get("test.taken") is second
+            assert second()[0].tag == "circle"
+        else:
+            @svg.component("test.taken", replace=True)
+            class Second(svg.Group):
+                pass
+
+            assert svg.registry.component.get("test.taken") is Second
 
     def test_plain_copy_drops_the_record(self) -> None:
         @svg.component("test.plain")
@@ -211,6 +231,15 @@ class TestBrowsing:
         assert sheet.width > 0 and f"labels ({labels + 1})" in text and "shapes (" in text and "test.swatch" in text
         assert isinstance(COMPONENTS.preview("star"), svg.paths.Star)
         assert isinstance(COMPONENTS.preview("vstack"), svg.VStack)
+
+    def test_swatches_filter_like_list(self) -> None:
+        text = svg.components.swatches("mockups", tag="device").to_string()
+        assert "mockups (3)" in text and "shapes (" not in text
+        assert "layout (" in svg.components.swatches("layout").to_string()
+        with pytest.raises(ValueError, match=r"no component has category 'mockup'; did you mean 'mockups'\?"):
+            svg.components.swatches("mockup")
+        with pytest.raises(ValueError, match="no component has category 'mockups' and tag 'nothing'"):
+            svg.components.swatches("mockups", tag="nothing")
 
 
 @svg.component("test.gauge")

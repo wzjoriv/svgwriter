@@ -9,6 +9,7 @@ from functools import lru_cache
 from typing import TYPE_CHECKING, Any, Literal, overload
 
 from ..._internal._lazy import lazy_numpy
+from ..._internal._messages import UnknownValueError
 from ..._internal._pictured import Pictured, color_swatch
 from ..._internal._typing import N
 from ._adjust import ColorAdjustments
@@ -433,7 +434,8 @@ def parse_color(text: str) -> Color:
     function = FUNCTION_RE.match(lowered)
     if function:
         return _tagged(color_function(function.group(1), function.group(2), text), icc)
-    raise ValueError(f"unknown color: {text!r}")
+    raise UnknownValueError(f"unknown color {text!r}", lowered, NAMED_COLORS,
+                            "; use a name, #rrggbb, rgb(...) or another CSS color function")
 
 
 def _tagged(color: Color, icc: str | None, name: str | None = None) -> Color:

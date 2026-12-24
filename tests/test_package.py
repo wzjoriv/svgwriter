@@ -277,3 +277,14 @@ def test_former_top_level_names_name_their_new_home(old, new):
 def test_former_ramp_names_name_the_colormap(module, old, new):
     with pytest.raises(AttributeError, match=re.escape(new)):
         getattr(getattr(svg, module), old)
+
+
+def test_messages_name_the_current_spelling_without_history() -> None:
+    import pathlib
+    import re
+
+    root = pathlib.Path(svg.__file__).parent
+    found = [f"{path.relative_to(root)}:{number}" for path in root.rglob("*.py")
+             for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
+             if re.search(r"\bformerly\b|\(the former ", line)]
+    assert not found

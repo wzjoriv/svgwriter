@@ -70,7 +70,7 @@ def to_element(item: Any) -> Any:
         raise TypeError("add() takes elements, not strings; parse markup first: doc.add(svg.io.parse('<rect .../>'))")
     converter = CONVERTERS.reader(item)
     if converter is None:
-        return item
+        raise TypeError(not_drawable(item))
     result = converter.read(item)
     if isinstance(result, Document):
         result = result.root
@@ -80,6 +80,38 @@ def to_element(item: Any) -> Any:
         raise TypeError(f"the {converter.name!r} converter read {type(item).__name__} as "
                         f"{type(result).__name__}, not an element or document")
     return result
+
+
+def to_elements(items: Any) -> list[Any]:
+    """One drawable or an iterable of drawables (``doc += [a, b]``) as a list of elements, each through :func:`to_element`."""
+    from .._internal._presets import CONVERTERS
+    from ..document import Document
+
+    if (isinstance(items, (Element, Document, str)) or hasattr(type(items), "__svgwriter__")
+            or CONVERTERS.reader(items) is not None):
+        return [to_element(items)]
+    try:
+        flat = list(items)
+    except TypeError:
+        raise TypeError(not_drawable(items)) from None
+    return [to_element(item) for item in flat]
+
+
+def not_drawable(item: object, method: str = "add") -> str:
+    """The message for an object nothing can draw: what *method* takes, and the two ways to make *item* drawable.
+
+    Examples
+    --------
+    >>> from svgwriter._document.ingest import not_drawable
+    >>> print(not_drawable(3.5))
+    cannot draw float objects: add() takes elements, documents, objects with an __svgwriter__() method and \
+anything a converter in svg.registry.converter reads; give float an __svgwriter__() method returning an element, \
+or register a converter for it
+    """
+    name = type(item).__name__
+    return (f"cannot draw {name} objects: {method}() takes elements, documents, objects with an __svgwriter__() method and "
+            f"anything a converter in svg.registry.converter reads; give {name} an __svgwriter__() method returning "
+            "an element, or register a converter for it")
 
 
 def from_object(item: Any) -> Any:
@@ -96,7 +128,7 @@ def from_object(item: Any) -> Any:
     else:
         converter = CONVERTERS.reader(item)
         if converter is None:
-            raise TypeError(f"no converter reads {type(item).__name__}; svg.registry.converter adds one")
+            raise TypeError(not_drawable(item, "from_object"))
         result = converter.read(item)
         if isinstance(result, Document):
             return result

@@ -129,7 +129,7 @@ class AddedPaths(_Adding):
         if found is None:
             found = _drawing_names().get(name)
         if found is None:
-            raise SHAPES._missing(name)
+            raise SHAPES._missing(name, attribute=True)
         return found
 
     def _names(self) -> builtins.list[str]:

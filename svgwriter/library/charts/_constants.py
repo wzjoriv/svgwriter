@@ -4,6 +4,7 @@ Constants for ``svgwriter.library.charts``: default sizes, spacing, tick choice 
 
 from __future__ import annotations
 
+import re
 from typing import Final
 
 __all__ = [
@@ -28,6 +29,8 @@ __all__ = [
     "TEXT_MIDDLE",
     "TICKS",
     "TICK_CLEARANCE",
+    "TIME_PATTERN",
+    "TITLE_ALIGNS",
     "VALUE_HEADROOM",
     "VALUE_ROOM",
     "WEEK_START",
@@ -39,6 +42,8 @@ SERIES: Final = 8
 """Series roles in every theme (``chart.series.1`` ... ``chart.series.8``); later series reuse them in turn."""
 TICKS: Final = 5
 """Tick count a value axis aims for; the nice step decides the exact count."""
+TITLE_ALIGNS: Final = ("start", "center", "end")
+"""Placements of a chart title's lines across its width, in the words every ``text_align`` takes."""
 NICE_STEPS: Final = (1.0, 2.0, 2.5, 5.0, 10.0)
 """Step mantissas a value axis picks from: ticks fall on 1, 2, 2.5 or 5 times a power of ten."""
 TEXT_MIDDLE: Final = 0.35
@@ -83,6 +88,8 @@ WEEK_START: Final = 4
 TIME_FORMATS: Final = {"second": "%H:%M:%S", "minute": "%H:%M", "hour": "%H:%M", "day": "%b %d", "month": "%b %Y",
                        "year": "%Y"}
 """Tick label format (``strftime``) for each step unit."""
+TIME_PATTERN: Final = re.compile(r"%[A-Za-z]")
+"""A ``strftime`` directive, which marks a format as one for a time axis."""
 PLOT: Final = "_chart_plot"
 """Instance field of a layer: a weak reference to the plot holding it, which redraws when the layer changes."""
 PLACED: Final = "_chart_placed"

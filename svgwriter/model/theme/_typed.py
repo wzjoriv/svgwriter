@@ -9,12 +9,12 @@ import difflib
 from collections.abc import Callable, Mapping
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._messages import suggest
 from ...errors import ThemeError
 from ._constants import TYPED_SECTIONS
 from ._expression import evaluate
 from ._schema import check_typed
 from ._standard import standard
-from ._validate import suggest
 
 if TYPE_CHECKING:
     from .theme import Theme
