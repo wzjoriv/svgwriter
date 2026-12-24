@@ -16,6 +16,18 @@ def goo(circles: list[svg.Circle], *, top: str, bottom: str, span: tuple[float, 
     return group
 
 
-def glint(x: float, y: float, radius: float = 8) -> svg.Circle:
-    """A soft highlight at (*x*, *y*), colored by the theme's ``glint`` role."""
-    return svg.circle(x, y, radius).as_role("glint")
+def glint(blob: svg.Circle) -> svg.Circle:
+    """A soft highlight on the upper left of *blob*, halfway in from its rim, colored by the theme's ``glint`` role."""
+    spot = blob.center + (blob.at(0.625) - blob.center) * 0.5
+    return svg.circle(*spot, blob.r / 6).as_role("glint")
+
+
+def orbits(blob: svg.Circle, *, reach: float, width: float = 1.5) -> svg.Group:
+    """Thin rings around *blob*, the outermost *reach* times its radius, each a circle minus a smaller one and
+    carrying a small moon on its outline."""
+    group = svg.Group()
+    for share, along, size in ((reach, 0.1, 8), ((1 + reach) / 2, 0.68, 5)):
+        outer = svg.circle(*blob.center, blob.r * share)
+        group += (outer - svg.circle(*blob.center, outer.r - width)).as_role("orbit")
+        group += svg.circle(*outer.at(along), size).as_role("orbit.moon")
+    return group

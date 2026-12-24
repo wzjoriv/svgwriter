@@ -5,6 +5,7 @@ after edits; the build features the presets rely on (named pages, PNG sizes, the
 from __future__ import annotations
 
 import json
+import math
 import re
 import struct
 import warnings
@@ -163,7 +164,7 @@ def test_new_with_only_a_preset_builds(preset: str, tmp_path: Path, monkeypatch:
     if preset == "poster":
         page = svg.Document.open(root / "output" / "poster.svg").root
         assert str(page.get("width")) == "210mm" and page.view_box.width == 210
-        assert _png_size(root / "output" / "poster.png") == (1241, 1754)   # 210 x 297 mm at 150 dpi, rounded up
+        assert _png_size(root / "output" / "poster.png") == tuple(math.ceil(mm * 150 / 25.4) for mm in (210, 297))
     if preset == "slides":   # PowerPoint and PDF only
         pptx = pytest.importorskip("pptx")
         presentation = pptx.Presentation(str(written[0]))
