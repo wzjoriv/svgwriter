@@ -16,8 +16,8 @@ BORDER = 1.5
 
 def quote(words: str, who: str, *, width: float) -> svg.VStack:
     """A bubble holding *words* and the speaker *who* under it."""
-    words = svg.TextBlock(words, width=width - 52, font_size=18, line_height=1.5).as_role("text")
-    bubble = svg.Callout(words, font_size=18, padding=26, tail="bottom-left", tail_offset=(40, 18), corner_radius=20,
+    block = svg.TextBlock(words, width=width - 52, font_size=18, line_height=1.5).as_role("text")
+    bubble = svg.Callout(block, font_size=18, padding=26, tail="bottom-left", tail_offset=(40, 18), corner_radius=20,
                          fill="quote")
     return svg.VStack(bubble, svg.text(who, font_size=16, font_weight="bold").as_role("caption"), gap=14)
 

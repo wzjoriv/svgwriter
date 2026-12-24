@@ -29,7 +29,7 @@ def sprite(rows: Sequence[str], palette: dict[str, str], *, cell: float) -> svg.
     return svg.batch.rects(cells[0], cells[1], cells[2], cell, fill=fills, shape_rendering="crispEdges")
 
 
-def skyline(heights: Sequence[float], *, left: float, step: float, base: float) -> list[tuple[float, float]]:
+def skyline(heights: Sequence[float] | np.ndarray, *, left: float, step: float, base: float) -> list[tuple[float, float]]:
     """A stepped outline: one flat top per entry of *heights*, each *step* wide, closed along *base*."""
     points = [(left, base)]
     for index, height in enumerate(heights):
@@ -42,7 +42,7 @@ def ridge(count: int, *, seed: int, low: float, high: float, waves: Sequence[flo
     """*count* heights between *low* and *high* from a few sine waves, periodic over *count* entries."""
     rng = np.random.default_rng(seed)
     phase = np.arange(count) / count * 2 * np.pi
-    wave = sum(np.sin(phase * frequency + rng.uniform(0, 2 * np.pi)) / frequency for frequency in waves)
+    wave = sum((np.sin(phase * frequency + rng.uniform(0, 2 * np.pi)) / frequency for frequency in waves), np.zeros(count))
     wave = (wave - wave.min()) / np.ptp(wave)
     return low + wave * (high - low)
 

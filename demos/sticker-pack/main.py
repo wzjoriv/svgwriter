@@ -82,7 +82,7 @@ def panel(title: str, note: str, body: svg.Element, *, width: float) -> svg.VSta
 def showcase(doc: svg.Document, *, border: float = BORDER, cut_lines: bool = True,
              sent: str = "tiger") -> svg.Document:
     """The pack on one sheet: the stickers, the font's characters and the chat in a phone."""
-    backdrop = doc.rect(0, 0, WIDTH, doc.height).as_role("background")
+    backdrop = doc.rect(0, 0, WIDTH, doc.view_box.height).as_role("background")
     pack = stickers(border)
     messages = [dict(row, content=sent) if row["kind"] == "sticker" and index == 1 else row
                 for index, row in enumerate(rows("chat"))]

@@ -56,7 +56,7 @@ frames = [doc.snapshot(0.5),
           doc.snapshot(0.5, events=[(on.center, "mousemove", 0.2)]),
           doc.snapshot(2, events=[(on, "click", 1)]),
           doc.snapshot(3, events=[(on, "click", 1), (off, "click", 2)])]
-print([float(frame["lamp"].get("opacity")) for frame in frames])
+print([frame["lamp"].opacity for frame in frames])
 svg.show(*frames)
 
 # %% [markdown]

@@ -68,7 +68,7 @@ alone. `svg.types.StyleKeywords` types a shared style, so a checker verifies its
 
 ```python
 look: svg.types.StyleKeywords = {"stroke": "black", "stroke_width": 2}
-with doc.defaults(fill="tomato", **look):
+with doc.defaults(**look), doc.defaults(fill="tomato"):
     doc.rect(10, 10, 30, 30)                        # tomato, black outline
     with doc.defaults(fill="navy"):
         doc.circle(80, 25, 15)                      # navy, black outline

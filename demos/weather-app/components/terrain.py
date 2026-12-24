@@ -17,8 +17,8 @@ PEAKS = {
              (0.0, -0.1, 0.2, 0.4)),
 }
 """Hills of each place as (across, down, height, width), the map running from -1 to 1 each way."""
-VIEW = {"azimuth": -20, "elevation": 36}
-"""The direction the region is seen from; the camera frames it from there."""
+AZIMUTH, ELEVATION = -20, 36
+"""The direction the region is seen from (degrees around and above); the camera frames it from there."""
 FOV = 23
 """Field of view of the camera, in degrees: narrow, so the far hills do not shrink much."""
 SEA = 0.04
@@ -32,8 +32,8 @@ def heights(x: np.ndarray, z: np.ndarray, *, place: str, shore: float) -> np.nda
     ground = sum(top * np.exp(-((x - cx) ** 2 + (z - cz) ** 2) / (2 * spread ** 2))
                  for cx, cz, top, spread in PEAKS[place])
     ground = ground + 0.04 * np.sin(7 * x + 2 * z) * np.cos(5 * z - x)
-    shore = np.clip((shore - z + 0.06 * np.sin(6 * x)) / 0.25, -1, 1)
-    return np.maximum(ground * np.clip(shore, 0, 1) + 0.06 * shore, 0.0)
+    land = np.clip((shore - z + 0.06 * np.sin(6 * x)) / 0.25, -1, 1)
+    return np.maximum(ground * np.clip(land, 0, 1) + 0.06 * land, 0.0)
 
 
 def temperatures(x: np.ndarray, z: np.ndarray, towns: list[dict[str, str]], *, place: str,
@@ -75,7 +75,7 @@ def terrain(info: dict[str, str], towns: list[dict[str, str]], *, colormap: svg.
     world.add(scene3d.surface(ground, *SIZE, material=scene3d.Lambert(ambient=0.55, double_sided=True),
                               face_colors=colors.reshape(-1, 3)))
     world.add(scene3d.plane(*SIZE, material=scene3d.Lambert(sea, ambient=0.8))).translate(0, SEA * RELIEF, 0)
-    camera = scene3d.PerspectiveCamera(fov=FOV).orbit(**VIEW)
+    camera = scene3d.PerspectiveCamera(fov=FOV).orbit(azimuth=AZIMUTH, elevation=ELEVATION)
     view = scene3d.View3D(world, camera, width=width, height=height, fit=True)
     marks: list[svg.Element] = []
     for row in towns:

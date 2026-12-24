@@ -5,6 +5,8 @@ You will build: picture sheets of every ready-made pattern, gradient, filter and
 Run it from this folder with ``python presets.py``, or open ``presets.ipynb``.
 """
 
+from collections.abc import Mapping
+
 import svgwriter as svg
 
 # %% [markdown]
@@ -19,7 +21,7 @@ import svgwriter as svg
 CELL, GAP = 96, 16
 
 
-def sheet(samples: dict[str, svg.Element], columns: int, background: str = "white") -> svg.Document:
+def sheet(samples: Mapping[str, svg.Element], columns: int, background: str = "white") -> svg.Document:
     """A document with each sample above its name, in a grid of *columns*."""
     doc = svg.Document()
     doc += svg.Grid(*(svg.VStack(sample, svg.text(name, font_size=12, fill="#475569"), gap=4, align="center",

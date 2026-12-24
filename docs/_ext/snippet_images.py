@@ -34,6 +34,8 @@ def _tool() -> ModuleType:
     if not _TOOL:
         path = ROOT / "scripts" / "svgwriter_tools" / "_snippets.py"
         spec = importlib.util.spec_from_file_location("_svgwriter_snippets", path)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"cannot load {path}")
         module = importlib.util.module_from_spec(spec)
         sys.modules[spec.name] = module
         spec.loader.exec_module(module)

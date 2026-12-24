@@ -1,34 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="420" height="250" viewBox="0 0 420 250" version="1.1" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="530" viewBox="0 0 420 530" version="1.1" font-family="sans-serif">
+  <style id="s013715_svgwriter-theme" type="text/css">.s013715_role-background { fill:#ffffff;stroke:none }</style>
   <defs>
-    <marker id="s858a07_marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <marker id="s013715_marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
       <polygon points="0,0 10,5 0,10" fill="#334155"/>
     </marker>
-    <marker id="s858a07_marker2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+    <marker id="s013715_marker2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <rect x="4" y="0" width="2" height="10" fill="#334155"/>
     </marker>
-    <marker id="s858a07_marker3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+    <marker id="s013715_marker3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <polygon points="-0.5303,0.5303 9.4697,10.5303 10.5303,9.4697 0.5303,-0.5303" fill="#334155"/>
+      <polygon points="0.5303,10.5303 10.5303,0.5303 9.4697,-0.5303 -0.5303,9.4697" fill="#334155"/>
+    </marker>
+    <marker id="s013715_marker4" viewBox="0 0 16 10" refX="16" refY="5" markerWidth="12.8" markerHeight="8" orient="auto-start-reverse">
+      <polygon points="8.231,5.4079 16.231,0.8766 15.769,0.0609 7.769,4.5921" fill="#334155"/>
+      <polygon points="8,5.4688 16,5.4688 16,4.5312 8,4.5312" fill="#334155"/>
+      <polygon points="7.769,5.4079 15.769,9.9391 16.231,9.1234 8.231,4.5921" fill="#334155"/>
+    </marker>
+    <marker id="s013715_marker5" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <polygon points="5,0 10,5 5,10 0,5" fill="#334155"/>
     </marker>
-    <marker id="s858a07_marker4" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+    <marker id="s013715_marker6" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <circle cx="5" cy="5" r="5" fill="#334155"/>
     </marker>
-    <marker id="s858a07_marker5" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <marker id="s013715_marker7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <polygon points="0,0 10,6 0,6" fill="#334155"/>
+    </marker>
+    <marker id="s013715_marker8" viewBox="0 0 10 10" refX="8.6025" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <polygon points="0.9375,1.5169 7.9037,5 0.9375,8.4831" fill="#ffffff" class="s013715_role-background" stroke="none"/>
+      <path d="M0 0 L10 5 L0 10 Z M0.9375 1.5169 L7.9037 5 L0.9375 8.4831 Z" fill-rule="evenodd" fill="#334155"/>
+    </marker>
+    <marker id="s013715_marker9" viewBox="0 0 10 10" refX="9.1161" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <polygon points="1.3258,5 5,1.3258 8.6742,5 5,8.6742" fill="#ffffff" class="s013715_role-background" stroke="none"/>
+      <path d="M0 5 L5 0 L10 5 L5 10 Z M1.3258 5 L5 1.3258 L8.6742 5 L5 8.6742 Z" fill-rule="evenodd" fill="#334155"/>
+    </marker>
+    <marker id="s013715_marker10" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
       <polygon points="0,0 10,5 0,10 0,7.5 5,5 0,2.5" fill="#334155"/>
     </marker>
-    <marker id="s858a07_marker6" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+    <marker id="s013715_marker11" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <circle cx="5" cy="5" r="3.5" fill="#ffffff" class="s013715_role-background" stroke="none"/>
+      <path d="M10 5 A5 5 0 1 0 0 5 A5 5 0 1 0 10 5 Z M8.5 5 A3.5 3.5 0 1 0 1.5 5 A3.5 3.5 0 1 0 8.5 5 Z" fill-rule="evenodd" fill="#334155"/>
+    </marker>
+    <marker id="s013715_marker12" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
       <rect x="0" y="0" width="10" height="10" fill="#334155"/>
+    </marker>
+    <marker id="s013715_marker13" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <polygon points="0,0 10,5 0,10 3,5" fill="#334155"/>
     </marker>
   </defs>
   <text x="10" y="29" fill="#475569" font-size="12">arrow</text>
-  <path d="M100 25 L250 13 L400 25" marker-end="url(#s858a07_marker1)" marker-mid="url(#s858a07_marker1)" marker-start="url(#s858a07_marker1)" fill="none" stroke="#334155" stroke-width="2"/>
+  <path d="M100 25 L250 13 L400 25" marker-end="url(#s013715_marker1)" marker-mid="url(#s013715_marker1)" marker-start="url(#s013715_marker1)" fill="none" stroke="#334155" stroke-width="2"/>
   <text x="10" y="69" fill="#475569" font-size="12">bar</text>
-  <path d="M100 65 L250 53 L400 65" marker-end="url(#s858a07_marker2)" marker-mid="url(#s858a07_marker2)" marker-start="url(#s858a07_marker2)" fill="none" stroke="#334155" stroke-width="2"/>
-  <text x="10" y="109" fill="#475569" font-size="12">diamond</text>
-  <path d="M100 105 L250 93 L400 105" marker-end="url(#s858a07_marker3)" marker-mid="url(#s858a07_marker3)" marker-start="url(#s858a07_marker3)" fill="none" stroke="#334155" stroke-width="2"/>
-  <text x="10" y="149" fill="#475569" font-size="12">dot</text>
-  <path d="M100 145 L250 133 L400 145" marker-end="url(#s858a07_marker4)" marker-mid="url(#s858a07_marker4)" marker-start="url(#s858a07_marker4)" fill="none" stroke="#334155" stroke-width="2"/>
-  <text x="10" y="189" fill="#475569" font-size="12">open_arrow</text>
-  <path d="M100 185 L250 173 L400 185" marker-end="url(#s858a07_marker5)" marker-mid="url(#s858a07_marker5)" marker-start="url(#s858a07_marker5)" fill="none" stroke="#334155" stroke-width="2"/>
-  <text x="10" y="229" fill="#475569" font-size="12">square</text>
-  <path d="M100 225 L250 213 L400 225" marker-end="url(#s858a07_marker6)" marker-mid="url(#s858a07_marker6)" marker-start="url(#s858a07_marker6)" fill="none" stroke="#334155" stroke-width="2"/>
+  <path d="M100 65 L250 53 L400 65" marker-end="url(#s013715_marker2)" marker-mid="url(#s013715_marker2)" marker-start="url(#s013715_marker2)" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="10" y="109" fill="#475569" font-size="12">cross</text>
+  <path d="M100 105 L250 93 L400 105" marker-end="url(#s013715_marker3)" marker-mid="url(#s013715_marker3)" marker-start="url(#s013715_marker3)" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="10" y="149" fill="#475569" font-size="12">crow_foot</text>
+  <path d="M100 145 L250 133 L400 145" marker-end="url(#s013715_marker4)" marker-mid="url(#s013715_marker4)" marker-start="url(#s013715_marker4)" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="10" y="189" fill="#475569" font-size="12">diamond</text>
+  <path d="M100 185 L250 173 L400 185" marker-end="url(#s013715_marker5)" marker-mid="url(#s013715_marker5)" marker-start="url(#s013715_marker5)" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="10" y="229" fill="#475569" font-size="12">dot</text>
+  <path d="M100 225 L250 213 L400 225" marker-end="url(#s013715_marker6)" marker-mid="url(#s013715_marker6)" marker-start="url(#s013715_marker6)" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="10" y="269" fill="#475569" font-size="12">harpoon</text>
+  <path d="M100 265 L250 253 L400 265" marker-end="url(#s013715_marker7)" marker-mid="url(#s013715_marker7)" marker-start="url(#s013715_marker7)" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="10" y="309" fill="#475569" font-size="12">hollow_arrow</text>
+  <path d="M100 305 L250 293 L400 305" marker-end="url(#s013715_marker8)" marker-mid="url(#s013715_marker8)" marker-start="url(#s013715_marker8)" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="10" y="349" fill="#475569" font-size="12">hollow_diamond</text>
+  <path d="M100 345 L250 333 L400 345" marker-end="url(#s013715_marker9)" marker-mid="url(#s013715_marker9)" marker-start="url(#s013715_marker9)" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="10" y="389" fill="#475569" font-size="12">open_arrow</text>
+  <path d="M100 385 L250 373 L400 385" marker-end="url(#s013715_marker10)" marker-mid="url(#s013715_marker10)" marker-start="url(#s013715_marker10)" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="10" y="429" fill="#475569" font-size="12">ring</text>
+  <path d="M100 425 L250 413 L400 425" marker-end="url(#s013715_marker11)" marker-mid="url(#s013715_marker11)" marker-start="url(#s013715_marker11)" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="10" y="469" fill="#475569" font-size="12">square</text>
+  <path d="M100 465 L250 453 L400 465" marker-end="url(#s013715_marker12)" marker-mid="url(#s013715_marker12)" marker-start="url(#s013715_marker12)" fill="none" stroke="#334155" stroke-width="2"/>
+  <text x="10" y="509" fill="#475569" font-size="12">swept_arrow</text>
+  <path d="M100 505 L250 493 L400 505" marker-end="url(#s013715_marker13)" marker-mid="url(#s013715_marker13)" marker-start="url(#s013715_marker13)" fill="none" stroke="#334155" stroke-width="2"/>
 </svg>
