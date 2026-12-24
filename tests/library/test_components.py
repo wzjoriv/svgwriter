@@ -81,10 +81,30 @@ class TestFunctionComponents:
         def first() -> svg.Group:
             return svg.group()
 
-        with pytest.raises(ValueError, match="already registered"):
+        with pytest.raises(ValueError, match="already registered.*pass replace=True"):
             @svg.component("test.taken")
             def second() -> svg.Group:
                 return svg.group()
+
+    @pytest.mark.parametrize("kind", ["function", "class"])
+    def test_replace_takes_a_name_from_another_owner(self, kind: str) -> None:
+        @svg.component("test.taken")
+        def first() -> svg.Group:
+            return svg.group()
+
+        if kind == "function":
+            @svg.component("test.taken", replace=True)
+            def second() -> svg.Group:
+                return svg.group(svg.circle(0, 0, 1))
+
+            assert svg.registry.component.get("test.taken") is second
+            assert second()[0].tag == "circle"
+        else:
+            @svg.component("test.taken", replace=True)
+            class Second(svg.Group):
+                pass
+
+            assert svg.registry.component.get("test.taken") is Second
 
     def test_plain_copy_drops_the_record(self) -> None:
         @svg.component("test.plain")

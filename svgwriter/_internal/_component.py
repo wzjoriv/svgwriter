@@ -61,9 +61,9 @@ def component(target: C, /) -> C: ...
 def component(target: Callable[P, R], /) -> FunctionComponent[P, R]: ...
 @overload
 def component(name: str | None = None, /, *, category: str | None = None, tags: Iterable[str] = (),
-              preview: Preview = None) -> _Decorator: ...
+              preview: Preview = None, replace: bool = False) -> _Decorator: ...
 def component(target: type | Callable[..., Any] | str | None = None, /, *, category: str | None = None,
-              tags: Iterable[str] = (), preview: Preview = None) -> Any:
+              tags: Iterable[str] = (), preview: Preview = None, replace: bool = False) -> Any:
     """Make an element class or a function a component: listed, browsable, and drawn from typed parameters.
 
     On a class (any element class: a :class:`~svgwriter.Group`, an :class:`~svgwriter.Image`, a layout...)
@@ -93,6 +93,9 @@ def component(target: type | Callable[..., Any] | str | None = None, /, *, categ
         A small preview for the swatch sheet: a function returning it (``lambda: badge("New")``), or keyword
         (a mapping) or positional (a sequence) arguments to call the component with. Defaults to None, which
         calls it with no arguments.
+    replace : bool, optional
+        Replace another component already registered under the name, as ``svg.registry.component.register``
+        does. Defaults to False; defining the same class or function again (a re-run cell) replaces it anyway.
 
     Returns
     -------
@@ -102,7 +105,7 @@ def component(target: type | Callable[..., Any] | str | None = None, /, *, categ
     Raises
     ------
     ValueError
-        If the name is taken by another component; the message names its owner.
+        If the name is taken by another component and `replace` is False; the message names its owner.
     TypeError
         If the target is neither an element class nor a function, or a parameter without a default follows
         one with a default.
@@ -158,9 +161,10 @@ def component(target: type | Callable[..., Any] | str | None = None, /, *, categ
             old = item.__dict__.get(_NAME)
             if isinstance(old, str) and old != label and COMPONENTS.find(old, plugins=False) is item:
                 COMPONENTS.unregister(old)
-            made = COMPONENTS.claim(item, label)
+            made = COMPONENTS.claim(item, label, replace=replace)
         elif callable(item):
-            made = COMPONENTS.claim(FunctionComponent(item, name or _qualified(item)), name or _qualified(item))
+            made = COMPONENTS.claim(FunctionComponent(item, name or _qualified(item)), name or _qualified(item),
+                                    replace=replace)
         else:
             raise TypeError(f"@svg.component decorates a function or an element class, got {item!r}")
         describe_component(made, category=category, preview=preview, tags=tags)
