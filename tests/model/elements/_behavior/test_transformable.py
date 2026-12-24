@@ -391,7 +391,10 @@ class TestNamedPoints:
     def test_place_at_named_point(self):
         r = svg.rect(0, 0, 4, 2).rotate(90)
         r.place(0, 0, at="top_left")
-        assert r.bbox is not None and r.bbox.top_left == pytest.approx((0, 0))
+        assert r.matrix.map(*r.local_bbox.top_left) == pytest.approx((0, 0))
+        assert r.bbox is not None and r.bbox == pytest.approx((-2, 0, 2, 4))
+        upright = svg.rect(0, 0, 4, 2).scale(2).place(0, 0, at="top_left")
+        assert upright.bbox.top_left == pytest.approx((0, 0))
 
     def test_align_edges_stack_and_offset(self):
         a = svg.rect(0, 0, 40, 10)
