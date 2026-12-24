@@ -133,7 +133,14 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   :::
   ::::
 
-- **geo**: `doc.to_object("shapely")` and drawing shapely geometries through [shapely](https://shapely.readthedocs.io/); GeoJSON and WKT need nothing extra.
+- **geo**: maps ([Maps](../guides/maps.md)): `svg.geo.place("Heidelberg, Germany", dist=900)` fetches a town from
+  OpenStreetMap through [osmnx](https://osmnx.readthedocs.io/), which also brings geopandas; projections between
+  coordinate systems through [pyproj](https://pyproj4.github.io/pyproj/), contour lines through
+  [contourpy](https://contourpy.readthedocs.io/), and `doc.to_object("shapely")` through
+  [shapely](https://shapely.readthedocs.io/). GeoJSON, WKT and maps of lon / lat data in svgwriter's own local
+  projection need nothing extra.
+  **Not in Pyodide**: osmnx downloads through `requests`, which cannot open connections from a browser page;
+  shapely, pyproj and contourpy have Pyodide builds, so maps of data you already have work there.
 
   ::::{tab-set}
   :sync-group: installer

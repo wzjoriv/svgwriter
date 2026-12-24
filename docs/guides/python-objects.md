@@ -13,7 +13,8 @@ array or a picture another library can use. Files and bytes are formats (`doc.sa
 it can be moved and scaled; networkx, igraph and rustworkx graphs are drawn (see [Graphs](diagrams.md#graphs)); PIL
 images, numpy pixel arrays and objects with only `_repr_png_` or `_repr_jpeg_` (the IPython display
 protocol) become an `<image>`; a `skia.Path` becomes a `<path>` and a `skia.Picture` its drawing; shapely
-and geopandas geometries are drawn as shapes (see [Maps and geometry](#maps-and-geometry)).
+and geopandas geometries are drawn as shapes (see [Maps and geometry](#maps-and-geometry)), and osmnx street
+graphs and GeoDataFrames with a CRS as maps (see [Maps](maps.md)).
 `from_object` makes a new document: one the size of the object's own `<svg>`, or fitted to the content.
 
 ```python
@@ -146,6 +147,10 @@ negated and north stays up; `svg.geo.draw(geom, flip=False)` keeps y as it is, `
 degrees and `radius=` sizes the points. GeoJSON mappings work too, and a Feature keeps its id as the
 element id and its properties as `data-*` attributes (`name` also as the label). The colors are the theme's
 `geo.area`, `geo.line` and `geo.point` roles; colors set on the drawn elements win over them.
+
+Data that knows where on Earth it is, an osmnx street graph or a GeoDataFrame with a `crs`, is drawn as a map
+instead: projected onto the page, north up, each kind of feature in its own layer
+([Maps](maps.md)).
 
 `doc.to_object("shapely")` goes back: filled shapes become polygons, unfilled strokes line strings, transforms
 applied and curves flattened to within `tolerance=` user units; it takes the same `flip=` and `scale=`.
