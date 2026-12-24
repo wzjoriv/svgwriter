@@ -1556,7 +1556,8 @@ current theme and every registered theme.</p>
 sheet, so a theme that differs from another only in its sizes is found too. Else the current theme, then the
 first registered theme that does; otherwise the current theme with the sheet’s role styles, named as the sheet
 names it (<code class="docutils literal notranslate"><span class="pre">&quot;document&quot;</span></code> when it does not). A notebook output’s sheet counts as well, its ids and classes read
-without the output’s prefix.</p>
+without the output’s prefix. The roles writing gives plain content (<code class="docutils literal notranslate"><span class="pre">ink</span></code>, <code class="docutils literal notranslate"><span class="pre">lettering</span></code>) count as used when
+the sheet has them, since a component rebuilt on opening draws its plain text without them.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>root</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a>) – The root <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>.</p>

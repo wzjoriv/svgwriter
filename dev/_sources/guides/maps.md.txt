@@ -163,7 +163,9 @@ Data that names no CRS (shapely geometries, GeoJSON) is taken as longitude and l
 ## Themes and styles
 
 Every color, width and font comes from theme roles, so a theme restyles the map, and a dark theme draws a dark
-map:
+map. Colors, fonts and the legend, scale bar and north arrow follow a theme set later; the sizes drawn into the
+features (the map's width when it is given no size, road widths and casings, marker dots and the margins of its
+furniture) come from the nearest theme when the map is built:
 
 ```python
 doc = svg.Document.from_object(m)

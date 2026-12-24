@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="60.6897" viewBox="-8 -8 116 35.2" version="1.1" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="60.6897" viewBox="-8 -8 116 35.2" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s831622_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s831622_role-lettering { fill:#1f2933 }</style>
   <g svgwriter:component="text_block" svgwriter:params="{&quot;width&quot;:100,&quot;text&quot;:&quot;centered&quot;,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="dfb8e429359db6a7">
     <text text-anchor="middle"><tspan x="50" y="15.1469">centered</tspan></text>
   </g>

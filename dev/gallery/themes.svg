@@ -2,55 +2,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="1316" height="684" viewBox="0 0 1316 684" version="1.1">
   <style id="svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">/* theme scopes */
 .theme-sketch.theme-sketch.role-scope { fill:#2e2b28;color:#2e2b28 }</style>
-  <g svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]}],&quot;columns&quot;:4,&quot;gap&quot;:12}" svgwriter:hash="e3fa05ad4d8b2655">
+  <g svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]}],&quot;columns&quot;:4,&quot;gap&quot;:12}" svgwriter:hash="df1eaff5ec413a86">
     <g>
       <svg width="320" height="220" viewBox="0 0 320 220">
         <defs/>
-        <rect x="0" y="0" width="320" height="220" rx="12" style="fill:#ffffff;stroke:none"/>
+        <rect x="0" y="0" width="320" height="220" rx="12" data-svgwriter-background="true" style="fill:#ffffff;stroke:none"/>
         <text x="20" y="38" style="fill:#0f766e;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700">Pipeline</text>
-        <text transform="translate(21.9077 57.3496)" style="fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400">theme: Default</text>
-        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(22.2031 91.5054)" style="fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px"/>
-        <text transform="translate(44.4395 121.7246)" style="fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">read</text>
-        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(126.2031 91.5054)" style="fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px"/>
-        <path d="M103.2031 116.5054 L121.2031 116.5054 M116.007 119.5054 L121.2031 116.5054 M116.007 113.5054 L121.2031 116.5054" fill="none" style="fill:none;stroke:#1f2933;stroke-width:2px"/>
-        <text transform="translate(146.7749 121.7246)" style="fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">draw</text>
-        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(230.2031 91.5054)" style="fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px"/>
-        <path d="M207.2031 116.5054 L225.2031 116.5054 M220.007 119.5054 L225.2031 116.5054 M220.007 113.5054 L225.2031 116.5054" fill="none" style="fill:none;stroke:#1f2933;stroke-width:2px"/>
-        <text transform="translate(251.8105 120.3267)" style="fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">save</text>
+        <text transform="translate(21.439 56.9512)" style="fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400">theme: Default</text>
+        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(21.6055 91.0586)" style="fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px"/>
+        <text transform="translate(45.5815 121.0625)" style="fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">read</text>
+        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(125.6055 91.0586)" style="fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px"/>
+        <path d="M102.6055 116.0586 L120.6055 116.0586 M115.4093 119.0586 L120.6055 116.0586 M115.4093 113.0586 L120.6055 116.0586" fill="none" style="fill:none;stroke:#1f2933;stroke-width:2px"/>
+        <text transform="translate(148.1221 121.0625)" style="fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">draw</text>
+        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(229.6055 91.0586)" style="fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px"/>
+        <path d="M206.6055 116.0586 L224.6055 116.0586 M219.4093 119.0586 L224.6055 116.0586 M219.4093 113.0586 L224.6055 116.0586" fill="none" style="fill:none;stroke:#1f2933;stroke-width:2px"/>
+        <text transform="translate(252.9355 119.7568)" style="fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">save</text>
         <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#fbbf24;stroke:#0f766e;stroke-width:1px"/>
         <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#fbbf24;stroke:#0f766e;stroke-width:1px"/>
         <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#fbbf24;stroke:#0f766e;stroke-width:1px"/>
         <rect x="0" y="0" width="80" height="24" rx="12" transform="translate(220 180)" style="fill:#0f766e;stroke:none"/>
-        <text transform="translate(240.4731 197.2192)" style="fill:#ffffff;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:700">done</text>
+        <text transform="translate(243.2314 197.0039)" style="fill:#ffffff;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:700">done</text>
         <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" transform="translate(290.6852 34)" style="fill:#0f766e;stroke:none"/>
       </svg>
     </g>
     <g transform="translate(332)">
       <svg width="320" height="220" viewBox="0 0 320 220">
         <defs/>
-        <rect x="0" y="0" width="320" height="220" rx="12" style="fill:#111827;stroke:none"/>
+        <rect x="0" y="0" width="320" height="220" rx="12" data-svgwriter-background="true" style="fill:#111827;stroke:none"/>
         <text x="20" y="38" style="fill:#99f6e4;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700">Pipeline</text>
-        <text transform="translate(21.9077 57.3496)" style="fill:#b0b3ba;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400">theme: Default Dark</text>
-        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(22.2031 91.5054)" style="fill:#1f2937;stroke:#3d4451;stroke-width:1px"/>
-        <text transform="translate(44.4395 121.7246)" style="fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">read</text>
-        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(126.2031 91.5054)" style="fill:#1f2937;stroke:#3d4451;stroke-width:1px"/>
-        <path d="M103.2031 116.5054 L121.2031 116.5054 M116.007 119.5054 L121.2031 116.5054 M116.007 113.5054 L121.2031 116.5054" fill="none" style="fill:none;stroke:#e5e7eb;stroke-width:2px"/>
-        <text transform="translate(146.7749 121.7246)" style="fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">draw</text>
-        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(230.2031 91.5054)" style="fill:#1f2937;stroke:#3d4451;stroke-width:1px"/>
-        <path d="M207.2031 116.5054 L225.2031 116.5054 M220.007 119.5054 L225.2031 116.5054 M220.007 113.5054 L225.2031 116.5054" fill="none" style="fill:none;stroke:#e5e7eb;stroke-width:2px"/>
-        <text transform="translate(251.8105 120.3267)" style="fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">save</text>
+        <text transform="translate(21.439 56.9512)" style="fill:#b0b3ba;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400">theme: Default Dark</text>
+        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(21.6055 91.0586)" style="fill:#1f2937;stroke:#3d4451;stroke-width:1px"/>
+        <text transform="translate(45.5815 121.0625)" style="fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">read</text>
+        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(125.6055 91.0586)" style="fill:#1f2937;stroke:#3d4451;stroke-width:1px"/>
+        <path d="M102.6055 116.0586 L120.6055 116.0586 M115.4093 119.0586 L120.6055 116.0586 M115.4093 113.0586 L120.6055 116.0586" fill="none" style="fill:none;stroke:#e5e7eb;stroke-width:2px"/>
+        <text transform="translate(148.1221 121.0625)" style="fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">draw</text>
+        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(229.6055 91.0586)" style="fill:#1f2937;stroke:#3d4451;stroke-width:1px"/>
+        <path d="M206.6055 116.0586 L224.6055 116.0586 M219.4093 119.0586 L224.6055 116.0586 M219.4093 113.0586 L224.6055 116.0586" fill="none" style="fill:none;stroke:#e5e7eb;stroke-width:2px"/>
+        <text transform="translate(252.9355 119.7568)" style="fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">save</text>
         <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#b45309;stroke:#99f6e4;stroke-width:1px"/>
         <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#b45309;stroke:#99f6e4;stroke-width:1px"/>
         <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#b45309;stroke:#99f6e4;stroke-width:1px"/>
         <rect x="0" y="0" width="80" height="24" rx="12" transform="translate(220 180)" style="fill:#99f6e4;stroke:none"/>
-        <text transform="translate(240.4731 197.2192)" style="fill:#042f2e;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:700">done</text>
+        <text transform="translate(243.2314 197.0039)" style="fill:#042f2e;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:700">done</text>
         <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" transform="translate(290.6852 34)" style="fill:#99f6e4;stroke:none"/>
       </svg>
     </g>
     <g transform="translate(664)">
       <svg width="320" height="220" viewBox="0 0 320 220">
         <defs/>
-        <rect x="0" y="0" width="320" height="220" rx="12" style="fill:#fbf7ef;stroke:none"/>
+        <rect x="0" y="0" width="320" height="220" rx="12" data-svgwriter-background="true" style="fill:#fbf7ef;stroke:none"/>
         <text x="20" y="38" style="fill:#8c4a2f;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:24px;font-weight:700">Pipeline</text>
         <text transform="translate(20.3027 56.7417)" style="fill:#6b625a;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:11px;font-weight:400">theme: Paper</text>
         <rect x="0" y="0" width="76" height="50" rx="3" transform="translate(20.4102 93.0835)" style="fill:#f3ecdf;stroke:#d5cfc5;stroke-width:1px"/>
@@ -72,7 +72,7 @@
     <g transform="translate(996)">
       <svg width="320" height="220" viewBox="0 0 320 220">
         <defs/>
-        <rect x="0" y="0" width="320" height="220" rx="12" style="fill:#1c1b19;stroke:none"/>
+        <rect x="0" y="0" width="320" height="220" rx="12" data-svgwriter-background="true" style="fill:#1c1b19;stroke:none"/>
         <text x="20" y="38" style="fill:#eae7dc;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700">Pipeline</text>
         <text transform="translate(20.3027 56.7417)" style="fill:#b1b0ab;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400">theme: Noir</text>
         <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(20.4102 90.8975)" style="fill:#252422;stroke:#33312e;stroke-width:1px"/>
@@ -93,7 +93,7 @@
     </g>
     <g transform="translate(0 232)">
       <svg width="320" height="220" viewBox="0 0 320 220">
-        <rect x="0" y="0" width="320" height="220" rx="12" style="fill:#ffffff;stroke:none"/>
+        <rect x="0" y="0" width="320" height="220" rx="12" data-svgwriter-background="true" style="fill:#ffffff;stroke:none"/>
         <text x="20" y="38" style="fill:#004b8d;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:24px;font-weight:700">Pipeline</text>
         <text transform="translate(20.3027 56.7417)" style="fill:#5f5f5f;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:11px;font-weight:400">theme: Print</text>
         <rect x="0" y="0" width="76" height="50" rx="0" transform="translate(20.4102 90.8975)" style="fill:#f8f8f8;stroke:#d3d3d3;stroke-width:1px"/>
@@ -115,29 +115,29 @@
     <g transform="translate(332 232)">
       <svg width="320" height="220" viewBox="0 0 320 220">
         <defs/>
-        <rect x="0" y="0" width="320" height="220" rx="12" style="fill:#ffffff;stroke:none"/>
+        <rect x="0" y="0" width="320" height="220" rx="12" data-svgwriter-background="true" style="fill:#ffffff;stroke:none"/>
         <text x="20" y="38" style="fill:#000000;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700">Pipeline</text>
-        <text transform="translate(21.9077 57.3496)" style="fill:#404040;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400">theme: Mono</text>
-        <rect x="0" y="0" width="76" height="50" rx="0" transform="translate(22.2031 91.5054)" style="fill:#ffffff;stroke:#000000;stroke-width:1px"/>
-        <text transform="translate(44.4395 121.7246)" style="fill:#000000;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">read</text>
-        <rect x="0" y="0" width="76" height="50" rx="0" transform="translate(126.2031 91.5054)" style="fill:#ffffff;stroke:#000000;stroke-width:1px"/>
-        <path d="M103.2031 116.5054 L121.2031 116.5054 M116.007 119.5054 L121.2031 116.5054 M116.007 113.5054 L121.2031 116.5054" fill="none" style="fill:none;stroke:#000000;stroke-width:2px"/>
-        <text transform="translate(146.7749 121.7246)" style="fill:#000000;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">draw</text>
-        <rect x="0" y="0" width="76" height="50" rx="0" transform="translate(230.2031 91.5054)" style="fill:#ffffff;stroke:#000000;stroke-width:1px"/>
-        <path d="M207.2031 116.5054 L225.2031 116.5054 M220.007 119.5054 L225.2031 116.5054 M220.007 113.5054 L225.2031 116.5054" fill="none" style="fill:none;stroke:#000000;stroke-width:2px"/>
-        <text transform="translate(251.8105 120.3267)" style="fill:#000000;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">save</text>
+        <text transform="translate(21.439 56.9512)" style="fill:#404040;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400">theme: Mono</text>
+        <rect x="0" y="0" width="76" height="50" rx="0" transform="translate(21.6055 91.0586)" style="fill:#ffffff;stroke:#000000;stroke-width:1px"/>
+        <text transform="translate(45.5815 121.0625)" style="fill:#000000;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">read</text>
+        <rect x="0" y="0" width="76" height="50" rx="0" transform="translate(125.6055 91.0586)" style="fill:#ffffff;stroke:#000000;stroke-width:1px"/>
+        <path d="M102.6055 116.0586 L120.6055 116.0586 M115.4093 119.0586 L120.6055 116.0586 M115.4093 113.0586 L120.6055 116.0586" fill="none" style="fill:none;stroke:#000000;stroke-width:2px"/>
+        <text transform="translate(148.1221 121.0625)" style="fill:#000000;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">draw</text>
+        <rect x="0" y="0" width="76" height="50" rx="0" transform="translate(229.6055 91.0586)" style="fill:#ffffff;stroke:#000000;stroke-width:1px"/>
+        <path d="M206.6055 116.0586 L224.6055 116.0586 M219.4093 119.0586 L224.6055 116.0586 M219.4093 113.0586 L224.6055 116.0586" fill="none" style="fill:none;stroke:#000000;stroke-width:2px"/>
+        <text transform="translate(252.9355 119.7568)" style="fill:#000000;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">save</text>
         <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#000000;stroke:#000000;stroke-width:1px"/>
         <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#000000;stroke:#000000;stroke-width:1px"/>
         <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#000000;stroke:#000000;stroke-width:1px"/>
         <rect x="0" y="0" width="80" height="24" rx="12" transform="translate(220 180)" style="fill:#000000;stroke:none"/>
-        <text transform="translate(240.4731 197.2192)" style="fill:#ffffff;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:700">done</text>
+        <text transform="translate(243.2314 197.0039)" style="fill:#ffffff;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:700">done</text>
         <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" transform="translate(290.6852 34)" style="fill:#000000;stroke:none"/>
       </svg>
     </g>
     <g transform="translate(664 232)">
       <svg width="320" height="220" viewBox="0 0 320 220">
         <defs/>
-        <rect x="0" y="0" width="320" height="220" rx="12" style="fill:#fff9c4;stroke:none"/>
+        <rect x="0" y="0" width="320" height="220" rx="12" data-svgwriter-background="true" style="fill:#fff9c4;stroke:none"/>
         <text x="20" y="38" style="fill:#1e40ff;stroke:none;font-family:Inter, system-ui, sans-serif;font-size:24px;font-weight:800">Pipeline</text>
         <text transform="translate(21.439 56.9512)" style="fill:#403e31;stroke:none;font-family:Inter, system-ui, sans-serif;font-size:11px;font-weight:500">theme: Brutalist</text>
         <rect x="0" y="0" width="76" height="50" rx="0" transform="translate(21.6055 91.0586)" style="fill:#ffffff;stroke:#000000;stroke-width:2px"/>
@@ -159,95 +159,95 @@
     <g transform="translate(996 232)">
       <svg width="320" height="220" viewBox="0 0 320 220">
         <defs/>
-        <rect x="0" y="0" width="320" height="220" rx="12" style="fill:#fffbeb;stroke:none"/>
+        <rect x="0" y="0" width="320" height="220" rx="12" data-svgwriter-background="true" style="fill:#fffbeb;stroke:none"/>
         <text x="20" y="38" style="fill:#036a96;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700">Pipeline</text>
-        <text transform="translate(21.9077 57.3496)" style="fill:#6c664b;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400">theme: Alucard</text>
-        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(22.2031 91.5054)" style="fill:#f5efd5;stroke:#d3cfbd;stroke-width:1px"/>
-        <text transform="translate(44.4395 121.7246)" style="fill:#1f1f1f;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">read</text>
-        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(126.2031 91.5054)" style="fill:#f5efd5;stroke:#d3cfbd;stroke-width:1px"/>
-        <path d="M103.2031 116.5054 L121.2031 116.5054 M116.007 119.5054 L121.2031 116.5054 M116.007 113.5054 L121.2031 116.5054" fill="none" style="fill:none;stroke:#1f1f1f;stroke-width:2px"/>
-        <text transform="translate(146.7749 121.7246)" style="fill:#1f1f1f;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">draw</text>
-        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(230.2031 91.5054)" style="fill:#f5efd5;stroke:#d3cfbd;stroke-width:1px"/>
-        <path d="M207.2031 116.5054 L225.2031 116.5054 M220.007 119.5054 L225.2031 116.5054 M220.007 113.5054 L225.2031 116.5054" fill="none" style="fill:none;stroke:#1f1f1f;stroke-width:2px"/>
-        <text transform="translate(251.8105 120.3267)" style="fill:#1f1f1f;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">save</text>
+        <text transform="translate(21.439 56.9512)" style="fill:#6c664b;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400">theme: Alucard</text>
+        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(21.6055 91.0586)" style="fill:#f5efd5;stroke:#d3cfbd;stroke-width:1px"/>
+        <text transform="translate(45.5815 121.0625)" style="fill:#1f1f1f;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">read</text>
+        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(125.6055 91.0586)" style="fill:#f5efd5;stroke:#d3cfbd;stroke-width:1px"/>
+        <path d="M102.6055 116.0586 L120.6055 116.0586 M115.4093 119.0586 L120.6055 116.0586 M115.4093 113.0586 L120.6055 116.0586" fill="none" style="fill:none;stroke:#1f1f1f;stroke-width:2px"/>
+        <text transform="translate(148.1221 121.0625)" style="fill:#1f1f1f;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">draw</text>
+        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(229.6055 91.0586)" style="fill:#f5efd5;stroke:#d3cfbd;stroke-width:1px"/>
+        <path d="M206.6055 116.0586 L224.6055 116.0586 M219.4093 119.0586 L224.6055 116.0586 M219.4093 113.0586 L224.6055 116.0586" fill="none" style="fill:none;stroke:#1f1f1f;stroke-width:2px"/>
+        <text transform="translate(252.9355 119.7568)" style="fill:#1f1f1f;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">save</text>
         <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#644ac9;stroke:#036a96;stroke-width:1px"/>
         <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#644ac9;stroke:#036a96;stroke-width:1px"/>
         <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#644ac9;stroke:#036a96;stroke-width:1px"/>
         <rect x="0" y="0" width="80" height="24" rx="12" transform="translate(220 180)" style="fill:#036a96;stroke:none"/>
-        <text transform="translate(240.4731 197.2192)" style="fill:#fffbeb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:700">done</text>
+        <text transform="translate(243.2314 197.0039)" style="fill:#fffbeb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:700">done</text>
         <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" transform="translate(290.6852 34)" style="fill:#036a96;stroke:none"/>
       </svg>
     </g>
     <g transform="translate(0 464)">
       <svg width="320" height="220" viewBox="0 0 320 220">
         <defs/>
-        <rect x="0" y="0" width="320" height="220" rx="12" style="fill:#282a36;stroke:none"/>
+        <rect x="0" y="0" width="320" height="220" rx="12" data-svgwriter-background="true" style="fill:#282a36;stroke:none"/>
         <text x="20" y="38" style="fill:#bd93f9;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700">Pipeline</text>
-        <text transform="translate(21.9077 57.3496)" style="fill:#c4c4c3;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400">theme: Dracula</text>
-        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(22.2031 91.5054)" style="fill:#44475a;stroke:#595b66;stroke-width:1px"/>
-        <text transform="translate(44.4395 121.7246)" style="fill:#f8f8f2;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">read</text>
-        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(126.2031 91.5054)" style="fill:#44475a;stroke:#595b66;stroke-width:1px"/>
-        <path d="M103.2031 116.5054 L121.2031 116.5054 M116.007 119.5054 L121.2031 116.5054 M116.007 113.5054 L121.2031 116.5054" fill="none" style="fill:none;stroke:#f8f8f2;stroke-width:2px"/>
-        <text transform="translate(146.7749 121.7246)" style="fill:#f8f8f2;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">draw</text>
-        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(230.2031 91.5054)" style="fill:#44475a;stroke:#595b66;stroke-width:1px"/>
-        <path d="M207.2031 116.5054 L225.2031 116.5054 M220.007 119.5054 L225.2031 116.5054 M220.007 113.5054 L225.2031 116.5054" fill="none" style="fill:none;stroke:#f8f8f2;stroke-width:2px"/>
-        <text transform="translate(251.8105 120.3267)" style="fill:#f8f8f2;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">save</text>
+        <text transform="translate(21.439 56.9512)" style="fill:#c4c4c3;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400">theme: Dracula</text>
+        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(21.6055 91.0586)" style="fill:#44475a;stroke:#595b66;stroke-width:1px"/>
+        <text transform="translate(45.5815 121.0625)" style="fill:#f8f8f2;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">read</text>
+        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(125.6055 91.0586)" style="fill:#44475a;stroke:#595b66;stroke-width:1px"/>
+        <path d="M102.6055 116.0586 L120.6055 116.0586 M115.4093 119.0586 L120.6055 116.0586 M115.4093 113.0586 L120.6055 116.0586" fill="none" style="fill:none;stroke:#f8f8f2;stroke-width:2px"/>
+        <text transform="translate(148.1221 121.0625)" style="fill:#f8f8f2;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">draw</text>
+        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(229.6055 91.0586)" style="fill:#44475a;stroke:#595b66;stroke-width:1px"/>
+        <path d="M206.6055 116.0586 L224.6055 116.0586 M219.4093 119.0586 L224.6055 116.0586 M219.4093 113.0586 L224.6055 116.0586" fill="none" style="fill:none;stroke:#f8f8f2;stroke-width:2px"/>
+        <text transform="translate(252.9355 119.7568)" style="fill:#f8f8f2;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">save</text>
         <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#8be9fd;stroke:#bd93f9;stroke-width:1px"/>
         <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#8be9fd;stroke:#bd93f9;stroke-width:1px"/>
         <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#8be9fd;stroke:#bd93f9;stroke-width:1px"/>
         <rect x="0" y="0" width="80" height="24" rx="12" transform="translate(220 180)" style="fill:#bd93f9;stroke:none"/>
-        <text transform="translate(240.4731 197.2192)" style="fill:#282a36;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:700">done</text>
+        <text transform="translate(243.2314 197.0039)" style="fill:#282a36;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:700">done</text>
         <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" transform="translate(290.6852 34)" style="fill:#bd93f9;stroke:none"/>
       </svg>
     </g>
     <g transform="translate(332 464)">
       <svg width="320" height="220" viewBox="0 0 320 220">
         <defs/>
-        <rect x="0" y="0" width="320" height="220" rx="12" style="fill:#fafafa;stroke:none"/>
+        <rect x="0" y="0" width="320" height="220" rx="12" data-svgwriter-background="true" style="fill:#fafafa;stroke:none"/>
         <text x="20" y="38" style="fill:#4078f2;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700">Pipeline</text>
-        <text transform="translate(21.9077 57.3496)" style="fill:#686a70;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400">theme: One Light</text>
-        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(22.2031 93.6377)" style="fill:#ffffff;stroke:#eaecef;stroke-width:1px"/>
-        <text transform="translate(44.4395 123.8569)" style="fill:#383a42;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">read</text>
-        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(126.2031 93.6377)" style="fill:#ffffff;stroke:#eaecef;stroke-width:1px"/>
-        <path d="M103.2031 118.6377 L121.2031 118.6377 M116.007 121.6377 L121.2031 118.6377 M116.007 115.6377 L121.2031 118.6377" fill="none" style="fill:none;stroke:#383a42;stroke-width:2px"/>
-        <text transform="translate(146.7749 123.8569)" style="fill:#383a42;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">draw</text>
-        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(230.2031 93.6377)" style="fill:#ffffff;stroke:#eaecef;stroke-width:1px"/>
-        <path d="M207.2031 118.6377 L225.2031 118.6377 M220.007 121.6377 L225.2031 118.6377 M220.007 115.6377 L225.2031 118.6377" fill="none" style="fill:none;stroke:#383a42;stroke-width:2px"/>
-        <text transform="translate(251.8105 122.459)" style="fill:#383a42;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">save</text>
+        <text transform="translate(21.439 56.9512)" style="fill:#686a70;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400">theme: One Light</text>
+        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(21.6055 93.2339)" style="fill:#ffffff;stroke:#eaecef;stroke-width:1px"/>
+        <text transform="translate(45.5815 123.2378)" style="fill:#383a42;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">read</text>
+        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(125.6055 93.2339)" style="fill:#ffffff;stroke:#eaecef;stroke-width:1px"/>
+        <path d="M102.6055 118.2339 L120.6055 118.2339 M115.4093 121.2339 L120.6055 118.2339 M115.4093 115.2339 L120.6055 118.2339" fill="none" style="fill:none;stroke:#383a42;stroke-width:2px"/>
+        <text transform="translate(148.1221 123.2378)" style="fill:#383a42;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">draw</text>
+        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(229.6055 93.2339)" style="fill:#ffffff;stroke:#eaecef;stroke-width:1px"/>
+        <path d="M206.6055 118.2339 L224.6055 118.2339 M219.4093 121.2339 L224.6055 118.2339 M219.4093 115.2339 L224.6055 118.2339" fill="none" style="fill:none;stroke:#383a42;stroke-width:2px"/>
+        <text transform="translate(252.9355 121.9321)" style="fill:#383a42;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">save</text>
         <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#c18401;stroke:#4078f2;stroke-width:1px"/>
         <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#c18401;stroke:#4078f2;stroke-width:1px"/>
         <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#c18401;stroke:#4078f2;stroke-width:1px"/>
         <rect x="0" y="0" width="80" height="24" rx="12" transform="translate(220 180)" style="fill:#4078f2;stroke:none"/>
-        <text transform="translate(240.4731 197.2192)" style="fill:#000000;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:700">done</text>
+        <text transform="translate(243.2314 197.0039)" style="fill:#000000;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:700">done</text>
         <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" transform="translate(290.6852 34)" style="fill:#4078f2;stroke:none"/>
       </svg>
     </g>
     <g transform="translate(664 464)">
       <svg width="320" height="220" viewBox="0 0 320 220">
         <defs/>
-        <rect x="0" y="0" width="320" height="220" rx="12" style="fill:#282c34;stroke:none"/>
+        <rect x="0" y="0" width="320" height="220" rx="12" data-svgwriter-background="true" style="fill:#282c34;stroke:none"/>
         <text x="20" y="38" style="fill:#61afef;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700">Pipeline</text>
-        <text transform="translate(21.9077 57.3496)" style="fill:#9da5b4;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400">theme: One Dark</text>
-        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(22.2031 91.5054)" style="fill:#353b45;stroke:#555c68;stroke-width:1px"/>
-        <text transform="translate(44.4395 121.7246)" style="fill:#c8cdd5;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">read</text>
-        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(126.2031 91.5054)" style="fill:#353b45;stroke:#555c68;stroke-width:1px"/>
-        <path d="M103.2031 116.5054 L121.2031 116.5054 M116.007 119.5054 L121.2031 116.5054 M116.007 113.5054 L121.2031 116.5054" fill="none" style="fill:none;stroke:#c8cdd5;stroke-width:2px"/>
-        <text transform="translate(146.7749 121.7246)" style="fill:#c8cdd5;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">draw</text>
-        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(230.2031 91.5054)" style="fill:#353b45;stroke:#555c68;stroke-width:1px"/>
-        <path d="M207.2031 116.5054 L225.2031 116.5054 M220.007 119.5054 L225.2031 116.5054 M220.007 113.5054 L225.2031 116.5054" fill="none" style="fill:none;stroke:#c8cdd5;stroke-width:2px"/>
-        <text transform="translate(251.8105 120.3267)" style="fill:#c8cdd5;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">save</text>
+        <text transform="translate(21.439 56.9512)" style="fill:#9da5b4;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400">theme: One Dark</text>
+        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(21.6055 91.0586)" style="fill:#353b45;stroke:#555c68;stroke-width:1px"/>
+        <text transform="translate(45.5815 121.0625)" style="fill:#c8cdd5;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">read</text>
+        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(125.6055 91.0586)" style="fill:#353b45;stroke:#555c68;stroke-width:1px"/>
+        <path d="M102.6055 116.0586 L120.6055 116.0586 M115.4093 119.0586 L120.6055 116.0586 M115.4093 113.0586 L120.6055 116.0586" fill="none" style="fill:none;stroke:#c8cdd5;stroke-width:2px"/>
+        <text transform="translate(148.1221 121.0625)" style="fill:#c8cdd5;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">draw</text>
+        <rect x="0" y="0" width="76" height="50" rx="8" transform="translate(229.6055 91.0586)" style="fill:#353b45;stroke:#555c68;stroke-width:1px"/>
+        <path d="M206.6055 116.0586 L224.6055 116.0586 M219.4093 119.0586 L224.6055 116.0586 M219.4093 113.0586 L224.6055 116.0586" fill="none" style="fill:none;stroke:#c8cdd5;stroke-width:2px"/>
+        <text transform="translate(252.9355 119.7568)" style="fill:#c8cdd5;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400">save</text>
         <circle cx="0" cy="0" r="5" transform="translate(26 192)" style="fill:#56b6c2;stroke:#61afef;stroke-width:1px"/>
         <circle cx="0" cy="0" r="5" transform="translate(42 192)" style="fill:#56b6c2;stroke:#61afef;stroke-width:1px"/>
         <circle cx="0" cy="0" r="5" transform="translate(58 192)" style="fill:#56b6c2;stroke:#61afef;stroke-width:1px"/>
         <rect x="0" y="0" width="80" height="24" rx="12" transform="translate(220 180)" style="fill:#61afef;stroke:none"/>
-        <text transform="translate(240.4731 197.2192)" style="fill:#282c34;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:700">done</text>
+        <text transform="translate(243.2314 197.0039)" style="fill:#282c34;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:700">done</text>
         <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" transform="translate(290.6852 34)" style="fill:#61afef;stroke:none"/>
       </svg>
     </g>
     <g transform="translate(996 464)">
       <svg width="320" height="220" viewBox="0 0 320 220">
         <defs/>
-        <rect x="0" y="0" width="320" height="220" rx="12" style="fill:#fdfaf2;stroke:none"/>
+        <rect x="0" y="0" width="320" height="220" rx="12" data-svgwriter-background="true" style="fill:#fdfaf2;stroke:none"/>
         <text x="20" y="38" style="fill:#2f5d9e;stroke:none;font-family:'Segoe Print', 'Bradley Hand', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive;font-size:24px;font-weight:700">Pipeline</text>
         <text transform="translate(21.9077 57.3496)" style="fill:#6b645b;stroke:none;font-family:'Segoe Print', 'Bradley Hand', 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', cursive;font-size:11px;font-weight:400">theme: Sketch</text>
         <path rx="4" d="M25.3531 91.1274 L31.6531 91.9035 L37.9531 92.4879 L44.2531 91.7339 L50.5531 91.9747 L56.8531 92.3511 L63.1531 90.5818 L69.4531 92.3971 L75.7531 90.6583 L82.0531 91.3694 L88.3531 92.0972 L94.6531 91.2346 L98.2307 94.2554 L97.3701 100.5554 L98.0854 106.8554 L97.4849 113.1554 L99.0294 119.4554 L97.3324 125.7554 L97.629 132.0554 L97.4656 138.3554 L95.0531 141.012 L88.7531 142.0214 L82.4531 140.5146 L76.1531 141.7523 L69.8531 142.1227 L63.5531 142.4746 L57.2531 140.6822 L50.9531 140.5197 L44.6531 141.5041 L38.3531 141.2943 L32.0531 140.8565 L25.7531 142.4751 L22.7805 138.7553 L21.5092 132.4553 L22.792 126.1553 L21.5978 119.8553 L22.4294 113.5553 L21.5872 107.2553 L21.5006 100.9553 L22.63 94.6553 Z" style="fill:#fff6d8;stroke:#2e2b28;stroke-width:1.5px;stroke-linecap:round;stroke-linejoin:round" svgwriter:theme="sketch"/>

@@ -502,7 +502,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._typography._variations</span><span class="w"> </span><span class="kn">import</span> <span class="n">Axes</span><span class="p">,</span> <span class="n">font_axes</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..model.transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_FAMILY</span><span class="p">,</span> <span class="n">DEFAULT_FONT_SIZE</span><span class="p">,</span> <span class="n">GLYPH_CACHE</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_FONT_SIZE</span><span class="p">,</span> <span class="n">GLYPH_CACHE</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._text</span><span class="w"> </span><span class="kn">import</span> <span class="n">GlyphBox</span><span class="p">,</span> <span class="n">color_glyph_items</span><span class="p">,</span> <span class="n">color_group</span><span class="p">,</span> <span class="n">emoji_layers</span><span class="p">,</span> <span class="n">layout_glyphs</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -602,9 +602,11 @@
 <span class="sd">        A theme role whose font sets the text (``"chart.tick"``): its family, size, weight and style, and the</span>
 <span class="sd">        theme's body text font for what the role leaves unset. Defaults to None (no role).</span>
 <span class="sd">    theme : Theme or str, optional</span>
-<span class="sd">        The theme *role* resolves in. Defaults to None, the theme in effect (:meth:`Theme.current`).</span>
+<span class="sd">        The theme *role* resolves in, and whose ``fonts.family`` sets text without *role* or *font_family*.</span>
+<span class="sd">        Defaults to None, the theme in effect (:meth:`Theme.current`).</span>
 <span class="sd">    font_family : str, optional</span>
-<span class="sd">        Family name or comma-separated fallback list. Defaults to None: the role's, else "sans-serif".</span>
+<span class="sd">        Family name or comma-separated fallback list. Defaults to None: the role's, else the theme's</span>
+<span class="sd">        ``fonts.family``, as plain text draws in.</span>
 <span class="sd">    font_size : float, optional</span>
 <span class="sd">        Font size in user units. Defaults to None: the role's, else 16.0.</span>
 <span class="sd">    font_weight : int or {"normal", "bold"}, optional</span>
@@ -635,8 +637,6 @@
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
-<span class="sd">    ValueError</span>
-<span class="sd">        If *theme* is given without *role*.</span>
 <span class="sd">    ThemeError</span>
 <span class="sd">        If the theme has no such role.</span>
 
@@ -657,7 +657,8 @@
 <span class="sd">    True</span>
 <span class="sd">    &gt;&gt;&gt; text_width("AV", font_size=100) &lt; text_width("AV", font_size=100, font_kerning="none")</span>
 <span class="sd">    True</span>
-<span class="sd">    &gt;&gt;&gt; text_width("office", font_variant_ligatures="normal") &lt;= text_width("office")</span>
+<span class="sd">    &gt;&gt;&gt; text_width("office", font_family="DejaVu Sans", font_variant_ligatures="normal") &lt; text_width(</span>
+<span class="sd">    ...     "office", font_family="DejaVu Sans")</span>
 <span class="sd">    True</span>
 <span class="sd">    &gt;&gt;&gt; round(text_width("a b", letter_spacing=2, word_spacing=5) - text_width("a b"), 6)</span>
 <span class="sd">    9.0</span>
@@ -684,14 +685,16 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_font</span><span class="p">(</span><span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">theme</span><span class="p">:</span> <span class="n">Theme</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">family</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span>
           <span class="n">weight</span><span class="p">:</span> <span class="n">FontWeight</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">style</span><span class="p">:</span> <span class="n">FontStyle</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="n">FontWeight</span><span class="p">,</span> <span class="n">FontStyle</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""The font to set text in: the arguments given, then *role*'s font in *theme*, then the defaults."""</span>
-    <span class="k">if</span> <span class="n">role</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">theme</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"theme= picks the theme a role resolves in; give role= too"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="p">(</span><span class="n">DEFAULT_FAMILY</span> <span class="k">if</span> <span class="n">family</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">family</span><span class="p">,</span> <span class="n">DEFAULT_FONT_SIZE</span> <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">size</span><span class="p">,</span>
-                <span class="s2">"normal"</span> <span class="k">if</span> <span class="n">weight</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">weight</span><span class="p">,</span> <span class="s2">"normal"</span> <span class="k">if</span> <span class="n">style</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">style</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""The font to set text in: the arguments given, then *role*'s font in *theme*, then plain text's."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..model.theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">role_font</span>
 
+    <span class="k">if</span> <span class="n">role</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">family</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="kn">from</span><span class="w"> </span><span class="nn">..model.theme.plain</span><span class="w"> </span><span class="kn">import</span> <span class="n">theme_family</span>
+
+            <span class="n">family</span> <span class="o">=</span> <span class="n">theme_family</span><span class="p">(</span><span class="n">Theme</span><span class="o">.</span><span class="n">of</span><span class="p">(</span><span class="n">theme</span><span class="p">))</span>
+        <span class="k">return</span> <span class="p">(</span><span class="n">family</span><span class="p">,</span> <span class="n">DEFAULT_FONT_SIZE</span> <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">size</span><span class="p">,</span> <span class="s2">"normal"</span> <span class="k">if</span> <span class="n">weight</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">weight</span><span class="p">,</span>
+                <span class="s2">"normal"</span> <span class="k">if</span> <span class="n">style</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">style</span><span class="p">)</span>
     <span class="n">found</span> <span class="o">=</span> <span class="n">role_font</span><span class="p">(</span><span class="n">Theme</span><span class="o">.</span><span class="n">of</span><span class="p">(</span><span class="n">theme</span><span class="p">),</span> <span class="n">role</span><span class="p">)</span>
     <span class="k">return</span> <span class="p">(</span><span class="n">found</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">family</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">family</span><span class="p">,</span> <span class="n">found</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="k">if</span> <span class="n">size</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">size</span><span class="p">,</span>
             <span class="n">found</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="k">if</span> <span class="n">weight</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">weight</span><span class="p">,</span> <span class="n">found</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="k">if</span> <span class="n">style</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">style</span><span class="p">)</span>  <span class="c1"># type: ignore[return-value]</span>
@@ -747,9 +750,11 @@
 <span class="sd">    role : str, optional</span>
 <span class="sd">        A theme role whose font sets the text, as :func:`text_width` reads it. Defaults to None (no role).</span>
 <span class="sd">    theme : Theme or str, optional</span>
-<span class="sd">        The theme *role* resolves in. Defaults to None, the theme in effect.</span>
+<span class="sd">        The theme *role* resolves in, and whose ``fonts.family`` sets text without *role* or *font_family*.</span>
+<span class="sd">        Defaults to None, the theme in effect.</span>
 <span class="sd">    font_family : str, optional</span>
-<span class="sd">        Family name or comma-separated fallback list. Defaults to None: the role's, else "sans-serif".</span>
+<span class="sd">        Family name or comma-separated fallback list. Defaults to None: the role's, else the theme's</span>
+<span class="sd">        ``fonts.family``, as plain text draws in.</span>
 <span class="sd">    font_size : float, optional</span>
 <span class="sd">        Font size in user units. Defaults to None: the role's, else 16.0.</span>
 <span class="sd">    x, y : float, optional</span>
@@ -783,8 +788,6 @@
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
-<span class="sd">    ValueError</span>
-<span class="sd">        If *theme* is given without *role*.</span>
 <span class="sd">    ThemeError</span>
 <span class="sd">        If the theme has no such role.</span>
 

@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="511.77" height="230.5698" viewBox="0 0 511.77 230.5698" version="1.1" font-family="sans-serif">
-  <style id="s1ebdd0_svgwriter-theme" type="text/css">.s1ebdd0_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
-.s1ebdd0_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
-.s1ebdd0_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
-.s1ebdd0_role-chart-series-1 { fill:#0f766e;stroke:none }</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="510.7441" height="230.0381" viewBox="0 0 510.7441 230.0381" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s9f3ed2_svgwriter-theme" type="text/css">.s9f3ed2_role-lettering { fill:#1f2933 }
+.s9f3ed2_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
+.s9f3ed2_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s9f3ed2_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
+.s9f3ed2_role-chart-series-1 { fill:#0f766e;stroke:none }</style>
   <g>
     <svg x="0" y="0" width="120" height="20" viewBox="0 0 120 20" version="1.1">
       <g>
@@ -10,113 +11,113 @@
         <rect x="0" y="0" width="16" height="8" rx="4" fill="crimson">
           <animate attributeName="width" values="16;19.1003;22.0881;24.992;27.821;30.5791;33.2685;35.8902;38.4443;40.9304;43.3475;45.6944;47.9693;50.1702;52.2947;54.34;56.3031;58.1803;59.9678;61.661;63.2548;64.7437;66.1212;67.3801;68.5122;69.5081;70.357;71.0465;71.5621;71.8867;72;72;40" keyTimes="0;0.0166667;0.0333333;0.05;0.0666667;0.0833333;0.1;0.116667;0.133333;0.15;0.166667;0.183333;0.2;0.216667;0.233333;0.25;0.266667;0.283333;0.3;0.316667;0.333333;0.35;0.366667;0.383333;0.4;0.416667;0.433333;0.45;0.466667;0.483333;0.5;0.75;1" begin="0s" dur="2s" fill="freeze"/>
         </rect>
-        <text x="84" y="8" font-size="8"><set attributeName="visibility" begin="0.0333333s" to="hidden"/>20%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.0333333s" end="0.0666667s" to="visible"/>24%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.0666667s" end="0.1s" to="visible"/>28%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.1s" end="0.133333s" to="visible"/>31%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.133333s" end="0.166667s" to="visible"/>35%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.166667s" end="0.2s" to="visible"/>38%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.2s" end="0.233333s" to="visible"/>42%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.233333s" end="0.266667s" to="visible"/>45%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.266667s" end="0.3s" to="visible"/>48%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.3s" end="0.333333s" to="visible"/>51%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.333333s" end="0.366667s" to="visible"/>54%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.366667s" end="0.4s" to="visible"/>57%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.4s" end="0.433333s" to="visible"/>60%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.433333s;1.83333s" end="0.466667s;1.86667s" to="visible"/>63%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.466667s" end="0.5s" to="visible"/>65%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.5s" end="0.533333s" to="visible"/>68%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.533333s" end="0.566667s" to="visible"/>70%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.566667s" end="0.6s" to="visible"/>73%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.6s" end="0.633333s" to="visible"/>75%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.633333s;1.66667s" end="0.666667s;1.7s" to="visible"/>77%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.666667s;1.63333s" end="0.7s;1.66667s" to="visible"/>79%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.7s" end="0.733333s" to="visible"/>81%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.733333s" end="0.766667s" to="visible"/>83%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.766667s" end="0.8s" to="visible"/>84%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.8s" end="0.833333s" to="visible"/>86%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.833333s;1.53333s" end="0.866667s;1.56667s" to="visible"/>87%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.866667s" end="0.9s" to="visible"/>88%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.9s" end="0.966667s" to="visible"/>89%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="0.966667s" end="1.53333s" to="visible"/>90%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.56667s" end="1.6s" to="visible"/>85%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.6s" end="1.63333s" to="visible"/>82%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.7s" end="1.73333s" to="visible"/>74%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.73333s" end="1.76667s" to="visible"/>71%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.76667s" end="1.8s" to="visible"/>69%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.8s" end="1.83333s" to="visible"/>66%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.86667s" end="1.9s" to="visible"/>61%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.9s" end="1.93333s" to="visible"/>58%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.93333s" end="1.96667s" to="visible"/>55%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="1.96667s" end="2s" to="visible"/>53%</text>
-        <text x="84" y="8" font-size="8" visibility="hidden"><set attributeName="visibility" begin="2s" to="visible"/>50%</text>
+        <text x="84" y="8" font-size="8" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.0333333s" to="hidden"/>20%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.0333333s" end="0.0666667s" to="visible"/>24%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.0666667s" end="0.1s" to="visible"/>28%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.1s" end="0.133333s" to="visible"/>31%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.133333s" end="0.166667s" to="visible"/>35%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.166667s" end="0.2s" to="visible"/>38%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.2s" end="0.233333s" to="visible"/>42%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.233333s" end="0.266667s" to="visible"/>45%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.266667s" end="0.3s" to="visible"/>48%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.3s" end="0.333333s" to="visible"/>51%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.333333s" end="0.366667s" to="visible"/>54%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.366667s" end="0.4s" to="visible"/>57%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.4s" end="0.433333s" to="visible"/>60%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.433333s;1.83333s" end="0.466667s;1.86667s" to="visible"/>63%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.466667s" end="0.5s" to="visible"/>65%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.5s" end="0.533333s" to="visible"/>68%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.533333s" end="0.566667s" to="visible"/>70%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.566667s" end="0.6s" to="visible"/>73%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.6s" end="0.633333s" to="visible"/>75%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.633333s;1.66667s" end="0.666667s;1.7s" to="visible"/>77%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.666667s;1.63333s" end="0.7s;1.66667s" to="visible"/>79%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.7s" end="0.733333s" to="visible"/>81%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.733333s" end="0.766667s" to="visible"/>83%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.766667s" end="0.8s" to="visible"/>84%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.8s" end="0.833333s" to="visible"/>86%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.833333s;1.53333s" end="0.866667s;1.56667s" to="visible"/>87%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.866667s" end="0.9s" to="visible"/>88%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.9s" end="0.966667s" to="visible"/>89%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="0.966667s" end="1.53333s" to="visible"/>90%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="1.56667s" end="1.6s" to="visible"/>85%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="1.6s" end="1.63333s" to="visible"/>82%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="1.7s" end="1.73333s" to="visible"/>74%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="1.73333s" end="1.76667s" to="visible"/>71%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="1.76667s" end="1.8s" to="visible"/>69%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="1.8s" end="1.83333s" to="visible"/>66%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="1.86667s" end="1.9s" to="visible"/>61%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="1.9s" end="1.93333s" to="visible"/>58%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="1.93333s" end="1.96667s" to="visible"/>55%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="1.96667s" end="2s" to="visible"/>53%</text>
+        <text x="84" y="8" font-size="8" visibility="hidden" class="s9f3ed2_role-lettering" fill="#1f2933"><set attributeName="visibility" begin="2s" to="visible"/>50%</text>
       </g>
     </svg>
-    <svg x="136" y="0" width="375.77" height="230.5698" viewBox="-17.77 -4.6141 375.77 230.5698" version="1.1">
+    <svg x="136" y="0" width="374.7441" height="230.0381" viewBox="-16.7441 -4.1307 374.7441 230.0381" version="1.1">
       <g>
-        <g transform="translate(12.9985 203)">
-          <animateTransform attributeName="transform" values="0 0;0 0;10.4951 0;10.4951 0;0 0;0 0" keyTimes="0;0.208333;0.25;0.5;0.541667;1" additive="sum" begin="0s" dur="0.8s" fill="freeze" type="translate"/>
-          <text x="56.1669" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s1ebdd0_role-chart-tick"><animate attributeName="x" values="56.1669;56.1669;54.4177;54.4177;56.1669;56.1669" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>1</text>
-          <text x="168.5007" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s1ebdd0_role-chart-tick"><animate attributeName="x" values="168.501;168.501;163.253;163.253;168.501;168.501" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>2</text>
-          <text x="280.8346" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s1ebdd0_role-chart-tick"><animate attributeName="x" values="280.835;280.835;272.089;272.089;280.835;280.835" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>3</text>
+        <g transform="translate(12.1177 203)">
+          <animateTransform attributeName="transform" values="0 0;0 0;9.17383 0;9.17383 0;0 0;0 0" keyTimes="0;0.208333;0.25;0.5;0.541667;1" additive="sum" begin="0s" dur="0.8s" fill="freeze" type="translate"/>
+          <text x="56.3137" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9f3ed2_role-chart-tick"><animate attributeName="x" values="56.3137;56.3137;54.7847;54.7847;56.3137;56.3137" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>1</text>
+          <text x="168.9412" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9f3ed2_role-chart-tick"><animate attributeName="x" values="168.941;168.941;164.354;164.354;168.941;168.941" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>2</text>
+          <text x="281.5686" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9f3ed2_role-chart-tick"><animate attributeName="x" values="281.569;281.569;273.924;273.924;281.569;281.569" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>3</text>
         </g>
-        <g transform="translate(12.9985 7.7)">
-          <animateTransform attributeName="transform" values="0 0;0 0;10.4951 0;10.4951 0;0 0;0 0" keyTimes="0;0.208333;0.25;0.5;0.541667;1" additive="sum" begin="0s" dur="0.8s" fill="freeze" type="translate"/>
-          <line x1="0" y1="195.3" x2="337.0015" y2="195.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s1ebdd0_role-chart-grid">
-            <animate attributeName="x2" values="337.002;337.002;326.506;326.506;337.002;337.002" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
+        <g transform="translate(12.1177 7.7)">
+          <animateTransform attributeName="transform" values="0 0;0 0;9.17383 0;9.17383 0;0 0;0 0" keyTimes="0;0.208333;0.25;0.5;0.541667;1" additive="sum" begin="0s" dur="0.8s" fill="freeze" type="translate"/>
+          <line x1="0" y1="195.3" x2="337.8823" y2="195.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s9f3ed2_role-chart-grid">
+            <animate attributeName="x2" values="337.882;337.882;328.709;328.709;337.882;337.882" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
           </line>
-          <line x1="0" y1="130.2" x2="337.0015" y2="130.2" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s1ebdd0_role-chart-grid">
-            <animate attributeName="x2" values="337.002;337.002;326.506;326.506;337.002;337.002" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
+          <line x1="0" y1="130.2" x2="337.8823" y2="130.2" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s9f3ed2_role-chart-grid">
+            <animate attributeName="x2" values="337.882;337.882;328.709;328.709;337.882;337.882" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
             <animate attributeName="y1" values="130.2;130.2;156.24;156.24;130.2;130.2" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
             <animate attributeName="y2" values="130.2;130.2;156.24;156.24;130.2;130.2" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
           </line>
-          <line x1="0" y1="65.1" x2="337.0015" y2="65.1" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s1ebdd0_role-chart-grid">
-            <animate attributeName="x2" values="337.002;337.002;326.506;326.506;337.002;337.002" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
+          <line x1="0" y1="65.1" x2="337.8823" y2="65.1" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s9f3ed2_role-chart-grid">
+            <animate attributeName="x2" values="337.882;337.882;328.709;328.709;337.882;337.882" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
             <animate attributeName="y1" values="65.1;65.1;117.18;117.18;65.1;65.1" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
             <animate attributeName="y2" values="65.1;65.1;117.18;117.18;65.1;65.1" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
           </line>
-          <line x1="0" y1="0" x2="337.0015" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s1ebdd0_role-chart-grid">
-            <animate attributeName="x2" values="337.002;337.002;326.506;326.506;337.002;337.002" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
+          <line x1="0" y1="0" x2="337.8823" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s9f3ed2_role-chart-grid">
+            <animate attributeName="x2" values="337.882;337.882;328.709;328.709;337.882;337.882" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
             <animate attributeName="y1" values="0;0;78.12;78.12;0;0" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
             <animate attributeName="y2" values="0;0;78.12;78.12;0;0" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
           </line>
-          <line x1="0" y1="39.06" x2="326.5063" y2="39.06" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s1ebdd0_role-chart-grid" visibility="hidden">
+          <line x1="0" y1="39.06" x2="328.7085" y2="39.06" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s9f3ed2_role-chart-grid" visibility="hidden">
             <set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/>
           </line>
-          <line x1="0" y1="0" x2="326.5063" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s1ebdd0_role-chart-grid" visibility="hidden">
+          <line x1="0" y1="0" x2="328.7085" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s9f3ed2_role-chart-grid" visibility="hidden">
             <set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/>
           </line>
-          <text x="-6" y="199.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s1ebdd0_role-chart-tick">0</text>
-          <text x="-6" y="134.05" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s1ebdd0_role-chart-tick"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="hidden"/><animate attributeName="y" values="134.05;134.05;160.09;160.09;134.05;134.05" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>1</text>
-          <text x="-6" y="134.05" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s1ebdd0_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/><animate attributeName="y" values="134.05;134.05;160.09;160.09;134.05;134.05" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>0.5</text>
-          <text x="-6" y="68.95" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s1ebdd0_role-chart-tick"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="hidden"/><animate attributeName="y" values="68.95;68.95;121.03;121.03;68.95;68.95" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>2</text>
-          <text x="-6" y="68.95" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s1ebdd0_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/><animate attributeName="y" values="68.95;68.95;121.03;121.03;68.95;68.95" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>1.0</text>
-          <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s1ebdd0_role-chart-tick"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="hidden"/><animate attributeName="y" values="3.85;3.85;81.97;81.97;3.85;3.85" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>3</text>
-          <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s1ebdd0_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/><animate attributeName="y" values="3.85;3.85;81.97;81.97;3.85;3.85" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>1.5</text>
-          <text x="-6" y="42.91" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s1ebdd0_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/>2.0</text>
-          <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s1ebdd0_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/>2.5</text>
+          <text x="-6" y="199.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9f3ed2_role-chart-tick">0</text>
+          <text x="-6" y="134.05" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9f3ed2_role-chart-tick"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="hidden"/><animate attributeName="y" values="134.05;134.05;160.09;160.09;134.05;134.05" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>1</text>
+          <text x="-6" y="134.05" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9f3ed2_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/><animate attributeName="y" values="134.05;134.05;160.09;160.09;134.05;134.05" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>0.5</text>
+          <text x="-6" y="68.95" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9f3ed2_role-chart-tick"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="hidden"/><animate attributeName="y" values="68.95;68.95;121.03;121.03;68.95;68.95" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>2</text>
+          <text x="-6" y="68.95" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9f3ed2_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/><animate attributeName="y" values="68.95;68.95;121.03;121.03;68.95;68.95" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>1.0</text>
+          <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9f3ed2_role-chart-tick"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="hidden"/><animate attributeName="y" values="3.85;3.85;81.97;81.97;3.85;3.85" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>3</text>
+          <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9f3ed2_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/><animate attributeName="y" values="3.85;3.85;81.97;81.97;3.85;3.85" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>1.5</text>
+          <text x="-6" y="42.91" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9f3ed2_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/>2.0</text>
+          <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9f3ed2_role-chart-tick" visibility="hidden"><set attributeName="visibility" begin="0.2s" end="0.433333s" to="visible"/>2.5</text>
         </g>
         <g>
-          <rect x="27.0403" y="7.7" width="84.2504" height="195.3" rx="2" fill="#0f766e" stroke="none" class="s1ebdd0_role-chart-series-1">
+          <rect x="26.1961" y="7.7" width="84.4706" height="195.3" rx="2" fill="#0f766e" stroke="none" class="s9f3ed2_role-chart-series-1">
             <animate attributeName="height" values="195.3;168.175;195.3;156.24;124.775;65.1" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
-            <animate attributeName="width" values="84.2504;84.2504;81.6266;81.6266;84.2504;84.2504" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
-            <animate attributeName="x" values="27.0403;27.0403;37.0981;37.0981;27.0403;27.0403" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
+            <animate attributeName="width" values="84.4706;84.4706;82.1771;82.1771;84.4706;84.4706" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
+            <animate attributeName="x" values="26.1961;26.1961;34.9877;34.9877;26.1961;26.1961" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
             <animate attributeName="y" values="7.7;34.825;7.7;46.76;78.225;137.9" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
           </rect>
-          <rect x="139.3741" y="137.9" width="84.2504" height="65.1" rx="2" fill="#0f766e" stroke="none" class="s1ebdd0_role-chart-series-1">
+          <rect x="138.8235" y="137.9" width="84.4706" height="65.1" rx="2" fill="#0f766e" stroke="none" class="s9f3ed2_role-chart-series-1">
             <animate attributeName="height" values="65.1;78.6625;97.65;117.18;100.362;130.2" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
-            <animate attributeName="width" values="84.2504;84.2504;81.6266;81.6266;84.2504;84.2504" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
-            <animate attributeName="x" values="139.374;139.374;145.934;145.934;139.374;139.374" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
+            <animate attributeName="width" values="84.4706;84.4706;82.1771;82.1771;84.4706;84.4706" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
+            <animate attributeName="x" values="138.823;138.823;144.557;144.557;138.823;138.823" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
             <animate attributeName="y" values="137.9;124.338;105.35;85.82;102.638;72.8" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
           </rect>
-          <rect x="251.7079" y="72.8" width="84.2504" height="130.2" rx="2" fill="#0f766e" stroke="none" class="s1ebdd0_role-chart-series-1">
+          <rect x="251.451" y="72.8" width="84.4706" height="130.2" rx="2" fill="#0f766e" stroke="none" class="s9f3ed2_role-chart-series-1">
             <animate attributeName="height" values="130.2;143.762;175.77;195.3;165.463;195.3" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
-            <animate attributeName="width" values="84.2504;84.2504;81.6266;81.6266;84.2504;84.2504" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
-            <animate attributeName="x" values="251.708;251.708;254.769;254.769;251.708;251.708" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
+            <animate attributeName="width" values="84.4706;84.4706;82.1771;82.1771;84.4706;84.4706" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
+            <animate attributeName="x" values="251.451;251.451;254.127;254.127;251.451;251.451" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
             <animate attributeName="y" values="72.8;59.2375;27.23;7.7;37.5375;7.7" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
           </rect>
-          <line x1="12.9985" y1="203" x2="350" y2="203" fill="none" stroke="#575e66" stroke-width="1px" class="s1ebdd0_role-chart-axis">
-            <animate attributeName="x1" values="12.9985;12.9985;23.4937;23.4937;12.9985;12.9985" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
+          <line x1="12.1177" y1="203" x2="350" y2="203" fill="none" stroke="#575e66" stroke-width="1px" class="s9f3ed2_role-chart-axis">
+            <animate attributeName="x1" values="12.1177;12.1177;21.2915;21.2915;12.1177;12.1177" keyTimes="0;0.208333;0.25;0.5;0.541667;1" begin="0s" dur="0.8s" fill="freeze"/>
           </line>
         </g>
       </g>

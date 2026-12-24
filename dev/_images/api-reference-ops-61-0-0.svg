@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40" viewBox="0 0 80 40" version="1.1" font-family="sans-serif">
-  <style id="s1102d7_svgwriter-theme" type="text/css">.s1102d7_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40" viewBox="0 0 80 40" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="se5f731_svgwriter-theme" type="text/css">.se5f731_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
   <defs>
-    <filter id="s1102d7_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s1102d7_feGaussianBlur1" in="SourceAlpha" stdDeviation="2" result="feGaussianBlur1-out"/>
-      <feOffset id="s1102d7_feOffset1" in="feGaussianBlur1-out" dx="2" dy="2" result="feOffset1-out"/>
-      <feFlood id="s1102d7_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s1102d7_role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="s1102d7_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
+    <filter id="se5f731_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="se5f731_feGaussianBlur1" in="SourceAlpha" stdDeviation="2" result="feGaussianBlur1-out"/>
+      <feOffset id="se5f731_feOffset1" in="feGaussianBlur1-out" dx="2" dy="2" result="feOffset1-out"/>
+      <feFlood id="se5f731_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="se5f731_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="se5f731_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="SourceGraphic"/>

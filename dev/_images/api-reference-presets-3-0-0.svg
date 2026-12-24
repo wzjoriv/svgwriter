@@ -1,500 +1,500 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="504.5469" height="367.0127" viewBox="0 0 504.5469 367.0127" version="1.1">
-  <style type="text/css">.s9f2b93_filtered-1{filter:url(#s9f2b93_filter1)}.s9f2b93_filtered-2{filter:url(#s9f2b93_filter2)}.s9f2b93_filtered-3{filter:url(#s9f2b93_filter3)}.s9f2b93_filtered-4{filter:url(#s9f2b93_filter4)}.s9f2b93_filtered-5{filter:url(#s9f2b93_filter5)}.s9f2b93_filtered-6{filter:url(#s9f2b93_filter6)}.s9f2b93_filtered-7{filter:url(#s9f2b93_filter7)}.s9f2b93_filtered-8{filter:url(#s9f2b93_filter8)}</style>
-  <style id="s9f2b93_svgwriter-theme" type="text/css">.s9f2b93_role-pattern { fill:#0f766e;stroke:none }
-.s9f2b93_role-text { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="504.9688" height="366.4614" viewBox="0 0 504.9688 366.4614" version="1.1">
+  <style type="text/css">.sebe9c5_filtered-1{filter:url(#sebe9c5_filter1)}.sebe9c5_filtered-2{filter:url(#sebe9c5_filter2)}.sebe9c5_filtered-3{filter:url(#sebe9c5_filter3)}.sebe9c5_filtered-4{filter:url(#sebe9c5_filter4)}.sebe9c5_filtered-5{filter:url(#sebe9c5_filter5)}.sebe9c5_filtered-6{filter:url(#sebe9c5_filter6)}.sebe9c5_filtered-7{filter:url(#sebe9c5_filter7)}.sebe9c5_filtered-8{filter:url(#sebe9c5_filter8)}</style>
+  <style id="sebe9c5_svgwriter-theme" type="text/css">.sebe9c5_role-pattern { fill:#0f766e;stroke:none }
+.sebe9c5_role-text { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400 }</style>
   <defs>
-    <filter id="s9f2b93_filter1" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence id="s9f2b93_feTurbulence1" baseFrequency="0.041 0.041" numOctaves="3" seed="0" stitchTiles="stitch" type="fractalNoise" result="feTurbulence1-out"/>
-      <feColorMatrix id="s9f2b93_feColorMatrix1" in="feTurbulence1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix1-out"/>
-      <feComponentTransfer id="s9f2b93_feComponentTransfer1" in="feColorMatrix1-out" result="feComponentTransfer1-out">
+    <filter id="sebe9c5_filter1" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="sebe9c5_feTurbulence1" baseFrequency="0.041 0.041" numOctaves="3" seed="0" stitchTiles="stitch" type="fractalNoise" result="feTurbulence1-out"/>
+      <feColorMatrix id="sebe9c5_feColorMatrix1" in="feTurbulence1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix1-out"/>
+      <feComponentTransfer id="sebe9c5_feComponentTransfer1" in="feColorMatrix1-out" result="feComponentTransfer1-out">
         <feFuncA type="linear" slope="3" intercept="-1"/>
       </feComponentTransfer>
       <feComposite in="SourceGraphic" in2="feComponentTransfer1-out" operator="in"/>
     </filter>
-    <filter id="s9f2b93_filter2" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence id="s9f2b93_feTurbulence2" baseFrequency="0.7109 0.7109" numOctaves="2" seed="0" stitchTiles="stitch" type="fractalNoise" result="feTurbulence2-out"/>
-      <feColorMatrix id="s9f2b93_feColorMatrix2" in="feTurbulence2-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix2-out"/>
-      <feComponentTransfer id="s9f2b93_feComponentTransfer2" in="feColorMatrix2-out" result="feComponentTransfer2-out">
+    <filter id="sebe9c5_filter2" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="sebe9c5_feTurbulence2" baseFrequency="0.7109 0.7109" numOctaves="2" seed="0" stitchTiles="stitch" type="fractalNoise" result="feTurbulence2-out"/>
+      <feColorMatrix id="sebe9c5_feColorMatrix2" in="feTurbulence2-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix2-out"/>
+      <feComponentTransfer id="sebe9c5_feComponentTransfer2" in="feColorMatrix2-out" result="feComponentTransfer2-out">
         <feFuncA type="linear" slope="1.4" intercept="-0.56"/>
       </feComponentTransfer>
       <feComposite in="SourceGraphic" in2="feComponentTransfer2-out" operator="in"/>
     </filter>
-    <filter id="s9f2b93_filter3" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence id="s9f2b93_feTurbulence3" baseFrequency="0.334 0.334" numOctaves="4" seed="0" stitchTiles="stitch" type="turbulence" result="feTurbulence3-out"/>
-      <feColorMatrix id="s9f2b93_feColorMatrix3" in="feTurbulence3-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix3-out"/>
-      <feComponentTransfer id="s9f2b93_feComponentTransfer3" in="feColorMatrix3-out" result="feComponentTransfer3-out">
+    <filter id="sebe9c5_filter3" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="sebe9c5_feTurbulence3" baseFrequency="0.334 0.334" numOctaves="4" seed="0" stitchTiles="stitch" type="turbulence" result="feTurbulence3-out"/>
+      <feColorMatrix id="sebe9c5_feColorMatrix3" in="feTurbulence3-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix3-out"/>
+      <feComponentTransfer id="sebe9c5_feComponentTransfer3" in="feColorMatrix3-out" result="feComponentTransfer3-out">
         <feFuncA type="linear" slope="1.1" intercept="-0.25"/>
       </feComponentTransfer>
       <feComposite in="SourceGraphic" in2="feComponentTransfer3-out" operator="in"/>
     </filter>
-    <filter id="s9f2b93_filter4" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence id="s9f2b93_feTurbulence4" baseFrequency="0.0254 0.0254" numOctaves="3" seed="1" stitchTiles="stitch" type="fractalNoise" result="feTurbulence4-out"/>
-      <feColorMatrix id="s9f2b93_feColorMatrix4" in="feTurbulence4-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix4-out"/>
-      <feComponentTransfer id="s9f2b93_feComponentTransfer4" in="feColorMatrix4-out" result="feComponentTransfer4-out">
+    <filter id="sebe9c5_filter4" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="sebe9c5_feTurbulence4" baseFrequency="0.0254 0.0254" numOctaves="3" seed="1" stitchTiles="stitch" type="fractalNoise" result="feTurbulence4-out"/>
+      <feColorMatrix id="sebe9c5_feColorMatrix4" in="feTurbulence4-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix4-out"/>
+      <feComponentTransfer id="sebe9c5_feComponentTransfer4" in="feColorMatrix4-out" result="feComponentTransfer4-out">
         <feFuncA type="linear" slope="1.2" intercept="-0.45"/>
       </feComponentTransfer>
       <feComposite in="SourceGraphic" in2="feComponentTransfer4-out" operator="in"/>
     </filter>
-    <filter id="s9f2b93_filter5" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence id="s9f2b93_feTurbulence5" baseFrequency="0.0156 0.0156" numOctaves="5" seed="0" stitchTiles="stitch" type="fractalNoise" result="feTurbulence5-out"/>
-      <feColorMatrix id="s9f2b93_feColorMatrix5" in="feTurbulence5-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix5-out"/>
-      <feComponentTransfer id="s9f2b93_feComponentTransfer5" in="feColorMatrix5-out" result="feComponentTransfer5-out">
+    <filter id="sebe9c5_filter5" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="sebe9c5_feTurbulence5" baseFrequency="0.0156 0.0156" numOctaves="5" seed="0" stitchTiles="stitch" type="fractalNoise" result="feTurbulence5-out"/>
+      <feColorMatrix id="sebe9c5_feColorMatrix5" in="feTurbulence5-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix5-out"/>
+      <feComponentTransfer id="sebe9c5_feComponentTransfer5" in="feColorMatrix5-out" result="feComponentTransfer5-out">
         <feFuncA type="linear" slope="3.2" intercept="-1.35"/>
       </feComponentTransfer>
       <feComposite in="SourceGraphic" in2="feComponentTransfer5-out" operator="in"/>
     </filter>
-    <filter id="s9f2b93_filter6" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence id="s9f2b93_feTurbulence6" baseFrequency="0.0215 0.0215" numOctaves="3" seed="1" stitchTiles="stitch" type="fractalNoise" result="feTurbulence6-out"/>
-      <feColorMatrix id="s9f2b93_feColorMatrix6" in="feTurbulence6-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix6-out"/>
-      <feComponentTransfer id="s9f2b93_feComponentTransfer6" in="feColorMatrix6-out" result="feComponentTransfer6-out">
+    <filter id="sebe9c5_filter6" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="sebe9c5_feTurbulence6" baseFrequency="0.0215 0.0215" numOctaves="3" seed="1" stitchTiles="stitch" type="fractalNoise" result="feTurbulence6-out"/>
+      <feColorMatrix id="sebe9c5_feColorMatrix6" in="feTurbulence6-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix6-out"/>
+      <feComponentTransfer id="sebe9c5_feComponentTransfer6" in="feColorMatrix6-out" result="feComponentTransfer6-out">
         <feFuncA type="linear" slope="0.8" intercept="-0.3"/>
       </feComponentTransfer>
       <feComposite in="SourceGraphic" in2="feComponentTransfer6-out" operator="in"/>
     </filter>
-    <filter id="s9f2b93_filter7" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence id="s9f2b93_feTurbulence7" baseFrequency="0.0098 0.0098" numOctaves="4" seed="0" stitchTiles="stitch" type="turbulence" result="feTurbulence7-out"/>
-      <feColorMatrix id="s9f2b93_feColorMatrix7" in="feTurbulence7-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix7-out"/>
-      <feComponentTransfer id="s9f2b93_feComponentTransfer7" in="feColorMatrix7-out" result="feComponentTransfer7-out">
+    <filter id="sebe9c5_filter7" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="sebe9c5_feTurbulence7" baseFrequency="0.0098 0.0098" numOctaves="4" seed="0" stitchTiles="stitch" type="turbulence" result="feTurbulence7-out"/>
+      <feColorMatrix id="sebe9c5_feColorMatrix7" in="feTurbulence7-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix7-out"/>
+      <feComponentTransfer id="sebe9c5_feComponentTransfer7" in="feColorMatrix7-out" result="feComponentTransfer7-out">
         <feFuncA type="table" tableValues="0 0.85 0.1 0 0 0.35 0 0 0 0"/>
       </feComponentTransfer>
       <feComposite in="SourceGraphic" in2="feComponentTransfer7-out" operator="in"/>
     </filter>
-    <filter id="s9f2b93_filter8" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence id="s9f2b93_feTurbulence8" baseFrequency="0.0039 0.041" numOctaves="3" seed="0" stitchTiles="stitch" type="fractalNoise" result="feTurbulence8-out"/>
-      <feColorMatrix id="s9f2b93_feColorMatrix8" in="feTurbulence8-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix8-out"/>
-      <feComponentTransfer id="s9f2b93_feComponentTransfer8" in="feColorMatrix8-out" result="feComponentTransfer8-out">
+    <filter id="sebe9c5_filter8" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="sebe9c5_feTurbulence8" baseFrequency="0.0039 0.041" numOctaves="3" seed="0" stitchTiles="stitch" type="fractalNoise" result="feTurbulence8-out"/>
+      <feColorMatrix id="sebe9c5_feColorMatrix8" in="feTurbulence8-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix8-out"/>
+      <feComponentTransfer id="sebe9c5_feComponentTransfer8" in="feColorMatrix8-out" result="feComponentTransfer8-out">
         <feFuncA type="table" tableValues="0 1 0 0.8 0 1 0 0.7 0 1 0"/>
       </feComponentTransfer>
       <feComposite in="SourceGraphic" in2="feComponentTransfer8-out" operator="in"/>
     </filter>
   </defs>
-  <g transform="translate(6.5469 20.1406)">
-    <text x="0" y="0" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:16px" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16px" font-weight="400">pattern (23)</text>
+  <g transform="translate(6.9688 19.5938)">
+    <text x="0" y="0" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:16px" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16px" font-weight="400">pattern (23)</text>
     <g>
       <g transform="translate(14.2314 25.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern1" x="0" y="0" width="12" height="12" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-            <rect x="0" y="0" width="6" height="12" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
+          <pattern id="sebe9c5_pattern1" x="0" y="0" width="12" height="12" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="6" height="12" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern1) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern1) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="42" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">stripes</text>
+      <text x="42" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">stripes</text>
     </g>
     <g>
       <g transform="translate(98.2314 25.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern2" x="0" y="0" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-            <rect x="0" y="0" width="1" height="7" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
+          <pattern id="sebe9c5_pattern2" x="0" y="0" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="1" height="7" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern2) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern2) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="126" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">hatch</text>
+      <text x="126" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">hatch</text>
     </g>
     <g>
       <g transform="translate(182.2314 25.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern3" x="0" y="0" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-            <rect x="0" y="0" width="1" height="7" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <rect x="0" y="0" width="7" height="1" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
+          <pattern id="sebe9c5_pattern3" x="0" y="0" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="1" height="7" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <rect x="0" y="0" width="7" height="1" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern3) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern3) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="210" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">crosshatch</text>
+      <text x="210" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">crosshatch</text>
     </g>
     <g>
       <g transform="translate(266.2314 25.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern4" x="0" y="0" width="13" height="13" patternUnits="userSpaceOnUse">
-            <rect x="0" y="0" width="1" height="13" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <rect x="0" y="0" width="13" height="1" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
+          <pattern id="sebe9c5_pattern4" x="0" y="0" width="13" height="13" patternUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="1" height="13" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <rect x="0" y="0" width="13" height="1" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern4) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern4) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="294" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">grid</text>
+      <text x="294" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">grid</text>
     </g>
     <g>
       <g transform="translate(350.2314 25.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern5" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
-            <rect x="0" y="0" width="12" height="12" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <rect x="12" y="12" width="12" height="12" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
+          <pattern id="sebe9c5_pattern5" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="12" height="12" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <rect x="12" y="12" width="12" height="12" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern5) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern5) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="378" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">checker</text>
+      <text x="378" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">checker</text>
     </g>
     <g>
       <g transform="translate(434.2314 25.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern6" x="0" y="0" width="9" height="9" patternUnits="userSpaceOnUse">
-            <circle cx="4.5" cy="4.5" r="1.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <circle cx="0" cy="0" r="1.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <circle cx="9" cy="0" r="1.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <circle cx="0" cy="9" r="1.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <circle cx="9" cy="9" r="1.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
+          <pattern id="sebe9c5_pattern6" x="0" y="0" width="9" height="9" patternUnits="userSpaceOnUse">
+            <circle cx="4.5" cy="4.5" r="1.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <circle cx="0" cy="0" r="1.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <circle cx="9" cy="0" r="1.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <circle cx="0" cy="9" r="1.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <circle cx="9" cy="9" r="1.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern6) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern6) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="462" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">dots</text>
+      <text x="462" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">dots</text>
     </g>
     <g>
       <g transform="translate(14.2314 109.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern7" x="0" y="0" width="16" height="14" patternUnits="userSpaceOnUse">
-            <polygon points="0,6 0.6667,6.7765 1.3333,7.5 2,8.1213 2.6667,8.5981 3.3333,8.8978 4,9 4.6667,8.8978 5.3333,8.5981 6,8.1213 6.6667,7.5 7.3333,6.7765 8,6 8.6667,5.2235 9.3333,4.5 10,3.8787 10.6667,3.4019 11.3333,3.1022 12,3 12.6667,3.1022 13.3333,3.4019 14,3.8787 14.6667,4.5 15.3333,5.2235 16,6 16,8 15.3333,7.2235 14.6667,6.5 14,5.8787 13.3333,5.4019 12.6667,5.1022 12,5 11.3333,5.1022 10.6667,5.4019 10,5.8787 9.3333,6.5 8.6667,7.2235 8,8 7.3333,8.7765 6.6667,9.5 6,10.1213 5.3333,10.5981 4.6667,10.8978 4,11 3.3333,10.8978 2.6667,10.5981 2,10.1213 1.3333,9.5 0.6667,8.7765 0,8" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
+          <pattern id="sebe9c5_pattern7" x="0" y="0" width="16" height="14" patternUnits="userSpaceOnUse">
+            <polygon points="0,6 0.6667,6.7765 1.3333,7.5 2,8.1213 2.6667,8.5981 3.3333,8.8978 4,9 4.6667,8.8978 5.3333,8.5981 6,8.1213 6.6667,7.5 7.3333,6.7765 8,6 8.6667,5.2235 9.3333,4.5 10,3.8787 10.6667,3.4019 11.3333,3.1022 12,3 12.6667,3.1022 13.3333,3.4019 14,3.8787 14.6667,4.5 15.3333,5.2235 16,6 16,8 15.3333,7.2235 14.6667,6.5 14,5.8787 13.3333,5.4019 12.6667,5.1022 12,5 11.3333,5.1022 10.6667,5.4019 10,5.8787 9.3333,6.5 8.6667,7.2235 8,8 7.3333,8.7765 6.6667,9.5 6,10.1213 5.3333,10.5981 4.6667,10.8978 4,11 3.3333,10.8978 2.6667,10.5981 2,10.1213 1.3333,9.5 0.6667,8.7765 0,8" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern7) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern7) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="42" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">waves</text>
+      <text x="42" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">waves</text>
     </g>
     <g>
       <g transform="translate(98.2314 109.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern8" x="0" y="0" width="8" height="14" patternUnits="userSpaceOnUse">
-            <polygon points="0,3 4,9 8,3 8,5 4,11 0,5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
+          <pattern id="sebe9c5_pattern8" x="0" y="0" width="8" height="14" patternUnits="userSpaceOnUse">
+            <polygon points="0,3 4,9 8,3 8,5 4,11 0,5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern8) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern8) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="126" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">zigzag</text>
+      <text x="126" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">zigzag</text>
     </g>
     <g>
       <g transform="translate(182.2314 109.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern9" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
-            <rect x="4" y="0" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.41" stroke="none" fill-opacity="0.41"/>
-            <rect x="8" y="0" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.83" stroke="none" fill-opacity="0.83"/>
-            <rect x="10" y="0" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.58" stroke="none" fill-opacity="0.58"/>
-            <rect x="18" y="0" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.8" stroke="none" fill-opacity="0.8"/>
-            <rect x="22" y="0" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.93" stroke="none" fill-opacity="0.93"/>
-            <rect x="30" y="0" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.78" stroke="none" fill-opacity="0.78"/>
-            <rect x="4" y="2" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.28" stroke="none" fill-opacity="0.28"/>
-            <rect x="6" y="2" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.69" stroke="none" fill-opacity="0.69"/>
-            <rect x="12" y="2" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.89" stroke="none" fill-opacity="0.89"/>
-            <rect x="14" y="2" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.84" stroke="none" fill-opacity="0.84"/>
-            <rect x="18" y="2" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.78" stroke="none" fill-opacity="0.78"/>
-            <rect x="20" y="2" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.86" stroke="none" fill-opacity="0.86"/>
-            <rect x="24" y="2" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.59" stroke="none" fill-opacity="0.59"/>
-            <rect x="28" y="2" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.46" stroke="none" fill-opacity="0.46"/>
-            <rect x="0" y="4" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.65" stroke="none" fill-opacity="0.65"/>
-            <rect x="2" y="4" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.97" stroke="none" fill-opacity="0.97"/>
-            <rect x="6" y="4" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.26" stroke="none" fill-opacity="0.26"/>
-            <rect x="8" y="4" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.61" stroke="none" fill-opacity="0.61"/>
-            <rect x="12" y="4" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.64" stroke="none" fill-opacity="0.64"/>
-            <rect x="28" y="4" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.68" stroke="none" fill-opacity="0.68"/>
-            <rect x="30" y="4" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.66" stroke="none" fill-opacity="0.66"/>
-            <rect x="0" y="6" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.35" stroke="none" fill-opacity="0.35"/>
-            <rect x="2" y="6" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.69" stroke="none" fill-opacity="0.69"/>
-            <rect x="6" y="6" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.27" stroke="none" fill-opacity="0.27"/>
-            <rect x="22" y="6" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.76" stroke="none" fill-opacity="0.76"/>
-            <rect x="24" y="6" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.85" stroke="none" fill-opacity="0.85"/>
-            <rect x="4" y="8" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.73" stroke="none" fill-opacity="0.73"/>
-            <rect x="12" y="8" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.69" stroke="none" fill-opacity="0.69"/>
-            <rect x="14" y="8" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.7" stroke="none" fill-opacity="0.7"/>
-            <rect x="18" y="8" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.79" stroke="none" fill-opacity="0.79"/>
-            <rect x="20" y="8" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.38" stroke="none" fill-opacity="0.38"/>
-            <rect x="24" y="8" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.85" stroke="none" fill-opacity="0.85"/>
-            <rect x="26" y="8" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.32" stroke="none" fill-opacity="0.32"/>
-            <rect x="30" y="8" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.66" stroke="none" fill-opacity="0.66"/>
-            <rect x="6" y="10" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.71" stroke="none" fill-opacity="0.71"/>
-            <rect x="12" y="10" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.5" stroke="none" fill-opacity="0.5"/>
-            <rect x="16" y="10" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.22" stroke="none" fill-opacity="0.22"/>
-            <rect x="20" y="10" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
-            <rect x="22" y="10" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.84" stroke="none" fill-opacity="0.84"/>
-            <rect x="26" y="10" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.54" stroke="none" fill-opacity="0.54"/>
-            <rect x="28" y="10" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.41" stroke="none" fill-opacity="0.41"/>
-            <rect x="30" y="10" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.72" stroke="none" fill-opacity="0.72"/>
-            <rect x="0" y="12" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.34" stroke="none" fill-opacity="0.34"/>
-            <rect x="4" y="12" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.28" stroke="none" fill-opacity="0.28"/>
-            <rect x="8" y="12" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.49" stroke="none" fill-opacity="0.49"/>
-            <rect x="16" y="12" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.74" stroke="none" fill-opacity="0.74"/>
-            <rect x="20" y="12" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.74" stroke="none" fill-opacity="0.74"/>
-            <rect x="24" y="12" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.4" stroke="none" fill-opacity="0.4"/>
-            <rect x="28" y="12" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.34" stroke="none" fill-opacity="0.34"/>
-            <rect x="30" y="12" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.53" stroke="none" fill-opacity="0.53"/>
-            <rect x="4" y="14" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.49" stroke="none" fill-opacity="0.49"/>
-            <rect x="8" y="14" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.65" stroke="none" fill-opacity="0.65"/>
-            <rect x="10" y="14" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.79" stroke="none" fill-opacity="0.79"/>
-            <rect x="12" y="14" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.24" stroke="none" fill-opacity="0.24"/>
-            <rect x="14" y="14" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.39" stroke="none" fill-opacity="0.39"/>
-            <rect x="18" y="14" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.43" stroke="none" fill-opacity="0.43"/>
-            <rect x="20" y="14" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.96" stroke="none" fill-opacity="0.96"/>
-            <rect x="28" y="14" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.53" stroke="none" fill-opacity="0.53"/>
-            <rect x="0" y="16" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.35" stroke="none" fill-opacity="0.35"/>
-            <rect x="2" y="16" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.39" stroke="none" fill-opacity="0.39"/>
-            <rect x="6" y="16" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.9" stroke="none" fill-opacity="0.9"/>
-            <rect x="10" y="16" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.52" stroke="none" fill-opacity="0.52"/>
-            <rect x="14" y="16" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.73" stroke="none" fill-opacity="0.73"/>
-            <rect x="16" y="16" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.56" stroke="none" fill-opacity="0.56"/>
-            <rect x="18" y="16" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.33" stroke="none" fill-opacity="0.33"/>
-            <rect x="22" y="16" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.65" stroke="none" fill-opacity="0.65"/>
-            <rect x="28" y="16" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.45" stroke="none" fill-opacity="0.45"/>
-            <rect x="30" y="16" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.85" stroke="none" fill-opacity="0.85"/>
-            <rect x="4" y="18" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:1" stroke="none" fill-opacity="1"/>
-            <rect x="8" y="18" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.78" stroke="none" fill-opacity="0.78"/>
-            <rect x="12" y="18" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.74" stroke="none" fill-opacity="0.74"/>
-            <rect x="14" y="18" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.37" stroke="none" fill-opacity="0.37"/>
-            <rect x="18" y="18" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.86" stroke="none" fill-opacity="0.86"/>
-            <rect x="22" y="18" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
-            <rect x="28" y="18" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.98" stroke="none" fill-opacity="0.98"/>
-            <rect x="30" y="18" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.88" stroke="none" fill-opacity="0.88"/>
-            <rect x="0" y="20" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.27" stroke="none" fill-opacity="0.27"/>
-            <rect x="2" y="20" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.56" stroke="none" fill-opacity="0.56"/>
-            <rect x="8" y="20" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.62" stroke="none" fill-opacity="0.62"/>
-            <rect x="12" y="20" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.9" stroke="none" fill-opacity="0.9"/>
-            <rect x="14" y="20" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.21" stroke="none" fill-opacity="0.21"/>
-            <rect x="16" y="20" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.74" stroke="none" fill-opacity="0.74"/>
-            <rect x="26" y="20" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.8" stroke="none" fill-opacity="0.8"/>
-            <rect x="6" y="22" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.63" stroke="none" fill-opacity="0.63"/>
-            <rect x="8" y="22" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.67" stroke="none" fill-opacity="0.67"/>
-            <rect x="10" y="22" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.32" stroke="none" fill-opacity="0.32"/>
-            <rect x="12" y="22" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.83" stroke="none" fill-opacity="0.83"/>
-            <rect x="16" y="22" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.7" stroke="none" fill-opacity="0.7"/>
-            <rect x="18" y="22" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.33" stroke="none" fill-opacity="0.33"/>
-            <rect x="22" y="22" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.52" stroke="none" fill-opacity="0.52"/>
-            <rect x="26" y="22" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.58" stroke="none" fill-opacity="0.58"/>
-            <rect x="28" y="22" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.24" stroke="none" fill-opacity="0.24"/>
-            <rect x="30" y="22" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.62" stroke="none" fill-opacity="0.62"/>
-            <rect x="0" y="24" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.52" stroke="none" fill-opacity="0.52"/>
-            <rect x="2" y="24" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.53" stroke="none" fill-opacity="0.53"/>
-            <rect x="4" y="24" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.93" stroke="none" fill-opacity="0.93"/>
-            <rect x="6" y="24" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.87" stroke="none" fill-opacity="0.87"/>
-            <rect x="10" y="24" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.58" stroke="none" fill-opacity="0.58"/>
-            <rect x="14" y="24" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.44" stroke="none" fill-opacity="0.44"/>
-            <rect x="24" y="24" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.98" stroke="none" fill-opacity="0.98"/>
-            <rect x="28" y="24" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.27" stroke="none" fill-opacity="0.27"/>
-            <rect x="0" y="26" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.21" stroke="none" fill-opacity="0.21"/>
-            <rect x="2" y="26" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.62" stroke="none" fill-opacity="0.62"/>
-            <rect x="4" y="26" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.59" stroke="none" fill-opacity="0.59"/>
-            <rect x="10" y="26" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.49" stroke="none" fill-opacity="0.49"/>
-            <rect x="14" y="26" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.82" stroke="none" fill-opacity="0.82"/>
-            <rect x="16" y="26" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.49" stroke="none" fill-opacity="0.49"/>
-            <rect x="18" y="26" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.89" stroke="none" fill-opacity="0.89"/>
-            <rect x="24" y="26" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.74" stroke="none" fill-opacity="0.74"/>
-            <rect x="26" y="26" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.52" stroke="none" fill-opacity="0.52"/>
-            <rect x="28" y="26" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.23" stroke="none" fill-opacity="0.23"/>
-            <rect x="0" y="28" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.32" stroke="none" fill-opacity="0.32"/>
-            <rect x="2" y="28" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.5" stroke="none" fill-opacity="0.5"/>
-            <rect x="6" y="28" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.99" stroke="none" fill-opacity="0.99"/>
-            <rect x="10" y="28" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.52" stroke="none" fill-opacity="0.52"/>
-            <rect x="16" y="28" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.93" stroke="none" fill-opacity="0.93"/>
-            <rect x="18" y="28" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.6" stroke="none" fill-opacity="0.6"/>
-            <rect x="20" y="28" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.74" stroke="none" fill-opacity="0.74"/>
-            <rect x="22" y="28" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.69" stroke="none" fill-opacity="0.69"/>
-            <rect x="24" y="28" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.47" stroke="none" fill-opacity="0.47"/>
-            <rect x="0" y="30" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.32" stroke="none" fill-opacity="0.32"/>
-            <rect x="2" y="30" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.83" stroke="none" fill-opacity="0.83"/>
-            <rect x="12" y="30" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.27" stroke="none" fill-opacity="0.27"/>
-            <rect x="16" y="30" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.38" stroke="none" fill-opacity="0.38"/>
-            <rect x="18" y="30" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.21" stroke="none" fill-opacity="0.21"/>
-            <rect x="22" y="30" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.33" stroke="none" fill-opacity="0.33"/>
-            <rect x="24" y="30" width="2" height="2" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.72" stroke="none" fill-opacity="0.72"/>
+          <pattern id="sebe9c5_pattern9" x="0" y="0" width="32" height="32" patternUnits="userSpaceOnUse">
+            <rect x="4" y="0" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.41" stroke="none" fill-opacity="0.41"/>
+            <rect x="8" y="0" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.83" stroke="none" fill-opacity="0.83"/>
+            <rect x="10" y="0" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.58" stroke="none" fill-opacity="0.58"/>
+            <rect x="18" y="0" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.8" stroke="none" fill-opacity="0.8"/>
+            <rect x="22" y="0" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.93" stroke="none" fill-opacity="0.93"/>
+            <rect x="30" y="0" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.78" stroke="none" fill-opacity="0.78"/>
+            <rect x="4" y="2" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.28" stroke="none" fill-opacity="0.28"/>
+            <rect x="6" y="2" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.69" stroke="none" fill-opacity="0.69"/>
+            <rect x="12" y="2" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.89" stroke="none" fill-opacity="0.89"/>
+            <rect x="14" y="2" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.84" stroke="none" fill-opacity="0.84"/>
+            <rect x="18" y="2" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.78" stroke="none" fill-opacity="0.78"/>
+            <rect x="20" y="2" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.86" stroke="none" fill-opacity="0.86"/>
+            <rect x="24" y="2" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.59" stroke="none" fill-opacity="0.59"/>
+            <rect x="28" y="2" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.46" stroke="none" fill-opacity="0.46"/>
+            <rect x="0" y="4" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.65" stroke="none" fill-opacity="0.65"/>
+            <rect x="2" y="4" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.97" stroke="none" fill-opacity="0.97"/>
+            <rect x="6" y="4" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.26" stroke="none" fill-opacity="0.26"/>
+            <rect x="8" y="4" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.61" stroke="none" fill-opacity="0.61"/>
+            <rect x="12" y="4" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.64" stroke="none" fill-opacity="0.64"/>
+            <rect x="28" y="4" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.68" stroke="none" fill-opacity="0.68"/>
+            <rect x="30" y="4" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.66" stroke="none" fill-opacity="0.66"/>
+            <rect x="0" y="6" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.35" stroke="none" fill-opacity="0.35"/>
+            <rect x="2" y="6" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.69" stroke="none" fill-opacity="0.69"/>
+            <rect x="6" y="6" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.27" stroke="none" fill-opacity="0.27"/>
+            <rect x="22" y="6" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.76" stroke="none" fill-opacity="0.76"/>
+            <rect x="24" y="6" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.85" stroke="none" fill-opacity="0.85"/>
+            <rect x="4" y="8" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.73" stroke="none" fill-opacity="0.73"/>
+            <rect x="12" y="8" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.69" stroke="none" fill-opacity="0.69"/>
+            <rect x="14" y="8" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.7" stroke="none" fill-opacity="0.7"/>
+            <rect x="18" y="8" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.79" stroke="none" fill-opacity="0.79"/>
+            <rect x="20" y="8" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.38" stroke="none" fill-opacity="0.38"/>
+            <rect x="24" y="8" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.85" stroke="none" fill-opacity="0.85"/>
+            <rect x="26" y="8" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.32" stroke="none" fill-opacity="0.32"/>
+            <rect x="30" y="8" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.66" stroke="none" fill-opacity="0.66"/>
+            <rect x="6" y="10" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.71" stroke="none" fill-opacity="0.71"/>
+            <rect x="12" y="10" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.5" stroke="none" fill-opacity="0.5"/>
+            <rect x="16" y="10" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.22" stroke="none" fill-opacity="0.22"/>
+            <rect x="20" y="10" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
+            <rect x="22" y="10" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.84" stroke="none" fill-opacity="0.84"/>
+            <rect x="26" y="10" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.54" stroke="none" fill-opacity="0.54"/>
+            <rect x="28" y="10" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.41" stroke="none" fill-opacity="0.41"/>
+            <rect x="30" y="10" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.72" stroke="none" fill-opacity="0.72"/>
+            <rect x="0" y="12" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.34" stroke="none" fill-opacity="0.34"/>
+            <rect x="4" y="12" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.28" stroke="none" fill-opacity="0.28"/>
+            <rect x="8" y="12" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.49" stroke="none" fill-opacity="0.49"/>
+            <rect x="16" y="12" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.74" stroke="none" fill-opacity="0.74"/>
+            <rect x="20" y="12" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.74" stroke="none" fill-opacity="0.74"/>
+            <rect x="24" y="12" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.4" stroke="none" fill-opacity="0.4"/>
+            <rect x="28" y="12" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.34" stroke="none" fill-opacity="0.34"/>
+            <rect x="30" y="12" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.53" stroke="none" fill-opacity="0.53"/>
+            <rect x="4" y="14" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.49" stroke="none" fill-opacity="0.49"/>
+            <rect x="8" y="14" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.65" stroke="none" fill-opacity="0.65"/>
+            <rect x="10" y="14" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.79" stroke="none" fill-opacity="0.79"/>
+            <rect x="12" y="14" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.24" stroke="none" fill-opacity="0.24"/>
+            <rect x="14" y="14" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.39" stroke="none" fill-opacity="0.39"/>
+            <rect x="18" y="14" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.43" stroke="none" fill-opacity="0.43"/>
+            <rect x="20" y="14" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.96" stroke="none" fill-opacity="0.96"/>
+            <rect x="28" y="14" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.53" stroke="none" fill-opacity="0.53"/>
+            <rect x="0" y="16" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.35" stroke="none" fill-opacity="0.35"/>
+            <rect x="2" y="16" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.39" stroke="none" fill-opacity="0.39"/>
+            <rect x="6" y="16" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.9" stroke="none" fill-opacity="0.9"/>
+            <rect x="10" y="16" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.52" stroke="none" fill-opacity="0.52"/>
+            <rect x="14" y="16" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.73" stroke="none" fill-opacity="0.73"/>
+            <rect x="16" y="16" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.56" stroke="none" fill-opacity="0.56"/>
+            <rect x="18" y="16" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.33" stroke="none" fill-opacity="0.33"/>
+            <rect x="22" y="16" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.65" stroke="none" fill-opacity="0.65"/>
+            <rect x="28" y="16" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.45" stroke="none" fill-opacity="0.45"/>
+            <rect x="30" y="16" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.85" stroke="none" fill-opacity="0.85"/>
+            <rect x="4" y="18" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:1" stroke="none" fill-opacity="1"/>
+            <rect x="8" y="18" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.78" stroke="none" fill-opacity="0.78"/>
+            <rect x="12" y="18" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.74" stroke="none" fill-opacity="0.74"/>
+            <rect x="14" y="18" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.37" stroke="none" fill-opacity="0.37"/>
+            <rect x="18" y="18" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.86" stroke="none" fill-opacity="0.86"/>
+            <rect x="22" y="18" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
+            <rect x="28" y="18" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.98" stroke="none" fill-opacity="0.98"/>
+            <rect x="30" y="18" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.88" stroke="none" fill-opacity="0.88"/>
+            <rect x="0" y="20" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.27" stroke="none" fill-opacity="0.27"/>
+            <rect x="2" y="20" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.56" stroke="none" fill-opacity="0.56"/>
+            <rect x="8" y="20" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.62" stroke="none" fill-opacity="0.62"/>
+            <rect x="12" y="20" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.9" stroke="none" fill-opacity="0.9"/>
+            <rect x="14" y="20" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.21" stroke="none" fill-opacity="0.21"/>
+            <rect x="16" y="20" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.74" stroke="none" fill-opacity="0.74"/>
+            <rect x="26" y="20" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.8" stroke="none" fill-opacity="0.8"/>
+            <rect x="6" y="22" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.63" stroke="none" fill-opacity="0.63"/>
+            <rect x="8" y="22" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.67" stroke="none" fill-opacity="0.67"/>
+            <rect x="10" y="22" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.32" stroke="none" fill-opacity="0.32"/>
+            <rect x="12" y="22" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.83" stroke="none" fill-opacity="0.83"/>
+            <rect x="16" y="22" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.7" stroke="none" fill-opacity="0.7"/>
+            <rect x="18" y="22" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.33" stroke="none" fill-opacity="0.33"/>
+            <rect x="22" y="22" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.52" stroke="none" fill-opacity="0.52"/>
+            <rect x="26" y="22" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.58" stroke="none" fill-opacity="0.58"/>
+            <rect x="28" y="22" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.24" stroke="none" fill-opacity="0.24"/>
+            <rect x="30" y="22" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.62" stroke="none" fill-opacity="0.62"/>
+            <rect x="0" y="24" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.52" stroke="none" fill-opacity="0.52"/>
+            <rect x="2" y="24" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.53" stroke="none" fill-opacity="0.53"/>
+            <rect x="4" y="24" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.93" stroke="none" fill-opacity="0.93"/>
+            <rect x="6" y="24" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.87" stroke="none" fill-opacity="0.87"/>
+            <rect x="10" y="24" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.58" stroke="none" fill-opacity="0.58"/>
+            <rect x="14" y="24" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.44" stroke="none" fill-opacity="0.44"/>
+            <rect x="24" y="24" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.98" stroke="none" fill-opacity="0.98"/>
+            <rect x="28" y="24" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.27" stroke="none" fill-opacity="0.27"/>
+            <rect x="0" y="26" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.21" stroke="none" fill-opacity="0.21"/>
+            <rect x="2" y="26" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.62" stroke="none" fill-opacity="0.62"/>
+            <rect x="4" y="26" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.59" stroke="none" fill-opacity="0.59"/>
+            <rect x="10" y="26" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.49" stroke="none" fill-opacity="0.49"/>
+            <rect x="14" y="26" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.82" stroke="none" fill-opacity="0.82"/>
+            <rect x="16" y="26" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.49" stroke="none" fill-opacity="0.49"/>
+            <rect x="18" y="26" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.89" stroke="none" fill-opacity="0.89"/>
+            <rect x="24" y="26" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.74" stroke="none" fill-opacity="0.74"/>
+            <rect x="26" y="26" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.52" stroke="none" fill-opacity="0.52"/>
+            <rect x="28" y="26" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.23" stroke="none" fill-opacity="0.23"/>
+            <rect x="0" y="28" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.32" stroke="none" fill-opacity="0.32"/>
+            <rect x="2" y="28" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.5" stroke="none" fill-opacity="0.5"/>
+            <rect x="6" y="28" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.99" stroke="none" fill-opacity="0.99"/>
+            <rect x="10" y="28" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.52" stroke="none" fill-opacity="0.52"/>
+            <rect x="16" y="28" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.93" stroke="none" fill-opacity="0.93"/>
+            <rect x="18" y="28" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.6" stroke="none" fill-opacity="0.6"/>
+            <rect x="20" y="28" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.74" stroke="none" fill-opacity="0.74"/>
+            <rect x="22" y="28" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.69" stroke="none" fill-opacity="0.69"/>
+            <rect x="24" y="28" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.47" stroke="none" fill-opacity="0.47"/>
+            <rect x="0" y="30" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.32" stroke="none" fill-opacity="0.32"/>
+            <rect x="2" y="30" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.83" stroke="none" fill-opacity="0.83"/>
+            <rect x="12" y="30" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.27" stroke="none" fill-opacity="0.27"/>
+            <rect x="16" y="30" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.38" stroke="none" fill-opacity="0.38"/>
+            <rect x="18" y="30" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.21" stroke="none" fill-opacity="0.21"/>
+            <rect x="22" y="30" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.33" stroke="none" fill-opacity="0.33"/>
+            <rect x="24" y="30" width="2" height="2" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.72" stroke="none" fill-opacity="0.72"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern9) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern9) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="210" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">noise</text>
+      <text x="210" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">noise</text>
     </g>
     <g>
       <g transform="translate(266.2314 109.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern10" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
-            <polygon points="0.5,0.5 15.5,0.5 15.5,7.5 0.5,7.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="-7.5,8.5 7.5,8.5 7.5,15.5 -7.5,15.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="8.5,8.5 23.5,8.5 23.5,15.5 8.5,15.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
+          <pattern id="sebe9c5_pattern10" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+            <polygon points="0.5,0.5 15.5,0.5 15.5,7.5 0.5,7.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="-7.5,8.5 7.5,8.5 7.5,15.5 -7.5,15.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="8.5,8.5 23.5,8.5 23.5,15.5 8.5,15.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern10) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern10) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="294" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">bricks</text>
+      <text x="294" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">bricks</text>
     </g>
     <g>
       <g transform="translate(350.2314 109.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern11" x="0" y="0" width="24" height="24" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-            <polygon points="-5.5,18.5 5.5,18.5 5.5,23.5 -5.5,23.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="0.5,0.5 11.5,0.5 11.5,5.5 0.5,5.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="0.5,6.5 5.5,6.5 5.5,17.5 0.5,17.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="6.5,6.5 17.5,6.5 17.5,11.5 6.5,11.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="6.5,12.5 11.5,12.5 11.5,23.5 6.5,23.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="12.5,12.5 23.5,12.5 23.5,17.5 12.5,17.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="12.5,18.5 17.5,18.5 17.5,29.5 12.5,29.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="18.5,18.5 29.5,18.5 29.5,23.5 18.5,23.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="12.5,-5.5 17.5,-5.5 17.5,5.5 12.5,5.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="18.5,0.5 23.5,0.5 23.5,11.5 18.5,11.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
+          <pattern id="sebe9c5_pattern11" x="0" y="0" width="24" height="24" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <polygon points="-5.5,18.5 5.5,18.5 5.5,23.5 -5.5,23.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="0.5,0.5 11.5,0.5 11.5,5.5 0.5,5.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="0.5,6.5 5.5,6.5 5.5,17.5 0.5,17.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="6.5,6.5 17.5,6.5 17.5,11.5 6.5,11.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="6.5,12.5 11.5,12.5 11.5,23.5 6.5,23.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="12.5,12.5 23.5,12.5 23.5,17.5 12.5,17.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="12.5,18.5 17.5,18.5 17.5,29.5 12.5,29.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="18.5,18.5 29.5,18.5 29.5,23.5 18.5,23.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="12.5,-5.5 17.5,-5.5 17.5,5.5 12.5,5.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="18.5,0.5 23.5,0.5 23.5,11.5 18.5,11.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern11) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern11) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="378" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">herringbone</text>
+      <text x="378" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">herringbone</text>
     </g>
     <g>
       <g transform="translate(434.2314 109.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern12" x="0" y="0" width="18" height="10.3923" patternUnits="userSpaceOnUse">
-            <polygon points="5.4226,0 2.7113,4.6962 -2.7113,4.6962 -5.4226,0 -2.7113,-4.6962 2.7113,-4.6962" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="23.4226,0 20.7113,4.6962 15.2887,4.6962 12.5774,0 15.2887,-4.6962 20.7113,-4.6962" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="5.4226,10.3923 2.7113,15.0885 -2.7113,15.0885 -5.4226,10.3923 -2.7113,5.6962 2.7113,5.6962" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="23.4226,10.3923 20.7113,15.0885 15.2887,15.0885 12.5774,10.3923 15.2887,5.6962 20.7113,5.6962" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="14.4226,5.1962 11.7113,9.8923 6.2887,9.8923 3.5774,5.1962 6.2887,0.5 11.7113,0.5" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
+          <pattern id="sebe9c5_pattern12" x="0" y="0" width="18" height="10.3923" patternUnits="userSpaceOnUse">
+            <polygon points="5.4226,0 2.7113,4.6962 -2.7113,4.6962 -5.4226,0 -2.7113,-4.6962 2.7113,-4.6962" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="23.4226,0 20.7113,4.6962 15.2887,4.6962 12.5774,0 15.2887,-4.6962 20.7113,-4.6962" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="5.4226,10.3923 2.7113,15.0885 -2.7113,15.0885 -5.4226,10.3923 -2.7113,5.6962 2.7113,5.6962" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="23.4226,10.3923 20.7113,15.0885 15.2887,15.0885 12.5774,10.3923 15.2887,5.6962 20.7113,5.6962" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="14.4226,5.1962 11.7113,9.8923 6.2887,9.8923 3.5774,5.1962 6.2887,0.5 11.7113,0.5" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern12) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern12) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="462" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">honeycomb</text>
+      <text x="462" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">honeycomb</text>
     </g>
     <g>
       <g transform="translate(14.2314 193.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern13" x="0" y="0" width="12" height="20.7846" patternUnits="userSpaceOnUse">
-            <polygon points="0.866,9.8923 6,1 11.134,9.8923" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="-5.134,20.2846 0,11.3923 5.134,20.2846" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="6.866,20.2846 12,11.3923 17.134,20.2846" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="-5.134,0.5 5.134,0.5 0,9.3923" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.55" stroke="none" fill-opacity="0.55"/>
-            <polygon points="6.866,0.5 17.134,0.5 12,9.3923" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.55" stroke="none" fill-opacity="0.55"/>
-            <polygon points="0.866,10.8923 11.134,10.8923 6,19.7846" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.55" stroke="none" fill-opacity="0.55"/>
+          <pattern id="sebe9c5_pattern13" x="0" y="0" width="12" height="20.7846" patternUnits="userSpaceOnUse">
+            <polygon points="0.866,9.8923 6,1 11.134,9.8923" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="-5.134,20.2846 0,11.3923 5.134,20.2846" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="6.866,20.2846 12,11.3923 17.134,20.2846" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="-5.134,0.5 5.134,0.5 0,9.3923" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.55" stroke="none" fill-opacity="0.55"/>
+            <polygon points="6.866,0.5 17.134,0.5 12,9.3923" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.55" stroke="none" fill-opacity="0.55"/>
+            <polygon points="0.866,10.8923 11.134,10.8923 6,19.7846" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.55" stroke="none" fill-opacity="0.55"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern13) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern13) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="42" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">triangles</text>
+      <text x="42" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">triangles</text>
     </g>
     <g>
       <g transform="translate(98.2314 193.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern14" x="0" y="0" width="12" height="6" patternUnits="userSpaceOnUse">
-            <polygon points="12.75,0 12.6203,1.3169 12.2362,2.5831 11.6124,3.7501 10.773,4.773 9.7501,5.6124 8.5831,6.2362 7.3169,6.6203 6,6.75 4.6831,6.6203 3.4169,6.2362 2.2499,5.6124 1.227,4.773 0.3876,3.7501 -0.2362,2.5831 -0.6203,1.3169 -0.75,0 0.75,0 0.8509,1.0242 1.1496,2.0091 1.6348,2.9167 2.2877,3.7123 3.0833,4.3652 3.9909,4.8504 4.9758,5.1491 6,5.25 7.0242,5.1491 8.0091,4.8504 8.9167,4.3652 9.7123,3.7123 10.3652,2.9167 10.8504,2.0091 11.1491,1.0242 11.25,0" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
+          <pattern id="sebe9c5_pattern14" x="0" y="0" width="12" height="6" patternUnits="userSpaceOnUse">
+            <polygon points="12.75,0 12.6203,1.3169 12.2362,2.5831 11.6124,3.7501 10.773,4.773 9.7501,5.6124 8.5831,6.2362 7.3169,6.6203 6,6.75 4.6831,6.6203 3.4169,6.2362 2.2499,5.6124 1.227,4.773 0.3876,3.7501 -0.2362,2.5831 -0.6203,1.3169 -0.75,0 0.75,0 0.8509,1.0242 1.1496,2.0091 1.6348,2.9167 2.2877,3.7123 3.0833,4.3652 3.9909,4.8504 4.9758,5.1491 6,5.25 7.0242,5.1491 8.0091,4.8504 8.9167,4.3652 9.7123,3.7123 10.3652,2.9167 10.8504,2.0091 11.1491,1.0242 11.25,0" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern14) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern14) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="126" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">scales</text>
+      <text x="126" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">scales</text>
     </g>
     <g>
       <g transform="translate(182.2314 193.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern15" x="0" y="0" width="12" height="18" patternUnits="userSpaceOnUse">
-            <polygon points="6,0 12,9 6,18 0,9" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="0,-9 6,0 0,9 -6,0" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
-            <polygon points="0,9 6,18 0,27 -6,18" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
-            <polygon points="12,-9 18,0 12,9 6,0" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
-            <polygon points="12,9 18,18 12,27 6,18" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
-            <polygon points="-0.208,0.1387 11.792,18.1387 12.208,17.8613 0.208,-0.1387" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <polygon points="11.792,-0.1387 -0.208,17.8613 0.208,18.1387 12.208,0.1387" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
+          <pattern id="sebe9c5_pattern15" x="0" y="0" width="12" height="18" patternUnits="userSpaceOnUse">
+            <polygon points="6,0 12,9 6,18 0,9" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="0,-9 6,0 0,9 -6,0" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
+            <polygon points="0,9 6,18 0,27 -6,18" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
+            <polygon points="12,-9 18,0 12,9 6,0" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
+            <polygon points="12,9 18,18 12,27 6,18" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
+            <polygon points="-0.208,0.1387 11.792,18.1387 12.208,17.8613 0.208,-0.1387" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <polygon points="11.792,-0.1387 -0.208,17.8613 0.208,18.1387 12.208,0.1387" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern15) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern15) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="210" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">argyle</text>
+      <text x="210" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">argyle</text>
     </g>
     <g>
       <g transform="translate(266.2314 193.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern16" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
-            <rect x="0" y="0" width="8.16" height="24" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.45" stroke="none" fill-opacity="0.45"/>
-            <rect x="0" y="0" width="24" height="8.16" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.45" stroke="none" fill-opacity="0.45"/>
-            <rect x="10.08" y="0" width="1.44" height="24" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.6" stroke="none" fill-opacity="0.6"/>
-            <rect x="0" y="10.08" width="24" height="1.44" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.6" stroke="none" fill-opacity="0.6"/>
-            <rect x="13.44" y="0" width="1.44" height="24" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.6" stroke="none" fill-opacity="0.6"/>
-            <rect x="0" y="13.44" width="24" height="1.44" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.6" stroke="none" fill-opacity="0.6"/>
-            <rect x="17.76" y="0" width="2.88" height="24" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
-            <rect x="0" y="17.76" width="24" height="2.88" fill="#0f766e" class="s9f2b93_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
+          <pattern id="sebe9c5_pattern16" x="0" y="0" width="24" height="24" patternUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="8.16" height="24" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.45" stroke="none" fill-opacity="0.45"/>
+            <rect x="0" y="0" width="24" height="8.16" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.45" stroke="none" fill-opacity="0.45"/>
+            <rect x="10.08" y="0" width="1.44" height="24" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.6" stroke="none" fill-opacity="0.6"/>
+            <rect x="0" y="10.08" width="24" height="1.44" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.6" stroke="none" fill-opacity="0.6"/>
+            <rect x="13.44" y="0" width="1.44" height="24" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.6" stroke="none" fill-opacity="0.6"/>
+            <rect x="0" y="13.44" width="24" height="1.44" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.6" stroke="none" fill-opacity="0.6"/>
+            <rect x="17.76" y="0" width="2.88" height="24" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
+            <rect x="0" y="17.76" width="24" height="2.88" fill="#0f766e" class="sebe9c5_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern16) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern16) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="294" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">plaid</text>
+      <text x="294" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">plaid</text>
     </g>
     <g>
       <g transform="translate(350.2314 193.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern17" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
-            <rect x="4" y="5.5" width="4" height="1" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
-            <rect x="5.5" y="4" width="1" height="4" fill="#0f766e" class="s9f2b93_role-pattern" stroke="none"/>
+          <pattern id="sebe9c5_pattern17" x="0" y="0" width="12" height="12" patternUnits="userSpaceOnUse">
+            <rect x="4" y="5.5" width="4" height="1" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
+            <rect x="5.5" y="4" width="1" height="4" fill="#0f766e" class="sebe9c5_role-pattern" stroke="none"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern17) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern17) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="378" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">crosses</text>
+      <text x="378" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">crosses</text>
     </g>
     <g>
       <g transform="translate(434.2314 193.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern18" x="0" y="0" width="512" height="512" patternUnits="userSpaceOnUse">
-            <rect x="0" y="0" width="512" height="512" fill="#0f766e" class="s9f2b93_role-pattern s9f2b93_filtered-1" stroke="none"/>
+          <pattern id="sebe9c5_pattern18" x="0" y="0" width="512" height="512" patternUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="512" height="512" fill="#0f766e" class="sebe9c5_role-pattern sebe9c5_filtered-1" stroke="none"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern18) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern18) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="462" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">turbulence</text>
+      <text x="462" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">turbulence</text>
     </g>
     <g>
       <g transform="translate(14.2314 277.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern19" x="0" y="0" width="128" height="128" patternUnits="userSpaceOnUse">
-            <rect x="0" y="0" width="128" height="128" fill="#0f766e" class="s9f2b93_role-pattern s9f2b93_filtered-2" stroke="none"/>
+          <pattern id="sebe9c5_pattern19" x="0" y="0" width="128" height="128" patternUnits="userSpaceOnUse">
+            <rect x="0" y="0" width="128" height="128" fill="#0f766e" class="sebe9c5_role-pattern sebe9c5_filtered-2" stroke="none"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern19) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern19) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="42" y="337" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">grain</text>
+      <text x="42" y="337" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">grain</text>
     </g>
     <g>
       <g transform="translate(98.2314 277.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern20" x="0" y="0" width="512" height="512" patternUnits="userSpaceOnUse">
+          <pattern id="sebe9c5_pattern20" x="0" y="0" width="512" height="512" patternUnits="userSpaceOnUse">
             <rect x="0" y="0" width="512" height="512" fill="#f5f0e4"/>
-            <rect x="0" y="0" width="512" height="512" fill="#d3bc87" fill-opacity="0.35" class="s9f2b93_filtered-3"/>
-            <rect x="0" y="0" width="512" height="512" fill="#d3bc87" fill-opacity="0.3" class="s9f2b93_filtered-4"/>
+            <rect x="0" y="0" width="512" height="512" fill="#d3bc87" fill-opacity="0.35" class="sebe9c5_filtered-3"/>
+            <rect x="0" y="0" width="512" height="512" fill="#d3bc87" fill-opacity="0.3" class="sebe9c5_filtered-4"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern20) #d3bc87" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern20) #d3bc87" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="126" y="337" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">paper</text>
+      <text x="126" y="337" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">paper</text>
     </g>
     <g>
       <g transform="translate(182.2314 277.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern21" x="0" y="0" width="512" height="512" patternUnits="userSpaceOnUse">
+          <pattern id="sebe9c5_pattern21" x="0" y="0" width="512" height="512" patternUnits="userSpaceOnUse">
             <rect x="0" y="0" width="512" height="512" fill="#4a8fd8"/>
-            <rect x="0" y="0" width="512" height="512" fill="#ffffff" class="s9f2b93_filtered-5"/>
+            <rect x="0" y="0" width="512" height="512" fill="#ffffff" class="sebe9c5_filtered-5"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern21) #4a8fd8" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern21) #4a8fd8" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="210" y="337" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">clouds</text>
+      <text x="210" y="337" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">clouds</text>
     </g>
     <g>
       <g transform="translate(266.2314 277.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern22" x="0" y="0" width="512" height="512" patternUnits="userSpaceOnUse">
+          <pattern id="sebe9c5_pattern22" x="0" y="0" width="512" height="512" patternUnits="userSpaceOnUse">
             <rect x="0" y="0" width="512" height="512" fill="#f2f0ec"/>
-            <rect x="0" y="0" width="512" height="512" fill="#6b6f7a" fill-opacity="0.5" class="s9f2b93_filtered-6"/>
-            <rect x="0" y="0" width="512" height="512" fill="#6b6f7a" class="s9f2b93_filtered-7"/>
+            <rect x="0" y="0" width="512" height="512" fill="#6b6f7a" fill-opacity="0.5" class="sebe9c5_filtered-6"/>
+            <rect x="0" y="0" width="512" height="512" fill="#6b6f7a" class="sebe9c5_filtered-7"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern22) #6b6f7a" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern22) #6b6f7a" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="294" y="337" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">marble</text>
+      <text x="294" y="337" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">marble</text>
     </g>
     <g>
       <g transform="translate(350.2314 277.4876) scale(0.4628)">
         <g>
-          <pattern id="s9f2b93_pattern23" x="0" y="0" width="512" height="512" patternUnits="userSpaceOnUse">
+          <pattern id="sebe9c5_pattern23" x="0" y="0" width="512" height="512" patternUnits="userSpaceOnUse">
             <rect x="0" y="0" width="512" height="512" fill="#c8965a"/>
-            <rect x="0" y="0" width="512" height="512" fill="#5a3417" fill-opacity="0.55" class="s9f2b93_filtered-8"/>
+            <rect x="0" y="0" width="512" height="512" fill="#5a3417" fill-opacity="0.55" class="sebe9c5_filtered-8"/>
           </pattern>
-          <rect x="0" y="0" width="120" height="80" fill="url(#s9f2b93_pattern23) #c8965a" stroke="#bbbbbb" stroke-width="1"/>
+          <rect x="0" y="0" width="120" height="80" fill="url(#sebe9c5_pattern23) #c8965a" stroke="#bbbbbb" stroke-width="1"/>
         </g>
       </g>
-      <text x="378" y="337" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s9f2b93_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">wood</text>
+      <text x="378" y="337" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="sebe9c5_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">wood</text>
     </g>
   </g>
 </svg>

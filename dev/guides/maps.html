@@ -659,7 +659,9 @@ geopandas reprojects into it:</p>
 <section id="themes-and-styles">
 <h2>Themes and styles<a class="headerlink" href="#themes-and-styles" title="Link to this heading">¶</a></h2>
 <p>Every color, width and font comes from theme roles, so a theme restyles the map, and a dark theme draws a dark
-map:</p>
+map. Colors, fonts and the legend, scale bar and north arrow follow a theme set later; the sizes drawn into the
+features (the map’s width when it is given no size, road widths and casings, marker dots and the margins of its
+furniture) come from the nearest theme when the map is built:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">dark</span>
 <span class="n">doc</span>

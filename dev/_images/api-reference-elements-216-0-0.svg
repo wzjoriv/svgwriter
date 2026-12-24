@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40" version="1.1" font-family="sans-serif">
-  <text x="0" y="30"><tspan visibility="hidden">H</tspan>ello <tspan visibility="hidden">w</tspan>orld</text>
-  <text x="0" y="30"><tspan visibility="hidden">Hello </tspan>w<tspan visibility="hidden">orld</tspan><animate attributeName="opacity" begin="0s" dur="1s" fill="freeze" values="0;1"/></text>
-  <text x="0" y="30">H<tspan visibility="hidden">ello world</tspan><animate attributeName="opacity" begin="0s" dur="1s" fill="freeze" values="0;1"/></text>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s2b492f_svgwriter-theme" type="text/css">.s2b492f_role-lettering { fill:#1f2933 }</style>
+  <text x="0" y="30" class="s2b492f_role-lettering" fill="#1f2933"><tspan visibility="hidden">H</tspan>ello <tspan visibility="hidden">w</tspan>orld</text>
+  <text x="0" y="30" class="s2b492f_role-lettering" fill="#1f2933"><tspan visibility="hidden">Hello </tspan>w<tspan visibility="hidden">orld</tspan><animate attributeName="opacity" begin="0s" dur="1s" fill="freeze" values="0;1"/></text>
+  <text x="0" y="30" class="s2b492f_role-lettering" fill="#1f2933">H<tspan visibility="hidden">ello world</tspan><animate attributeName="opacity" begin="0s" dur="1s" fill="freeze" values="0;1"/></text>
 </svg>

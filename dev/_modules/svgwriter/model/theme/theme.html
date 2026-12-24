@@ -1707,8 +1707,13 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">set_document_scheme</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">scheme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""Record the color scheme of the document whose root is *root*, for :attr:`Element.shown_theme`."""</span>
-    <span class="n">root</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">DOCUMENT_SCHEME_KEY</span><span class="p">]</span> <span class="o">=</span> <span class="n">scheme</span>
+<span class="w">    </span><span class="sd">"""Record the color scheme of the document whose root is *root*, for :attr:`Element.shown_theme`.</span>
+
+<span class="sd">    A new scheme counts as a change of the tree: plain text is measured in the family of the side it shows.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">root</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DOCUMENT_SCHEME_KEY</span><span class="p">)</span> <span class="o">!=</span> <span class="n">scheme</span><span class="p">:</span>
+        <span class="n">root</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">DOCUMENT_SCHEME_KEY</span><span class="p">]</span> <span class="o">=</span> <span class="n">scheme</span>
+        <span class="n">bump</span><span class="p">()</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">scope_theme</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Theme</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>

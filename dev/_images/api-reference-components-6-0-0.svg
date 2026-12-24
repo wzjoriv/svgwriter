@@ -1,111 +1,112 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="1297" height="911" viewBox="-8.5 -8.5 1297 911" version="1.1" font-family="sans-serif">
-  <style id="sfadf91_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sfadf91_role-mockup-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
-.sfadf91_role-mockup-screen { fill:#ffffff;stroke:none }
-.sfadf91_role-mockup-chrome { fill:#edeeef;stroke:none }
-.sfadf91_role-mockup-toolbar { fill:#ffffff;stroke:none }
-.sfadf91_role-mockup-field { fill:#f2f2f3;stroke:none }
-.sfadf91_role-mockup-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
-.sfadf91_role-mockup-icon { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
-.sfadf91_role-mockup-control { fill:#bcbfc2;stroke:none }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="1297" height="911" viewBox="-8.5 -8.5 1297 911" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s58546e_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s58546e_role-lettering { fill:#1f2933 }
+.s58546e_role-mockup-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s58546e_role-mockup-screen { fill:#ffffff;stroke:none }
+.s58546e_role-mockup-chrome { fill:#edeeef;stroke:none }
+.s58546e_role-mockup-toolbar { fill:#ffffff;stroke:none }
+.s58546e_role-mockup-field { fill:#f2f2f3;stroke:none }
+.s58546e_role-mockup-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.s58546e_role-mockup-icon { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.s58546e_role-mockup-control { fill:#bcbfc2;stroke:none }</style>
   <defs>
-    <symbol id="sfadf91_icon-ui-close" viewBox="0 0 24 24">
+    <symbol id="s58546e_icon-ui-close" viewBox="0 0 24 24">
       <path d="M6 6 L18 18 M18 6 L6 18"/>
     </symbol>
-    <symbol id="sfadf91_icon-ui-plus" viewBox="0 0 24 24">
+    <symbol id="s58546e_icon-ui-plus" viewBox="0 0 24 24">
       <path d="M12 5 V19 M5 12 H19"/>
     </symbol>
-    <symbol id="sfadf91_icon-arrows-left" viewBox="0 0 24 24">
+    <symbol id="s58546e_icon-arrows-left" viewBox="0 0 24 24">
       <path d="M19.5 12 L4.5 12"/>
       <path d="M11 18.5 L4.5 12 L11 5.5"/>
     </symbol>
-    <symbol id="sfadf91_icon-arrows-right" viewBox="0 0 24 24">
+    <symbol id="s58546e_icon-arrows-right" viewBox="0 0 24 24">
       <path d="M4.5 12 L19.5 12"/>
       <path d="M13 5.5 L19.5 12 L13 18.5"/>
     </symbol>
-    <symbol id="sfadf91_icon-arrows-refresh" viewBox="0 0 24 24">
+    <symbol id="s58546e_icon-arrows-refresh" viewBox="0 0 24 24">
       <path d="M18.55 16.59 A8 8 0 1 1 17.66 6.34"/>
       <path d="M13.66 6.34 L17.66 6.34 L17.66 2.34"/>
     </symbol>
-    <symbol id="sfadf91_icon-ui-lock" viewBox="0 0 24 24">
+    <symbol id="s58546e_icon-ui-lock" viewBox="0 0 24 24">
       <path d="M7.5 10.5 V7.5 a4.5 4.5 0 0 1 9 0 V10.5"/>
       <path d="M7 10.5 H17 a2.5 2.5 0 0 1 2.5 2.5 V18 a2.5 2.5 0 0 1 -2.5 2.5 H7 A2.5 2.5 0 0 1 4.5 18 V13 A2.5 2.5 0 0 1 7 10.5 Z"/>
       <path d="M12 14.5 V16.5"/>
     </symbol>
-    <symbol id="sfadf91_icon-ui-more" viewBox="0 0 24 24">
+    <symbol id="s58546e_icon-ui-more" viewBox="0 0 24 24">
       <g>
         <circle cx="5.5" cy="12" r="2" fill="currentColor" stroke="none"/>
         <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
         <circle cx="18.5" cy="12" r="2" fill="currentColor" stroke="none"/>
       </g>
     </symbol>
-    <clipPath id="sfadf91_clipPath1">
+    <clipPath id="s58546e_clipPath1">
       <rect x="0" y="82" width="1280" height="812" rx="12"/>
     </clipPath>
   </defs>
   <g>
-    <rect x="0" y="0" width="1280" height="894" rx="12" class="sfadf91_role-mockup-chrome" fill="#edeeef" stroke="none"/>
-    <rect x="0" y="42" width="1280" height="52" class="sfadf91_role-mockup-toolbar" fill="#ffffff" stroke="none"/>
+    <rect x="0" y="0" width="1280" height="894" rx="12" class="s58546e_role-mockup-chrome" fill="#edeeef" stroke="none"/>
+    <rect x="0" y="42" width="1280" height="52" class="s58546e_role-mockup-toolbar" fill="#ffffff" stroke="none"/>
     <g>
-      <path d="M75 42 Q84 42 84 33 V17 Q84 8 93 8 H311 Q320 8 320 17 V33 Q320 42 329 42 Z" class="sfadf91_role-mockup-toolbar" fill="#ffffff" stroke="none"/>
-      <text x="98" y="29.55" style="font-size:13px" class="sfadf91_role-mockup-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">Docs</text>
-      <g class="sfadf91_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+      <path d="M75 42 Q84 42 84 33 V17 Q84 8 93 8 H311 Q320 8 320 17 V33 Q320 42 329 42 Z" class="s58546e_role-mockup-toolbar" fill="#ffffff" stroke="none"/>
+      <text x="98" y="29.55" style="font-size:13px" class="s58546e_role-mockup-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">Docs</text>
+      <g class="s58546e_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
         <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(294 19)">
-          <use width="12" height="12" xlink:href="#sfadf91_icon-ui-close"/>
+          <use width="12" height="12" xlink:href="#s58546e_icon-ui-close"/>
         </g>
       </g>
-      <text x="334" y="29.55" style="font-size:13px" class="sfadf91_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">Blog</text>
-      <g class="sfadf91_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+      <text x="334" y="29.55" style="font-size:13px" class="s58546e_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">Blog</text>
+      <g class="s58546e_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
         <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(530 19)">
-          <use width="12" height="12" xlink:href="#sfadf91_icon-ui-close"/>
+          <use width="12" height="12" xlink:href="#s58546e_icon-ui-close"/>
         </g>
       </g>
-      <g class="sfadf91_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+      <g class="s58546e_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
         <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(569.8 17.8)">
-          <use width="14.4" height="14.4" xlink:href="#sfadf91_icon-ui-plus"/>
+          <use width="14.4" height="14.4" xlink:href="#s58546e_icon-ui-plus"/>
         </g>
       </g>
     </g>
-    <g class="sfadf91_role-mockup-control" fill="#bcbfc2" stroke="none">
+    <g class="s58546e_role-mockup-control" fill="#bcbfc2" stroke="none">
       <circle cx="22" cy="21" r="6"/>
       <circle cx="42" cy="21" r="6"/>
       <circle cx="62" cy="21" r="6"/>
     </g>
     <g>
-      <g class="sfadf91_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+      <g class="s58546e_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(18 59)">
-          <use width="18" height="18" xlink:href="#sfadf91_icon-arrows-left"/>
+          <use width="18" height="18" xlink:href="#s58546e_icon-arrows-left"/>
         </g>
       </g>
-      <g class="sfadf91_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+      <g class="s58546e_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(50 59)">
-          <use width="18" height="18" xlink:href="#sfadf91_icon-arrows-right"/>
+          <use width="18" height="18" xlink:href="#s58546e_icon-arrows-right"/>
         </g>
       </g>
-      <g class="sfadf91_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+      <g class="s58546e_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(82 59)">
-          <use width="18" height="18" xlink:href="#sfadf91_icon-arrows-refresh"/>
+          <use width="18" height="18" xlink:href="#s58546e_icon-arrows-refresh"/>
         </g>
       </g>
-      <rect x="112" y="51" width="1116" height="34" rx="17" class="sfadf91_role-mockup-field" fill="#f2f2f3" stroke="none"/>
-      <g class="sfadf91_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+      <rect x="112" y="51" width="1116" height="34" rx="17" class="s58546e_role-mockup-field" fill="#f2f2f3" stroke="none"/>
+      <g class="s58546e_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
         <g fill="none" stroke="currentColor" stroke-width="2.5714" stroke-linecap="round" stroke-linejoin="round" transform="translate(126 61)">
-          <use width="14" height="14" xlink:href="#sfadf91_icon-ui-lock"/>
+          <use width="14" height="14" xlink:href="#s58546e_icon-ui-lock"/>
         </g>
       </g>
-      <text x="148" y="72.55" font-size="13"><tspan class="sfadf91_role-mockup-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">example.org</tspan><tspan class="sfadf91_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">/blog</tspan></text>
-      <g class="sfadf91_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+      <text x="148" y="72.55" font-size="13" class="s58546e_role-lettering" fill="#1f2933"><tspan class="s58546e_role-mockup-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">example.org</tspan><tspan class="s58546e_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">/blog</tspan></text>
+      <g class="s58546e_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
         <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(1244 59)">
-          <use width="18" height="18" xlink:href="#sfadf91_icon-ui-more"/>
+          <use width="18" height="18" xlink:href="#s58546e_icon-ui-more"/>
         </g>
       </g>
     </g>
-    <g clip-path="url(#sfadf91_clipPath1)">
-      <rect x="0" y="94" width="1280" height="800" class="sfadf91_role-mockup-screen" fill="#ffffff" stroke="none"/>
+    <g clip-path="url(#s58546e_clipPath1)">
+      <rect x="0" y="94" width="1280" height="800" class="s58546e_role-mockup-screen" fill="#ffffff" stroke="none"/>
       <g transform="translate(0 94)">
         <rect x="0" y="0" width="1280" height="800" fill="#eef2ff"/>
       </g>
     </g>
-    <rect x="0" y="93" width="1280" height="1" class="sfadf91_role-mockup-control" fill="#bcbfc2" stroke="none"/>
-    <rect x="0" y="0" width="1280" height="894" rx="12" class="sfadf91_role-mockup-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
+    <rect x="0" y="93" width="1280" height="1" class="s58546e_role-mockup-control" fill="#bcbfc2" stroke="none"/>
+    <rect x="0" y="0" width="1280" height="894" rx="12" class="s58546e_role-mockup-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
   </g>
 </svg>

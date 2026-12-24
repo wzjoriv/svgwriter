@@ -1,18 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="316" height="38.4062" viewBox="-8 -8 316 38.4062" version="1.1" font-family="sans-serif">
-  <style id="s8609d2_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s8609d2_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="316" height="38.4062" viewBox="-8 -8 316 38.4062" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s186731_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s186731_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s186731_role-lettering { fill:#1f2933 }</style>
   <g>
     <g transform="translate(0.5 0.5)">
-      <rect x="0" y="0" width="46.6777" height="21.4062" class="s8609d2_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-      <text font-size="12" transform="translate(10 14.8633)">Back</text>
+      <rect x="0" y="0" width="46.6777" height="21.4062" class="s186731_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="12" transform="translate(10 14.8633)" class="s186731_role-lettering" fill="#1f2933">Back</text>
     </g>
     <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
     <g transform="translate(193.127 0.5)">
-      <rect x="0" y="0" width="47.3516" height="21.4062" class="s8609d2_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-      <text font-size="12" transform="translate(10 14.8633)">Save</text>
+      <rect x="0" y="0" width="47.3516" height="21.4062" class="s186731_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="12" transform="translate(10 14.8633)" class="s186731_role-lettering" fill="#1f2933">Save</text>
     </g>
     <g transform="translate(247.4785 0.5)">
-      <rect x="0" y="0" width="52.0215" height="21.4062" class="s8609d2_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-      <text font-size="12" transform="translate(10 14.8633)">Share</text>
+      <rect x="0" y="0" width="52.0215" height="21.4062" class="s186731_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="12" transform="translate(10 14.8633)" class="s186731_role-lettering" fill="#1f2933">Share</text>
     </g>
   </g>
 </svg>

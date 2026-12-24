@@ -28,9 +28,9 @@ STEPS = [("Chop", "2 tomatoes, 1 onion"), ("Fry", "5 minutes in olive oil"), ("S
 
 def recipe(theme: svg.Theme | str = "default") -> svg.Document:
     """A recipe card colored only by *theme*."""
-    doc = svg.Document(WIDTH, HEIGHT, theme=theme)
+    doc = svg.Document(WIDTH, HEIGHT, theme=theme, background=True)
     palette = doc.theme.palette
-    doc.rect(0, 0, WIDTH, HEIGHT, rx=18).as_role("background")
+    doc.background.rx = 18
     header = svg.LinearGradient.vertical(palette.primary, palette.primary.shade(0.35))
     corners = doc.define(svg.ClipPath(svg.rect(0, 0, WIDTH, HEIGHT, rx=18)))
     band = doc.rect(0, 0, WIDTH, 110, fill=header, clip_path=corners)

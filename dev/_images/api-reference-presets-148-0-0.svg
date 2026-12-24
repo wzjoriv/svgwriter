@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="97.6315" viewBox="-7.6051 -1.8043 86.3722 42.1632" version="1.1" font-family="sans-serif">
-  <style type="text/css">.s723863_filtered-1{filter:url(#s723863_filter1)}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="97.6315" viewBox="-7.6051 -1.8043 86.3722 42.1632" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style type="text/css">.sa476ca_filtered-1{filter:url(#sa476ca_filter1)}</style>
   <defs>
-    <linearGradient id="s723863_linearGradient1" x1="0" y1="0.5" x2="1" y2="0.5" spreadMethod="repeat">
+    <linearGradient id="sa476ca_linearGradient1" x1="0" y1="0.5" x2="1" y2="0.5" spreadMethod="repeat">
       <stop offset="0" stop-color="#ff595e"/>
       <stop offset="0.04" stop-color="#ff6f48"/>
       <stop offset="0.08" stop-color="#ff8531"/>
@@ -29,13 +29,13 @@
       <stop offset="0.96" stop-color="#e5527c"/>
       <stop offset="1" stop-color="#ff595e"/>
     </linearGradient>
-    <filter id="s723863_filter1" x="-0.2993" y="-0.9" width="1.5987" height="2.8" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s723863_feGaussianBlur1" in="SourceGraphic" stdDeviation="1.033" result="feGaussianBlur1-out"/>
+    <filter id="sa476ca_filter1" x="-0.2993" y="-0.9" width="1.5987" height="2.8" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sa476ca_feGaussianBlur1" in="SourceGraphic" stdDeviation="1.033" result="feGaussianBlur1-out"/>
       <feMerge>
         <feMergeNode in="feGaussianBlur1-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
   </defs>
-  <text x="0" y="30" font-size="30" fill="url(#s723863_linearGradient1) #948d6b" class="s723863_filtered-1">Pride</text>
+  <text x="0" y="30" font-size="30" fill="url(#sa476ca_linearGradient1) #948d6b" class="sa476ca_filtered-1">Pride</text>
 </svg>

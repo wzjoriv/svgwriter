@@ -44,8 +44,7 @@ from the lightest to the heaviest the font allows. A font without the axis simpl
 
 ```python
 low, _, high = AXES.get("wght", (100, 400, 900))
-weights = svg.Document(420, 200)
-weights.rect(0, 0, 420, 200, fill="white")
+weights = svg.Document(420, 200, background="white")
 for row in range(5):
     weight = low + (high - low) * row / 4
     weights.text(f"River {weight:.0f}", x=16, y=36 + row * 36, font_size=28, font_family=FAMILY,
@@ -63,8 +62,7 @@ Width works the same way when the font has a `wdth` axis: narrow letters fit mor
 
 ```python
 narrow, _, wide = AXES.get("wdth", (100, 100, 100))
-widths = svg.Document(420, 110)
-widths.rect(0, 0, 420, 110, fill="white")
+widths = svg.Document(420, 110, background="white")
 for row, width in enumerate((narrow, wide)):
     widths.text(f"Width {width:.0f}: the quick brown fox", x=16, y=40 + row * 44, font_size=24,
                 font_family=FAMILY, font_variation_settings={"wdth": width, "wght": 600})

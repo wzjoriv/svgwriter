@@ -1,39 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="362.3032" height="166.2558" viewBox="-8.0322 -0.3 362.3032 166.2558" version="1.1">
-  <style id="sd85acc_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sd85acc_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
-.sd85acc_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
-.sd85acc_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
-.sd85acc_role-chart-value { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
-.sd85acc_role-chart-series-1 { fill:#0f766e;stroke:none }</style>
-  <g svgwriter:component="charts.bar" svgwriter:params="{&quot;data&quot;:{&quot;Python&quot;:51,&quot;JavaScript&quot;:62,&quot;TypeScript&quot;:38,&quot;Rust&quot;:13},&quot;labels&quot;:null,&quot;width&quot;:360.0,&quot;height&quot;:160,&quot;direction&quot;:&quot;horizontal&quot;,&quot;stacked&quot;:false,&quot;highlight&quot;:null,&quot;values&quot;:true,&quot;value_scale&quot;:&quot;linear&quot;,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;label_every&quot;:null,&quot;colors&quot;:null}" svgwriter:hash="e600842eaaf76f7a">
-    <g transform="translate(63.1699 143)">
-      <line x1="0" y1="0" x2="0" y2="-135.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sd85acc_role-chart-grid"/>
-      <line x1="69.2083" y1="0" x2="69.2083" y2="-135.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sd85acc_role-chart-grid"/>
-      <line x1="138.4165" y1="0" x2="138.4165" y2="-135.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sd85acc_role-chart-grid"/>
-      <line x1="207.6248" y1="0" x2="207.6248" y2="-135.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sd85acc_role-chart-grid"/>
-      <line x1="276.833" y1="0" x2="276.833" y2="-135.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sd85acc_role-chart-grid"/>
-      <line x1="0" y1="0" x2="276.833" y2="0" fill="none" stroke="#575e66" stroke-width="1px" class="sd85acc_role-chart-axis"/>
-      <text x="0" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sd85acc_role-chart-tick">0</text>
-      <text x="69.2083" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sd85acc_role-chart-tick">20</text>
-      <text x="138.4165" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sd85acc_role-chart-tick">40</text>
-      <text x="207.6248" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sd85acc_role-chart-tick">60</text>
-      <text x="276.833" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sd85acc_role-chart-tick">80</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="363.2056" height="166.2074" viewBox="-7.7529 -0.3 363.2056 166.2074" version="1.1">
+  <style id="s9278cd_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s9278cd_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
+.s9278cd_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s9278cd_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
+.s9278cd_role-chart-value { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
+.s9278cd_role-chart-series-1 { fill:#0f766e;stroke:none }</style>
+  <g svgwriter:component="charts.bar" svgwriter:params="{&quot;data&quot;:{&quot;Python&quot;:51,&quot;JavaScript&quot;:62,&quot;TypeScript&quot;:38,&quot;Rust&quot;:13},&quot;labels&quot;:null,&quot;width&quot;:360.0,&quot;height&quot;:160,&quot;direction&quot;:&quot;horizontal&quot;,&quot;stacked&quot;:false,&quot;highlight&quot;:null,&quot;values&quot;:true,&quot;value_scale&quot;:&quot;linear&quot;,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;label_every&quot;:null,&quot;colors&quot;:null}" svgwriter:hash="b8125d8f7c691211">
+    <g transform="translate(57.9653 143)">
+      <line x1="0" y1="0" x2="0" y2="-135.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s9278cd_role-chart-grid"/>
+      <line x1="70.9498" y1="0" x2="70.9498" y2="-135.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s9278cd_role-chart-grid"/>
+      <line x1="141.8997" y1="0" x2="141.8997" y2="-135.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s9278cd_role-chart-grid"/>
+      <line x1="212.8495" y1="0" x2="212.8495" y2="-135.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s9278cd_role-chart-grid"/>
+      <line x1="283.7993" y1="0" x2="283.7993" y2="-135.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s9278cd_role-chart-grid"/>
+      <line x1="0" y1="0" x2="283.7993" y2="0" fill="none" stroke="#575e66" stroke-width="1px" class="s9278cd_role-chart-axis"/>
+      <text x="0" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9278cd_role-chart-tick">0</text>
+      <text x="70.9498" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9278cd_role-chart-tick">20</text>
+      <text x="141.8997" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9278cd_role-chart-tick">40</text>
+      <text x="212.8495" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9278cd_role-chart-tick">60</text>
+      <text x="283.7993" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9278cd_role-chart-tick">80</text>
     </g>
-    <g transform="translate(63.1699 7.7)">
-      <text x="-6" y="20.7625" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sd85acc_role-chart-tick">Python</text>
-      <text x="-6" y="54.5875" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sd85acc_role-chart-tick">JavaScript</text>
-      <text x="-6" y="88.4125" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sd85acc_role-chart-tick">TypeScript</text>
-      <text x="-6" y="122.2375" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sd85acc_role-chart-tick">Rust</text>
+    <g transform="translate(57.9653 7.7)">
+      <text x="-6" y="20.7625" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9278cd_role-chart-tick">Python</text>
+      <text x="-6" y="54.5875" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9278cd_role-chart-tick">JavaScript</text>
+      <text x="-6" y="88.4125" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9278cd_role-chart-tick">TypeScript</text>
+      <text x="-6" y="122.2375" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9278cd_role-chart-tick">Rust</text>
     </g>
     <g>
-      <rect x="63.1699" y="11.9281" width="176.481" height="25.3688" rx="2" fill="#0f766e" stroke="none" class="sd85acc_role-chart-series-1"/>
-      <rect x="63.1699" y="45.7531" width="214.5456" height="25.3688" rx="2" fill="#0f766e" stroke="none" class="sd85acc_role-chart-series-1"/>
-      <rect x="63.1699" y="79.5781" width="131.4957" height="25.3688" rx="2" fill="#0f766e" stroke="none" class="sd85acc_role-chart-series-1"/>
-      <rect x="63.1699" y="113.4031" width="44.9854" height="25.3688" rx="2" fill="#0f766e" stroke="none" class="sd85acc_role-chart-series-1"/>
-      <line x1="63.1699" y1="7.7" x2="63.1699" y2="143" fill="none" stroke="#575e66" stroke-width="1px" class="sd85acc_role-chart-axis"/>
-      <text x="243.651" y="28.4625" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sd85acc_role-chart-value">51</text>
-      <text x="281.7155" y="62.2875" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sd85acc_role-chart-value">62</text>
-      <text x="198.6656" y="96.1125" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sd85acc_role-chart-value">38</text>
-      <text x="112.1553" y="129.9375" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sd85acc_role-chart-value">13</text>
+      <rect x="57.9653" y="11.9281" width="180.9221" height="25.3688" rx="2" fill="#0f766e" stroke="none" class="s9278cd_role-chart-series-1"/>
+      <rect x="57.9653" y="45.7531" width="219.9445" height="25.3688" rx="2" fill="#0f766e" stroke="none" class="s9278cd_role-chart-series-1"/>
+      <rect x="57.9653" y="79.5781" width="134.8047" height="25.3688" rx="2" fill="#0f766e" stroke="none" class="s9278cd_role-chart-series-1"/>
+      <rect x="57.9653" y="113.4031" width="46.1174" height="25.3688" rx="2" fill="#0f766e" stroke="none" class="s9278cd_role-chart-series-1"/>
+      <line x1="57.9653" y1="7.7" x2="57.9653" y2="143" fill="none" stroke="#575e66" stroke-width="1px" class="s9278cd_role-chart-axis"/>
+      <text x="242.8874" y="28.4625" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9278cd_role-chart-value">51</text>
+      <text x="281.9098" y="62.2875" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9278cd_role-chart-value">62</text>
+      <text x="196.77" y="96.1125" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9278cd_role-chart-value">38</text>
+      <text x="108.0827" y="129.9375" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s9278cd_role-chart-value">13</text>
     </g>
   </g>
 </svg>

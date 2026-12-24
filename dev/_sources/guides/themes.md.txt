@@ -32,6 +32,10 @@ svg.show(doc, dark)
 - One rule decides which theme draws an element: **an element looks like the nearest theme around it.** Nearest
   first, that is its own `el.theme` or one an ancestor sets, a `with theme:` block it was built in, the document's
   theme, and outside any document the innermost `with theme:` block.
+- Plain content follows that theme too. Text without a fill draws in the theme's text color (its `lettering`
+  role, `foreground` unless a theme sets it) and text without a family in its `fonts.family`, measured that way
+  as well; lines, polylines and open paths without a stroke draw in its `ink` role. A value of the element's own,
+  inherited from a group or given by a role wins.
 - `color_scheme="dark"` (or `"light"`, `"auto"`) picks a side of the theme; `svg.themes.get("paper").dark` is
   that side as a theme of its own (Noir). See [Light and dark](#light-and-dark).
 - `theme.style(role)` gives a role's resolved `Style`, for elements styled inline instead of by class;
@@ -187,7 +191,8 @@ doc
   too: a `card` in a dark scope gets the dark side's shadow, a `sketch` scope wobbles only its own shapes.
 - **With blocks:** a `with theme:` block opened inside a document's life is a scope for what is built in it,
   the same as setting `el.theme` on each of those elements. The block's elements keep `el.theme` at None; the
-  scope is written with the file, so it opens as `el.theme` set.
+  scope is written with the file, so it opens as `el.theme` set. Setting `doc.theme` after the blocks overrides
+  them: it counts as newer, so their elements take the document's new theme.
 
 ```python
 import svgwriter as svg

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="140" height="30" viewBox="0 0 140 30" version="1.1" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="140" height="30" viewBox="0 0 140 30" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
   <g transform="translate(5 5)" svgwriter:component="brand.badge" svgwriter:params="{&quot;text&quot;:&quot;New&quot;}" svgwriter:hash="178e987e0bb9bc39">
     <rect x="0" y="0" width="60" height="20" rx="10" fill="teal"/>
     <text fill="white" transform="translate(13.3203 15.4258)">New</text>

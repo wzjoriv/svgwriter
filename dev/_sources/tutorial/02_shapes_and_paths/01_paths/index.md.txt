@@ -86,8 +86,8 @@ def rim(fraction: float) -> tuple[float, float]:
     return CX + R * math.cos(angle), CY + R * math.sin(angle)
 
 
-pie = svg.Document(360, 240)
-pie.rect(0, 0, 360, 240, rx=16, fill="white")
+pie = svg.Document(360, 240, background="white")
+pie.background.rx = 16
 slices = pie.group()
 start = 0.0
 for share, color in SHARES.values():

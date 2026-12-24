@@ -533,6 +533,10 @@ and async tasks each keep their own; outside any block the default is <code clas
 <li><p>One rule decides which theme draws an element: <strong>an element looks like the nearest theme around it.</strong> Nearest
 first, that is its own <code class="docutils literal notranslate"><span class="pre">el.theme</span></code> or one an ancestor sets, a <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block it was built in, the document’s
 theme, and outside any document the innermost <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block.</p></li>
+<li><p>Plain content follows that theme too. Text without a fill draws in the theme’s text color (its <code class="docutils literal notranslate"><span class="pre">lettering</span></code>
+role, <code class="docutils literal notranslate"><span class="pre">foreground</span></code> unless a theme sets it) and text without a family in its <code class="docutils literal notranslate"><span class="pre">fonts.family</span></code>, measured that way
+as well; lines, polylines and open paths without a stroke draw in its <code class="docutils literal notranslate"><span class="pre">ink</span></code> role. A value of the element’s own,
+inherited from a group or given by a role wins.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;dark&quot;</span></code> (or <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>) picks a side of the theme; <code class="docutils literal notranslate"><span class="pre">svg.themes.get(&quot;paper&quot;).dark</span></code> is
 that side as a theme of its own (Noir). See <a class="reference internal" href="#light-and-dark">Light and dark</a>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">theme.style(role)</span></code> gives a role’s resolved <code class="docutils literal notranslate"><span class="pre">Style</span></code>, for elements styled inline instead of by class;
@@ -765,7 +769,8 @@ your own drawing code can pick colors and fonts from the theme that will show th
 too: a <code class="docutils literal notranslate"><span class="pre">card</span></code> in a dark scope gets the dark side’s shadow, a <code class="docutils literal notranslate"><span class="pre">sketch</span></code> scope wobbles only its own shapes.</p></li>
 <li><p><strong>With blocks:</strong> a <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block opened inside a document’s life is a scope for what is built in it,
 the same as setting <code class="docutils literal notranslate"><span class="pre">el.theme</span></code> on each of those elements. The block’s elements keep <code class="docutils literal notranslate"><span class="pre">el.theme</span></code> at None; the
-scope is written with the file, so it opens as <code class="docutils literal notranslate"><span class="pre">el.theme</span></code> set.</p></li>
+scope is written with the file, so it opens as <code class="docutils literal notranslate"><span class="pre">el.theme</span></code> set. Setting <code class="docutils literal notranslate"><span class="pre">doc.theme</span></code> after the blocks overrides
+them: it counts as newer, so their elements take the document’s new theme.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
