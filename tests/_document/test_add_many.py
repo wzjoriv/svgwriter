@@ -62,7 +62,7 @@ def test_an_undrawable_object_names_what_add_takes(item: object, target: str) ->
     host = svg.Document(10, 10) if target == "document" else svg.group()
     name = type(item).__name__
     with pytest.raises(TypeError, match=rf"cannot draw {name} objects: add\(\) takes elements.*__svgwriter__"):
-        host.add(item)
+        host.add(item)  # type: ignore[arg-type]
 
 
 def test_document_iadd_converts_each_item_of_a_list() -> None:
@@ -74,4 +74,4 @@ def test_document_iadd_converts_each_item_of_a_list() -> None:
     doc += [Dot(), svg.rect(0, 0, 1, 1)]
     assert [child.tag for child in doc] == ["circle", "rect"]
     with pytest.raises(TypeError, match="cannot draw float objects"):
-        doc += 3.5
+        doc += 3.5  # type: ignore[operator]

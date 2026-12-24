@@ -190,7 +190,7 @@ class Displayable(_Host):
         """Whether the element has any visible extent (a zero-radius circle has none)."""
         if hasattr(type(self), "__svgwriter__"):
             return True  # a definition that previews as a sample using it
-        box = self.visual_bbox if hasattr(type(self), "visual_bbox") else None
+        box = cast("Element", self).visual_bbox
         return box is not None and (box.width > 0 or box.height > 0)
 
     def _repr_png_(self) -> bytes | None:

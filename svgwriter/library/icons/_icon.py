@@ -19,6 +19,7 @@ from ._registry import ICONS, IconDrawing
 
 if TYPE_CHECKING:
     from ...model.pathdata.data import BBox, PathData
+    from ...types import LengthLike
 
 __all__ = ["Icon", "icon"]
 
@@ -187,7 +188,7 @@ class Icon(Group):
                 named.setdefault(label, piece)
         adopt(self, named)
 
-def icon(name: str, size: float = GRID, *, filled: bool = False, **properties: Any) -> Icon:
+def icon(name: str, size: LengthLike = GRID, *, filled: bool = False, **properties: Any) -> Icon:
     """Place the icon *name*, *size* wide and tall, in the current color.
 
     Every icon is drawn on a 24-unit grid with round-capped 2-unit strokes in ``currentColor``, so the
@@ -201,8 +202,8 @@ def icon(name: str, size: float = GRID, *, filled: bool = False, **properties: A
     name : str
         The icon's full name (``"weather.rain"``) or the last part of it when it finds one icon (``"rain"``).
         ``svg.icons.list()`` names them all.
-    size : float, optional
-        Width and height in user units. Defaults to 24, one user unit per grid unit.
+    size : length, optional
+        Width and height: user units or a length (``svg.mm(6)``). Defaults to 24, one user unit per grid unit.
     filled : bool, optional
         Draw the solid variant: the main shapes filled instead of outlined. An icon without one draws its
         outline. Defaults to False.
