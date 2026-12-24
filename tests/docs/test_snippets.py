@@ -48,7 +48,7 @@ def _params(pages: list[Path]) -> list:
 @functools.cache
 def _run(page: Path) -> tuple[list[tuple[str, str]], dict[int, object]]:
     blocks = tool.blocks_of(page.read_text(encoding="utf-8"))
-    return blocks, tool.render_blocks([code for _, code in blocks], page.name, check=True)
+    return blocks, tool.render_blocks([code for _, code in blocks], page.name, check=True, draw=False)
 
 
 @pytest.mark.parametrize("page", _params(PAGES))
@@ -130,3 +130,11 @@ def test_fence_words_come_with_each_block() -> None:
 def test_a_saved_path_shows_nothing() -> None:
     cells = tool.render_blocks(["import svgwriter as svg\nprint('saved')\nsvg.Document(10, 10).save('a.svg')"], "test")
     assert cells[0].outputs == [tool.Output("text", "saved")]
+
+
+def test_a_check_without_drawing_finds_the_same_blocks() -> None:
+    blocks = ["import svgwriter as svg\ndoc = svg.Document(20, 20)\ndoc.rect(0, 0, 5, 5)", "doc.circle(5, 5, 2)\ndoc",
+              "print('hi')\ndoc.show()"]
+    cells = tool.render_blocks(blocks, "test", check=True, draw=False)
+    assert [cell.unshown for cell in cells.values()] == [["doc"], [], []]
+    assert cells[2].outputs == [tool.Output("text", "hi")]

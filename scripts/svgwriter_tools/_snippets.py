@@ -102,12 +102,15 @@ def render_page(page: Path, *, check: bool = False) -> dict[int, Cell]:
                          check=check)
 
 
-def render_blocks(blocks: list[str], label: str, *, check: bool = False) -> dict[int, Cell]:
+def render_blocks(blocks: list[str], label: str, *, check: bool = False,
+                  draw: bool = True) -> dict[int, Cell]:
     """What each of *blocks* shows when run in order in one namespace as cells of a notebook, by index.
 
     A cell's outputs are its printed text and the pictures ``show()`` draws, in the order they come, then the
     value of a last bare expression: its picture, or its text when it has none (None shows nothing). A block
-    that fails (an optional extra missing, say) shows nothing and keeps the error.
+    that fails (an optional extra missing, say) shows nothing and keeps the error. *draw* False leaves the
+    pictures and the last value out of the outputs, for runs that only check the blocks (it saves most of
+    the time).
     """
     from svgwriter._internal._pictured import REDIRECT
 
@@ -118,7 +121,7 @@ def render_blocks(blocks: list[str], label: str, *, check: bool = False) -> dict
         warnings.simplefilter("ignore")
         for index, block in enumerate(blocks):
             cell = cells[index] = Cell()
-            printed = _Printed(cell)
+            printed = _Printed(cell, draw)
             token = REDIRECT.set(printed.picture)
             try:
                 with contextlib.redirect_stdout(printed):
@@ -129,7 +132,7 @@ def render_blocks(blocks: list[str], label: str, *, check: bool = False) -> dict
                 continue
             finally:
                 REDIRECT.reset(token)
-            if shows:
+            if shows and draw:
                 _show_value(cell, value)
             cell.outputs = cell.outputs[:MAX_OUTPUTS]
             if check:
@@ -226,9 +229,10 @@ def write_images(out: Path = OUTPUT) -> dict[str, dict[int, list[Output]]]:
 class _Printed(io.StringIO):
     """A block's standard output, cut into text outputs wherever ``show()`` puts a picture in between."""
 
-    def __init__(self, cell: Cell) -> None:
+    def __init__(self, cell: Cell, draw: bool) -> None:
         super().__init__()
         self.cell = cell
+        self.draw = draw
         self.pictures = 0
 
     def close_text(self) -> None:
@@ -242,10 +246,12 @@ class _Printed(io.StringIO):
     def picture(self, document: Any) -> None:
         """The viewer every ``show()`` gets while the block runs."""
         self.close_text()
+        self.pictures += 1
+        if not self.draw:
+            return
         picture = _picture(document)
         if picture is not None:
             self.cell.outputs.append(Output("svg", picture))
-            self.pictures += 1
 
 
 def _run(block: str, label: str, namespace: dict[str, Any]) -> tuple[Any, bool]:
