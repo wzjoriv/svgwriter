@@ -59,6 +59,7 @@ __all__ = [
     "LAZY_PATTERNS",
     "LAZY_SHAPES",
     "MATERIAL_LIBRARY",
+    "RENDERER_3D_LIBRARY",
     "OPS_PROVIDERS",
     "SHAPE_3D_LIBRARY",
     "ID_ATTRIBUTE_RE",
@@ -101,6 +102,7 @@ __all__ = [
     "CONNECTOR_ATTRIBUTES",
     "CONNECTOR_CURVATURE",
     "CONNECTOR_CURVED",
+    "CONNECTOR_LABEL",
     "CONNECTOR_KINDS",
     "CONNECTOR_TYPE",
     "CONTAINERS",
@@ -463,6 +465,8 @@ CONNECTOR_ATTRIBUTES: Final = (CONNECTOR_TYPE, CONNECTOR_CURVATURE, CONNECTION_S
 CONNECTOR_KINDS: Final = {"straight": "polyline", "elbow": "orthogonal", "curved": "polyline"}
 """Each connector kind's Inkscape `connector-type`; a curved one is a polyline with a nonzero curvature."""
 CONNECTOR_CURVED: Final = 1
+CONNECTOR_LABEL: Final = "_connector_label"
+"""The instance field holding a connector's label, an element of the same parent."""
 FOLLOW_KEY: Final = "_follow_key_seen"
 """The instance field holding what a follower was last drawn from."""
 FOLLOW_LOST: Final = "_follow_lost"
@@ -893,6 +897,8 @@ SHAPE_3D_LIBRARY: Final = "svgwriter.library.scene3d.mesh.primitives"
 FONT_LIBRARY: Final = "svgwriter.ops.typeface"
 """The module whose ``_bundled_typeface()`` makes the built-in family of ``svg.registry.font``."""
 MATERIAL_LIBRARY: Final = "svgwriter.library.scene3d.materials"
+RENDERER_3D_LIBRARY: Final = "svgwriter.library.scene3d.renderers"
+"""The module that registers the built-in 3D renderers of ``svg.registry.renderer3d``."""
 OPS_PROVIDERS: Final = MappingProxyType({"boolean": "svgwriter.ops.boolean", "offset": "svgwriter.ops.offset",
                                          "silhouette": "svgwriter.ops.silhouette",
                                          "css_filters": "svgwriter.ops._filters._css_functions"})

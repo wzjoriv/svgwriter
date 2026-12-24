@@ -39,6 +39,7 @@ __all__ = [
     "MERMAID_DIRECTIONS",
     "MERMAID_KEYWORDS",
     "OPTION_REFERENCE",
+    "READ_REPORT",
     "PDF_MAGIC",
     "PDF_WINDOW",
     "PLANTUML_RE",
@@ -70,6 +71,8 @@ WAYS: Final = ("write", "read")
 """The methods of a format whose options are checked."""
 OPTION_REFERENCE: Final = ":"
 """Separates module and object in a declared option reference (``"package.module:function"``)."""
+READ_REPORT: Final = "reading {name}"
+"""How the one report of what reading a file could not keep names the format."""
 EXTENSION_DOT: Final = "."
 
 # Detection priorities: higher is consulted first, so the most specific signature wins.

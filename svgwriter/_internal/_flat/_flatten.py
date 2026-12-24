@@ -5,7 +5,6 @@ Flatten a document into filled and stroked paths in page coordinates for simple 
 from __future__ import annotations
 
 import math
-from contextlib import ExitStack
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
@@ -462,70 +461,70 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
     images: list[tuple[int, Any, Any]] = []
     texts: list[Any] = []
     text_at: list[int] = []
+    kept: list[tuple[Any, int]] = []
     refs = _layer_refs(root)
     regions = _ClipRegions(root, view, PathOperand)
     clips: dict[int, PathData] = {}
-    themed_once = False
-    with ExitStack() as themed:
-        for leaf in drawable_order(root):
-            if _hidden(leaf, root, hidden_layers=hidden_layers):
-                continue
-            region = regions.of(leaf, own=native_clips) if native_clips else None
-            if region is not None:
-                clips[id(leaf)] = region
-            if isinstance(leaf, Image) and "image" in handled:
-                if leaf.pixels is not None:
-                    images.append((len(items), leaf, view @ ancestry(leaf, root)[0] @ image_matrix(leaf)))
-                continue
-            if keep_text is not None and isinstance(leaf, Text):
-                from ._text_runs import runs_of
+    for leaf in drawable_order(root):
+        if _hidden(leaf, root, hidden_layers=hidden_layers):
+            continue
+        region = regions.of(leaf, own=native_clips) if native_clips else None
+        if region is not None:
+            clips[id(leaf)] = region
+        if isinstance(leaf, Image) and "image" in handled:
+            if leaf.pixels is not None:
+                images.append((len(items), leaf, view @ ancestry(leaf, root)[0] @ image_matrix(leaf)))
+            continue
+        if keep_text is not None and isinstance(leaf, Text):
+            kept.append((leaf, len(items)))
+            continue
+        if not isinstance(leaf, PathOperand):
+            skipped.append(f"<{leaf.tag}>")
+            continue
+        try:
+            outline = _unclipped(leaf) if native_clips else leaf.outline()
+        except TypeError as exc:
+            skipped.append(str(exc))
+            continue
+        inherited, opacity = _ancestry(leaf, root)
+        dropped, link = _effects_and_link(leaf, root)
+        for name, owner in dropped:
+            effect_owners.setdefault(name, set()).add(owner)
+        matrix = view @ inherited
+        opacity *= float(leaf.get("opacity", 1.0))
+        stretch = math.sqrt(abs((matrix @ leaf.matrix).determinant)) or 1.0
+        dashes = computed(leaf, "stroke-dasharray", NONE, rules)
+        data = outline.transformed(matrix)
+        if not native_clips and (around := regions.of(leaf, own=False)) is not None:
+            data = _cut(data, around)
+        items.append(Item(
+            data=data,
+            fill=_paint(leaf, "fill", "black", rules),
+            fill_opacity=opacity * _number(leaf, "fill-opacity", 1.0, rules),
+            evenodd=str(computed(leaf, "fill-rule", "nonzero", rules)) == "evenodd",
+            stroke=_paint(leaf, "stroke", NONE, rules),
+            stroke_opacity=opacity * _number(leaf, "stroke-opacity", 1.0, rules),
+            stroke_width=_number(leaf, "stroke-width", 1.0, rules) * stretch,
+            linecap=str(computed(leaf, "stroke-linecap", "butt", rules)),
+            linejoin=str(computed(leaf, "stroke-linejoin", "miter", rules)),
+            miter_limit=_number(leaf, "stroke-miterlimit", DEFAULT_MITER, rules),
+            dashes=() if str(dashes) == NONE else tuple(
+                v * stretch for v in (float(p) for p in str(dashes).replace(",", " ").split())),
+            dash_offset=_number(leaf, "stroke-dashoffset", 0.0, rules) * stretch,
+            shading=_shading(leaf, matrix @ leaf.matrix, rules),
+            link=link,
+            source=leaf,
+            layer=_layer_of(leaf, refs),
+        ))
+    if kept:
+        from ._text_runs import runs_of
 
+        with document._prepared():
+            for leaf, at in kept:
                 placement, opacity = ancestry(leaf, root)
-                if not themed_once:
-                    themed_once = True
-                    themed.enter_context(document._prepared())
                 runs = runs_of(leaf, view @ placement, opacity, rules, color_glyphs=color_glyphs, fonts=True)
                 texts += runs
-                text_at += [len(items)] * len(runs)
-                continue
-            if not isinstance(leaf, PathOperand):
-                skipped.append(f"<{leaf.tag}>")
-                continue
-            try:
-                outline = _unclipped(leaf) if native_clips else leaf.outline()
-            except TypeError as exc:
-                skipped.append(str(exc))
-                continue
-            inherited, opacity = _ancestry(leaf, root)
-            dropped, link = _effects_and_link(leaf, root)
-            for name, owner in dropped:
-                effect_owners.setdefault(name, set()).add(owner)
-            matrix = view @ inherited
-            opacity *= float(leaf.get("opacity", 1.0))
-            stretch = math.sqrt(abs((matrix @ leaf.matrix).determinant)) or 1.0
-            dashes = computed(leaf, "stroke-dasharray", NONE, rules)
-            data = outline.transformed(matrix)
-            if not native_clips and (around := regions.of(leaf, own=False)) is not None:
-                data = _cut(data, around)
-            items.append(Item(
-                data=data,
-                fill=_paint(leaf, "fill", "black", rules),
-                fill_opacity=opacity * _number(leaf, "fill-opacity", 1.0, rules),
-                evenodd=str(computed(leaf, "fill-rule", "nonzero", rules)) == "evenodd",
-                stroke=_paint(leaf, "stroke", NONE, rules),
-                stroke_opacity=opacity * _number(leaf, "stroke-opacity", 1.0, rules),
-                stroke_width=_number(leaf, "stroke-width", 1.0, rules) * stretch,
-                linecap=str(computed(leaf, "stroke-linecap", "butt", rules)),
-                linejoin=str(computed(leaf, "stroke-linejoin", "miter", rules)),
-                miter_limit=_number(leaf, "stroke-miterlimit", DEFAULT_MITER, rules),
-                dashes=() if str(dashes) == NONE else tuple(
-                    v * stretch for v in (float(p) for p in str(dashes).replace(",", " ").split())),
-                dash_offset=_number(leaf, "stroke-dashoffset", 0.0, rules) * stretch,
-                shading=_shading(leaf, matrix @ leaf.matrix, rules),
-                link=link,
-                source=leaf,
-                layer=_layer_of(leaf, refs),
-            ))
+                text_at += [at] * len(runs)
     if layers:
         _report_unshaped(document)
     skipped += sorted(effect_owners)

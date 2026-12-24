@@ -21,6 +21,7 @@ from .._constants import (
     LAZY_SHAPES,
     MATERIAL_LIBRARY,
     PATH_EFFECT_LIBRARY,
+    RENDERER_3D_LIBRARY,
     SHAPE_3D_LIBRARY,
 )
 from .._registry import Registry
@@ -62,6 +63,7 @@ __all__ = [
     "MARKERS",
     "MATERIALS",
     "PATTERNS",
+    "RENDERERS3D",
     "SHAPES",
     "SHAPES3D",
     "SIZES",
@@ -105,8 +107,11 @@ SHAPES3D: Final[Registry[Callable[..., Any]]] = Registry("shape3d", lambda: impo
 """Mesh primitives by name (``box``, ``sphere``, ``plane``): functions returning a 3D mesh."""
 MATERIALS: Final[Registry[Callable[..., Any]]] = Registry("material", lambda: importlib.import_module(MATERIAL_LIBRARY))
 """3D materials by name (``flat``, ``lambert``): classes, or functions, returning a material."""
+RENDERERS3D: Final[Registry[Callable[..., Any]]] = Registry("renderer3d", lambda: importlib.import_module(RENDERER_3D_LIBRARY))
+"""3D renderers by name (``vector``, ``raster``): functions turning a view's render job into its children."""
 KINDS: Final[dict[str, Registry[Any]]] = {
     "animation": ANIMATIONS, "shape": SHAPES, "size": SIZES, "pattern": PATTERNS,
     "filter": FILTERS, "gradient": GRADIENTS, "marker": MARKERS, "effect": EFFECTS,
     "interaction": INTERACTIONS, "path_effect": PATH_EFFECTS, "interpolator": INTERPOLATORS,
-    "font": FONTS, "event": EVENTS, "converter": CONVERTERS, "shape3d": SHAPES3D, "material": MATERIALS}
+    "font": FONTS, "event": EVENTS, "converter": CONVERTERS, "shape3d": SHAPES3D, "material": MATERIALS,
+    "renderer3d": RENDERERS3D}

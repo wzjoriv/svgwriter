@@ -20,7 +20,7 @@ PerspectiveCamera, OrthographicCamera, Camera
 Flat, Lambert, Material
     How faces are painted: one color, or matte under the key light.
 View3D
-    The rendered element.
+    The rendered element: paths per face (``renderer="vector"``) or one picture (``renderer="raster"``).
 Stack3D, Grid3D, Arc3D, Layout3D
     Groups that place their children from their bounds: a line, rows and columns, a fan or a circle.
 
@@ -28,6 +28,11 @@ Functions
 ---------
 box, sphere, plane, surface, prism, extrude, text, cylinder, cone, pyramid, torus, capsule
     Mesh primitives (also ``svg.registry.shape3d``): centered on the origin, or an outline or words pushed along z.
+
+Modules
+-------
+materials, renderers
+    The catalogs of materials and of renderers (``svg.registry.material``, ``svg.registry.renderer3d``).
 
 Notes
 -----
@@ -100,12 +105,12 @@ def __getattr__(name: str) -> Any:
         value = getattr(importlib.import_module(f".{_LAZY[name]}", __name__), name)
         globals()[name] = value
         return value
-    if name == "materials":  # the material catalog: list(), get(name), swatches()
+    if name in ("materials", "renderers"):
         import importlib
 
-        return importlib.import_module(".materials", __name__)
+        return importlib.import_module(f".{name}", __name__)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def __dir__() -> list[str]:
-    return sorted([*__all__, "materials"])
+    return sorted([*__all__, "materials", "renderers"])
