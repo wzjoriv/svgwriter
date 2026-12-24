@@ -13,9 +13,9 @@
 .role-ui-neutral-ink { fill:#2b2340;stroke:none;color:#2b2340;font-family:'Segoe UI', Helvetica, Arial, 'Pocket Pals', sans-serif }
 .role-ui-primary { fill:#14866d;stroke:none;color:#14866d }
 .role-ui-primary-on { fill:#ffffff;stroke:none;color:#ffffff;font-family:'Segoe UI', Helvetica, Arial, 'Pocket Pals', sans-serif }
+.role-ui-primary-soft { fill:#d8e2e9;stroke:none;color:#14866d }
+.role-ui-primary-ink { fill:#1b6860;stroke:none;color:#1b6860;font-family:'Segoe UI', Helvetica, Arial, 'Pocket Pals', sans-serif }
 .role-ui-success { fill:#15803d;stroke:none;color:#15803d }
-.role-ui-error-soft { fill:#ecd6df;stroke:none;color:#b91c1c }
-.role-ui-error-ink { fill:#791f2c;stroke:none;color:#791f2c;font-family:'Segoe UI', Helvetica, Arial, 'Pocket Pals', sans-serif }
 .role-sheet-title { font-family:'Segoe UI', Helvetica, Arial, 'Pocket Pals', sans-serif;fill:#2b2340 }
 .role-sheet-note { font-family:'Segoe UI', Helvetica, Arial, 'Pocket Pals', sans-serif;fill:#6f6787 }
 .role-sheet-emoji { fill:#2b2340;font-family:'Segoe UI', Helvetica, Arial, 'Pocket Pals', sans-serif }
@@ -393,21 +393,21 @@
           <g transform="translate(14 14)">
             <g>
               <rect x="0" y="0" width="360" height="760" class="role-screen"/>
-              <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]}],&quot;padding&quot;:{&quot;$tuple&quot;:[58,16,10,16]},&quot;width&quot;:360,&quot;fill&quot;:&quot;app_bar&quot;,&quot;gap&quot;:12,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="81c52dc0ed3e11ff">
+              <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]}],&quot;padding&quot;:{&quot;$tuple&quot;:[58,16,10,16]},&quot;width&quot;:360,&quot;fill&quot;:&quot;app_bar&quot;,&quot;gap&quot;:12,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b23d912f5a3bf469">
                 <rect x="0" y="0" width="360" height="107.2422" class="role-app_bar"/>
                 <g style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" class="role-chat-back" transform="translate(9.125 66.6211)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;arrows.chevron_left&quot;,&quot;size&quot;:22}" svgwriter:hash="49e8b16867ad8efe">
                   <use width="22" height="22" xlink:href="#icon-arrows-chevron_left"/>
                 </g>
-                <g transform="translate(35.7917 58.6571)" svgwriter:component="ui.avatar" svgwriter:params="{&quot;name&quot;:&quot;Maya Torres&quot;,&quot;image&quot;:null,&quot;size&quot;:36,&quot;tone&quot;:null,&quot;corner_radius&quot;:null,&quot;status&quot;:&quot;online&quot;}" svgwriter:hash="1c3a845def4f57e7">
-                  <circle cx="18" cy="18" r="18" class="role-ui-error-soft"/>
-                  <text x="18" y="23.04" style="font-size:14.4px;text-anchor:middle;font-weight:bold" class="role-ui-error-ink">MT</text>
+                <g transform="translate(35.7917 58.6571)" svgwriter:component="ui.avatar" svgwriter:params="{&quot;name&quot;:&quot;Masooma Zafar&quot;,&quot;image&quot;:null,&quot;size&quot;:36,&quot;tone&quot;:null,&quot;corner_radius&quot;:null,&quot;status&quot;:&quot;online&quot;}" svgwriter:hash="5babd659f800fa2c">
+                  <circle cx="18" cy="18" r="18" class="role-ui-primary-soft"/>
+                  <text x="18" y="23.04" style="font-size:14.4px;text-anchor:middle;font-weight:bold" class="role-ui-primary-ink">MZ</text>
                   <g>
                     <circle cx="30.7279" cy="30.7279" r="7.2" class="role-ui-knob"/>
                     <circle cx="30.7279" cy="30.7279" r="5.4" class="role-ui-success"/>
                   </g>
                 </g>
-                <g transform="translate(85.7196 58)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2}" svgwriter:hash="f26d59feed76f4c5">
-                  <text style="font-size:16px;font-weight:bold" class="role-chat-name" transform="translate(0 17.2656)">Maya Torres</text>
+                <g transform="translate(85.7196 58)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2}" svgwriter:hash="2a634614b238297c">
+                  <text style="font-size:16px;font-weight:bold" class="role-chat-name" transform="translate(0 17.2656)">Masooma Zafar</text>
                   <text style="font-size:12px" class="role-chat-muted" transform="translate(0 36.2305)">online</text>
                 </g>
                 <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
