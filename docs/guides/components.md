@@ -393,9 +393,10 @@ with `svg.registry.component.native_for(element, "pptx")`; attach one on the cla
 ## Categories and browsing
 
 `svg.components` browses every component like the other catalogs: `list()` names them, `get(name)`
-returns the class or function, and `swatches()` draws a sheet of them, one section per category.
-Only `@svg.component` classes and functions are listed. A component is listed under its qualified name (`avatar.parts.face`, or `__main__.dot` in a script), and
-`svg.registry.component.unregister(name)` removes it. `@svg.component` takes the category and a small
+returns the class or function, and `swatches()` draws a sheet of them, one section per category; both take a
+category and `tag=` to show one group. Only `@svg.component` classes and functions are listed. A component is listed under its qualified name (`avatar.parts.face`, or `__main__.dot` in a script), and
+`svg.registry.component.unregister(name)` removes it. A name another component already has raises an error
+naming its owner, and `replace=True` takes the name over. `@svg.component` takes the category and a small
 preview for the sheet:
 
 ```python
@@ -406,7 +407,7 @@ def pill(text: str) -> svg.Group:
 
 svg.components.list("labels")        # ['brand.pill']
 svg.components.categories()          # ['charts', 'labels', 'layout', 'meters', 'office', 'other', 'shapes']
-svg.components.swatches()            # a document; a notebook shows it
+svg.components.swatches("labels")    # a document; a notebook shows it
 ```
 
 The preview is a function returning an element, or the arguments to call the component with: a dict of
