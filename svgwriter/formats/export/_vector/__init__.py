@@ -54,7 +54,8 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
         The document to draw, or several documents for one page each; every
         page has its own document's size.
     title : str, optional
-        PDF title metadata. Defaults to None.
+        PDF title metadata. Defaults to None, the first document's ``<title>`` (``accessible_title``);
+        its ``<desc>`` becomes the PDF subject.
     author : str, optional
         PDF author metadata. Defaults to None.
     text : bool, optional
@@ -133,18 +134,23 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
 
         check_standard(standard, target.space if target is not None else None)
     require(PDF_FEATURE, "PDF export", instead=PDF_INSTEAD)
+    from .._metadata import description_of, title_of
+
     stream = sk.DynamicMemoryWStream()
     metadata = sk.PDF.Metadata()
+    pages = document if isinstance(document, Sequence) else [document]
+    title = title if title is not None or not pages else title_of(pages[0])
+    subject = description_of(pages[0]) if pages else None
     if title:
         metadata.fTitle = title
+    if subject:
+        metadata.fSubject = subject
     if author:
         metadata.fAuthor = author
     pdf_document = sk.PDF.MakeDocument(stream, metadata)
     sizes: list[tuple[float, float]] = []
-    pages = document if isinstance(document, Sequence) else [document]
     with device_sentinels(page.root for page in pages) as table:
-        plans = _draw_pages(pdf_document, pages, sizes, units_per_inch, text,
-                            press=target is not None and target.space == "CMYK")
+        plans = _draw_pages(pdf_document, pages, sizes, units_per_inch, text)
     data = exact_media_boxes(bytes(stream.detachAsData()), sizes)
     if any(plans):
         from ._pdf_layers import merged_layers
@@ -180,8 +186,10 @@ def pdf(document: Document | Sequence[Document], *, title: str | None = None, au
 
 
 def _draw_pages(pdf_document: Any, pages: Sequence[Document], sizes: list[tuple[float, float]],
-                units_per_inch: float, text: bool, *, press: bool) -> list[list[Segment]]:
+                units_per_inch: float, text: bool) -> list[list[Segment]]:
     """Draw every page; a page with layers is drawn once per layer (and per run between layers) for merging.
+
+    Reflecting and repeating gradients are unrolled into padded ones, which PDF holds as axial and radial shadings.
 
     Returns the segments drawn for each page, empty for a page drawn whole.
     """
@@ -204,7 +212,7 @@ def _draw_pages(pdf_document: Any, pages: Sequence[Document], sizes: list[tuple[
                 canvas = pdf_document.beginPage(*page_points(*sizes[-1]))
                 canvas.scale(1 / points, 1 / points)
                 paint_tree(canvas, page.root, lambda text: text, width, height,
-                           view=view_matrix(page, width, height), viewport=True, native_text=text, pad_spreads=press)
+                           view=view_matrix(page, width, height), viewport=True, native_text=text, pad_spreads=True)
             if segment is None or segment is plan[0]:
                 _links(canvas, page, pages)
             pdf_document.endPage()
@@ -469,7 +477,7 @@ def read_eps(data: bytes) -> Document:
     return read(data)
 
 
-class PdfFormat(Format, name="pdf", extensions=(".pdf",), multipage=True, links=True, priority=PRIORITY_BINARY):
+class PdfFormat(Format, name="pdf", mime="application/pdf", extensions=(".pdf",), multipage=True, links=True, priority=PRIORITY_BINARY):
     def write(self, document: Document | Sequence[Document], *, title: str | None = None, author: str | None = None,
               text: bool = True, units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None,
               intent: RenderingIntent | None = None, standard: PdfStandard | None = None) -> bytes:
@@ -486,7 +494,7 @@ class PdfFormat(Format, name="pdf", extensions=(".pdf",), multipage=True, links=
         return PDF_MAGIC in data[:PDF_WINDOW]
 
 
-class TikzFormat(Format, name="tikz", extensions=(".tikz", ".tex"), binary=False,
+class TikzFormat(Format, name="tikz", mime="text/x-tex", mimes=("application/x-tex",), extensions=(".tikz", ".tex"), binary=False,
                  extension_options={".tex": {"standalone": True}}, priority=PRIORITY_TEX):
     def write(self, document: Document, *, standalone: bool = False, text: bool = True,
               units_per_inch: float = PX_PER_INCH) -> str:
@@ -503,7 +511,7 @@ class TikzFormat(Format, name="tikz", extensions=(".tikz", ".tex"), binary=False
         return text is not None and TIKZ_RE.search(text) is not None
 
 
-class EpsFormat(Format, name="eps", extensions=(".eps", ".ps"), priority=PRIORITY_BINARY):
+class EpsFormat(Format, name="eps", mime="application/postscript", mimes=("image/x-eps", "application/eps"), extensions=(".eps", ".ps"), priority=PRIORITY_BINARY):
     def write(self, document: Document, *, text: bool = True, units_per_inch: float = PX_PER_INCH,
               fallback: Fallback = "image", dpi: float = FALLBACK_DPI) -> bytes:
         """Encapsulated PostScript of the flattened vector content (solid paints, embedded images)."""

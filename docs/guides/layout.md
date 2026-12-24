@@ -18,6 +18,7 @@ card = svg.VStack(
 doc = svg.Document(theme="default")
 doc += card
 print(card.bbox)
+doc
 ```
 
 The card is one call: its box is sized to the stack, `align="stretch"` widens the bar to the
@@ -49,6 +50,7 @@ button = lambda label: svg.HStack(svg.text(label, font_size=12), padding=(4, 10)
 bar = svg.HStack(button("Back"), svg.Spacer(), button("Save"), button("Share"),
                  width=300, gap=6, align="center")
 print([round(child.bbox.x) for child in bar if not isinstance(child, svg.Spacer)])
+bar
 ```
 
 ## Grids
@@ -73,6 +75,7 @@ zero = svg.VStack(svg.text("0", font_size=16), padding=10, align="center", fill=
 pad = svg.Grid(*keys, zero, columns=3, gap=(6, 6))
 pad.span(zero, columns=3)
 print(pad.bbox)
+pad
 ```
 
 `gap` is one length or `(column gap, row gap)`. In a cell, `justify` places a child horizontally and `align`
@@ -95,6 +98,7 @@ board.span(tab, columns=1.5)
 board.span(caps, columns=1.75, row=1)
 board.span(enter, columns=1.25, column=2.75, row=1)
 print(round(q.bbox.x, 2), round(enter.bbox.x, 2))  # 39.0 and 71.5: on the key-unit lattice
+board
 ```
 
 ## Sizing children
@@ -121,6 +125,7 @@ half = svg.VStack(svg.text("Left", font_size=12), width="50%", padding=8, fill="
 tile = svg.VStack(svg.text("Square", font_size=12), aspect_ratio=1, padding=8, fill="surface")
 page = svg.HStack(half, tile, width=400, gap=10)
 print(half.bbox.width, tile.bbox.width == tile.bbox.height)
+page
 ```
 
 ## Wrapped text
@@ -137,6 +142,7 @@ caption = svg.TextBlock("Reef fish gather where the current brings plankton past
                         font_size=12, max_lines=2)
 card = svg.VStack(svg.rect(0, 0, 160, 90).as_role("accent"), caption, width=160, gap=6)
 print(caption.lines)                          # two lines, the second ending in an ellipsis
+card
 ```
 
 | Argument | Meaning |
@@ -213,6 +219,7 @@ shelf = svg.HStack(
 )
 doc = svg.Document(theme="default")
 doc += shelf
+doc
 ```
 
 ## Cascades
@@ -233,6 +240,7 @@ parcels = svg.Cascade(*(svg.rect(0, 0, 60 - 8 * i, 30, rx=2, fill="#d6a46b", str
                         for i in range(4)), offset=(0, -26), rotate=(-4, 4), seed=2)
 doc = svg.Document(theme="default")
 doc += svg.HStack(hand, parcels, gap=24, padding=12, align="end")
+doc
 ```
 
 ## Callouts
@@ -254,6 +262,7 @@ answer = svg.Callout("Into the layout: the bubble follows its text, however long
 answer.parts.bubble.stroke = "#1d4ed8"     # the bubble is a part: edits survive every redraw
 doc = svg.Document(theme="default")
 doc += svg.HStack(ask, answer, gap=36, padding=16, align="center")
+doc
 ```
 
 ```{svg-figure} callouts
@@ -290,6 +299,34 @@ svg.Callout("Sale", shape="sticker", fill="#fde68a")
 
 `svg.callouts.list()` lists the outlines, `svg.registry.callout.unregister("sticker")` removes one, and packages add outlines through the `svgwriter.callout` entry-point group (see [Write an extension](extending/packages.md)).
 
+### Pointing at an element
+
+`target=` points the tail at another element. The tip stops the theme's `callout.target_gap` (4 in
+`default`) short of what the target draws, on the way from the bubble toward the target's middle: the outline
+of a shape (a circle, a diamond, a star, a rounded or turned rectangle, scaled and turned as it is drawn), the
+shapes inside a group, the box of a text turned with it. Without `tail=` the tail leaves the side of the
+bubble facing the target. When either one moves, the tail is drawn again the next time the document is saved,
+shown or measured, inside layouts too; a tail aimed at a target takes no room in a layout that holds the
+callout.
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(380, 240, theme="default")
+gem = doc.polygon([(290, 30), (340, 95), (290, 160), (240, 95)], fill="#c4b5fd", stroke="#4c1d95")
+seal = doc.paths.star(90, 175, 36, fill="#fde68a", stroke="#92400e").rotate(12)
+badge = doc.text("NEW", x=300, y=215, font_size=22, font_weight="bold").rotate(-10)
+note = svg.Callout("A diamond: the tail meets its edge", width=120, target=gem, stroke="#475569")
+doc.add(note).left_of(gem, gap=80, align="top")
+doc.add(svg.Callout("A star", target=seal, stroke="#475569")).right_of(seal, gap=30, align="top")
+doc.add(svg.Callout("Text", target=badge, shape="round", stroke="#475569")).left_of(badge, gap=60)
+doc
+```
+
+A saved file links the callout to its target's id (assigning a target gives it one when it has none), so
+the reopened callout points at the same element and follows it. A clone follows the same target, or the
+target's copy when both are cloned together (`group.clone()` of a group holding the two).
+
 ## Your own layout
 
 A layout of your own subclasses `svg.Layout` and defines `arrange(children, width, height)`: place the
@@ -315,6 +352,7 @@ class Staircase(svg.Layout):
 
 steps = Staircase(*(svg.rect(0, 0, 20, 10, fill="teal") for _ in range(4)), padding=4, fill="surface")
 print(steps.bbox)
+steps
 ```
 
 ## The box: fill, stroke, radius and shadow
@@ -339,6 +377,7 @@ logo = svg.Overlay(svg.paths.star(0, 0, 14, 6), padding=6, fill="white", corner_
 doc = svg.Document(theme="default")
 doc += svg.HStack(card, menu, logo, gap=20, padding=20)
 print(card.box.rx)
+doc
 ```
 
 A `Overlay` with one child is the plain box around it: the rect fits the child plus `padding` and fits
@@ -360,6 +399,7 @@ card = svg.VStack(svg.text("Draft", font_size=14), padding=12, fill="surface", s
 card.box.stroke_dasharray = "4 2"                       # anything the parameters do not cover
 card.box.effect.glass()
 card.add(svg.text("grows, the box follows", font_size=11))
+card
 ```
 
 Other keywords of a layout (`id=`, `opacity=`, `transform=`, ...) go to its `<g>`, never to the box.
@@ -380,6 +420,7 @@ row = svg.VStack(svg.text("Underlined", font_size=13), padding=8, fill="#f4f4f5"
 doc = svg.Document()
 doc += svg.HStack(tab, row, gap=16, padding=16)
 print(tab.box.tag, list(row.parts))
+doc
 ```
 
 With four different radii the box is a `Path` rather than a `Rect` (one radius, or four equal ones, keep
@@ -406,6 +447,7 @@ card = doc.add(svg.VStack(svg.text("Inbox", font_size=14),
 view = doc.add(card.debug())      # look
 view.remove()                     # and hide again before saving
 quiet = card.debug(labels=False)  # areas only, no text
+svg.show(doc, view, quiet)
 ```
 
 The overlay is a snapshot: take a new one after changing the layout.
@@ -423,6 +465,7 @@ badge = svg.Document(40, 40)
 badge += svg.circle(20, 20, 18, fill="tomato")
 row = svg.HStack(badge, np.linspace(0, 1, 60).reshape(3, 20), gap=8, align="center")
 print([child.tag for child in row])
+svg.show(badge, row)
 ```
 
 A nested `<svg>` is placed by its `x` and `y` (SVG 1.1 gives it no transform) and measured by its
@@ -439,6 +482,7 @@ page = svg.Document(120, 70)
 box = svg.BBox(5, 5, 60, 60)
 page.rect(box.x, box.y, box.width, box.height, fill="none", stroke="gray", stroke_dasharray=3)
 logo = page.group(svg.circle(0, 0, 30), svg.rect(20, -10, 80, 20), fill="teal")   # hangs off the corner
+page
 ```
 
 Fitted into the dashed box, it shrinks to the box's width and sits centered in it:
@@ -447,6 +491,7 @@ Fitted into the dashed box, it shrinks to the box's width and sits centered in i
 logo.fit(box)
 page
 print(logo.bbox)
+page
 ```
 
 ## Changes re-lay the group out
@@ -464,6 +509,7 @@ button = svg.HStack(label, padding=(6, 12), fill="box")
 print(button.bbox.width)
 label.text_content = "Continue"
 print(button.bbox.width)
+button
 ```
 
 Stacks nest freely: a grid in a card, a row of buttons in a panel. Arranging the outermost group arranges
@@ -481,6 +527,7 @@ grid = svg.Grid(*(svg.rect(0, 0, 10, 10) for _ in range(200)), columns=20, gap=2
 with svg.ops.settled(grid):
     corners = [(key.bbox.x, key.bbox.y) for key in grid]
 print(corners[21])                             # (12.0, 12.0)
+grid
 ```
 
 ## Shadows, glows and strokes take room
@@ -499,6 +546,7 @@ row = svg.HStack(card, svg.rect(0, 0, 60, 30, rx=4, fill="white"), gap=8)
 print(card.bbox, card.visual_bbox)
 print(row[1].bbox.x)                                     # 73: after the shadow, not at 68
 tight = svg.HStack(card.clone(), svg.rect(0, 0, 60, 30), gap=8, sizing="geometry")
+svg.show(row, tight)
 ```
 
 ### Effects and layout size
@@ -549,6 +597,7 @@ row = svg.HStack(a, b, c, gap=4)
 a.to_front()              # a now paints over b and c, still first in the row
 row.reorder(c, 0)            # c goes first in the row, still painted between b and a
 print([round(child.bbox.x) for child in row.slots])
+row
 ```
 
 ## Text sizes
@@ -570,6 +619,7 @@ import svgwriter as svg
 doc = svg.Document(size="a6-landscape")
 panel = doc.add(svg.VStack(doc.rect(0, 0, 40, 10), doc.rect(0, 0, 40, 10), gap=svg.mm(3), padding="5mm"))
 print(panel.bbox)
+doc
 ```
 
 ## Output and export

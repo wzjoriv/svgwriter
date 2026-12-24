@@ -20,9 +20,10 @@ exact pixel size instead.
 import svgwriter as svg
 
 a4 = svg.Document(210 * svg.mm, 297 * svg.mm)   # user units are millimeters through the viewBox
-a4.rect(20, 30, 170, 30, fill="tomato")
-a4.text("A4", x=30, y=52, font_size=20, fill="white")
+band = a4.rect(20, 30, 170, 30, fill="tomato")
+a4.text("A4", font_size=20, fill="white").align(band, "center_left", offset=(10, 0))
 a4.save("a4.pdf")                               # prints at 100% on A4
+a4
 ```
 
 Readers work the other way: a PDF or EPS point reads as 4/3 of a unit and a TikZ `1cm` as
@@ -37,9 +38,10 @@ When the numbers are meant as points (one unit, one point, as in many plotting t
 ```python
 chart = svg.Document(144, 72)                     # meant as 2 x 1 inches
 chart.rect(0, 0, 144, 72, fill="aliceblue", stroke="black")
-chart.text("2 × 1 in", x=72, y=42, font_size=18, text_anchor="middle")
+chart.text("2 × 1 in", font_size=18, text_anchor="middle").align(chart)
 chart.save("chart.pdf", units_per_inch=72)          # 144 x 72 pt
 chart.save("chart.pdf")                          # 108 x 54 pt: CSS pixels
+chart
 ```
 
 ## Color profiles
@@ -57,6 +59,7 @@ swatch.rect(0, 0, 80, 40, fill="#00c853")        # a saturated green: it shifts 
 swatch.save("swatch.png", icc="srgb")               # tagged sRGB, pixels unchanged
 swatch.save("swatch.png", icc="display-p3")         # pixels converted to Display P3, profile in iCCP
 swatch.save("swatch.jpg", icc="display-p3")         # profile in APP2 segments
+swatch
 ```
 
 Wide-gamut colors (`oklch(...)`, `color(display-p3 ...)`) keep their own space through theme
@@ -69,20 +72,25 @@ correctly tagged Display P3 image of the sRGB rendering, not one that reaches th
 |---|---|
 | PNG, APNG, JPEG | `"srgb"`, `"display-p3"` or RGB profile bytes; the pixels are converted and the profile embedded |
 | TIFF | the same, or CMYK profile bytes: the file is CMYK, flattened on white since ink has no alpha |
-| PDF | `"srgb"` keeps sRGB and adds an sRGB output intent (as PDF/A expects); CMYK profile bytes make a CMYK print file (see [Printing](#printing)) |
+| PDF | `"srgb"` keeps sRGB and adds an sRGB output intent (as PDF/A expects); a CMYK profile makes a CMYK print file (see [Printing](#printing)) |
 
-Without the extra, `icc=` raises an `ImportError` naming it.
+`icc=` takes a profile name, the profile's bytes or an `lcms2.Profile`. Three names are built in: `"srgb"`,
+`"display-p3"` and `"coated-cmyk"`, a standard coated press (ISO 12647-2). `svg.registry.profile(name,
+"press.icc")` registers a profile file under a name of your own, read the first time it is used, and
+`svg.colors.profiles.list()` lists the names (see
+[Your own color spaces and profiles](colors.md#your-own-color-spaces-and-profiles)). Other raster formats have
+no place for a profile, and `icc=` there raises a `ValueError` naming the formats that take one (`bmp cannot
+embed an ICC profile; use one of png, jpeg or tiff`); vector formats other than PDF have no `icc=` option.
 
 ## Printing
 
 A print shop asks for CMYK: the four inks of the press, not the red, green and blue of a screen. Ask
 the shop for its ICC profile (or use the standard one it names, such as FOGRA39 for coated paper in
-Europe or GRACoL in North America) and pass its bytes as `icc=`:
+Europe or GRACoL in North America), register it by name and pass the name as `icc=`. The built-in
+`"coated-cmyk"` stands in for it here; its first use takes a few seconds to build:
 
 ```python
-from lcms2 import Profile, spaces
-
-press = Profile.from_space(spaces.cmyk).to_bytes()   # a stand-in; use open("press.icc", "rb").read()
+press = "coated-cmyk"            # or svg.registry.profile("press", "press.icc"), then press = "press"
 
 card = svg.Document(size="business-card")
 card.rect(0, 0, 3.5, 2, fill="#0b3d91")
@@ -92,6 +100,7 @@ card.save("card.pdf", icc=press)                      # CMYK PDF, ready for the 
 card.save("card.tif", icc=press, dpi=300)             # CMYK TIFF at print resolution
 preview = card.proof(press, gamut_warning=True)       # what the paper will show, unprintable colors in magenta
 preview.save("card-proof.png")
+svg.show(card, preview)
 ```
 
 The PDF is written in the press's ink: every fill, stroke and gradient becomes CMYK values, images are
@@ -114,7 +123,7 @@ screen colors) are brought into its range; the same option works for the PDF, th
 paper, converts it to the press's ink and back, and returns a document of the same size holding that
 preview. `gamut_warning=True` paints every color the press cannot reproduce in flat magenta (or
 pass a color), so you can adjust them while they are still yours to choose; `dpi=` renders it at
-print resolution.
+print resolution (or `scale=` multiplies the screen size), and `intent=` is the one the print will use.
 
 Photos keep their print data. An image opened with `svg.Image.open` from a CMYK JPEG and left
 unedited goes into the PDF as the original file: its ink values reach the press unchanged, with its
@@ -129,11 +138,11 @@ themselves, before anything is rendered. `color.in_gamut_of(icc)` answers for on
 and `doc.out_of_gamut(icc)` lists every paint of a document the press cannot reach, as `(element, property,
 color)`, including gradient stops and paints in `style`:
 
-```python
+```python no-picture
 brand = svg.Color(["#0b3d91", "gold", "#00c853", "tomato"])
 print(brand.in_gamut_of("coated-cmyk").tolist())          # [False, True, False, True]
 for element, name, color in card.out_of_gamut(press):
-    print(element.tag, name, color.hex, "->", color.to_gamut("srgb").to(profile=press).hex)
+    print(element.tag, name, color.hex, "->", color.to_gamut("srgb").to(profile=press).hex)   # rect fill #0b3d91 -> #2e4391
 ```
 
 The test is the one the proof paints in magenta: each color goes to the press's ink and back, and it fits
@@ -148,7 +157,7 @@ for those.
 Most print shops ask for PDF/X-4, the print standard that keeps transparency live. Add
 `standard="pdf/x-4"` to a CMYK export and the file carries everything a preflight check looks for:
 the press profile as its output intent, the standard's version keys and matching XMP metadata, a
-title, a trim and bleed box on every page and a file identifier.
+title (and `author=` when given), a trim and bleed box on every page and a file identifier.
 
 ```python
 card.save("card.pdf", icc=press, standard="pdf/x-4", title="Business card")
@@ -171,6 +180,7 @@ plates.rect(0, 0, 30, 30, fill=svg.Color([0, 0.6, 0.9, 0], space="cmyk"))
 plates.rect(30, 0, 30, 30, fill=svg.Color([0, 0, 0, 0.4], space="cmyk"))   # a 40% black tint
 plates.save("plates.pdf", icc=press)                   # written as 0 0.6 0.9 0 k and 0 0 0 0.4 k
 plates.save("plates-screen.pdf")                       # DeviceCMYK on screen too
+plates
 ```
 
 | Output | Ink and profile colors |

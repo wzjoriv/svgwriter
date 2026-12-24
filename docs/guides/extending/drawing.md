@@ -37,7 +37,17 @@ doc.text("Brand", x=5, y=55, font_family=brand)       # measured, outlined and r
 for kind, name in [("shape", "badge"), ("size", "poster-50x70"), ("pattern", "pavers"),
                    ("interaction", "glow"), ("font", "Brand Serif")]:
     getattr(svg.registry, kind).unregister(name)
+doc
 ```
+
+| Entry | Registered as | Used as | More |
+| --- | --- | --- | --- |
+| shape | a function returning an element | `svg.registry.shape.get(name)(...)`, `svgwriter shapes`, `svgwriter draw NAME` | [Several shapes in one path](../paths.md#several-shapes-in-one-path) |
+| size | a name, width and height | `Document(size=name)`, `svg.sizes.<name>`, a project's `size` | [Page sizes](../export.md#page-sizes) |
+| pattern | a function of keyword options returning an `svg.Pattern` | `svg.patterns.<name>(...)`, `fill=` | [Your own pattern](../presets.md#your-own-pattern) |
+| interaction | `f(element, *, option=default)` | `el.interact.<name>(...)` | [Started by a click or hover](../animation.md#started-by-a-click-or-hover) |
+| font | a file, folder or bytes, with `name=` | `font_family=name`; it returns the families it added | [Registering fonts by name](../text.md#registering-fonts-by-name) |
+| theme | an `svg.Theme` | `Document(theme=name)`, `svg.themes.get(name)` | [Themes](#themes) |
 
 
 ## Element classes
@@ -73,5 +83,6 @@ doc = svg.Document(120, 60, theme="brand")
 doc.rect(10, 10, 100, 40, rx=6).as_role("box")          # the brand's primary color, by role
 doc.text("Brand", x=60, y=36, text_anchor="middle", font_size=20).as_role("title")
 svg.registry.theme.unregister("brand")
+doc
 ```
 

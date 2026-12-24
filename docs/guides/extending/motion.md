@@ -22,6 +22,7 @@ def rise(motion: svg.types.Motion, *, height: float = 8, duration: float = 1) ->
 
 dot = svg.circle(10, 10, 4)
 dot.animate.rise(height=2).fade_out(begin=1)
+dot
 ```
 
 A **per-frame animation** (`per_frame=True`) is Python that a scene runs before every frame, with the
@@ -85,6 +86,7 @@ doc = svg.Document(60, 60)
 doc.circle(30, 30, 20)
 doc[0].animate.on("longpress").fade_out()
 svg.registry.event.unregister("longpress")
+doc
 ```
 
 ## Interpolators
@@ -120,5 +122,6 @@ faint, solid = svg.circle(10, 10, 5, opacity=0.1), svg.circle(10, 10, 5, opacity
 print(svg.ops.interpolate(faint, solid, 0.33).get("opacity"))   # blended with stepped_opacity
 svg.registry.interpolator.unregister("temperature")
 svg.registry.interpolator.unregister("stepped_opacity")
+svg.show(faint, solid)
 ```
 

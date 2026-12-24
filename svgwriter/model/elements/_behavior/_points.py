@@ -12,6 +12,8 @@ from ...transform.matrix import Point
 from ._constants import ACROSS_COLUMNS, ACROSS_ROWS
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
     from ...._internal._typing import Self
     from ....types import LengthLike, PointLike
     from ...pathdata.data import BBox
@@ -74,6 +76,14 @@ class Points(_Host):
     def _follow_sources(self) -> tuple[Element | None, ...]:
         kept = self.__dict__.get("_kept")
         return () if kept is None else (kept[1](),)
+
+    def _follow_copied(self, placed: Mapping[int, Element]) -> None:
+        """Make a clone's kept placement follow the copy of its source when the source was cloned with it."""
+        kept = self.__dict__.get("_kept")
+        source = None if kept is None else kept[1]()
+        moved = None if source is None else placed.get(id(source))
+        if moved is not None:
+            object.__setattr__(self, "_kept", (kept[0], weakref.ref(moved), *kept[2:]))  # type: ignore[index]
 
     def _follow_redo(self) -> None:
         kept = self.__dict__["_kept"]

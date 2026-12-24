@@ -28,7 +28,7 @@ class TestRegistry:
     def test_unknown_format(self) -> None:
         with pytest.raises(ValueError, match="no format can write 'figure.xyz'"):
             svg.formats.writer("figure.xyz")
-        with pytest.raises(KeyError, match="did you mean 'png'"):
+        with pytest.raises(KeyError, match="did you mean .*'png'"):
             svg.formats.writer("pnf")
         with pytest.raises(svg.errors.UnknownNameError, match="no format can read"):
             svg.formats.reader("x.emf")

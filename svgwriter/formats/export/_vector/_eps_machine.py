@@ -27,6 +27,7 @@ from ._eps_syntax import Inline, Literal, Mark, Name, Procedure, _File, _Underfl
 from ._eps_text import (
     _ashow,
     _awidthshow,
+    _charpath,
     _find_font,
     _make_font,
     _scale_font,
@@ -37,11 +38,11 @@ from ._eps_text import (
     _xshow,
     _xyshow,
 )
-from ._reading import Outline, Shape, cmyk_to_rgb
+from ._reading import Outline, Shape, cmyk_color
 
 if TYPE_CHECKING:
     from ._eps_syntax import _Font
-    from ._reading import RGB
+    from ._reading import Paint
 
 __all__ = ["OPERATORS"]
 
@@ -51,12 +52,13 @@ class _State:
     """The PostScript graphics state the reader tracks; one color serves fill and stroke."""
 
     ctm: Matrix
-    color: RGB = BLACK
+    color: Paint = BLACK
     line_width: float = 1.0
     cap: int = 0
     join: int = 0
     miter: float = 10.0
     dashes: tuple[float, ...] = ()
+    dash_offset: float = 0.0
     font: _Font | None = None
     clip: list[tuple[str, tuple[float, ...]]] | None = None
 
@@ -129,7 +131,7 @@ class _Machine:
             ops, fill=state.color if fill else None, stroke=None if fill else state.color, evenodd=evenodd,
             stroke_width=state.line_width * scale if state.line_width > 0 else HAIRLINE, linecap=CAP_NAMES[state.cap % len(CAP_NAMES)],
             linejoin=JOIN_NAMES[state.join % len(JOIN_NAMES)], miter_limit=state.miter,
-            dashes=tuple(d * scale for d in state.dashes), clip=state.clip))
+            dashes=tuple(d * scale for d in state.dashes), dash_offset=state.dash_offset * scale, clip=state.clip))
 
     def relative(self, *offsets: float) -> list[float]:
         """Absolute user coordinates of *offsets* (x, y pairs) from the current point."""
@@ -216,6 +218,7 @@ OPERATORS: Final[dict[str, Callable[[_Machine, int], object]]] = {
     "selectfont": _select_font,
     "setfont": _set_font,
     "show": _show,
+    "charpath": _charpath,
     "ashow": _ashow,
     "widthshow": _widthshow,
     "awidthshow": _awidthshow,
@@ -239,7 +242,7 @@ OPERATORS: Final[dict[str, Callable[[_Machine, int], object]]] = {
     "showpage": lambda m, _: setattr(m, "done", True),
     "setrgbcolor": lambda m, _: setattr(m.state, "color", tuple(m.pop(3))),
     "setgray": lambda m, _: setattr(m.state, "color", (m.pop(1)[0],) * 3),
-    "setcmykcolor": lambda m, _: setattr(m.state, "color", cmyk_to_rgb(*m.pop(4))),
+    "setcmykcolor": lambda m, _: setattr(m.state, "color", cmyk_color(*m.pop(4))),
     "setlinewidth": _setter("line_width", float),
     "setlinecap": _setter("cap", int),
     "setlinejoin": _setter("join", int),

@@ -26,6 +26,7 @@ screen = svg.VStack(
 doc = svg.Document(420, 820)
 phone = doc.add(svg.mockups.Phone(screen)).translate(16, 16)
 phone.status = "10:10"                         # setting a parameter draws the phone again
+doc
 ```
 
 Every mockup is a `svg.mockups.Mockup`, a layout with one content slot: move it, scale it, put it in a stack
@@ -101,6 +102,7 @@ doc = svg.Document(1000, 680)
 window = doc.add(svg.mockups.Browser(page, (960, 540), address="https://example.org/pricing",
                                      tabs=["Pricing", "Docs", "Blog"])).translate(20, 20)
 window.tabs = ["Pricing", "Docs"]
+doc
 ```
 
 ## App windows
@@ -232,6 +234,7 @@ badge = doc.add(svg.circle(0, 0, 14, fill="crimson"))
 badge.place(phone.screen.top_right + (-24, 72))
 note = doc.add(svg.Callout("New this week", target=phone.screen, width=150, stroke="#94a3b8")).translate(470, 360)
 print(phone.screen.width, phone.content is not None)
+doc
 ```
 
 `mockup.content` is the content as it was given; its fitting is on the group around it.
@@ -249,6 +252,7 @@ phone.parts.bezel.fill = "#334155"
 phone.parts.status_bar.opacity = 0.6
 phone.shape = "punch_hole"                    # drawn again; the edits stay
 print(list(phone.parts))
+phone
 ```
 
 `fill=` and `stroke=` paint a box the size of the mockup behind it (`mockup.box`), as on any layout.
@@ -284,6 +288,7 @@ doc.theme = svg.themes.get("default").replace(dark={"palette": {"background": "#
                                                               "surface": "#1b1d22", "primary": "#7dd3fc"}})
 doc.color_scheme = "light"                     # the page stays light; the phone shows the dark side
 doc.add(svg.mockups.Phone(app, color_scheme="dark")).translate(16, 16)
+doc
 ```
 
 `color_scheme="light"` keeps a mockup light on a dark page.
@@ -319,4 +324,5 @@ doc = svg.Document(240, 240)
 watch = doc.add(Watch(svg.rect(0, 0, 10, 10, fill="teal"), color_scheme="dark")).translate(30, 30)
 print(svg.mockups.list("device"), list(watch.parts))
 svg.registry.component.unregister("studio.watch")
+doc
 ```

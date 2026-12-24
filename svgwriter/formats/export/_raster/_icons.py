@@ -144,12 +144,12 @@ def read_icon(data: bytes) -> Document:
     >>> read_icon(to_ico(svg.Document(8, 8), sizes=(16, 32))).view_box.width
     32
     """
-    from . import read_image
+    from ._read import read_raster
 
     png = _largest_png(data)
     if not png:
         raise ValueError("no PNG image found in the icon file")
-    return read_image(png)
+    return read_raster(png)
 
 
 def _pngs(document: Document, sizes: Iterable[int], padding: float) -> dict[int, bytes]:

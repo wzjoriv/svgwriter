@@ -23,6 +23,7 @@ from ._constants import (
 from ._tikz_syntax import _balanced, _dimension, _measure, _options, _split
 
 if TYPE_CHECKING:
+    from ._reading import Op
     from ._tikz_syntax import Pair, Point
 
 __all__: list[str] = []
@@ -128,14 +129,21 @@ def _frame(options: str) -> _Frame:
 
 @dataclass(frozen=True)
 class _Scope:
-    """The coordinate frame and the options in force inside a scope."""
+    """The coordinate frame, the options and the clip (page-space operations) in force inside a scope."""
 
     frame: _Frame
     pairs: list[Pair]
+    clip: list[Op] | None = None
 
     def child(self, pairs: list[Pair]) -> _Scope:
         """The scope opened inside this one with *pairs*."""
-        return _Scope(self.frame.scoped(pairs), self.pairs + pairs)
+        return _Scope(self.frame.scoped(pairs), self.pairs + pairs, self.clip)
+
+    def clipped(self, ops: list[Op]) -> _Scope:
+        """This scope with its clip cut to the outline *ops*, as ``\\clip`` does."""
+        from ._pdf_painter import _intersect
+
+        return replace(self, clip=_intersect(self.clip, ops))
 
 
 def _skip_space(text: str, pos: int) -> int:

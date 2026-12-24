@@ -22,6 +22,7 @@ from ..._internal._constants import (
     XML_NS,
 )
 from ..._internal._enums import Strictness
+from ..._internal._follow import settle_read
 from ...errors import SvgParseError
 from ...model.attributes.names import UNSUPPORTED_ATTRIBUTES
 from ...model.elements.core import Category, ContentModel, Element, UnknownElement
@@ -251,6 +252,7 @@ def parse(source: str | bytes, *, strictness: Strictness = Strictness.LENIENT, p
     reopen_colors(element)
     if found:
         element = restore(element, found, component_prefixes, plain=plain)
+    settle_read(element)
     return element
 
 

@@ -1,9 +1,10 @@
 """
-TIFF out: RGBA, or CMYK through an ICC profile for print.
+TIFF in and out: RGBA, or CMYK through an ICC profile for print, one page per document.
 """
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
@@ -11,31 +12,32 @@ import numpy as np
 from ...._internal._constants import PX_PER_INCH
 from ..._constants import PRIORITY_BINARY, TIFF_MAGICS
 from ..._format import Format
-from .._units import dpi_scale
-from ._constants import RASTER_LIMITS
+from ._constants import ANIMATION_OPTIONS, NO_ANIMATION, RASTER_LIMITS
 
 if TYPE_CHECKING:
+    from ...._internal._codecs._tiff import TiffPage
     from ...._internal._color._icc_output import IccLike, RenderingIntent
     from ....document import Document
     from ....types import ColorLike
 
-__all__ = ["tiff"]
+__all__ = ["TiffFormat", "read_tiff", "tiff"]
 
 
-def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int | None = None, padding: float = 0.0,
-         background: ColorLike | None = None, dpi: float | None = None,
+def tiff(document: Document | Sequence[Document], *, scale: float | None = None, pixels: tuple[int, int] | int | None = None,
+         padding: float = 0.0, background: ColorLike | None = None, dpi: float | None = None,
          units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None,
          intent: RenderingIntent | None = None) -> bytes:
-    """TIFF: lossless RGBA, or CMYK separations through a CMYK ICC profile.
+    """TIFF: lossless RGBA, or CMYK separations through a CMYK ICC profile; a list of documents gives one page each.
 
     Parameters
     ----------
-    document : Document
-        The drawing.
+    document : Document or sequence of Document
+        The drawing, or several: one page each, every page at its own size.
     scale, pixels, padding, background : optional
         As for PNG. A CMYK file has no transparency, so `background` defaults to white for it.
     dpi : float, optional
-        Pixels per printed inch instead of `scale`; written as the file's resolution. Defaults to None.
+        Pixels per printed inch instead of `scale`. Defaults to None. The resolution is written into the
+        file either way.
     units_per_inch : float, optional
         User units per inch of a page sized in plain numbers: 72 makes one unit one point. Sizes in
         ``mm``, ``cm``, ``in``, ``pt`` or ``pc`` are kept. Defaults to 96 (CSS).
@@ -51,7 +53,8 @@ def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | in
     Returns
     -------
     bytes
-        The TIFF file, deflate-compressed.
+        The TIFF file, deflate-compressed; each page names itself and describes itself with the
+        document's ``<title>`` and ``<desc>``.
 
     Raises
     ------
@@ -65,12 +68,11 @@ def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | in
     >>> _ = doc.rect(0, 0, 8, 4, fill="teal")
     >>> doc.export("tiff", dpi=300)[:4]
     b'II*\\x00'
+    >>> pages = svg.formats.get("tiff").read(svg.Document.export_all([doc, svg.Document(2, 2)], "tiff"), page=None)
+    >>> [page.view_box.width for page in pages]
+    [8, 2]
     """
-    from ...._internal._codecs._rgba import to_uint8
-    from ...._internal._codecs._tiff import encode_tiff
-
-    if dpi is not None:
-        scale = dpi_scale(document, dpi, units_per_inch)
+    from ...._internal._codecs._tiff import encode_tiff_pages
     from ...._internal._color._icc_output import print_intent
 
     print_intent(intent)
@@ -79,6 +81,70 @@ def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | in
         from ...._internal._color._icc_output import output_profile
 
         target = output_profile(icc)
+    pages = [document] if not isinstance(document, Sequence) else list(document)
+    return encode_tiff_pages([_page(page, target, intent, scale=scale, pixels=pixels, padding=padding,
+                                    background=background, dpi=dpi, units_per_inch=units_per_inch) for page in pages])
+
+
+def read_tiff(data: bytes, *, page: int | None = 0) -> Document | list[Document]:
+    """A TIFF page (or with ``page=None`` every page) as a document holding its image at its physical size.
+
+    Parameters
+    ----------
+    data : bytes
+        A baseline 8-bit TIFF: gray, RGB, RGBA or CMYK, uncompressed, PackBits or deflate.
+    page : int, optional
+        The page to read. Defaults to 0; None reads every page.
+
+    Returns
+    -------
+    Document or list of Document
+        The page, or every page as a list.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> doc = svg.formats.reader(".tiff").read(svg.Document(4, 2).export("tiff"))
+    >>> doc.view_box.width, len(doc)
+    (4, 1)
+    """
+    from ._read import read_tiff as read
+
+    return read(data, page=page)
+
+
+class TiffFormat(Format, name="tiff", mime="image/tiff", extensions=(".tif", ".tiff"), raster=True, priority=PRIORITY_BINARY, multipage=True,
+                 limits=RASTER_LIMITS):
+    """TIFF: lossless RGBA or CMYK pages, with their resolution, name and description."""
+
+    refused_options = dict.fromkeys(ANIMATION_OPTIONS, NO_ANIMATION)
+
+    def write(self, document: Document | list[Document], *, scale: float | None = None,
+              pixels: tuple[int, int] | int | None = None, padding: float = 0.0, background: ColorLike | None = None,
+              dpi: float | None = None, units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None,
+              intent: RenderingIntent | None = None) -> bytes:
+        """TIFF: lossless RGBA, or CMYK separations through a CMYK ICC profile; a list gives one page each."""
+        return tiff(document, scale=scale, pixels=pixels, padding=padding, background=background, dpi=dpi,
+                    units_per_inch=units_per_inch, icc=icc, intent=intent)
+
+    def read(self, data: bytes, *, page: int | None = 0) -> Document | list[Document]:
+        """A TIFF page as a document holding its image at its physical size; ``page=None`` reads every page."""
+        return read_tiff(data, page=page)
+
+    def recognizes(self, data: bytes) -> bool:
+        """The ``II*\\0`` or ``MM\\0*`` byte-order mark."""
+        return data[:4] in TIFF_MAGICS
+
+
+def _page(document: Document, target: Any, intent: RenderingIntent | None, *, scale: float | None,
+          pixels: tuple[int, int] | int | None, padding: float, background: ColorLike | None, dpi: float | None,
+          units_per_inch: float) -> TiffPage:
+    """One TIFF page of *document*, in the *target* profile's space when one is given."""
+    from ...._internal._codecs._rgba import to_uint8
+    from ...._internal._codecs._tiff import TiffPage
+    from ._write import described, raster_scale, resolution
+
+    scale = raster_scale(document, scale, pixels, dpi, units_per_inch)
     cmyk = target is not None and target.space == "CMYK"
     if cmyk and background is None:
         background = "white"
@@ -94,53 +160,9 @@ def tiff(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | in
 
         image = _exact_plates(document, options, rendered, image, target)
         image = exact_images(document, options, rendered, image, target)
-    return encode_tiff(image, "CMYK" if cmyk else "RGB", dpi=dpi if dpi is not None else scale * PX_PER_INCH,
-                       profile=None if target is None else target.data)
-
-
-def read_tiff(data: bytes) -> Document:
-    """A TIFF image as a document holding one embedded ``<image>`` at its pixel size.
-
-    Parameters
-    ----------
-    data : bytes
-        A baseline 8-bit TIFF: gray, RGB, RGBA or CMYK, uncompressed, PackBits or deflate.
-
-    Returns
-    -------
-    Document
-        A document whose only child is the ``<image>``.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> doc = svg.formats.reader(".tiff").read(svg.Document(4, 2).export("tiff"))
-    >>> doc.view_box.width, len(doc)
-    (4, 1)
-    """
-    from ....model.elements.structure import Pixels
-    from . import _image_document
-
-    return _image_document(Pixels.decode(data))
-
-
-class TiffFormat(Format, name="tiff", extensions=(".tif", ".tiff"), priority=PRIORITY_BINARY,
-                 limits=RASTER_LIMITS):
-    def write(self, document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int | None = None,
-              padding: float = 0.0, background: ColorLike | None = None, dpi: float | None = None,
-              units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None,
-              intent: RenderingIntent | None = None) -> bytes:
-        """TIFF: lossless RGBA, or CMYK separations through a CMYK ICC profile."""
-        return tiff(document, scale=scale, pixels=pixels, padding=padding, background=background, dpi=dpi,
-                    units_per_inch=units_per_inch, icc=icc, intent=intent)
-
-    def read(self, data: bytes) -> Document:
-        """A TIFF image as a document holding one embedded ``<image>`` at its pixel size."""
-        return read_tiff(data)
-
-    def recognizes(self, data: bytes) -> bool:
-        """The ``II*\\0`` or ``MM\\0*`` byte-order mark."""
-        return data[:4] in TIFF_MAGICS
+    info = described(document, resolution(document, scale, pixels, padding, units_per_inch))
+    return TiffPage(image, "CMYK" if cmyk else "RGB", info.dpi, None if target is None else target.data,
+                    info.title, info.description)
 
 
 def _exact_plates(document: Document, options: dict[str, Any], rendered: np.ndarray, separated: np.ndarray,

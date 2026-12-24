@@ -107,7 +107,7 @@ def read_drawio(data: bytes, *, page: int | None = 0) -> Document | list[Documen
 
 
 class DrawioFormat(
-    Format, name="drawio", extensions=(".drawio", ".drawio.svg", ".drawio.png"), read_extensions=(".dio",),
+    Format, name="drawio", mime="application/vnd.jgraph.mxfile", extensions=(".drawio", ".drawio.svg", ".drawio.png"), read_extensions=(".dio",),
     binary=False, multipage=True, links=True, priority=PRIORITY_MARKUP,
     extension_options={".drawio.svg": {"container": "svg"}, ".drawio.png": {"container": "png"}},
     limits={"container": CONTAINERS},

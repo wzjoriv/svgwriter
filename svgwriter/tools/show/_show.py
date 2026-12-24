@@ -54,9 +54,12 @@ def _live(document: Document) -> None:
         save_temporary(document)
 
 
-def show(*items: Any, seconds: float | None = None, window: bool = False,
+def show(*items: Any, columns: int | None = None, seconds: float | None = None, window: bool = False,
          viewer: Callable[[Document], Any] | None = None) -> None:
     """Show drawings now: inline in a notebook, or in one live browser tab when run as a script.
+
+    Several items share one picture, side by side; a row that would grow wider than 960 user units wraps
+    into a grid, and `columns` sets the number of pictures per row instead.
 
     In a notebook (Jupyter, VS Code, Colab) the picture appears in the cell's output, also from the
     middle of a cell or a loop. A script opens one browser tab on the first call and updates it in place
@@ -69,6 +72,9 @@ def show(*items: Any, seconds: float | None = None, window: bool = False,
     *items : object
         What to show, side by side: documents, elements, components, charts, presets, scenes, or anything
         a document can add (figures, images, colors).
+    columns : int, optional
+        Pictures per row; the rest wrap into more rows, each column as wide as its widest picture.
+        Defaults to None, as many as fit in 960 user units.
     seconds : float, optional
         Show this moment of the animation as a still. Defaults to None, the drawing as it is.
     window : bool, optional
@@ -81,6 +87,8 @@ def show(*items: Any, seconds: float | None = None, window: bool = False,
     ------
     TypeError
         If nothing is given, or an item has no picture.
+    ValueError
+        If `columns` is below 1.
     ImportError
         With ``window=True`` when Python has no Tk, saying what to install.
 
@@ -96,10 +104,17 @@ def show(*items: Any, seconds: float | None = None, window: bool = False,
     >>> svg.show(svg.circle(10, 10, 8), svg.rect(0, 0, 20, 10), viewer=shown.append)
     >>> len(shown[0].root[0])
     2
+
+    Six pictures in rows of three:
+
+    >>> dots = [svg.circle(0, 0, 10 + 2 * n, fill="teal") for n in range(6)]
+    >>> svg.show(*dots, columns=3, viewer=shown.append)
+    >>> len({picture.get("y") for picture in shown[1].root[0]})
+    2
     """
     if not items:
         raise TypeError("show() needs something to show, such as show(doc) or show(shape, other_shape)")
-    document = side_by_side([document_of(item, seconds) for item in items])
+    document = side_by_side([document_of(item, seconds) for item in items], columns)
     viewer = viewer if viewer is not None else REDIRECT.get()
     if viewer is not None:
         viewer(document)

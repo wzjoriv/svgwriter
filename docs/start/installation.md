@@ -46,14 +46,11 @@ the install commands and what works in the browser:
 | `math` | `svg.latex` without TeX |
 | `notebook` | notebook projects |
 | `office` | PowerPoint, Word and Excel files |
-| `open3d` | the `"open3d"` 3D renderer: nearest faces by Open3D's ray casting |
-| `opengl` | the `"opengl"` 3D renderer: the depth buffer on the graphics card |
 | `plot` | matplotlib figures and mathtext, ziaplot plots |
 | `video` | MP4, WebM, MOV and MKV video without the ffmpeg program (PyAV) |
 | `widget` | notebook panels (`svg.explore`) |
 
-To have every optional feature, install the `full` extra, which holds all of the above except the `opengl` and
-`open3d` renderers (add those for your machine):
+To have every optional feature, install the `full` extra, which holds all of the above:
 
 ::::{tab-set}
 :sync-group: installer

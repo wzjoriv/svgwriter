@@ -16,6 +16,9 @@ protocol) become an `<image>`; a `skia.Path` becomes a `<path>` and a `skia.Pict
 and geopandas geometries are drawn as shapes (see [Maps and geometry](#maps-and-geometry)), and osmnx street
 graphs and GeoDataFrames with a CRS as maps (see [Maps](maps.md)).
 `from_object` makes a new document: one the size of the object's own `<svg>`, or fitted to the content.
+An object no converter reads raises a `TypeError` (`no converter reads object`), and so does `add` with an
+object it cannot draw; give your class a [`__svgwriter__` method](#your-own-classes), or register a
+converter.
 
 ```python
 import numpy as np
@@ -25,6 +28,7 @@ pixels = np.zeros((20, 40, 4))
 pixels[..., 0] = pixels[..., 3] = 1               # a red strip
 strip = svg.Document.from_object(pixels)
 print(strip.root.width, strip.root.height)        # 40.0 20.0
+strip
 ```
 
 ## Out to Python objects
@@ -38,6 +42,10 @@ print(strip.root.width, strip.root.height)        # 40.0 20.0
 | `doc.to_object("pil")` | a `PIL.Image` in RGBA (needs pillow) |
 | `doc.to_object("skia")` | a `skia.Picture` recorded at the document's size, to replay onto any skia canvas |
 | `doc.to_object("shapely", tolerance=0.1)` | one shapely geometry of every shape (needs `pysvgwriter[geo]`) |
+
+`svg.converters.list()` names every converter. A misspelled name raises `svg.errors.UnknownNameError`
+with the closest one, and an option the target does not take raises a `TypeError` suggesting the right
+spelling (`to_object("numpy", sclae=2)` asks for `scale`).
 
 ## Drawing onto targets
 
@@ -77,6 +85,7 @@ fig, ax = plt.subplots()
 ax.plot([0, 1, 2, 3, 4], [0, 3, 8, 3, 0])
 artists = badge.draw_on(ax, extent=(1.5, 2.5, 8.5, 10))
 fig.savefig("plot.pdf")                           # the badge stays vector
+badge
 ```
 
 `doc.to_object("matplotlib")` makes the figure for you: it is as large as the document (a physical size such as
@@ -120,6 +129,7 @@ class Network:
 
 doc = svg.Document(200, 150)
 doc.add(Network([3, 5, 2]))
+doc
 ```
 
 The IPython display protocol works the same way for a class that already has `_repr_svg_`:
@@ -130,13 +140,24 @@ class Badge:
         return '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="9" fill="tomato"/></svg>'
 
 doc.add(Badge()).translate(150, 10).scale(0.5)
+doc
 ```
 
 ## matplotlib, both ways
 
 `doc.to_object("matplotlib")` makes a figure of a drawing, and `doc.draw_on(ax)` draws onto axes you already have
-(see [Drawing onto targets](#drawing-onto-targets)), so svgwriter shapes can annotate plots and stay editable there. With `doc.add(fig)` in the other direction,
-figures and drawings move both ways.
+(see [Drawing onto targets](#drawing-onto-targets)), so svgwriter shapes can annotate plots and stay editable there.
+In the other direction, `doc.add(fig)` puts a figure into a drawing as vector shapes, a group at the
+figure's size (96 user units per inch) that places like any element:
+
+```python
+fig, ax = plt.subplots(figsize=(3, 2))
+ax.plot([0, 1, 2, 3, 4], [0, 3, 8, 3, 0])
+page = svg.Document(420, 200)
+plot = page.add(fig)                                        # 288 by 192 units
+page.text("peak at x = 2", font_size=14).right_of(plot, gap=10)
+page
+```
 
 ## Maps and geometry
 
@@ -166,6 +187,7 @@ doc.add(road)
 doc.fit_to_content()
 print(doc.to_object("shapely").geom_type)                # GeometryCollection
 print(svg.geo.draw(field, scale=2).tag)           # path
+doc
 ```
 
 Files go through the `geojson` and `wkt` formats ([Export](export.md)), which need no shapely:

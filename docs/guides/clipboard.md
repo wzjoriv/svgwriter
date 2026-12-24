@@ -8,12 +8,12 @@ application copied.
 import svgwriter as svg
 
 doc = svg.Document(200, 120)
-doc.rect(10, 10, 80, 50, rx=6, fill="tomato")
-doc.circle(150, 60, 30, fill="teal")
-doc.text("Hello", x=20, y=100)
+box = doc.rect(10, 10, 80, 50, rx=6, fill="tomato")
+doc.circle(30, fill="teal").right_of(box, gap=30)
+doc.text("Hello").below(box, gap=20)
 
-svg.clipboard.copy(doc)
-# ['image/svg+xml', 'application/x-office-drawing', 'image/png', 'text/html', 'text/plain']
+print(svg.clipboard.copy(doc))   # the formats written, richest first
+doc
 ```
 
 ## Copying
@@ -31,9 +31,9 @@ a `str`. It writes every format that fits at once, and each application pastes i
 | `text/html` | an `<img>` holding the PNG | a picture in mail and rich-text editors |
 | `text/plain` | the SVG markup (a `str` as itself) | text in editors and terminals |
 
-Some applications paste their own shapes only from their own data. Those formats are opt-in: `copy`
-writes them only when you name them, since they travel in the same system slot as plain text (or as
-SVG) and copying them by default would replace it:
+Some applications paste their own shapes only from their own data. `copy` writes those formats only when
+you name them, since they travel in the same system slot as plain text (or as SVG) and copying them by
+default would replace it:
 
 | Format | Written as | Pastes as |
 | --- | --- | --- |
@@ -41,6 +41,7 @@ SVG) and copying them by default would replace it:
 | `application/vnd.jgraph.mxfile` | draw.io's clipboard text (a URL-encoded `<mxGraphModel>`), from the draw.io export, in the text slot | draw.io cells: shapes, connectors glued to them, labels |
 | `image/x-inkscape-svg` | the SVG markup, under Inkscape's own name (`org.inkscape.svg` on macOS) | Inkscape objects (Inkscape also pastes plain `image/svg+xml`) |
 | `image/emf` | the EMF export, as a Windows metafile (`CF_ENHMETAFILE`; `image/x-emf` on Linux) | a vector picture in Windows programs that take metafiles (LibreOffice, older Office, Inkscape) |
+| `image/jpeg`, `image/tiff`, `image/gif`, `image/webp` | the export in that format | a picture in programs that want one of these |
 
 ```python
 svg.clipboard.copy(doc, formats=["application/vnd.excalidraw.clipboard+json"])  # then paste in Excalidraw
@@ -53,7 +54,8 @@ the other way without asking: what Excalidraw or draw.io copied arrives as text,
 recognizes it and reads their shapes.
 
 Pick formats with `formats=`, a list of MIME types; the order does not matter, since they are always
-written richest first:
+written richest first. A name svgwriter does not know raises `svg.errors.UnknownNameError` with the
+closest ones (`unknown clipboard_format 'image/pngg'; did you mean 'image/png' ...`):
 
 ```python
 svg.clipboard.copy(doc, formats=["image/png"])          # a picture only
@@ -87,9 +89,13 @@ drawing = clip.to(svg.Document)                         # SVG, then PDF, PNG, ..
 photo = clip.to(svg.Image)                              # PNG, JPEG, TIFF, GIF, a Windows bitmap
 words = clip.to(str)                                    # text
 picture = clip.to(svg.Document, mime="image/png")       # this format only
+svg.show(drawing, photo, picture)
 ```
 
-When nothing on offer converts, the error lists each format and what it can become. A `Clip` is a snapshot:
+`clip[mime]` for a format that is not on offer raises `KeyError` listing what is, and when nothing on
+offer converts, `clip.to(T)` raises `svg.errors.ClipboardError` listing each format and what it can become
+(`nothing on the clipboard becomes Image; ... On offer: text/plain -> Document, str`). `clip.show()` shows
+the clip's picture now, as `doc.show()` does. A `Clip` is a snapshot:
 if the clipboard changes before a format is read, reading it raises `svg.errors.ClipboardError`; paste
 again. `svg.clipboard.clear()` empties the clipboard.
 
@@ -114,6 +120,7 @@ the browser takes it. Pasting waits for the page, so await it:
 ```python
 clip = await svg.clipboard.paste_async()
 drawing = clip.to(svg.Document)
+drawing
 ```
 
 The browser may ask the user to allow pasting first (a permission prompt in Chrome and Edge, a "Paste"
@@ -125,25 +132,21 @@ waiting again. The plain `paste()` works only where Pyodide can wait synchronous
 
 ## Formats of your own
 
-`svg.clipboard.known` lists the formats, richest first; show it in a notebook for a table of what each
-becomes and where `copy` writes it. Register another with `svg.registry.clipboard_format`, keyed by MIME
-type: its names on each system, a writer taking a `Document` or a `str` (return None when it does not fit),
-converters from the raw bytes, and a rank.
+`svg.clipboard.known` lists the clipboard entries, richest first; show it in a notebook for a table of what
+each becomes and where `copy` writes it. Every format svgwriter reads and writes travels on the clipboard
+through its MIME type: a format of your own with `mime=` copies and pastes with no clipboard code at all
+(`svg.clipboard.copy(doc, formats=["application/vnd.example.shapes+json"])`), and pasting reads every format
+through the same reader `svg.Document.open` uses.
 
 ```python
-import json
-
-svg.registry.clipboard_format(
-    "application/vnd.example.shapes+json",
-    write=lambda source: json.dumps({"svg": source.to_string()}).encode() if isinstance(source, svg.Document) else None,
-    converts={svg.Document: lambda data: svg.Document.from_string(json.loads(data)["svg"])},
-    rank=95,
-)
+clip = svg.clipboard.paste()
+print([item.mime for item in clip.formats])
+clip
 ```
 
-Names default to the MIME type on Windows (a registered clipboard format) and Linux; give `macos=` the
-uniform type identifiers for macOS, and `platforms=` to limit where `copy` writes it (formats are read
-wherever their names appear). `opt_in=True` makes `copy` write it only when named in `formats=`; a format
-that shares system names with another should be opt-in, and on paste the shared name is listed under the
-format that is not. Packages register formats through the `svgwriter.clipboard_format` entry-point
-group, whose object is a `ClipboardFormat`.
+An entry in `svg.registry.clipboard_format` adds the names other systems give a format, the systems `copy`
+writes it on (`platforms=`, `()` for only when named), a different envelope around the format's bytes
+(`format=`, `wrap=`, `unwrap=`), or a writer and reader of its own for content with no file format.
+[Formats of your own: the clipboard](extending/formats.md#the-clipboard) builds each kind on one example
+format, and {doc}`../development/formats-and-clipboard` explains how formats, detection and the clipboard
+fit.

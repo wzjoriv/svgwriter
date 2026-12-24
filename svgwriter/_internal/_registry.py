@@ -41,9 +41,14 @@ def _module_of(item: object) -> str:
 
 
 def _origin() -> str:
-    """The module of the nearest caller outside this file and outside any registry's own methods."""
+    """The module of the nearest caller outside this file, any registry's own methods and ``__init_subclass__``.
+
+    A class that registers itself when defined (a ``Format`` subclass) is owned by the module defining it, not
+    by the base class whose hook made the call.
+    """
     frame = sys._getframe(1)
-    while frame is not None and (frame.f_code.co_filename == __file__ or isinstance(frame.f_locals.get("self"), Registry)):
+    while frame is not None and (frame.f_code.co_filename == __file__ or isinstance(frame.f_locals.get("self"), Registry)
+                                 or frame.f_code.co_name == "__init_subclass__"):
         frame = frame.f_back
     return frame.f_globals.get("__name__", "?") if frame is not None else "?"
 
@@ -159,6 +164,13 @@ class Registry(Generic[T], Pictured):
             raise TypeError(f"{self.kind} {item!r} has no name; pass name=")
         return label
 
+    def _owner(self, name: str, item: T) -> str:
+        """Who defined the entry *item* under *name*, for the taken-name message: ``module.qualname``, the module
+        that registered a built-in instance, or what it is."""
+        if getattr(item, "__qualname__", None) is None and self.builtins.get(name) is item and name in self.origins:
+            return self.origins[name]
+        return owner_of(item)
+
     def _prepare(self, name: str, item: T) -> T:
         """Check *item* and return what is stored under *name* (the item itself unless a kind wraps it)."""
         return item
@@ -179,9 +191,7 @@ class Registry(Generic[T], Pictured):
         current = self.user.get(name, self.builtins.get(name))
         if current is not None and not replace:
             built_in = name in self.builtins and name not in self.user
-            owner = owner_of(current)
-            if built_in and getattr(current, "__qualname__", None) is None and name in self.origins:
-                owner = self.origins[name]
+            owner = self._owner(name, current)
             raise ValueError(f"{self.kind} {name!r} is already registered by {owner}{' (built in)' if built_in else ''}; "
                              "pass replace=True to replace it")
         self.user[name] = item

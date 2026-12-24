@@ -15,6 +15,7 @@ print(c.cx)          # 50.0: the local geometry never changes
 print(c.position)    # Point(x=70.0, y=50.0): where the anchor (center) is now
 print(c.matrix)      # the transform as one matrix
 print(c)             # <circle cx="50" cy="50" r="10" transform="..."/>
+c
 ```
 
 ## The anchor
@@ -45,6 +46,7 @@ doc.rect(20, 20, 20, 20, fill="#ccc")                                       # wh
 a = doc.rect(20, 20, 20, 20, fill="tomato").rotate(90).translate(20, 0)            # right on screen
 b = doc.rect(20, 20, 20, 20, fill="royalblue").rotate(90).translate(20, 0, local=True)   # its own x axis: down
 print(a.position, b.position)
+doc
 ```
 
 | method | effect |
@@ -161,6 +163,7 @@ results = [
 row = svg.Document(340, 60)
 row += svg.HStack(*results, gap=24, padding=10, align="center")  # the results side by side
 dot += (1, 1)                   # in place
+row
 ```
 
 `*` and `@` never bake coordinates. To fold the transform into the geometry, convert:
@@ -186,6 +189,7 @@ print(box.bbox)             # after it, in parent coordinates
 print(box.exact_bbox)       # tight box of the transformed outline
 for found, color in ((box.local_bbox, "tomato"), (box.bbox, "seagreen"), (box.exact_bbox, "purple")):
     doc.rect(*found, fill="none", stroke=color, stroke_width=1.5)      # the three boxes drawn on the shape
+doc
 ```
 
 `el.visual_bbox` is the box of what you see: `bbox` grown by half the stroke width, markers and filter
@@ -205,6 +209,7 @@ logo = svg.Polygon.regular(0, 0, 10, 5, fill="seagreen").place(100, 100, at="bot
 print(note.bbox.top, badge.bbox.left)
 placed = svg.Document(110, 110, view_box=(-5, -5, 110, 110))
 placed += [title, badge, note, logo]
+placed
 ```
 
 `place(x, y, at=...)` moves a named point onto a coordinate (or a point: `place(a.center)`, which
@@ -224,6 +229,7 @@ pin.center = card.bottom_right            # on the card's corner
 print(heading.top_left, pin.center)
 sheet = svg.Document(140, 90)
 sheet += [card, heading, pin]
+sheet
 ```
 
 ## Coordinate spaces
@@ -246,6 +252,7 @@ label = g2.add(svg.rect(20, 4, fill="gold"))
 label.top = a.bottom + 4        # 4 units of a's space below a (8 on the page, since g1 doubles)
 link = doc.line(a.center_right, b.center_left, stroke="gray")
 print(b.center, a.to_page(a.center), b.to_page(b.center))
+doc
 ```
 
 - Arithmetic keeps the space: `a.center + (0, 8)` and `a.bottom + 4` still convert, with the offset
@@ -304,6 +311,7 @@ import numpy as np
 xs = np.linspace(0, 100, 50)
 cloud = svg.batch.circles(xs, 50 + 20 * np.sin(xs / 10), 2, fill=np.random.rand(50, 3))
 dots = cloud.items                       # ordinary elements, when you need to edit one by one
+cloud
 ```
 
 See [Performance and batches](batches.md) for every factory.

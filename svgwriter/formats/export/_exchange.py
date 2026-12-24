@@ -190,7 +190,24 @@ def load(path: str | os.PathLike[str], format: str | None = None, **options: Any
     'svg'
     """
     importer, data = read_file(path, format)
-    return _sourced(importer.read(data, **options), path)
+    return _sourced(read_path(importer, path, data, **options), path)
+
+
+def read_path(importer: Format, path: str | os.PathLike[str], data: bytes, **options: Any) -> Document | list[Document]:
+    """The document *importer* reads from the file at *path*, whose contents *data* were read for detection.
+
+    Plumbing for ``Document.open_all``, kept out of ``__all__`` like :func:`read_file`: a format that overrides
+    ``open`` reads the file itself, the others read *data*.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> read_path(svg.formats.get("svg"), "a.svg", b"<svg xmlns='http://www.w3.org/2000/svg'/>").root.tag
+    'svg'
+    """
+    if importer.opens_files:
+        return importer.open(Path(path), **options)
+    return importer.read(data, **options)
 
 
 def read_file(path: str | os.PathLike[str], format: str | None = None) -> tuple[Format, bytes]:

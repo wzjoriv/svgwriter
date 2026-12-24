@@ -54,7 +54,7 @@ def read_tikz(text: str) -> Document:
     ``circle``/``ellipse`` with ``(r)``, ``(a and b)`` or ``[radius=r]``.
     Options are color names and xcolor mixes
     (``red!30!blue``), ``draw=``, ``fill=``, ``color=``, ``line width=`` and
-    the named widths, ``opacity``, ``fill opacity``, ``draw opacity``,
+    the named widths, ``opacity``, ``fill opacity``, ``draw opacity``, ``blend mode``,
     ``dashed``/``dotted``/``dash pattern=``, ``line cap``, ``line join``,
     ``miter limit`` and ``even odd rule``; colors come from
     ``\\definecolor`` (``RGB``, ``rgb``, ``HTML``, ``gray``, ``cmyk``) and
@@ -78,7 +78,8 @@ def read_tikz(text: str) -> Document:
     ``xscale``, ``yscale``, ``rotate``) apply to the commands inside, nested.
     ``\\foreach \\x in {1,2,3}``, ``{0,...,4}``, ``{1,3,...,9}`` and
     ``\\x/\\y in {1/a,2/b}`` are unrolled by substituting the variables
-    before parsing; arithmetic on them (``\\x*2``) is not evaluated.
+    before parsing; arithmetic on them (``\\x*2``) is not evaluated. ``\\clip`` (and a path with the
+    ``clip`` option) clips what follows it to the end of its scope.
 
     ``grid`` draws its lines at the multiples of ``step`` (``help lines``
     included), and shadings (``top color``, ``inner color``, ...) become
@@ -118,10 +119,26 @@ def read_tikz(text: str) -> Document:
                 continue
             if command == "useasboundingbox":
                 view = _bounds(ops) or view
-            elif ops:
-                shapes.append(_style(command, pairs, context.colors).shape(ops))
-            shapes += reader.extras
+                continue
+            drawn = [_style(command, pairs, context.colors).shape(ops)] if ops and command != "clip" else []
+            shapes += [_clipped(shape, scopes[-1].clip) for shape in [*drawn, *reader.extras]]
+            if ops and (command == "clip" or any(key == "clip" for key, _ in pairs)):
+                scopes[-1] = scopes[-1].clipped(ops)
     return to_document(_joined_lines(shapes), view)
+
+
+def _clipped(shape: Any, clip: list[Any] | None) -> Any:
+    """*shape* (a shape or a ready-made element) clipped by the outline *clip*, when there is one."""
+    from ._pdf_content import _clip
+    from ._reading import Shape
+
+    if clip is None:
+        return shape
+    if isinstance(shape, Shape):
+        shape.clip = clip if shape.clip is None else shape.clip
+    else:
+        _clip(shape, clip)
+    return shape
 
 
 def _joined_lines(shapes: list[Any]) -> list[Any]:
