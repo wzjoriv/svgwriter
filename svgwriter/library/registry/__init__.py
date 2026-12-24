@@ -5,7 +5,7 @@ effects, interactions, path effects, interpolators, converters, renderers, 3D sh
 materials and 3D renderers (``renderer3d``) register by decorator (bare, or with ``name=`` and ``replace=``), themes, project presets and formats by a call with
 the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.formats.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), color spaces by a call
 (``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)``), clipboard formats by a call
-(``svg.registry.clipboard_format(mime, write=, converts=)``), ICC profiles by a call
+(``svg.registry.clipboard_format(mime, windows=, format=, wrap=)``), ICC profiles by a call
 (``svg.registry.profile(name, path)``), colormaps by a call (``svg.registry.colormap(colormap, name="heat")``), icons by decorator
 (``@svg.registry.icon(name="brand.logo")``), events by a call
 (``svg.registry.event(name, svg_event="mousedown")``) and fonts by a call with files or folders (``svg.registry.font(path)``);

@@ -127,6 +127,8 @@ def _inline_svg(page: str) -> str | None:
                 continue
             start = tag.start()
         if empty:
+            if depth == 0:
+                return page[start:tag.end()]
             continue
         depth += -1 if closing else 1
         if depth == 0:
@@ -134,8 +136,9 @@ def _inline_svg(page: str) -> str | None:
     return None
 
 
-class HtmlFormat(Format, name="html", extensions=(".html", ".htm"), binary=False, interactive=True,
-                 animated=True, links=True, priority=PRIORITY_MARKUP, read_options=SVG_READ_OPTIONS):
+class HtmlFormat(Format, name="html", mime="text/html", mimes=("application/xhtml+xml",), extensions=(".html", ".htm"),
+                 binary=False, interactive=True, animated=True, links=True, priority=PRIORITY_MARKUP,
+                 read_options=SVG_READ_OPTIONS):
     def write(self, document: Document, *, title: str | None = None, background: str = "white", css: str = "",
               handlers: Mapping[str, Mapping[str, str]] | None = None) -> str:
         """A standalone HTML page showing the drawing as inline SVG."""

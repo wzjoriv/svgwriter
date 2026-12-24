@@ -278,7 +278,7 @@ def read_svg(data: bytes, **options: Any) -> Document:
     return Document.from_string(data, "svg", **options)
 
 
-class SvgFormat(Format, name="svg", extensions=(".svg",), read_extensions=(".svgz",), binary=False,
+class SvgFormat(Format, name="svg", mime="image/svg+xml", mimes=("image/x-inkscape-svg",), extensions=(".svg",), read_extensions=(".svgz",), binary=False,
                 interactive=True, animated=True, links=True, priority=PRIORITY_MARKUP,
                 write_options=SERIALIZE_OPTIONS, read_options=SVG_READ_OPTIONS):
     def write(self, document: Document, **options: Any) -> str:
@@ -296,7 +296,7 @@ class SvgFormat(Format, name="svg", extensions=(".svg",), read_extensions=(".svg
         return text is not None and SVG_ROOT_RE.match(text) is not None
 
 
-class SpriteFormat(Format, name="sprite", extensions=(".sprite.svg",), binary=False, multipage=True,
+class SpriteFormat(Format, name="sprite", mime="image/x-svg-sprite+xml", extensions=(".sprite.svg",), binary=False, multipage=True,
                    interactive=True, animated=True, links=True, priority=PRIORITY_MARKUP_DIALECT,
                    write_options=SERIALIZE_OPTIONS, read_options=("page", *SVG_READ_OPTIONS)):
     def write(self, documents: Document | Sequence[Document], **options: Any) -> str:

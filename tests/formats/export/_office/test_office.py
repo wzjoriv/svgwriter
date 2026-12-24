@@ -48,9 +48,31 @@ def test_pptx_reads_text_boxes_and_presets():
         svg.formats.reader("pptx").read(buffer.getvalue(), slide=3)
 
 
-def test_excel_holds_a_picture():
+def test_excel_holds_editable_shapes_that_read_back():
+    pytest.importorskip("openpyxl")
     data = _doc().export("xlsx")
-    assert data[:2] == b"PK" and len(data) > 1000
+    assert isinstance(data, bytes)
+    drawing = zipfile.ZipFile(io.BytesIO(data)).read("xl/drawings/drawing1.xml")
+    assert b"<xdr:sp>" in drawing and b"<xdr:pic>" in drawing and b"<xdr:oneCellAnchor>" in drawing
+    back = svg.formats.reader("xlsx").read(data)
+    assert isinstance(back, svg.Document)
+    assert sorted(e.tag for e in back.root.iter() if e.tag in ("path", "image")) == ["image", "path"]
+    assert (back.root.get("width"), back.root.get("height")) == (200, 100)
+
+
+def test_excel_shapes_are_placed_by_their_cell_anchors():
+    openpyxl = pytest.importorskip("openpyxl")
+    book = openpyxl.Workbook()
+    sheet, png = book.active, svg.Document(4, 4).export("png")
+    assert isinstance(png, bytes)
+    sheet.column_dimensions["A"].width = 20
+    sheet.add_image(openpyxl.drawing.image.Image(io.BytesIO(png)), "B3")
+    buffer = io.BytesIO()
+    book.save(buffer)
+    back = svg.formats.reader("xlsx").read(buffer.getvalue())
+    assert isinstance(back, svg.Document)
+    image = next(e for e in back.root.iter() if e.tag == "image")
+    assert (image.get("x"), image.get("y")) == (145.0, 40.0)
 
 
 def test_missing_library_explains_the_extra(monkeypatch):
@@ -102,14 +124,14 @@ def test_pptx_shape_ids_stay_unique_and_increasing_across_slides():
         assert ids == sorted(set(ids)) and ids[0] == 2
 
 
-def test_excel_is_write_only_by_name_extension_and_content(tmp_path):
-    path = _doc().save(tmp_path / "book.xlsx")
-    with pytest.raises(svg.errors.UnknownNameError, match="the xlsx format is write-only"):
+def test_a_write_only_format_says_so_by_name_extension_and_content(tmp_path):
+    path = _doc().save(tmp_path / "picture.emf")
+    with pytest.raises(svg.errors.UnknownNameError, match="the emf format is write-only"):
         svg.Document.open(path)
-    with pytest.raises(svg.errors.UnknownNameError, match="the data is xlsx, a write-only format"):
+    with pytest.raises(svg.errors.UnknownNameError, match="the data is emf, a write-only format"):
         svg.Document.from_string(path.read_bytes())
-    with pytest.raises(svg.errors.UnknownNameError, match="the xlsx format is write-only"):
-        svg.formats.reader("xlsx")
+    with pytest.raises(svg.errors.UnknownNameError, match="the emf format is write-only"):
+        svg.formats.reader("emf")
 
 
 def test_excel_reports_each_loss_once():
@@ -120,4 +142,4 @@ def test_excel_reports_each_loss_once():
         doc.export("xlsx")
     assert len(caught) == 1
     message = str(caught[0].message)
-    assert "1 animation dropped" in message and "1 link dropped" in message
+    assert "1 animation dropped" in message and "link" not in message

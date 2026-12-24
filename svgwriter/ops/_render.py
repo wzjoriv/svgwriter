@@ -237,8 +237,12 @@ def rasterize(
 
 def rasterize_prepared(document: Document, *, scale: float = 1.0, pixels: tuple[int, int] | int | None = None,
                        padding: float = 0.0, background: ColorLike | None = None, snapshot: bool = False) -> Any:
-    """:func:`rasterize` on a document already prepared for output (theme applied, layout settled)."""
-    width, height = document_size(document)
+    """:func:`rasterize` on a document already prepared for output (theme applied, layout settled).
+
+    The pixels cover the exact page size times *scale*, rounded up once, so a page in millimeters at a given
+    resolution gets the pixel count that resolution gives.
+    """
+    width, height = page_size(document)
     box = document.root.view_box
     padded = None
     if padding:

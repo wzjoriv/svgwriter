@@ -1,5 +1,5 @@
 """
-Clipboard formats by MIME type: what each is called on every system, how to write it and what it can become.
+Clipboard entries: where a format travels on each system, and which file format (or writer of its own) fills it.
 """
 
 from __future__ import annotations
@@ -11,19 +11,33 @@ from typing import TYPE_CHECKING, Any, Final
 
 from ..._internal._pictured import Pictured
 from ..._internal._registry import Registry
-from ._constants import PLATFORMS
+from ._constants import MOVED_KEYWORDS, PLATFORMS, TEXT_SUFFIXES
 
 if TYPE_CHECKING:
+    from ...formats import Format
     from ...types import ClipboardPlatform
 
 __all__ = ["CLIPBOARD_FORMATS", "ClipboardFormat", "ClipboardFormats"]
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, init=False)
 class ClipboardFormat(Pictured):
-    """One clipboard format: its MIME type, its name on each system, its writer and what it converts to.
+    """One clipboard entry: a MIME type, its names on each system, and what fills it.
+
+    An entry is transport: copying fills it and pasting reads it through one of three sources.
+
+    - A file format's own bytes (PNG, SVG, PDF, EMF): the entry names no source and the
+      :class:`~svgwriter.formats.Format` with its MIME type writes and reads it (``doc.export``,
+      ``Document.from_string``).
+    - A file format in another envelope (Excalidraw's clipboard JSON around the ``.excalidraw`` scene,
+      draw.io's URL-encoded cells): *format* names the Format by MIME type, *options* go to its writer, and
+      *wrap* / *unwrap* turn its bytes into the envelope and back.
+    - Content with no file format (HTML for mail, plain text, Office drawing data): *write* (and *read*) of
+      its own.
 
     Registered in ``svg.registry.clipboard_format`` and listed (read only) in ``svg.clipboard.known``.
+    A Format with a MIME type travels under that type even with no entry; an entry adds the names other
+    systems give it.
 
     Parameters
     ----------
@@ -37,58 +51,112 @@ class ClipboardFormat(Pictured):
         is none: the format does not travel on macOS.
     linux : tuple of str, optional
         Its Wayland and X11 targets. Defaults to None, which is the MIME type itself.
+    format : str, optional
+        The MIME type of the Format whose data it holds. Defaults to None, which is *mime*.
+    options : mapping, optional
+        Write options for that Format (``{"container": "clipboard"}``). Defaults to none.
+    wrap : callable, optional
+        ``wrap(data) -> bytes``: the Format's bytes in the clipboard envelope. Defaults to None, which keeps them.
+    unwrap : callable, optional
+        ``unwrap(data) -> bytes``: the envelope back to bytes the Format reads. Defaults to None, which keeps them.
     write : callable, optional
-        ``write(source) -> bytes | None``: the bytes for a :class:`~svgwriter.Document` or a ``str``, or None
-        when the source does not fit this format. Defaults to None, for formats that are only read.
-    converts : mapping, optional
-        Target type to ``function(data) -> object``: what the raw bytes can become (``{svg.Document:
-        read_svg, str: decode}``). Defaults to an empty mapping.
+        For content with no file format: ``write(source) -> bytes | None``, the bytes for a
+        :class:`~svgwriter.Document` or a ``str``, or None when the source does not fit. Defaults to None.
+    read : callable, optional
+        For content with no file format: ``read(data) -> object``, what the bytes become. Defaults to None;
+        text then still becomes a ``str``, and a drawing a Format recognizes in it a Document.
     rank : int, optional
         Order for :func:`~svgwriter.tools.clipboard.copy` and :meth:`Clip.to
-        <svgwriter.tools.clipboard.Clip.to>`, highest first. Defaults to 0.
+        <svgwriter.tools.clipboard.Clip.to>`, highest first; a system name several entries share is listed
+        under the highest. Defaults to 0.
     platforms : tuple of str, optional
-        The systems :func:`~svgwriter.tools.clipboard.copy` offers it on (``"windows"``, ``"macos"``,
-        ``"linux"``, ``"browser"``, where its name is its MIME type); it is read wherever its names appear.
+        The systems :func:`~svgwriter.tools.clipboard.copy` writes it on by default (``"windows"``,
+        ``"macos"``, ``"linux"``, ``"browser"``, where its name is its MIME type); ``()`` writes it only when
+        named in ``formats=``. Named, it is written wherever it has names, and it is read wherever they appear.
         Defaults to None, which is every system it has names for.
-    opt_in : bool, optional
-        Whether :func:`~svgwriter.tools.clipboard.copy` writes it only when named in ``formats=``. A format
-        that travels under another format's system names (the Excalidraw and draw.io data ride on the
-        plain-text slot) is opt-in: copied by default it would push the other out. On paste, a shared name
-        is listed under the format that is not opt-in, whose converters recognize the content. Defaults to
-        False.
+
+    Raises
+    ------
+    TypeError
+        If given ``converts=`` or ``opt_in=``, which moved (the message says where).
+    ValueError
+        If *mime* is not ``type/subtype``, a platform is unknown, or *write* / *read* come with a *format*,
+        *options*, *wrap* or *unwrap*.
 
     Examples
     --------
     >>> import svgwriter as svg
     >>> png = svg.clipboard.known.get("image/png")
-    >>> png.names("windows"), png.names("macos")
-    (('PNG', 'CF_DIBV5'), ('public.png',))
-    >>> svg.Image in png.converts
-    True
+    >>> png.names("windows"), png.names("macos"), png.target.name
+    (('PNG', 'CF_DIBV5'), ('public.png',), 'png')
+    >>> svg.clipboard.known.get("application/vnd.excalidraw.clipboard+json").target.name
+    'excalidraw'
     """
 
     mime: str
-    windows: tuple[str, ...] | None = None
-    macos: tuple[str, ...] | None = None
-    linux: tuple[str, ...] | None = None
-    write: Callable[[Any], bytes | None] | None = None
-    converts: Mapping[type, Callable[[bytes], Any]] = field(default_factory=dict)
-    rank: int = 0
-    platforms: tuple[ClipboardPlatform, ...] | None = None
-    opt_in: bool = False
+    windows: tuple[str, ...] | None
+    macos: tuple[str, ...] | None
+    linux: tuple[str, ...] | None
+    format: str | None
+    options: Mapping[str, Any] = field(hash=False)
+    wrap: Callable[[bytes], bytes] | None
+    unwrap: Callable[[bytes], bytes] | None
+    write: Callable[[Any], bytes | None] | None
+    read: Callable[[bytes], Any] | None
+    rank: int
+    platforms: tuple[ClipboardPlatform, ...] | None
 
-    def __post_init__(self) -> None:
-        if "/" not in self.mime:
-            raise ValueError(f"a clipboard format is named by its MIME type (type/subtype), not {self.mime!r}")
-        object.__setattr__(self, "converts", MappingProxyType(dict(self.converts)))
-        for system in self.platforms or ():
+    def __init__(self, mime: str, *, windows: tuple[str, ...] | None = None, macos: tuple[str, ...] | None = None,
+                 linux: tuple[str, ...] | None = None, format: str | None = None,
+                 options: Mapping[str, Any] | None = None, wrap: Callable[[bytes], bytes] | None = None,
+                 unwrap: Callable[[bytes], bytes] | None = None, write: Callable[[Any], bytes | None] | None = None,
+                 read: Callable[[bytes], Any] | None = None, rank: int = 0,
+                 platforms: tuple[ClipboardPlatform, ...] | None = None, **moved: Any) -> None:
+        for keyword in moved:
+            if keyword in MOVED_KEYWORDS:
+                raise TypeError(f"ClipboardFormat({keyword}=) is gone: {MOVED_KEYWORDS[keyword]}")
+            raise TypeError(f"ClipboardFormat() got an unexpected keyword argument {keyword!r}")
+        if "/" not in mime:
+            raise ValueError(f"a clipboard format is named by its MIME type (type/subtype), not {mime!r}")
+        for system in platforms or ():
             if system not in PLATFORMS:
                 raise ValueError(f"unknown platform {system!r}; it is one of {', '.join(PLATFORMS)}")
+        if (write or read) and (format or options or wrap or unwrap):
+            raise ValueError(f"{mime}: an entry holds a Format's data (format=, options=, wrap=, unwrap=) "
+                             f"or writes its own (write=, read=), not both")
+        values = {"mime": mime.lower(), "windows": windows, "macos": macos, "linux": linux,
+                  "format": format.lower() if format else None, "options": MappingProxyType(dict(options or {})),
+                  "wrap": wrap, "unwrap": unwrap, "write": write, "read": read, "rank": rank, "platforms": platforms}
+        for key, value in values.items():
+            object.__setattr__(self, key, value)
 
     @property
     def name(self) -> str:
         """The name it is registered under: its MIME type."""
         return self.mime
+
+    @property
+    def target(self) -> Format | None:
+        """The :class:`~svgwriter.formats.Format` whose data it holds, or None for content with its own writer.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.clipboard.known.get("image/svg+xml").target.name, svg.clipboard.known.get("text/html").target
+        ('svg', None)
+        """
+        if self.write is not None or self.read is not None:
+            return None
+        from ...formats import find
+
+        return find(mime=self.format or self.mime)
+
+    @property
+    def textual(self) -> bool:
+        """Whether its bytes are text (``text/*``, ``+xml``, ``+json`` or a text Format), so it becomes a ``str``."""
+        target = self.target
+        return (self.mime.startswith("text/") or self.mime.endswith(TEXT_SUFFIXES)
+                or (target is not None and not target.binary))
 
     def names(self, platform: ClipboardPlatform | str) -> tuple[str, ...]:
         """Its clipboard names on *platform* (``"windows"``, ``"macos"``, ``"linux"`` or ``"browser"``).
@@ -114,8 +182,22 @@ class ClipboardFormat(Pictured):
             return () if platform == "macos" else (self.mime,)
         return tuple(given)
 
+    def writable(self, platform: ClipboardPlatform | str) -> bool:
+        """Whether copying can write it on *platform* when named: something fills it and it has names there.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> emf = svg.clipboard.known.get("image/emf")
+        >>> emf.writable("windows"), emf.offered_on("windows")
+        (True, False)
+        """
+        target = self.target
+        fills = self.write is not None or (target is not None and target.writable)
+        return fills and bool(self.names(platform))
+
     def offered_on(self, platform: ClipboardPlatform | str) -> bool:
-        """Whether copying writes it on *platform*: it has a writer, names there, and the platform is allowed.
+        """Whether copying writes it on *platform* by default: it is writable there and the platform is allowed.
 
         Examples
         --------
@@ -125,18 +207,29 @@ class ClipboardFormat(Pictured):
         (True, False)
         """
         allowed = self.platforms is None or platform in self.platforms
-        return allowed and self.write is not None and bool(self.names(platform))
+        return allowed and self.writable(platform)
 
     def becomes(self) -> list[str]:
-        """The names of the types it converts to (``["Document", "str"]``).
+        """The names of the types pasting it gives (``["Document", "str"]``).
 
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.clipboard.known.get("image/svg+xml").becomes()
-        ['Document', 'str']
+        >>> svg.clipboard.known.get("image/svg+xml").becomes(), svg.clipboard.known.get("image/png").becomes()
+        (['Document', 'str'], ['Image', 'Document'])
         """
-        return [target.__name__ for target in self.converts]
+        target = self.target
+        kinds = []
+        if target is not None and target.readable:
+            kinds += ["Image", "Document"] if target.raster else ["Document"]
+        elif self.read is not None:
+            returned = getattr(self.read, "__annotations__", {}).get("return")
+            kinds.append(getattr(returned, "__name__", str(returned or "object")))
+        elif self.textual:
+            kinds.append("Document")
+        if self.textual and "str" not in kinds:
+            kinds.append("str")
+        return kinds
 
     def __svgwriter__(self) -> Any:
         """A card: the MIME type, its names per system and what it becomes."""
@@ -146,66 +239,52 @@ class ClipboardFormat(Pictured):
 
 
 class ClipboardFormats(Registry[ClipboardFormat]):
-    """Clipboard formats by MIME type; register one with a call, ``svg.registry.clipboard_format(mime, ...)``.
+    """Clipboard entries by MIME type; register one with a call, ``svg.registry.clipboard_format(mime, ...)``.
 
-    Built in, richest first: ``image/svg+xml``; ``image/x-inkscape-svg`` (Inkscape's own name for SVG, opt-in);
-    Office drawing data (``application/x-office-drawing``, the
-    Windows ``Art::GVML ClipFormat`` that pastes editable shapes into PowerPoint and Word); ``application/pdf``
-    (macOS); ``image/png`` (also ``CF_DIBV5`` on Windows); ``image/jpeg``, ``image/tiff``, ``image/gif`` and
-    ``image/bmp`` (read only); ``image/emf`` (a Windows metafile, opt-in); Excalidraw elements (``application/vnd.excalidraw.clipboard+json``) and draw.io
-    cells (``application/vnd.jgraph.mxfile``), both opt-in on the plain-text slot; ``text/html``;
-    ``text/plain``. Packages add formats through the
-    ``svgwriter.clipboard_format`` entry-point group, whose object is a :class:`ClipboardFormat`.
+    Built in, richest first: ``image/svg+xml``; ``image/x-inkscape-svg`` (Inkscape's own name for SVG, when
+    named); Office drawing data (``application/x-office-drawing``, the Windows ``Art::GVML ClipFormat`` that
+    pastes editable shapes into PowerPoint and Word); ``application/pdf`` (macOS); ``image/emf`` (a Windows
+    metafile, when named); ``image/png`` (also ``CF_DIBV5`` on Windows); ``image/jpeg``, ``image/tiff``,
+    ``image/gif`` and ``image/webp`` (when named); ``text/html``; ``text/plain``; Excalidraw elements
+    (``application/vnd.excalidraw.clipboard+json``) and draw.io cells (``application/vnd.jgraph.mxfile``), both
+    in the plain-text slot when named. Any other Format with a MIME type travels under that type. Packages add
+    entries through the ``svgwriter.clipboard_format`` entry-point group, whose object is a
+    :class:`ClipboardFormat`.
 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> fmt = svg.registry.clipboard_format("application/x-note", write=lambda s: str(s).encode(),
-    ...                                     converts={str: bytes.decode})
+    >>> fmt = svg.registry.clipboard_format("application/x-note", write=lambda s: str(s).encode(), read=bytes.decode)
     >>> fmt.names("windows"), "application/x-note" in svg.clipboard.known
     (('application/x-note',), True)
     >>> _ = svg.registry.clipboard_format.unregister("application/x-note")
     """
 
-    def __call__(self, mime: str, *, windows: tuple[str, ...] | None = None,  # type: ignore[override]
-                 macos: tuple[str, ...] | None = None, linux: tuple[str, ...] | None = None,
-                 write: Callable[[Any], bytes | None] | None = None,
-                 converts: Mapping[type, Callable[[bytes], Any]] | None = None, rank: int = 0,
-                 platforms: tuple[ClipboardPlatform, ...] | None = None, opt_in: bool = False,
-                 replace: bool = False) -> ClipboardFormat:
-        """Register the clipboard format *mime* and return it.
+    def __call__(self, mime: str, *, replace: bool = False,  # type: ignore[override]
+                 **fields: Any) -> ClipboardFormat:
+        """Register the clipboard entry *mime* and return it.
 
         Parameters
         ----------
         mime : str
             Its MIME type.
-        windows, macos, linux : tuple of str, optional
-            Its names on each system (see :class:`ClipboardFormat`). Default to None.
-        write : callable, optional
-            ``write(source) -> bytes | None`` for a Document or a ``str``. Defaults to None (read only).
-        converts : mapping, optional
-            Target type to ``function(data) -> object``. Defaults to None, which is none.
-        rank : int, optional
-            Order for copying and converting, highest first. Defaults to 0.
-        platforms : tuple of str, optional
-            The systems it is offered on. Defaults to None, which is every system it has names for.
-        opt_in : bool, optional
-            Write it only when ``copy`` names it in ``formats=``. Defaults to False.
         replace : bool, optional
-            Replace a format registered under the MIME type, a built-in one included. Defaults to False.
+            Replace an entry registered under the MIME type, a built-in one included. Defaults to False.
+        **fields
+            The rest of :class:`ClipboardFormat`: ``windows=``, ``macos=``, ``linux=``, ``format=``,
+            ``options=``, ``wrap=``, ``unwrap=``, ``write=``, ``read=``, ``rank=``, ``platforms=``.
 
         Returns
         -------
         ClipboardFormat
-            The registered format.
+            The registered entry.
 
         Raises
         ------
         ValueError
-            If the MIME type is taken and *replace* is False, or a platform is unknown.
+            If the MIME type is taken and *replace* is False, or a field is invalid.
         """
-        entry = ClipboardFormat(mime, windows, macos, linux, write, converts or {}, rank, platforms, opt_in)
-        return self.register(entry, replace=replace)
+        return self.register(ClipboardFormat(mime, **fields), replace=replace)
 
     def _prepare(self, name: str, item: ClipboardFormat) -> ClipboardFormat:
         if not isinstance(item, ClipboardFormat):
@@ -213,14 +292,55 @@ class ClipboardFormats(Registry[ClipboardFormat]):
         return item
 
     def ranked(self) -> list[ClipboardFormat]:
-        """Every format, highest rank first (ties keep registration order)."""
+        """Every entry, highest rank first (ties keep registration order)."""
         return sorted((self.get(name) for name in self.list()), key=lambda entry: -entry.rank)
 
+    def entry(self, mime: str) -> ClipboardFormat:
+        """The entry for *mime*: the registered one, or one made for a Format with that MIME type.
+
+        Parameters
+        ----------
+        mime : str
+            A MIME type.
+
+        Returns
+        -------
+        ClipboardFormat
+            The entry; one made for a Format is written only when named.
+
+        Raises
+        ------
+        UnknownNameError
+            If neither an entry nor a Format has the MIME type.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.registry.clipboard_format.entry("application/geo+json").target.name
+        'geojson'
+        """
+        found = self.find(mime.lower())
+        if found is not None:
+            return found
+        from ...formats import find
+
+        found = find(mime=mime)
+        if found is None:
+            return self.get(mime)
+        return _made(found.mime or mime.lower())
+
     def __svgwriter__(self) -> Any:
-        """A table of the formats: MIME type, rank, what each becomes and where it is offered."""
+        """A table of the entries: MIME type, rank, what each becomes and where it is offered."""
         from ._previews import formats_picture
 
         return formats_picture(self.ranked())
+
+
+def _made(mime: str) -> ClipboardFormat:
+    return _MADE.setdefault(mime, ClipboardFormat(mime, platforms=()))
+
+
+_MADE: dict[str, ClipboardFormat] = {}
 
 
 def _builtins() -> None:

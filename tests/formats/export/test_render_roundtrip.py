@@ -5,11 +5,10 @@ import pytest
 
 import svgwriter as svg
 
-IMPORTER = {"svgz": "svg", "png": "image", "jpeg": "image", "webp": "image", "bmp": "image", "gif": "image",
-            "ppm": "pnm"}
+IMPORTER = {"svgz": "svg"}
 EXACT = {"svg": 0.001, "svgz": 0.001, "pdf": 0.01, "tikz": 0.01, "eps": 0.02, "excalidraw": 0.02, "pptx": 0.02}
 SCALED = {"pptx"}
-RASTER = {"png": 0.02, "jpeg": 0.03, "webp": 0.02, "bmp": 0.02, "gif": 0.03, "ppm": 0.02}
+RASTER = {"png": 0.02, "jpeg": 0.03, "webp": 0.02, "bmp": 0.02, "gif": 0.03, "pnm": 0.02, "tiff": 0.02}
 SIZE = (100, 60)
 
 

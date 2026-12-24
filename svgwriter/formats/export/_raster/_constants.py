@@ -8,6 +8,9 @@ import struct
 from typing import Final
 
 __all__ = [
+    "ANIMATION_MIN_DELAY",
+    "ANIMATION_SHORT_DELAY",
+    "KEY_TIME_DIGITS",
     "MIN_DPI",
     "QUALITY_RANGE",
     "RASTER_LIMITS",
@@ -20,6 +23,11 @@ __all__ = [
     "ICNS_SIZES",
     "ICNS_TYPES",
     "ICC_FORMATS",
+    "ANIMATED_FORMATS",
+    "ANIMATION_OPTIONS",
+    "NO_ANIMATION",
+    "NO_ICC",
+    "RENAMED_RASTER_FORMATS",
     "ICO_ENTRY",
     "ICO_HEADER",
     "ICO_MAX",
@@ -33,7 +41,25 @@ __all__ = [
     "WEBP_NO_BLEND",
 ]
 
+ANIMATION_MIN_DELAY: Final = 0.02
+ANIMATION_SHORT_DELAY: Final = 0.1
+"""Seconds a frame of a read animation shows when its file gives under ``ANIMATION_MIN_DELAY``, as browsers do."""
+KEY_TIME_DIGITS: Final = 6
+"""Decimals of the key times and duration of a read animation."""
+RENAMED_RASTER_FORMATS: Final = {
+    "image": "format='png' (each raster format reads its own files: png, jpeg, webp, gif, bmp)",
+    "icon": "format='ico' (or 'icns'; each reads its own files)",
+    "ppm": "format='pnm' (the Netpbm format; '.ppm' still selects it)",
+}
+"""The raster format names of earlier versions and what reads their files now."""
 ICC_FORMATS: Final = ("png", "jpeg")
+ANIMATED_FORMATS: Final = ("png", "webp")
+"""Raster formats whose ``animate=True`` writes the SMIL animation (GIF has its own writer)."""
+ANIMATION_OPTIONS: Final = ("animate", "fps", "duration", "loop", "processes")
+NO_ICC: Final = "cannot embed an ICC profile; use one of png, jpeg or tiff"
+"""Why a raster format without a profile slot refuses ``icc=``."""
+NO_ANIMATION: Final = "holds one still image; animate with gif, png (animate=True) or webp (animate=True)"
+"""Why a still raster format refuses the animation options."""
 """Raster formats whose ``icc=`` option converts the pixels and embeds the profile."""
 DEFAULT_GIF_FPS: Final = 12.0
 RIFF_HEADER: Final = 12

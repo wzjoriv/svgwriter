@@ -8,7 +8,7 @@ from typing import Final
 
 __all__ = [
     "AC_SRC_ALPHA", "BS_NULL", "BS_SOLID", "DEVICE_MM", "DEVICE_PX", "DIB_RGB_COLORS", "EMF_SIGNATURE", "EMF_VERSION",
-    "EMR", "FW_BOLD", "FW_NORMAL", "MM_ANISOTROPIC", "PS_CAPS", "PS_GEOMETRIC", "PS_JOINS", "PS_NULL", "PS_USERSTYLE",
+    "EMR", "EMF_HEADER", "EMF_SIGNATURE_BYTES", "FW_BOLD", "FW_NORMAL", "MM_ANISOTROPIC", "PS_CAPS", "PS_GEOMETRIC", "PS_JOINS", "PS_NULL", "PS_USERSTYLE",
     "SUBUNITS", "TA_BASELINE", "TRANSPARENT_MODE", "FILL_MODES", "HUNDREDTHS_MM_PER_PX", "DEFAULT_FONT",
 ]
 
@@ -22,6 +22,10 @@ EMR: Final = {
 }
 """EMF record types by name ([MS-EMF] 2.1.1)."""
 EMF_SIGNATURE: Final = 0x464D4520
+EMF_HEADER: Final = b"\x01\x00\x00\x00"
+"""The first four bytes of a metafile: the ``EMR_HEADER`` record type."""
+EMF_SIGNATURE_BYTES: Final = b" EMF"
+"""The header's signature as it sits in the file, at byte 40."""
 EMF_VERSION: Final = 0x10000
 SUBUNITS: Final = 16
 """Logical units per page unit: coordinates are integers, so a sixteenth of a pixel keeps curves smooth."""

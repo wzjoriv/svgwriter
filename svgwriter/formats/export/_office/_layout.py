@@ -255,10 +255,28 @@ def _plain_block(block: Any) -> tuple[tuple[Any, ...], Any]:
                                   italic=str(text.computed("font-style", "")) in ("italic", "oblique"), fill=fill,
                                   align={"center": "ctr", "end": "r"}.get(block.text_align, "l"),
                                   kerning=str(text.computed("font-kerning", "auto")).strip() != KERNING_OFF)
+    outline = _outline(text)
+    if outline is not None:
+        paragraphs = tuple(replace(paragraph, runs=tuple(replace(run, outline=outline[0], outline_width=outline[1])
+                                                         for run in paragraph.runs)) for paragraph in paragraphs)
     spacing = block.line_height / LINE_HEIGHT
     if spacing != 1.0:
         paragraphs = tuple(replace(paragraph, line_spacing=spacing) for paragraph in paragraphs)
     return paragraphs, BoxSettings((pad.left, pad.top, pad.right, pad.bottom))
+
+
+def _outline(text: Element) -> tuple[Any, float] | None:
+    """The stroke color and width of a block's text, or None when it is not outlined."""
+    from ....model.color.color import Color
+
+    width = float(str(text.computed("stroke-width", 1.0) or 0.0))
+    paint = str(text.computed("stroke", "none")).strip()
+    if paint in ("none", "") or width <= 0:
+        return None
+    try:
+        return Color.from_string(paint), width
+    except (ValueError, TypeError):
+        return None
 
 
 def _source(element: Element) -> object:

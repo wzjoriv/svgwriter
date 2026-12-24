@@ -31,6 +31,12 @@ __all__ = [
     "HPGL_RE",
     "HTML_RE",
     "ICNS_MAGIC",
+    "MP4_BOX",
+    "QUICKTIME_BRAND",
+    "STILL_BRANDS",
+    "DOCUMENT_MODULE",
+    "VIDEO_IMPORTS",
+    "WEBM_MAGIC",
     "ICO_HEADER_SIZE",
     "ICO_MAGIC",
     "JPEG_MAGIC",
@@ -107,6 +113,15 @@ BMP_HEADER_SIZES: Final = frozenset({12, 40, 52, 56, 64, 108, 124})
 TIFF_MAGICS: Final = (b"II*\x00", b"MM\x00*")
 ICO_MAGIC: Final = b"\x00\x00\x01\x00"
 ICNS_MAGIC: Final = b"icns"
+MP4_BOX: Final = b"ftyp"
+QUICKTIME_BRAND: Final = b"qt  "
+STILL_BRANDS: Final = frozenset({b"heic", b"heix", b"heim", b"heis", b"mif1", b"msf1", b"avif", b"avis"})
+"""``ftyp`` brands of still images (HEIF, AVIF) that share the MP4 container but are not video."""
+WEBM_MAGIC: Final = b"\x1a\x45\xdf\xa3"
+DOCUMENT_MODULE: Final = "svgwriter.document"
+"""The module of ``Document``, which format checks look up rather than import (it sits a layer above)."""
+VIDEO_IMPORTS: Final = "video-imports"
+"""The folder in svgwriter's cache that holds video read from bytes."""
 PDF_MAGIC: Final = b"%PDF-"
 PDF_WINDOW: Final = 1024
 POSTSCRIPT_MAGIC: Final = b"%!PS"

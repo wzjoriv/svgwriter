@@ -24,11 +24,11 @@ REPORTED = {
 }
 # Mean pixel difference allowed between a read-back drawing and the original, by format (0 to 1).
 TOLERANCE = {"svg": 0.001, "svgz": 0.001, "html": 0.001, "pdf": 0.01, "eps": 0.01, "pptx": 0.01, "docx": 0.01,
-             "excalidraw": 0.03, "drawio": 0.03, "png": 0.001, "bmp": 0.001, "ppm": 0.001, "tiff": 0.001, "webp": 0.01,
+             "excalidraw": 0.03, "drawio": 0.03, "png": 0.001, "bmp": 0.001, "pnm": 0.001, "tiff": 0.001, "webp": 0.01,
              "jpeg": 0.02, "gif": 0.02}
 # Features a format draws differently by design, with the tolerance they get instead.
 LOOSER = {("pdf", "patterns"): 0.05, ("pdf", "text"): 0.025, ("eps", "text"): 0.025,
-          **{(fmt, "millimetres"): 0.01 for fmt in ("png", "bmp", "tiff", "ppm")}, ("gif", "patterns"): 0.06, ("excalidraw", "gradients"): 0.2, ("eps", "styles"): 0.08,
+          **{(fmt, "millimetres"): 0.01 for fmt in ("png", "bmp", "tiff", "pnm")}, ("gif", "patterns"): 0.06, ("excalidraw", "gradients"): 0.2, ("eps", "styles"): 0.08,
           ("gif", "styles"): 0.06, ("gif", "animation"): 0.2,
           ("excalidraw", "text"): 0.05}
 # Text in tiny icons depends on which fonts the machine has, so it gets a looser score.
@@ -37,7 +37,7 @@ ICON_SCORE = {"text": 8}
 FITTED_WIDTH = ("docx",)
 # Formats that keep each structure as elements of the drawing they read back.
 KEEPS = {
-    "a": ("svg", "svgz", "html", "pdf", "pptx", "excalidraw", "drawio"),
+    "a": ("svg", "svgz", "html", "pdf", "pptx", "docx", "excalidraw", "drawio"),
     "animate": ("svg", "svgz", "html", "pptx"),
     "linearGradient": ("svg", "svgz", "html", "pdf", "eps", "pptx", "docx"),
     "image": rt.VECTOR,
@@ -177,7 +177,7 @@ def test_features_the_format_keeps_export_without_a_report(fmt: str, feature: st
 
 
 @pytest.mark.parametrize("feature", list(rt.FEATURES))
-@pytest.mark.parametrize("fmt", rt.VECTOR + rt.PLOTTER + ("png", "tiff", "ppm", "bmp"))
+@pytest.mark.parametrize("fmt", rt.VECTOR + rt.PLOTTER + ("png", "tiff", "pnm", "bmp"))
 def test_reading_and_writing_again_is_stable(fmt: str, feature: str) -> None:
     _need(fmt)
     first = _single(rt.trip(feature, fmt).back)
@@ -198,7 +198,7 @@ def test_every_page_comes_back_in_order(fmt: str) -> None:
     like = None if fmt == "pptx" else pages[0]
     for page, read in zip(pages, back, strict=True):
         assert rt.difference(rt.render(page), rt.render(read, like)) <= LOOSER.get((fmt, "text"), TOLERANCE[fmt])
-    assert all(word in rt.texts(back[1]) for word in rt.TEXTS["text"])
+    assert fmt in rt.RASTER or all(word in rt.texts(back[1]) for word in rt.TEXTS["text"])
     second = rt.read(data, fmt, **{svg.formats.reader(fmt).page_option: 2})
     assert rt.difference(rt.render(second, like), rt.render(back[2], like)) == 0
 
