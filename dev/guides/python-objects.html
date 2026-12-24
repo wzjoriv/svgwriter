@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -513,6 +513,10 @@ and geopandas geometries are drawn as shapes (see <a class="reference internal" 
 <span class="n">pixels</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">pixels</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>               <span class="c1"># a red strip</span>
 <span class="n">strip</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="n">pixels</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">strip</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">strip</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>        <span class="c1"># 40.0 20.0</span>
+<span class="n">strip</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>40.0 20.0
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -598,6 +602,7 @@ proportions on screen and centers it in the extent; <code class="docutils litera
 <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
 <span class="n">artists</span> <span class="o">=</span> <span class="n">badge</span><span class="o">.</span><span class="n">draw_on</span><span class="p">(</span><span class="n">ax</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="p">(</span><span class="mf">1.5</span><span class="p">,</span> <span class="mf">2.5</span><span class="p">,</span> <span class="mf">8.5</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
 <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"plot.pdf"</span><span class="p">)</span>                           <span class="c1"># the badge stays vector</span>
+<span class="n">badge</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -640,6 +645,7 @@ can describe its own picture this way:</p>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">150</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Network</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">]))</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -651,6 +657,7 @@ can describe its own picture this way:</p>
         <span class="k">return</span> <span class="s1">'&lt;svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"&gt;&lt;circle cx="10" cy="10" r="9" fill="tomato"/&gt;&lt;/svg&gt;'</span>
 
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Badge</span><span class="p">())</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -684,6 +691,11 @@ applied and curves flattened to within <code class="docutils literal notranslate
 <span class="n">doc</span><span class="o">.</span><span class="n">fit_to_content</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">to_object</span><span class="p">(</span><span class="s2">"shapely"</span><span class="p">)</span><span class="o">.</span><span class="n">geom_type</span><span class="p">)</span>                <span class="c1"># GeometryCollection</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tag</span><span class="p">)</span>           <span class="c1"># path</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>GeometryCollection
+path
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -774,7 +786,7 @@ writes each top-level element as a Feature.</p>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

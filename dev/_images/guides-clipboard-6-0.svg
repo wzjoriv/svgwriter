@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="459.25" height="120.5146" viewBox="-8.25 -4.1562 459.25 120.5146" version="1.1" font-family="sans-serif">
+  <g>
+    <text x="0" y="16" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16">clipboard (5 formats)</text>
+    <rect x="0" y="26" width="96" height="57.6" fill="none" stroke="#bbbbbb" stroke-width="0.5"/>
+    <svg x="0" y="26" width="96" height="57.6" viewBox="0 0 200 120" version="1.1">
+      <rect x="10" y="10" width="80" height="50" rx="6" fill="tomato"/>
+      <circle cx="150" cy="60" r="30" fill="teal"/>
+      <text x="20" y="100">Hello</text>
+    </svg>
+    <g transform="translate(116 0)">
+      <text x="0" y="31" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" font-weight="bold">format</text>
+      <text x="164" y="31" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" font-weight="bold">system name</text>
+      <text x="284" y="31" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10" font-weight="bold">size</text>
+      <line x1="0" y1="35" x2="327" y2="35" stroke="#bbbbbb" stroke-width="0.5"/>
+      <text x="0" y="46" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10">image/svg+xml</text>
+      <text x="164" y="46" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10"></text>
+      <text x="284" y="46" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10">341 B</text>
+      <text x="0" y="61" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10">application/x-office-drawing</text>
+      <text x="164" y="61" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10">Art::GVML ClipFormat</text>
+      <text x="284" y="61" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10">4.3 KB</text>
+      <text x="0" y="76" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10">image/png</text>
+      <text x="164" y="76" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10">PNG</text>
+      <text x="284" y="76" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10">2.1 KB</text>
+      <text x="0" y="91" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10">text/html</text>
+      <text x="164" y="91" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10">HTML Format</text>
+      <text x="284" y="91" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10">2.9 KB</text>
+      <text x="0" y="106" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10">text/plain</text>
+      <text x="164" y="106" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10">CF_UNICODETEXT</text>
+      <text x="284" y="106" fill="#1e1e1e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="10">341 B</text>
+    </g>
+  </g>
+</svg>

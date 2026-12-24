@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -525,6 +525,10 @@ root, so the file reads the same in Inkscape after svgwriter has edited it.</p>
 <span class="n">shapes</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="s2">"Shapes"</span><span class="p">]</span>          <span class="c1"># an svg.Layer: name, visible and locked</span>
 <span class="n">shapes</span><span class="o">.</span><span class="n">locked</span> <span class="o">=</span> <span class="kc">True</span>                   <span class="c1"># sodipodi:insensitive, as Inkscape's lock</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"drawing.svg"</span><span class="p">)</span>                <span class="c1"># still an Inkscape drawing</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['Shapes'] Guide(x=20.0, y=0.0, angle=90.0, label='margin', color=None, locked=False)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -541,6 +545,10 @@ in code. A label shared by several elements raises <code class="docutils literal
 <span class="n">sun</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
 <span class="n">sun</span><span class="o">.</span><span class="n">label</span> <span class="o">=</span> <span class="s2">"Sun"</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="p">[</span><span class="s2">"Sun"</span><span class="p">]</span> <span class="ow">is</span> <span class="n">sun</span><span class="p">,</span> <span class="s2">"Sun"</span> <span class="ow">in</span> <span class="n">doc</span><span class="p">)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>True True
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -563,6 +571,10 @@ up; svgwriter converts both ways.</p>
     <span class="n">arm</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>     <span class="c1"># pivot on the left edge</span>
 <span class="nb">print</span><span class="p">(</span><span class="s1">'inkscape:transform-center-x="-40"'</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">())</span>   <span class="c1"># True</span>
 <span class="n">arm</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>                                          <span class="c1"># turns around the same point</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>True
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -582,6 +594,7 @@ file reads them as <code class="docutils literal notranslate"><span class="pre">
 <span class="n">star</span> <span class="o">=</span> <span class="n">doc</span><span class="p">[</span><span class="s2">"Logo"</span><span class="p">]</span>                      <span class="c1"># a svg.paths.Star</span>
 <span class="n">star</span><span class="o">.</span><span class="n">tips</span> <span class="o">=</span> <span class="mi">6</span>                          <span class="c1"># redrawn, still an Inkscape star</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"drawing.svg"</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -605,6 +618,10 @@ given.</p>
 <span class="n">set_export_hints</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">ExportHints</span><span class="p">(</span><span class="n">dpi</span><span class="o">=</span><span class="mi">192</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"mm"</span><span class="p">))</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"preview.png"</span><span class="p">)</span>                  <span class="c1"># 200 x 100 pixels</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">export_hints</span><span class="p">(</span><span class="n">doc</span><span class="p">))</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>ExportHints(dpi=192.0, filename=None, units='mm')
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -633,6 +650,7 @@ an adapter of their own.</p>
 <span class="n">host</span><span class="o">.</span><span class="n">run_code</span><span class="p">(</span><span class="s1">'doc["box"].rotate(10)</span><span class="se">\n</span><span class="s1">doc.circle(70, 25, 10, fill="gold")'</span><span class="p">,</span> <span class="n">doc</span><span class="p">,</span> <span class="n">host</span><span class="o">.</span><span class="n">selected</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="p">[</span><span class="s2">"box"</span><span class="p">]))</span>
 <span class="n">host</span><span class="o">.</span><span class="n">apply_theme</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="s2">"paper"</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">"accent"</span><span class="p">,</span> <span class="n">selection</span><span class="o">=</span><span class="n">host</span><span class="o">.</span><span class="n">selected</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="p">[</span><span class="s2">"box"</span><span class="p">]),</span> <span class="n">color_scheme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">)</span>
 <span class="n">host</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="s2">"from-host.png"</span><span class="p">,</span> <span class="n">options</span><span class="o">=</span><span class="s2">"dpi=192"</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -765,7 +783,7 @@ each system.</p>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

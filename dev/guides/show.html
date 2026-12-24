@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -514,6 +514,20 @@ page fitted to it. <code class="docutils literal notranslate"><span class="pre">
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-show-0-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-show-0-1.svg" />
+<img alt="What the code above draws" src="../_images/guides-show-0-2.svg" />
+<img alt="What the code above draws" src="../_images/guides-show-0-3.svg" />
+<img alt="What the code above draws" src="../_images/guides-show-0-4.svg" />
+</figcaption>
+</figure>
+<p>A row that would grow wider than 960 user units wraps into a grid, each column as wide as its widest
+picture. <code class="docutils literal notranslate"><span class="pre">columns=</span></code> sets how many pictures go in each row:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"tomato"</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">,</span> <span class="s2">"teal"</span><span class="p">,</span> <span class="s2">"steelblue"</span><span class="p">,</span> <span class="s2">"orchid"</span><span class="p">,</span> <span class="s2">"slategray"</span><span class="p">]</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">)</span> <span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">colors</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-show-1-0.svg" />
 </figure>
 <p>Where the picture goes depends on where the code runs:</p>
 <ul class="simple">
@@ -594,7 +608,7 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-show-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-show-3-0.svg" />
 </figure>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">ease</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"linear"</span><span class="p">,</span> <span class="s2">"ease-in"</span><span class="p">,</span> <span class="s2">"ease-out"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)]):</span>
@@ -603,7 +617,7 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-show-3-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-show-4-0.svg" />
 </figure>
 <p>The pictures go through the same notebook markup as documents: ids are made unique per drawing, and
 viewers that strip styles (GitHub) still see the colors. Pictures are not drawn for objects whose text says
@@ -620,12 +634,11 @@ outline. The original is not changed.</p>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">drop_shadow</span><span class="p">())</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">140</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
 <span class="n">wire</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">wireframe</span><span class="p">(</span><span class="n">bounds</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>        <span class="c1"># the original is unchanged</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">wire</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-show-4-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-show-4-1.svg" />
-</figcaption>
+<img alt="What the code above draws" src="../_images/guides-show-5-0.svg" />
 </figure>
 </section>
 </section>
@@ -705,7 +718,7 @@ outline. The original is not changed.</p>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -604,6 +604,9 @@ for a fixed palette, where the color itself is the label; <code class="docutils 
 <span class="nb">print</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">initial</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">ring</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Recorder</span><span class="p">())</span><span class="o">.</span><span class="n">controls</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>{'size': 40.0, 'glow': False, 'ink': '#0ea5e9'}
+</pre></div>
+</div>
 <p>A control may still give <code class="docutils literal notranslate"><span class="pre">value=</span></code> (a parameter without a default needs one). If the parameter has a
 default as well, the two must agree; a mismatch raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming both when the function is
 decorated. Shorthands that are values themselves (<code class="docutils literal notranslate"><span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;#ff0000&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;Title&quot;</span></code>) count as a given value.</p>
@@ -654,6 +657,11 @@ becomes.</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Slider</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">".0%"</span><span class="p">)</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.25</span><span class="p">))</span>                    <span class="c1"># 25%</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>Slider(label=None, units=None, format=None, min=0, max=360, step=1, value=None, integer=True)
+Dropdown
+25%
+</pre></div>
+</div>
 <p>Values are checked: a slider refuses numbers outside its ends, an option control anything that is not an
 option, with a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming the problem.</p>
 </section>
@@ -692,6 +700,11 @@ script keeps serving them when it reaches its end, until Ctrl+C.</p>
 <span class="n">view</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badge.svg"</span><span class="p">)</span>                           <span class="c1"># the drawing for the current values</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>svgwriter: no display here, so explore shows no controls; run it in a notebook or on a desktop, or read .values and .code() from the returned view
+{'size': 70.0, 'color': '#f43f5e', 'shape': 'box', 'outline': False}
+badge(size=70.0, color='#f43f5e', shape='box', outline=False)
+</pre></div>
+</div>
 <p>The panel looks like the preview page: the drawing on the left, the controls in a column on the right
 (under the drawing when the cell is narrow), in the notebook’s light or dark theme.</p>
 <p>Controls are inferred from the function’s parameters: a keyword default with a shorthand gives its control
@@ -714,6 +727,9 @@ drawing, and <code class="docutils literal notranslate"><span class="pre">record
 <span class="nb">print</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="s2">"shape"</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">drawings</span><span class="p">))</span>  <span class="c1"># dot 2</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>dot 2
+</pre></div>
+</div>
 </section>
 <section id="exploring-an-element">
 <h2>Exploring an element<a class="headerlink" href="#exploring-an-element" title="Link to this heading">¶</a></h2>
@@ -725,6 +741,11 @@ and edits that element as the controls move, so a document holding it changes wi
 <span class="n">card</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
 <span class="n">view</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">180</span><span class="p">))</span>          <span class="c1"># width gets the given range; the rest are inferred</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">code</span><span class="p">())</span>  <span class="c1"># Rect(fill='#008080', opacity=0.9, x=20, y=20, width=160, height=80, rx=8)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>svgwriter: no display here, so explore shows no controls; run it in a notebook or on a desktop, or read .values and .code() from the returned view
+Rect(fill='#008080', opacity=0.9, x=20, y=20, width=160, height=80, rx=8)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -773,6 +794,7 @@ outputs in place. <code class="docutils literal notranslate"><span class="pre">s
 
 <span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">140</span><span class="p">)</span>
 <span class="n">build</span><span class="p">(</span><span class="n">page</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="mi">280</span><span class="p">,</span> <span class="n">corners</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span>                  <span class="c1"># still a plain function, so it draws on any document</span>
+<span class="n">page</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -797,10 +819,9 @@ and a control runs through its range or options; anything else is passed unchang
 <span class="c1"># grow.save("badge.mp4")  # through ffmpeg; .pptx works as well</span>
 </pre></div>
 </div>
-<figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-widgets-7-0.svg"><img alt="What the code above draws" src="../_images/guides-widgets-7-0.svg" style="width: 160px;" />
-</a>
-</figure>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>{'shape': 'box', 'outline': False, 'size': 45.0, 'color': '#f43f5e'}
+</pre></div>
+</div>
 <p>Each frame redraws the function and carries the result over onto the scene’s drawing: elements that
 keep their place keep their identity and only take new attributes, so the baked SVG interpolates them
 with a few keyframes instead of swapping whole copies. A function that returns an element gets a canvas
@@ -891,7 +912,7 @@ and names the output <code class="docutils literal notranslate"><span class="pre
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

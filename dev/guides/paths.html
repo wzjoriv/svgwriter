@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -505,6 +505,10 @@
      <span class="o">.</span><span class="n">arc_to</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">clockwise</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
      <span class="o">.</span><span class="n">close</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
+<span class="n">p</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>M10 90 L50 10 C60 0 80 0 90 10 A20 20 0 0 1 90 50 Z
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -534,6 +538,11 @@ square, for its preview and <code class="docutils literal notranslate"><span cla
 
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">()</span><span class="o">.</span><span class="n">diamond</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">d</span><span class="p">)</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">shape</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"diamond"</span><span class="p">)</span>
+<span class="n">badges</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>3
+M0 -5 L5 0 L0 5 L-5 0 Z
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -557,13 +566,15 @@ only, a function returns what it always has (a <code class="docutils literal not
 <span class="n">dots</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">11</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 <span class="n">grid</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">()</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">3</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="mi">12</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>   <span class="c1"># 3 x 3 squares</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">d</span><span class="o">.</span><span class="n">subpaths</span><span class="p">()))</span>                 <span class="c1"># 9</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">dots</span><span class="p">,</span> <span class="n">grid</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>path 5
+9
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-paths-2-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-2-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-2-2.svg" />
-</figcaption>
 </figure>
 <p>Shapes registered with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.shape</span></code> broadcast the same way: parameters annotated <code class="docutils literal notranslate"><span class="pre">float</span></code>, <code class="docutils literal notranslate"><span class="pre">int</span></code> or
 <code class="docutils literal notranslate"><span class="pre">svg.types.NumbersLike</span></code>, or not annotated, take arrays. Point arguments such as <code class="docutils literal notranslate"><span class="pre">callout(tail=...)</span></code> do not.</p>
@@ -579,14 +590,15 @@ still groups; <code class="docutils literal notranslate"><span class="pre">a</sp
 <span class="nb">print</span><span class="p">(</span><span class="n">icon</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">icon</span><span class="o">.</span><span class="n">d</span><span class="o">.</span><span class="n">subpaths</span><span class="p">()))</span>      <span class="c1"># path 3</span>
 <span class="n">moved</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>        <span class="c1"># still a moved circle</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">moved</span><span class="o">.</span><span class="n">tag</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">icon</span><span class="p">,</span> <span class="n">moved</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>path 3
+circle
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-paths-3-0.svg"><img alt="What the code above draws" src="../_images/guides-paths-3-0.svg" style="width: 160px;" />
-</a>
-<a class="reference internal image-reference" href="../_images/guides-paths-3-1.svg"><img alt="What the code above draws" src="../_images/guides-paths-3-1.svg" style="width: 160px;" />
-</a>
-</figcaption>
+<img alt="What the code above draws" src="../_images/guides-paths-3-0.svg" />
 </figure>
 </section>
 <section id="ready-made-shapes">
@@ -616,12 +628,14 @@ unchanged; in the short form pass optional parameters beyond the second number (
 <span class="n">star</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
 <span class="n">star</span><span class="o">.</span><span class="n">tips</span> <span class="o">=</span> <span class="mi">6</span>                            <span class="c1"># redrawn with six tips</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">star</span><span class="o">.</span><span class="n">points</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">star</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>[Point(x=-2.0510342851533114e-09, y=-10.0), Point(x=2.500000000851293, y=-4.330127018430699), Point(x=8.660254036818868, y=-5.000000001776249), Point(x=5.0, y=9.829881353340397e-10), Point(x=8.660254038869905, y=4.999999998223751), Point(x=2.499999999148708, y=4.330127019413687), Point(x=2.051035509800111e-09, y=10.0), Point(x=-2.500000000851293, y=4.330127018430699), Point(x=-8.660254036818868, y=5.000000001776251), Point(x=-5.0, y=-9.829864127876155e-10), Point(x=-8.660254038869908, y=-4.999999998223745), Point(x=-2.4999999991487103, y=-4.330127019413686)]
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-paths-4-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-4-1.svg" />
-</figcaption>
 </figure>
 </section>
 <section id="nodes-as-arrays">
@@ -637,14 +651,14 @@ numpy broadcasting edits the whole path at once:</p>
 <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">poly</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">polyline</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span> <span class="o">*</span> <span class="mi">10</span><span class="p">]),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">poly</span><span class="o">.</span><span class="n">points</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>        <span class="c1"># (50, 2), read-only</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">wave</span><span class="p">,</span> <span class="n">poly</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>(50, 2)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-paths-5-0.svg"><img alt="What the code above draws" src="../_images/guides-paths-5-0.svg" style="width: 160px;" />
-</a>
-<a class="reference internal image-reference" href="../_images/guides-paths-5-1.svg"><img alt="What the code above draws" src="../_images/guides-paths-5-1.svg" style="width: 160px;" />
-</a>
-</figcaption>
+<img alt="What the code above draws" src="../_images/guides-paths-5-0.svg" />
 </figure>
 <p>One node at a time, <code class="docutils literal notranslate"><span class="pre">path[i]</span></code> is a live <code class="docutils literal notranslate"><span class="pre">PathNode</span></code>: the anchor <code class="docutils literal notranslate"><span class="pre">point</span></code> (or <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>) and the curve handles
 <code class="docutils literal notranslate"><span class="pre">handle_in</span></code> and <code class="docutils literal notranslate"><span class="pre">handle_out</span></code> (None next to lines and arcs). Writing to it rewrites <code class="docutils literal notranslate"><span class="pre">d</span></code>. Nodes are the end points
@@ -659,6 +673,7 @@ counts the nodes and <code class="docutils literal notranslate"><span class="pre
            <span class="k">if</span> <span class="n">point</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
 <span class="n">sketch</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">190</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
 <span class="n">sketch</span> <span class="o">+=</span> <span class="p">[</span><span class="n">swoosh</span><span class="p">,</span> <span class="n">tail</span><span class="p">,</span> <span class="o">*</span><span class="n">handles</span><span class="p">]</span>
+<span class="n">sketch</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -683,6 +698,7 @@ counts the nodes and <code class="docutils literal notranslate"><span class="pre
 <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">([</span><span class="mi">175</span><span class="p">,</span> <span class="mi">275</span><span class="p">,</span> <span class="mi">375</span><span class="p">,</span> <span class="mi">475</span><span class="p">,</span> <span class="mi">605</span><span class="p">,</span> <span class="mi">725</span><span class="p">],</span> <span class="n">labels</span><span class="p">):</span>
     <span class="n">row</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">shape</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">45</span><span class="p">))</span>
     <span class="n">row</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">104</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span>
+<span class="n">row</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -708,6 +724,10 @@ is the same under either rule:</p>
 <span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">350</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
 <span class="n">row</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">operands</span><span class="p">,</span> <span class="o">*</span><span class="n">results</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>          <span class="c1"># the operands, then the three results</span>
 
+<span class="n">row</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>True False True
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -723,6 +743,13 @@ is the same under either rule:</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">ring</span><span class="o">.</span><span class="n">exact_bbox</span><span class="p">)</span>
 <span class="n">marked</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>               <span class="c1"># the ring with the point 10 units along it marked</span>
 <span class="n">marked</span> <span class="o">+=</span> <span class="p">[</span><span class="n">ring</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="o">*</span><span class="n">ring</span><span class="o">.</span><span class="n">at_length</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)]</span>
+<span class="n">marked</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>376.9176788330078
+Point(x=59.89727020263672, y=88.75650787353516)
+False True
+BBox(x=10.0, y=10.0, width=80.0, height=80.0)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -743,6 +770,10 @@ is the same under either rule:</p>
 <span class="n">board</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 <span class="n">board</span> <span class="o">+=</span> <span class="p">[</span><span class="n">wave</span><span class="p">,</span> <span class="n">middle</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">stroke</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">6</span><span class="p">),</span> <span class="o">*</span><span class="n">ticks</span><span class="p">,</span> <span class="n">first</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">stroke</span><span class="o">=</span><span class="s2">"orange"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">6</span><span class="p">)]</span>
 <span class="n">board</span> <span class="o">+=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="n">points</span><span class="p">]</span>
+<span class="n">board</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>Point(x=49.99999237060547, y=49.99999237060547) Point(x=0.7682212591171265, y=0.6401844024658203) Point(x=0.6401844024658203, y=-0.7682212591171265)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -787,12 +818,11 @@ and turns it to face along. Placing it again moves and turns it there; the turns
 
 <span class="n">river</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">180</span><span class="p">)</span>
 <span class="n">river</span> <span class="o">+=</span> <span class="p">[</span><span class="o">*</span><span class="n">rails</span><span class="p">,</span> <span class="n">ribbon</span><span class="p">,</span> <span class="o">*</span><span class="n">stripes</span><span class="p">,</span> <span class="n">arrow</span><span class="p">,</span> <span class="n">label</span><span class="p">]</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">spine</span><span class="p">,</span> <span class="n">river</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-paths-11-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-11-1.svg" />
-</figcaption>
 </figure>
 <p>To turn an element yourself, <code class="docutils literal notranslate"><span class="pre">rotate(frame.angle,</span> <span class="pre">about=frame.point)</span></code> turns it about the point on the path;
 <code class="docutils literal notranslate"><span class="pre">rotate</span></code> turns about the element’s anchor unless <code class="docutils literal notranslate"><span class="pre">about=</span></code> names another point, so SVG’s <code class="docutils literal notranslate"><span class="pre">rotate(a</span> <span class="pre">cx</span> <span class="pre">cy)</span></code> is
@@ -812,14 +842,11 @@ draw the white border and the cut line of a die-cut sticker:</p>
 <span class="n">border</span> <span class="o">=</span> <span class="n">outline</span><span class="o">.</span><span class="n">offset</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">join</span><span class="o">=</span><span class="s2">"round"</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>          <span class="c1"># the white edge around the art</span>
 <span class="n">cut</span> <span class="o">=</span> <span class="n">outline</span><span class="o">.</span><span class="n">offset</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="n">join</span><span class="o">=</span><span class="s2">"round"</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"magenta"</span><span class="p">)</span>   <span class="c1"># where the blade runs</span>
 <span class="n">sticker</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">cut</span><span class="p">,</span> <span class="n">border</span><span class="p">,</span> <span class="n">face</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">outline</span><span class="p">,</span> <span class="n">sticker</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-paths-12-0.svg"><img alt="What the code above draws" src="../_images/guides-paths-12-0.svg" style="width: 160px;" />
-</a>
-<a class="reference internal image-reference" href="../_images/guides-paths-12-1.svg"><img alt="What the code above draws" src="../_images/guides-paths-12-1.svg" style="width: 160px;" />
-</a>
-</figcaption>
+<img alt="What the code above draws" src="../_images/guides-paths-12-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">svg.ops.silhouette(item,</span> <span class="pre">holes=)</span></code> is the same outline as path data.</p>
 </section>
@@ -839,6 +866,10 @@ quadratics with <code class="docutils literal notranslate"><span class="pre">fil
 <span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span> <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"tri"</span><span class="p">,</span> <span class="s2">"soft"</span><span class="p">,</span> <span class="s2">"blunt"</span><span class="p">,</span> <span class="s2">"one"</span><span class="p">)]</span>
 <span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">340</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>                                   <span class="c1"># the four side by side, labels underneath</span>
 <span class="n">row</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="n">shapes</span><span class="p">,</span> <span class="o">*</span><span class="n">labels</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">6</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">justify</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+<span class="n">row</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>[(0, 90), (1, 146), (2, 124)]
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -864,6 +895,7 @@ and a polygon a rounded blob: each vertex is left heading from the vertex before
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">+=</span> <span class="p">[</span><span class="n">land</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"#dcfce7"</span><span class="p">),</span> <span class="n">line</span><span class="p">,</span> <span class="n">curve</span><span class="p">,</span> <span class="n">tight</span><span class="p">,</span> <span class="n">blob</span><span class="p">]</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -896,12 +928,11 @@ whole number of waves, scallops or dots, so the pattern meets itself:</p>
 <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"wiggle"</span><span class="p">,</span> <span class="s2">"zigzag"</span><span class="p">,</span> <span class="s2">"scallop"</span><span class="p">,</span> <span class="s2">"sketch"</span><span class="p">,</span> <span class="s2">"dotted"</span><span class="p">]):</span>
     <span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">12</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="mi">82</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e0f2fe"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#0369a1"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
     <span class="n">cards</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">path_effect</span><span class="p">(</span><span class="n">name</span><span class="p">))</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">cards</span><span class="p">,</span> <span class="n">card</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-paths-15-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-15-1.svg" />
-</figcaption>
 </figure>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">420</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#fde68a"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#92400e"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">roughen</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
@@ -909,6 +940,7 @@ whole number of waves, scallops or dots, so the pattern meets itself:</p>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M290 90 C320 20 350 140 400 60"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e11d48"</span><span class="p">)</span>
         <span class="o">.</span><span class="n">stamp</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Polygon</span><span class="p">([(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="o">-</span><span class="mi">4</span><span class="p">),</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)]),</span> <span class="mi">14</span><span class="p">))</span>      <span class="c1"># an arrowhead every 14 units</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M20 125 L400 125"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#334155"</span><span class="p">)</span><span class="o">.</span><span class="n">stamp</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">6</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span> <span class="mi">10</span><span class="p">))</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -933,12 +965,11 @@ result is an outline to fill; <code class="docutils literal notranslate"><span c
 
 <span class="n">bar</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#0f766e"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0f766e"</span><span class="p">)</span><span class="o">.</span><span class="n">path_effect</span><span class="p">(</span><span class="s2">"thicken"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">path_effect</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"thicken"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">brush</span><span class="p">,</span> <span class="n">bar</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-paths-17-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-17-1.svg" />
-</figcaption>
 </figure>
 </section>
 <section id="clipping">
@@ -949,13 +980,14 @@ result is an outline to fill; <code class="docutils literal notranslate"><span c
 <span class="nb">print</span><span class="p">(</span><span class="n">art</span><span class="o">.</span><span class="n">clip_region</span><span class="p">)</span>                  <span class="c1"># the &lt;clipPath&gt;, defined automatically</span>
 <span class="n">flat</span> <span class="o">=</span> <span class="n">art</span><span class="o">.</span><span class="n">flatten_clip</span><span class="p">()</span>               <span class="c1"># one path with the clip applied</span>
 <span class="n">art</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span><span class="o">.</span><span class="n">unclip</span><span class="p">()</span>                    <span class="c1"># the square again, on a copy</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">flat</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;clipPath id="clipPath1"&gt;&lt;circle cx="50" cy="50" r="40"/&gt;&lt;/clipPath&gt;
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-paths-18-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-18-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-paths-18-2.svg" />
-</figcaption>
 </figure>
 <p>The clip shapes are in the element’s local coordinates, so the clip moves with the element.</p>
 </section>
@@ -1082,7 +1114,7 @@ result is an outline to fill; <code class="docutils literal notranslate"><span c
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

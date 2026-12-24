@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -503,6 +503,7 @@ shapes, mockups and layouts is in <a class="reference internal" href="components
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"sun"</span><span class="p">,</span> <span class="s2">"rain"</span><span class="p">,</span> <span class="s2">"storm"</span><span class="p">,</span> <span class="s2">"search"</span><span class="p">,</span> <span class="s2">"settings"</span><span class="p">,</span> <span class="s2">"arrows.right"</span><span class="p">]):</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1f2937"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">4</span> <span class="o">+</span> <span class="mi">33</span> <span class="o">*</span> <span class="n">index</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -512,6 +513,7 @@ shapes, mockups and layouts is in <a class="reference internal" href="components
 <h2>Every icon<a class="headerlink" href="#every-icon" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">svg.icons.list()</span></code> names them all and <code class="docutils literal notranslate"><span class="pre">svg.icons.swatches()</span></code> is a sheet of them:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">icons</span><span class="o">.</span><span class="n">swatches</span><span class="p">()</span>
+<span class="n">sheet</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -598,6 +600,7 @@ look, a dark one and following the system:</p>
 <span class="n">sun</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"sun"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#b45309"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
 <span class="n">moon</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"moon"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#4338ca"</span><span class="p">))</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">sun</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"contrast"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1f2937"</span><span class="p">))</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">moon</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -615,6 +618,7 @@ while <code class="docutils literal notranslate"><span class="pre">&quot;spiral&
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"shapes.heart"</span><span class="p">,</span> <span class="s2">"shapes.star"</span><span class="p">,</span> <span class="s2">"gear"</span><span class="p">,</span> <span class="s2">"spiral"</span><span class="p">,</span> <span class="s2">"wave"</span><span class="p">,</span> <span class="s2">"shapes.arrow"</span><span class="p">]):</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#0f766e"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">6</span> <span class="o">+</span> <span class="mi">33</span> <span class="o">*</span> <span class="n">index</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -631,6 +635,10 @@ boxes, layouts, <code class="docutils literal notranslate"><span class="pre">fit
 <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"rain"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">24</span> <span class="o">*</span> <span class="n">index</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"&lt;symbol"</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s2">"&lt;use"</span><span class="p">))</span>  <span class="c1"># 1 5</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>1 5
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -650,6 +658,7 @@ takes any presentation attribute:</p>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"heart"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"heart"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">,</span> <span class="n">filled</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">58</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"heart"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"slateblue"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">1.25</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">112</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -674,12 +683,14 @@ be colored or animated on its own without changing the other placements:</p>
 <span class="n">rain</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"rain"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">56</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#2563eb"</span><span class="p">)</span>
 <span class="n">rain</span><span class="p">[</span><span class="s2">"drops"</span><span class="p">]</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="s2">"indefinite"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">rain</span><span class="o">.</span><span class="n">parts</span><span class="p">))</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">rain</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['cloud', 'drops']
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-icons-6-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-icons-6-1.svg" />
-</figcaption>
 </figure>
 <p>A saved file keeps the part edits and opens as the icon again, edits included. Clouds hide what is behind them with a clear gap (<code class="docutils literal notranslate"><span class="pre">weather.partly_cloudy</span></code>, <code class="docutils literal notranslate"><span class="pre">weather.clouds</span></code>), so a part in
 front can take another color and still read cleanly.</p>
@@ -693,6 +704,7 @@ the point on the vertex and the size in stroke widths (<a class="reference inter
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M10 30 C50 0 90 40 140 12"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#be123c"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
          <span class="n">marker_end</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"heart"</span><span class="p">,</span> <span class="n">filled</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -713,6 +725,7 @@ shape <code class="docutils literal notranslate"><span class="pre">fill=&quot;cu
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"brand.badge"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="n">filled</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">34</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">icon</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"brand.badge"</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -804,7 +817,7 @@ everyone who installs it through the <code class="docutils literal notranslate">
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

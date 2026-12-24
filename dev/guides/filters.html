@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -556,6 +556,7 @@ is a visible amount instead (<code class="docutils literal notranslate"><span cl
 <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">look</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">sepia</span><span class="p">(),</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">hue_rotate</span><span class="p">(</span><span class="s2">"0.25turn"</span><span class="p">),</span>
                               <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">vintage</span><span class="p">()]):</span>
     <span class="n">photo</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">gradients</span><span class="o">.</span><span class="n">sunset</span><span class="p">(),</span> <span class="nb">filter</span><span class="o">=</span><span class="n">look</span><span class="p">)</span>
+<span class="n">photo</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -591,6 +592,10 @@ spelling or the SVG one, and the file gets the SVG keyword: <code class="docutil
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">drop</span><span class="p">)</span>       <span class="c1"># the filter lands in &lt;defs&gt;</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['feGaussianBlur', 'feOffset', 'feMerge']
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -605,6 +610,7 @@ last step. <code class="docutils literal notranslate"><span class="pre">a</span>
 <span class="n">lit</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
 <span class="n">lit</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#334155"</span><span class="p">)</span>
 <span class="n">lit</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">glow</span><span class="p">)</span>
+<span class="n">lit</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -619,12 +625,14 @@ one filter that applies <code class="docutils literal notranslate"><span class="
 
 <span class="n">blurred</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
 <span class="n">blurred</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">stacked</span><span class="p">)</span>       <span class="c1"># blur first, then the shadow</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">soft</span><span class="p">,</span> <span class="n">blurred</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>5
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-filters-3-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-filters-3-1.svg" />
-</figcaption>
 </figure>
 </section>
 <section id="combining-filters">
@@ -682,13 +690,11 @@ to the right goes under the crisp element with <code class="docutils literal not
 <span class="n">layered</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">ghost</span> <span class="o">+</span> <span class="n">element</span><span class="p">)</span>
 <span class="n">layered</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">110</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">element</span> <span class="o">+</span> <span class="n">ghost</span><span class="p">)</span>
 <span class="n">layered</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">190</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">drop_shadow</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">blur</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="n">ghost</span> <span class="o">+</span> <span class="n">element</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">element</span><span class="p">,</span> <span class="n">ghost</span><span class="p">,</span> <span class="n">layered</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-filters-4-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-filters-4-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-filters-4-2.svg" />
-</figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">|</span></code> blends instead of stacking. Its mode is <code class="docutils literal notranslate"><span class="pre">screen</span></code>, which only lightens and gives the same picture
 in either order, so a glow or a light texture brightens what it falls on; plain stacking is already
@@ -704,12 +710,11 @@ picture turned into a filter (see <a class="reference internal" href="#images-as
 <span class="n">blended</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#2563eb"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">element</span> <span class="o">|</span> <span class="n">lines</span><span class="p">)</span>
 <span class="n">blended</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#2563eb"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">element</span><span class="o">.</span><span class="n">blend</span><span class="p">(</span><span class="n">lines</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"multiply"</span><span class="p">))</span>
 <span class="n">blended</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">170</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#2563eb"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">element</span><span class="o">.</span><span class="n">blend</span><span class="p">(</span><span class="n">lines</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"color_dodge"</span><span class="p">))</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">lines</span><span class="p">,</span> <span class="n">blended</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-filters-5-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-filters-5-1.svg" />
-</figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">f.strength(amount)</span></code> dials an effect down: a new filter mixing its result with the unfiltered
 element, from 0 (no effect) to 1 (the full effect).</p>
@@ -717,6 +722,7 @@ element, from 0 (no effect) to 1 (the full effect).</p>
 <span class="n">dialed</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">240</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#1e293b"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">amount</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">40</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">),</span> <span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)]:</span>
     <span class="n">dialed</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">blur</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span><span class="o">.</span><span class="n">strength</span><span class="p">(</span><span class="n">amount</span><span class="p">))</span>
+<span class="n">dialed</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -729,14 +735,14 @@ and <code class="docutils literal notranslate"><span class="pre">|</span></code>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
 <span class="n">softened</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">filtered</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">blur</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>   <span class="c1"># card itself stays sharp</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"filter"</span><span class="p">),</span> <span class="n">softened</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"filter"</span><span class="p">)</span><span class="o">.</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">softened</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>None filter
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-filters-7-0.svg"><img alt="What the code above draws" src="../_images/guides-filters-7-0.svg" style="width: 160px;" />
-</a>
-<a class="reference internal image-reference" href="../_images/guides-filters-7-1.svg"><img alt="What the code above draws" src="../_images/guides-filters-7-1.svg" style="width: 160px;" />
-</a>
-</figcaption>
+<img alt="What the code above draws" src="../_images/guides-filters-7-0.svg" />
 </figure>
 </section>
 <section id="images-as-sources">
@@ -754,12 +760,11 @@ The picture fills the filter region; <code class="docutils literal notranslate">
 <span class="n">pictured</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">backdrop</span><span class="p">)</span>                                  <span class="c1"># the picture</span>
 <span class="n">pictured</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">backdrop</span> <span class="o">+</span> <span class="n">element</span><span class="p">)</span>                         <span class="c1"># element on top</span>
 <span class="n">pictured</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">170</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="p">(</span><span class="n">backdrop</span> <span class="o">+</span> <span class="n">dot</span><span class="p">)</span> <span class="o">&gt;&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">blur</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>  <span class="c1"># then blurred</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">dot</span><span class="p">,</span> <span class="n">pictured</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-filters-8-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-filters-8-1.svg" />
-</figcaption>
 </figure>
 <p>Embedded pictures render in every viewer and in PNG/PDF export. An element source is referenced from
 <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code>: PNG/PDF export and Chromium draw it, Firefox does not.</p>
@@ -778,6 +783,10 @@ The picture fills the filter region; <code class="docutils literal notranslate">
 <span class="n">scene</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0ea5e9"</span><span class="p">)</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">haze</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"haze"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">filter</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"haze"</span><span class="p">)</span>
+<span class="n">scene</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>True
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -866,7 +875,7 @@ The picture fills the filter region; <code class="docutils literal notranslate">
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

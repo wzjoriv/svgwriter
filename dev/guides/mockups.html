@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -547,6 +547,7 @@ slides that show a product and code in a talk:</p>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">420</span><span class="p">,</span> <span class="mi">820</span><span class="p">)</span>
 <span class="n">phone</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">mockups</span><span class="o">.</span><span class="n">Phone</span><span class="p">(</span><span class="n">screen</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
 <span class="n">phone</span><span class="o">.</span><span class="n">status</span> <span class="o">=</span> <span class="s2">"10:10"</span>                         <span class="c1"># setting a parameter draws the phone again</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -589,8 +590,6 @@ string sets the time the status bar shows:</p>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-mockups-1-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-mockups-1-1.svg" />
-</figcaption>
 </figure>
 </section>
 <section id="tablets-and-laptops">
@@ -627,6 +626,7 @@ it the window buttons move into the toolbar. <code class="docutils literal notra
 <span class="n">window</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">mockups</span><span class="o">.</span><span class="n">Browser</span><span class="p">(</span><span class="n">page</span><span class="p">,</span> <span class="p">(</span><span class="mi">960</span><span class="p">,</span> <span class="mi">540</span><span class="p">),</span> <span class="n">address</span><span class="o">=</span><span class="s2">"https://example.org/pricing"</span><span class="p">,</span>
                                      <span class="n">tabs</span><span class="o">=</span><span class="p">[</span><span class="s2">"Pricing"</span><span class="p">,</span> <span class="s2">"Docs"</span><span class="p">,</span> <span class="s2">"Blog"</span><span class="p">]))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
 <span class="n">window</span><span class="o">.</span><span class="n">tabs</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Pricing"</span><span class="p">,</span> <span class="s2">"Docs"</span><span class="p">]</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -785,6 +785,10 @@ wherever the mockup goes, and callouts can point at it:</p>
 <span class="n">badge</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">phone</span><span class="o">.</span><span class="n">screen</span><span class="o">.</span><span class="n">top_right</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="mi">24</span><span class="p">,</span> <span class="mi">72</span><span class="p">))</span>
 <span class="n">note</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Callout</span><span class="p">(</span><span class="s2">"New this week"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">phone</span><span class="o">.</span><span class="n">screen</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#94a3b8"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">470</span><span class="p">,</span> <span class="mi">360</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">phone</span><span class="o">.</span><span class="n">screen</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">phone</span><span class="o">.</span><span class="n">content</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>360.0 True
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -803,6 +807,10 @@ drops it:</p>
 <span class="n">phone</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">status_bar</span><span class="o">.</span><span class="n">opacity</span> <span class="o">=</span> <span class="mf">0.6</span>
 <span class="n">phone</span><span class="o">.</span><span class="n">shape</span> <span class="o">=</span> <span class="s2">"punch_hole"</span>                    <span class="c1"># drawn again; the edits stay</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">phone</span><span class="o">.</span><span class="n">parts</span><span class="p">))</span>
+<span class="n">phone</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['buttons', 'bezel', 'glass', 'view', 'screen', 'punch_hole', 'status_bar', 'home_indicator']
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -868,6 +876,7 @@ status text, and on the screen the content’s roles take the dark side and unst
                                                               <span class="s2">"surface"</span><span class="p">:</span> <span class="s2">"#1b1d22"</span><span class="p">,</span> <span class="s2">"primary"</span><span class="p">:</span> <span class="s2">"#7dd3fc"</span><span class="p">}})</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">color_scheme</span> <span class="o">=</span> <span class="s2">"light"</span>                     <span class="c1"># the page stays light; the phone shows the dark side</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">mockups</span><span class="o">.</span><span class="n">Phone</span><span class="p">(</span><span class="n">app</span><span class="p">,</span> <span class="n">color_scheme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -902,6 +911,10 @@ save and reopen it (<a class="reference internal" href="components.html"><span c
 <span class="n">watch</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Watch</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">),</span> <span class="n">color_scheme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">mockups</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="s2">"device"</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">watch</span><span class="o">.</span><span class="n">parts</span><span class="p">))</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">component</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"studio.watch"</span><span class="p">)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['mockups.laptop', 'mockups.phone', 'mockups.tablet', 'studio.watch'] ['bezel', 'view', 'screen']
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -994,7 +1007,7 @@ save and reopen it (<a class="reference internal" href="components.html"><span c
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

@@ -15,6 +15,7 @@ form = doc.add(svg.VStack(
     svg.HStack(svg.ui.Button("Save", icon="ui.check"), svg.ui.Button("Cancel", variant="ghost"), gap=8),
     gap=14, padding=16,
 ))
+doc
 ```
 
 | Kind | Components |
@@ -51,6 +52,7 @@ buttons = doc.add(svg.HStack(
     svg.ui.Button(icon="ui.settings", variant="soft"),
     gap=8, align="center",
 )).below(badges, gap=14)
+doc
 ```
 
 `Kbd` draws keyboard keys: one key, a shortcut written with `+` or the keys as a list. `Avatar` shows a
@@ -66,6 +68,7 @@ people = doc.add(svg.HStack(
     svg.ui.Avatar("Alan Turing", corner_radius=10),
     gap=8,
 )).right_of(keys, gap=24)
+doc
 ```
 
 ## Controls
@@ -83,6 +86,7 @@ settings = doc.add(svg.VStack(
     svg.ui.Slider(0.7, width=200),
     gap=10,
 )).translate(16, 16)
+doc
 ```
 
 ## Meters
@@ -95,6 +99,7 @@ doc = svg.Document(340, 90)
 upload = doc.add(svg.ui.ProgressBar(0.62, width=180, text="{:.0%}")).translate(16, 20)
 ring = doc.add(svg.ui.ProgressRing(0.8, size=56, tone="success")).right_of(upload, gap=24)
 stars = doc.add(svg.ui.Rating(3.5)).below(upload, gap=18)
+doc
 ```
 
 Every value is a parameter, so setting it draws the meter again and `animate` runs it: the bar fills over two
@@ -104,6 +109,7 @@ seconds wherever SMIL plays (see [Animating parameters](components.md#animating-
 doc = svg.Document(220, 30)
 bar = doc.add(svg.ui.ProgressBar(0.0, text="{:.0%}")).translate(10, 10)
 bar.animate.value(1.0, 2, ease="ease-out")
+doc
 ```
 
 ## Data
@@ -119,6 +125,7 @@ plans = doc.add(svg.ui.Table(
      {"Plan": "Business", "Seats": 100, "Price": 199}],
     format="${:,}",
 )).translate(16, 16)
+doc
 ```
 
 `format=` applies to every number, seats too; give the cells as text where a column needs its own format.
@@ -135,6 +142,7 @@ errors = doc.add(svg.ui.Stat(14, title="Open bugs", change="-5", good="down", no
 story = doc.add(svg.ui.Timeline([("2019", "Founded"), ("2022", "First release", "Version 1.0"),
                                  ("2025", "1M users")], direction="horizontal", spacing=130, current=1))
 story.below(specs, gap=28)
+doc
 ```
 
 ## Navigation
@@ -147,6 +155,7 @@ doc = svg.Document(420, 170)
 tabs = doc.add(svg.ui.Tabs(["Overview", "Activity", "Settings"], selected=1)).translate(16, 16)
 path = doc.add(svg.ui.Breadcrumbs(["Home", "Projects", "Poster"])).below(tabs, gap=16)
 order = doc.add(svg.ui.Steps(["Cart", "Shipping", "Payment", "Done"], current=2)).below(path, gap=20)
+doc
 ```
 
 ## Alerts, dividers and cards
@@ -166,6 +175,7 @@ tiles = doc.add(svg.HStack(
     svg.ui.Card(svg.ui.Stat("1,284", title="Signups", change=-0.03)),
     gap=12,
 )).below(rule, gap=18)
+doc
 ```
 
 ## Chat messages
@@ -185,6 +195,7 @@ thread = doc.add(svg.VStack(
     svg.ui.ChatBubble(svg.paths.star(0, 0, 40, 18, fill="gold"), side="end", variant="ghost", time="12:01"),
     gap=10, padding=16,
 ))
+doc
 ```
 
 `tone=` and `variant=` (`"soft"`, `"solid"`, `"outline"`, `"ghost"`) restyle a bubble as they do a button, and
@@ -219,6 +230,7 @@ light = doc.add(svg.ui.Button("Light", icon="ui.check")).translate(16, 16)
 panel = doc.add(svg.HStack(svg.ui.Button("Dark", icon="ui.check"), svg.ui.Toggle("On", checked=True),
                            gap=10, padding=8, fill="background", color_scheme="dark", align="center"))
 panel.right_of(light, gap=16)
+doc
 ```
 
 ## Editing and saving
@@ -235,6 +247,7 @@ doc = svg.Document(200, 40)
 doc.add(toggle).translate(10, 10)
 again = svg.Document.from_string(doc.to_string())[0]
 print(type(again).__name__, again.checked)     # Toggle True
+doc
 ```
 
 Building one of your own on the same roles keeps it in step with the theme: give its parts

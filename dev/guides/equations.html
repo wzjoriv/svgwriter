@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -502,6 +502,7 @@ scale and color like any other group. The most common entry, <code class="docuti
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\sum_{n=1}^{\infty} \frac</span><span class="si">{1}</span><span class="s2">{n^2} = \frac{\pi^2}</span><span class="si">{6}</span><span class="s2">"</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">asciimath</span><span class="p">(</span><span class="s2">"x = (-b +- sqrt(b^2 - 4ac))/(2a)"</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"#1d4ed8"</span><span class="p">))</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">95</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"formulas.svg"</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -525,6 +526,9 @@ MathML namespace. Its <code class="docutils literal notranslate"><span class="pr
 real TeX (<code class="docutils literal notranslate"><span class="pre">latex</span></code> and <code class="docutils literal notranslate"><span class="pre">dvisvgm</span></code>, exact, every package through <code class="docutils literal notranslate"><span class="pre">preamble</span></code>), then Ziamath (pure Python,
 the <code class="docutils literal notranslate"><span class="pre">math</span></code> extra), then matplotlib’s mathtext. <code class="docutils literal notranslate"><span class="pre">svg.math.engines</span></code> lists the ones usable now:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">engines</span>   <span class="c1"># ('tex', 'ziamath', 'mathtext') with all three installed</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>('ziamath', 'mathtext')
 </pre></div>
 </div>
 <p>Environments decide which engines can take a formula. <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> skips an engine that cannot; when none
@@ -574,6 +578,7 @@ and assembly pieces, and the glyphs used are embedded as an <code class="docutil
 the <code class="docutils literal notranslate"><span class="pre">math</span></code> extra). The equation then renders the same as the outlines, in svgwriter’s PNG and PDF
 output and in browsers, and its characters can be selected, copied and searched.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">formula</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\left(\frac</span><span class="si">{a}{b}</span><span class="s2">\right)^2"</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">as_text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">formula</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -589,6 +594,7 @@ output and in browsers, and its characters can be selected, copied and searched.
 <span class="n">eq</span><span class="o">.</span><span class="n">notation</span>      <span class="c1"># 'asciimath'</span>
 <span class="n">eq</span><span class="o">.</span><span class="n">to_latex</span><span class="p">()</span>    <span class="c1"># '\\frac{a}{\\sqrt{b}}'</span>
 <span class="n">eq</span><span class="o">.</span><span class="n">to_mathml</span><span class="p">()</span>   <span class="c1"># '&lt;math xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;mfrac&gt;...'</span>
+<span class="n">eq</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -678,7 +684,7 @@ equations, with the label as the shape’s alt text; see
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

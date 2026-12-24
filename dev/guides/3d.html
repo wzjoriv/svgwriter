@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -510,6 +510,7 @@ other element, to SVG, PNG, PDF and every other format.</p>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">640</span><span class="p">,</span> <span class="mi">420</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">640</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">420</span><span class="p">))</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"scene.svg"</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -542,6 +543,9 @@ their 3D transforms). The transform methods change the node and return it: <code
 <span class="n">room</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">table</span><span class="p">)</span><span class="o">.</span><span class="n">rotate_y</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-3d-1-0.svg" />
+</figure>
 </section>
 <section id="meshes">
 <h2>Meshes<a class="headerlink" href="#meshes" title="Link to this heading">¶</a></h2>
@@ -597,6 +601,9 @@ nodes to connect them:</p>
 <span class="n">world</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">arrow</span><span class="p">(</span><span class="n">crate</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">center_right</span><span class="p">,</span> <span class="n">ball</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">center_left</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="n">scene3d</span><span class="o">.</span><span class="n">Flat</span><span class="p">(</span><span class="s2">"foreground"</span><span class="p">)))</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-3d-5-0.svg" />
+</figure>
 <p>Sizes take lengths as well as numbers: <code class="docutils literal notranslate"><span class="pre">scene3d.box(&quot;2cm&quot;)</span></code> and <code class="docutils literal notranslate"><span class="pre">node.translate(&quot;5mm&quot;,</span> <span class="pre">0,</span> <span class="pre">0)</span></code> read
 them in CSS pixels, the page’s user unit, so a view drawn at scale 1 shows them at their real size.</p>
 <p>They are also in <code class="docutils literal notranslate"><span class="pre">svg.registry.shape3d</span></code> (<code class="docutils literal notranslate"><span class="pre">svg.shapes3d.list()</span></code> lists them); register your own with
@@ -612,6 +619,12 @@ the center of its surface; <code class="docutils literal notranslate"><span clas
 <span class="n">cup</span><span class="o">.</span><span class="n">closed</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">cup</span><span class="o">.</span><span class="n">area</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">cup</span><span class="o">.</span><span class="n">volume</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">cup</span><span class="o">.</span><span class="n">centroid</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>(True,
+ 3.508,
+ 0.499,
+ Point3D(x=-7.377884155531492e-18, y=-1.736699060211249e-17, z=2.6040607981996526e-18))
+</pre></div>
+</div>
 <p>Two cuts turn a mesh into flat 2D paths in the mesh’s coordinates, ready to draw, measure or export:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">mesh.section(normal=&quot;y&quot;,</span> <span class="pre">at=0)</span></code> cuts it with a plane: the closed loops where the surface crosses it
@@ -622,14 +635,11 @@ plane’s distance from the origin along it.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plan</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">torus</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">)</span><span class="o">.</span><span class="n">section</span><span class="p">(</span><span class="s2">"y"</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 <span class="n">footprint</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">cone</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">projection</span><span class="p">(</span><span class="s2">"top"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">plan</span><span class="p">,</span> <span class="n">footprint</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-3d-7-0.svg"><img alt="What the code above draws" src="../_images/guides-3d-7-0.svg" style="width: 17px;" />
-</a>
-<a class="reference internal image-reference" href="../_images/guides-3d-7-1.svg"><img alt="What the code above draws" src="../_images/guides-3d-7-1.svg" style="width: 17px;" />
-</a>
-</figcaption>
+<img alt="What the code above draws" src="../_images/guides-3d-7-0.svg" />
 </figure>
 </section>
 </section>
@@ -667,6 +677,7 @@ around a full circle. <code class="docutils literal notranslate"><span class="pr
 <span class="n">camera</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">PerspectiveCamera</span><span class="p">(</span><span class="n">fov</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span><span class="o">.</span><span class="n">orbit</span><span class="p">(</span><span class="n">azimuth</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">elevation</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">640</span><span class="p">,</span> <span class="mi">420</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">640</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">420</span><span class="p">))</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -681,6 +692,9 @@ needs no leg arithmetic with a grid:</p>
 <span class="n">legs</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.375</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-3d-9-0.svg" />
+</figure>
 <p><code class="docutils literal notranslate"><span class="pre">node.bbox</span></code> and <code class="docutils literal notranslate"><span class="pre">node.position</span></code> are in the parent’s coordinates. Their world versions follow every
 ancestor and layout: <code class="docutils literal notranslate"><span class="pre">node.world_bbox</span></code> is the box in the world and <code class="docutils literal notranslate"><span class="pre">node.world_position</span></code> the node’s
 origin, ready for <code class="docutils literal notranslate"><span class="pre">view.project</span></code>. A layout’s <code class="docutils literal notranslate"><span class="pre">align=</span></code> is read back as <code class="docutils literal notranslate"><span class="pre">layout.align_items</span></code>.</p>
@@ -751,6 +765,9 @@ theme’s text color).</p>
 <span class="n">world</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">sphere</span><span class="p">(</span><span class="n">material</span><span class="o">=</span><span class="n">scene3d</span><span class="o">.</span><span class="n">materials</span><span class="o">.</span><span class="n">glass</span><span class="p">(</span><span class="s2">"lightgreen"</span><span class="p">)))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mf">1.2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-3d-14-0.svg" />
+</figure>
 <p>Colors may be palette names (<code class="docutils literal notranslate"><span class="pre">&quot;accent&quot;</span></code>): a view paints them with the theme of the document it is
 written in, so a view made in a <code class="docutils literal notranslate"><span class="pre">Scene.build</span></code>, or before a dark document’s theme is in effect, still takes
 that document’s colors. Both take <code class="docutils literal notranslate"><span class="pre">opacity=</span></code>,
@@ -781,6 +798,7 @@ node to project.</p></li>
 <span class="n">view</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">640</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">420</span><span class="p">))</span>
 <span class="n">top</span> <span class="o">=</span> <span class="n">view</span><span class="o">.</span><span class="n">project</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"gold"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="n">top</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="n">top</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="mi">6</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">))</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -789,6 +807,7 @@ node to project.</p></li>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">iso</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">OrthographicCamera</span><span class="p">()</span><span class="o">.</span><span class="n">orbit</span><span class="p">(</span><span class="n">azimuth</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">elevation</span><span class="o">=</span><span class="mf">35.264</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">iso</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">fit</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -805,6 +824,9 @@ sign); <code class="docutils literal notranslate"><span class="pre">on_top=True<
 <span class="n">world</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">Label3D</span><span class="p">(</span><span class="s2">"always seen"</span><span class="p">,</span> <span class="n">on_top</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"accent"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-3d-17-0.svg" />
+</figure>
 <p><code class="docutils literal notranslate"><span class="pre">World(ground=scene3d.Ground(y=0))</span></code> (or <code class="docutils literal notranslate"><span class="pre">world.ground</span> <span class="pre">=</span> <span class="pre">0</span></code>) gives the world a level that catches
 shadows. The ground is not drawn: add a <code class="docutils literal notranslate"><span class="pre">plane</span></code> floor at the same height. In a view, the shadows are one
 soft group (<code class="docutils literal notranslate"><span class="pre">view.shadow</span></code>) painted over the faces lying on the ground and under everything else, with the
@@ -822,6 +844,7 @@ as the object rises;</p></li>
 <span class="n">camera</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">PerspectiveCamera</span><span class="p">(</span><span class="n">fov</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span><span class="o">.</span><span class="n">orbit</span><span class="p">(</span><span class="n">azimuth</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">elevation</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">light</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">)))</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -857,6 +880,7 @@ stroke too: give it <code class="docutils literal notranslate"><span class="pre"
 <span class="n">camera</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">PerspectiveCamera</span><span class="p">()</span><span class="o">.</span><span class="n">orbit</span><span class="p">(</span><span class="n">azimuth</span><span class="o">=</span><span class="mi">35</span><span class="p">,</span> <span class="n">elevation</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">crossing</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">300</span><span class="p">))</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -870,6 +894,9 @@ of different meshes, the mesh with the higher <code class="docutils literal notr
 <span class="n">world</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sign</span><span class="p">)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-3d-20-0.svg" />
+</figure>
 </section>
 <section id="edges-and-outlines">
 <h2>Edges and outlines<a class="headerlink" href="#edges-and-outlines" title="Link to this heading">¶</a></h2>
@@ -959,6 +986,7 @@ of your own is a function that takes a <code class="docutils literal notranslate
     <span class="k">return</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">renderers</span><span class="o">.</span><span class="n">RenderResult</span><span class="p">([</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">job</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">job</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)])</span>
 
 <span class="n">view</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">renderer</span><span class="o">=</span><span class="s2">"frame"</span><span class="p">)</span>
+<span class="n">view</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -975,13 +1003,11 @@ its options (<code class="docutils literal notranslate"><span class="pre">visibi
 <span class="n">view</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"scene.svg"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 <span class="n">view</span><span class="o">.</span><span class="n">camera</span><span class="o">.</span><span class="n">orbit</span><span class="p">(</span><span class="n">azimuth</span><span class="o">=</span><span class="mi">120</span><span class="p">)</span>
 <span class="n">turned</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">world</span><span class="p">,</span> <span class="n">view</span><span class="o">.</span><span class="n">camera</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">640</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">420</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">view</span><span class="p">,</span> <span class="n">turned</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-3d-25-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-3d-25-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-3d-25-2.svg" />
-</figcaption>
 </figure>
 <p>The face paths stay ordinary paths, so other programs show the drawing unchanged. Large meshes are
 stored compressed; a 32 by 16 sphere adds about 5 kB to a 38 kB file. A view edited by another program
@@ -1078,7 +1104,7 @@ registered name, so a material class of your own needs <code class="docutils lit
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

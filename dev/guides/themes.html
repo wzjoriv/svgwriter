@@ -14,7 +14,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -511,12 +511,16 @@ decides how each role looks. Changing the theme restyles the whole drawing. This
 <span class="n">dark</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>                                  <span class="c1"># a still of the dark one, to compare</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="s2">"paper"</span>                               <span class="c1"># restyle everything</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">()[:</span><span class="mi">200</span><span class="p">])</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">dark</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;?xml version="1.0" encoding="utf-8" standalone="no"?&gt;
+&lt;svg xmlns="http://www.w3.org/2000/svg" width="240" height="100" viewBox="0 0 240 100" version="1.1"&gt;
+  &lt;style id="svgwriter-theme" type="text/cs
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-themes-0-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-themes-0-1.svg" />
-</figcaption>
 </figure>
 <section id="using-a-theme">
 <h2>Using a theme<a class="headerlink" href="#using-a-theme" title="Link to this heading">¶</a></h2>
@@ -536,6 +540,10 @@ that side as a theme of its own (Noir). See <a class="reference internal" href="
     <span class="n">figure</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">192</span><span class="p">,</span> <span class="mi">72</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"box"</span><span class="p">)</span>
     <span class="n">figure</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Figure 1"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"caption"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">figure</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">Theme</span><span class="o">.</span><span class="n">current</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="n">figure</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>print default
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -683,6 +691,10 @@ theme one: a theme, a registered name (its dark side), or the changes (<code cla
     <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">duo</span><span class="o">.</span><span class="n">side</span><span class="p">(</span><span class="n">scheme</span><span class="p">)</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span>
     <span class="n">pictures</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">duo</span><span class="o">.</span><span class="n">dark</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">duo</span><span class="o">.</span><span class="n">side</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">label</span><span class="p">)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>Duo Night Duo
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -723,6 +735,10 @@ phone. Both are also keywords of every element (<code class="docutils literal no
                   <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Night"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">240</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">56</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"title"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"plain text"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">240</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">96</span><span class="p">),</span>
                   <span class="n">color_scheme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">night</span><span class="o">.</span><span class="n">color_scheme</span><span class="p">,</span> <span class="n">doc</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">side</span><span class="p">(</span><span class="s2">"dark"</span><span class="p">)</span><span class="o">.</span><span class="n">label</span><span class="p">)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>dark Default Dark
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -776,6 +792,10 @@ values in its inline <code class="docutils literal notranslate"><span class="pre
 <span class="n">warn</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"red"</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"box"</span><span class="p">)</span>   <span class="c1"># fill from the theme, stroke red</span>
 <span class="n">warn</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="s2">"gold"</span>                                           <span class="c1"># set after the role: still wins</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">warn</span><span class="o">.</span><span class="n">style</span><span class="p">[</span><span class="s2">"stroke"</span><span class="p">],</span> <span class="n">warn</span><span class="o">.</span><span class="n">style</span><span class="p">[</span><span class="s2">"fill"</span><span class="p">],</span> <span class="n">warn</span><span class="o">.</span><span class="n">classes</span><span class="p">)</span>
+<span class="n">warn</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>red gold ['role-box']
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -927,6 +947,7 @@ elevation; with a <code class="docutils literal notranslate"><span class="pre">f
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"default"</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">menu</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="s2">"brutalist"</span>                                 <span class="c1"># hard offset shadows instead</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -952,6 +973,7 @@ ratio 1.25; <code class="docutils literal notranslate"><span class="pre">paper</
 <span class="n">doc</span><span class="o">.</span><span class="n">body</span><span class="p">(</span><span class="s2">"Body text at the base size"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A quote, muted and italic"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">220</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"quote"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A footnote"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">238</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"footnote"</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -966,6 +988,7 @@ ratio 1.25; <code class="docutils literal notranslate"><span class="pre">paper</
 <span class="n">doc</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="s2">"Bold claim"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">62</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">heading</span><span class="p">(</span><span class="s2">"Supporting point"</span><span class="p">,</span> <span class="n">level</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">body</span><span class="p">(</span><span class="s2">"Details in body text."</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">126</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1069,7 +1092,7 @@ roles, so an imported document restyles with <code class="docutils literal notra
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

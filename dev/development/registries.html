@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -508,6 +508,11 @@ walk through writing entries of each kind; this page is the map.</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">filter</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"glow"</span><span class="p">))</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['default', 'paper', 'print']
+35 formats
+&lt;function glow at 0x7f90a64e87c0&gt;
+</pre></div>
+</div>
 <p>The catalogs you browse (<code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.filters</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.effects</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.components</span></code>,
 …) look entries up in the same registries, so <code class="docutils literal notranslate"><span class="pre">svg.themes.list()</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.registry.theme.list()</span></code> agree.
 <code class="docutils literal notranslate"><span class="pre">svg.registry.list()</span></code> names every kind, and <code class="docutils literal notranslate"><span class="pre">getattr(svg.registry,</span> <span class="pre">kind)</span></code> is the registry of a kind held in a variable. From the command line,
@@ -547,9 +552,9 @@ walk through writing entries of each kind; this page is the map.</p>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"ember"</span><span class="p">)</span>
 </pre></div>
 </div>
-<figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/development-registries-1-0.svg" />
-</figure>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function ember at 0x7f908efb1ee0&gt;
+</pre></div>
+</div>
 <p>A taken name raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming the function or module that owns it, built-ins included;
 <code class="docutils literal notranslate"><span class="pre">replace=True</span></code> replaces one on purpose. <code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownNameError</span></code> is a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code>, a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> and an
 <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>, and every lookup raises it with one message, whether by call or attribute:
@@ -1024,7 +1029,7 @@ new built-in wants a name an example uses, rename the example.</p>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

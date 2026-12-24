@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -566,13 +566,11 @@ and shapes you register appear there as well, and editors see each shape’s arg
 <span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">wave</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="n">amplitude</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">wavelength</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">)</span>
 <span class="n">badge</span> <span class="o">=</span> <span class="n">paths</span><span class="o">.</span><span class="n">regular_polygon</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">corner_radius</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
 <span class="n">cutout</span> <span class="o">=</span> <span class="n">badge</span> <span class="o">-</span> <span class="n">paths</span><span class="o">.</span><span class="n">cross</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">85</span><span class="p">,</span> <span class="mi">14</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">badge</span><span class="p">,</span> <span class="n">cutout</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/reference-paths-0-0.svg" />
-<img alt="What the code above draws" src="../_images/reference-paths-0-1.svg" />
-<img alt="What the code above draws" src="../_images/reference-paths-0-2.svg" />
-</figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">rounded_rect</span></code> takes one <code class="docutils literal notranslate"><span class="pre">radius</span></code> for every corner or four, <code class="docutils literal notranslate"><span class="pre">(top_left,</span> <span class="pre">top_right,</span> <span class="pre">bottom_right,</span> <span class="pre">bottom_left)</span></code>; radii that do not fit shrink together, as CSS <code class="docutils literal notranslate"><span class="pre">border-radius</span></code> does, so a large radius gives a
 pill.</p>
@@ -582,6 +580,7 @@ pill.</p>
 <span class="n">card</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">rounded_rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">corner_radius</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
 <span class="n">tab</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">rounded_rect</span><span class="p">(</span><span class="mi">110</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">corner_radius</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">)</span>
 <span class="n">pill</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">rounded_rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">52</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">corner_radius</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -615,6 +614,10 @@ path or polygon, so every export format draws it. <code class="docutils literal 
 <span class="n">pie</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">Arc</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="n">start</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="mi">270</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
 <span class="n">pie</span><span class="o">.</span><span class="n">kind</span> <span class="o">=</span> <span class="s2">"chord"</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">star</span><span class="o">.</span><span class="n">points</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">star</span><span class="o">.</span><span class="n">angle</span><span class="p">),</span> <span class="n">hexagon</span><span class="o">.</span><span class="n">flatsided</span><span class="p">,</span> <span class="n">wheel</span><span class="o">.</span><span class="n">to_params</span><span class="p">())</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>[Point(x=49.9999999938469, y=20.0), Point(x=55.206604872460325, y=39.18837358663959), Point(x=73.4549444702045, y=31.295305939427305), Point(x=61.699134946935075, y=47.32974879582419), Point(x=79.2478373668239, y=56.675628012690595), Point(x=59.38197778750595, y=57.48187762495117), Point(x=63.0165121790705, y=77.02906603440283), Point(x=49.99999999661517, y=62.0), Point(x=36.98348783201701, y=77.0290660397423), Point(x=40.61802220827324, y=57.481877619658434), Point(x=20.752162635914488, y=56.675628024688265), Point(x=38.30086505457131, y=47.32974878922427), Point(x=26.545055522122706, y=31.295305949048686), Point(x=44.79339513363893, y=39.188373583702344)] -90 True {'cx': 150, 'cy': 50, 'radius': 12, 'teeth': 10}
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -647,6 +650,12 @@ gives the built elements a theme role; <code class="docutils literal notranslate
 <span class="nb">print</span><span class="p">(</span><span class="s2">"badge"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">shape</span><span class="o">.</span><span class="n">list</span><span class="p">(),</span> <span class="n">badge</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span><span class="o">.</span><span class="n">tag</span><span class="p">)</span>
 <span class="n">make</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">shape</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">)</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">shape</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>True g
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function badge at 0x7f907d408fe0&gt;
 </pre></div>
 </div>
 <p>Follow the conventions of the built-in presets so yours feel the same: position and size as
@@ -2629,7 +2638,7 @@ the crest; sawtooth starts at the trough and ramps up. Defaults to <code class="
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

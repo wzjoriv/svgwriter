@@ -1,9 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="122.96" height="122.96" viewBox="-18.48 -18.48 122.96 122.96" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" width="416" height="200" viewBox="0 0 416 200" version="1.1">
   <g>
-    <radialGradient id="s210b56_radialGradient1">
-      <stop offset="0" stop-color="#fde68a"/>
-      <stop offset="1" stop-color="#f97316"/>
-    </radialGradient>
-    <rect x="0" y="0" width="120" height="80" fill="url(#s210b56_radialGradient1) #fbac50" stroke="#bbbbbb" stroke-width="1"/>
+    <svg x="0" y="0" width="200" height="141.6058" viewBox="-8.5 -8.5 137 97" version="1.1">
+      <g>
+        <radialGradient id="s48d0b7_radialGradient1">
+          <stop offset="0" stop-color="#fde68a"/>
+          <stop offset="1" stop-color="#f97316"/>
+        </radialGradient>
+        <rect x="0" y="0" width="120" height="80" fill="url(#s48d0b7_radialGradient1) #fbac50" stroke="#bbbbbb" stroke-width="1"/>
+      </g>
+    </svg>
+    <svg x="216" y="0" width="200" height="200" viewBox="-18 -18 36 36" version="1.1">
+      <defs>
+        <radialGradient id="s48d0b7_radialGradient2">
+          <stop offset="0" stop-color="#fde68a"/>
+          <stop offset="1" stop-color="#f97316"/>
+        </radialGradient>
+      </defs>
+      <circle cx="0" cy="0" r="10" fill="url(#s48d0b7_radialGradient2) #fbac50"/>
+    </svg>
   </g>
 </svg>

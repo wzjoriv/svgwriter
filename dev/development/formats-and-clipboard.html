@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -536,6 +536,10 @@ the rest of svgwriter needs to find it:</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mime</span><span class="o">=</span><span class="s2">"image/x-icon"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># ico</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>png ('image/png', 'image/apng')
+ico
+</pre></div>
+</div>
 </section>
 <section id="recognition">
 <h2>Recognition<a class="headerlink" href="#recognition" title="Link to this heading">¶</a></h2>
@@ -557,6 +561,10 @@ when the content belongs to another format.</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"photo.jpg"</span><span class="p">,</span> <span class="n">mime</span><span class="o">=</span><span class="s2">"image/jpeg"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># png</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="sa">b</span><span class="s2">"plain words"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"notes.md"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># markdown</span>
 <span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>png
+markdown
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -582,6 +590,12 @@ bytes are recognized as above, so plain text stays text and a copied diagram com
 <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">)</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['image/png', 'text/plain']
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/development-formats-and-clipboard-2-0.svg" />
+</figure>
 <p>A format with a MIME type travels under that type even with no entry, so a package’s format copies and
 pastes on its own; an entry adds what the system needs beyond it.</p>
 <section id="three-kinds-of-entries">
@@ -722,7 +736,7 @@ three on one example format.</p>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

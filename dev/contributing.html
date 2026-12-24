@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="_static/custom.css?v=e4d089a7" />
     
     
 
@@ -643,7 +643,7 @@ a change touches what that job covers (the diagram importers, the Inkscape exten
 <td><p>Renders each tutorial step’s picture and each demo’s tile as a PNG (animations as GIF).</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">dev.py</span> <span class="pre">svgwriter</span> <span class="pre">snippets</span></code></p></td>
-<td><p>Pictures of what the docs’ code snippets draw.</p></td>
+<td><p>What the docs’ code snippets show: their pictures and printed text.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">dev.py</span> <span class="pre">svgwriter</span> <span class="pre">inkscape-install</span></code></p></td>
 <td><p>Copies <code class="docutils literal notranslate"><span class="pre">plugins/inkscape</span></code> into Inkscape’s user extensions folder (<code class="docutils literal notranslate"><span class="pre">%APPDATA%/inkscape/extensions/svgwriter</span></code> on Windows, <code class="docutils literal notranslate"><span class="pre">~/.config/inkscape/extensions/svgwriter</span></code> on Linux); <code class="docutils literal notranslate"><span class="pre">--dry-run</span></code> lists the files, <code class="docutils literal notranslate"><span class="pre">--target</span> <span class="pre">DIR</span></code> picks another folder.</p></td>
@@ -725,6 +725,11 @@ a change touches what that job covers (the diagram importers, the Inkscape exten
 <li><p>Code lives in the <code class="docutils literal notranslate"><span class="pre">svgwriter</span></code> package; modules whose names start with <code class="docutils literal notranslate"><span class="pre">_</span></code> are private and imported only
 inside their own package. Public names are re-exported with an explicit <code class="docutils literal notranslate"><span class="pre">__all__</span></code>.</p></li>
 <li><p>NumPy-style docstrings with type hints, and runnable examples for public functions.</p></li>
+<li><p>A guide’s Python blocks run in order as cells of one notebook, and the docs show under each block what
+the notebook would: printed text, the pictures <code class="docutils literal notranslate"><span class="pre">show()</span></code> draws, and the value of the last bare expression.
+A block that draws ends with what it shows (<code class="docutils literal notranslate"><span class="pre">doc</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.show()</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.show(a,</span> <span class="pre">b)</span></code>); a fragment that draws
+nothing worth showing adds <code class="docutils literal notranslate"><span class="pre">no-picture</span></code> after <code class="docutils literal notranslate"><span class="pre">python</span></code> on its opening fence. <code class="docutils literal notranslate"><span class="pre">tests/docs/test_snippets.py</span></code>
+checks both.</p></li>
 <li><p>Named constants live in <code class="docutils literal notranslate"><span class="pre">_constants.py</span></code> modules.</p></li>
 <li><p>Each module puts its public names first and its private <code class="docutils literal notranslate"><span class="pre">_helpers</span></code> after them. A helper that a
 public name needs while the module loads (a decorator, a default value, a base class, a table of
@@ -1058,7 +1063,7 @@ skipped with the reason in the report.</p></li>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="_static/copybutton.js?v=3a14cefc"></script>
+    <script src="_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
     <script src="_static/replay.js?v=416ed1e6"></script>
     <script src="_static/sidebar.js?v=ba92317a"></script>

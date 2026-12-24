@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -529,6 +529,10 @@
 <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"shape"</span><span class="p">,</span> <span class="s2">"badge"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"size"</span><span class="p">,</span> <span class="s2">"poster-50x70"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"pattern"</span><span class="p">,</span> <span class="s2">"pavers"</span><span class="p">),</span>
                    <span class="p">(</span><span class="s2">"interaction"</span><span class="p">,</span> <span class="s2">"glow"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"font"</span><span class="p">,</span> <span class="s2">"Brand Serif"</span><span class="p">)]:</span>
     <span class="nb">getattr</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="p">,</span> <span class="n">kind</span><span class="p">)</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>50cm
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -597,6 +601,11 @@ names are the extension API every element carries; anything starting with <code 
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="o">.</span><span class="n">registered</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">Category</span><span class="o">.</span><span class="n">SHAPE</span><span class="p">)))</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>True Category.SHAPE None
+['height', 'rx', 'ry', 'width', 'x', 'y'] (('x1', 'y1'), ('x2', 'y2'))
+7
+</pre></div>
+</div>
 </section>
 <section id="themes">
 <h2>Themes<a class="headerlink" href="#themes" title="Link to this heading">¶</a></h2>
@@ -607,6 +616,7 @@ names are the extension API every element carries; anything starting with <code 
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"box"</span><span class="p">)</span>          <span class="c1"># the brand's primary color, by role</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Brand"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">36</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"brand"</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -690,7 +700,7 @@ names are the extension API every element carries; anything starting with <code 
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../../_static/replay.js?v=416ed1e6"></script>
     <script src="../../_static/sidebar.js?v=ba92317a"></script>

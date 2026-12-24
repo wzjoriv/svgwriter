@@ -21,6 +21,7 @@ page.rect(10, 10, 190, 40, fill="steelblue")
 page.text("A4, in mm", x=20, y=36, font_size=18, fill="white")
 # page.save("print.png", dpi=300)
 spin = svg.rect(0, 0, 4, 2, fill="tomato") @ svg.turn(0.25)  # angles: deg, rad, turn (svg.units.grad too)
+svg.show(page, spin)
 ```
 
 Lengths read as text build a length too: `svg.Length("10mm") == svg.mm(10)`, `svg.Length("50%")`.
@@ -120,6 +121,7 @@ auto = svg.Document()
 auto.rect(0, 0, "100%", "100%", fill="whitesmoke")
 auto.circle(20, 20, 20)
 print(auto.content_bbox())                   # the circle only; the backdrop fills the 40 by 40 page
+svg.show(page, label, auto)
 ```
 
 ## Units in transforms and motion
@@ -137,6 +139,7 @@ label = svg.rect(0, 0, 20, 10, fill="teal").translate(svg.mm(5), svg.mm(5))  # n
 page.add(label)
 print(label.matrix)                                # translate(5): five millimeters
 page.circle(0, 0, 3, fill="tomato").place(svg.cm(5), svg.mm(25)).animate.slide_in(distance=svg.mm(30))
+page
 ```
 
 The everyday units are on `svg` itself: `px`, `pt`, `mm`, `cm`, `inch`, `em`, `percent`, `deg`, `rad` and
@@ -184,6 +187,7 @@ try:
 except TypeError as error:
     print(error)                             # width needs a length, got length²
 tip = svg.mm(10) @ svg.deg(30)               # a Point: 10mm at 30 degrees from +x
+box
 ```
 
 Quantities keep the unit of the first length and angle in them, with the number in that unit:
@@ -230,6 +234,7 @@ ys = np.array([0, 5, 0, 5, 0]) * svg.mm      # the same, written the other way r
 zigzag = svg.polyline(np.column_stack([xs, ys]), fill="none", stroke="black")
 dots = svg.batch.circles(xs, ys, 2).rotate(svg.turn([0, 0.1, 0.2, 0.3, 0.4]))
 print(svg.inch([1, 2]), svg.rad([np.pi]))    # [ 96. 192.] [180.]
+svg.show(zigzag, dots)
 ```
 
 Single numbers still give a `Length` or `Angle`. `em`, `ex` and `percent` raise

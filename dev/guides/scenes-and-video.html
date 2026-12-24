@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -526,6 +526,7 @@ and <code class="docutils literal notranslate"><span class="pre">scene.snapshot(
         <span class="bp">self</span><span class="o">.</span><span class="n">dot</span><span class="o">.</span><span class="n">r</span> <span class="o">=</span> <span class="mi">5</span>                    <span class="c1"># ignored: the r tween wins</span>
 
 <span class="n">frame</span> <span class="o">=</span> <span class="n">Drift</span><span class="p">()</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>                   <span class="c1"># cx 60 from Python, r 20 from SMIL, fully faded in</span>
+<span class="n">frame</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -544,6 +545,7 @@ Python too:</p>
 <span class="c1"># doc.to_video(fps=30).save("fade.mp4")</span>
 <span class="c1"># doc.save("fade.webm", fps=30)          # the same in one step: .mp4, .webm, .mov and .m4v</span>
 <span class="c1"># Pulse().to_video(format="gif")         # a scene (below); also "webm", "mov", "m4v", "apng"</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -613,10 +615,6 @@ backends and marks the one in use. To pick one, pass it per call or for the sess
 <span class="c1"># svg.video.Footage("clip.mp4", decoder="pyav")            # reading</span>
 </pre></div>
 </div>
-<figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-scenes-and-video-2-0.svg"><img alt="What the code above draws" src="../_images/guides-scenes-and-video-2-0.svg" style="width: 160px;" />
-</a>
-</figure>
 <p>Every API that writes video takes <code class="docutils literal notranslate"><span class="pre">encoder=</span></code> (<code class="docutils literal notranslate"><span class="pre">doc.to_video</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.save</span></code> of a video file, <code class="docutils literal notranslate"><span class="pre">scene.to_video</span></code>,
 <code class="docutils literal notranslate"><span class="pre">scene.save</span></code>, <code class="docutils literal notranslate"><span class="pre">footage.save</span></code>, <code class="docutils literal notranslate"><span class="pre">sweep.save</span></code>, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">animate</span> <span class="pre">--encoder</span></code>), and <code class="docutils literal notranslate"><span class="pre">Footage</span></code> takes <code class="docutils literal notranslate"><span class="pre">decoder=</span></code>. A chosen
 backend that cannot handle the file raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming the ones that can. Settings live on the
@@ -652,14 +650,12 @@ the drawing play as well, so a scene can use presets, Python, or both.</p>
 <span class="n">frames</span><span class="p">[</span><span class="mi">12</span><span class="p">]</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"frame.png"</span><span class="p">)</span>    <span class="c1"># one frame as an image; frames[12].export("webp") for bytes</span>
 <span class="c1"># pulse.to_video()               # the video as svg.video.Footage, cached</span>
 <span class="c1"># pulse.save()                   # Pulse.mp4; or save("pulse.gif"), save("pulse.png") for numbered frames</span>
+<span class="n">frames</span><span class="p">[</span><span class="mi">12</span><span class="p">]</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-scenes-and-video-3-0.svg"><img alt="What the code above draws" src="../_images/guides-scenes-and-video-3-0.svg" style="width: 133px;" />
+<a class="reference internal image-reference" href="../_images/guides-scenes-and-video-3-0.svg"><img alt="What the code above draws" src="../_images/guides-scenes-and-video-3-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-scenes-and-video-3-1.svg"><img alt="What the code above draws" src="../_images/guides-scenes-and-video-3-1.svg" style="width: 160px;" />
-</a>
-</figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">build</span></code> receives the document rather than returning one, so the size is declared once, as class
 attributes, and <code class="docutils literal notranslate"><span class="pre">build</span></code> holds only drawing code. It runs when the scene is created; keep the elements
@@ -709,6 +705,7 @@ keyword-only with a default (checked when the function is decorated):</p>
 <span class="n">garden</span> <span class="o">=</span> <span class="n">Garden</span><span class="p">()</span>
 <span class="n">motion</span> <span class="o">=</span> <span class="n">garden</span><span class="o">.</span><span class="n">bake</span><span class="p">(</span><span class="n">loop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>   <span class="c1"># an SVG that plays the sway and the sun's color</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"sway"</span><span class="p">)</span>
+<span class="n">motion</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -742,6 +739,7 @@ call’s <code class="docutils literal notranslate"><span class="pre">duration=<
 
 <span class="n">middle</span> <span class="o">=</span> <span class="n">Slider</span><span class="p">()</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="n">progress</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>   <span class="c1"># the scene's middle, 2 s; seconds and progress are exclusive</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"slide"</span><span class="p">)</span>
+<span class="n">middle</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -758,6 +756,7 @@ automatically (no ffmpeg needed):</p>
                                           <span class="c1"># the frame is the one the video shows at 1 s</span>
 <span class="c1"># garden.save("garden.svg")               # plays in a browser like the video</span>
 <span class="c1"># garden.save("garden.pptx")              # slide effects where PowerPoint has them</span>
+<span class="n">frame</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -831,8 +830,12 @@ the document. <code class="docutils literal notranslate"><span class="pre">doc.a
 <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Live"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"page.svg"</span><span class="p">)</span>      <span class="c1"># plays in a browser</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"overlay.mp4"</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-scenes-and-video-7-0.svg" />
+</figure>
 <p><code class="docutils literal notranslate"><span class="pre">start</span></code> is the second of footage shown when the document begins; at document time <code class="docutils literal notranslate"><span class="pre">t</span></code> the frame at
 <code class="docutils literal notranslate"><span class="pre">start</span> <span class="pre">+</span> <span class="pre">t</span></code> shows, holding the last frame at the end unless <code class="docutils literal notranslate"><span class="pre">loop=True</span></code>. <code class="docutils literal notranslate"><span class="pre">time</span></code> picks the still frame (the
 poster, <code class="docutils literal notranslate"><span class="pre">start</span></code> by default). <code class="docutils literal notranslate"><span class="pre">controls</span></code>, <code class="docutils literal notranslate"><span class="pre">autoplay</span></code> (on by default), <code class="docutils literal notranslate"><span class="pre">loop</span></code> and <code class="docutils literal notranslate"><span class="pre">muted</span></code> (on by default;
@@ -880,9 +883,6 @@ poster stays until <code class="docutils literal notranslate"><span class="pre">
 <span class="c1"># Overlay().to_video().save("overlay.mp4")</span>
 </pre></div>
 </div>
-<figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-scenes-and-video-8-0.svg" />
-</figure>
 </section>
 </section>
 
@@ -966,7 +966,7 @@ poster stays until <code class="docutils literal notranslate"><span class="pre">
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

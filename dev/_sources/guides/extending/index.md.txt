@@ -24,6 +24,7 @@ doc = svg.Document(100, 60)
 doc.circle(50, 30, 20).effect.ember(color="#dc2626")
 print("ember" in svg.registry.effect.list())
 svg.registry.effect.unregister("ember")          # tests and notebooks can clean up
+doc
 ```
 
 The first positional parameter is what the entry works on, and every option is keyword-only with a

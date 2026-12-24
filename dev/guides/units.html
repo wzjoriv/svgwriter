@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -528,12 +528,14 @@ unless you change it; see <a class="reference internal" href="#default-units">De
 <span class="n">page</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A4, in mm"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">36</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
 <span class="c1"># page.save("print.png", dpi=300)</span>
 <span class="n">spin</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span> <span class="o">@</span> <span class="n">svg</span><span class="o">.</span><span class="n">turn</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span>  <span class="c1"># angles: deg, rad, turn (svg.units.grad too)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">page</span><span class="p">,</span> <span class="n">spin</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>120mm 1.0000000000000002
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-units-0-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-units-0-1.svg" />
-</figcaption>
 </figure>
 <p>Lengths read as text build a length too: <code class="docutils literal notranslate"><span class="pre">svg.Length(&quot;10mm&quot;)</span> <span class="pre">==</span> <span class="pre">svg.mm(10)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Length(&quot;50%&quot;)</span></code>.</p>
 <p>A document sized in a physical unit with a matching <code class="docutils literal notranslate"><span class="pre">viewBox</span></code>, such as <code class="docutils literal notranslate"><span class="pre">svg.Document(size=&quot;a4&quot;)</span></code> or
@@ -566,6 +568,9 @@ on, and comparisons and <code class="docutils literal notranslate"><span class="
 <span class="n">svg</span><span class="o">.</span><span class="n">turn</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span> <span class="o">==</span> <span class="mi">180</span>      <span class="c1"># True</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>True
+</pre></div>
+</div>
 <p><code class="docutils literal notranslate"><span class="pre">svg.units.default(...)</span></code> changes those units. A length unit sets the length default, an angle unit
 the angle default, and one of each sets both. Called on its own it applies to the whole process, in
 every thread:</p>
@@ -573,6 +578,9 @@ every thread:</p>
 <span class="n">svg</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">default</span><span class="p">(</span><span class="s2">"rad"</span><span class="p">)</span>          <span class="c1"># ... next to angles, radians</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">default</span><span class="p">(</span><span class="s2">"mm"</span><span class="p">,</span> <span class="s2">"rad"</span><span class="p">)</span>    <span class="c1"># both at once</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">default</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="s2">"deg"</span><span class="p">)</span>      <span class="c1"># back to user units and degrees</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>svg.units.default('', 'deg')
 </pre></div>
 </div>
 <p>As a context manager it applies inside the block only, in the current thread or async task, and the
@@ -585,6 +593,9 @@ one kind keeps the outer block’s other one:</p>
     <span class="k">with</span> <span class="n">svg</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">default</span><span class="p">(</span><span class="s2">"in"</span><span class="p">):</span>
         <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>     <span class="c1"># 25.4mm; angles still count turns</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="o">==</span> <span class="mi">5</span>            <span class="c1"># False again: 5 is user units</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>False
 </pre></div>
 </div>
 <p>Scaling is unchanged (<code class="docutils literal notranslate"><span class="pre">svg.mm(10)</span> <span class="pre">*</span> <span class="pre">3</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.mm(10)</span> <span class="pre">/</span> <span class="pre">4</span></code>), a length and an angle never add, and
@@ -619,13 +630,17 @@ give absolute lengths.</p>
 <span class="n">auto</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"100%"</span><span class="p">,</span> <span class="s2">"100%"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"whitesmoke"</span><span class="p">)</span>
 <span class="n">auto</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">auto</span><span class="o">.</span><span class="n">content_bbox</span><span class="p">())</span>                   <span class="c1"># the circle only; the backdrop fills the 40 by 40 page</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">page</span><span class="p">,</span> <span class="n">label</span><span class="p">,</span> <span class="n">auto</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>50% None
+BBox(x=0.0, y=0.0, width=100.0, height=10.0)
+20.0
+BBox(x=0.0, y=0.0, width=40.0, height=40.0)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-units-4-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-units-4-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-units-4-2.svg" />
-</figcaption>
 </figure>
 </section>
 <section id="units-in-transforms-and-motion">
@@ -641,6 +656,10 @@ give absolute lengths.</p>
 <span class="n">page</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">label</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">label</span><span class="o">.</span><span class="n">matrix</span><span class="p">)</span>                                <span class="c1"># translate(5): five millimeters</span>
 <span class="n">page</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">cm</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">25</span><span class="p">))</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">slide_in</span><span class="p">(</span><span class="n">distance</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">30</span><span class="p">))</span>
+<span class="n">page</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>translate(5 5)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -656,6 +675,10 @@ inch and <code class="docutils literal notranslate"><span class="pre">svg.turn</
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">grad</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"deg"</span><span class="p">))</span>                         <span class="c1"># 90deg</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>126720in 1500000mm 3pc
+90deg
+</pre></div>
+</div>
 <p><code class="docutils literal notranslate"><span class="pre">svg.length(value,</span> <span class="pre">unit)</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.angle(value,</span> <span class="pre">unit)</span></code> take the unit as text, spelled short or in full
 (<code class="docutils literal notranslate"><span class="pre">&quot;mm&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;millimeters&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;inches&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;degrees&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;gon&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;turns&quot;</span></code>, …); output always uses the
 short suffix. Text also takes units with no factory, written in the nearest unit: lengths <code class="docutils literal notranslate"><span class="pre">dm</span></code>, <code class="docutils literal notranslate"><span class="pre">dam</span></code>,
@@ -663,6 +686,10 @@ short suffix. Text also takes units with no factory, written in the nearest unit
 <code class="docutils literal notranslate"><span class="pre">nrad</span></code> and <code class="docutils literal notranslate"><span class="pre">right</span></code> (a right angle), each spelled short or in full (<code class="docutils literal notranslate"><span class="pre">&quot;arcminutes&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;nanometers&quot;</span></code>, …).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">length</span><span class="p">(</span><span class="mf">1.2</span><span class="p">,</span> <span class="s2">"meters"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">length</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"ft"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Length</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"3 inches"</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="mf">0.25</span><span class="p">,</span> <span class="s2">"turns"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">angle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="s2">"gon"</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"deg"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Angle</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"30'"</span><span class="p">))</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>1200mm 24in 3in
+0.25turn 90deg 0.5deg
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">em</span></code>, <code class="docutils literal notranslate"><span class="pre">ex</span></code> and <code class="docutils literal notranslate"><span class="pre">%</span></code> only combine with themselves, because converting them needs a font size or a
@@ -685,6 +712,11 @@ accepts the dimension it needs, so mistakes surface where the value is used:</p>
 <span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>                             <span class="c1"># width needs a length, got length²</span>
 <span class="n">tip</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">@</span> <span class="n">svg</span><span class="o">.</span><span class="n">deg</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>               <span class="c1"># a Point: 10mm at 30 degrees from +x</span>
+<span class="n">box</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>600mm² 15mm 1.0000000000000002 45deg
+width needs a length, got length²
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -697,6 +729,10 @@ needs an element to resolve against.</p>
 <p>Lengths and angles also round and take remainders, keeping the left unit and converting the right:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mf">2.3456</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">%</span> <span class="n">svg</span><span class="o">.</span><span class="n">cm</span><span class="p">(</span><span class="mf">0.3</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">//</span> <span class="n">svg</span><span class="o">.</span><span class="n">cm</span><span class="p">(</span><span class="mf">0.3</span><span class="p">))</span>   <span class="c1"># 2.35mm 1mm 3.0</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">divmod</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">3</span><span class="p">)),</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">//</span> <span class="mi">3</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">deg</span><span class="p">(</span><span class="mi">370</span><span class="p">)</span> <span class="o">%</span> <span class="n">svg</span><span class="o">.</span><span class="n">deg</span><span class="p">(</span><span class="mi">360</span><span class="p">))</span>     <span class="c1"># (3.0, 1mm) 3mm 10deg</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>2.35mm 1mm 3.0
+(3.0, Length(value=1.0, unit=&lt;Unit.MM: 'mm'&gt;)) 3mm 10deg
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">length</span> <span class="pre">//</span> <span class="pre">length</span></code> is a whole number of times it fits, <code class="docutils literal notranslate"><span class="pre">length</span> <span class="pre">%</span> <span class="pre">length</span></code> the remainder, and a plain
@@ -713,6 +749,12 @@ user units, and a point with no page converts at 96 per inch.</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">turn</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span><span class="o">.</span><span class="n">arc_length</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">20</span><span class="p">)))</span>            <span class="c1"># 31.4159mm</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>20deg -340deg
+0deg 270deg
+0.49999999999999994 90deg 20deg
+31.4159mm
+</pre></div>
+</div>
 </section>
 <section id="arrays-of-lengths-and-angles">
 <h2>Arrays of lengths and angles<a class="headerlink" href="#arrays-of-lengths-and-angles" title="Link to this heading">¶</a></h2>
@@ -726,12 +768,14 @@ angle argument takes, so the result goes straight into points, polylines and bat
 <span class="n">zigzag</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">polyline</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">]),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
 <span class="n">dots</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">circles</span><span class="p">(</span><span class="n">xs</span><span class="p">,</span> <span class="n">ys</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">turn</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">]))</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">inch</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]),</span> <span class="n">svg</span><span class="o">.</span><span class="n">rad</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">]))</span>    <span class="c1"># [ 96. 192.] [180.]</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">zigzag</span><span class="p">,</span> <span class="n">dots</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>[ 96. 192.] [180.]
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-units-11-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-units-11-1.svg" />
-</figcaption>
 </figure>
 <p>Single numbers still give a <code class="docutils literal notranslate"><span class="pre">Length</span></code> or <code class="docutils literal notranslate"><span class="pre">Angle</span></code>. <code class="docutils literal notranslate"><span class="pre">em</span></code>, <code class="docutils literal notranslate"><span class="pre">ex</span></code> and <code class="docutils literal notranslate"><span class="pre">percent</span></code> raise
 <code class="docutils literal notranslate"><span class="pre">svg.errors.RelativeLengthError</span></code> for arrays, since they only resolve against an element.</p>
@@ -815,7 +859,7 @@ angle argument takes, so the result goes straight into points, polylines and bat
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

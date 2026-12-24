@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -506,8 +506,12 @@ application copied.</p>
 
 <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
 <span class="c1"># ['image/svg+xml', 'application/x-office-drawing', 'image/png', 'text/html', 'text/plain']</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-clipboard-0-0.svg" />
+</figure>
 <section id="copying">
 <h2>Copying<a class="headerlink" href="#copying" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">copy</span></code> takes a document, an element (an image included), a list of elements (copied as one group), anything
@@ -588,6 +592,9 @@ default would replace it:</p>
 <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"application/vnd.jgraph.mxfile"</span><span class="p">])</span>              <span class="c1"># then paste in draw.io</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['application/vnd.jgraph.mxfile']
+</pre></div>
+</div>
 <p>Copy them on their own: Excalidraw and draw.io paste a picture first whenever the clipboard has one, and
 two formats that share a slot can’t go together (<code class="docutils literal notranslate"><span class="pre">copy</span></code> raises <code class="docutils literal notranslate"><span class="pre">ClipboardError</span></code> naming both). Pasting goes
 the other way without asking: what Excalidraw or draw.io copied arrives as text, and <code class="docutils literal notranslate"><span class="pre">clip.to(svg.Document)</span></code>
@@ -596,6 +603,9 @@ recognizes it and reads their shapes.</p>
 written richest first:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"image/png"</span><span class="p">])</span>          <span class="c1"># a picture only</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="s2">"plain words"</span><span class="p">)</span>                       <span class="c1"># text only</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['text/plain']
 </pre></div>
 </div>
 <p>The Office drawing data needs the <code class="docutils literal notranslate"><span class="pre">office</span></code> extra (<a class="reference internal" href="../start/extras.html"><span class="doc">Optional extras</span></a>); without it <code class="docutils literal notranslate"><span class="pre">copy</span></code> leaves that
@@ -615,14 +625,25 @@ and nothing read until you ask. Formats svgwriter does not know are there too, u
 <span class="n">clip</span><span class="o">.</span><span class="n">as_dict</span><span class="p">()</span>               <span class="c1"># {'image/svg+xml': 694, 'image/png': 3645, ...}</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>{'application/x-office-drawing': 4441,
+ 'image/png': 2145,
+ 'image/svg+xml': 341,
+ 'text/html': 2933,
+ 'text/plain': 341}
+</pre></div>
+</div>
 <p><code class="docutils literal notranslate"><span class="pre">clip.to(T)</span></code> converts the richest format that can become <code class="docutils literal notranslate"><span class="pre">T</span></code>, so a drawing copied from Inkscape,
 Excalidraw, draw.io or PowerPoint comes back as a document and a screenshot as an image:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">drawing</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span>                         <span class="c1"># SVG, then PDF, PNG, ..., then text it recognizes</span>
 <span class="n">photo</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">)</span>                              <span class="c1"># PNG, JPEG, TIFF, GIF, a Windows bitmap</span>
 <span class="n">words</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>                                    <span class="c1"># text</span>
 <span class="n">picture</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">,</span> <span class="n">mime</span><span class="o">=</span><span class="s2">"image/png"</span><span class="p">)</span>       <span class="c1"># this format only</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">drawing</span><span class="p">,</span> <span class="n">photo</span><span class="p">,</span> <span class="n">picture</span><span class="p">)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-clipboard-4-0.svg" />
+</figure>
 <p>When nothing on offer converts, the error lists each format and what it can become. A <code class="docutils literal notranslate"><span class="pre">Clip</span></code> is a snapshot:
 if the clipboard changes before a format is read, reading it raises <code class="docutils literal notranslate"><span class="pre">svg.errors.ClipboardError</span></code>; paste
 again. <code class="docutils literal notranslate"><span class="pre">svg.clipboard.clear()</span></code> empties the clipboard.</p>
@@ -661,8 +682,12 @@ while it handles a click or key press, so call <code class="docutils literal not
 the browser takes it. Pasting waits for the page, so await it:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">clip</span> <span class="o">=</span> <span class="k">await</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste_async</span><span class="p">()</span>
 <span class="n">drawing</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span>
+<span class="n">drawing</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-clipboard-5-0.svg" />
+</figure>
 <p>The browser may ask the user to allow pasting first (a permission prompt in Chrome and Edge, a “Paste”
 button in Firefox and Safari); <code class="docutils literal notranslate"><span class="pre">paste_async</span></code> waits for the answer and raises <code class="docutils literal notranslate"><span class="pre">svg.errors.ClipboardError</span></code> if
 pasting is refused. It reads every format at once, so the <code class="docutils literal notranslate"><span class="pre">Clip</span></code> it returns reads and converts without
@@ -683,6 +708,12 @@ through the same reader <code class="docutils literal notranslate"><span class="
 <span class="n">clip</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['image/svg+xml', 'application/x-office-drawing', 'image/png', 'text/html', 'text/plain']
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-clipboard-6-0.svg" />
+</figure>
 <p>An entry in <code class="docutils literal notranslate"><span class="pre">svg.registry.clipboard_format</span></code> adds the names other systems give a format, the systems <code class="docutils literal notranslate"><span class="pre">copy</span></code>
 writes it on (<code class="docutils literal notranslate"><span class="pre">platforms=</span></code>, <code class="docutils literal notranslate"><span class="pre">()</span></code> for only when named), a different envelope around the format’s bytes
 (<code class="docutils literal notranslate"><span class="pre">format=</span></code>, <code class="docutils literal notranslate"><span class="pre">wrap=</span></code>, <code class="docutils literal notranslate"><span class="pre">unwrap=</span></code>), or a writer and reader of its own for content with no file format.
@@ -771,7 +802,7 @@ fit.</p>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

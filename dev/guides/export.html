@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -508,13 +508,15 @@
 <span class="n">data</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"eps"</span><span class="p">)</span>                      <span class="c1"># bytes or str, without a file</span>
 <span class="n">again</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"figure.svg"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">writers</span><span class="p">(),</span> <span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">readers</span><span class="p">())</span>
+<span class="n">again</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['pptx', 'docx', 'xlsx', 'dot', 'mermaid', 'd2', 'drawio', 'geojson', 'wkt', 'html', 'emf', 'dxf', 'hpgl', 'gcode', 'fcm', 'tiff', 'png', 'jpeg', 'webp', 'bmp', 'gif', 'pnm', 'ico', 'icns', 'excalidraw', 'svg', 'sprite', 'svgz', 'pdf', 'tikz', 'eps', 'video'] ['pptx', 'docx', 'xlsx', 'dot', 'mermaid', 'plantuml', 'd2', 'drawio', 'geojson', 'wkt', 'html', 'dxf', 'hpgl', 'gcode', 'fcm', 'tiff', 'png', 'jpeg', 'webp', 'bmp', 'gif', 'pnm', 'ico', 'icns', 'excalidraw', 'svg', 'sprite', 'text', 'markdown', 'pdf', 'tikz', 'eps', 'video']
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-export-0-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-0-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-0-2.svg" />
-</figcaption>
+<a class="reference internal image-reference" href="../_images/guides-export-0-0.svg"><img alt="What the code above draws" src="../_images/guides-export-0-0.svg" style="width: 160px;" />
+</a>
 </figure>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -785,6 +787,7 @@ pass <code class="docutils literal notranslate"><span class="pre">plain=True</sp
     <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure.svg"</span><span class="p">)</span>                  <span class="c1"># &lt;g inkscape:groupmode="layer" inkscape:label="Shapes"&gt;</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure-plain.svg"</span><span class="p">,</span> <span class="n">plain</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># &lt;g&gt;, with no inkscape or sodipodi namespace</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -807,14 +810,11 @@ requirement:</p>
 <span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>                         <span class="c1"># 'pdf'; None when nothing recognizes the data</span>
 <span class="n">again</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>                <span class="c1"># no format needed for bytes or text</span>
 <span class="n">chart</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"flowchart LR</span><span class="se">\n</span><span class="s2">  A --&gt; B"</span><span class="p">)</span>   <span class="c1"># Mermaid, from its first keyword</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">again</span><span class="p">,</span> <span class="n">chart</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-export-2-0.svg"><img alt="What the code above draws" src="../_images/guides-export-2-0.svg" style="width: 110px;" />
-</a>
-<a class="reference internal image-reference" href="../_images/guides-export-2-1.svg"><img alt="What the code above draws" src="../_images/guides-export-2-1.svg" style="width: 160px;" />
-</a>
-</figcaption>
+<img alt="What the code above draws" src="../_images/guides-export-2-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">Document.open(path)</span></code> and <code class="docutils literal notranslate"><span class="pre">Document.open_all</span></code> choose like this:</p>
 <ol class="arabic simple">
@@ -1166,6 +1166,7 @@ state), for example <code class="docutils literal notranslate"><span class="pre"
 <span class="n">card</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">drop_shadow</span><span class="p">())</span>
 <span class="c1"># card.save("card.pptx")                   # the shadowed card becomes a picture</span>
 <span class="c1"># card.save("card.pptx", fallback="drop")  # an editable card without its shadow</span>
+<span class="n">card</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1189,6 +1190,7 @@ to change it), with curves cut into segments no more than <code class="docutils 
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"panel.dxf"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"panel.gcode"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"laser"</span><span class="p">,</span> <span class="n">powers</span><span class="o">=</span><span class="p">{</span><span class="s2">"Engrave"</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span> <span class="s2">"Cut"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">})</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"panel.hpgl"</span><span class="p">,</span> <span class="n">pens</span><span class="o">=</span><span class="p">{</span><span class="s2">"Engrave"</span><span class="p">:</span> <span class="mi">2</span><span class="p">})</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1234,6 +1236,7 @@ at its real size. Put each piece’s cut line on a layer with <code class="docut
 
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badge-print.svg"</span><span class="p">,</span> <span class="n">cutter</span><span class="o">=</span><span class="s2">"print-then-cut"</span><span class="p">)</span>   <span class="c1"># art grouped with its cut line, for print then cut</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badge-cut.svg"</span><span class="p">,</span> <span class="n">cutter</span><span class="o">=</span><span class="s2">"cut-only"</span><span class="p">)</span>            <span class="c1"># the cut lines alone, for cutting vinyl or card</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1327,6 +1330,7 @@ reader of the file may lack the fonts:</p>
 <span class="n">memo</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"memo.pdf"</span><span class="p">)</span>                  <span class="c1"># selectable text</span>
 <span class="n">memo</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"memo.pdf"</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>      <span class="c1"># glyph outlines only</span>
 <span class="n">memo</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"memo.tex"</span><span class="p">)</span>
+<span class="n">memo</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1370,12 +1374,11 @@ colors) or translucent stops (shadings are opaque). The export’s <code class="
 not change the picture.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"memo.pdf"</span><span class="p">,</span> <span class="n">page</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">picture</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"memo.tex"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">page</span><span class="p">,</span> <span class="n">picture</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-export-7-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-7-1.svg" />
-</figcaption>
 </figure>
 </section>
 <section id="page-sizes">
@@ -1397,14 +1400,14 @@ are pixels. <code class="docutils literal notranslate"><span class="pre">dpi=</s
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="s2">"poster-50x70"</span><span class="p">,</span> <span class="s2">"50cm"</span><span class="p">,</span> <span class="s2">"70cm"</span><span class="p">)</span>         <span class="c1"># your own, also svg.sizes.poster_50x70</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">list</span><span class="p">()[:</span><span class="mi">6</span><span class="p">],</span> <span class="n">svg</span><span class="o">.</span><span class="n">sizes</span><span class="o">.</span><span class="n">poster_50x70</span><span class="o">.</span><span class="n">landscape</span><span class="p">)</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"poster-50x70"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">poster</span><span class="p">,</span> <span class="n">wide</span><span class="p">,</span> <span class="n">slide</span><span class="p">,</span> <span class="n">typed</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['a0', 'a1', 'a2', 'a3', 'a4', 'a5'] 70cm x 50cm
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-export-8-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-8-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-8-2.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-8-3.svg" />
-</figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">svg.sizes.&lt;name&gt;</span></code> gives a <code class="docutils literal notranslate"><span class="pre">PageSize</span></code> for every registered size with the name turned into an identifier
 (<code class="docutils literal notranslate"><span class="pre">svg.sizes.slide_16_9</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.sizes.instagram_story</span></code>), so an editor completes it; <code class="docutils literal notranslate"><span class="pre">.landscape</span></code> and <code class="docutils literal notranslate"><span class="pre">.portrait</span></code>
@@ -1462,13 +1465,11 @@ slide per document, and use <code class="docutils literal notranslate"><span cla
 <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">save_all</span><span class="p">([</span><span class="n">cover</span><span class="p">,</span> <span class="n">body</span><span class="p">],</span> <span class="s2">"deck.pptx"</span><span class="p">)</span>             <span class="c1"># two slides</span>
 <span class="n">pages</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open_all</span><span class="p">(</span><span class="s2">"report.pdf"</span><span class="p">)</span>             <span class="c1"># [Document, Document]</span>
 <span class="n">second</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"deck.pptx"</span><span class="p">,</span> <span class="n">slide</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>        <span class="c1"># one slide, as before</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">cover</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">second</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-export-9-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-9-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-9-2.svg" />
-</figcaption>
 </figure>
 <p>A PDF page takes the size of its document. A PowerPoint deck has one slide size, so it fits the
 widest and the tallest drawing, and smaller drawings are centered on their slides. An icon sprite
@@ -1511,12 +1512,11 @@ so regenerating and comparing bytes tells whether checked-in assets are stale.</
 <span class="n">light</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"favicon.ico"</span><span class="p">,</span> <span class="n">sizes</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">48</span><span class="p">))</span>
 <span class="n">light</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"logo.icns"</span><span class="p">)</span>
 <span class="n">logo</span><span class="p">(</span><span class="n">color_scheme</span><span class="o">=</span><span class="s2">"dark"</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"logo-dark.svg"</span><span class="p">)</span>
+<span class="n">light</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-export-11-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-export-11-1.svg" />
-</figcaption>
 </figure>
 <p>Variants are themes and their sides (<a class="reference internal" href="themes.html"><span class="std std-doc">Themes</span></a>): <code class="docutils literal notranslate"><span class="pre">logo(color_scheme=&quot;dark&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">logo(&quot;mono&quot;)</span></code>, or any
 <code class="docutils literal notranslate"><span class="pre">svg.themes.get(&quot;default&quot;).replace(palette={...})</span></code>. <code class="docutils literal notranslate"><span class="pre">tutorial/12_capstone/02_logo/logo.py</span></code> in the repository is a complete version with light, dark and mono variants and the full
@@ -1550,14 +1550,11 @@ what it does. Creating the class registers it, so <code class="docutils literal 
 <span class="n">zigzag</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"zigzag.lines"</span><span class="p">)</span>
 <span class="n">again</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"zigzag.lines"</span><span class="p">)</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">format</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"lines"</span><span class="p">)</span>                      <span class="c1"># plugins and tests can clean up</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">zigzag</span><span class="p">,</span> <span class="n">again</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-export-12-0.svg"><img alt="What the code above draws" src="../_images/guides-export-12-0.svg" style="width: 121px;" />
-</a>
-<a class="reference internal image-reference" href="../_images/guides-export-12-1.svg"><img alt="What the code above draws" src="../_images/guides-export-12-1.svg" style="width: 160px;" />
-</a>
-</figcaption>
+<img alt="What the code above draws" src="../_images/guides-export-12-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">binary=True</span></code> (the default) means <code class="docutils literal notranslate"><span class="pre">write</span></code> returns <code class="docutils literal notranslate"><span class="pre">bytes</span></code>; <code class="docutils literal notranslate"><span class="pre">multipage=True</span></code> means <code class="docutils literal notranslate"><span class="pre">write</span></code> also takes a
 list of documents and <code class="docutils literal notranslate"><span class="pre">read</span></code> returns a list when its page option (<code class="docutils literal notranslate"><span class="pre">page_option=</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;page&quot;</span></code> by default)
@@ -1584,6 +1581,9 @@ choices. A method that takes <code class="docutils literal notranslate"><span cl
 <span class="c1"># doc.export("dots", raduis=2)   TypeError: dots has no write option 'raduis'; did you mean 'radius'? (dots write options: radius)</span>
 <span class="c1"># doc.export("dots", radius=50)  ValueError: dots: radius must be from 0.5 to 10, not 50</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">format</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"dots"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;format dots .dots (write)&gt;
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">svg.formats.get(&quot;png&quot;).option_names()</span></code> lists a format’s write options (<code class="docutils literal notranslate"><span class="pre">option_names(&quot;read&quot;)</span></code> its read
@@ -1679,7 +1679,7 @@ options). Reading a write-only format (<code class="docutils literal notranslate
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

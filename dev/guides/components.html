@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -511,12 +511,14 @@
 
 <span class="n">badge</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"badges.svg"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">badge</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>  <span class="c1"># Badge</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">badge</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>Badge
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-components-0-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-components-0-1.svg" />
-</figcaption>
 </figure>
 <p>That is the whole recipe: no registration, no extra methods. Every program draws the file as an ordinary
 <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> with a rect and a text; svgwriter also sees the <code class="docutils literal notranslate"><span class="pre">Badge</span></code>.</p>
@@ -591,6 +593,7 @@ a marker too: <code class="docutils literal notranslate"><span class="pre">marke
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"arrows.right"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">190</span><span class="p">,</span> <span class="mi">14</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">280</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
          <span class="n">marker_end</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"heart"</span><span class="p">,</span> <span class="n">filled</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -619,6 +622,10 @@ a marker too: <code class="docutils literal notranslate"><span class="pre">marke
 <span class="n">tile</span> <span class="o">=</span> <span class="n">Square</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
 <span class="n">tile</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="mi">60</span>            <span class="c1"># width and height are both 60</span>
 <span class="n">tile</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">200</span><span class="p">))</span>   <span class="c1"># a slider that edits the square through its property</span>
+<span class="n">tile</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>svgwriter: no display here, so explore shows no controls; run it in a notebook or on a desktop, or read .values and .code() from the returned view
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -645,13 +652,12 @@ element; the call is recorded, so saving and opening the file calls the function
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"labels.svg"</span><span class="p">)</span>
 
 <span class="n">opened</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"labels.svg"</span><span class="p">)</span>   <span class="c1"># each badge is badge("New") and badge("Sale", color=...) again</span>
+<span class="n">opened</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-components-3-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-components-3-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-components-3-2.svg" />
-</figcaption>
+<a class="reference internal image-reference" href="../_images/guides-components-3-0.svg"><img alt="What the code above draws" src="../_images/guides-components-3-0.svg" style="width: 160px;" />
+</a>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> without a name saves the function’s module path (<code class="docutils literal notranslate"><span class="pre">&quot;mypkg.labels.badge&quot;</span></code>);
 <code class="docutils literal notranslate"><span class="pre">&#64;svg.component(&quot;brand.badge&quot;)</span></code> sets a shorter one. The returned element is an ordinary <code class="docutils literal notranslate"><span class="pre">Group</span></code>; what makes
@@ -669,6 +675,7 @@ edits to them are saved with the call (see <a class="reference internal" href="#
 
 <span class="n">sale</span> <span class="o">=</span> <span class="n">tag</span><span class="p">(</span><span class="s2">"Sale"</span><span class="p">)</span>
 <span class="n">sale</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">plate</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="s2">"crimson"</span>     <span class="c1"># saved and reopened with the call</span>
+<span class="n">sale</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -686,12 +693,11 @@ edit:</p>
 <span class="n">star</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">slots</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 <span class="n">star</span><span class="o">.</span><span class="n">tips</span> <span class="o">=</span> <span class="mi">7</span>          <span class="c1"># still a Star: it redraws with seven tips</span>
 <span class="n">card</span><span class="o">.</span><span class="n">gap</span> <span class="o">=</span> <span class="mi">10</span>           <span class="c1"># still a VStack: it lays out again</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">card</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-components-5-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-components-5-1.svg" />
-</figcaption>
 </figure>
 </section>
 <section id="what-gets-saved">
@@ -747,6 +753,7 @@ the new value:</p>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">gauge</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"gauge.svg"</span><span class="p">)</span>     <span class="c1"># opens as Gauge(value=70, width=80)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -768,6 +775,7 @@ constructor’s. <code class="docutils literal notranslate"><span class="pre">dr
 
 <span class="n">thumb</span> <span class="o">=</span> <span class="n">Thumb</span><span class="p">(</span><span class="mi">48</span><span class="p">,</span> <span class="n">href</span><span class="o">=</span><span class="s2">"logo.png"</span><span class="p">)</span>
 <span class="n">thumb</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="mi">64</span>           <span class="c1"># width and height follow</span>
+<span class="n">thumb</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -790,6 +798,7 @@ and type checkers see both:</p>
 
 <span class="n">deck</span> <span class="o">=</span> <span class="n">Deck</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f1f5f9"</span><span class="p">)</span>
 <span class="n">deck</span><span class="o">.</span><span class="n">count</span> <span class="o">=</span> <span class="mi">5</span>            <span class="c1"># five cards, same box</span>
+<span class="n">deck</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -834,12 +843,14 @@ the next redraw, and the component saves as plain SVG. For free edits, take a pl
 
 <span class="n">flat</span> <span class="o">=</span> <span class="n">meter</span><span class="o">.</span><span class="n">plain</span><span class="p">()</span>               <span class="c1"># plain elements: edit freely, it no longer redraws</span>
 <span class="k">del</span> <span class="n">flat</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">flat</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>Meter
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-components-9-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-components-9-1.svg" />
-</figcaption>
 </figure>
 <p>A class with its own <code class="docutils literal notranslate"><span class="pre">__init__</span></code> works too: its arguments are recorded when the object is made and passed
 again when the file opens, so nothing else is needed.</p>
@@ -871,12 +882,14 @@ the parameter:</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"width"</span><span class="p">))</span>               <span class="c1"># 72: the end of the first tween</span>
 <span class="n">chart</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">data</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="mf">0.8</span><span class="p">)</span>                   <span class="c1"># the bars grow and shrink into place</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">chart</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>72
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-components-10-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-components-10-1.svg" />
-</figcaption>
 </figure>
 <p>Outside a scene the component is drawn 30 times a second and only what changes is written as SMIL on
 those parts: a bar’s <code class="docutils literal notranslate"><span class="pre">width</span></code> becomes one <code class="docutils literal notranslate"><span class="pre">&lt;animate&gt;</span></code> with as few keyframes as keep it exact, and a label
@@ -890,6 +903,7 @@ redraws the component without the animation, and the next tween starts a new one
 leaves. One component animates its parameters either on the clock or after one event:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Load</span><span class="p">(</span><span class="mf">0.3</span><span class="p">))</span>
 <span class="n">card</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"hover"</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">(</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">)</span>             <span class="c1"># fills while the pointer is over it</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -976,6 +990,9 @@ SVG, HTML or PowerPoint bakes it into SMIL the same way. Setting a parameter in 
 <span class="nb">print</span><span class="p">(</span><span class="n">Fill</span><span class="p">()</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"width"</span><span class="p">))</span>              <span class="c1"># 40.0: drawn at value 0.5</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>40.0
+</pre></div>
+</div>
 </section>
 <section id="native-writers">
 <h2>Native writers<a class="headerlink" href="#native-writers" title="Link to this heading">¶</a></h2>
@@ -1020,6 +1037,7 @@ every group has it too:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">160</span><span class="p">)</span>
 <span class="n">chart</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">({</span><span class="s2">"Q1"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"Q2"</span><span class="p">:</span> <span class="mi">18</span><span class="p">,</span> <span class="s2">"Q3"</span><span class="p">:</span> <span class="mi">9</span><span class="p">})</span>
 <span class="n">badge</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">Star</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1152,7 +1170,7 @@ format version opens as plain SVG, with a <code class="docutils literal notransl
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

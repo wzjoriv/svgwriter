@@ -14,7 +14,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -515,6 +515,7 @@ exact pixel size instead.</p>
 <span class="n">a4</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">170</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
 <span class="n">a4</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A4"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">52</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
 <span class="n">a4</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"a4.pdf"</span><span class="p">)</span>                               <span class="c1"># prints at 100% on A4</span>
+<span class="n">a4</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -532,6 +533,7 @@ When the numbers are meant as points (one unit, one point, as in many plotting t
 <span class="n">chart</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"2 × 1 in"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">72</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"chart.pdf"</span><span class="p">,</span> <span class="n">units_per_inch</span><span class="o">=</span><span class="mi">72</span><span class="p">)</span>          <span class="c1"># 144 x 72 pt</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"chart.pdf"</span><span class="p">)</span>                          <span class="c1"># 108 x 54 pt: CSS pixels</span>
+<span class="n">chart</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -552,6 +554,7 @@ profiles are parsed once):</p>
 <span class="n">swatch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"swatch.png"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="s2">"srgb"</span><span class="p">)</span>               <span class="c1"># tagged sRGB, pixels unchanged</span>
 <span class="n">swatch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"swatch.png"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="s2">"display-p3"</span><span class="p">)</span>         <span class="c1"># pixels converted to Display P3, profile in iCCP</span>
 <span class="n">swatch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"swatch.jpg"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="s2">"display-p3"</span><span class="p">)</span>         <span class="c1"># profile in APP2 segments</span>
+<span class="n">swatch</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -602,12 +605,11 @@ Europe or GRACoL in North America) and pass its bytes as <code class="docutils l
 <span class="n">card</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"card.tif"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="n">press</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>             <span class="c1"># CMYK TIFF at print resolution</span>
 <span class="n">preview</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">proof</span><span class="p">(</span><span class="n">press</span><span class="p">,</span> <span class="n">gamut_warning</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>       <span class="c1"># what the paper will show, unprintable colors in magenta</span>
 <span class="n">preview</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"card-proof.png"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">preview</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-print-and-color-3-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-print-and-color-3-1.svg" />
-</figcaption>
 </figure>
 <p>The PDF is written in the press’s ink: every fill, stroke and gradient becomes CMYK values, images are
 converted to CMYK pixels, and the profile is attached as the PDF/X output intent, so the shop’s RIP
@@ -660,6 +662,9 @@ and <code class="docutils literal notranslate"><span class="pre">doc.out_of_gamu
     <span class="nb">print</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">to_gamut</span><span class="p">(</span><span class="s2">"srgb"</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">profile</span><span class="o">=</span><span class="n">press</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span><span class="p">)</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>[False, True, False, True]
+</pre></div>
+</div>
 <p>The test is the one the proof paints in magenta: each color goes to the press’s ink and back, and it fits
 when it comes back within a just-visible difference (CIEDE2000 2) in chroma and hue. Lightness is left out,
 since black point compensation maps every black to the press’s darkest ink, and pure black fits a CMYK
@@ -676,9 +681,6 @@ title, a trim and bleed box on every page and a file identifier.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"card.pdf"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="n">press</span><span class="p">,</span> <span class="n">standard</span><span class="o">=</span><span class="s2">"pdf/x-4"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Business card"</span><span class="p">)</span>
 </pre></div>
 </div>
-<figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-print-and-color-5-0.svg" />
-</figure>
 <p>The page is the finished size: the trim and bleed boxes are both the document’s page, with no bleed
 beyond it, so a design printed to the edge of the paper needs its bleed agreed with the shop. PDF/X requires a title, so a file saved without one is titled
 <code class="docutils literal notranslate"><span class="pre">&quot;Untitled&quot;</span></code>. The dates come from <code class="docutils literal notranslate"><span class="pre">SOURCE_DATE_EPOCH</span></code> when it is set (else 1 January 1980), so two
@@ -694,6 +696,7 @@ plates: <code class="docutils literal notranslate"><span class="pre">svg.Color([
 <span class="n">plates</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"cmyk"</span><span class="p">))</span>   <span class="c1"># a 40% black tint</span>
 <span class="n">plates</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"plates.pdf"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="n">press</span><span class="p">)</span>                   <span class="c1"># written as 0 0.6 0.9 0 k and 0 0 0 0.4 k</span>
 <span class="n">plates</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"plates-screen.pdf"</span><span class="p">)</span>                       <span class="c1"># DeviceCMYK on screen too</span>
+<span class="n">plates</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -822,7 +825,7 @@ the file holds no RGB at all.</p>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

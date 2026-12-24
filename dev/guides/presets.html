@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -544,6 +544,7 @@ the same; <code class="docutils literal notranslate"><span class="pre">svg.inter
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">patterns</span><span class="o">.</span><span class="n">stripes</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">6</span><span class="p">))</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">patterns</span><span class="o">.</span><span class="n">dots</span><span class="p">(</span><span class="n">gap</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="s2">"mistyrose"</span><span class="p">))</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">patterns</span><span class="o">.</span><span class="n">noise</span><span class="p">(</span><span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">density</span><span class="o">=</span><span class="mf">0.4</span><span class="p">))</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -565,6 +566,7 @@ textures (<code class="docutils literal notranslate"><span class="pre">noise</sp
 <span class="n">bars</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>                     <span class="c1"># the three as bars, stacked</span>
 <span class="n">bars</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">gradient</span><span class="p">)</span> <span class="k">for</span> <span class="n">gradient</span> <span class="ow">in</span> <span class="p">(</span><span class="n">sky</span><span class="p">,</span> <span class="n">brand</span><span class="p">,</span> <span class="n">heat</span><span class="p">)),</span>
                    <span class="n">gap</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">bars</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -589,6 +591,7 @@ defaults come from the current theme when the gradient is built (<code class="do
     <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">52</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span>
 <span class="n">blobs</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">goo</span><span class="p">()</span>                 <span class="c1"># the circles melt together</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -603,6 +606,7 @@ defaults come from the current theme when the gradient is built (<code class="do
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M10 70 L110 20 L210 70"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
          <span class="n">marker_start</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">markers</span><span class="o">.</span><span class="n">dot</span><span class="p">(),</span> <span class="n">marker_mid</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">markers</span><span class="o">.</span><span class="n">diamond</span><span class="p">(),</span> <span class="n">marker_end</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">markers</span><span class="o">.</span><span class="n">arrow</span><span class="p">())</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -628,6 +632,7 @@ line, or a point), <code class="docutils literal notranslate"><span class="pre">
          <span class="n">marker_start</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">marker_end</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"heart"</span><span class="p">,</span> <span class="n">filled</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 <span class="n">tip</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Marker</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">)],</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">),</span> <span class="n">anchor</span><span class="o">=</span><span class="s2">"end"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">orient</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">56</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">56</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">marker_end</span><span class="o">=</span><span class="n">tip</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -642,6 +647,7 @@ line, or a point), <code class="docutils literal notranslate"><span class="pre">
 <span class="n">line</span><span class="p">[</span><span class="mi">9</span><span class="p">:</span><span class="mi">13</span><span class="p">]</span><span class="o">.</span><span class="n">effect</span><span class="p">(</span><span class="s2">"wind"</span><span class="p">)</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">effects</span><span class="o">.</span><span class="n">fire</span><span class="p">(</span><span class="n">line</span><span class="p">[</span><span class="mi">22</span><span class="p">:</span><span class="mi">28</span><span class="p">])</span>               <span class="c1"># the same, by function</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"sparks.gif"</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -673,6 +679,7 @@ are built the same way.</p>
 <span class="n">looks</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">640</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">gradients</span><span class="o">.</span><span class="n">blend</span><span class="p">(</span><span class="s2">"#7c3aed"</span><span class="p">,</span> <span class="s2">"#db2777"</span><span class="p">,</span> <span class="s2">"#f59e0b"</span><span class="p">,</span> <span class="n">angle</span><span class="o">=</span><span class="mi">20</span><span class="p">))</span>
 <span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">look</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"glass"</span><span class="p">,</span> <span class="s2">"embossed_metal"</span><span class="p">,</span> <span class="s2">"sticker"</span><span class="p">,</span> <span class="s2">"retro_print"</span><span class="p">,</span> <span class="s2">"spotlight_sweep"</span><span class="p">]):</span>
     <span class="n">looks</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">16</span> <span class="o">+</span> <span class="n">column</span> <span class="o">*</span> <span class="mi">125</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">108</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0ea5e9"</span><span class="p">)</span><span class="o">.</span><span class="n">effect</span><span class="p">(</span><span class="n">look</span><span class="p">)</span>
+<span class="n">looks</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -735,6 +742,10 @@ and <code class="docutils literal notranslate"><span class="pre">svgwriter.effec
 <span class="n">wall</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">patterns</span><span class="o">.</span><span class="n">pavers</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"slategray"</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"pavers"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">patterns</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">pattern</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"pavers"</span><span class="p">)</span>
+<span class="n">wall</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>True
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -758,6 +769,10 @@ elements raises <code class="docutils literal notranslate"><span class="pre">Typ
 <span class="n">title</span><span class="p">[</span><span class="mi">6</span><span class="p">:]</span><span class="o">.</span><span class="n">effect</span><span class="p">(</span><span class="s2">"ember"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"ember"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">effects</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"ember"</span><span class="p">)</span>
+<span class="n">sheet</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>True
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -775,6 +790,10 @@ elements raises <code class="docutils literal notranslate"><span class="pre">Typ
 <span class="n">sky</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">gradients</span><span class="o">.</span><span class="n">dusk</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"dusk"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">gradients</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">gradient</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"dusk"</span><span class="p">)</span>
+<span class="n">sky</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>True
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -794,6 +813,10 @@ elements raises <code class="docutils literal notranslate"><span class="pre">Typ
 <span class="n">link</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">marker_end</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">markers</span><span class="o">.</span><span class="n">target</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"target"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">markers</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">marker</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"target"</span><span class="p">)</span>
+<span class="n">link</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>True
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -896,7 +919,7 @@ event-started animations, and answer as <code class="docutils literal notranslat
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

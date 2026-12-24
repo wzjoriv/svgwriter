@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -506,6 +506,7 @@ of them on shared axes, with a second value axis, reference lines and notes. Eac
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"orders.svg"</span><span class="p">)</span>
 
 <span class="n">chart</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Q1"</span><span class="p">:</span> <span class="mi">14</span><span class="p">,</span> <span class="s2">"Q2"</span><span class="p">:</span> <span class="mi">11</span><span class="p">,</span> <span class="s2">"Q3"</span><span class="p">:</span> <span class="mi">16</span><span class="p">,</span> <span class="s2">"Q4"</span><span class="p">:</span> <span class="mi">19</span><span class="p">}</span>   <span class="c1"># drawn again with the new numbers</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -567,6 +568,7 @@ on each bar, point or slice.</p>
 <span class="n">board</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="n">charts</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">1130</span><span class="p">,</span> <span class="mi">490</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">board</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -595,6 +597,7 @@ index as <code class="docutils literal notranslate"><span class="pre">labels</sp
     <span class="n">sales</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s2">"north"</span><span class="p">:</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">5</span><span class="p">],</span> <span class="s2">"south"</span><span class="p">:</span> <span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">]},</span> <span class="n">index</span><span class="o">=</span><span class="p">[</span><span class="s2">"Q1"</span><span class="p">,</span> <span class="s2">"Q2"</span><span class="p">,</span> <span class="s2">"Q3"</span><span class="p">])</span>
     <span class="n">chart</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">(</span><span class="n">sales</span><span class="p">)</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">chart</span><span class="o">.</span><span class="n">labels</span><span class="p">,</span> <span class="n">chart</span><span class="o">.</span><span class="n">series_names</span><span class="p">())</span>   <span class="c1"># ['Q1', 'Q2', 'Q3'] ['north', 'south']</span>
+    <span class="n">chart</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
 </div>
 </section>
@@ -612,12 +615,14 @@ n-th category. <code class="docutils literal notranslate"><span class="pre">labe
 <span class="n">axis</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Axis</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">87</span><span class="p">),</span> <span class="n">size</span><span class="o">=</span><span class="mi">240</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Count"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">([</span><span class="n">label</span><span class="o">.</span><span class="n">text_content</span> <span class="k">for</span> <span class="n">label</span> <span class="ow">in</span> <span class="n">axis</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="s2">"text"</span><span class="p">)][:</span><span class="mi">3</span><span class="p">])</span>   <span class="c1"># ['0', '20', '40']</span>
 <span class="n">log</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Axis</span><span class="p">((</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5000</span><span class="p">),</span> <span class="n">scale</span><span class="o">=</span><span class="s2">"log"</span><span class="p">,</span> <span class="n">side</span><span class="o">=</span><span class="s2">"left"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">160</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">axis</span><span class="p">,</span> <span class="n">log</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['0', '20', '40']
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-charts-3-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-charts-3-1.svg" />
-</figcaption>
 </figure>
 </section>
 <section id="several-kinds-on-one-plot">
@@ -640,6 +645,7 @@ next theme colors, and <code class="docutils literal notranslate"><span class="p
 <span class="p">)</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">270</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">plot</span><span class="p">,</span> <span class="n">plot</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">direction</span><span class="o">=</span><span class="s2">"horizontal"</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">6</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -668,6 +674,7 @@ of different size over the same categories or times:</p>
                        <span class="n">markers</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">plot</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Plot</span><span class="p">(</span><span class="n">orders</span><span class="p">,</span> <span class="n">rate</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="n">rate</span><span class="p">,</span> <span class="n">y_label</span><span class="o">=</span><span class="s2">"Orders"</span><span class="p">,</span> <span class="n">right_label</span><span class="o">=</span><span class="s2">"Conversion"</span><span class="p">,</span>
                        <span class="n">right_format</span><span class="o">=</span><span class="s2">"</span><span class="si">{:.1%}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">plot</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -689,6 +696,7 @@ of different size over the same categories or times:</p>
     <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Rule</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">75</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"target"</span><span class="p">),</span>
     <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Note</span><span class="p">(</span><span class="s2">"campaign"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">"Apr"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">81</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">)),</span>
 <span class="p">)</span>
+<span class="n">plot</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -716,6 +724,7 @@ datetimes too:</p>
 <span class="n">price</span> <span class="o">=</span> <span class="mi">20</span> <span class="o">+</span> <span class="n">np</span><span class="o">.</span><span class="n">cumsum</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
 <span class="n">plot</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Plot</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Line</span><span class="p">({</span><span class="s2">"price"</span><span class="p">:</span> <span class="n">price</span><span class="p">},</span> <span class="n">x</span><span class="o">=</span><span class="n">days</span><span class="p">),</span>
                        <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Rule</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="n">dt</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"launch"</span><span class="p">),</span> <span class="n">y_label</span><span class="o">=</span><span class="s2">"USD"</span><span class="p">)</span>
+<span class="n">plot</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -740,6 +749,7 @@ panel. <code class="docutils literal notranslate"><span class="pre">x=False</spa
 <span class="p">))</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span> <span class="mi">180</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="n">panels</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -758,6 +768,7 @@ chart’s series names in the same colors, and <code class="docutils literal not
                    <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">legend</span><span class="p">(),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">500</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">board</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -783,6 +794,7 @@ values gives its own bar with <code class="docutils literal notranslate"><span c
                    <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">ColorBar</span><span class="p">(</span><span class="n">heat</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">260</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Temperature (°C)"</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">480</span><span class="p">,</span> <span class="mi">340</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">board</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -801,17 +813,17 @@ redraw and saved with the file:</p>
 <span class="n">chart</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">series</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="mi">6</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">]</span>                  <span class="c1"># redrawn; both edits stay</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">reset</span><span class="p">()</span>                     <span class="c1"># back as drawn</span>
+<span class="n">chart</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-charts-11-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-charts-11-1.svg" />
-</figcaption>
 </figure>
 <p>Other changes (<code class="docutils literal notranslate"><span class="pre">del</span> <span class="pre">chart[0]</span></code>, adding a child, editing a child by position) are undone by the next redraw
 and save the chart as plain SVG. To edit freely, take a plain copy, which no longer redraws:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">flat</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">plain</span><span class="p">()</span>
 <span class="k">del</span> <span class="n">flat</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>                             <span class="c1"># gone for good: flat is ordinary elements</span>
+<span class="n">flat</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -863,6 +875,7 @@ the accent color and grays the rest; <code class="docutils literal notranslate">
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">380</span><span class="p">,</span> <span class="mi">240</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"background"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">({</span><span class="s2">"Q1"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"Q2"</span><span class="p">:</span> <span class="mi">18</span><span class="p">,</span> <span class="s2">"Q3"</span><span class="p">:</span> <span class="mi">9</span><span class="p">},</span> <span class="n">highlight</span><span class="o">=</span><span class="s2">"Q2"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">dark</span>      <span class="c1"># the same chart, dark</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -879,6 +892,7 @@ series, so ten thousand points build in about 25 ms and write in about a third o
 <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">10_000</span><span class="p">))</span>
 <span class="n">chart</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">),</span> <span class="n">colormap</span><span class="o">=</span><span class="s2">"plasma"</span><span class="p">)</span>
+<span class="n">chart</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -980,7 +994,7 @@ series, so ten thousand points build in about 25 ms and write in about a third o
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

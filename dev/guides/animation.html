@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -515,9 +515,6 @@ are in <a class="reference internal" href="extending/motion.html"><span class="s
 <figure class="snippet-result align-default">
 <a class="reference internal image-reference" href="../_images/guides-animation-0-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-0-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-animation-0-1.svg"><img alt="What the code above draws" src="../_images/guides-animation-0-1.svg" style="width: 160px;" />
-</a>
-</figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">+=</span></code> puts an animation inside the shape it animates (<code class="docutils literal notranslate"><span class="pre">ball.add(...)</span></code> does the same).</p>
 </section>
@@ -534,9 +531,6 @@ are in <a class="reference internal" href="extending/motion.html"><span class="s
 <figure class="snippet-result align-default">
 <a class="reference internal image-reference" href="../_images/guides-animation-1-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-1-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-animation-1-1.svg"><img alt="What the code above draws" src="../_images/guides-animation-1-1.svg" style="width: 160px;" />
-</a>
-</figcaption>
 </figure>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -606,9 +600,6 @@ transform and preset pivots there; an unknown name raises <code class="docutils 
 <figure class="snippet-result align-default">
 <a class="reference internal image-reference" href="../_images/guides-animation-2-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-2-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-animation-2-1.svg"><img alt="What the code above draws" src="../_images/guides-animation-2-1.svg" style="width: 160px;" />
-</a>
-</figcaption>
 </figure>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">stage</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 <span class="n">stage</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#ccc"</span><span class="p">)</span>           <span class="c1"># the start, for comparison</span>
@@ -619,8 +610,6 @@ transform and preset pivots there; an unknown name raises <code class="docutils 
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-animation-3-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-3-1.svg" />
-</figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">create</span></code>, <code class="docutils literal notranslate"><span class="pre">erase</span></code> and <code class="docutils literal notranslate"><span class="pre">write</span></code> animate <code class="docutils literal notranslate"><span class="pre">stroke-dasharray</span></code>/<code class="docutils literal notranslate"><span class="pre">stroke-dashoffset</span></code> and <code class="docutils literal notranslate"><span class="pre">fill-opacity</span></code>.
 A shape without a stroke is drawn with its fill color, every contour of a shape draws at once, and
@@ -636,9 +625,6 @@ A shape without a stroke is drawn with its fill color, every contour of a shape 
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-animation-4-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-4-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-4-2.svg" />
-</figcaption>
 </figure>
 <section id="soft-wipes">
 <h3>Soft wipes<a class="headerlink" href="#soft-wipes" title="Link to this heading">¶</a></h3>
@@ -655,8 +641,6 @@ the middle, and <code class="docutils literal notranslate"><span class="pre">wip
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-animation-5-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-5-1.svg" />
-</figcaption>
 </figure>
 <p>A soft wipe is a mask holding a gradient-painted shape that moves (or a circle that grows), so it
 plays in browsers and in frames, GIFs and video alike.</p>
@@ -683,8 +667,6 @@ and keeps styled ranges and range effects made before it:</p>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-animation-6-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-6-1.svg" />
-</figcaption>
 </figure>
 <p>A handwritten word or an icon drawn as one path comes in stroke by stroke with
 <code class="docutils literal notranslate"><span class="pre">path.animate.stagger(&quot;draw&quot;,</span> <span class="pre">0.3,</span> <span class="pre">by=&quot;subpath&quot;)</span></code>.</p>
@@ -703,6 +685,7 @@ between a group’s children), or one you register; a second argument names anot
 <span class="n">key</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"click"</span><span class="p">)</span><span class="o">.</span><span class="n">pulse</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>            <span class="c1"># the key bounces when clicked</span>
 <span class="n">lamp</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
 <span class="n">lamp</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>  <span class="c1"># the lamp lights up when the key is clicked</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -723,6 +706,7 @@ wherever it got to, when the pointer leaves. <code class="docutils literal notra
 <span class="n">card</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.6</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"card"</span><span class="p">)</span>
 <span class="n">card</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"hover"</span><span class="p">)</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">0.2</span><span class="p">)</span>  <span class="c1"># brightens on hover, dims again on leave</span>
 <span class="n">card</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"enter"</span><span class="p">)</span><span class="o">.</span><span class="n">pulse</span><span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>           <span class="c1"># bounces each time the pointer arrives</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -751,6 +735,10 @@ PowerPoint) keeps the resting state and is listed in the export’s loss warning
 <span class="n">key</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"longpress"</span><span class="p">)</span><span class="o">.</span><span class="n">fade_out</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">key</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"begin"</span><span class="p">)</span><span class="o">.</span><span class="n">event</span><span class="p">)</span>           <span class="c1"># longpress: your own format can map it</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">event</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"longpress"</span><span class="p">)</span>
+<span class="n">key</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>longpress
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -790,6 +778,7 @@ slightly (each holds while the pointer stays and settles back when it leaves), <
 is over the trigger (<code class="docutils literal notranslate"><span class="pre">el.interact(&quot;button&quot;)</span></code> takes the name as data):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tip</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Saves the drawing"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">58</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
 <span class="n">save</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">elevate</span><span class="p">()</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">reveal</span><span class="p">(</span><span class="n">tip</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -834,6 +823,7 @@ is over the trigger (<code class="docutils literal notranslate"><span class="pre
 
 <span class="n">tile</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"slateblue"</span><span class="p">)</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">nudge</span><span class="p">(</span><span class="n">distance</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interaction</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"nudge"</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -887,6 +877,7 @@ to the end of the last animation), and <code class="docutils literal notranslate
 <span class="n">knob</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">track</span><span class="o">.</span><span class="n">center_left</span><span class="p">)</span>
 <span class="n">knob</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">scrub</span><span class="p">(</span><span class="n">track</span><span class="p">,</span> <span class="n">steps</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"player.html"</span><span class="p">)</span>  <span class="c1"># drag the knob; arrow keys step and Space plays or pauses</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -971,6 +962,7 @@ change (or drawn frame by frame in a scene). Timing options, <code class="docuti
 work as for the presets above; see <a class="reference internal" href="components.html#animating-parameters"><span class="std std-ref">Animating parameters</span></a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bars</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
 <span class="n">bars</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">data</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="mf">0.6</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="s2">"ease-in-out"</span><span class="p">)</span>
+<span class="n">bars</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1001,14 +993,15 @@ returns the motion so calls chain:</p>
 <span class="n">stage</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>       <span class="c1"># the dot at the top of its rise, the row part-way through its stagger</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">list</span><span class="p">()[</span><span class="o">-</span><span class="mi">1</span><span class="p">])</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"rise"</span><span class="p">)</span>
+<span class="n">stage</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>rise
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <a class="reference internal image-reference" href="../_images/guides-animation-15-0.svg"><img alt="What the code above draws" src="../_images/guides-animation-15-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/guides-animation-15-1.svg"><img alt="What the code above draws" src="../_images/guides-animation-15-1.svg" style="width: 160px;" />
-</a>
-</figcaption>
 </figure>
 <p>An option without a default is one the caller must give, and <code class="docutils literal notranslate"><span class="pre">**timing</span></code> collects the timing a preset only
 passes on, so the built-in presets and the theme’s motion defaults fill in the rest instead of values the
@@ -1021,6 +1014,9 @@ preset would have to repeat:</p>
 
 <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">flash</span><span class="p">(</span><span class="n">color</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"flash"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function flash at 0x7f90834145e0&gt;
 </pre></div>
 </div>
 <p>The shape is checked when the function is decorated, so a mistake fails at once with a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code>
@@ -1082,6 +1078,7 @@ timing curve for the whole animation. The named curves are the standard cubic b�
 <span class="n">box</span> <span class="o">=</span> <span class="n">race</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
 <span class="n">box</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="s2">"ease-in-out"</span><span class="p">)</span>
 <span class="n">box</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">fade_in</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">))</span>         <span class="c1"># a custom bézier</span>
+<span class="n">race</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1099,8 +1096,6 @@ timing curve for the whole animation. The named curves are the standard cubic b�
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-animation-18-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-18-1.svg" />
-</figcaption>
 </figure>
 <p>The curve covers the whole timeline, so a preset with several <code class="docutils literal notranslate"><span class="pre">values</span></code> (<code class="docutils literal notranslate"><span class="pre">bounce</span></code>, <code class="docutils literal notranslate"><span class="pre">shake</span></code>, <code class="docutils literal notranslate"><span class="pre">pulse</span></code>,
 <code class="docutils literal notranslate"><span class="pre">color_cycle</span></code>) moves through all of them along the one curve. Béziers are written as SMIL
@@ -1112,6 +1107,7 @@ bends more) played linearly; <code class="docutils literal notranslate"><span cl
 <span class="n">ball</span> <span class="o">=</span> <span class="n">hop</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
 <span class="n">ball</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Animate</span><span class="p">(</span><span class="n">attribute_name</span><span class="o">=</span><span class="s2">"cy"</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="p">[</span><span class="mi">50</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> <span class="n">dur</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">repeat_count</span><span class="o">=</span><span class="s2">"indefinite"</span><span class="p">,</span>
                         <span class="n">ease</span><span class="o">=</span><span class="p">[</span><span class="s2">"ease-out"</span><span class="p">,</span> <span class="s2">"ease-in"</span><span class="p">]))</span>     <span class="c1"># slows at the top, speeds into the floor</span>
+<span class="n">hop</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1127,6 +1123,7 @@ timing, repeats, <code class="docutils literal notranslate"><span class="pre">fi
 spline with <code class="docutils literal notranslate"><span class="pre">keySplines</span></code>), <code class="docutils literal notranslate"><span class="pre">keyPoints</span></code> and <code class="docutils literal notranslate"><span class="pre">additive=&quot;sum&quot;</span></code>, so frames match what browsers play. To turn Python-driven motion into video, GIFs or SMIL, see
 <a class="reference internal" href="scenes-and-video.html"><span class="std std-doc">Scenes and video</span></a>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">frame</span> <span class="o">=</span> <span class="n">race</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>         <span class="c1"># the box halfway along</span>
+<span class="n">frame</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1143,18 +1140,28 @@ so the element it leaves gets <code class="docutils literal notranslate"><span c
 <span class="n">lamp</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">on</span><span class="p">(</span><span class="s2">"click"</span><span class="p">,</span> <span class="n">key</span><span class="p">)</span><span class="o">.</span><span class="n">tween</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
 <span class="n">lit</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">2.0</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="p">[((</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="s2">"click"</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">)])</span>   <span class="c1"># clicked at 1 s: the lamp is on</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">lit</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">))</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">lit</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>1
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="200" height="60" viewBox="0 0 200 60" version="1.1">
-  <rect id="s5d5064_key" x="10" y="10" width="40" height="40" rx="6" fill="teal"/>
-  <circle cx="150" cy="30" r="12" fill="gold" opacity="0.3">
-    <animate attributeName="opacity" begin="s5d5064_key.click" dur="0.4s" fill="freeze" values="0.3;1"/>
-  </circle>
+<div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="416" height="60" viewBox="0 0 416 60" version="1.1">
+  <g>
+    <svg x="0" y="0" width="200" height="60" viewBox="0 0 200 60" version="1.1">
+      <rect id="s89e1d5_key" x="10" y="10" width="40" height="40" rx="6" fill="teal"/>
+      <circle cx="150" cy="30" r="12" fill="gold" opacity="0.3">
+        <animate attributeName="opacity" begin="s89e1d5_key.click" dur="0.4s" fill="freeze" values="0.3;1"/>
+      </circle>
+    </svg>
+    <svg x="216" y="0" width="200" height="60" viewBox="0 0 200 60" version="1.1">
+      <rect id="s89e1d5_key" x="10" y="10" width="40" height="40" rx="6" fill="teal"/>
+      <circle cx="150" cy="30" r="12" fill="gold" opacity="1"/>
+    </svg>
+  </g>
 </svg>
-</div><img alt="What the code above draws" src="../_images/guides-animation-21-1.svg" />
-</figcaption>
-</figure>
+</div></figure>
 <p>Saving keeps the animation where the format can play it: <code class="docutils literal notranslate"><span class="pre">.svg</span></code> and <code class="docutils literal notranslate"><span class="pre">.svgz</span></code> keep the SMIL elements,
 and <code class="docutils literal notranslate"><span class="pre">.gif</span></code> becomes an animated GIF of the whole animation (<code class="docutils literal notranslate"><span class="pre">fps=</span></code>, <code class="docutils literal notranslate"><span class="pre">duration=</span></code>, <code class="docutils literal notranslate"><span class="pre">loop=</span></code>; no ffmpeg
 needed); <code class="docutils literal notranslate"><span class="pre">.png</span></code> and <code class="docutils literal notranslate"><span class="pre">.webp</span></code> become APNG and animated WebP with <code class="docutils literal notranslate"><span class="pre">animate=True</span></code>. Other still formats show one moment, chosen with <code class="docutils literal notranslate"><span class="pre">seconds=</span></code>:
@@ -1175,6 +1182,10 @@ started where the points have least distance to travel, so the in-between shapes
 <span class="nb">print</span><span class="p">(</span><span class="n">frames</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">frames</span><span class="p">[</span><span class="mi">5</span><span class="p">]</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">))</span>
 <span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>              <span class="c1"># the morph in six steps</span>
 <span class="n">row</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="o">*</span><span class="n">frames</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">9</span><span class="p">:</span><span class="mi">2</span><span class="p">],</span> <span class="n">end</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+<span class="n">row</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>path #80ac40
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1215,13 +1226,14 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
     <span class="n">steps</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">thin</span><span class="p">,</span> <span class="n">thick</span><span class="p">,</span> <span class="n">i</span> <span class="o">/</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="n">i</span> <span class="o">*</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interpolator</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"weight"</span><span class="p">)</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interpolator</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"whole_widths"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">thin</span><span class="p">,</span> <span class="n">thick</span><span class="p">,</span> <span class="n">steps</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>600
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-animation-23-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-23-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-animation-23-2.svg" />
-</figcaption>
 </figure>
 <p>Packages ship interpolators through the <code class="docutils literal notranslate"><span class="pre">svgwriter.interpolator</span></code> entry-point group (see
 <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a>).</p>
@@ -1315,7 +1327,7 @@ interpolators reach every tween, morph and batch blend of that attribute:</p>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

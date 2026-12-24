@@ -56,6 +56,7 @@ doc = svg.Document(480, 270)
 doc.add(svg.TextBlock("Reef fish gather where the current brings plankton past the coral heads.",
                       width=200, padding=8, font_size=16)).translate(20, 20)
 doc.export("pptx")   # one wrapping text box, 8 px insets
+doc
 ```
 
 ## Word
@@ -103,6 +104,7 @@ import svgwriter as svg
 slide = svg.Document(320, 120)
 slide.add(svg.latex(r"\int_0^1 x^2\,dx = \frac{1}{3}", display=True)).scale(2).place(160, 60)
 slide.save("formula.pptx")      # an editable equation, not shapes
+slide
 ```
 
 ## Slide effects

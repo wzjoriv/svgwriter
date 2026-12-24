@@ -1,11 +1,30 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-8 -8 96 96" version="1.1">
-  <style type="text/css">.s4ff41f_filtered-1{filter:url(#s4ff41f_filter1)}.s4ff41f_filtered-2{filter:url(#s4ff41f_filter1)}</style>
+<svg xmlns="http://www.w3.org/2000/svg" width="296" height="200" viewBox="0 0 296 200" version="1.1">
+  <style type="text/css">.s5ce1a5_filtered-1{filter:url(#s5ce1a5_filter1)}.s5ce1a5_filtered-2{filter:url(#s5ce1a5_filter1)}.s5ce1a5_filtered-3{filter:url(#s5ce1a5_filter2)}</style>
   <g>
-    <filter id="s4ff41f_filter1">
-      <feGaussianBlur stdDeviation="1"/>
-    </filter>
-    <rect x="0" y="0" width="80" height="80" fill="none"/>
-    <circle cx="40" cy="40" r="20" fill="steelblue" class="s4ff41f_filtered-1"/>
-    <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="s4ff41f_filtered-2">Aa</text>
+    <svg x="0" y="0" width="200" height="200" viewBox="-8 -8 96 96" version="1.1">
+      <g>
+        <filter id="s5ce1a5_filter1">
+          <feGaussianBlur stdDeviation="1"/>
+        </filter>
+        <rect x="0" y="0" width="80" height="80" fill="none"/>
+        <circle cx="40" cy="40" r="20" fill="steelblue" class="s5ce1a5_filtered-1"/>
+        <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="s5ce1a5_filtered-2">Aa</text>
+      </g>
+    </svg>
+    <svg x="216" y="0" width="80" height="60" viewBox="0 0 80 60" version="1.1">
+      <defs>
+        <filter id="s5ce1a5_filter2">
+          <feGaussianBlur id="s5ce1a5_feGaussianBlur1" stdDeviation="1" result="feGaussianBlur1-out"/>
+          <feColorMatrix result="feGaussianBlur28-out-alpha" in="feGaussianBlur1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
+          <feGaussianBlur id="s5ce1a5_feGaussianBlur2" in="feGaussianBlur28-out-alpha" stdDeviation="3" result="feGaussianBlur2-out"/>
+          <feOffset id="s5ce1a5_feOffset1" in="feGaussianBlur2-out" dx="2" dy="2" result="feOffset1-out"/>
+          <feMerge>
+            <feMergeNode in="feOffset1-out"/>
+            <feMergeNode in="feGaussianBlur1-out"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <rect x="10" y="10" width="50" height="30" fill="gold" class="s5ce1a5_filtered-3"/>
+    </svg>
   </g>
 </svg>

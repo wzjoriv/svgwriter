@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -510,6 +510,10 @@ the output is plain SVG that every exporter keeps.</p>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"default"</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">+=</span> <span class="n">card</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>BBox(x=0.0, y=0.0, width=157.09765625, height=88.59375)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -567,6 +571,10 @@ edge. Spacers share the space by their <code class="docutils literal notranslate
 <span class="n">bar</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">button</span><span class="p">(</span><span class="s2">"Back"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Spacer</span><span class="p">(),</span> <span class="n">button</span><span class="p">(</span><span class="s2">"Save"</span><span class="p">),</span> <span class="n">button</span><span class="p">(</span><span class="s2">"Share"</span><span class="p">),</span>
                  <span class="n">width</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">([</span><span class="nb">round</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">bar</span> <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">Spacer</span><span class="p">)])</span>
+<span class="n">bar</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>[0, 193, 247]
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -593,6 +601,10 @@ makes a keypad’s keys equal.</p>
 <span class="n">pad</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="n">keys</span><span class="p">,</span> <span class="n">zero</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
 <span class="n">pad</span><span class="o">.</span><span class="n">span</span><span class="p">(</span><span class="n">zero</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">pad</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span>
+<span class="n">pad</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>BBox(x=0.0, y=0.0, width=101.6953125, height=173.5)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -615,6 +627,10 @@ may be fractions of a cell, for layouts in key units: a <code class="docutils li
 <span class="n">board</span><span class="o">.</span><span class="n">span</span><span class="p">(</span><span class="n">caps</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="mf">1.75</span><span class="p">,</span> <span class="n">row</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="n">board</span><span class="o">.</span><span class="n">span</span><span class="p">(</span><span class="n">enter</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="mf">1.25</span><span class="p">,</span> <span class="n">column</span><span class="o">=</span><span class="mf">2.75</span><span class="p">,</span> <span class="n">row</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">q</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">enter</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>  <span class="c1"># 39.0 and 71.5: on the key-unit lattice</span>
+<span class="n">board</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>39.5 72.0
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -641,6 +657,10 @@ wrap the children, lower the gap, or give the layout more room.</p>
 <span class="n">tile</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Square"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">),</span> <span class="n">aspect_ratio</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"surface"</span><span class="p">)</span>
 <span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">half</span><span class="p">,</span> <span class="n">tile</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">half</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">tile</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span> <span class="o">==</span> <span class="n">tile</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
+<span class="n">page</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>195.0 True
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -659,6 +679,10 @@ the text inherits them.</p>
                         <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">max_lines</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"accent"</span><span class="p">),</span> <span class="n">caption</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">160</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">caption</span><span class="o">.</span><span class="n">lines</span><span class="p">)</span>                          <span class="c1"># two lines, the second ending in an ellipsis</span>
+<span class="n">card</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['Reef fish gather where the', 'current brings plankton pas…']
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -749,6 +773,7 @@ with a gap that clears the ribbon, and a <code class="docutils literal notransla
 <span class="p">)</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"default"</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">+=</span> <span class="n">shelf</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -771,6 +796,7 @@ and saves as it is).</p>
                         <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)),</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">26</span><span class="p">),</span> <span class="n">rotate</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">seed</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"default"</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">hand</span><span class="p">,</span> <span class="n">parcels</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"end"</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -794,6 +820,7 @@ a fixed size, <code class="docutils literal notranslate"><span class="pre">svg.p
 <span class="n">answer</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">bubble</span><span class="o">.</span><span class="n">stroke</span> <span class="o">=</span> <span class="s2">"#1d4ed8"</span>     <span class="c1"># the bubble is a part: edits survive every redraw</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"default"</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">ask</span><span class="p">,</span> <span class="n">answer</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">36</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+<span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -847,6 +874,10 @@ without <code class="docutils literal notranslate"><span class="pre">arrange()</
 
 <span class="n">steps</span> <span class="o">=</span> <span class="n">Staircase</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"surface"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">steps</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span>
+<span class="n">steps</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>BBox(x=0.0, y=0.0, width=88.0, height=48.0)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -894,6 +925,10 @@ edges, and a rect behind the children sized to the layout, drawn from these para
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"default"</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">menu</span><span class="p">,</span> <span class="n">logo</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">rx</span><span class="p">)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>10.0
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -915,6 +950,7 @@ with the layout.</p>
 <span class="n">card</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">stroke_dasharray</span> <span class="o">=</span> <span class="s2">"4 2"</span>                       <span class="c1"># anything the parameters do not cover</span>
 <span class="n">card</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">glass</span><span class="p">()</span>
 <span class="n">card</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"grows, the box follows"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">11</span><span class="p">))</span>
+<span class="n">card</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -935,6 +971,10 @@ with the layout.</p>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">tab</span><span class="p">,</span> <span class="n">row</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">tab</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">row</span><span class="o">.</span><span class="n">parts</span><span class="p">))</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>path ['box', 'border']
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -963,13 +1003,11 @@ nothing of it is saved unless you add it to the document yourself.</p>
 <span class="n">view</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">debug</span><span class="p">())</span>      <span class="c1"># look</span>
 <span class="n">view</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>                     <span class="c1"># and hide again before saving</span>
 <span class="n">quiet</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="n">labels</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>  <span class="c1"># areas only, no text</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">view</span><span class="p">,</span> <span class="n">quiet</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-layout-15-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-layout-15-1.svg" />
-<img alt="What the code above draws" src="../_images/guides-layout-15-2.svg" />
-</figcaption>
 </figure>
 <p>The overlay is a snapshot: take a new one after changing the layout.</p>
 </section>
@@ -984,12 +1022,14 @@ objects with <code class="docutils literal notranslate"><span class="pre">_repr_
 <span class="n">badge</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
 <span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">badge</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">([</span><span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">row</span><span class="p">])</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">badge</span><span class="p">,</span> <span class="n">row</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['g', 'image']
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-layout-16-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-layout-16-1.svg" />
-</figcaption>
 </figure>
 <p>A nested <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> is placed by its <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> (SVG 1.1 gives it no transform) and measured by its
 viewport. When pixels are wanted instead, <code class="docutils literal notranslate"><span class="pre">doc.to_image(scale=2)</span></code> is a picture of the page, sized to
@@ -1002,6 +1042,7 @@ box, <code class="docutils literal notranslate"><span class="pre">mode=&quot;fil
 <span class="n">box</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">BBox</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
 <span class="n">page</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">stroke_dasharray</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">logo</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>   <span class="c1"># hangs off the corner</span>
+<span class="n">page</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1012,6 +1053,10 @@ box, <code class="docutils literal notranslate"><span class="pre">mode=&quot;fil
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logo</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">box</span><span class="p">)</span>
 <span class="n">page</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">logo</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span>
+<span class="n">page</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>BBox(x=5.0, y=21.153846153846153, width=60.0, height=27.692307692307693)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1032,6 +1077,11 @@ a new child) all show on the next read.</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">button</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>
 <span class="n">label</span><span class="o">.</span><span class="n">text_content</span> <span class="o">=</span> <span class="s2">"Continue"</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">button</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>
+<span class="n">button</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>44.2275390625
+80.041015625
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1049,6 +1099,10 @@ A group’s own <code class="docutils literal notranslate"><span class="pre">bbo
 <span class="k">with</span> <span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">settled</span><span class="p">(</span><span class="n">grid</span><span class="p">):</span>
     <span class="n">corners</span> <span class="o">=</span> <span class="p">[(</span><span class="n">key</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">key</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">grid</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">corners</span><span class="p">[</span><span class="mi">21</span><span class="p">])</span>                             <span class="c1"># (12.0, 12.0)</span>
+<span class="n">grid</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>(12.0, 12.0)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1069,14 +1123,15 @@ by the bare geometry instead, letting effects overlap neighbors.</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">bbox</span><span class="p">,</span> <span class="n">card</span><span class="o">.</span><span class="n">visual_bbox</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>                                     <span class="c1"># 73: after the shadow, not at 68</span>
 <span class="n">tight</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">clone</span><span class="p">(),</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">sizing</span><span class="o">=</span><span class="s2">"geometry"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">row</span><span class="p">,</span> <span class="n">tight</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>BBox(x=0.0, y=0.0, width=60.0, height=30.0) BBox(x=0.0, y=0.0, width=65.0, height=35.0)
+73.0
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-layout-21-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-21-0.svg" style="width: 160px;" />
-</a>
-<a class="reference internal image-reference" href="../_images/guides-layout-21-1.svg"><img alt="What the code above draws" src="../_images/guides-layout-21-1.svg" style="width: 160px;" />
-</a>
-</figcaption>
+<img alt="What the code above draws" src="../_images/guides-layout-21-0.svg" />
 </figure>
 <section id="effects-and-layout-size">
 <h3>Effects and layout size<a class="headerlink" href="#effects-and-layout-size" title="Link to this heading">¶</a></h3>
@@ -1109,6 +1164,12 @@ the padding instead of pushing it out. Use it on the key itself to keep the glow
 <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">cap</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">20</span><span class="p">),</span> <span class="n">cap</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">20</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>   <span class="c1"># 42: the glows paint over the gap</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>37.4
+25.4
+66.0
+42.0
+</pre></div>
+</div>
 </section>
 </section>
 <section id="layout-order-and-drawing-order">
@@ -1124,14 +1185,14 @@ the drawing order alone. It works for stacks and grids.</p>
 <span class="n">a</span><span class="o">.</span><span class="n">to_front</span><span class="p">()</span>              <span class="c1"># a now paints over b and c, still first in the row</span>
 <span class="n">row</span><span class="o">.</span><span class="n">reorder</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>            <span class="c1"># c goes first in the row, still painted between b and a</span>
 <span class="nb">print</span><span class="p">([</span><span class="nb">round</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">x</span><span class="p">)</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">row</span><span class="o">.</span><span class="n">slots</span><span class="p">])</span>
+<span class="n">row</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>[0, 24, 48]
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-layout-23-0.svg"><img alt="What the code above draws" src="../_images/guides-layout-23-0.svg" style="width: 160px;" />
-</a>
-<a class="reference internal image-reference" href="../_images/guides-layout-23-1.svg"><img alt="What the code above draws" src="../_images/guides-layout-23-1.svg" style="width: 160px;" />
-</a>
-</figcaption>
+<img alt="What the code above draws" src="../_images/guides-layout-23-0.svg" />
 </figure>
 </section>
 <section id="text-sizes">
@@ -1151,6 +1212,10 @@ and path tools.</p>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"a6-landscape"</span><span class="p">)</span>
 <span class="n">panel</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"5mm"</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>BBox(x=0.0, y=0.0, width=50.0, height=33.0)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1262,7 +1327,7 @@ layout is a live layout too: changing its gap re-lays out the copy only.</p>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>

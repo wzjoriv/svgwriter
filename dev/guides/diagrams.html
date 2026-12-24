@@ -13,7 +13,7 @@
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
-    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=11d0bcba" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=e4d089a7" />
     
     
 
@@ -531,6 +531,13 @@ and reported.</p>
 <span class="n">doc</span>
 </pre></div>
 </div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>flowchart LR
+  ask("Ask")
+  done(("done"))
+  ask --&gt;|"yes"| done
+  style ask fill:#a5d8ff
+</pre></div>
+</div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-diagrams-0-0.svg" />
 </figure>
@@ -583,12 +590,11 @@ returning them. <code class="docutils literal notranslate"><span class="pre">see
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"flow.drawio"</span><span class="p">)</span>          <span class="c1"># open it in draw.io and move the boxes: the arrow follows</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"flow.drawio.svg"</span><span class="p">)</span>      <span class="c1"># an SVG picture that draw.io also opens as the diagram</span>
 <span class="n">again</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"flow.drawio"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">again</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-diagrams-2-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-diagrams-2-1.svg" />
-</figcaption>
 </figure>
 <p>What the writer makes of each part:</p>
 <ul class="simple">
@@ -638,13 +644,11 @@ arrows stay bound to them.</p>
 
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"flow.excalidraw"</span><span class="p">)</span>       <span class="c1"># drag a box in Excalidraw: the arrow stays bound</span>
 <span class="n">again</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"flow.excalidraw"</span><span class="p">)</span>
-<span class="n">again</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">again</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-diagrams-3-0.svg" />
-<img alt="What the code above draws" src="../_images/guides-diagrams-3-1.svg" />
-</figcaption>
 </figure>
 <ul class="simple">
 <li><p>Rectangles (corners up to a quarter of the shorter side rounded), ellipses and diamonds stay Excalidraw
@@ -744,7 +748,7 @@ fills are drawn clean and solid; embeds come in as their boxes and the report sa
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
-    <script src="../_static/copybutton.js?v=3a14cefc"></script>
+    <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
     <script src="../_static/replay.js?v=416ed1e6"></script>
     <script src="../_static/sidebar.js?v=ba92317a"></script>
