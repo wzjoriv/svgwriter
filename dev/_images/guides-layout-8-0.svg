@@ -1,20 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="401.2344" height="106.6" viewBox="0 0 401.2344 106.6" version="1.1" font-family="sans-serif">
-  <style id="s01c66c_svgwriter-theme" type="text/css">.s01c66c_role-card { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
-.s01c66c_role-surface { fill:#f4f6f8;stroke:none }
-.s01c66c_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
-  <defs/>
-  <g>
-    <g font-size="13" transform="translate(16.5 30.5)">
-      <path d="M0 8 A8 8 0 0 1 8 0 L127.2344 0 A8 8 0 0 1 135.2344 8 L135.2344 23.6 A8 8 0 0 1 127.2344 31.6 L20.74 31.6 L16 45.6 L11.26 31.6 L8 31.6 A8 8 0 0 1 0 23.6 Z" class="s01c66c_role-surface" style="stroke:#334155" fill="#f4f6f8" stroke="#334155"/>
-      <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Where does this go?&quot;}" svgwriter:hash="c46ce85bc4dde66f">
-        <text><tspan x="0" y="12.3068">Where does this go?</tspan></text>
-      </g>
-    </g>
-    <g transform="translate(188.7344 16.5)">
-      <path d="M0 8 A8 8 0 0 1 8 0 L172 0 A8 8 0 0 1 180 8 L180 25.76 L196 36.8 L180 47.84 L180 65.6 A8 8 0 0 1 172 73.6 L8 73.6 A8 8 0 0 1 0 65.6 Z" class="s01c66c_role-card" style="fill:#dbeafe;stroke:#1d4ed8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1px"/>
-      <g transform="translate(8 8)">
-        <text><tspan x="0" y="15.1469">Into the layout: the</tspan><tspan x="0" y="34.3469">bubble follows its text,</tspan><tspan x="0" y="53.5469">however long it gets.</tspan></text>
-      </g>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="160" viewBox="-8 -8 176 140.8" version="1.1" font-family="sans-serif">
+  <style id="sb1a22f_svgwriter-theme" type="text/css">.sb1a22f_role-accent { fill:#fbbf24;stroke:none }</style>
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:160,&quot;gap&quot;:6}" svgwriter:hash="fc190c7a8d0b5180">
+    <rect x="0" y="0" width="160" height="90" class="sb1a22f_role-accent" fill="#fbbf24" stroke="none"/>
+    <g font-size="12" transform="translate(0 96)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Reef fish gather where the current brings plankton past the coral heads.&quot;,&quot;max_lines&quot;:2}" svgwriter:hash="02dc2a0fa522bd1b">
+      <text><tspan x="0" y="11.3602">Reef fish gather where the</tspan><tspan x="0" y="25.7602">current brings plankton pas&#8230;</tspan></text>
     </g>
   </g>
 </svg>

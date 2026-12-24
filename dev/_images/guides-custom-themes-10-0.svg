@@ -1,8 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120" version="1.1">
-  <style id="s033b32_svgwriter-theme" type="text/css">.s033b32_role-man { stroke:#1f2933;stroke-width:2px;fill:none }
-.s033b32_role-man-head { stroke:#1f2933;stroke-width:2px;fill:#f4f6f8 }
-.s033b32_role-man-head-smile { stroke:#b91c1c;stroke-width:2px;fill:none }</style>
-  <circle cx="60" cy="40" r="24" class="s033b32_role-man-head" stroke="#1f2933" stroke-width="2px" fill="#f4f6f8"/>
-  <path d="M48 46 Q60 56 72 46" class="s033b32_role-man-head-smile" stroke="#b91c1c" stroke-width="2px" fill="none"/>
-  <line x1="60" y1="64" x2="60" y2="100" class="s033b32_role-man" stroke="#1f2933" stroke-width="2px" fill="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="80" viewBox="0 0 200 80" version="1.1">
+  <style id="sbc2785_svgwriter-theme" type="text/css">.sbc2785_role-background { fill:#111827;stroke:none }</style>
+  <defs>
+    <linearGradient id="sbc2785_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#99f6e4"/>
+      <stop offset="0.2" stop-color="#93deac"/>
+      <stop offset="0.4" stop-color="#9fc271"/>
+      <stop offset="0.6" stop-color="#aea036"/>
+      <stop offset="0.8" stop-color="#b67a00"/>
+      <stop offset="1" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="200" height="80" class="sbc2785_role-background" fill="#111827" stroke="none"/>
+  <rect x="20" y="16" width="160" height="48" rx="8" fill="url(#sbc2785_linearGradient1) #a6ac5c"/>
 </svg>

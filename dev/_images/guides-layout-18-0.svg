@@ -1,7 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="70" viewBox="0 0 120 70" version="1.1">
-  <rect x="5" y="5" width="60" height="60" fill="none" stroke="gray" stroke-dasharray="3"/>
-  <g fill="teal">
-    <circle cx="0" cy="0" r="30"/>
-    <rect x="20" y="-10" width="80" height="20"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="787.9719" height="200" viewBox="0 0 787.9719 200" version="1.1" font-family="sans-serif">
+  <style type="text/css">.se66028_filtered-1{filter:url(#se66028_filter1)}.se66028_filtered-2{filter:url(#se66028_filter2)}.se66028_filtered-3{filter:url(#se66028_filter3)}.se66028_filtered-4{filter:url(#se66028_filter3)}.se66028_filtered-5{filter:url(#se66028_filter4)}.se66028_filtered-6{filter:url(#se66028_filter4)}</style>
+  <style id="se66028_svgwriter-theme" type="text/css">.se66028_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }</style>
+  <g>
+    <svg x="0" y="0" width="165.4509" height="200" viewBox="-8.5 -8.5 45.0078 54.4062" version="1.1">
+      <defs>
+        <filter id="se66028_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+          <feGaussianBlur id="se66028_feGaussianBlur1" in="SourceGraphic" stdDeviation="3" result="feGaussianBlur1-out"/>
+          <feMerge>
+            <feMergeNode in="feGaussianBlur1-out"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <g>
+        <rect x="0" y="0" width="28.0078" height="37.4062" class="se66028_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <text font-size="12" transform="translate(10.002 22.8633)" class="se66028_filtered-1">A</text>
+      </g>
+    </svg>
+    <svg x="181.4509" y="0" width="174.521" height="200" viewBox="-8.5 -8.5 37.0039 42.4062" version="1.1">
+      <defs>
+        <filter id="se66028_filter2" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+          <feGaussianBlur id="se66028_feGaussianBlur2" in="SourceGraphic" stdDeviation="3" result="feGaussianBlur2-out"/>
+          <feMerge>
+            <feMergeNode in="feGaussianBlur2-out"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <g>
+        <rect x="0" y="0" width="20.0039" height="25.4062" class="se66028_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <text font-size="12" transform="translate(6 16.8633)" class="se66028_filtered-2">A</text>
+      </g>
+    </svg>
+    <svg x="371.9719" y="0" width="200" height="117.0732" viewBox="-8 -8 82 48" version="1.1">
+      <defs>
+        <filter id="se66028_filter3" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+          <feGaussianBlur id="se66028_feGaussianBlur3" in="SourceGraphic" stdDeviation="3" result="feGaussianBlur3-out"/>
+          <feMerge>
+            <feMergeNode in="feGaussianBlur3-out"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2}" svgwriter:hash="1f4c4611457a1424">
+        <g transform="translate(6 6)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;sizing&quot;:&quot;geometry&quot;}" svgwriter:hash="92e8bb207c08332d">
+          <rect x="0" y="0" width="20" height="20" fill="white" class="se66028_filtered-3"/>
+        </g>
+        <g transform="translate(40 6)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;sizing&quot;:&quot;geometry&quot;}" svgwriter:hash="92e8bb207c08332d">
+          <rect x="0" y="0" width="20" height="20" fill="white" class="se66028_filtered-4"/>
+        </g>
+      </g>
+    </svg>
+    <svg x="587.9719" y="0" width="200" height="137.1429" viewBox="-14 -8 70 48" version="1.1">
+      <defs>
+        <filter id="se66028_filter4" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+          <feGaussianBlur id="se66028_feGaussianBlur4" in="SourceGraphic" stdDeviation="3" result="feGaussianBlur4-out"/>
+          <feMerge>
+            <feMergeNode in="feGaussianBlur4-out"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2}" svgwriter:hash="e94c6dcde51fb2f9">
+        <g transform="translate(0 6)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:20,&quot;sizing&quot;:&quot;geometry&quot;}" svgwriter:hash="92e8bb207c08332d">
+          <rect x="0" y="0" width="20" height="20" fill="white" class="se66028_filtered-5"/>
+        </g>
+        <g transform="translate(22 6)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:20,&quot;sizing&quot;:&quot;geometry&quot;}" svgwriter:hash="92e8bb207c08332d">
+          <rect x="0" y="0" width="20" height="20" fill="white" class="se66028_filtered-6"/>
+        </g>
+      </g>
+    </svg>
   </g>
 </svg>

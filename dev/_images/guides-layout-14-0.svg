@@ -1,37 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="91.8776" viewBox="-8.6425 -8.4545 148.8593 68.3842" version="1.1" font-family="sans-serif">
-  <style type="text/css">.s55fef8_filtered-1{filter:url(#s55fef8_filter1)}</style>
-  <style id="s55fef8_svgwriter-theme" type="text/css">.s55fef8_role-surface { fill:#f4f6f8;stroke:none }
-.s55fef8_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
-  <defs>
-    <linearGradient id="s55fef8_linearGradient1" x1="0.0904" y1="0.7868" x2="0.9096" y2="0.2132">
-      <stop offset="0" stop-opacity="0.45" stop-color="#f4f6f8"/>
-      <stop offset="0.1" stop-opacity="0.384" stop-color="#f4f6f8"/>
-      <stop offset="0.2" stop-opacity="0.318" stop-color="#f4f6f8"/>
-      <stop offset="0.3" stop-opacity="0.252" stop-color="#f4f6f8"/>
-      <stop offset="0.4" stop-opacity="0.186" stop-color="#f4f6f8"/>
-      <stop offset="0.5" stop-opacity="0.12" stop-color="#f4f6f8">
-        <animate attributeName="offset" values="0.1;0.9;0.1" dur="5s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="0.6" stop-opacity="0.186" stop-color="#f4f6f8"/>
-      <stop offset="0.7" stop-opacity="0.252" stop-color="#f4f6f8"/>
-      <stop offset="0.8" stop-opacity="0.318" stop-color="#f4f6f8"/>
-      <stop offset="0.9" stop-opacity="0.384" stop-color="#f4f6f8"/>
-      <stop offset="1" stop-opacity="0.45" stop-color="#f4f6f8"/>
-    </linearGradient>
-    <filter id="s55fef8_filter1" x="-0.9" y="-0.9" width="2.8" height="2.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur id="s55fef8_feGaussianBlur1" in="SourceAlpha" stdDeviation="0.312" result="feGaussianBlur1-out"/>
-      <feOffset id="s55fef8_feOffset1" in="feGaussianBlur1-out" dx="0" dy="0.188" result="feOffset1-out"/>
-      <feFlood id="s55fef8_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s55fef8_role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="s55fef8_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
-      <feMerge>
-        <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-  <g>
-    <rect x="0" y="0" width="132.2168" height="51.9297" rx="8" class="s55fef8_role-surface s55fef8_filtered-1" style="stroke:#fafbfc;stroke-dasharray:4 2;fill:url(#s55fef8_linearGradient1);stroke-opacity:0.7;stroke-width:0.037" fill="url(#s55fef8_linearGradient1) #f4f6f8" stroke="#fafbfc" stroke-dasharray="4 2" stroke-opacity="0.7" stroke-width="0.037"/>
-    <text font-size="14" transform="translate(12 24.6738)">Draft</text>
-    <text font-size="11" transform="translate(12 37.5986)">grows, the box follows</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="380" height="240" viewBox="0 0 380 240" version="1.1" font-family="sans-serif">
+  <style id="sc638fb_svgwriter-theme" type="text/css">.sc638fb_role-surface { fill:#f4f6f8;stroke:none }
+.sc638fb_role-shape { fill:#0f766e;stroke:none }</style>
+  <polygon id="sc638fb_polygon1" points="290,30 340,95 290,160 240,95" fill="#c4b5fd" stroke="#4c1d95"/>
+  <polygon id="sc638fb_polygon2" points="90,139 100.5801,160.4377 124.238,163.8754 107.119,180.5623 111.1603,204.1246 90,193 68.8397,204.1246 72.881,180.5623 55.762,163.8754 79.4199,160.4377" style="fill:#fde68a;stroke:#92400e" class="sc638fb_role-shape" transform="rotate(12 90 171.5623)" fill="#fde68a" stroke="#92400e"/>
+  <text id="sc638fb_text1" x="300" y="215" font-size="22" font-weight="bold" transform="rotate(-10 326.3882 207.4321)">NEW</text>
+  <g transform="translate(40 30)">
+    <path d="M0 8 A8 8 0 0 1 8 0 L112 0 A8 8 0 0 1 120 8 L120 43.52 L203.241 54.8569 L120 65.6 L120 65.6 A8 8 0 0 1 112 73.6 L8 73.6 A8 8 0 0 1 0 65.6 Z" class="sc638fb_role-surface" style="stroke:#475569" fill="#f4f6f8" stroke="#475569"/>
+    <g transform="translate(8 8)">
+      <text><tspan x="0" y="15.1469">A diamond:</tspan><tspan x="0" y="34.3469">the tail meets</tspan><tspan x="0" y="53.5469">its edge</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(160.2599 132.5931)">
+    <path d="M0 8 A8 8 0 0 1 8 0 L48.9062 0 A8 8 0 0 1 56.9062 8 L56.9062 27.2 A8 8 0 0 1 48.9062 35.2 L8 35.2 A8 8 0 0 1 0 27.2 L0 27.2 L-34.6816 37.0605 L0 16.64 Z" class="sc638fb_role-surface" style="stroke:#475569" fill="#f4f6f8" stroke="#475569"/>
+    <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;A star&quot;}" svgwriter:hash="035cef6ba7b863ef">
+      <text><tspan x="0" y="15.1469">A star</tspan></text>
+    </g>
+  </g>
+  <g transform="translate(195.1923 189.8321)">
+    <path d="M0 14.08 A14.08 14.08 0 0 1 14.08 0 L31.2637 0 A14.08 14.08 0 0 1 45.3438 14.08 L45.3438 14.08 L101.895 17.6 L45.3438 21.12 L45.3438 21.12 A14.08 14.08 0 0 1 31.2637 35.2 L14.08 35.2 A14.08 14.08 0 0 1 0 21.12 Z" class="sc638fb_role-surface" style="stroke:#475569" fill="#f4f6f8" stroke="#475569"/>
+    <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Text&quot;}" svgwriter:hash="e57cc05553fb7fd6">
+      <text><tspan x="0" y="15.1469">Text</tspan></text>
+    </g>
   </g>
 </svg>

@@ -99,12 +99,13 @@ class Square(svg.Rect):
 
 tile = Square(10, 10, 40, fill="gold")
 tile.size = 60            # width and height are both 60
-tile.explore(size=(10, 200))   # a slider that edits the square through its property
+print(tile.width, tile.height)
 tile
 ```
 
-`element.explore()` gives controls for the attributes the element holds and edits the element as they move;
-a keyword naming a property, as `size=` here, edits through the property. See {doc}`widgets`.
+`tile.explore(size=(10, 200))` gives a slider that edits the square through its property: `element.explore()`
+makes controls for the attributes an element holds, and a keyword naming a property edits through the
+property ([Exploring an element](widgets.md#exploring-an-element)).
 
 ## Function components
 
@@ -314,8 +315,8 @@ del flat[0]
 svg.show(doc, flat)
 ```
 
-A class with its own `__init__` works too: its arguments are recorded when the object is made and passed
-again when the file opens, so nothing else is needed.
+`parts.reset("bar")` undoes the edits of one part. Asking for a part the component doesn't name raises an
+`AttributeError` listing the parts it has; `list(meter.parts)` names them.
 
 ## Animating parameters
 
@@ -404,17 +405,18 @@ def pill(text: str) -> svg.Group:
     return svg.group(svg.rect(0, 0, 50, 16, rx=8, fill="#e2e8f0"), svg.text(text, x=25, y=12, text_anchor="middle"))
 
 
-svg.components.list("labels")        # ['brand.pill']
-svg.components.categories()          # ['charts', 'labels', 'layout', 'meters', 'office', 'other', 'shapes']
-svg.components.swatches()            # a document; a notebook shows it
+print(svg.components.list("labels"))             # ['brand.pill']
+print(svg.components.categories())
+print(svg.registry.component.describe("brand.pill"))
+svg.components.swatches()                        # a sheet of every component, one section per category
 ```
 
 The preview is a function returning an element, or the arguments to call the component with: a dict of
 keywords (`preview={"text": "Draft"}`) or a tuple of positional ones. Without one the sheet calls the
-component with no arguments. svgwriter's own shape classes are listed under `"shapes"` and the layouts
-under `"layout"`; components that declare no category are under `"other"`. `tags=` sorts components
-finer within a category: the mockups are tagged `"device"` or `"window"`, and
-`svg.components.list("mockups", tag="device")` names the devices.
+component with no arguments. svgwriter's own shape classes are listed under `"shapes"`, the layouts
+under `"layout"` and the interface pieces under `"ui"`; components that declare no category are under
+`"other"`. `tags=` sorts components finer within a category: the mockups are tagged `"device"` or
+`"window"`, and `svg.components.list("mockups", tag="device")` names the devices.
 `svg.registry.component.describe(name)` says what one takes.
 
 Every component is also an attribute, under its name or its class name: `svg.components.vstack` and
@@ -452,6 +454,20 @@ starts with it) or to spell it `@svg.component("avatar.face")`. A file whose pac
 opens as plain SVG with a warning naming the package: *"face comes from the avatar package, which isn't
 installed; opened as a plain Group. Install the package that provides avatar and open the file again to
 get face back."* [Write an extension](extending/packages.md) has a complete package template.
+
+## When a component complains
+
+| Message | Fix |
+| --- | --- |
+| `ValueError: component 'brand.pill' is already registered by __main__.pill; ...` | another class or function has the name: pick another, or `svg.registry.component.unregister("brand.pill")` first. Running the same definition again (a notebook cell) is fine |
+| `UnknownNameError: unknown component 'brand.pil'; did you mean 'brand.pill'?` | `svg.components.get` and `doc.components` take a listed name; `svg.components.list()` names them |
+| `UnknownKeywordError: Gauge() got an unknown attribute keyword 'nope'` | a generated constructor takes the parameters and the element's attributes only |
+| `TypeError: Gauge takes 2 parameters, got 3` | too many positional arguments; pass the rest by name |
+| `AttributeError: Gauge has no part 'needle' (parts: ...)` | `list(component.parts)` names the parts |
+| `ComponentWarning: f(cb=...) can't be saved as a component (functions aren't data); ...` | the argument isn't [data](#what-gets-saved): pass plain values, or give the class a `to_params()` that returns them |
+| `ComponentWarning: Badge isn't loaded; opened as a plain Group. ...` | import the module that defines it before opening ([Opening a file](#opening-a-file)) |
+
+The [components reference](../reference/components.md) lists `svg.component`, the catalog and the registry.
 
 ## In the file
 

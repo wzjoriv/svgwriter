@@ -1,22 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="238.0183" height="103.75" viewBox="0 0 238.0183 103.75" version="1.1" font-family="sans-serif">
-  <style id="se146df_svgwriter-theme" type="text/css">.se146df_role-overlay { fill:#ffffff;stroke:#d7d8da;stroke-width:1px }
-.se146df_role-shape { fill:#0f766e;stroke:none }
-.se146df_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
-  <defs/>
-  <g>
-    <g transform="translate(20.5 20.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:12,&quot;fill&quot;:&quot;white&quot;,&quot;stroke&quot;:&quot;#d4d4d8&quot;,&quot;stroke_width&quot;:1,&quot;corner_radius&quot;:10,&quot;gap&quot;:4}" svgwriter:hash="d435744eca8fa71e">
-      <rect x="0" y="0" width="58.248" height="55.9297" rx="10" fill="white" stroke="#d4d4d8" stroke-width="1"/>
-      <text font-size="14" transform="translate(12 24.6738)">Inbox</text>
-      <text font-size="11" transform="translate(12 41.5986)">3 new</text>
-    </g>
-    <g transform="translate(99.748 20.5)">
-      <rect x="0" y="0" width="59.1406" height="61.75" class="se146df_role-overlay" fill="#ffffff" stroke="#d7d8da" stroke-width="1px"/>
-      <text transform="translate(10 24.4844)">Open</text>
-      <text transform="translate(10 48.3594)">Save</text>
-    </g>
-    <g transform="translate(179.3887 20)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:6,&quot;fill&quot;:&quot;white&quot;,&quot;corner_radius&quot;:4}" svgwriter:hash="b015a90c8e7ba7f3">
-      <rect x="0" y="0" width="38.6296" height="37.3262" rx="4" fill="white"/>
-      <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" class="se146df_role-shape" transform="translate(19.3148 20)" fill="#0f766e" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="196.3909" height="200" viewBox="-8 -8 64.0234 65.2" version="1.1" font-family="sans-serif">
+  <g svgwriter:component="callout" svgwriter:bases="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;fill&quot;:&quot;#fde68a&quot;,&quot;shape&quot;:&quot;sticker&quot;}" svgwriter:hash="94eb519b8717a338">
+    <path d="M0 17.6 A17.6 17.6 0 0 1 17.6 0 L30.4234 0 A17.6 17.6 0 0 1 48.0234 17.6 L48.0234 17.6 A17.6 17.6 0 0 1 30.4234 35.2 L28.16 35.2 L16 49.2 L17.6 35.2 L17.6 35.2 A17.6 17.6 0 0 1 0 17.6 Z" fill="#fde68a"/>
+    <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Sale&quot;}" svgwriter:hash="6890ab2d61af2179">
+      <text><tspan x="0" y="15.1469">Sale</tspan></text>
     </g>
   </g>
 </svg>

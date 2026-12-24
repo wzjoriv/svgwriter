@@ -4,7 +4,7 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<script>(function(){var m={"dimensions": "custom-themes.html", "errors-and-safety": "custom-themes.html", "expressions": "custom-themes.html", "font-families-are-checked": "custom-themes.html", "gradient-and-pattern-roles": "custom-themes.html", "hand-drawn-roles-path-effects": "custom-themes.html", "lengths-with-units": "custom-themes.html", "make-your-own-theme": "custom-themes.html", "motion": "custom-themes.html", "nested-roles-and-inheritance": "custom-themes.html", "role-effects": "custom-themes.html", "role-states": "custom-themes.html", "theme-files": "custom-themes.html", "variants": "custom-themes.html", "what-expressions-cannot-do": "custom-themes.html", "your-own-theme": "custom-themes.html"},h=location.hash,t=m[decodeURIComponent(h.slice(1))];if(t)location.replace(t+h);else if("")location.replace("");})();</script><link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Make your own theme" href="custom-themes.html"><link rel="prev" title="Images and pixels" href="images.html">
+<script>(function(){var m={"dimensions": "custom-themes.html", "errors-and-safety": "custom-themes.html", "expressions": "custom-themes.html", "font-families-are-checked": "custom-themes.html", "from-scratch": "custom-themes.html", "gradient-and-pattern-roles": "custom-themes.html", "hand-drawn-roles-path-effects": "custom-themes.html", "lengths-with-units": "custom-themes.html", "make-your-own-theme": "custom-themes.html", "motion": "custom-themes.html", "nested-roles-and-inheritance": "custom-themes.html", "role-effects": "custom-themes.html", "role-states": "custom-themes.html", "theme-files": "custom-themes.html", "variants": "custom-themes.html", "what-expressions-cannot-do": "custom-themes.html", "your-own-theme": "custom-themes.html"},h=location.hash,t=m[decodeURIComponent(h.slice(1))];if(t)location.replace(t+h);else if("")location.replace("");})();</script><link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Make your own theme" href="custom-themes.html"><link rel="prev" title="Images and pixels" href="images.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
@@ -510,13 +510,11 @@ decides how each role looks. Changing the theme restyles the whole drawing. This
 
 <span class="n">dark</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>                                  <span class="c1"># a still of the dark one, to compare</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="s2">"paper"</span>                               <span class="c1"># restyle everything</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">()[:</span><span class="mi">200</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">doc</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">style</span><span class="p">(</span><span class="s2">"title"</span><span class="p">))</span>
 <span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">dark</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;?xml version="1.0" encoding="utf-8" standalone="no"?&gt;
-&lt;svg xmlns="http://www.w3.org/2000/svg" width="240" height="100" viewBox="0 0 240 100" version="1.1"&gt;
-  &lt;style id="svgwriter-theme" type="text/cs
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>paper fill:#8c4a2f;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:24px;font-weight:700
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -531,7 +529,9 @@ so threads and async tasks each keep their own; outside any block the default is
 <li><p><code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;dark&quot;</span></code> (or <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code>) picks a side of the theme; <code class="docutils literal notranslate"><span class="pre">svg.themes.get(&quot;paper&quot;).dark</span></code> is
 that side as a theme of its own (Noir). See <a class="reference internal" href="#light-and-dark">Light and dark</a>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">theme.style(role)</span></code> gives a role’s resolved <code class="docutils literal notranslate"><span class="pre">Style</span></code>, for elements styled inline instead of by class;
-<code class="docutils literal notranslate"><span class="pre">theme.palette.primary</span></code> gives a single color.</p></li>
+<code class="docutils literal notranslate"><span class="pre">theme.palette.primary</span></code> gives a single color, and <code class="docutils literal notranslate"><span class="pre">theme.is_dark</span></code> says whether its background is dark.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">svg.Theme.of(x)</span></code> turns a <code class="docutils literal notranslate"><span class="pre">Theme</span></code>, a registered name or None (the current theme) into a theme, for
+functions of your own that take any of them.</p></li>
 </ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
@@ -691,7 +691,7 @@ theme one: a theme, a registered name (its dark side), or the changes (<code cla
     <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">duo</span><span class="o">.</span><span class="n">side</span><span class="p">(</span><span class="n">scheme</span><span class="p">)</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span>
     <span class="n">pictures</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">duo</span><span class="o">.</span><span class="n">dark</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">duo</span><span class="o">.</span><span class="n">side</span><span class="p">(</span><span class="s2">"light"</span><span class="p">)</span><span class="o">.</span><span class="n">label</span><span class="p">)</span>
-<span class="n">doc</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="o">*</span><span class="n">pictures</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>Duo Night Duo
@@ -773,10 +773,13 @@ fonts sizes to the document’s fonts until layouts settle when it is written.</
 (<code class="docutils literal notranslate"><span class="pre">arrow.head</span></code> becomes <code class="docutils literal notranslate"><span class="pre">.role-arrow-head</span></code>), and elements get the matching class. Nothing else changes, so
 the file stays portable: browsers, editors and every svgwriter renderer and exporter (PNG, PDF, EPS,
 PowerPoint, …) resolve the sheet. A themed file read back with <code class="docutils literal notranslate"><span class="pre">Document.open</span></code> keeps its sheet; setting
-<code class="docutils literal notranslate"><span class="pre">doc.theme</span></code> replaces the rules on output.</p>
+<code class="docutils literal notranslate"><span class="pre">doc.theme</span></code> replaces the rules on output. <code class="docutils literal notranslate"><span class="pre">theme.to_css()</span></code> is that sheet on its own (for a web page that
+styles inline SVG), <code class="docutils literal notranslate"><span class="pre">svg.Theme.class_name(&quot;arrow.head&quot;)</span></code> the class (<code class="docutils literal notranslate"><span class="pre">role-arrow-head</span></code>) and
+<code class="docutils literal notranslate"><span class="pre">svg.Theme.selector(&quot;button.hover&quot;)</span></code> a rule’s selector (<code class="docutils literal notranslate"><span class="pre">.role-button:hover</span></code>).</p>
 <p>Corner radii and radius (<code class="docutils literal notranslate"><span class="pre">rx</span></code>, <code class="docutils literal notranslate"><span class="pre">ry</span></code>, <code class="docutils literal notranslate"><span class="pre">r</span></code>) are geometry, which SVG 1.1 style sheets cannot set, so a role
 that gives them writes them as attributes on its elements instead (an <code class="docutils literal notranslate"><span class="pre">rx</span></code> set on the element wins):
-<code class="docutils literal notranslate"><span class="pre">theme.replace(roles={&quot;card&quot;:</span> <span class="pre">{&quot;rx&quot;:</span> <span class="pre">4}})</span></code> rounds every card less.</p>
+<code class="docutils literal notranslate"><span class="pre">theme.replace(roles={&quot;card&quot;:</span> <span class="pre">{&quot;rx&quot;:</span> <span class="pre">4}})</span></code> rounds every card less. <code class="docutils literal notranslate"><span class="pre">theme.attributes(role)</span></code> lists what a
+role writes that way, and <code class="docutils literal notranslate"><span class="pre">theme.effect(role)</span></code> the <a class="reference internal" href="custom-themes.html#role-effects"><span class="std std-ref">effect</span></a> it applies.</p>
 <p>Measuring sees the roles too. An element in a document is measured with the document’s theme, and one
 not yet added with the theme in effect (an active <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> block, else <code class="docutils literal notranslate"><span class="pre">default</span></code>), so a layout built
 before it joins the page sizes <code class="docutils literal notranslate"><span class="pre">svg.text(&quot;Note&quot;).as_role(&quot;caption&quot;)</span></code> at the caption size. A role’s
@@ -1007,6 +1010,37 @@ ratio 1.25; <code class="docutils literal notranslate"><span class="pre">paper</
 <a class="reference internal" href="export.html"><span class="std std-doc">Markdown and Word readers</span></a> mark headings, paragraphs, quotes, lists and links with these
 roles, so an imported document restyles with <code class="docutils literal notranslate"><span class="pre">doc.theme</span> <span class="pre">=</span> <span class="pre">...</span></code>.</p>
 </section>
+<section id="when-a-theme-complains">
+<h2>When a theme complains<a class="headerlink" href="#when-a-theme-complains" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Message</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UnknownNameError:</span> <span class="pre">unknown</span> <span class="pre">theme</span> <span class="pre">'drakula';</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'dracula'?</span></code></p></td>
+<td><p>a name from <code class="docutils literal notranslate"><span class="pre">svg.themes.list()</span></code>, or register your theme (<a class="reference internal" href="custom-themes.html#your-own-theme"><span class="std std-ref">Your own theme</span></a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UnknownNameError:</span> <span class="pre">theme</span> <span class="pre">'noir'</span> <span class="pre">is</span> <span class="pre">now</span> <span class="pre">theme='paper',</span> <span class="pre">color_scheme='dark'</span></code></p></td>
+<td><p>the old single-side names are sides of a family now; use what the message says</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">color_scheme</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">one</span> <span class="pre">of</span> <span class="pre">'auto',</span> <span class="pre">'light',</span> <span class="pre">'dark',</span> <span class="pre">got</span> <span class="pre">'night';</span> <span class="pre">...</span></code></p></td>
+<td><p>one of the three, or None</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ThemeError:</span> <span class="pre">as_role('boxx'):</span> <span class="pre">theme</span> <span class="pre">'default'</span> <span class="pre">has</span> <span class="pre">no</span> <span class="pre">role</span> <span class="pre">'boxx';</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'box'?</span></code></p></td>
+<td><p>a <a class="reference internal" href="#standard-roles">standard role</a>, or add the role to your theme</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AttributeError:</span> <span class="pre">unknown</span> <span class="pre">palette</span> <span class="pre">role</span> <span class="pre">'primaryy'</span></code></p></td>
+<td><p>the palette roles are listed <a class="reference internal" href="#built-in-themes">above</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Errors in themes you write, and in theme files, are in <a class="reference internal" href="custom-themes.html#errors-and-safety"><span class="std std-ref">Make your own theme</span></a>.
+The <a class="reference internal" href="../reference/theme.html"><span class="std std-doc">theme reference</span></a> lists <code class="docutils literal notranslate"><span class="pre">Theme</span></code> and the catalog.</p>
+</section>
 </section>
 
         </article>
@@ -1076,6 +1110,7 @@ roles, so an imported document restyles with <code class="docutils literal notra
 <li><a class="reference internal" href="#standard-roles">Standard roles</a></li>
 <li><a class="reference internal" href="#elevation">Elevation</a></li>
 <li><a class="reference internal" href="#type-scale">Type scale</a></li>
+<li><a class="reference internal" href="#when-a-theme-complains">When a theme complains</a></li>
 </ul>
 </li>
 </ul>

@@ -621,18 +621,19 @@ a marker too: <code class="docutils literal notranslate"><span class="pre">marke
 
 <span class="n">tile</span> <span class="o">=</span> <span class="n">Square</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
 <span class="n">tile</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="mi">60</span>            <span class="c1"># width and height are both 60</span>
-<span class="n">tile</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">200</span><span class="p">))</span>   <span class="c1"># a slider that edits the square through its property</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tile</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">tile</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
 <span class="n">tile</span>
 </pre></div>
 </div>
-<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>svgwriter: no display here, so explore shows no controls; run it in a notebook or on a desktop, or read .values and .code() from the returned view
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>60.0 60.0
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-components-2-0.svg" />
 </figure>
-<p><code class="docutils literal notranslate"><span class="pre">element.explore()</span></code> gives controls for the attributes the element holds and edits the element as they move;
-a keyword naming a property, as <code class="docutils literal notranslate"><span class="pre">size=</span></code> here, edits through the property. See <a class="reference internal" href="widgets.html"><span class="doc">Widgets: controls on a drawing</span></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">tile.explore(size=(10,</span> <span class="pre">200))</span></code> gives a slider that edits the square through its property: <code class="docutils literal notranslate"><span class="pre">element.explore()</span></code>
+makes controls for the attributes an element holds, and a keyword naming a property edits through the
+property (<a class="reference internal" href="widgets.html#exploring-an-element"><span class="std std-ref">Exploring an element</span></a>).</p>
 </section>
 <section id="function-components">
 <h2>Function components<a class="headerlink" href="#function-components" title="Link to this heading">¶</a></h2>
@@ -852,8 +853,8 @@ the next redraw, and the component saves as plain SVG. For free edits, take a pl
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-components-9-0.svg" />
 </figure>
-<p>A class with its own <code class="docutils literal notranslate"><span class="pre">__init__</span></code> works too: its arguments are recorded when the object is made and passed
-again when the file opens, so nothing else is needed.</p>
+<p><code class="docutils literal notranslate"><span class="pre">parts.reset(&quot;bar&quot;)</span></code> undoes the edits of one part. Asking for a part the component doesn’t name raises an
+<code class="docutils literal notranslate"><span class="pre">AttributeError</span></code> listing the parts it has; <code class="docutils literal notranslate"><span class="pre">list(meter.parts)</span></code> names them.</p>
 </section>
 <section id="animating-parameters">
 <h2>Animating parameters<a class="headerlink" href="#animating-parameters" title="Link to this heading">¶</a></h2>
@@ -1013,9 +1014,15 @@ preview for the sheet:</p>
     <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">))</span>
 
 
-<span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="s2">"labels"</span><span class="p">)</span>        <span class="c1"># ['brand.pill']</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">categories</span><span class="p">()</span>          <span class="c1"># ['charts', 'labels', 'layout', 'meters', 'office', 'other', 'shapes']</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">swatches</span><span class="p">()</span>            <span class="c1"># a document; a notebook shows it</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="s2">"labels"</span><span class="p">))</span>             <span class="c1"># ['brand.pill']</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">categories</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">component</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="s2">"brand.pill"</span><span class="p">))</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">swatches</span><span class="p">()</span>                        <span class="c1"># a sheet of every component, one section per category</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['brand.pill']
+['3d', 'charts', 'icons', 'labels', 'layout', 'meters', 'mockups', 'office', 'other', 'shapes', 'text', 'ui']
+brand.pill: __docs__.pill(text)
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1023,10 +1030,10 @@ preview for the sheet:</p>
 </figure>
 <p>The preview is a function returning an element, or the arguments to call the component with: a dict of
 keywords (<code class="docutils literal notranslate"><span class="pre">preview={&quot;text&quot;:</span> <span class="pre">&quot;Draft&quot;}</span></code>) or a tuple of positional ones. Without one the sheet calls the
-component with no arguments. svgwriter’s own shape classes are listed under <code class="docutils literal notranslate"><span class="pre">&quot;shapes&quot;</span></code> and the layouts
-under <code class="docutils literal notranslate"><span class="pre">&quot;layout&quot;</span></code>; components that declare no category are under <code class="docutils literal notranslate"><span class="pre">&quot;other&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">tags=</span></code> sorts components
-finer within a category: the mockups are tagged <code class="docutils literal notranslate"><span class="pre">&quot;device&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;window&quot;</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">svg.components.list(&quot;mockups&quot;,</span> <span class="pre">tag=&quot;device&quot;)</span></code> names the devices.
+component with no arguments. svgwriter’s own shape classes are listed under <code class="docutils literal notranslate"><span class="pre">&quot;shapes&quot;</span></code>, the layouts
+under <code class="docutils literal notranslate"><span class="pre">&quot;layout&quot;</span></code> and the interface pieces under <code class="docutils literal notranslate"><span class="pre">&quot;ui&quot;</span></code>; components that declare no category are under
+<code class="docutils literal notranslate"><span class="pre">&quot;other&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">tags=</span></code> sorts components finer within a category: the mockups are tagged <code class="docutils literal notranslate"><span class="pre">&quot;device&quot;</span></code> or
+<code class="docutils literal notranslate"><span class="pre">&quot;window&quot;</span></code>, and <code class="docutils literal notranslate"><span class="pre">svg.components.list(&quot;mockups&quot;,</span> <span class="pre">tag=&quot;device&quot;)</span></code> names the devices.
 <code class="docutils literal notranslate"><span class="pre">svg.registry.component.describe(name)</span></code> says what one takes.</p>
 <p>Every component is also an attribute, under its name or its class name: <code class="docutils literal notranslate"><span class="pre">svg.components.vstack</span></code> and
 <code class="docutils literal notranslate"><span class="pre">svg.components.VStack</span></code> are <code class="docutils literal notranslate"><span class="pre">svg.VStack</span></code>, and dotted names nest, so <code class="docutils literal notranslate"><span class="pre">svg.components.charts.Bar</span></code> is the bar
@@ -1061,6 +1068,42 @@ starts with it) or to spell it <code class="docutils literal notranslate"><span 
 opens as plain SVG with a warning naming the package: <em>“face comes from the avatar package, which isn’t
 installed; opened as a plain Group. Install the package that provides avatar and open the file again to
 get face back.”</em> <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a> has a complete package template.</p>
+</section>
+<section id="when-a-component-complains">
+<h2>When a component complains<a class="headerlink" href="#when-a-component-complains" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Message</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">component</span> <span class="pre">'brand.pill'</span> <span class="pre">is</span> <span class="pre">already</span> <span class="pre">registered</span> <span class="pre">by</span> <span class="pre">__main__.pill;</span> <span class="pre">...</span></code></p></td>
+<td><p>another class or function has the name: pick another, or <code class="docutils literal notranslate"><span class="pre">svg.registry.component.unregister(&quot;brand.pill&quot;)</span></code> first. Running the same definition again (a notebook cell) is fine</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UnknownNameError:</span> <span class="pre">unknown</span> <span class="pre">component</span> <span class="pre">'brand.pil';</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'brand.pill'?</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">svg.components.get</span></code> and <code class="docutils literal notranslate"><span class="pre">doc.components</span></code> take a listed name; <code class="docutils literal notranslate"><span class="pre">svg.components.list()</span></code> names them</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">UnknownKeywordError:</span> <span class="pre">Gauge()</span> <span class="pre">got</span> <span class="pre">an</span> <span class="pre">unknown</span> <span class="pre">attribute</span> <span class="pre">keyword</span> <span class="pre">'nope'</span></code></p></td>
+<td><p>a generated constructor takes the parameters and the element’s attributes only</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TypeError:</span> <span class="pre">Gauge</span> <span class="pre">takes</span> <span class="pre">2</span> <span class="pre">parameters,</span> <span class="pre">got</span> <span class="pre">3</span></code></p></td>
+<td><p>too many positional arguments; pass the rest by name</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AttributeError:</span> <span class="pre">Gauge</span> <span class="pre">has</span> <span class="pre">no</span> <span class="pre">part</span> <span class="pre">'needle'</span> <span class="pre">(parts:</span> <span class="pre">...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">list(component.parts)</span></code> names the parts</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ComponentWarning:</span> <span class="pre">f(cb=...)</span> <span class="pre">can't</span> <span class="pre">be</span> <span class="pre">saved</span> <span class="pre">as</span> <span class="pre">a</span> <span class="pre">component</span> <span class="pre">(functions</span> <span class="pre">aren't</span> <span class="pre">data);</span> <span class="pre">...</span></code></p></td>
+<td><p>the argument isn’t <a class="reference internal" href="#what-gets-saved">data</a>: pass plain values, or give the class a <code class="docutils literal notranslate"><span class="pre">to_params()</span></code> that returns them</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ComponentWarning:</span> <span class="pre">Badge</span> <span class="pre">isn't</span> <span class="pre">loaded;</span> <span class="pre">opened</span> <span class="pre">as</span> <span class="pre">a</span> <span class="pre">plain</span> <span class="pre">Group.</span> <span class="pre">...</span></code></p></td>
+<td><p>import the module that defines it before opening (<a class="reference internal" href="#opening-a-file">Opening a file</a>)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <a class="reference internal" href="../reference/components.html"><span class="std std-doc">components reference</span></a> lists <code class="docutils literal notranslate"><span class="pre">svg.component</span></code>, the catalog and the registry.</p>
 </section>
 <section id="in-the-file">
 <h2>In the file<a class="headerlink" href="#in-the-file" title="Link to this heading">¶</a></h2>
@@ -1153,6 +1196,7 @@ format version opens as plain SVG, with a <code class="docutils literal notransl
 <li><a class="reference internal" href="#native-writers">Native writers</a></li>
 <li><a class="reference internal" href="#categories-and-browsing">Categories and browsing</a></li>
 <li><a class="reference internal" href="#components-from-packages">Components from packages</a></li>
+<li><a class="reference internal" href="#when-a-component-complains">When a component complains</a></li>
 <li><a class="reference internal" href="#in-the-file">In the file</a></li>
 </ul>
 </li>

@@ -1,37 +1,140 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="82.528" viewBox="-2.6425 -2.4545 136.6425 56.3842" version="1.1">
-  <style type="text/css">.s608314-filtered-1{filter:url(#s608314-filter1)}</style>
-  <style id="s608314-svgwriter-theme" type="text/css">.s608314-role-surface { fill:#f4f6f8;stroke:none }
-.s608314-role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
-  <defs>
-    <linearGradient id="s608314-linearGradient1" x1="0.0904" y1="0.7868" x2="0.9096" y2="0.2132">
-      <stop offset="0" stop-opacity="0.45" stop-color="#f4f6f8"/>
-      <stop offset="0.1" stop-opacity="0.384" stop-color="#f4f6f8"/>
-      <stop offset="0.2" stop-opacity="0.318" stop-color="#f4f6f8"/>
-      <stop offset="0.3" stop-opacity="0.252" stop-color="#f4f6f8"/>
-      <stop offset="0.4" stop-opacity="0.186" stop-color="#f4f6f8"/>
-      <stop offset="0.5" stop-opacity="0.12" stop-color="#f4f6f8">
-        <animate attributeName="offset" values="0.1;0.9;0.1" dur="5s" repeatCount="indefinite"/>
-      </stop>
-      <stop offset="0.6" stop-opacity="0.186" stop-color="#f4f6f8"/>
-      <stop offset="0.7" stop-opacity="0.252" stop-color="#f4f6f8"/>
-      <stop offset="0.8" stop-opacity="0.318" stop-color="#f4f6f8"/>
-      <stop offset="0.9" stop-opacity="0.384" stop-color="#f4f6f8"/>
-      <stop offset="1" stop-opacity="0.45" stop-color="#f4f6f8"/>
-    </linearGradient>
-    <filter id="s608314-filter1" x="-0.9" y="-0.9" width="2.8" height="2.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur id="s608314-feGaussianBlur1" in="SourceAlpha" stdDeviation="0.312" result="feGaussianBlur1-out"/>
-      <feOffset id="s608314-feOffset1" in="feGaussianBlur1-out" dx="0" dy="0.188" result="feOffset1-out"/>
-      <feFlood id="s608314-feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s608314-role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="s608314-feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
-      <feMerge>
-        <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-  <g>
-    <rect x="0" y="0" width="132" height="51.9297" rx="8" class="s608314-role-surface s608314-filtered-1" style="stroke:#fafbfc;stroke-dasharray:4 2;fill:url(#s608314-linearGradient1);stroke-opacity:0.7;stroke-width:0.037" fill="url(#s608314-linearGradient1) #f4f6f8" stroke="#fafbfc" stroke-dasharray="4 2" stroke-opacity="0.7" stroke-width="0.037"/>
-    <text font-size="14" transform="translate(12 24.6738)">Draft</text>
-    <text font-size="11" transform="translate(12 37.5986)">grows, the box follows</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="618" height="206.3766" viewBox="0 0 618 206.3766" version="1.1" font-family="sans-serif">
+  <style id="s15df83_svgwriter-theme" type="text/css">.s15df83_role-raised { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
+.s15df83_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <defs/>
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:24,&quot;fill&quot;:&quot;#f5f5f4&quot;,&quot;gap&quot;:18}" svgwriter:hash="02afacde1ff6ede2">
+    <rect x="0" y="0" width="618" height="206.3766" fill="#f5f5f4"/>
+    <g transform="translate(25 25)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2],&quot;state&quot;:{&quot;pin&quot;:[&quot;top_left&quot;,&quot;top_left&quot;,{&quot;$tuple&quot;:[8,8]}]}}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,18,14,18]},&quot;width&quot;:176,&quot;fill&quot;:&quot;#fde68a&quot;,&quot;stroke&quot;:&quot;#1c1917&quot;,&quot;stroke_width&quot;:2,&quot;corner_radius&quot;:8,&quot;shadow&quot;:&quot;raised&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;fill&quot;:&quot;#fde68a&quot;,&quot;stroke&quot;:&quot;#1c1917&quot;,&quot;stroke-width&quot;:&quot;2&quot;}}}" svgwriter:hash="d7d88276ee480ed9">
+      <rect x="0" y="0" width="176" height="156.3766" rx="8" class="s15df83_role-raised" style="fill:#fde68a;stroke:#1c1917;stroke-width:2" fill="#fde68a" stroke="#1c1917" stroke-width="2"/>
+      <g transform="translate(18 12)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:6,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="90fd9396a64783d5">
+        <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:140,&quot;gap&quot;:16,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="79c1d075c0818c69">
+          <circle cx="0" cy="0" r="4" fill="white" stroke="#78716c" stroke-width="1" transform="translate(70 4.5)"/>
+          <g letter-spacing="0.6" font-size="12" font-weight="700" transform="translate(0.1844 25)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;HONEYCRISP APPLES&quot;,&quot;max_lines&quot;:2,&quot;align&quot;:&quot;center&quot;,&quot;text_fill&quot;:&quot;#1c1917&quot;}" svgwriter:hash="a4ef243a44ebf9e9">
+            <text fill="#1c1917" text-anchor="middle"><tspan x="69.8156" y="11.3602">HONEYCRISP APPLES</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(37.2432 45.4)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:1}" svgwriter:hash="d49d73d70b8d15ff">
+          <text fill="#1c1917" font-size="40" font-weight="800" transform="translate(0 36.2109)">$2</text>
+          <text fill="#1c1917" font-size="18" font-weight="800" transform="translate(45.4922 16.2949)">49</text>
+        </g>
+        <text fill="#57534e" font-size="11" transform="translate(45.8435 106.0455)">$0.16 / oz</text>
+        <g transform="translate(35.4 114.3766)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16]},{&quot;$child&quot;:[17]},{&quot;$child&quot;:[18]},{&quot;$child&quot;:[19]},{&quot;$child&quot;:[20]},{&quot;$child&quot;:[21]}],&quot;gap&quot;:1.2}" svgwriter:hash="7e428cfbafff3370">
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(3.2)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(5.4)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(9.6)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(12.8)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(15)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(19.2)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(22.4)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(24.6)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(28.8)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(32)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(34.2)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(38.4)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(41.6)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(43.8)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(48)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(51.2)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(53.4)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(57.6)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(60.8)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(63)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(67.2)"/>
+        </g>
+      </g>
+      <g transform="translate(8 8)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,8]},&quot;fill&quot;:&quot;#15803d&quot;,&quot;corner_radius&quot;:3}" svgwriter:hash="ab6ff84aa3696b93">
+        <rect x="0" y="0" width="56.4385" height="17.1719" rx="3" fill="#15803d"/>
+        <text letter-spacing="1.5" fill="white" font-size="10" font-weight="800" transform="translate(8 12.0527)">LOCAL</text>
+      </g>
+    </g>
+    <g transform="translate(221 25)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2],&quot;state&quot;:{&quot;pin&quot;:[&quot;top_left&quot;,&quot;top_left&quot;,{&quot;$tuple&quot;:[8,8]}]}}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,18,14,18]},&quot;width&quot;:176,&quot;fill&quot;:&quot;#e7d3b1&quot;,&quot;stroke&quot;:&quot;#1c1917&quot;,&quot;stroke_width&quot;:2,&quot;corner_radius&quot;:8,&quot;shadow&quot;:&quot;raised&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;fill&quot;:&quot;#e7d3b1&quot;,&quot;stroke&quot;:&quot;#1c1917&quot;,&quot;stroke-width&quot;:&quot;2&quot;}}}" svgwriter:hash="12aeebb6e4e48bbc">
+      <rect x="0" y="0" width="176" height="156.3766" rx="8" class="s15df83_role-raised" style="fill:#e7d3b1;stroke:#1c1917;stroke-width:2" fill="#e7d3b1" stroke="#1c1917" stroke-width="2"/>
+      <g transform="translate(18 12)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:6,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="96d4dda8e0ac39ac">
+        <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:140,&quot;gap&quot;:16,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="c0877cdefabb3c12">
+          <circle cx="0" cy="0" r="4" fill="white" stroke="#78716c" stroke-width="1" transform="translate(70 4.5)"/>
+          <g letter-spacing="0.6" font-size="12" font-weight="700" transform="translate(8.435 25)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;SOURDOUGH LOAF&quot;,&quot;max_lines&quot;:2,&quot;align&quot;:&quot;center&quot;,&quot;text_fill&quot;:&quot;#1c1917&quot;}" svgwriter:hash="7d6237c99d191f2b">
+            <text fill="#1c1917" text-anchor="middle"><tspan x="61.565" y="11.3602">SOURDOUGH LOAF</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(37.2432 45.4)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:1}" svgwriter:hash="13fc54a52bf3c29c">
+          <text fill="#1c1917" font-size="40" font-weight="800" transform="translate(0 36.2109)">$5</text>
+          <text fill="#1c1917" font-size="18" font-weight="800" transform="translate(45.4922 16.2949)">99</text>
+        </g>
+        <text fill="#57534e" font-size="11" transform="translate(45.8435 106.0455)">$0.25 / oz</text>
+        <g transform="translate(34.9 114.3766)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16]},{&quot;$child&quot;:[17]},{&quot;$child&quot;:[18]},{&quot;$child&quot;:[19]},{&quot;$child&quot;:[20]},{&quot;$child&quot;:[21]}],&quot;gap&quot;:1.2}" svgwriter:hash="308d2892d9fd08da">
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(4.2)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(7.4)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(9.6)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(13.8)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(17)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(19.2)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(23.4)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(26.6)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(28.8)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(33)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(36.2)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(38.4)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(42.6)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(45.8)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(48)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(52.2)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(55.4)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(57.6)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(61.8)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(65)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(67.2)"/>
+        </g>
+      </g>
+      <g transform="translate(8 8)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,8]},&quot;fill&quot;:&quot;#9a3412&quot;,&quot;corner_radius&quot;:3}" svgwriter:hash="a6a1d48b8474d997">
+        <rect x="0" y="0" width="55.8916" height="17.1719" rx="3" fill="#9a3412"/>
+        <text letter-spacing="1.5" fill="white" font-size="10" font-weight="800" transform="translate(8 12.0527)">FRESH</text>
+      </g>
+    </g>
+    <g transform="translate(417 25)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2],&quot;state&quot;:{&quot;pin&quot;:[&quot;top_left&quot;,&quot;top_left&quot;,{&quot;$tuple&quot;:[8,8]}]}}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,18,14,18]},&quot;width&quot;:176,&quot;fill&quot;:&quot;#fef08a&quot;,&quot;stroke&quot;:&quot;#1c1917&quot;,&quot;stroke_width&quot;:2,&quot;corner_radius&quot;:8,&quot;shadow&quot;:&quot;raised&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;fill&quot;:&quot;#fef08a&quot;,&quot;stroke&quot;:&quot;#1c1917&quot;,&quot;stroke-width&quot;:&quot;2&quot;}}}" svgwriter:hash="5e46f8900bc11db3">
+      <rect x="0" y="0" width="176" height="156.3766" rx="8" class="s15df83_role-raised" style="fill:#fef08a;stroke:#1c1917;stroke-width:2" fill="#fef08a" stroke="#1c1917" stroke-width="2"/>
+      <g transform="translate(18 12)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:6,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="45b036f503933996">
+        <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:140,&quot;gap&quot;:16,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="290a5e9db95b32cb">
+          <circle cx="0" cy="0" r="4" fill="white" stroke="#78716c" stroke-width="1" transform="translate(70 4.5)"/>
+          <g letter-spacing="0.6" font-size="12" font-weight="700" transform="translate(39.3502 25)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;OAT MILK&quot;,&quot;max_lines&quot;:2,&quot;align&quot;:&quot;center&quot;,&quot;text_fill&quot;:&quot;#1c1917&quot;}" svgwriter:hash="bcb9ae58e184db51">
+            <text fill="#1c1917" text-anchor="middle"><tspan x="30.6498" y="11.3602">OAT MILK</tspan></text>
+          </g>
+        </g>
+        <g transform="translate(37.2432 45.4)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:1}" svgwriter:hash="ed34dcf1dedb6eb7">
+          <text fill="#1c1917" font-size="40" font-weight="800" transform="translate(0 36.2109)">$3</text>
+          <text fill="#1c1917" font-size="18" font-weight="800" transform="translate(45.4922 16.2949)">99</text>
+        </g>
+        <text fill="#57534e" font-size="11" transform="translate(41.5654 106.0455)">$0.06 / fl oz</text>
+        <g transform="translate(35.9 114.3766)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16]},{&quot;$child&quot;:[17]},{&quot;$child&quot;:[18]},{&quot;$child&quot;:[19]},{&quot;$child&quot;:[20]},{&quot;$child&quot;:[21]}],&quot;gap&quot;:1.2}" svgwriter:hash="a1da97785829f2e7">
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(2.2)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(6.4)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(9.6)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(11.8)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(16)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(19.2)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(21.4)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(25.6)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(28.8)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(31)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(35.2)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(38.4)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(40.6)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(44.8)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(48)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(50.2)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(54.4)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(57.6)"/>
+          <rect x="0" y="0" width="3" height="16" fill="#1c1917" transform="translate(59.8)"/>
+          <rect x="0" y="0" width="2" height="16" fill="#1c1917" transform="translate(64)"/>
+          <rect x="0" y="0" width="1" height="16" fill="#1c1917" transform="translate(67.2)"/>
+        </g>
+      </g>
+      <g transform="translate(8 8)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,8]},&quot;fill&quot;:&quot;#dc2626&quot;,&quot;corner_radius&quot;:3}" svgwriter:hash="440bb19159e99527">
+        <rect x="0" y="0" width="47.1699" height="17.1719" rx="3" fill="#dc2626"/>
+        <text letter-spacing="1.5" fill="white" font-size="10" font-weight="800" transform="translate(8 12.0527)">SALE</text>
+      </g>
+    </g>
   </g>
 </svg>

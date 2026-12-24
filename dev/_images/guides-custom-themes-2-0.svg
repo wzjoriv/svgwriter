@@ -1,4 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="50" viewBox="0 0 120 50" version="1.1">
-  <style id="se806c1_svgwriter-theme" type="text/css">.se806c1_role-badge { fill:#f6f4fe;font-size:21px;opacity:0.7 }</style>
-  <rect x="10" y="10" width="100" height="30" rx="15" style="stroke:#7c3aed;stroke-width:2" class="se806c1_role-badge" fill="#f6f4fe" font-size="21px" opacity="0.7" stroke="#7c3aed" stroke-width="2"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="60" viewBox="0 0 160 60" version="1.1">
+  <style id="sc55a71_svgwriter-theme" type="text/css">.sc55a71_role-background { fill:#fafafa;stroke:none }
+.sc55a71_role-box { fill:#f4f6f8;stroke:#b4b6bb;stroke-width:1px }
+.sc55a71_role-title { fill:#2563eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }</style>
+  <rect x="0" y="0" width="160" height="60" class="sc55a71_role-background" fill="#fafafa" stroke="none"/>
+  <rect x="10" y="10" width="60" height="40" rx="6" class="sc55a71_role-box" fill="#f4f6f8" stroke="#b4b6bb" stroke-width="1px"/>
+  <text class="sc55a71_role-title" transform="translate(79.7969 38.9473)" fill="#2563eb" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="24px" font-weight="700">Plain</text>
 </svg>

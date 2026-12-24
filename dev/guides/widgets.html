@@ -664,6 +664,26 @@ Dropdown
 </div>
 <p>Values are checked: a slider refuses numbers outside its ends, an option control anything that is not an
 option, with a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming the problem.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Message</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">badge:</span> <span class="pre">control</span> <span class="pre">'size'</span> <span class="pre">starts</span> <span class="pre">at</span> <span class="pre">5.0</span> <span class="pre">but</span> <span class="pre">the</span> <span class="pre">parameter</span> <span class="pre">defaults</span> <span class="pre">to</span> <span class="pre">3;</span> <span class="pre">...</span></code></p></td>
+<td><p>drop <code class="docutils literal notranslate"><span class="pre">value=</span></code> from the control, or change the default: the two must agree</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">'c'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">one</span> <span class="pre">of</span> <span class="pre">['a',</span> <span class="pre">'b']</span></code></p></td>
+<td><p>an option of the control, as given</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TypeError:</span> <span class="pre">no</span> <span class="pre">control</span> <span class="pre">for</span> <span class="pre">&lt;object</span> <span class="pre">...&gt;;</span> <span class="pre">pass</span> <span class="pre">a</span> <span class="pre">Control</span> <span class="pre">such</span> <span class="pre">as</span> <span class="pre">svg.widgets.Slider(...)</span></code></p></td>
+<td><p>the value is no <a class="reference internal" href="#controls">shorthand</a>; give a control</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 </section>
 <section id="exploring-a-function">
@@ -698,6 +718,7 @@ script keeps serving them when it reaches its end, until Ctrl+C.</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">code</span><span class="p">())</span>                               <span class="c1"># badge(size=70.0, color='#f43f5e', shape='box', outline=False)</span>
 <span class="n">view</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badge.svg"</span><span class="p">)</span>                           <span class="c1"># the drawing for the current values</span>
+<span class="n">view</span><span class="o">.</span><span class="n">document</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>svgwriter: no display here, so explore shows no controls; run it in a notebook or on a desktop, or read .values and .code() from the returned view
@@ -705,6 +726,13 @@ script keeps serving them when it reaches its end, until Ctrl+C.</p>
 badge(size=70.0, color='#f43f5e', shape='box', outline=False)
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/guides-widgets-3-0.svg"><img alt="What the code above draws" src="../_images/guides-widgets-3-0.svg" style="width: 160px;" />
+</a>
+</figure>
+<p>Where there is neither a notebook nor a display (a server, a container, or the build of this page),
+<code class="docutils literal notranslate"><span class="pre">explore</span></code> prints a note saying so and still returns the view, so <code class="docutils literal notranslate"><span class="pre">values</span></code>, <code class="docutils literal notranslate"><span class="pre">update()</span></code>, <code class="docutils literal notranslate"><span class="pre">code()</span></code> and <code class="docutils literal notranslate"><span class="pre">save()</span></code>
+work as above.</p>
 <p>The panel looks like the preview page: the drawing on the left, the controls in a column on the right
 (under the drawing when the cell is narrow), in the notebook’s light or dark theme.</p>
 <p>Controls are inferred from the function’s parameters: a keyword default with a shorthand gives its control
@@ -813,15 +841,21 @@ and a control runs through its range or options; anything else is passed unchang
 
 <span class="n">grow</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">sweep</span><span class="p">(</span><span class="n">badge</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"#0ea5e9"</span><span class="p">,</span> <span class="s2">"#f43f5e"</span><span class="p">],</span> <span class="n">duration</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="s2">"ease-in-out"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">grow</span><span class="o">.</span><span class="n">values_at</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
-<span class="n">grow</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>              <span class="c1"># the drawing half way through</span>
-<span class="n">grow</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badge.svg"</span><span class="p">)</span>    <span class="c1"># baked SMIL: plays in a browser</span>
-<span class="n">grow</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badge.gif"</span><span class="p">)</span>    <span class="c1"># frame by frame, no ffmpeg needed</span>
-<span class="c1"># grow.save("badge.mp4")  # through ffmpeg; .pptx works as well</span>
+<span class="n">half</span> <span class="o">=</span> <span class="n">grow</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>       <span class="c1"># the drawing half way through</span>
+<span class="n">grow</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badge.svg"</span><span class="p">)</span>          <span class="c1"># baked SMIL: plays in a browser</span>
+<span class="n">grow</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badge.gif"</span><span class="p">)</span>          <span class="c1"># frame by frame, no ffmpeg needed</span>
+<span class="c1"># grow.save("badge.mp4")        # through ffmpeg; .pptx works as well</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">grow</span><span class="p">,</span> <span class="n">half</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>{'shape': 'box', 'outline': False, 'size': 45.0, 'color': '#f43f5e'}
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-widgets-7-0.svg" />
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">fps=</span></code> sets how many frames a second the function is called for (the scene’s default without it) and
+<code class="docutils literal notranslate"><span class="pre">ease=</span></code> how the values move between the ends (<code class="docutils literal notranslate"><span class="pre">&quot;linear&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ease-in-out&quot;</span></code>, an <code class="docutils literal notranslate"><span class="pre">svg.Ease</span></code>, …).</p>
 <p>Each frame redraws the function and carries the result over onto the scene’s drawing: elements that
 keep their place keep their identity and only take new attributes, so the baked SVG interpolates them
 with a few keyframes instead of swapping whole copies. A function that returns an element gets a canvas

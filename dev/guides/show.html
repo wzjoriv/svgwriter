@@ -499,7 +499,10 @@ that show where every shape really is.</p>
 <section id="showing-a-drawing">
 <span id="show-a-document-or-an-element"></span><h2>Show a document or an element<a class="headerlink" href="#showing-a-drawing" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">doc.show()</span></code> shows a document now, and <code class="docutils literal notranslate"><span class="pre">element.show()</span></code> any element, component, chart or preset alone in a
-page fitted to it. <code class="docutils literal notranslate"><span class="pre">svg.show(a,</span> <span class="pre">b,</span> <span class="pre">c)</span></code> puts several side by side.</p>
+page fitted to it. <code class="docutils literal notranslate"><span class="pre">svg.show(a,</span> <span class="pre">b,</span> <span class="pre">c)</span></code> puts several side by side, and takes anything a document can add too:
+figures, numpy arrays, images, colors, themes.
+In a notebook a drawing at the end of a cell shows without any call; <code class="docutils literal notranslate"><span class="pre">show()</span></code> is for pictures from the
+middle of a cell, from a loop, or from a script.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
@@ -546,6 +549,10 @@ it needs Tk (<code class="docutils literal notranslate"><span class="pre">python
 closed. <code class="docutils literal notranslate"><span class="pre">viewer=</span></code> takes any function to hand the shown document to, as tests do:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">shown</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">viewer</span><span class="o">=</span><span class="n">shown</span><span class="o">.</span><span class="n">append</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">shown</span><span class="p">),</span> <span class="n">shown</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>1 200.0
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">show()</span></code> shows a drawing; <code class="docutils literal notranslate"><span class="pre">element.animate.appear(at=2)</span></code> makes an element appear two seconds into its
@@ -641,6 +648,33 @@ outline. The original is not changed.</p>
 <img alt="What the code above draws" src="../_images/guides-show-5-0.svg" />
 </figure>
 </section>
+<section id="when-show-complains">
+<h2>When show complains<a class="headerlink" href="#when-show-complains" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Message</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TypeError:</span> <span class="pre">show()</span> <span class="pre">needs</span> <span class="pre">something</span> <span class="pre">to</span> <span class="pre">show,</span> <span class="pre">such</span> <span class="pre">as</span> <span class="pre">show(doc)</span> <span class="pre">or</span> <span class="pre">show(shape,</span> <span class="pre">other_shape)</span></code></p></td>
+<td><p>pass the drawings</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TypeError:</span> <span class="pre">show()</span> <span class="pre">draws</span> <span class="pre">documents,</span> <span class="pre">elements,</span> <span class="pre">components,</span> <span class="pre">charts</span> <span class="pre">and</span> <span class="pre">other</span> <span class="pre">objects</span> <span class="pre">with</span> <span class="pre">a</span> <span class="pre">picture;</span> <span class="pre">got</span> <span class="pre">list</span></code></p></td>
+<td><p>unpack a list: <code class="docutils literal notranslate"><span class="pre">svg.show(*items)</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">show(columns=)</span> <span class="pre">takes</span> <span class="pre">1</span> <span class="pre">or</span> <span class="pre">more</span> <span class="pre">pictures</span> <span class="pre">per</span> <span class="pre">row,</span> <span class="pre">got</span> <span class="pre">0</span></code></p></td>
+<td><p>one or more</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ImportError</span></code> with <code class="docutils literal notranslate"><span class="pre">window=True</span></code></p></td>
+<td><p>Python has no Tk; the message says what to install</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <a class="reference internal" href="../reference/show.html"><span class="std std-doc">show reference</span></a> lists <code class="docutils literal notranslate"><span class="pre">show</span></code>, <code class="docutils literal notranslate"><span class="pre">wireframe</span></code> and the notebook pictures.</p>
+</section>
 </section>
 
         </article>
@@ -702,6 +736,7 @@ outline. The original is not changed.</p>
 <li><a class="reference internal" href="#showing-a-drawing">Show a document or an element</a></li>
 <li><a class="reference internal" href="#seeing-objects-in-notebooks">Seeing objects in notebooks</a></li>
 <li><a class="reference internal" href="#seeing-the-geometry">Seeing the geometry</a></li>
+<li><a class="reference internal" href="#when-show-complains">When show complains</a></li>
 </ul>
 </li>
 </ul>

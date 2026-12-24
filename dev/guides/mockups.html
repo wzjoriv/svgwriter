@@ -688,7 +688,8 @@ in the dark side of the theme (<a class="reference internal" href="#colors-and-d
 <p>Highlighting needs Pygments, the <code class="docutils literal notranslate"><span class="pre">code</span></code> extra (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[code]&quot;</span></code>). Without it the code is drawn
 plain in the text color, and naming a language warns once. <code class="docutils literal notranslate"><span class="pre">prompt=</span></code> makes the code a terminal session: lines
 starting with the prompt are commands and the others output. <code class="docutils literal notranslate"><span class="pre">font_size=</span></code> and <code class="docutils literal notranslate"><span class="pre">font_family=</span></code> set the font,
-<code class="docutils literal notranslate"><span class="pre">padding=</span></code>, <code class="docutils literal notranslate"><span class="pre">line_height=</span></code>, <code class="docutils literal notranslate"><span class="pre">tab_size=</span></code> and <code class="docutils literal notranslate"><span class="pre">corner_radius=</span></code> the spacing, <code class="docutils literal notranslate"><span class="pre">background=False</span></code> drops the box
+<code class="docutils literal notranslate"><span class="pre">padding=</span></code>, <code class="docutils literal notranslate"><span class="pre">line_height=</span></code>, <code class="docutils literal notranslate"><span class="pre">tab_size=</span></code> (4) and <code class="docutils literal notranslate"><span class="pre">corner_radius=</span></code> the spacing, <code class="docutils literal notranslate"><span class="pre">min_width=</span></code> the narrowest box
+(for a column of blocks of one width), <code class="docutils literal notranslate"><span class="pre">background=False</span></code> drops the box
 and <code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;dark&quot;</span></code> draws the block in the dark side of the theme whatever is around it. The block is a
 component (<code class="docutils literal notranslate"><span class="pre">code_block</span></code>): setting a parameter (<code class="docutils literal notranslate"><span class="pre">block.code</span> <span class="pre">=</span> <span class="pre">new</span></code>) draws it again, and a saved file reopens
 it.</p>
@@ -783,7 +784,8 @@ wherever the mockup goes, and callouts can point at it:</p>
 <span class="n">phone</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">mockups</span><span class="o">.</span><span class="n">Phone</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">760</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f1f5f9"</span><span class="p">)))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
 <span class="n">badge</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">))</span>
 <span class="n">badge</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">phone</span><span class="o">.</span><span class="n">screen</span><span class="o">.</span><span class="n">top_right</span> <span class="o">+</span> <span class="p">(</span><span class="o">-</span><span class="mi">24</span><span class="p">,</span> <span class="mi">72</span><span class="p">))</span>
-<span class="n">note</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Callout</span><span class="p">(</span><span class="s2">"New this week"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">phone</span><span class="o">.</span><span class="n">screen</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#94a3b8"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">470</span><span class="p">,</span> <span class="mi">360</span><span class="p">)</span>
+<span class="n">note</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Callout</span><span class="p">(</span><span class="s2">"New this week"</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">phone</span><span class="o">.</span><span class="n">screen</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#94a3b8"</span><span class="p">))</span>
+<span class="n">note</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">phone</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>                  <span class="c1"># the tail turns to the screen wherever the note goes</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">phone</span><span class="o">.</span><span class="n">screen</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">phone</span><span class="o">.</span><span class="n">content</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
@@ -794,7 +796,8 @@ wherever the mockup goes, and callouts can point at it:</p>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-mockups-8-0.svg" />
 </figure>
-<p><code class="docutils literal notranslate"><span class="pre">mockup.content</span></code> is the content as it was given; its fitting is on the group around it.</p>
+<p><code class="docutils literal notranslate"><span class="pre">mockup.content</span></code> is the content as it was given; its fitting is on the group around it. A
+<a class="reference internal" href="layout.html#callouts"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">Callout</span></code></span></a> with <code class="docutils literal notranslate"><span class="pre">target=</span></code> keeps its tail on the element it names.</p>
 </section>
 <section id="parts">
 <h2>Parts<a class="headerlink" href="#parts" title="Link to this heading">¶</a></h2>
@@ -816,7 +819,10 @@ drops it:</p>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-mockups-9-0.svg" />
 </figure>
-<p><code class="docutils literal notranslate"><span class="pre">fill=</span></code> and <code class="docutils literal notranslate"><span class="pre">stroke=</span></code> paint a box the size of the mockup behind it (<code class="docutils literal notranslate"><span class="pre">mockup.box</span></code>), as on any layout.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fill=</span></code> and <code class="docutils literal notranslate"><span class="pre">stroke=</span></code> paint a box the size of the mockup behind it (<code class="docutils literal notranslate"><span class="pre">mockup.box</span></code>), as on any layout. Asking for
+a part the mockup does not have raises an <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code> listing the ones it has; each phone shape has its
+own camera part (<code class="docutils literal notranslate"><span class="pre">island</span></code>, <code class="docutils literal notranslate"><span class="pre">notch</span></code>, <code class="docutils literal notranslate"><span class="pre">punch_hole</span></code>, …). The <code class="docutils literal notranslate"><span class="pre">parts=</span></code> keyword takes the edits as data
+(<code class="docutils literal notranslate"><span class="pre">parts={&quot;bezel&quot;:</span> <span class="pre">{&quot;fill&quot;:</span> <span class="pre">&quot;#334155&quot;}}</span></code>), the way a saved file records them.</p>
 </section>
 <section id="colors-and-dark-mockups">
 <h2>Colors and dark mockups<a class="headerlink" href="#colors-and-dark-mockups" title="Link to this heading">¶</a></h2>
@@ -921,6 +927,42 @@ save and reopen it (<a class="reference internal" href="components.html"><span c
 <img alt="What the code above draws" src="../_images/guides-mockups-11-0.svg" />
 </figure>
 </section>
+<section id="when-a-mockup-complains">
+<h2>When a mockup complains<a class="headerlink" href="#when-a-mockup-complains" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Message</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">unknown</span> <span class="pre">phone</span> <span class="pre">shape</span> <span class="pre">'round':</span> <span class="pre">use</span> <span class="pre">'island',</span> <span class="pre">'notch',</span> <span class="pre">'punch_hole',</span> <span class="pre">'foldable',</span> <span class="pre">'flip'</span> <span class="pre">or</span> <span class="pre">None</span></code></p></td>
+<td><p>one of the <a class="reference internal" href="#phone-shapes">phone shapes</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">unknown</span> <span class="pre">window</span> <span class="pre">chrome</span> <span class="pre">'linux':</span> <span class="pre">use</span> <span class="pre">'mac',</span> <span class="pre">'windows',</span> <span class="pre">'plain'</span></code></p></td>
+<td><p>one of the three</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">fit</span> <span class="pre">is</span> <span class="pre">&quot;contain&quot;,</span> <span class="pre">&quot;cover&quot;,</span> <span class="pre">&quot;fill&quot;</span> <span class="pre">or</span> <span class="pre">&quot;none&quot;</span> <span class="pre">...,</span> <span class="pre">got</span> <span class="pre">'stretch'</span></code></p></td>
+<td><p>see <a class="reference internal" href="#fitting-the-content">Fitting the content</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UnknownNameError:</span> <span class="pre">unknown</span> <span class="pre">size</span> <span class="pre">'watch';</span> <span class="pre">...</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">(width,</span> <span class="pre">height)</span></code> pair, a <code class="docutils literal notranslate"><span class="pre">PageSize</span></code> or a registered size name</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">a</span> <span class="pre">mockup's</span> <span class="pre">shadow</span> <span class="pre">is</span> <span class="pre">'card',</span> <span class="pre">'raised',</span> <span class="pre">'overlay',</span> <span class="pre">a</span> <span class="pre">level</span> <span class="pre">of</span> <span class="pre">0</span> <span class="pre">or</span> <span class="pre">more,</span> <span class="pre">or</span> <span class="pre">None;</span> <span class="pre">got</span> <span class="pre">'huge'</span></code></p></td>
+<td><p>an elevation token or a level</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">UnknownNameError:</span> <span class="pre">no</span> <span class="pre">highlighter</span> <span class="pre">for</span> <span class="pre">the</span> <span class="pre">language</span> <span class="pre">'pythn':</span> <span class="pre">...</span></code></p></td>
+<td><p>a Pygments name or alias, or <code class="docutils literal notranslate"><span class="pre">&quot;text&quot;</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The <a class="reference internal" href="../reference/components.html#mockups"><span class="std std-ref">mockups reference</span></a> lists every class and its parts, and
+<a class="reference internal" href="../reference/components.html#code-blocks"><span class="std std-ref">code blocks</span></a> every <code class="docutils literal notranslate"><span class="pre">CodeBlock</span></code> option. Mockups export like any
+drawing; the screen’s rounded corners are a clip, and <a class="reference internal" href="export.html#what-each-format-keeps"><span class="std std-ref">What each format keeps</span></a>
+says how each format draws clipping and the shadows.</p>
+</section>
 </section>
 
         </article>
@@ -991,6 +1033,7 @@ save and reopen it (<a class="reference internal" href="components.html"><span c
 <li><a class="reference internal" href="#parts">Parts</a></li>
 <li><a class="reference internal" href="#colors-and-dark-mockups">Colors and dark mockups</a></li>
 <li><a class="reference internal" href="#saving-and-your-own-mockups">Saving and your own mockups</a></li>
+<li><a class="reference internal" href="#when-a-mockup-complains">When a mockup complains</a></li>
 </ul>
 </li>
 </ul>
