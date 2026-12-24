@@ -585,6 +585,30 @@ A file svgwriter wrote comes back as the drawing in place, as tall as the drawin
 rightmost shape (Word records no width for it). Hyperlinks in text and on shapes come back as links,
 and shapes and pictures keep their turn, flips, clip, names and alt text.</p>
 </section>
+<section id="d-models">
+<span id="3d-models"></span><h2>3D models<a class="headerlink" href="#d-models" title="Link to this heading">¶</a></h2>
+<p>An <a class="reference internal" href="3d.html#models-on-the-page"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">svg.Model3D</span></code></span></a> becomes a 3D model in PowerPoint and Word: the reader turns it
+with its handle and resizes it like one inserted there, and it looks as the drawing does until turned. The
+model goes in as a GLB part (the very bytes it was read from when it came from an unchanged GLB file) with
+the drawing as its picture, which programs without 3D models show. A painted background stays a shape behind
+it. <code class="docutils literal notranslate"><span class="pre">view3d=&quot;model&quot;</span></code> makes every <code class="docutils literal notranslate"><span class="pre">scene3d.View3D</span></code> a 3D model too; the default, <code class="docutils literal notranslate"><span class="pre">&quot;picture&quot;</span></code>, keeps them as
+shapes.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
+
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">480</span><span class="p">,</span> <span class="mi">270</span><span class="p">)</span>
+<span class="n">crate</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Model3D</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="n">material</span><span class="o">=</span><span class="n">scene3d</span><span class="o">.</span><span class="n">Lambert</span><span class="p">(</span><span class="s2">"tomato"</span><span class="p">)),</span> <span class="n">width</span><span class="o">=</span><span class="mi">240</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">200</span><span class="p">))</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Turn me"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">crate</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"crate.pptx"</span><span class="p">)</span>
+<span class="n">back</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"crate.pptx"</span><span class="p">)</span>   <span class="c1"># the model comes back as a Model3D, seen the same way</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-office-2-0.svg" />
+</figure>
+<p>Reading a deck or document gives each 3D model as a <code class="docutils literal notranslate"><span class="pre">Model3D</span></code> with the camera it is seen through, whether
+svgwriter or PowerPoint and Word wrote it; a model whose file cannot be read comes back as its picture.</p>
+</section>
 <section id="excel">
 <h2>Excel<a class="headerlink" href="#excel" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">.xlsx</span></code> gets the drawing as editable Excel shapes on the first sheet: the same shapes, text boxes,
@@ -617,7 +641,7 @@ comes back as its characters.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-office-2-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-office-3-0.svg" />
 </figure>
 </section>
 <section id="slide-effects">
@@ -722,6 +746,7 @@ dropped, and listed in the export’s one report (see
 <li><a class="reference internal" href="#">PowerPoint, Word and Excel</a><ul>
 <li><a class="reference internal" href="#powerpoint">PowerPoint</a></li>
 <li><a class="reference internal" href="#word">Word</a></li>
+<li><a class="reference internal" href="#d-models">3D models</a></li>
 <li><a class="reference internal" href="#excel">Excel</a></li>
 <li><a class="reference internal" href="#equations">Equations</a></li>
 <li><a class="reference internal" href="#slide-effects">Slide effects</a></li>

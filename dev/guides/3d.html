@@ -634,6 +634,20 @@ them in CSS pixels, the page’s user unit, so a view drawn at scale 1 shows the
 <p>They are also in <code class="docutils literal notranslate"><span class="pre">svg.registry.shape3d</span></code> (<code class="docutils literal notranslate"><span class="pre">svg.shapes3d.list()</span></code> lists them); register your own with
 <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.shape3d</span></code>, remove it with <code class="docutils literal notranslate"><span class="pre">svg.registry.shape3d.unregister(name)</span></code>. Packages ship these through the <code class="docutils literal notranslate"><span class="pre">svgwriter.shape3d</span></code> entry-point group (see <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a>).
 <code class="docutils literal notranslate"><span class="pre">mesh.transformed(matrix)</span></code> returns a copy with a matrix baked into its vertices.</p>
+<p>Round surfaces carry vertex normals, the direction the surface faces at each corner, so renderers that
+shade per pixel blend across faces instead of showing facets. <code class="docutils literal notranslate"><span class="pre">shading=&quot;smooth&quot;</span></code> works them out from the
+faces: each corner’s faces averaged by the angle they make there, with edges sharper than <code class="docutils literal notranslate"><span class="pre">crease=</span></code> (30
+degrees) kept sharp by giving each side its own copy of the corner. The sphere, cylinder, cone, torus and
+capsule are smooth; boxes, prisms and pyramids are flat. Normals from a model file are kept as
+<code class="docutils literal notranslate"><span class="pre">vertex_normals=</span></code>, and <code class="docutils literal notranslate"><span class="pre">mesh.vertex_normals</span></code> reads either kind.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dome</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Mesh</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">sphere</span><span class="p">()</span><span class="o">.</span><span class="n">vertices</span><span class="p">,</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">sphere</span><span class="p">()</span><span class="o">.</span><span class="n">faces</span><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s2">"smooth"</span><span class="p">)</span>
+<span class="n">pebble</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Mesh</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">()</span><span class="o">.</span><span class="n">vertices</span><span class="p">,</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">()</span><span class="o">.</span><span class="n">faces</span><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s2">"smooth"</span><span class="p">,</span> <span class="n">crease</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>  <span class="c1"># no sharp edges</span>
+<span class="n">dome</span><span class="o">.</span><span class="n">shading</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">pebble</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>  <span class="c1"># ('smooth', 8)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>('smooth', 8)
+</pre></div>
+</div>
 <section id="measuring-and-cutting">
 <h3>Measuring and cutting<a class="headerlink" href="#measuring-and-cutting" title="Link to this heading">¶</a></h3>
 <p>A mesh measures itself in its own coordinates. <code class="docutils literal notranslate"><span class="pre">mesh.closed</span></code> tells whether it is watertight (every edge
@@ -647,7 +661,7 @@ the center of its surface; <code class="docutils literal notranslate"><span clas
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>(True,
  3.508,
  0.499,
- Point3D(x=-7.377884155531492e-18, y=-1.736699060211249e-17, z=2.6040607981996526e-18))
+ Point3D(x=-6.022631439924612e-18, y=-1.736699060211249e-17, z=2.170379929205451e-18))
 </pre></div>
 </div>
 <p>Two cuts turn a mesh into flat 2D paths in the mesh’s coordinates, ready to draw, measure or export:</p>
@@ -664,7 +678,7 @@ plane’s distance from the origin along it.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-7-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-8-0.svg" />
 </figure>
 </section>
 </section>
@@ -706,7 +720,7 @@ around a full circle. <code class="docutils literal notranslate"><span class="pr
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-8-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-9-0.svg" />
 </figure>
 <p>The row stands on the floor because <code class="docutils literal notranslate"><span class="pre">align=&quot;start&quot;</span></code> lines up the boxes’ bottoms at the stack’s lowest
 point, 0.6 below its origin, and the stack is raised by that much. The table from the start of this page
@@ -719,7 +733,7 @@ needs no leg arithmetic with a grid:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-9-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-10-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">node.bbox</span></code> and <code class="docutils literal notranslate"><span class="pre">node.position</span></code> are in the parent’s coordinates. Their world versions follow every
 ancestor and layout: <code class="docutils literal notranslate"><span class="pre">node.world_bbox</span></code> is the box in the world and <code class="docutils literal notranslate"><span class="pre">node.world_position</span></code> the node’s
@@ -773,7 +787,7 @@ position. <code class="docutils literal notranslate"><span class="pre">flip_x</s
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-12-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-13-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">node.clone()</span></code> copies a node with everything under it, detached from its parent, ready to add again:
 the meshes’ arrays and materials are shared, since they are never changed in place.</p>
@@ -782,7 +796,7 @@ the meshes’ arrays and materials are shared, since they are never changed in p
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-13-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-14-0.svg" />
 </figure>
 </section>
 </section>
@@ -807,7 +821,7 @@ theme’s text color).</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-14-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-15-0.svg" />
 </figure>
 <p>Colors may be palette names (<code class="docutils literal notranslate"><span class="pre">&quot;accent&quot;</span></code>): a view paints them with the theme of the document it is
 written in, so a view made in a <code class="docutils literal notranslate"><span class="pre">Scene.build</span></code>, or before a dark document’s theme is in effect, still takes
@@ -851,7 +865,7 @@ node to project.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-15-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-16-0.svg" />
 </figure>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">iso</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">OrthographicCamera</span><span class="p">()</span><span class="o">.</span><span class="n">orbit</span><span class="p">(</span><span class="n">azimuth</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">elevation</span><span class="o">=</span><span class="mf">35.264</span><span class="p">)</span>
 <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
@@ -860,7 +874,7 @@ node to project.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-16-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-17-0.svg" />
 </figure>
 </section>
 <section id="labels-and-shadows">
@@ -875,7 +889,7 @@ sign); <code class="docutils literal notranslate"><span class="pre">on_top=True<
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-17-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-18-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">World(ground=scene3d.Ground(y=0))</span></code> (or <code class="docutils literal notranslate"><span class="pre">world.ground</span> <span class="pre">=</span> <span class="pre">0</span></code>) gives the world a level that catches
 shadows. The ground is not drawn: add a <code class="docutils literal notranslate"><span class="pre">plane</span></code> floor at the same height. In a view, the shadows are one
@@ -898,7 +912,7 @@ as the object rises;</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-18-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-19-0.svg" />
 </figure>
 <p>Every world, node, mesh, camera and material shows a picture in notebooks and can be added to a
 document directly (<code class="docutils literal notranslate"><span class="pre">doc.add(scene3d.sphere())</span></code>).</p>
@@ -934,7 +948,7 @@ stroke too: give it <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-19-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-20-0.svg" />
 </figure>
 <p>Faces in the same plane (a label on a wall, two floors) would otherwise fight. Between coplanar faces
 of different meshes, the mesh with the higher <code class="docutils literal notranslate"><span class="pre">render_order</span></code> paints on top:</p>
@@ -947,8 +961,108 @@ of different meshes, the mesh with the higher <code class="docutils literal notr
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-20-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-21-0.svg" />
 </figure>
+</section>
+<section id="model-files">
+<h2>Model files<a class="headerlink" href="#model-files" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">node.save(path)</span></code> writes any node and everything below it to a 3D model file, as seen from its parent: a
+mesh, a group or a whole world. glTF 2.0 (<code class="docutils literal notranslate"><span class="pre">.glb</span></code>, <code class="docutils literal notranslate"><span class="pre">.gltf</span></code>) keeps the node tree and the svgwriter
+materials (other programs read their base colors); Wavefront OBJ keeps each mesh as a named part and
+writes its colors to a <code class="docutils literal notranslate"><span class="pre">.mtl</span></code> beside it; STL and PLY merge the meshes into one, with face colors where the
+parts differ in color. <code class="docutils literal notranslate"><span class="pre">node.export(name)</span></code> gives the bytes instead, and <code class="docutils literal notranslate"><span class="pre">ascii=True</span></code> writes text STL and
+PLY files.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">world</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"room.glb"</span><span class="p">)</span>
+<span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="n">material</span><span class="o">=</span><span class="n">scene3d</span><span class="o">.</span><span class="n">Lambert</span><span class="p">(</span><span class="s2">"tomato"</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"crate"</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"crate.obj"</span><span class="p">)</span>  <span class="c1"># crate.obj and crate.mtl</span>
+<span class="n">ring</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">torus</span><span class="p">()</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"stl"</span><span class="p">,</span> <span class="n">ascii</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">scene3d.load(path)</span></code> reads them back, and OFF files too. A file holding one mesh gives a <code class="docutils literal notranslate"><span class="pre">Mesh</span></code>; one with
+several parts gives a <code class="docutils literal notranslate"><span class="pre">Group3D</span></code> of them, with their names and, for glTF, the whole node tree and
+transforms. The extension picks the format, else the content does (bytes work too); <code class="docutils literal notranslate"><span class="pre">format=</span></code> names it.
+Colors come along as materials or face colors and normals as <code class="docutils literal notranslate"><span class="pre">vertex_normals</span></code>; <code class="docutils literal notranslate"><span class="pre">material=</span></code> paints every
+mesh one way instead.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">shelf</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">World</span><span class="p">()</span>
+<span class="n">desk</span> <span class="o">=</span> <span class="n">shelf</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mf">0.8</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"desk"</span><span class="p">))</span>
+<span class="n">crate</span> <span class="o">=</span> <span class="n">shelf</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"crate.obj"</span><span class="p">))</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">above</span><span class="p">(</span><span class="n">desk</span><span class="p">)</span>  <span class="c1"># sits on the desk</span>
+<span class="n">pale</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">ring</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="n">scene3d</span><span class="o">.</span><span class="n">materials</span><span class="o">.</span><span class="n">chalk</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>A loaded model remembers its file (<code class="docutils literal notranslate"><span class="pre">node.source</span></code>: the format, the bytes and the files it named beside
+it) for as long as it and everything below it are unchanged, so saving it again in the same format writes
+the very same bytes and nothing is lost on the way out. Any edit (a move, a new material, a new child)
+drops it, and the next save writes the model afresh.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">room</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"room.glb"</span><span class="p">)</span>
+<span class="n">room</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"copy.glb"</span><span class="p">)</span>  <span class="c1"># the same bytes as room.glb</span>
+<span class="n">room</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">room</span><span class="o">.</span><span class="n">source</span>  <span class="c1"># None: a save now writes the model afresh</span>
+</pre></div>
+</div>
+<p>More formats register in <code class="docutils literal notranslate"><span class="pre">svg.registry.mesh_format</span></code> (<code class="docutils literal notranslate"><span class="pre">scene3d.formats.list()</span></code> lists them): subclass
+<code class="docutils literal notranslate"><span class="pre">scene3d.MeshFormat</span></code> with its <code class="docutils literal notranslate"><span class="pre">extensions</span></code> (and <code class="docutils literal notranslate"><span class="pre">mime</span></code>, its MIME type), and <code class="docutils literal notranslate"><span class="pre">recognizes(data)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">read(data,</span> <span class="pre">files=)</span></code> and <code class="docutils literal notranslate"><span class="pre">write(node,</span> <span class="pre">name=)</span></code> as the format allows.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">mesh_format</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"points"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PointCloud</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">MeshFormat</span><span class="p">):</span>
+    <span class="n">extensions</span> <span class="o">=</span> <span class="p">(</span><span class="s2">".xyz"</span><span class="p">,)</span>
+    <span class="n">binary</span> <span class="o">=</span> <span class="kc">False</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">files</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="n">corners</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">split</span><span class="p">(),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Mesh</span><span class="p">(</span><span class="n">corners</span><span class="p">,</span> <span class="p">[</span><span class="nb">list</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">corners</span><span class="p">)))])</span>
+
+
+<span class="n">triangle</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="sa">b</span><span class="s2">"0 0 0  1 0 0  0 1 0"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"points"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">mesh_format</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"points"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;class '__docs__.PointCloud'&gt;
+</pre></div>
+</div>
+</section>
+<section id="models-on-the-page">
+<h2>Models on the page<a class="headerlink" href="#models-on-the-page" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">svg.Model3D(source)</span></code> puts a 3D model on the page: a model file (anything <code class="docutils literal notranslate"><span class="pre">scene3d.load</span></code> reads), its bytes,
+or any node. It draws like a <code class="docutils literal notranslate"><span class="pre">View3D</span></code>, as vector faces in SVG, PNG and PDF; without a <code class="docutils literal notranslate"><span class="pre">camera</span></code> it looks
+from above and to the right and frames the whole model. Where the format can hold a model, it stays one:</p>
+<ul class="simple">
+<li><p>an HTML page lets the reader turn it by dragging and zoom with the wheel, drawn with WebGL by a small
+script in the page (nothing is downloaded); where the browser has no WebGL the drawing shows;</p></li>
+<li><p>in PowerPoint and Word it is a 3D model the reader turns like one inserted there, with the drawing as
+its picture where a program shows no 3D models. A model read from a GLB file goes in as the very bytes
+it was read from. Reading the deck or document back gives a <code class="docutils literal notranslate"><span class="pre">Model3D</span></code> again, seen the same way.</p></li>
+</ul>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">660</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
+<span class="n">crate</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Model3D</span><span class="p">(</span><span class="s2">"crate.obj"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">260</span><span class="p">))</span>
+<span class="n">ring</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Model3D</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">torus</span><span class="p">(</span><span class="n">material</span><span class="o">=</span><span class="n">scene3d</span><span class="o">.</span><span class="n">Lambert</span><span class="p">(</span><span class="s2">"#5b8def"</span><span class="p">)),</span> <span class="n">width</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">260</span><span class="p">))</span>
+<span class="n">ring</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">crate</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
+<span class="n">page</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Drag either one in the page"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">crate</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
+<span class="n">page</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"models.html"</span><span class="p">)</span>
+<span class="n">page</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"models.pptx"</span><span class="p">)</span>
+<span class="n">page</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-3d-26-0.svg" />
+</figure>
+<p><code class="docutils literal notranslate"><span class="pre">camera=</span></code> chooses the view, and the other <code class="docutils literal notranslate"><span class="pre">View3D</span></code> options apply too. <code class="docutils literal notranslate"><span class="pre">model.save(path)</span></code> writes the model
+to a model file when the extension is one (<code class="docutils literal notranslate"><span class="pre">.glb</span></code>, <code class="docutils literal notranslate"><span class="pre">.obj</span></code>, <code class="docutils literal notranslate"><span class="pre">.stl</span></code>…), and the drawing as SVG otherwise.
+A plain <code class="docutils literal notranslate"><span class="pre">View3D</span></code> stays a drawing in every format; the HTML, PowerPoint and Word writers make each one a
+model as well with <code class="docutils literal notranslate"><span class="pre">view3d=&quot;model&quot;</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">side_view</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">PerspectiveCamera</span><span class="p">(</span><span class="n">fov</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span><span class="o">.</span><span class="n">orbit</span><span class="p">(</span><span class="n">azimuth</span><span class="o">=-</span><span class="mi">30</span><span class="p">,</span> <span class="n">elevation</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+<span class="n">side</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Model3D</span><span class="p">(</span><span class="s2">"crate.obj"</span><span class="p">,</span> <span class="n">camera</span><span class="o">=</span><span class="n">side_view</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">260</span><span class="p">)</span>
+<span class="n">side</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"crate-again.glb"</span><span class="p">)</span>
+<span class="n">deck</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"pptx"</span><span class="p">,</span> <span class="n">view3d</span><span class="o">=</span><span class="s2">"model"</span><span class="p">)</span>
+<span class="n">side</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-3d-27-0.svg" />
+</figure>
+<p>A saved SVG file keeps the model’s nodes, camera and options, so opening it gives a <code class="docutils literal notranslate"><span class="pre">Model3D</span></code> again (the
+bytes of the file it came from are not kept in the SVG).</p>
 </section>
 <section id="edges-and-outlines">
 <h2>Edges and outlines<a class="headerlink" href="#edges-and-outlines" title="Link to this heading">¶</a></h2>
@@ -972,7 +1086,7 @@ renderer drew, so a raster view gets sharp vector lines too.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-21-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-28-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">view.silhouette(node)</span></code> is the outline of a node (or of the whole world) as the view shows it, one flat
 path in the view’s parent coordinates, holes included and cut to the view’s box: a sticker’s cut line, a
@@ -988,7 +1102,7 @@ glow or a 2D shadow that follows a 3D object.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-22-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-29-0.svg" />
 </figure>
 </section>
 <section id="animation">
@@ -1023,7 +1137,7 @@ afresh rather than added up:</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-23-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-30-0.svg" />
 </figure>
 <p>Turning only the camera (<code class="docutils literal notranslate"><span class="pre">camera.orbit(azimuth=...)</span></code> in <code class="docutils literal notranslate"><span class="pre">step</span></code>) keeps the faces the exact visibility
 cut and only reorders them, so camera moves render fastest. Video and GIF output draw every frame;
@@ -1057,7 +1171,7 @@ print-size exports).</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-24-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-31-0.svg" />
 </figure>
 <p>With <code class="docutils literal notranslate"><span class="pre">renderer=None</span></code> (the default) a view picks for you: vector up to <code class="docutils literal notranslate"><span class="pre">max_vector_faces</span></code> faces (20,000 by
 default), raster above. The switch is never silent: it warns once with an <code class="docutils literal notranslate"><span class="pre">svg.errors.ExportLossWarning</span></code>
@@ -1083,7 +1197,7 @@ of your own is a function that takes a <code class="docutils literal notranslate
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-25-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-32-0.svg" />
 </figure>
 <p>Packages add renderers through the <code class="docutils literal notranslate"><span class="pre">svgwriter.renderer3d</span></code> entry-point group.</p>
 </section>
@@ -1100,12 +1214,14 @@ its options (<code class="docutils literal notranslate"><span class="pre">visibi
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-3d-26-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-3d-33-0.svg" />
 </figure>
 <p>The face paths stay ordinary paths, so other programs show the drawing unchanged. Large meshes are
 stored compressed; a 32 by 16 sphere adds about 5 kB to a 38 kB file. A view edited by another program
 opens as a plain group of the paths it shows, with a <code class="docutils literal notranslate"><span class="pre">ComponentWarning</span></code>. Materials are saved by their
-registered name, so a material class of your own needs <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.material</span></code> to be saved this way.</p>
+registered name, so a material class of your own needs <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.material</span></code> to be saved this way. Smooth
+shading worked out from the faces is saved as its crease angle and worked out again on opening; normals
+given as <code class="docutils literal notranslate"><span class="pre">vertex_normals=</span></code> are saved as they are.</p>
 </section>
 </section>
 
@@ -1178,6 +1294,8 @@ registered name, so a material class of your own needs <code class="docutils lit
 <li><a class="reference internal" href="#cameras-and-the-view">Cameras and the view</a></li>
 <li><a class="reference internal" href="#labels-and-shadows">Labels and shadows</a></li>
 <li><a class="reference internal" href="#visibility">Visibility</a></li>
+<li><a class="reference internal" href="#model-files">Model files</a></li>
+<li><a class="reference internal" href="#models-on-the-page">Models on the page</a></li>
 <li><a class="reference internal" href="#edges-and-outlines">Edges and outlines</a></li>
 <li><a class="reference internal" href="#animation">Animation</a></li>
 <li><a class="reference internal" href="#renderers">Renderers</a></li>

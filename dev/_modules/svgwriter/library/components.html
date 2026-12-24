@@ -519,6 +519,7 @@
     <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter.library.components</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter.library.mockups</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter.library.paths</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter.library.scene3d.model</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter.library.scene3d.view</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter.library.ui</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter.model.layout</span>
@@ -590,6 +591,7 @@
     <span class="k">class</span><span class="w"> </span><span class="nc">_Scene3DComponents</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The built-in components under ``scene3d.``."""</span>
 
+        <span class="n">model</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">scene3d</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">Model3D</span><span class="p">]</span>
         <span class="n">view</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">svgwriter</span><span class="o">.</span><span class="n">library</span><span class="o">.</span><span class="n">scene3d</span><span class="o">.</span><span class="n">view</span><span class="o">.</span><span class="n">View3D</span><span class="p">]</span>
 
         <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span> <span class="o">...</span>

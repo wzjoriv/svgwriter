@@ -497,9 +497,9 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">component</span><span class="p">,</span> <span class="n">keeps_constructor</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">Rect</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">CREASE_ANGLE</span><span class="p">,</span>
     <span class="n">DEFAULT_HEIGHT</span><span class="p">,</span>
     <span class="n">DEFAULT_WIDTH</span><span class="p">,</span>
-    <span class="n">EDGE_CREASE</span><span class="p">,</span>
     <span class="n">MAX_VECTOR_FACES</span><span class="p">,</span>
     <span class="n">PREVIEW_AZIMUTH</span><span class="p">,</span>
     <span class="n">PREVIEW_ELEVATION</span><span class="p">,</span>
@@ -516,7 +516,15 @@
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">EdgeLines</span><span class="p">,</span> <span class="n">HiddenEdges</span><span class="p">,</span> <span class="n">HiddenFaces</span><span class="p">,</span> <span class="n">Point3DLike</span><span class="p">,</span> <span class="n">Visibility3D</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">ColorLike</span><span class="p">,</span>
+        <span class="n">EdgeLines</span><span class="p">,</span>
+        <span class="n">HiddenEdges</span><span class="p">,</span>
+        <span class="n">HiddenFaces</span><span class="p">,</span>
+        <span class="n">Point3DLike</span><span class="p">,</span>
+        <span class="n">View3DExport</span><span class="p">,</span>
+        <span class="n">Visibility3D</span><span class="p">,</span>
+    <span class="p">)</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.camera</span><span class="w"> </span><span class="kn">import</span> <span class="n">Camera</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.materials</span><span class="w"> </span><span class="kn">import</span> <span class="n">Material</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.renderers</span><span class="w"> </span><span class="kn">import</span> <span class="n">RenderJob</span><span class="p">,</span> <span class="n">RenderResult</span>
@@ -650,7 +658,7 @@
                  <span class="n">visibility</span><span class="p">:</span> <span class="n">Visibility3D</span> <span class="o">=</span> <span class="s2">"exact"</span><span class="p">,</span> <span class="n">hidden</span><span class="p">:</span> <span class="n">HiddenFaces</span> <span class="o">=</span> <span class="s2">"drop"</span><span class="p">,</span> <span class="n">seam</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SEAM_WIDTH</span><span class="p">,</span>
                  <span class="n">fit</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">Node</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Node</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">light</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">renderer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">max_vector_faces</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">MAX_VECTOR_FACES</span><span class="p">,</span> <span class="n">dpi</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">RASTER_DPI</span><span class="p">,</span>
-                 <span class="n">edges</span><span class="p">:</span> <span class="n">EdgeLines</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">crease</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">EDGE_CREASE</span><span class="p">,</span> <span class="n">hidden_edges</span><span class="p">:</span> <span class="n">HiddenEdges</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">edges</span><span class="p">:</span> <span class="n">EdgeLines</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">crease</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CREASE_ANGLE</span><span class="p">,</span> <span class="n">hidden_edges</span><span class="p">:</span> <span class="n">HiddenEdges</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">remember_redraw</span><span class="p">,</span> <span class="n">theme_probe</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.materials</span><span class="w"> </span><span class="kn">import</span> <span class="n">later_names</span>
@@ -951,7 +959,33 @@
         <span class="n">eye</span> <span class="o">=</span> <span class="n">transform_points</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_camera</span><span class="o">.</span><span class="n">world_matrix</span><span class="p">)),</span> <span class="n">as_point_3d</span><span class="p">(</span><span class="n">point</span><span class="p">)[</span><span class="kc">None</span><span class="p">])</span>
         <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">to_viewport</span><span class="p">(</span><span class="n">eye</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_camera</span><span class="p">,</span> <span class="n">across</span> <span class="o">/</span> <span class="n">down</span><span class="p">,</span> <span class="n">across</span><span class="p">,</span> <span class="n">down</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">matrix</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">y</span><span class="p">))</span></div>
-</div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter_model3d__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">view3d</span><span class="p">:</span> <span class="n">View3DExport</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The 3D model Office and HTML exports write in place of the drawing, or None to keep the drawing.</span>
+
+<span class="sd">        A view is a model when the export's ``view3d`` is ``"model"`` (a :class:`~svgwriter.Model3D` always is).</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        view3d : {"picture", "model"}</span>
+<span class="sd">            The export's ``view3d`` option.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        dict or None</span>
+<span class="sd">            ``"glb"``: the model's GLB file, and ``"viewer"``: the camera, light and model for a page's viewer.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
+<span class="sd">        &gt;&gt;&gt; view = scene3d.View3D(scene3d.box(), scene3d.PerspectiveCamera())</span>
+<span class="sd">        &gt;&gt;&gt; view.__svgwriter_model3d__("picture") is None, view.__svgwriter_model3d__("model")["glb"][:4]</span>
+<span class="sd">        (True, b'glTF')</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._web</span><span class="w"> </span><span class="kn">import</span> <span class="n">model_data</span>
+
+        <span class="k">return</span> <span class="n">model_data</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="k">if</span> <span class="n">view3d</span> <span class="o">==</span> <span class="s2">"model"</span> <span class="k">else</span> <span class="kc">None</span></div>
 
 
 

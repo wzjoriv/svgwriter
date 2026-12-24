@@ -496,16 +496,18 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">.._math</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_matrix_3d</span><span class="p">,</span> <span class="n">face_normals</span><span class="p">,</span> <span class="n">transform_points</span><span class="p">,</span> <span class="n">unit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CREASE_ANGLE</span><span class="p">,</span> <span class="n">NORMAL_TOLERANCE</span><span class="p">,</span> <span class="n">SHADINGS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._math</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_matrix_3d</span><span class="p">,</span> <span class="n">face_normals</span><span class="p">,</span> <span class="n">transform_normals</span><span class="p">,</span> <span class="n">transform_points</span><span class="p">,</span> <span class="n">unit</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..materials</span><span class="w"> </span><span class="kn">import</span> <span class="n">Material</span><span class="p">,</span> <span class="n">as_material</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..world</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._smooth</span><span class="w"> </span><span class="kn">import</span> <span class="n">smooth_normals</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">....model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">....model.transform.matrix3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix3D</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">LengthLike</span><span class="p">,</span> <span class="n">Point3DLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">LengthLike</span><span class="p">,</span> <span class="n">MeshShading</span><span class="p">,</span> <span class="n">Point3DLike</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..bbox</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point3D</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._measures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Topology</span>
 
@@ -542,12 +544,30 @@
 <span class="sd">        Which of two coplanar faces of different meshes shows: the higher order paints on top, so a</span>
 <span class="sd">        decal laid on a wall wins. Ties go to the material :attr:`~svgwriter.scene3d.Material.render_order`.</span>
 <span class="sd">        Defaults to 0.</span>
+<span class="sd">    vertex_normals : array_like, optional</span>
+<span class="sd">        The direction the surface faces at each vertex, shape ``(N, 3)``, scaled to length 1, as a model</span>
+<span class="sd">        file gives them: the faces shade smoothly between them. Defaults to None.</span>
+<span class="sd">    shading : {"flat", "smooth"}, optional</span>
+<span class="sd">        ``"smooth"`` works the vertex normals out from the faces: each vertex's faces averaged by the angle</span>
+<span class="sd">        they make at it, so a rounded surface shades without visible facets while edges sharper than</span>
+<span class="sd">        *crease* stay sharp. Defaults to None: ``"smooth"`` when *vertex_normals* are given, else ``"flat"``,</span>
+<span class="sd">        each face one tone.</span>
+<span class="sd">    crease : float, optional</span>
+<span class="sd">        With smooth shading, the largest angle in degrees between neighbouring faces that still shade as one</span>
+<span class="sd">        surface. Defaults to 30.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
 <span class="sd">        If the arrays have the wrong shape, a face has fewer than three corners or names a missing vertex,</span>
-<span class="sd">        or the face colors do not match the faces.</span>
+<span class="sd">        the face colors do not match the faces, the normals do not match the vertices, both</span>
+<span class="sd">        *vertex_normals* and *shading* are given, or the crease is not between 0 and 180.</span>
+
+<span class="sd">    Notes</span>
+<span class="sd">    -----</span>
+<span class="sd">    Smooth shading copies each vertex where faces meet at more than the crease angle, one copy per side,</span>
+<span class="sd">    so :attr:`vertices` may hold more corners than were given; faces name the copies. Doing it again on</span>
+<span class="sd">    the result changes nothing, so a saved view keeps the rule, not the normals.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -563,11 +583,25 @@
 <span class="sd">    &gt;&gt;&gt; house = scene3d.Mesh([[0, 0, 0], [2, 0, 0], [2, 2, 0], [0, 2, 0], [1, 3, 0]], [[0, 1, 2, 3], [3, 2, 4]])</span>
 <span class="sd">    &gt;&gt;&gt; house.face_sizes.tolist()</span>
 <span class="sd">    [4, 3]</span>
+
+<span class="sd">    A triangle that bulges towards its first corner:</span>
+
+<span class="sd">    &gt;&gt;&gt; bent = scene3d.Mesh([[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 1, 2]], vertex_normals=[[-1, -1, 1], [0, 0, 1], [0, 0, 1]])</span>
+<span class="sd">    &gt;&gt;&gt; bent.vertex_normals[0].round(3).tolist()</span>
+<span class="sd">    [-0.577, -0.577, 0.577]</span>
+
+<span class="sd">    A box with smooth shading keeps its edges (they turn by 90 degrees), a looser crease rounds them:</span>
+
+<span class="sd">    &gt;&gt;&gt; len(scene3d.Mesh(scene3d.box().vertices, scene3d.box().faces, shading="smooth").vertices)</span>
+<span class="sd">    24</span>
+<span class="sd">    &gt;&gt;&gt; len(scene3d.Mesh(scene3d.box().vertices, scene3d.box().faces, shading="smooth", crease=100).vertices)</span>
+<span class="sd">    8</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vertices</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">faces</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">material</span><span class="p">:</span> <span class="n">Material</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">face_colors</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ColorLike</span><span class="p">]</span> <span class="o">|</span> <span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-                 <span class="n">visible</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">render_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+                 <span class="n">visible</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">render_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">vertex_normals</span><span class="p">:</span> <span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">shading</span><span class="p">:</span> <span class="n">MeshShading</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">crease</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CREASE_ANGLE</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">visible</span><span class="o">=</span><span class="n">visible</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">render_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">render_order</span><span class="p">)</span>
         <span class="n">points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">vertices</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
@@ -576,6 +610,19 @@
         <span class="n">corners</span><span class="p">,</span> <span class="n">sizes</span> <span class="o">=</span> <span class="n">_face_table</span><span class="p">(</span><span class="n">faces</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">corners</span><span class="o">.</span><span class="n">size</span> <span class="ow">and</span> <span class="p">(</span><span class="n">corners</span><span class="o">.</span><span class="n">min</span><span class="p">()</span> <span class="o">&lt;</span> <span class="mi">0</span> <span class="ow">or</span> <span class="n">corners</span><span class="o">.</span><span class="n">max</span><span class="p">()</span> <span class="o">&gt;=</span> <span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">)):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"faces name vertices 0 to </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> only"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">shading</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">shading</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SHADINGS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"shading is one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">SHADINGS</span><span class="p">))</span><span class="si">}</span><span class="s2">, got </span><span class="si">{</span><span class="n">shading</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">shading</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">vertex_normals</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"give vertex_normals or shading, not both: given normals shade smoothly"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">crease</span> <span class="o">&lt;=</span> <span class="mi">180</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"crease is an angle from 0 to 180 degrees, got </span><span class="si">{</span><span class="n">crease</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_crease</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">crease</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_derived</span> <span class="o">=</span> <span class="n">shading</span> <span class="o">==</span> <span class="s2">"smooth"</span>
+        <span class="n">derived</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_derived</span> <span class="ow">and</span> <span class="nb">len</span><span class="p">(</span><span class="n">corners</span><span class="p">):</span>
+            <span class="n">counts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">corners</span><span class="p">),</span> <span class="n">corners</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intp</span><span class="p">)</span> <span class="k">if</span> <span class="n">sizes</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">sizes</span>
+            <span class="n">points</span><span class="p">,</span> <span class="n">corners</span><span class="p">,</span> <span class="n">derived</span> <span class="o">=</span> <span class="n">smooth_normals</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">corners</span><span class="p">,</span> <span class="n">counts</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_crease</span><span class="p">)</span>
+            <span class="n">derived</span><span class="o">.</span><span class="n">setflags</span><span class="p">(</span><span class="n">write</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="n">points</span><span class="o">.</span><span class="n">setflags</span><span class="p">(</span><span class="n">write</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="n">corners</span><span class="o">.</span><span class="n">setflags</span><span class="p">(</span><span class="n">write</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_vertices</span> <span class="o">=</span> <span class="n">points</span>
@@ -583,6 +630,7 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_sizes</span> <span class="o">=</span> <span class="n">sizes</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">material</span><span class="p">:</span> <span class="n">Material</span> <span class="o">=</span> <span class="n">as_material</span><span class="p">(</span><span class="n">material</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_face_colors</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">face_colors</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">as_face_colors</span><span class="p">(</span><span class="n">face_colors</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">corners</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_vertex_normals</span> <span class="o">=</span> <span class="n">derived</span> <span class="k">if</span> <span class="n">vertex_normals</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_as_normals</span><span class="p">(</span><span class="n">vertex_normals</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">points</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_pieces</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -664,6 +712,49 @@
 <span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_face_colors</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">vertex_normals</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Unit normals ``(N, 3)`` at the vertices in the mesh's own coordinates, or None for flat faces (read-only).</span>
+
+<span class="sd">        The given ones, or with ``shading="smooth"`` the ones worked out from the faces. To a parent's</span>
+<span class="sd">        coordinates they turn with the inverse transpose of the transform's linear part, so they stay at</span>
+<span class="sd">        right angles to the surface under uneven scales.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
+<span class="sd">        &gt;&gt;&gt; ball = scene3d.sphere(2, segments=16, rings=8)</span>
+<span class="sd">        &gt;&gt;&gt; outward = np.einsum("ij,ij-&gt;i", ball.vertex_normals, ball.vertices / 2)</span>
+<span class="sd">        &gt;&gt;&gt; bool(outward.min() &gt; 0.97), scene3d.box().vertex_normals is None</span>
+<span class="sd">        (True, True)</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vertex_normals</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">shading</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MeshShading</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""``"smooth"`` when the mesh has vertex normals (given or worked out from its faces), else ``"flat"``.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
+<span class="sd">        &gt;&gt;&gt; scene3d.sphere().shading, scene3d.box().shading</span>
+<span class="sd">        ('smooth', 'flat')</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="s2">"flat"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vertex_normals</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"smooth"</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">crease</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The largest angle in degrees between neighbouring faces that smooth shading rounds over.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
+<span class="sd">        &gt;&gt;&gt; scene3d.sphere().crease</span>
+<span class="sd">        30.0</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_crease</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">face_normals</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
@@ -879,13 +970,26 @@
 <span class="sd">        """</span>
         <span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">as_matrix_3d</span><span class="p">(</span><span class="n">matrix</span><span class="p">))</span>
         <span class="n">points</span> <span class="o">=</span> <span class="n">transform_points</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vertices</span><span class="p">)</span>
+        <span class="n">normals</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vertex_normals</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_derived</span> <span class="k">else</span> <span class="n">transform_normals</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vertex_normals</span><span class="p">)</span>
         <span class="n">faces</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_faces</span>
         <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">det</span><span class="p">(</span><span class="n">grid</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">faces</span> <span class="o">=</span> <span class="p">[</span><span class="n">face</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">face</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_list</span><span class="p">()]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sizes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_faces</span><span class="p">[:,</span> <span class="p">::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
         <span class="k">return</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">faces</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">material</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">face_colors</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_face_colors</span><span class="p">,</span>
-                    <span class="n">visible</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">visible</span><span class="p">,</span> <span class="n">render_order</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">render_order</span><span class="p">)</span></div>
+                    <span class="n">visible</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">visible</span><span class="p">,</span> <span class="n">render_order</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">render_order</span><span class="p">,</span> <span class="n">vertex_normals</span><span class="o">=</span><span class="n">normals</span><span class="p">,</span>
+                    <span class="n">shading</span><span class="o">=</span><span class="s2">"smooth"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_derived</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">crease</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_crease</span><span class="p">)</span></div>
 </div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_as_normals</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">count</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""*values* as read-only unit normals ``(count, 3)``; normals already of length 1 are kept to the last digit."""</span>
+    <span class="n">normals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">normals</span><span class="o">.</span><span class="n">shape</span> <span class="o">!=</span> <span class="p">(</span><span class="n">count</span><span class="p">,</span> <span class="mi">3</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"vertex_normals has one normal per vertex, shape (</span><span class="si">{</span><span class="n">count</span><span class="si">}</span><span class="s2">, 3), got </span><span class="si">{</span><span class="n">normals</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">np</span><span class="o">.</span><span class="n">allclose</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">normals</span><span class="p">,</span> <span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">rtol</span><span class="o">=</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">atol</span><span class="o">=</span><span class="n">NORMAL_TOLERANCE</span><span class="p">):</span>
+        <span class="n">normals</span> <span class="o">=</span> <span class="n">unit</span><span class="p">(</span><span class="n">normals</span><span class="p">)</span>
+    <span class="n">normals</span><span class="o">.</span><span class="n">setflags</span><span class="p">(</span><span class="n">write</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">normals</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_face_table</span><span class="p">(</span><span class="n">faces</span><span class="p">:</span> <span class="n">ArrayLike</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]:</span>

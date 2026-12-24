@@ -614,6 +614,7 @@
     <span class="s2">"LengthLike"</span><span class="p">,</span>
     <span class="s2">"MarkerLike"</span><span class="p">,</span>
     <span class="s2">"MarkerOrient"</span><span class="p">,</span>
+    <span class="s2">"MeshShading"</span><span class="p">,</span>
     <span class="s2">"NumbersLike"</span><span class="p">,</span>
     <span class="s2">"Operator"</span><span class="p">,</span>
     <span class="s2">"OpticalSizing"</span><span class="p">,</span>
@@ -650,6 +651,7 @@
     <span class="s2">"VideoBackendLike"</span><span class="p">,</span>
     <span class="s2">"VideoBackendName"</span><span class="p">,</span>
     <span class="s2">"ViewBoxLike"</span><span class="p">,</span>
+    <span class="s2">"View3DExport"</span><span class="p">,</span>
     <span class="s2">"Visibility3D"</span><span class="p">,</span>
     <span class="s2">"TextAnchor"</span><span class="p">,</span>
     <span class="s2">"DominantBaseline"</span><span class="p">,</span>
@@ -685,12 +687,16 @@
 <span class="sd">"""How a 3D view orders faces (``View3D(visibility=)``): split by planes, always right, or sorted by distance."""</span>
 <span class="n">HiddenFaces</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"drop"</span><span class="p">,</span> <span class="s2">"keep"</span><span class="p">]</span>
 <span class="sd">"""What a 3D view does with faces wholly covered by others (``View3D(hidden=)``): leave them out or keep them."""</span>
+<span class="n">View3DExport</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"picture"</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">]</span>
+<span class="sd">"""How Office and HTML exports write a 3D view (``view3d=``): as its drawing, or as a model the reader can turn."""</span>
 <span class="n">EdgeLines</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"silhouette"</span><span class="p">,</span> <span class="s2">"crease"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">]</span>
 <span class="sd">"""Which edges a 3D view draws as lines (``View3D(edges=)``): outlines, outlines and folds, or every edge."""</span>
 <span class="n">HiddenEdges</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"dashed"</span><span class="p">]</span>
 <span class="sd">"""How a 3D view draws the hidden parts of its edge lines (``View3D(hidden_edges=)``)."""</span>
 <span class="n">GroundShadow</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"planar"</span><span class="p">,</span> <span class="s2">"contact"</span><span class="p">]</span>
 <span class="sd">"""The shadows a 3D ground catches (``Ground(shadow=)``): each mesh's outline along the light, or a soft spot under each object."""</span>
+<span class="n">MeshShading</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"flat"</span><span class="p">,</span> <span class="s2">"smooth"</span><span class="p">]</span>
+<span class="sd">"""How a 3D mesh's faces shade (``Mesh(shading=)``): each face one tone, or smoothly across faces by vertex normals."""</span>
 <span class="n">LayerOperation</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"cut"</span><span class="p">,</span> <span class="s2">"draw"</span><span class="p">]</span>
 <span class="sd">"""What a cutting machine does with a layer's lines (``svg.Layer(operation=)``): cut along them or draw them."""</span>
 <span class="n">Cutter</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"print-then-cut"</span><span class="p">,</span> <span class="s2">"cut-only"</span><span class="p">]</span>

@@ -1191,6 +1191,18 @@ any drawn element (an icon, a shape, a group), which becomes a marker that turns
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.MeshShading">
+<span class="sig-name descname"><span class="pre">MeshShading</span></span><a class="headerlink" href="#svgwriter.types.MeshShading" title="Link to this definition">¶</a></dt>
+<dd><p>each face one tone, or smoothly across faces by vertex normals.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>How a 3D mesh’s faces shade (<code class="docutils literal notranslate"><span class="pre">Mesh(shading=)</span></code>)</p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘flat’, ‘smooth’]</p>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.NumbersLike">
 <span class="sig-name descname"><span class="pre">NumbersLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'float</span> <span class="pre">|</span> <span class="pre">npt.ArrayLike'</span></span><a class="headerlink" href="#svgwriter.types.NumbersLike" title="Link to this definition">¶</a></dt>
 <dd><p>shape functions then draw one subpath per item.</p>
@@ -1887,6 +1899,18 @@ holds the common presentation keywords (<code class="docutils literal notranslat
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.View3DExport">
+<span class="sig-name descname"><span class="pre">View3DExport</span></span><a class="headerlink" href="#svgwriter.types.View3DExport" title="Link to this definition">¶</a></dt>
+<dd><p>as its drawing, or as a model the reader can turn.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>How Office and HTML exports write a 3D view (<code class="docutils literal notranslate"><span class="pre">view3d=</span></code>)</p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘picture’, ‘model’]</p>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.Visibility3D">
 <span class="sig-name descname"><span class="pre">Visibility3D</span></span><a class="headerlink" href="#svgwriter.types.Visibility3D" title="Link to this definition">¶</a></dt>
 <dd><p>split by planes, always right, or sorted by distance.</p>
@@ -2246,6 +2270,7 @@ holds the common presentation keywords (<code class="docutils literal notranslat
 <li><a class="reference internal" href="#svgwriter.types.LengthLike"><code class="docutils literal notranslate"><span class="pre">LengthLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.MarkerLike"><code class="docutils literal notranslate"><span class="pre">MarkerLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.MarkerOrient"><code class="docutils literal notranslate"><span class="pre">MarkerOrient</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.MeshShading"><code class="docutils literal notranslate"><span class="pre">MeshShading</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.NumbersLike"><code class="docutils literal notranslate"><span class="pre">NumbersLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Operator"><code class="docutils literal notranslate"><span class="pre">Operator</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.OpticalSizing"><code class="docutils literal notranslate"><span class="pre">OpticalSizing</span></code></a></li>
@@ -2350,6 +2375,7 @@ holds the common presentation keywords (<code class="docutils literal notranslat
 <li><a class="reference internal" href="#svgwriter.types.VideoBackendLike"><code class="docutils literal notranslate"><span class="pre">VideoBackendLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.VideoBackendName"><code class="docutils literal notranslate"><span class="pre">VideoBackendName</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.ViewBoxLike"><code class="docutils literal notranslate"><span class="pre">ViewBoxLike</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.View3DExport"><code class="docutils literal notranslate"><span class="pre">View3DExport</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Visibility3D"><code class="docutils literal notranslate"><span class="pre">Visibility3D</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.TextAnchor"><code class="docutils literal notranslate"><span class="pre">TextAnchor</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.DominantBaseline"><code class="docutils literal notranslate"><span class="pre">DominantBaseline</span></code></a></li>
