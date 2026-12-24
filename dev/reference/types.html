@@ -1031,6 +1031,18 @@ them; text falls back through the list for characters a family lacks.</p>
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.EdgeLines">
+<span class="sig-name descname"><span class="pre">EdgeLines</span></span><a class="headerlink" href="#svgwriter.types.EdgeLines" title="Link to this definition">¶</a></dt>
+<dd><p>outlines, outlines and folds, or every edge.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Which edges a 3D view draws as lines (<code class="docutils literal notranslate"><span class="pre">View3D(edges=)</span></code>)</p>
+</dd>
+</dl>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘silhouette’, ‘crease’, ‘all’]</p>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.GroundShadow">
 <span class="sig-name descname"><span class="pre">GroundShadow</span></span><a class="headerlink" href="#svgwriter.types.GroundShadow" title="Link to this definition">¶</a></dt>
 <dd><p>each mesh’s outline along the light, or a soft spot under each object.</p>
@@ -1040,6 +1052,13 @@ them; text falls back through the list for characters a family lacks.</p>
 </dd>
 </dl>
 <p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘planar’, ‘contact’]</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.HiddenEdges">
+<span class="sig-name descname"><span class="pre">HiddenEdges</span></span><a class="headerlink" href="#svgwriter.types.HiddenEdges" title="Link to this definition">¶</a></dt>
+<dd><p>How a 3D view draws the hidden parts of its edge lines (<code class="docutils literal notranslate"><span class="pre">View3D(hidden_edges=)</span></code>).</p>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘dashed’]</p>
 </dd></dl>
 
 <dl class="py data">
@@ -1269,9 +1288,16 @@ for outlined text); the parts left out follow in their usual order.</p>
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.Pivot3D">
+<span class="sig-name descname"><span class="pre">Pivot3D</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'Point3DLike</span> <span class="pre">|</span> <span class="pre">str'</span></span><a class="headerlink" href="#svgwriter.types.Pivot3D" title="Link to this definition">¶</a></dt>
+<dd><p>A 3D point or a point name of a node’s box (<code class="docutils literal notranslate"><span class="pre">&quot;bottom_center&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;top_left_front&quot;</span></code>).</p>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.Point3DLike">
-<span class="sig-name descname"><span class="pre">Point3DLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'tuple[float,</span> <span class="pre">float,</span> <span class="pre">float]</span> <span class="pre">|</span> <span class="pre">Sequence[float]</span> <span class="pre">|</span> <span class="pre">npt.NDArray[np.floating]'</span></span><a class="headerlink" href="#svgwriter.types.Point3DLike" title="Link to this definition">¶</a></dt>
-<dd><p>an <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">z)</span></code> triple or a <code class="docutils literal notranslate"><span class="pre">(3,)</span></code> array.</p>
+<span class="sig-name descname"><span class="pre">Point3DLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'tuple[LengthLike,</span> <span class="pre">LengthLike,</span> <span class="pre">LengthLike]</span> <span class="pre">|</span> <span class="pre">Sequence[float]</span> <span class="pre">|</span> <span class="pre">npt.NDArray[np.floating]'</span></span><a class="headerlink" href="#svgwriter.types.Point3DLike" title="Link to this definition">¶</a></dt>
+<dd><p>an <code class="docutils literal notranslate"><span class="pre">(x,</span> <span class="pre">y,</span> <span class="pre">z)</span></code> triple (coordinates may be lengths such as <code class="docutils literal notranslate"><span class="pre">&quot;2cm&quot;</span></code>) or a
+<code class="docutils literal notranslate"><span class="pre">(3,)</span></code> array.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>A point or direction in 3D space</p>
@@ -2204,7 +2230,9 @@ holds the common presentation keywords (<code class="docutils literal notranslat
 <li><a class="reference internal" href="#svgwriter.types.FontWeight"><code class="docutils literal notranslate"><span class="pre">FontWeight</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FrameData"><code class="docutils literal notranslate"><span class="pre">FrameData</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Geometry"><code class="docutils literal notranslate"><span class="pre">Geometry</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.EdgeLines"><code class="docutils literal notranslate"><span class="pre">EdgeLines</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.GroundShadow"><code class="docutils literal notranslate"><span class="pre">GroundShadow</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.HiddenEdges"><code class="docutils literal notranslate"><span class="pre">HiddenEdges</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.HiddenFaces"><code class="docutils literal notranslate"><span class="pre">HiddenFaces</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.HueMethod"><code class="docutils literal notranslate"><span class="pre">HueMethod</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.InterpolatorFunction"><code class="docutils literal notranslate"><span class="pre">InterpolatorFunction</span></code></a></li>
@@ -2227,6 +2255,7 @@ holds the common presentation keywords (<code class="docutils literal notranslat
 <li><a class="reference internal" href="#svgwriter.types.PathDataLike"><code class="docutils literal notranslate"><span class="pre">PathDataLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.PathLike"><code class="docutils literal notranslate"><span class="pre">PathLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Pivot"><code class="docutils literal notranslate"><span class="pre">Pivot</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.Pivot3D"><code class="docutils literal notranslate"><span class="pre">Pivot3D</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.Point3DLike"><code class="docutils literal notranslate"><span class="pre">Point3DLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.PointLike"><code class="docutils literal notranslate"><span class="pre">PointLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.PointsLike"><code class="docutils literal notranslate"><span class="pre">PointsLike</span></code></a></li>

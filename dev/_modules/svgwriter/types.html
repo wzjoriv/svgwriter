@@ -598,7 +598,9 @@
     <span class="s2">"FontWeight"</span><span class="p">,</span>
     <span class="s2">"FrameData"</span><span class="p">,</span>
     <span class="s2">"Geometry"</span><span class="p">,</span>
+    <span class="s2">"EdgeLines"</span><span class="p">,</span>
     <span class="s2">"GroundShadow"</span><span class="p">,</span>
+    <span class="s2">"HiddenEdges"</span><span class="p">,</span>
     <span class="s2">"HiddenFaces"</span><span class="p">,</span>
     <span class="s2">"HueMethod"</span><span class="p">,</span>
     <span class="s2">"InterpolatorFunction"</span><span class="p">,</span>
@@ -621,6 +623,7 @@
     <span class="s2">"PathDataLike"</span><span class="p">,</span>
     <span class="s2">"PathLike"</span><span class="p">,</span>
     <span class="s2">"Pivot"</span><span class="p">,</span>
+    <span class="s2">"Pivot3D"</span><span class="p">,</span>
     <span class="s2">"Point3DLike"</span><span class="p">,</span>
     <span class="s2">"PointLike"</span><span class="p">,</span>
     <span class="s2">"PointsLike"</span><span class="p">,</span>
@@ -672,12 +675,19 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>  <span class="c1"># built on first use (see __getattr__), so svg.types needs no numpy</span>
     <span class="n">PointsLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span>
 <span class="w">    </span><span class="sd">"""An ``(N, 2)`` array or a sequence of ``(x, y)`` pairs."""</span>
-<span class="n">Point3DLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"tuple[float, float, float] | Sequence[float] | npt.NDArray[np.floating]"</span>
-<span class="sd">"""A point or direction in 3D space: an ``(x, y, z)`` triple or a ``(3,)`` array."""</span>
+<span class="n">Point3DLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"tuple[LengthLike, LengthLike, LengthLike] | Sequence[float] | npt.NDArray[np.floating]"</span>
+<span class="sd">"""A point or direction in 3D space: an ``(x, y, z)`` triple (coordinates may be lengths such as ``"2cm"``) or a</span>
+<span class="sd">``(3,)`` array."""</span>
+<span class="n">Pivot3D</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"Point3DLike | str"</span>
+<span class="sd">"""A 3D point or a point name of a node's box (``"bottom_center"``, ``"top_left_front"``)."""</span>
 <span class="n">Visibility3D</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"exact"</span><span class="p">,</span> <span class="s2">"sort"</span><span class="p">]</span>
 <span class="sd">"""How a 3D view orders faces (``View3D(visibility=)``): split by planes, always right, or sorted by distance."""</span>
 <span class="n">HiddenFaces</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"drop"</span><span class="p">,</span> <span class="s2">"keep"</span><span class="p">]</span>
 <span class="sd">"""What a 3D view does with faces wholly covered by others (``View3D(hidden=)``): leave them out or keep them."""</span>
+<span class="n">EdgeLines</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"silhouette"</span><span class="p">,</span> <span class="s2">"crease"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">]</span>
+<span class="sd">"""Which edges a 3D view draws as lines (``View3D(edges=)``): outlines, outlines and folds, or every edge."""</span>
+<span class="n">HiddenEdges</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"dashed"</span><span class="p">]</span>
+<span class="sd">"""How a 3D view draws the hidden parts of its edge lines (``View3D(hidden_edges=)``)."""</span>
 <span class="n">GroundShadow</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"planar"</span><span class="p">,</span> <span class="s2">"contact"</span><span class="p">]</span>
 <span class="sd">"""The shadows a 3D ground catches (``Ground(shadow=)``): each mesh's outline along the light, or a soft spot under each object."""</span>
 <span class="n">LayerOperation</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"cut"</span><span class="p">,</span> <span class="s2">"draw"</span><span class="p">]</span>

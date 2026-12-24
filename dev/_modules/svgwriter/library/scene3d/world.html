@@ -491,45 +491,39 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterator</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Real</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">overload</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Final</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">overload</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">chainable</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.transform.matrix3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix3D</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">...model.units</span><span class="w"> </span><span class="kn">import</span> <span class="n">Angle</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
-    <span class="n">ALIGN_SHARE</span><span class="p">,</span>
-    <span class="n">ALIGNMENTS</span><span class="p">,</span>
-    <span class="n">AXES</span><span class="p">,</span>
-    <span class="n">CENTER</span><span class="p">,</span>
-    <span class="n">DEFAULT_UP</span><span class="p">,</span>
-    <span class="n">SHADOW_BLUR</span><span class="p">,</span>
-    <span class="n">SHADOW_KINDS</span><span class="p">,</span>
-    <span class="n">SHADOW_OPACITY</span><span class="p">,</span>
-<span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._math</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_matrix_3d</span><span class="p">,</span> <span class="n">as_point_3d</span><span class="p">,</span> <span class="n">frame_at</span><span class="p">,</span> <span class="n">transform_points</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._math</span><span class="w"> </span><span class="kn">import</span> <span class="n">transform_points</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._moves</span><span class="w"> </span><span class="kn">import</span> <span class="n">NodeMoves</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._placement</span><span class="w"> </span><span class="kn">import</span> <span class="n">NodePlacement</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.bbox</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox3D</span><span class="p">,</span> <span class="n">Point3D</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.ground</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ground</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">GroundShadow</span><span class="p">,</span> <span class="n">Point3DLike</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">.layout</span><span class="w"> </span><span class="kn">import</span> <span class="n">Align</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Ground"</span><span class="p">,</span> <span class="s2">"Group3D"</span><span class="p">,</span> <span class="s2">"Node"</span><span class="p">,</span> <span class="s2">"World"</span><span class="p">,</span> <span class="s2">"mesh_points"</span><span class="p">,</span> <span class="s2">"placed"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Group3D"</span><span class="p">,</span> <span class="s2">"Node"</span><span class="p">,</span> <span class="s2">"World"</span><span class="p">,</span> <span class="s2">"mesh_points"</span><span class="p">,</span> <span class="s2">"placed"</span><span class="p">]</span>
 
 <span class="n">N</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"N"</span><span class="p">,</span> <span class="n">bound</span><span class="o">=</span><span class="s2">"Node"</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="Node">
 <a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Node">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Node</span><span class="p">(</span><span class="n">Pictured</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Node</span><span class="p">(</span><span class="n">NodeMoves</span><span class="p">,</span> <span class="n">NodePlacement</span><span class="p">,</span> <span class="n">Pictured</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""Anything placed in a 3D world: a transform :attr:`t` relative to its parent, and children.</span>
 
-<span class="sd">    The transform methods change the node in place and return it, like those of 2D elements. Turns and</span>
-<span class="sd">    scales pivot on the node's own origin (:attr:`position`), so a moved box spins where it stands.</span>
+<span class="sd">    The transform and placement methods change the node in place and return it, like those of 2D elements:</span>
+<span class="sd">    ``translate``, ``rotate_x``/``y``/``z``, ``rotate3d``, ``scale``, ``flip_x``/``y``/``z``, ``apply``,</span>
+<span class="sd">    ``reset``, ``look_at``, ``place``, ``align``, ``right_of``, ``left_of``, ``above``, ``below``,</span>
+<span class="sd">    ``in_front_of`` and ``behind``. Turns, scales and mirrors pivot on the node's own origin</span>
+<span class="sd">    (:attr:`position`), so a moved box spins where it stands, or on ``about=``: a point name of its</span>
+<span class="sd">    :attr:`bbox` or a point.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -543,7 +537,7 @@
 <span class="sd">    &gt;&gt;&gt; from svgwriter import scene3d</span>
 <span class="sd">    &gt;&gt;&gt; node = scene3d.Node(name="pivot").translate(1, 2, 3).rotate_y(90)</span>
 <span class="sd">    &gt;&gt;&gt; node.position</span>
-<span class="sd">    (1.0, 2.0, 3.0)</span>
+<span class="sd">    Point3D(x=1.0, y=2.0, z=3.0)</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">visible</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -621,7 +615,7 @@
 <span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
 <span class="sd">        &gt;&gt;&gt; world = scene3d.World()</span>
 <span class="sd">        &gt;&gt;&gt; world.add(scene3d.sphere()).translate(0, 1, 0).position</span>
-<span class="sd">        (0.0, 1.0, 0.0)</span>
+<span class="sd">        Point3D(x=0.0, y=1.0, z=0.0)</span>
 <span class="sd">        &gt;&gt;&gt; len(world.add(scene3d.box(), scene3d.sphere()))</span>
 <span class="sd">        2</span>
 <span class="sd">        """</span>
@@ -708,31 +702,113 @@
         <span class="k">return</span> <span class="n">matrix</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">bounds</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox3D</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The smallest box around the node's visible meshes, in its parent's coordinates.</span>
 
 <span class="sd">        The box includes the node's transform and, inside a layout such as :class:`~svgwriter.scene3d.Stack3D`,</span>
-<span class="sd">        where the layout places it.</span>
+<span class="sd">        where the layout places it. Its 27 named points (``top_center``, ``bottom_left_front``...) are where</span>
+<span class="sd">        to put things relative to the node.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        tuple of (float, float, float), or None</span>
-<span class="sd">            The lowest and the highest corner, or None when nothing visible is at or below the node.</span>
+<span class="sd">        BBox3D or None</span>
+<span class="sd">            The box, or None when nothing visible is at or below the node.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        world_bbox : The box in world coordinates.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; scene3d.box(2, 1, 1).translate(0, 0.5, 0).bounds</span>
-<span class="sd">        ((-1.0, 0.0, -0.5), (1.0, 1.0, 0.5))</span>
-<span class="sd">        &gt;&gt;&gt; scene3d.Group3D().bounds is None</span>
+<span class="sd">        &gt;&gt;&gt; crate = scene3d.box(2, 1, 1).translate(0, 0.5, 0)</span>
+<span class="sd">        &gt;&gt;&gt; crate.bbox</span>
+<span class="sd">        BBox3D(x=-1.0, y=0.0, z=-0.5, width=2.0, height=1.0, depth=1.0)</span>
+<span class="sd">        &gt;&gt;&gt; crate.bbox.top_center</span>
+<span class="sd">        Point3D(x=0.0, y=1.0, z=0.0)</span>
+<span class="sd">        &gt;&gt;&gt; scene3d.Group3D().bbox is None</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="n">slot</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">_slot</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="n">points</span> <span class="o">=</span> <span class="n">mesh_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="k">if</span> <span class="n">slot</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">slot</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">points</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="kc">None</span>
-        <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">points</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">points</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-        <span class="k">return</span> <span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">low</span><span class="p">),</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">high</span><span class="p">))</span>  <span class="c1"># type: ignore[return-value]</span>
+        <span class="k">return</span> <span class="n">_box</span><span class="p">(</span><span class="n">mesh_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="k">if</span> <span class="n">slot</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">slot</span><span class="p">))</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">world_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox3D</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The smallest box around the node's visible meshes, in world coordinates.</span>
+
+<span class="sd">        :attr:`bbox` is in the parent's coordinates; this one follows every ancestor's transform and</span>
+<span class="sd">        layout too, so its points go straight to :meth:`View3D.project &lt;svgwriter.scene3d.View3D.project&gt;`.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        BBox3D or None</span>
+<span class="sd">            The box, or None when nothing visible is at or below the node.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
+<span class="sd">        &gt;&gt;&gt; table = scene3d.Group3D().translate(0, 1, 0)</span>
+<span class="sd">        &gt;&gt;&gt; top = table.add(scene3d.box(2, 0.1, 1)).translate(0, 0.05, 0)</span>
+<span class="sd">        &gt;&gt;&gt; top.bbox.top, top.world_bbox.top</span>
+<span class="sd">        (0.1, 1.1)</span>
+<span class="sd">        &gt;&gt;&gt; top.world_bbox.top_center</span>
+<span class="sd">        Point3D(x=0.0, y=1.1, z=0.0)</span>
+<span class="sd">        """</span>
+        <span class="n">parent</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span>
+        <span class="k">if</span> <span class="n">parent</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span>
+        <span class="n">slot</span> <span class="o">=</span> <span class="n">parent</span><span class="o">.</span><span class="n">_slot</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">world_matrix</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">_box</span><span class="p">(</span><span class="n">mesh_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base</span> <span class="k">if</span> <span class="n">slot</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">base</span> <span class="o">@</span> <span class="n">slot</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox3D</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The box in the node's own coordinates, before its transform."""</span>
+        <span class="k">return</span> <span class="n">_box</span><span class="p">(</span><span class="n">mesh_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">t</span><span class="p">))))</span>
+
+<div class="viewcode-block" id="Node.clone">
+<a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Node.clone">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">clone</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="n">N</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">N</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""A copy of the node and everything below it, with no parent.</span>
+
+<span class="sd">        The copy shares the read-only vertex and face arrays of meshes and the materials, so clones are</span>
+<span class="sd">        cheap; transforms, names and children are its own. ``copy.deepcopy(node)`` does the same.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Node</span>
+<span class="sd">            The copy, detached: add it anywhere.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
+<span class="sd">        &gt;&gt;&gt; world = scene3d.World()</span>
+<span class="sd">        &gt;&gt;&gt; post = world.add(scene3d.box(0.2, 1, 0.2, name="post"))</span>
+<span class="sd">        &gt;&gt;&gt; fence = [world.add(post.clone()).translate(step, 0, 0) for step in (1, 2, 3)]</span>
+<span class="sd">        &gt;&gt;&gt; len(world), fence[0].parent is world, fence[0].vertices is post.vertices</span>
+<span class="sd">        (4, True, True)</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__deepcopy__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">memo</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Node</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">id</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">memo</span><span class="p">:</span>
+            <span class="n">memo</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="p">)]</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">():</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">value</span><span class="o">.</span><span class="n">flags</span><span class="o">.</span><span class="n">writeable</span><span class="p">:</span>
+                <span class="n">memo</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">value</span><span class="p">),</span> <span class="n">value</span><span class="p">)</span>
+        <span class="n">material</span> <span class="o">=</span> <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"material"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">material</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">memo</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">material</span><span class="p">),</span> <span class="n">material</span><span class="p">)</span>
+        <span class="n">twin</span> <span class="o">=</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">))</span>
+        <span class="n">memo</span><span class="p">[</span><span class="nb">id</span><span class="p">(</span><span class="bp">self</span><span class="p">)]</span> <span class="o">=</span> <span class="n">twin</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">twin</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">memo</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">twin</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_RENAMED</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> is gone; use </span><span class="si">{</span><span class="n">_RENAMED</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">obj</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">!r}</span><span class="s2"> object has no attribute </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">obj</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_slots</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Where this node places each child on top of the child's own transform, or None to leave them be."""</span>
@@ -745,348 +821,36 @@
         <span class="k">return</span> <span class="nb">next</span><span class="p">(</span><span class="n">slot</span> <span class="k">for</span> <span class="n">each</span><span class="p">,</span> <span class="n">slot</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">children</span><span class="p">,</span> <span class="n">slots</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">if</span> <span class="n">each</span> <span class="ow">is</span> <span class="n">child</span><span class="p">)</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">position</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">position</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point3D</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Where the node's origin sits in its parent's coordinates.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
 <span class="sd">        &gt;&gt;&gt; scene3d.Node().translate(2, 0, -1).position</span>
-<span class="sd">        (2.0, 0.0, -1.0)</span>
+<span class="sd">        Point3D(x=2.0, y=0.0, z=-1.0)</span>
 <span class="sd">        """</span>
         <span class="n">values</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">t</span><span class="o">.</span><span class="n">values</span>
-        <span class="k">return</span> <span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">values</span><span class="p">[</span><span class="mi">7</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">values</span><span class="p">[</span><span class="mi">11</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">Point3D</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">values</span><span class="p">[</span><span class="mi">7</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">values</span><span class="p">[</span><span class="mi">11</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">)</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">world_position</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">world_position</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point3D</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Where the node's origin sits in the world, after every ancestor's transform and layout.</span>
 
 <span class="sd">        See Also</span>
 <span class="sd">        --------</span>
 <span class="sd">        position : The same point in the parent's coordinates.</span>
-<span class="sd">        world_point : A point on the node's box in the world.</span>
+<span class="sd">        world_bbox : The node's box in the world.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
 <span class="sd">        &gt;&gt;&gt; outer = scene3d.Group3D().translate(1, 0, 0)</span>
 <span class="sd">        &gt;&gt;&gt; outer.add(scene3d.Node().translate(0, 2, 0)).world_position</span>
-<span class="sd">        (1.0, 2.0, 0.0)</span>
+<span class="sd">        Point3D(x=1.0, y=2.0, z=0.0)</span>
 <span class="sd">        """</span>
         <span class="n">values</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">world_matrix</span><span class="o">.</span><span class="n">values</span>
-        <span class="k">return</span> <span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">values</span><span class="p">[</span><span class="mi">7</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">values</span><span class="p">[</span><span class="mi">11</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">)</span>
-
-    <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">world_bounds</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The smallest box around the node's visible meshes, in world coordinates.</span>
-
-<span class="sd">        :attr:`bounds` is in the parent's coordinates; this one follows every ancestor's transform and</span>
-<span class="sd">        layout too, so its corners go straight to :meth:`View3D.project &lt;svgwriter.scene3d.View3D.project&gt;`.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        tuple of (float, float, float), or None</span>
-<span class="sd">            The lowest and the highest corner, or None when nothing visible is at or below the node.</span>
-
-<span class="sd">        See Also</span>
-<span class="sd">        --------</span>
-<span class="sd">        world_point : A point on this box.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; table = scene3d.Group3D().translate(0, 1, 0)</span>
-<span class="sd">        &gt;&gt;&gt; top = table.add(scene3d.box(2, 0.1, 1)).translate(0, 0.05, 0)</span>
-<span class="sd">        &gt;&gt;&gt; top.bounds</span>
-<span class="sd">        ((-1.0, 0.0, -0.5), (1.0, 0.1, 0.5))</span>
-<span class="sd">        &gt;&gt;&gt; top.world_bounds</span>
-<span class="sd">        ((-1.0, 1.0, -0.5), (1.0, 1.1, 0.5))</span>
-<span class="sd">        """</span>
-        <span class="n">parent</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span>
-        <span class="k">if</span> <span class="n">parent</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">bounds</span>
-        <span class="n">slot</span> <span class="o">=</span> <span class="n">parent</span><span class="o">.</span><span class="n">_slot</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="n">base</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">world_matrix</span><span class="p">)</span>
-        <span class="n">points</span> <span class="o">=</span> <span class="n">mesh_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base</span> <span class="k">if</span> <span class="n">slot</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">base</span> <span class="o">@</span> <span class="n">slot</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">points</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="kc">None</span>
-        <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">points</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">points</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-        <span class="k">return</span> <span class="p">(</span><span class="nb">tuple</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">low</span><span class="p">),</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">high</span><span class="p">))</span>  <span class="c1"># type: ignore[return-value]</span>
-
-<div class="viewcode-block" id="Node.world_point">
-<a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Node.world_point">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">world_point</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">Align</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CENTER</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">Align</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CENTER</span><span class="p">,</span>
-                    <span class="n">z</span><span class="p">:</span> <span class="n">Align</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CENTER</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""A point on the node's box in the world: its middle, the middle of its top, a corner...</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        x, y, z : {"start", "center", "end"} or float, optional</span>
-<span class="sd">            Where along each axis of :attr:`world_bounds`: the low end (left, bottom, back), the middle or</span>
-<span class="sd">            the high end (right, top, front), or a share of the size (0 at the low end, 1 at the high end,</span>
-<span class="sd">            outside that range beyond it). Default to ``"center"``.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        tuple of float</span>
-<span class="sd">            The point in world coordinates; the node's :attr:`world_position` when it shows nothing.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        ValueError</span>
-<span class="sd">            If a place is not one of the names.</span>
-
-<span class="sd">        See Also</span>
-<span class="sd">        --------</span>
-<span class="sd">        world_bounds : The box.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; world = scene3d.World()</span>
-<span class="sd">        &gt;&gt;&gt; house = world.add(scene3d.box(2, 1, 1)).translate(3, 0.5, 0)</span>
-<span class="sd">        &gt;&gt;&gt; house.world_point(y="end")</span>
-<span class="sd">        (3.0, 1.0, 0.0)</span>
-<span class="sd">        &gt;&gt;&gt; house.world_point("start", 1.2, "end")</span>
-<span class="sd">        (2.0, 1.2, 0.5)</span>
-<span class="sd">        """</span>
-        <span class="n">box</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">world_bounds</span>
-        <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">world_position</span>
-        <span class="n">low</span><span class="p">,</span> <span class="n">high</span> <span class="o">=</span> <span class="n">box</span>
-        <span class="n">shares</span> <span class="o">=</span> <span class="p">[</span><span class="n">ALIGN_SHARE</span><span class="p">[</span><span class="n">_choice</span><span class="p">(</span><span class="n">place</span><span class="p">,</span> <span class="n">axis</span><span class="p">)]</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">place</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="k">else</span> <span class="nb">float</span><span class="p">(</span><span class="n">place</span><span class="p">)</span>
-                  <span class="k">for</span> <span class="n">place</span><span class="p">,</span> <span class="n">axis</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">((</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">),</span> <span class="n">AXES</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
-        <span class="k">return</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">share</span> <span class="o">*</span> <span class="p">(</span><span class="n">b</span> <span class="o">-</span> <span class="n">a</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">share</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">low</span><span class="p">,</span> <span class="n">high</span><span class="p">,</span> <span class="n">shares</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>  <span class="c1"># type: ignore[return-value]</span></div>
-
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">_compose</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">op</span><span class="p">:</span> <span class="n">Matrix3D</span><span class="p">,</span> <span class="n">local</span><span class="p">:</span> <span class="nb">bool</span><span class="p">,</span> <span class="n">pivot</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">local</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">t</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">t</span> <span class="o">@</span> <span class="n">op</span>
-            <span class="k">return</span>
-        <span class="k">if</span> <span class="n">pivot</span><span class="p">:</span>
-            <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">position</span>
-            <span class="n">op</span> <span class="o">=</span> <span class="n">Matrix3D</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span> <span class="o">@</span> <span class="n">op</span> <span class="o">@</span> <span class="n">Matrix3D</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="o">-</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="n">y</span><span class="p">,</span> <span class="o">-</span><span class="n">z</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">t</span> <span class="o">=</span> <span class="n">op</span> <span class="o">@</span> <span class="bp">self</span><span class="o">.</span><span class="n">t</span>
-
-<div class="viewcode-block" id="Node.translate">
-<a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Node.translate">[docs]</a>
-    <span class="nd">@chainable</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">translate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">dy</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">dz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">local</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Move by ``(dx, dy, dz)`` and return ``self``.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        dx, dy, dz : float</span>
-<span class="sd">            Offset in world units; *dy* and *dz* default to 0.</span>
-<span class="sd">        local : bool, optional</span>
-<span class="sd">            Measure along the node's own (turned, scaled) axes instead of its parent's. Defaults to False.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; scene3d.Node().rotate_y(90).translate(1, 0, 0, local=True).position</span>
-<span class="sd">        (0.0, 0.0, -1.0)</span>
-<span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_compose</span><span class="p">(</span><span class="n">Matrix3D</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span> <span class="n">dy</span><span class="p">,</span> <span class="n">dz</span><span class="p">),</span> <span class="n">local</span><span class="p">,</span> <span class="n">pivot</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Node.rotate_x">
-<a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Node.rotate_x">[docs]</a>
-    <span class="nd">@chainable</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">rotate_x</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">degrees</span><span class="p">:</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">local</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Turn about the x axis through the node's origin and return ``self``.</span>
-
-<span class="sd">        Positive angles turn y towards z (counter-clockwise looking from +x towards the origin).</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        degrees : float or Angle</span>
-<span class="sd">            Angle (numbers are degrees).</span>
-<span class="sd">        local : bool, optional</span>
-<span class="sd">            Turn about the node's own x axis. Defaults to False.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; node = scene3d.Node().rotate_x(90)</span>
-<span class="sd">        &gt;&gt;&gt; [round(v) for v in node.t.values[:3]], [round(v) for v in node.t.values[8:11]]</span>
-<span class="sd">        ([1, 0, 0], [0, 1, 0])</span>
-<span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_compose</span><span class="p">(</span><span class="n">Matrix3D</span><span class="o">.</span><span class="n">rotate_x</span><span class="p">(</span><span class="n">_degrees</span><span class="p">(</span><span class="n">degrees</span><span class="p">)),</span> <span class="n">local</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Node.rotate_y">
-<a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Node.rotate_y">[docs]</a>
-    <span class="nd">@chainable</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">rotate_y</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">degrees</span><span class="p">:</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">local</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Turn about the vertical (y) axis through the node's origin and return ``self``.</span>
-
-<span class="sd">        Positive angles turn z towards x (counter-clockwise seen from above).</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        degrees : float or Angle</span>
-<span class="sd">            Angle (numbers are degrees).</span>
-<span class="sd">        local : bool, optional</span>
-<span class="sd">            Turn about the node's own y axis. Defaults to False.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; scene3d.Node().translate(1, 0, 0).rotate_y(90).position</span>
-<span class="sd">        (1.0, 0.0, 0.0)</span>
-<span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_compose</span><span class="p">(</span><span class="n">Matrix3D</span><span class="o">.</span><span class="n">rotate_y</span><span class="p">(</span><span class="n">_degrees</span><span class="p">(</span><span class="n">degrees</span><span class="p">)),</span> <span class="n">local</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Node.rotate_z">
-<a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Node.rotate_z">[docs]</a>
-    <span class="nd">@chainable</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">rotate_z</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">degrees</span><span class="p">:</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">local</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Turn about the z axis through the node's origin and return ``self``.</span>
-
-<span class="sd">        Positive angles turn x towards y (counter-clockwise seen from the front).</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        degrees : float or Angle</span>
-<span class="sd">            Angle (numbers are degrees).</span>
-<span class="sd">        local : bool, optional</span>
-<span class="sd">            Turn about the node's own z axis. Defaults to False.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; [round(v) for v in scene3d.Node().rotate_z(90).t.values[:3]]</span>
-<span class="sd">        [0, -1, 0]</span>
-<span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_compose</span><span class="p">(</span><span class="n">Matrix3D</span><span class="o">.</span><span class="n">rotate_z</span><span class="p">(</span><span class="n">_degrees</span><span class="p">(</span><span class="n">degrees</span><span class="p">)),</span> <span class="n">local</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Node.rotate3d">
-<a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Node.rotate3d">[docs]</a>
-    <span class="nd">@chainable</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">rotate3d</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">z</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">degrees</span><span class="p">:</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">local</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Turn about the axis ``(x, y, z)`` through the node's origin and return ``self``.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        x, y, z : float</span>
-<span class="sd">            Axis direction; its length does not matter.</span>
-<span class="sd">        degrees : float or Angle</span>
-<span class="sd">            Angle (numbers are degrees); counter-clockwise looking down the axis towards the origin.</span>
-<span class="sd">        local : bool, optional</span>
-<span class="sd">            Read the axis in the node's own frame. Defaults to False.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        ValueError</span>
-<span class="sd">            If the axis is ``(0, 0, 0)``.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; [round(v) for v in scene3d.Node().rotate3d(0, 1, 0, 90).t.values[:3]]</span>
-<span class="sd">        [0, 0, 1]</span>
-<span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_compose</span><span class="p">(</span><span class="n">Matrix3D</span><span class="o">.</span><span class="n">rotate3d</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">_degrees</span><span class="p">(</span><span class="n">degrees</span><span class="p">)),</span> <span class="n">local</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Node.scale">
-<a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Node.scale">[docs]</a>
-    <span class="nd">@chainable</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">scale</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sx</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">sy</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">sz</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">local</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Scale about the node's origin and return ``self``.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        sx : float</span>
-<span class="sd">            Factor along x.</span>
-<span class="sd">        sy, sz : float, optional</span>
-<span class="sd">            Factors along y and z. Default to *sx*.</span>
-<span class="sd">        local : bool, optional</span>
-<span class="sd">            Scale along the node's own axes. Defaults to False.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; scene3d.Node().scale(2).t.values[10]</span>
-<span class="sd">        2.0</span>
-<span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_compose</span><span class="p">(</span><span class="n">Matrix3D</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">sx</span><span class="p">,</span> <span class="n">sx</span> <span class="k">if</span> <span class="n">sy</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">sy</span><span class="p">,</span> <span class="n">sx</span> <span class="k">if</span> <span class="n">sz</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">sz</span><span class="p">),</span> <span class="n">local</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Node.apply">
-<a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Node.apply">[docs]</a>
-    <span class="nd">@chainable</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">matrix</span><span class="p">:</span> <span class="n">Matrix3D</span> <span class="o">|</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">local</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Compose *matrix* with the transform (after it, in the parent's frame) and return ``self``.</span>
-
-<span class="sd">        Unlike the turns and scales, *matrix* is applied as is, about the parent's origin.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        matrix : Matrix3D or array_like</span>
-<span class="sd">            A :class:`~svgwriter.Matrix3D` or a ``(4, 4)`` array read row by row.</span>
-<span class="sd">        local : bool, optional</span>
-<span class="sd">            Compose before the transform, in the node's own frame. Defaults to False.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; scene3d.Node().apply(svg.Matrix3D.translate(0, 0, 4)).position</span>
-<span class="sd">        (0.0, 0.0, 4.0)</span>
-<span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_compose</span><span class="p">(</span><span class="n">as_matrix_3d</span><span class="p">(</span><span class="n">matrix</span><span class="p">),</span> <span class="n">local</span><span class="p">,</span> <span class="n">pivot</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
-
-
-<div class="viewcode-block" id="Node.reset">
-<a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Node.reset">[docs]</a>
-    <span class="nd">@chainable</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">reset</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Clear the transform to the identity and return ``self``.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; scene3d.Node().translate(1, 2, 3).reset().t.is_identity</span>
-<span class="sd">        True</span>
-<span class="sd">        """</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">t</span> <span class="o">=</span> <span class="n">Matrix3D</span><span class="p">()</span></div>
-
-
-<div class="viewcode-block" id="Node.look_at">
-<a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Node.look_at">[docs]</a>
-    <span class="nd">@chainable</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">look_at</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">Point3DLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">up</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="n">DEFAULT_UP</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Turn the node in place so its -z axis points at *target* and return ``self``.</span>
-
-<span class="sd">        Cameras look down their -z axis, so this aims a camera. The node keeps its position and loses</span>
-<span class="sd">        any scale.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        target : (float, float, float)</span>
-<span class="sd">            The point to face, in the parent's coordinates.</span>
-<span class="sd">        up : (float, float, float), optional</span>
-<span class="sd">            The direction the node's +y should lean towards. Defaults to y up.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        ValueError</span>
-<span class="sd">            If *target* is the node's own position.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; node = scene3d.Node().translate(0, 0, 5).look_at((0, 0, 0))</span>
-<span class="sd">        &gt;&gt;&gt; node.position, node.t.values[10]</span>
-<span class="sd">        ((0.0, 0.0, 5.0), 1.0)</span>
-<span class="sd">        """</span>
-        <span class="n">frame</span> <span class="o">=</span> <span class="n">frame_at</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">position</span><span class="p">),</span> <span class="n">as_point_3d</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="s2">"target"</span><span class="p">),</span> <span class="n">as_point_3d</span><span class="p">(</span><span class="n">up</span><span class="p">,</span> <span class="s2">"up direction"</span><span class="p">))</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">t</span> <span class="o">=</span> <span class="n">Matrix3D</span><span class="o">.</span><span class="n">from_array</span><span class="p">(</span><span class="n">frame</span><span class="p">)</span></div>
-</div>
+        <span class="k">return</span> <span class="n">Point3D</span><span class="p">(</span><span class="n">values</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">values</span><span class="p">[</span><span class="mi">7</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">values</span><span class="p">[</span><span class="mi">11</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.0</span><span class="p">)</span></div>
 
 
 
@@ -1169,74 +933,7 @@
 
     <span class="nd">@ground</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">ground</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Ground</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_ground</span> <span class="o">=</span> <span class="n">value</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Ground</span><span class="p">)</span> <span class="k">else</span> <span class="n">Ground</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">))</span></div>
-
-
-
-<div class="viewcode-block" id="Ground">
-<a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Ground">[docs]</a>
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Ground</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""A level floor at height ``y`` that catches the shadows of what stands over it, for :attr:`World.ground`.</span>
-
-<span class="sd">    The shadows are drawn in a view as one soft dark shape over the faces lying on the ground (a</span>
-<span class="sd">    :func:`~svgwriter.scene3d.plane` floor at the same height) and under everything else; the ground</span>
-<span class="sd">    itself is not drawn. The light is the view's: its ``light`` direction, or the key light that moves</span>
-<span class="sd">    with the camera.</span>
-
-<span class="sd">    Parameters</span>
-<span class="sd">    ----------</span>
-<span class="sd">    y : float, optional</span>
-<span class="sd">        The ground's height. Defaults to 0.</span>
-<span class="sd">    shadow : {"planar", "contact"} or None, optional</span>
-<span class="sd">        ``"planar"`` casts each mesh's outline along the light onto the ground; ``"contact"`` puts a</span>
-<span class="sd">        soft round spot under each object of the world (its direct children), darker the closer it</span>
-<span class="sd">        stands; None casts nothing. Defaults to ``"planar"``.</span>
-<span class="sd">    opacity : float, optional</span>
-<span class="sd">        Darkness of the shadows, 0 to 1. Defaults to 0.3.</span>
-<span class="sd">    blur : float, optional</span>
-<span class="sd">        Softness: the standard deviation of the blur in user units of the view; 0 for sharp edges.</span>
-<span class="sd">        Defaults to 2.</span>
-<span class="sd">    color : color, optional</span>
-<span class="sd">        Shadow color: any color or a palette name. Defaults to ``"shadow"``, the theme's shadow color.</span>
-
-<span class="sd">    Raises</span>
-<span class="sd">    ------</span>
-<span class="sd">    ValueError</span>
-<span class="sd">        If the shadow kind is unknown, the opacity is outside 0 to 1, or the blur is negative.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">    &gt;&gt;&gt; world = scene3d.World(ground=scene3d.Ground(blur=0))</span>
-<span class="sd">    &gt;&gt;&gt; _ = world.add(scene3d.plane(4, 4))</span>
-<span class="sd">    &gt;&gt;&gt; _ = world.add(scene3d.box()).translate(0, 0.5, 0)</span>
-<span class="sd">    &gt;&gt;&gt; camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=30, distance=6)</span>
-<span class="sd">    &gt;&gt;&gt; view = scene3d.View3D(world, camera, width=200, height=150)</span>
-<span class="sd">    &gt;&gt;&gt; view.shadow.tag, len(view.shadow), len(view.faces)</span>
-<span class="sd">    ('g', 1, 4)</span>
-<span class="sd">    """</span>
-
-    <span class="n">y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span>
-    <span class="n">shadow</span><span class="p">:</span> <span class="n">GroundShadow</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">"planar"</span>
-    <span class="n">opacity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SHADOW_OPACITY</span>
-    <span class="n">blur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SHADOW_BLUR</span>
-    <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">=</span> <span class="s2">"shadow"</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">))</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">shadow</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">kind</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shadow</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="s2">"_"</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SHADOW_KINDS</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"shadow is one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">SHADOW_KINDS</span><span class="p">))</span><span class="si">}</span><span class="s2"> or None, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shadow</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-            <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"shadow"</span><span class="p">,</span> <span class="n">kind</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">opacity</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"opacity is between 0 and 1, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">opacity</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">blur</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"blur is 0 or more, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">blur</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"opacity"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">opacity</span><span class="p">))</span>
-        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"blur"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">blur</span><span class="p">))</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_ground</span> <span class="o">=</span> <span class="n">value</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Ground</span><span class="p">)</span> <span class="k">else</span> <span class="n">Ground</span><span class="p">(</span><span class="n">value</span><span class="p">)</span></div>
 
 
 
@@ -1280,14 +977,12 @@
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">clouds</span><span class="p">)</span> <span class="k">if</span> <span class="n">clouds</span> <span class="k">else</span> <span class="kc">None</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_choice</span><span class="p">(</span><span class="n">place</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-    <span class="k">if</span> <span class="n">place</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ALIGNMENTS</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">axis</span><span class="si">}</span><span class="s2"> is one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">ALIGNMENTS</span><span class="p">))</span><span class="si">}</span><span class="s2"> or a number, got </span><span class="si">{</span><span class="n">place</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">place</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_box</span><span class="p">(</span><span class="n">points</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox3D</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">points</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">BBox3D</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="n">points</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">points</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_degrees</span><span class="p">(</span><span class="n">value</span><span class="p">:</span> <span class="n">AngleLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
-    <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Real</span><span class="p">)</span> <span class="k">else</span> <span class="n">Angle</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="n">degrees</span>
+<span class="n">_RENAMED</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"bounds"</span><span class="p">:</span> <span class="s2">"bbox (a BBox3D)"</span><span class="p">,</span> <span class="s2">"world_bounds"</span><span class="p">:</span> <span class="s2">"world_bbox (a BBox3D)"</span><span class="p">,</span>
+                   <span class="s2">"world_point"</span><span class="p">:</span> <span class="s2">"world_bbox.point(x, y, z) or a named point such as world_bbox.top_center"</span><span class="p">}</span>
 
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._namespace</span><span class="w"> </span><span class="kn">import</span> <span class="n">public_dir</span> <span class="k">as</span> <span class="n">_public_dir</span>  <span class="c1"># noqa: E402</span>

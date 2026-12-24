@@ -490,6 +490,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_property</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
@@ -501,8 +502,11 @@
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
 
+    <span class="kn">from</span><span class="w"> </span><span class="nn">....model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">....model.transform.matrix3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix3D</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">ColorLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">LengthLike</span><span class="p">,</span> <span class="n">Point3DLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..bbox</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point3D</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._measures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Topology</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Mesh"</span><span class="p">]</span>
 
@@ -671,6 +675,153 @@
 <span class="sd">        [[0.0, 1.0, 0.0]]</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">unit</span><span class="p">(</span><span class="n">face_normals</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_vertices</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_faces</span><span class="p">]))</span>
+
+    <span class="nd">@cached_property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_topology</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Topology</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._measures</span><span class="w"> </span><span class="kn">import</span> <span class="n">topology</span>
+
+        <span class="k">return</span> <span class="n">topology</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_vertices</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_faces</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_sizes</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">closed</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Whether the mesh is a closed surface: every edge has a face on each side, running opposite ways.</span>
+
+<span class="sd">        Corners at the same position count as one, so a sphere's poles and a lathe's seam close it.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
+<span class="sd">        &gt;&gt;&gt; scene3d.box().closed, scene3d.sphere().closed, scene3d.plane().closed</span>
+<span class="sd">        (True, True, False)</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_topology</span><span class="o">.</span><span class="n">closed</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The surface area of all faces, in square world units of the mesh's own coordinates.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
+<span class="sd">        &gt;&gt;&gt; scene3d.box(2, 1, 1).area</span>
+<span class="sd">        10.0</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._measures</span><span class="w"> </span><span class="kn">import</span> <span class="n">area</span>
+
+        <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_topology</span>
+        <span class="k">return</span> <span class="n">area</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_vertices</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">triangles</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_normals</span><span class="p">[</span><span class="n">found</span><span class="o">.</span><span class="n">owners</span><span class="p">])</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">volume</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The volume a closed mesh holds, in cubic world units of its own coordinates.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        ValueError</span>
+<span class="sd">            If the mesh is not :attr:`closed`.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
+<span class="sd">        &gt;&gt;&gt; scene3d.box(2, 1, 3).volume</span>
+<span class="sd">        6.0</span>
+<span class="sd">        &gt;&gt;&gt; round(scene3d.sphere(1, segments=64, rings=32).volume, 2)</span>
+<span class="sd">        4.17</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._measures</span><span class="w"> </span><span class="kn">import</span> <span class="n">volume_and_centroid</span>
+
+        <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_topology</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">found</span><span class="o">.</span><span class="n">closed</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="si">!r}</span><span class="s2"> is not closed, so it holds no volume; see Mesh.closed"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">abs</span><span class="p">(</span><span class="n">volume_and_centroid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_vertices</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">triangles</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">centroid</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point3D</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The middle of the mesh's mass: of its volume when :attr:`closed`, else of its surface.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
+<span class="sd">        &gt;&gt;&gt; [round(v, 6) + 0.0 for v in scene3d.cone(1, 2).centroid]</span>
+<span class="sd">        [0.0, -0.5, 0.0]</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">..bbox</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point3D</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._measures</span><span class="w"> </span><span class="kn">import</span> <span class="n">surface_centroid</span><span class="p">,</span> <span class="n">volume_and_centroid</span>
+
+        <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_topology</span>
+        <span class="k">if</span> <span class="n">found</span><span class="o">.</span><span class="n">closed</span><span class="p">:</span>
+            <span class="n">point</span> <span class="o">=</span> <span class="n">volume_and_centroid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_vertices</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">triangles</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">point</span> <span class="o">=</span> <span class="n">surface_centroid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_vertices</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">triangles</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_normals</span><span class="p">[</span><span class="n">found</span><span class="o">.</span><span class="n">owners</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">Point3D</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">point</span><span class="p">))</span>
+
+<div class="viewcode-block" id="Mesh.section">
+<a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Mesh.section">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">section</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">normal</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="s2">"y"</span><span class="p">,</span> <span class="n">at</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The outline where a plane cuts the mesh, as a flat path: a cross-section.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        normal : {"x", "y", "z"} or (float, float, float), optional</span>
+<span class="sd">            The direction the plane faces; the path is drawn as seen from that side (``"y"``: from above,</span>
+<span class="sd">            x to the right and the back up the page; ``"z"``: from the front; ``"x"``: from the right).</span>
+<span class="sd">            Defaults to ``"y"``.</span>
+<span class="sd">        at : float or length, optional</span>
+<span class="sd">            Where the plane is along *normal*, from the mesh's origin. Defaults to 0.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Path</span>
+<span class="sd">            One closed subpath per loop of the cut, holes included (even-odd fill), in the mesh's own units</span>
+<span class="sd">            with y down; empty when the plane misses the mesh.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        projection : The outline of the whole mesh seen from one side.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
+<span class="sd">        &gt;&gt;&gt; ring = scene3d.torus(1, 0.25, segments=16, rings=8)</span>
+<span class="sd">        &gt;&gt;&gt; cut = ring.section("y", 0)</span>
+<span class="sd">        &gt;&gt;&gt; len(cut.d.subpaths()), round(cut.bbox.width, 3)</span>
+<span class="sd">        (2, 2.5)</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._slicing</span><span class="w"> </span><span class="kn">import</span> <span class="n">section</span>
+
+        <span class="k">return</span> <span class="n">section</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">normal</span><span class="p">,</span> <span class="n">at</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Mesh.projection">
+<a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Mesh.projection">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">projection</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">direction</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="s2">"top"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The outline of the mesh seen from far away along *direction*: its footprint or its silhouette.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        direction : {"top", "bottom", "front", "back", "left", "right"} or (float, float, float), optional</span>
+<span class="sd">            The side to look from, or a direction pointing from the mesh towards the eye. Defaults to</span>
+<span class="sd">            ``"top"``, the footprint.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Path</span>
+<span class="sd">            The outline, holes included, in the mesh's own units with y down.</span>
+
+<span class="sd">        See Also</span>
+<span class="sd">        --------</span>
+<span class="sd">        section : The outline where one plane cuts the mesh.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
+<span class="sd">        &gt;&gt;&gt; scene3d.box(2, 1, 3).projection("top").bbox</span>
+<span class="sd">        BBox(x=-1.0, y=-1.5, width=2.0, height=3.0)</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._slicing</span><span class="w"> </span><span class="kn">import</span> <span class="n">projection</span>
+
+        <span class="k">return</span> <span class="n">projection</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">direction</span><span class="p">)</span></div>
+
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_convex_split</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Faces that are not convex cut into convex pieces: their vertex indices and the face each piece is</span>
