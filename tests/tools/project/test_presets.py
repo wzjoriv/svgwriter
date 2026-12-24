@@ -57,12 +57,12 @@ def _card(doc: svg.Document, label: str = "Card") -> svg.VStack:
 HOOKS = {
     "blank": ("main.py", '    box = doc.root.get("viewBox")\n', '    box = doc.root.get("viewBox")\n    _card(doc)\n'),
     "poster": ("main.py", '    box = doc.root.get("viewBox")\n', '    box = doc.root.get("viewBox")\n    _card(doc)\n'),
-    "slides": ("scenes/closing.py", '        doc.text("Thank you"', '        _card(doc)\n        doc.text("Thank you"'),
+    "slides": ("scenes/closing.py", '        thanks = ', '        _card(doc)\n        thanks = '),
     "animation": ("scenes/intro.py", "        self.bar =", "        _card(doc)\n        self.bar ="),
     "social": ("main.py", "    doc += card(", "    _card(doc)\n    doc += card("),
     "logo": ("main.py", "    doc += mark(", "    _card(doc)\n    doc += mark("),
-    "icons": ("components/icons.py", '    doc.path("M3 11', '    _card(doc)\n    doc.path("M3 11'),
-    "diagram": ("main.py", "    for drawn in boxes.values():", "    _card(doc)\n    for drawn in boxes.values():"),
+    "icons": ("components/icons.py", '    walls = ', '    _card(doc)\n    walls = '),
+    "diagram": ("main.py", "    for start, end in flow.links:", "    _card(doc)\n    for start, end in flow.links:"),
     "chart": ("main.py", "    doc += chart.group\n", "    doc += chart.group\n    _card(doc)\n"),
 }
 """Per preset: the file to patch, a stable line in it, and that line with a call to the card added."""
@@ -163,7 +163,7 @@ def test_new_with_only_a_preset_builds(preset: str, tmp_path: Path, monkeypatch:
     if preset == "poster":
         page = svg.Document.open(root / "output" / "poster.svg").root
         assert str(page.get("width")) == "210mm" and page.view_box.width == 210
-        assert _png_size(root / "output" / "poster.png") == (1241, 1755)
+        assert _png_size(root / "output" / "poster.png") == (1241, 1754)   # 210 x 297 mm at 150 dpi, rounded up
     if preset == "slides":   # PowerPoint and PDF only
         pptx = pytest.importorskip("pptx")
         presentation = pptx.Presentation(str(written[0]))
