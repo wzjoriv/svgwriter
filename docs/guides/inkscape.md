@@ -95,10 +95,12 @@ A path that carries the parameters but was built some other way (`svg.Path(..., 
 
 ## Export hints
 
-Export hints are what Inkscape alone remembers about exporting: the bitmap resolution
-(`inkscape:export-xdpi`), the last export file name and the document units. They live in
+Export hints are what Inkscape alone remembers about exporting. An
+{class}`~svgwriter.formats.inkscape.ExportHints` holds three: `dpi`, the bitmap resolution
+(`inkscape:export-xdpi`); `filename`, where Inkscape last exported; and `units`, the unit its rulers show.
+`export_hints(doc)` reads them and `set_export_hints(doc, hints)` stores them; they live in
 `svgwriter.formats.inkscape`, with the other Inkscape-only settings. Raster exports
-(`doc.save("a.png")`, JPEG, WebP, BMP) use the stored resolution when no `scale`, `dpi` or `size` is
+(`doc.save("a.png")`, JPEG, WebP, BMP) use the stored resolution when no `scale`, `dpi` or `pixels` is
 given.
 
 ```python
@@ -107,7 +109,7 @@ from svgwriter.formats.inkscape import ExportHints, export_hints, set_export_hin
 
 doc = svg.Document(100, 50)
 doc.rect(5, 5, 90, 40, rx=6, fill="seagreen")
-doc.text("200 x 100 px", x=50, y=30, font_size=10, text_anchor="middle", fill="white")
+doc.text("200 x 100 px", font_size=10, text_anchor="middle", fill="white").align(doc)
 set_export_hints(doc, ExportHints(dpi=192, units="mm"))
 doc.save("preview.png")                  # 200 x 100 pixels
 print(export_hints(doc))
@@ -139,6 +141,11 @@ host.apply_theme(doc, "paper", role="accent", selection=host.selected(doc, ["box
 host.save(doc, "from-host.png", options="dpi=192")
 doc
 ```
+
+`host.save` takes the exporter's options as the text an app's dialog holds (`"dpi=192, background=white"`,
+read by `host.parse_options`), `host.write(doc)` gives the drawing back to the app as SVG bytes on standard
+output, and `with host.reported_warnings():` collects warnings such as a missing font family and lists each
+once at the end, for the app's message box. {doc}`../reference/host` documents each function.
 
 ### Apps that run svgwriter as a program
 

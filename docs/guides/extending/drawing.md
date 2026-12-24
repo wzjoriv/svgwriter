@@ -40,6 +40,15 @@ for kind, name in [("shape", "badge"), ("size", "poster-50x70"), ("pattern", "pa
 doc
 ```
 
+| Entry | Registered as | Used as | More |
+| --- | --- | --- | --- |
+| shape | a function returning an element | `svg.registry.shape.get(name)(...)`, `svgwriter shapes`, `svgwriter draw NAME` | [Several shapes in one path](../paths.md#several-shapes-in-one-path) |
+| size | a name, width and height | `Document(size=name)`, `svg.sizes.<name>`, a project's `size` | [Page sizes](../export.md#page-sizes) |
+| pattern | a function of keyword options returning an `svg.Pattern` | `svg.patterns.<name>(...)`, `fill=` | [Your own pattern](../presets.md#your-own-pattern) |
+| interaction | `f(element, *, option=default)` | `el.interact.<name>(...)` | [Started by a click or hover](../animation.md#started-by-a-click-or-hover) |
+| font | a file, folder or bytes, with `name=` | `font_family=name`; it returns the families it added | [Registering fonts by name](../text.md#registering-fonts-by-name) |
+| theme | an `svg.Theme` | `Document(theme=name)`, `svg.themes.get(name)` | [Themes](#themes) |
+
 
 ## Element classes
 
