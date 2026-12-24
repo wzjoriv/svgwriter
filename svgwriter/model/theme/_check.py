@@ -12,9 +12,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._messages import suggest
 from ...errors import ThemeError
 from ._constants import FILE_KEYS, PACKAGE_KEYS, REFERENCE_RE, TYPED_SECTIONS
-from ._validate import suggest
 
 if TYPE_CHECKING:
     from ...types import PathLike

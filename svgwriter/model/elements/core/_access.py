@@ -5,13 +5,13 @@ Attribute access for ``Element``: ids, references and ``set``/``get``/``has``/``
 from __future__ import annotations
 
 import dataclasses
-import difflib
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, cast, overload
 
 from ...._internal._constants import INKSCAPE_LABEL
 from ...._internal._generation import _CURRENT
 from ...._internal._ids import next_id
+from ...._internal._messages import suggest
 from ...._internal._page import page_length, page_unit
 from ...._internal._registry import chainable
 from ...._internal._typing import ElementId, Self
@@ -168,8 +168,8 @@ def _check_paint(key: str, text: str) -> None:
     try:
         parse_paint(text)
     except ValueError:
-        close = difflib.get_close_matches(text.strip().lower(), NAMED_COLORS, n=1)
-        hint = f"; did you mean {close[0]!r}?" if close else "; use a name, #rrggbb, rgb(...), a 0-1 tuple or url(#id)"
+        hint = (suggest(text.strip().lower(), NAMED_COLORS, n=1)
+                or "; use a name, #rrggbb, rgb(...), a 0-1 tuple or url(#id)")
         raise ValueError(f"{key}={text!r} is not a color{hint}") from None
 
 

@@ -28,7 +28,6 @@ True
 from __future__ import annotations
 
 import builtins
-import difflib
 from collections.abc import Callable
 from os import PathLike
 from pathlib import Path
@@ -36,6 +35,7 @@ from typing import TYPE_CHECKING, Any, Final, overload
 
 from ..._internal._color._icc_constants import CUBE_SIZE
 from ..._internal._errors import UnknownNameError
+from ..._internal._messages import suggest
 from ..._internal._registry import Catalog
 from ...model.color import NAMED_COLORS, PROFILES, SPACES, Color, as_color, convert_array, parse_color
 from ...model.color.colormap import COLORMAP_REGISTRY, Colormap
@@ -253,9 +253,7 @@ def get(name: str) -> Color:
     found = _cache.get(key)
     if found is None:
         if key not in NAMED_COLORS:
-            close = difflib.get_close_matches(key, NAMED_COLORS, n=3)
-            hint = f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
-            raise UnknownNameError(f"unknown color {name!r}{hint}")
+            raise UnknownNameError(f"unknown color {name!r}{suggest(key, NAMED_COLORS)}")
         found = _cache[key] = parse_color(key)
     return found
 
