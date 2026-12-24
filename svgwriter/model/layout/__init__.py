@@ -3,7 +3,7 @@
 :class:`VStack`, :class:`HStack`, :class:`Grid`, :class:`Overlay`, :class:`Callout`, :class:`Cascade` and :class:`TextBlock` are
 :class:`Layout` groups: ``<g>`` elements that move their children (and stretch rects, images and nested
 layouts) from their measured boxes, with gaps, padding, alignment and an optional box behind them (fill,
-stroke, corner_radius, shadow). ``layout.pin(child, "top-right")`` floats a child on the box instead. Changing a
+stroke, corner_radius, shadow). ``layout.pin(child, "top_right")`` floats a child on the box instead. Changing a
 child, the gap or the size re-lays the group out the next time it is measured or written. The output is
 plain groups with transforms, so every exporter keeps the layout. A layout of your own subclasses
 :class:`Layout` and defines ``arrange()``.

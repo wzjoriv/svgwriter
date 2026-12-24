@@ -72,7 +72,8 @@ class Point(NamedTuple):
 
     A named tuple, so it unpacks and compares as ``(x, y)``. Arithmetic is
     element-wise like numpy: ``+`` and ``-`` take another point or pair,
-    ``*`` and ``/`` a number or pair; ``abs(p)`` is the length.
+    ``*`` and ``/`` a number or pair; ``abs(p)`` is the length and
+    :meth:`normalize` the direction.
 
     Parameters
     ----------
@@ -132,6 +133,41 @@ class Point(NamedTuple):
 
     def __abs__(self) -> float:
         return math.hypot(self.x, self.y)
+
+    def normalize(self) -> Point:
+        """The vector of length 1 pointing the same way.
+
+        Returns
+        -------
+        Point
+            ``self / abs(self)``.
+
+        Raises
+        ------
+        ValueError
+            If the point is the origin, which points nowhere.
+
+        See Also
+        --------
+        Element.normal_at : The unit normal of an outline.
+
+        Notes
+        -----
+        A direction times a distance is an offset, so ``a + (b - a).normalize() * d`` is the point *d* from
+        *a* toward *b*.
+
+        Examples
+        --------
+        >>> from svgwriter.model.transform import Point
+        >>> Point(3, 4).normalize()
+        Point(x=0.6, y=0.8)
+        >>> Point(0, 0) + (Point(10, 0) - Point(0, 0)).normalize() * 4
+        Point(x=4.0, y=0.0)
+        """
+        length = abs(self)
+        if length == 0:
+            raise ValueError("the origin has no direction to normalize")
+        return Point(self.x / length, self.y / length)
 
     def __array__(self, dtype: DTypeLike | None = None, copy: object = None) -> Any:
         import numpy as np

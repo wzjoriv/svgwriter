@@ -34,12 +34,12 @@
 .role-icon-cloud-dark { color:#9fb2cc;fill:#9fb2cc }
 .role-icon-rain { color:#7fd0ff;stroke:#7fd0ff;stroke-linecap:round }
 .role-icon-bolt { color:#ffd54a;fill:#ffd54a }
-.role-map-land { fill:#dfe8d4 }
-.role-map-sea { fill:#9cc8e8 }
-.role-map-road { stroke:#ffffff;stroke-width:3px;stroke-linecap:round }
-.role-map-town { fill:#14213d;stroke:#ffffff;stroke-width:2px }
-.role-map-label { fill:#14213d }
-.role-map-tag { fill:#ffffff;fill-opacity:0.9 }
+.role-radar-land { fill:#dfe8d4 }
+.role-radar-sea { fill:#9cc8e8 }
+.role-radar-road { stroke:#ffffff;stroke-width:3px;stroke-linecap:round }
+.role-radar-town { fill:#14213d;stroke:#ffffff;stroke-width:2px }
+.role-radar-label { fill:#14213d }
+.role-radar-tag { fill:#ffffff;fill-opacity:0.9 }
 .role-radar-light { fill:#5fd38a }
 .role-radar-moderate { fill:#f2d640 }
 .role-radar-heavy { fill:#ef6a3a }
@@ -279,8 +279,8 @@
     </filter>
   </defs>
   <rect x="0" y="0" width="1340" height="1469.7996" class="role-background"/>
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[40,56]},&quot;width&quot;:1340,&quot;gap&quot;:40,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d862ba27bb6e1d11">
-    <g transform="translate(56 40)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:1228,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a55c3c42407cb1b4">
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[40,56]},&quot;width&quot;:1340,&quot;gap&quot;:40,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="2b1ea9c4cbbb8d4a">
+    <g transform="translate(56 40)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:1228,&quot;align&quot;:&quot;end&quot;}" svgwriter:hash="7e30c8caf7fc6b79">
       <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:4}" svgwriter:hash="537a5fa7b1c7ec8d">
         <a xlink:href="https://example.org" target="_top" transform="translate(-2.7227 25.168)">
           <text style="font-size:34px;font-weight:bold" class="role-title">Breezely</text>
@@ -288,10 +288,10 @@
         <text style="font-size:16px" class="role-caption" transform="translate(0 54.4189)">A weather app concept, drawn with svgwriter</text>
       </g>
       <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
-      <text style="font-size:16px" class="role-caption" transform="translate(1076.0938 35.8423)">Today  ·  7 days  ·  Radar</text>
+      <text style="font-size:16px" class="role-caption" transform="translate(1076.0938 54.4189)">Today  ·  7 days  ·  Radar</text>
     </g>
-    <g transform="translate(32 138.4346)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:44}" svgwriter:hash="48554dcfb4db33b8">
-      <g svgwriter:color-scheme="dark" transform="translate(4 0.5)" class="role-scope theme-weather-app-dark" svgwriter:component="mockups.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[3,1,0]},&quot;size&quot;:{&quot;$tuple&quot;:[360,760]}}" svgwriter:hash="8678905ba4501a8c">
+    <g transform="translate(32 138.4346)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:44}" svgwriter:hash="1449e73b11805a79">
+      <g svgwriter:color-scheme="dark" transform="translate(4 0.5)" class="role-scope theme-weather-app-dark" svgwriter:component="mockups.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[3,1,0]},&quot;size&quot;:{&quot;$tuple&quot;:[360,760]}}" svgwriter:hash="027c7b53445315ba">
         <g>
           <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
           <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
@@ -305,7 +305,7 @@
           <g transform="translate(14 14)">
             <g svgwriter:color-scheme="light">
               <rect x="0" y="0" width="360" height="760" fill="url(#linearGradient1)"/>
-              <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]}],&quot;padding&quot;:{&quot;$tuple&quot;:[64,20,0,20]},&quot;width&quot;:360,&quot;gap&quot;:14,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f1f6f04e9b3b470a">
+              <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]}],&quot;padding&quot;:{&quot;$tuple&quot;:[64,20,0,20]},&quot;width&quot;:360,&quot;gap&quot;:14,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="82075938e24b52eb">
                 <g transform="translate(113.4629 64)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="295da006314a5e0e">
                   <text style="letter-spacing:2px;font-size:12px" class="role-screen-muted" transform="translate(15.7529 10.8633)">MY LOCATION</text>
                   <a xlink:href="https://example.org" target="_top" transform="translate(6.0868 35.8652)">
@@ -315,10 +315,10 @@
                   <text style="font-size:18px" class="role-screen-text" transform="translate(29.5132 158.7773)">Light rain</text>
                   <text style="font-size:15px" class="role-screen-muted" transform="translate(28.0154 180.1709)">H:63°  L:47°</text>
                 </g>
-                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(122 261.3496)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;weather.rain&quot;,&quot;size&quot;:116,&quot;filled&quot;:true,&quot;parts&quot;:{&quot;cloud&quot;:{&quot;style&quot;:&quot;fill:currentColor&quot;,&quot;class&quot;:&quot;role-icon-cloud&quot;,&quot;fill&quot;:null},&quot;drops&quot;:{&quot;class&quot;:&quot;role-icon-rain&quot;}}}" svgwriter:hash="9477c4c031020fbf">
+                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(122 261.3496)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;weather.rain&quot;,&quot;size&quot;:116,&quot;filled&quot;:true,&quot;parts&quot;:{&quot;cloud&quot;:{&quot;style&quot;:&quot;fill:currentColor&quot;,&quot;class&quot;:&quot;role-icon-cloud&quot;,&quot;fill&quot;:null},&quot;drops&quot;:{&quot;class&quot;:&quot;role-icon-rain&quot;}}}" svgwriter:hash="10cf0582c392b893">
                   <path d="M7 15 A3 3 0 1 1 7.79 9.11 A4.75 4.75 0 1 1 17.22 8.01 A3.5 3.5 0 1 1 17.5 15 L7 15 Z" transform="scale(4.8333)" style="fill:currentColor" class="role-icon-cloud"/>
                   <rect x="0" y="0" width="116" height="116" fill="none" stroke="none"/>
-                  <line x1="34.8" y1="81.2" x2="28.8" y2="95.12" style="stroke-width:4;opacity:0" class="role-icon-rain">
+                  <line x1="40.7208" y1="83.1938" x2="34.6308" y2="98.4188" style="stroke-width:4;opacity:0" class="role-icon-rain">
                     <animate attributeName="opacity" values="0;0.5;0.7071;0.866;0.9659;1;0.9659;0.866;0.7071;0.5;0;0.5;0.7071;0.866;0.9659;1;0.9659;0.866;0.7071;0.5;0" keyTimes="0;0.0833333;0.125;0.166667;0.208333;0.25;0.291667;0.333333;0.375;0.416667;0.5;0.583333;0.625;0.666667;0.708333;0.75;0.791667;0.833333;0.875;0.916667;1" begin="0s" dur="2s" fill="freeze" repeatCount="indefinite"/>
                     <animateTransform attributeName="transform" values="0 0;-6.23333 31.1667;0 0;-6.23333 31.1667;0 0" keyTimes="0;0.458333;0.5;0.958333;1" additive="sum" begin="0s" dur="2s" fill="freeze" type="translate" repeatCount="indefinite"/>
                     <set data-scrub-stop="0" attributeName="opacity" begin="radar_knob_stop0.click+0.001s; radar_knob_next8.click+0.001s" end="radar_knob_stops.mousedown" to="0"/>
@@ -340,7 +340,7 @@
                     <set data-scrub-stop="8" attributeName="opacity" begin="radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" end="radar_knob_stops.mousedown" to="0.00300001"/>
                     <animateTransform data-scrub-stop="8" attributeName="transform" values="-0.0748 0.374" additive="replace" begin="radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" end="radar_knob_stops.mousedown" type="translate"/>
                   </line>
-                  <line x1="55.68" y1="81.2" x2="49.68" y2="95.12" style="stroke-width:4;opacity:0.8763" class="role-icon-rain" transform="translate(-2.312 11.56)">
+                  <line x1="58.6042" y1="83.1938" x2="52.5142" y2="98.4188" style="stroke-width:4;opacity:0.8763" class="role-icon-rain" transform="translate(-2.312 11.56)">
                     <animate attributeName="opacity" values="0.8763;0.9711;0.9998;0.9603;0.8554;0.6921;0.4818;0.2385;0.0209;0.518;0.7218;0.8763;0.9711;0.9998;0.9603;0.8554;0.6921;0.4818;0.2385;0.0209;0.518;0.7218;0.8763" keyTimes="0;0.0416667;0.0833333;0.125;0.166667;0.208333;0.25;0.291667;0.333333;0.416667;0.458333;0.5;0.541667;0.583333;0.625;0.666667;0.708333;0.75;0.791667;0.833333;0.916667;0.958333;1" begin="0s" dur="2s" fill="freeze" repeatCount="indefinite"/>
                     <animateTransform attributeName="transform" values="0 0;-3.96667 19.8333;2.26667 -11.3333;-3.96667 19.8333;2.26667 -11.3333;0 0" keyTimes="0;0.291667;0.333333;0.791667;0.833333;1" additive="sum" begin="0s" dur="2s" fill="freeze" type="translate" repeatCount="indefinite"/>
                     <set data-scrub-stop="0" attributeName="opacity" begin="radar_knob_stop0.click+0.001s; radar_knob_next8.click+0.001s" end="radar_knob_stops.mousedown" to="0.8763"/>
@@ -362,7 +362,7 @@
                     <set data-scrub-stop="8" attributeName="opacity" begin="radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" end="radar_knob_stops.mousedown" to="0.874446"/>
                     <animateTransform data-scrub-stop="8" attributeName="transform" values="-2.3052 11.526" additive="replace" begin="radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" end="radar_knob_stops.mousedown" type="translate"/>
                   </line>
-                  <line x1="76.56" y1="81.2" x2="70.56" y2="95.12" style="stroke-width:4;opacity:0.8443" class="role-icon-rain" transform="translate(-4.624 23.12)">
+                  <line x1="76.4875" y1="83.1938" x2="70.3975" y2="98.4188" style="stroke-width:4;opacity:0.8443" class="role-icon-rain" transform="translate(-4.624 23.12)">
                     <animate attributeName="opacity" values="0.8443;0.6769;0.4633;0.2181;0.0419;0.299;0.5358;0.7361;0.8862;0.9759;0.9991;0.9542;0.8443;0.6769;0.4633;0.2181;0.0419;0.299;0.5358;0.7361;0.8862;0.9759;0.9991;0.9542;0.8443" keyTimes="0;0.0416667;0.0833333;0.125;0.166667;0.208333;0.25;0.291667;0.333333;0.375;0.416667;0.458333;0.5;0.541667;0.583333;0.625;0.666667;0.708333;0.75;0.791667;0.833333;0.875;0.916667;0.958333;1" begin="0s" dur="2s" fill="freeze" repeatCount="indefinite"/>
                     <animateTransform attributeName="transform" values="0 0;-1.7 8.5;4.53333 -22.6667;-1.7 8.5;4.53333 -22.6667;0 0" keyTimes="0;0.125;0.166667;0.625;0.666667;1" additive="sum" begin="0s" dur="2s" fill="freeze" type="translate" repeatCount="indefinite"/>
                     <set data-scrub-stop="0" attributeName="opacity" begin="radar_knob_stop0.click+0.001s; radar_knob_next8.click+0.001s" end="radar_knob_stops.mousedown" to="0.8443"/>
@@ -384,7 +384,7 @@
                     <set data-scrub-stop="8" attributeName="opacity" begin="radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" end="radar_knob_stops.mousedown" to="0.845619"/>
                     <animateTransform data-scrub-stop="8" attributeName="transform" values="-4.6172 23.086" additive="replace" begin="radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" end="radar_knob_stops.mousedown" type="translate"/>
                   </line>
-                  <line x1="45.24" y1="81.2" x2="39.24" y2="95.12" style="stroke-width:4;opacity:0.0628" class="role-icon-rain" transform="translate(-0.136 0.68)">
+                  <line x1="49.6625" y1="83.1938" x2="43.5725" y2="98.4188" style="stroke-width:4;opacity:0.0628" class="role-icon-rain" transform="translate(-0.136 0.68)">
                     <animate attributeName="opacity" values="0.0628;0.319;0.5534;0.7501;0.8957;0.9803;0.998;0.9478;0.8329;0.6613;0.4446;0.1977;0.0628;0.319;0.5534;0.7501;0.8957;0.9803;0.998;0.9478;0.8329;0.6613;0.4446;0.1977;0.0628" keyTimes="0;0.0416667;0.0833333;0.125;0.166667;0.208333;0.25;0.291667;0.333333;0.375;0.416667;0.458333;0.5;0.541667;0.583333;0.625;0.666667;0.708333;0.75;0.791667;0.833333;0.875;0.916667;0.958333;1" begin="0s" dur="2s" fill="freeze" repeatCount="indefinite"/>
                     <animateTransform attributeName="transform" values="0 0;-6.23333 31.1667;0 0;-6.23333 31.1667;0 0" keyTimes="0;0.458333;0.5;0.958333;1" additive="sum" begin="0s" dur="2s" fill="freeze" type="translate" repeatCount="indefinite"/>
                     <set data-scrub-stop="0" attributeName="opacity" begin="radar_knob_stop0.click+0.001s; radar_knob_next8.click+0.001s" end="radar_knob_stops.mousedown" to="0.0628"/>
@@ -406,7 +406,7 @@
                     <set data-scrub-stop="8" attributeName="opacity" begin="radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" end="radar_knob_stops.mousedown" to="0.0644188"/>
                     <animateTransform data-scrub-stop="8" attributeName="transform" values="-0.2108 1.054" additive="replace" begin="radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" end="radar_knob_stops.mousedown" type="translate"/>
                   </line>
-                  <line x1="66.12" y1="81.2" x2="60.12" y2="95.12" style="stroke-width:4;opacity:0.9048" class="role-icon-rain" transform="translate(-2.448 12.24)">
+                  <line x1="67.5458" y1="83.1938" x2="61.4558" y2="98.4188" style="stroke-width:4;opacity:0.9048" class="role-icon-rain" transform="translate(-2.448 12.24)">
                     <animate attributeName="opacity" values="0.9048;0.9842;0.9965;0.9409;0.8211;0.6455;0.4258;0.1771;0.0837;0.3387;0.5707;0.7638;0.9048;0.9842;0.9965;0.9409;0.8211;0.6455;0.4258;0.1771;0.0837;0.3387;0.5707;0.7638;0.9048" keyTimes="0;0.0416667;0.0833333;0.125;0.166667;0.208333;0.25;0.291667;0.333333;0.375;0.416667;0.458333;0.5;0.541667;0.583333;0.625;0.666667;0.708333;0.75;0.791667;0.833333;0.875;0.916667;0.958333;1" begin="0s" dur="2s" fill="freeze" repeatCount="indefinite"/>
                     <animateTransform attributeName="transform" values="0 0;-3.96667 19.8333;2.26667 -11.3333;-3.96667 19.8333;2.26667 -11.3333;0 0" keyTimes="0;0.291667;0.333333;0.791667;0.833333;1" additive="sum" begin="0s" dur="2s" fill="freeze" type="translate" repeatCount="indefinite"/>
                     <set data-scrub-stop="0" attributeName="opacity" begin="radar_knob_stop0.click+0.001s; radar_knob_next8.click+0.001s" end="radar_knob_stops.mousedown" to="0.9048"/>
@@ -429,8 +429,8 @@
                     <animateTransform data-scrub-stop="8" attributeName="transform" values="-2.4412 12.206" additive="replace" begin="radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" end="radar_knob_stops.mousedown" type="translate"/>
                   </line>
                 </g>
-                <text style="font-size:14px" class="role-screen-muted" transform="translate(55.4937 408.2634)">Rain easing by 5 PM, clear skies tonight</text>
-                <g transform="translate(20 425.7302)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]}],&quot;padding&quot;:{&quot;$tuple&quot;:[14,16]},&quot;width&quot;:320,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:22,&quot;justify&quot;:&quot;space_between&quot;}" svgwriter:hash="f7a188727bc5415c">
+                <text style="font-size:14px" class="role-screen-muted" transform="translate(55.4937 411.5622)">Rain easing by 5 PM, clear skies tonight</text>
+                <g transform="translate(20 429.029)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]}],&quot;padding&quot;:{&quot;$tuple&quot;:[14,16]},&quot;width&quot;:320,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:22,&quot;justify&quot;:&quot;space_between&quot;}" svgwriter:hash="f7a188727bc5415c">
                   <rect x="0" y="0" width="320" height="111.5156" rx="22" class="role-card" filter="url(#filter2)"/>
                   <g transform="translate(16 14)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="cfd0b907346abed4">
                     <text style="font-size:13px" class="role-screen-muted" transform="translate(3.9968 11.7686)">Now</text>
@@ -487,7 +487,7 @@
                     <text style="font-size:17px;font-weight:bold" class="role-screen-text" transform="translate(4.1462 79.9131)">60°</text>
                   </g>
                 </g>
-                <g transform="translate(19 551.7459)" svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;columns&quot;:2,&quot;gap&quot;:12}" svgwriter:hash="3e89a39333c0b27e">
+                <g transform="translate(19 555.0446)" svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;columns&quot;:2,&quot;gap&quot;:12}" svgwriter:hash="3e89a39333c0b27e">
                   <g transform="translate(0.5 0.5)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,14]},&quot;width&quot;:154.0,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:18,&quot;gap&quot;:4}" svgwriter:hash="c3dc045a76a174ca">
                     <rect x="0" y="0" width="154" height="84.5078" rx="18" class="role-card" filter="url(#filter2)"/>
                     <text style="letter-spacing:1.2px;font-size:11px" class="role-screen-muted" transform="translate(14 21.958)">WIND</text>
@@ -777,7 +777,7 @@
           <rect x="129.2" y="760" width="129.6" height="5" rx="2.5" class="role-mockup-status theme-weather-app-dark"/>
         </g>
       </g>
-      <g svgwriter:color-scheme="dark" transform="translate(884 0.5)" class="role-scope theme-weather-app-dark" svgwriter:component="mockups.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[3,1,0]},&quot;size&quot;:{&quot;$tuple&quot;:[360,760]}}" svgwriter:hash="ce864fd942856641">
+      <g svgwriter:color-scheme="dark" transform="translate(884 0.5)" class="role-scope theme-weather-app-dark" svgwriter:component="mockups.phone" svgwriter:params="{&quot;content&quot;:{&quot;$child&quot;:[3,1,0]},&quot;size&quot;:{&quot;$tuple&quot;:[360,760]}}" svgwriter:hash="298b547f81c96a20">
         <g>
           <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
           <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="role-mockup-bezel theme-weather-app-dark"/>
@@ -792,15 +792,15 @@
             <g svgwriter:color-scheme="light">
               <rect x="0" y="0" width="360" height="760" fill="url(#linearGradient1)"/>
               <g>
-                <rect x="0" y="0" width="360" height="760" class="role-map-sea"/>
-                <rect x="0" y="0" width="360" height="760" class="role-map-land"/>
-                <line x1="172.08" y1="370.88" x2="100.8" y2="302.48" class="role-map-road"/>
-                <line x1="172.08" y1="370.88" x2="199.008" y2="494" class="role-map-road"/>
-                <line x1="172.08" y1="370.88" x2="259.2" y2="324.368" class="role-map-road"/>
-                <line x1="100.8" y1="302.48" x2="172.08" y2="152" class="role-map-road"/>
-                <line x1="100.8" y1="302.48" x2="294.048" y2="206.72" class="role-map-road"/>
-                <line x1="172.08" y1="370.88" x2="53.28" y2="480.32" class="role-map-road"/>
-                <line x1="259.2" y1="324.368" x2="294.048" y2="206.72" class="role-map-road"/>
+                <rect x="0" y="0" width="360" height="760" class="role-radar-sea"/>
+                <rect x="0" y="0" width="360" height="760" class="role-radar-land"/>
+                <line x1="172.08" y1="370.88" x2="100.8" y2="302.48" class="role-radar-road"/>
+                <line x1="172.08" y1="370.88" x2="199.008" y2="494" class="role-radar-road"/>
+                <line x1="172.08" y1="370.88" x2="259.2" y2="324.368" class="role-radar-road"/>
+                <line x1="100.8" y1="302.48" x2="172.08" y2="152" class="role-radar-road"/>
+                <line x1="100.8" y1="302.48" x2="294.048" y2="206.72" class="role-radar-road"/>
+                <line x1="172.08" y1="370.88" x2="53.28" y2="480.32" class="role-radar-road"/>
+                <line x1="259.2" y1="324.368" x2="294.048" y2="206.72" class="role-radar-road"/>
                 <g opacity="0.78" filter="url(#filter1)">
                   <g>
                     <animateTransform attributeName="transform" values="0 0;4.65874 3;9 5.19615;12.7279 6;15.5885 5.19615;17.3867 3;18 0;17.3867 -3;15.5885 -5.19615;12.7279 -6;9 -5.19615;4.65874 -3;-4.65874 3;-9 5.19615;-12.7279 6;-15.5885 5.19615;-17.3867 3;-18 0;-17.3867 -3;-15.5885 -5.19615;-12.7279 -6;-9 -5.19615;-4.65874 -3;0 0" keyTimes="0;0.0416667;0.0833333;0.125;0.166667;0.208333;0.25;0.291667;0.333333;0.375;0.416667;0.458333;0.541667;0.583333;0.625;0.666667;0.708333;0.75;0.791667;0.833333;0.875;0.916667;0.958333;1" additive="sum" begin="0s" dur="2s" fill="freeze" type="translate" repeatCount="indefinite"/>
@@ -861,40 +861,40 @@
                     <animateTransform data-scrub-stop="8" attributeName="transform" values="-24.6683 5.9797" additive="replace" begin="radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" end="radar_knob_stops.mousedown" type="translate"/>
                   </g>
                 </g>
-                <circle cx="172.08" cy="370.88" r="4.5" class="role-map-town"/>
-                <g transform="translate(139.707 344.5909)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="9026b61fdd459ff4">
-                  <rect x="0" y="0" width="64.7461" height="18.2891" rx="7" class="role-map-tag"/>
-                  <text style="font-size:11px;font-weight:bold" class="role-map-label" transform="translate(7 12.958)">Lawrence</text>
+                <circle cx="172.08" cy="370.88" r="4.5" class="role-radar-town"/>
+                <g transform="translate(139.707 343.5909)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;radar.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="0f4c6b23e734f34e">
+                  <rect x="0" y="0" width="64.7461" height="18.2891" rx="7" class="role-radar-tag"/>
+                  <text style="font-size:11px;font-weight:bold" class="role-radar-label" transform="translate(7 12.958)">Lawrence</text>
                 </g>
-                <circle cx="100.8" cy="302.48" r="4.5" class="role-map-town"/>
-                <g transform="translate(71.1904 276.1909)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="a061e9b9d504d874">
-                  <rect x="0" y="0" width="59.2192" height="18.2891" rx="7" class="role-map-tag"/>
-                  <text style="font-size:11px;font-weight:bold" class="role-map-label" transform="translate(7 12.958)">Methuen</text>
+                <circle cx="100.8" cy="302.48" r="4.5" class="role-radar-town"/>
+                <g transform="translate(71.1904 275.1909)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;radar.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="de0e0ec1e2b3e93a">
+                  <rect x="0" y="0" width="59.2192" height="18.2891" rx="7" class="role-radar-tag"/>
+                  <text style="font-size:11px;font-weight:bold" class="role-radar-label" transform="translate(7 12.958)">Methuen</text>
                 </g>
-                <circle cx="199.008" cy="494" r="4.5" class="role-map-town"/>
-                <g transform="translate(169.6992 467.7109)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="c3e0655ce4c29aa7">
-                  <rect x="0" y="0" width="58.6177" height="18.2891" rx="7" class="role-map-tag"/>
-                  <text style="font-size:11px;font-weight:bold" class="role-map-label" transform="translate(7 12.958)">Andover</text>
+                <circle cx="199.008" cy="494" r="4.5" class="role-radar-town"/>
+                <g transform="translate(169.6992 466.7109)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;radar.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="88c756276b6d37ac">
+                  <rect x="0" y="0" width="58.6177" height="18.2891" rx="7" class="role-radar-tag"/>
+                  <text style="font-size:11px;font-weight:bold" class="role-radar-label" transform="translate(7 12.958)">Andover</text>
                 </g>
-                <circle cx="259.2" cy="324.368" r="4.5" class="role-map-town"/>
-                <g transform="translate(213.9041 298.0789)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="e0cf2fd80e7b06b6">
-                  <rect x="0" y="0" width="90.5918" height="18.2891" rx="7" class="role-map-tag"/>
-                  <text style="font-size:11px;font-weight:bold" class="role-map-label" transform="translate(7 12.958)">North Andover</text>
+                <circle cx="259.2" cy="324.368" r="4.5" class="role-radar-town"/>
+                <g transform="translate(213.9041 297.0789)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;radar.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="5b7945fbd795d006">
+                  <rect x="0" y="0" width="90.5918" height="18.2891" rx="7" class="role-radar-tag"/>
+                  <text style="font-size:11px;font-weight:bold" class="role-radar-label" transform="translate(7 12.958)">North Andover</text>
                 </g>
-                <circle cx="294.048" cy="206.72" r="4.5" class="role-map-town"/>
-                <g transform="translate(263.8153 180.4309)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="7b8512084dd3ae8d">
-                  <rect x="0" y="0" width="60.4653" height="18.2891" rx="7" class="role-map-tag"/>
-                  <text style="font-size:11px;font-weight:bold" class="role-map-label" transform="translate(7 12.958)">Haverhill</text>
+                <circle cx="294.048" cy="206.72" r="4.5" class="role-radar-town"/>
+                <g transform="translate(263.8153 179.4309)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;radar.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="0d55204ccf126860">
+                  <rect x="0" y="0" width="60.4653" height="18.2891" rx="7" class="role-radar-tag"/>
+                  <text style="font-size:11px;font-weight:bold" class="role-radar-label" transform="translate(7 12.958)">Haverhill</text>
                 </g>
-                <circle cx="53.28" cy="480.32" r="4.5" class="role-map-town"/>
-                <g transform="translate(29.1677 454.0309)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="bab6956cda248baa">
-                  <rect x="0" y="0" width="48.2246" height="18.2891" rx="7" class="role-map-tag"/>
-                  <text style="font-size:11px;font-weight:bold" class="role-map-label" transform="translate(7 12.958)">Lowell</text>
+                <circle cx="53.28" cy="480.32" r="4.5" class="role-radar-town"/>
+                <g transform="translate(29.1677 453.0309)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;radar.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="65687ca7cf69ff37">
+                  <rect x="0" y="0" width="48.2246" height="18.2891" rx="7" class="role-radar-tag"/>
+                  <text style="font-size:11px;font-weight:bold" class="role-radar-label" transform="translate(7 12.958)">Lowell</text>
                 </g>
-                <circle cx="172.08" cy="152" r="4.5" class="role-map-town"/>
-                <g transform="translate(139.4035 125.7109)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;map.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="8718fe999a16a599">
-                  <rect x="0" y="0" width="65.353" height="18.2891" rx="7" class="role-map-tag"/>
-                  <text style="font-size:11px;font-weight:bold" class="role-map-label" transform="translate(7 12.958)">Salem NH</text>
+                <circle cx="172.08" cy="152" r="4.5" class="role-radar-town"/>
+                <g transform="translate(139.4035 124.7109)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,7]},&quot;fill&quot;:&quot;radar.tag&quot;,&quot;corner_radius&quot;:7}" svgwriter:hash="0ae2204147ab95bb">
+                  <rect x="0" y="0" width="65.353" height="18.2891" rx="7" class="role-radar-tag"/>
+                  <text style="font-size:11px;font-weight:bold" class="role-radar-label" transform="translate(7 12.958)">Salem NH</text>
                 </g>
                 <rect x="0" y="0" width="360" height="48" class="role-glass"/>
                 <g transform="translate(20 60)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:{&quot;$tuple&quot;:[14,18]},&quot;width&quot;:320,&quot;fill&quot;:&quot;glass&quot;,&quot;corner_radius&quot;:20,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="894d7c0bf7ee4779">
@@ -903,13 +903,13 @@
                   <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
                   <text style="font-size:13px" class="role-screen-muted" transform="translate(241.3037 26.8857)">Rain radar</text>
                 </g>
-                <g transform="translate(20 590)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:18,&quot;width&quot;:320,&quot;fill&quot;:&quot;glass&quot;,&quot;corner_radius&quot;:22,&quot;gap&quot;:16,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="247eaa6a1ec575d7">
+                <g transform="translate(20 589.1875)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:18,&quot;width&quot;:320,&quot;fill&quot;:&quot;glass&quot;,&quot;corner_radius&quot;:22,&quot;gap&quot;:16,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="0592f2031bcbdf45">
                   <rect x="0" y="0" width="320" height="102.8125" rx="22" class="role-glass"/>
-                  <g transform="translate(11.75 18)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:18,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="fcc83a5b131d31ff">
-                    <g transform="translate(0 0.7031)">
-                      <circle cx="18" cy="18" r="18" class="role-screen-accent"/>
-                      <g style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" class="role-screen-on_accent" transform="translate(8.5 8)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;media.play&quot;,&quot;size&quot;:20,&quot;filled&quot;:true}" svgwriter:hash="627f92c50e3c2c14">
-                        <use width="20" height="20" xlink:href="#icon-media-play-filled"/>
+                  <g transform="translate(11.75 18)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:18,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="81a875a90cee2ecf">
+                    <g transform="translate(18 18.7031)">
+                      <circle cx="0" cy="0" r="18" class="role-screen-accent"/>
+                      <g style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" class="role-screen-on_accent" transform="translate(-9.8513 -9.9)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;media.play&quot;,&quot;size&quot;:19.8,&quot;filled&quot;:true}" svgwriter:hash="c9421e2df0e010a4">
+                        <use width="19.8" height="19.8" xlink:href="#icon-media-play-filled"/>
                       </g>
                     </g>
                     <g transform="translate(54)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:8}" svgwriter:hash="f1d293112b590586">
@@ -4462,40 +4462,40 @@
     </g>
   </g>
   <g id="radar_knob_stops" data-scrub-stop="all">
-    <rect id="radar_knob_stop0" x="1023.75" y="760.9346" width="14.625" height="16" fill="#000" fill-opacity="0"/>
-    <rect id="radar_knob_stop1" x="1038.375" y="760.9346" width="29.25" height="16" fill="#000" fill-opacity="0"/>
-    <rect id="radar_knob_stop2" x="1067.625" y="760.9346" width="29.25" height="16" fill="#000" fill-opacity="0"/>
-    <rect id="radar_knob_stop3" x="1096.875" y="760.9346" width="29.25" height="16" fill="#000" fill-opacity="0"/>
-    <rect id="radar_knob_stop4" x="1126.125" y="760.9346" width="29.25" height="16" fill="#000" fill-opacity="0"/>
-    <rect id="radar_knob_stop5" x="1155.375" y="760.9346" width="29.25" height="16" fill="#000" fill-opacity="0"/>
-    <rect id="radar_knob_stop6" x="1184.625" y="760.9346" width="29.25" height="16" fill="#000" fill-opacity="0"/>
-    <rect id="radar_knob_stop7" x="1213.875" y="760.9346" width="29.25" height="16" fill="#000" fill-opacity="0"/>
-    <rect id="radar_knob_stop8" x="1243.125" y="760.9346" width="14.625" height="16" fill="#000" fill-opacity="0"/>
-    <rect id="radar_knob_next0" x="1015.75" y="760.9346" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
+    <rect id="radar_knob_stop0" x="1023.75" y="760.1221" width="14.625" height="16" fill="#000" fill-opacity="0"/>
+    <rect id="radar_knob_stop1" x="1038.375" y="760.1221" width="29.25" height="16" fill="#000" fill-opacity="0"/>
+    <rect id="radar_knob_stop2" x="1067.625" y="760.1221" width="29.25" height="16" fill="#000" fill-opacity="0"/>
+    <rect id="radar_knob_stop3" x="1096.875" y="760.1221" width="29.25" height="16" fill="#000" fill-opacity="0"/>
+    <rect id="radar_knob_stop4" x="1126.125" y="760.1221" width="29.25" height="16" fill="#000" fill-opacity="0"/>
+    <rect id="radar_knob_stop5" x="1155.375" y="760.1221" width="29.25" height="16" fill="#000" fill-opacity="0"/>
+    <rect id="radar_knob_stop6" x="1184.625" y="760.1221" width="29.25" height="16" fill="#000" fill-opacity="0"/>
+    <rect id="radar_knob_stop7" x="1213.875" y="760.1221" width="29.25" height="16" fill="#000" fill-opacity="0"/>
+    <rect id="radar_knob_stop8" x="1243.125" y="760.1221" width="14.625" height="16" fill="#000" fill-opacity="0"/>
+    <rect id="radar_knob_next0" x="1015.75" y="760.1221" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
       <set data-scrub-stop="0" attributeName="visibility" begin="radar_knob_stop0.click+0.001s; radar_knob_next8.click+0.001s" end="radar_knob_stop1.click+0.001s; radar_knob_next0.click+0.001s; radar_knob_stop2.click+0.001s; radar_knob_next1.click+0.001s; radar_knob_stop3.click+0.001s; radar_knob_next2.click+0.001s; radar_knob_stop4.click+0.001s; radar_knob_next3.click+0.001s; radar_knob_stop5.click+0.001s; radar_knob_next4.click+0.001s; radar_knob_stop6.click+0.001s; radar_knob_next5.click+0.001s; radar_knob_stop7.click+0.001s; radar_knob_next6.click+0.001s; radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" to="visible"/>
     </rect>
-    <rect id="radar_knob_next1" x="1045" y="760.9346" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
+    <rect id="radar_knob_next1" x="1045" y="760.1221" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
       <set data-scrub-stop="1" attributeName="visibility" begin="radar_knob_stop1.click+0.001s; radar_knob_next0.click+0.001s" end="radar_knob_stop0.click+0.001s; radar_knob_next8.click+0.001s; radar_knob_stop2.click+0.001s; radar_knob_next1.click+0.001s; radar_knob_stop3.click+0.001s; radar_knob_next2.click+0.001s; radar_knob_stop4.click+0.001s; radar_knob_next3.click+0.001s; radar_knob_stop5.click+0.001s; radar_knob_next4.click+0.001s; radar_knob_stop6.click+0.001s; radar_knob_next5.click+0.001s; radar_knob_stop7.click+0.001s; radar_knob_next6.click+0.001s; radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" to="visible"/>
     </rect>
-    <rect id="radar_knob_next2" x="1074.25" y="760.9346" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
+    <rect id="radar_knob_next2" x="1074.25" y="760.1221" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
       <set data-scrub-stop="2" attributeName="visibility" begin="radar_knob_stop2.click+0.001s; radar_knob_next1.click+0.001s" end="radar_knob_stop0.click+0.001s; radar_knob_next8.click+0.001s; radar_knob_stop1.click+0.001s; radar_knob_next0.click+0.001s; radar_knob_stop3.click+0.001s; radar_knob_next2.click+0.001s; radar_knob_stop4.click+0.001s; radar_knob_next3.click+0.001s; radar_knob_stop5.click+0.001s; radar_knob_next4.click+0.001s; radar_knob_stop6.click+0.001s; radar_knob_next5.click+0.001s; radar_knob_stop7.click+0.001s; radar_knob_next6.click+0.001s; radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" to="visible"/>
     </rect>
-    <rect id="radar_knob_next3" x="1103.5" y="760.9346" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
+    <rect id="radar_knob_next3" x="1103.5" y="760.1221" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
       <set data-scrub-stop="3" attributeName="visibility" begin="radar_knob_stop3.click+0.001s; radar_knob_next2.click+0.001s" end="radar_knob_stop0.click+0.001s; radar_knob_next8.click+0.001s; radar_knob_stop1.click+0.001s; radar_knob_next0.click+0.001s; radar_knob_stop2.click+0.001s; radar_knob_next1.click+0.001s; radar_knob_stop4.click+0.001s; radar_knob_next3.click+0.001s; radar_knob_stop5.click+0.001s; radar_knob_next4.click+0.001s; radar_knob_stop6.click+0.001s; radar_knob_next5.click+0.001s; radar_knob_stop7.click+0.001s; radar_knob_next6.click+0.001s; radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" to="visible"/>
     </rect>
-    <rect id="radar_knob_next4" x="1132.75" y="760.9346" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
+    <rect id="radar_knob_next4" x="1132.75" y="760.1221" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
       <set data-scrub-stop="4" attributeName="visibility" begin="radar_knob_stop4.click+0.001s; radar_knob_next3.click+0.001s" end="radar_knob_stop0.click+0.001s; radar_knob_next8.click+0.001s; radar_knob_stop1.click+0.001s; radar_knob_next0.click+0.001s; radar_knob_stop2.click+0.001s; radar_knob_next1.click+0.001s; radar_knob_stop3.click+0.001s; radar_knob_next2.click+0.001s; radar_knob_stop5.click+0.001s; radar_knob_next4.click+0.001s; radar_knob_stop6.click+0.001s; radar_knob_next5.click+0.001s; radar_knob_stop7.click+0.001s; radar_knob_next6.click+0.001s; radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" to="visible"/>
     </rect>
-    <rect id="radar_knob_next5" x="1162" y="760.9346" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
+    <rect id="radar_knob_next5" x="1162" y="760.1221" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
       <set data-scrub-stop="5" attributeName="visibility" begin="radar_knob_stop5.click+0.001s; radar_knob_next4.click+0.001s" end="radar_knob_stop0.click+0.001s; radar_knob_next8.click+0.001s; radar_knob_stop1.click+0.001s; radar_knob_next0.click+0.001s; radar_knob_stop2.click+0.001s; radar_knob_next1.click+0.001s; radar_knob_stop3.click+0.001s; radar_knob_next2.click+0.001s; radar_knob_stop4.click+0.001s; radar_knob_next3.click+0.001s; radar_knob_stop6.click+0.001s; radar_knob_next5.click+0.001s; radar_knob_stop7.click+0.001s; radar_knob_next6.click+0.001s; radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" to="visible"/>
     </rect>
-    <rect id="radar_knob_next6" x="1191.25" y="760.9346" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
+    <rect id="radar_knob_next6" x="1191.25" y="760.1221" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
       <set data-scrub-stop="6" attributeName="visibility" begin="radar_knob_stop6.click+0.001s; radar_knob_next5.click+0.001s" end="radar_knob_stop0.click+0.001s; radar_knob_next8.click+0.001s; radar_knob_stop1.click+0.001s; radar_knob_next0.click+0.001s; radar_knob_stop2.click+0.001s; radar_knob_next1.click+0.001s; radar_knob_stop3.click+0.001s; radar_knob_next2.click+0.001s; radar_knob_stop4.click+0.001s; radar_knob_next3.click+0.001s; radar_knob_stop5.click+0.001s; radar_knob_next4.click+0.001s; radar_knob_stop7.click+0.001s; radar_knob_next6.click+0.001s; radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" to="visible"/>
     </rect>
-    <rect id="radar_knob_next7" x="1220.5" y="760.9346" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
+    <rect id="radar_knob_next7" x="1220.5" y="760.1221" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
       <set data-scrub-stop="7" attributeName="visibility" begin="radar_knob_stop7.click+0.001s; radar_knob_next6.click+0.001s" end="radar_knob_stop0.click+0.001s; radar_knob_next8.click+0.001s; radar_knob_stop1.click+0.001s; radar_knob_next0.click+0.001s; radar_knob_stop2.click+0.001s; radar_knob_next1.click+0.001s; radar_knob_stop3.click+0.001s; radar_knob_next2.click+0.001s; radar_knob_stop4.click+0.001s; radar_knob_next3.click+0.001s; radar_knob_stop5.click+0.001s; radar_knob_next4.click+0.001s; radar_knob_stop6.click+0.001s; radar_knob_next5.click+0.001s; radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" to="visible"/>
     </rect>
-    <rect id="radar_knob_next8" x="1249.75" y="760.9346" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
+    <rect id="radar_knob_next8" x="1249.75" y="760.1221" width="16" height="16" fill="#000" fill-opacity="0" visibility="hidden">
       <set data-scrub-stop="8" attributeName="visibility" begin="radar_knob_stop8.click+0.001s; radar_knob_next7.click+0.001s" end="radar_knob_stop0.click+0.001s; radar_knob_next8.click+0.001s; radar_knob_stop1.click+0.001s; radar_knob_next0.click+0.001s; radar_knob_stop2.click+0.001s; radar_knob_next1.click+0.001s; radar_knob_stop3.click+0.001s; radar_knob_next2.click+0.001s; radar_knob_stop4.click+0.001s; radar_knob_next3.click+0.001s; radar_knob_stop5.click+0.001s; radar_knob_next4.click+0.001s; radar_knob_stop6.click+0.001s; radar_knob_next5.click+0.001s; radar_knob_stop7.click+0.001s; radar_knob_next6.click+0.001s" to="visible"/>
     </rect>
   </g>

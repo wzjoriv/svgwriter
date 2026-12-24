@@ -59,6 +59,7 @@ if TYPE_CHECKING:
     import lcms2
     import numpy as np
     import numpy.typing as npt
+    import pyproj
 
     from .document import Document
     from .model.elements import PathOperand
@@ -88,6 +89,7 @@ __all__ = [
     "ColorSpaceDefinition",
     "ColorSpaceName",
     "Copyable",
+    "CRSLike",
     "DataFrameLike",
     "TableRows",
     "TimelineEvents",
@@ -128,8 +130,10 @@ __all__ = [
     "LengthAdjust",
     "LigatureKeyword",
     "LengthLike",
+    "LegendEntries",
     "MarkerLike",
     "MarkerOrient",
+    "MeshShading",
     "NumbersLike",
     "Operator",
     "OpticalSizing",
@@ -166,6 +170,7 @@ __all__ = [
     "VideoBackendLike",
     "VideoBackendName",
     "ViewBoxLike",
+    "View3DExport",
     "Visibility3D",
     "TextAnchor",
     "DominantBaseline",
@@ -201,19 +206,23 @@ Visibility3D: TypeAlias = Literal["exact", "sort"]
 """How a 3D view orders faces (``View3D(visibility=)``): split by planes, always right, or sorted by distance."""
 HiddenFaces: TypeAlias = Literal["drop", "keep"]
 """What a 3D view does with faces wholly covered by others (``View3D(hidden=)``): leave them out or keep them."""
+View3DExport: TypeAlias = Literal["picture", "model"]
+"""How Office and HTML exports write a 3D view (``view3d=``): as its drawing, or as a model the reader can turn."""
 EdgeLines: TypeAlias = Literal["silhouette", "crease", "all"]
 """Which edges a 3D view draws as lines (``View3D(edges=)``): outlines, outlines and folds, or every edge."""
 HiddenEdges: TypeAlias = Literal["dashed"]
 """How a 3D view draws the hidden parts of its edge lines (``View3D(hidden_edges=)``)."""
 GroundShadow: TypeAlias = Literal["planar", "contact"]
 """The shadows a 3D ground catches (``Ground(shadow=)``): each mesh's outline along the light, or a soft spot under each object."""
+MeshShading: TypeAlias = Literal["flat", "smooth"]
+"""How a 3D mesh's faces shade (``Mesh(shading=)``): each face one tone, or smoothly across faces by vertex normals."""
 LayerOperation: TypeAlias = Literal["cut", "draw"]
 """What a cutting machine does with a layer's lines (``svg.Layer(operation=)``): cut along them or draw them."""
 Cutter: TypeAlias = Literal["print-then-cut", "cut-only"]
 """The cutting-machine file an SVG is written as (``doc.save("x.svg", cutter=)``): printed art with its cut
 lines, or the cut lines alone."""
 Pivot: TypeAlias = PointLike | str
-"""A point or an anchor name (``"center"``, ``"top-left"``)."""
+"""A point or an anchor name (``"center"``, ``"top_left"``)."""
 PathDataLike: TypeAlias = "_PathData | str | Iterable[_PathCommand] | PathOperand"
 """A :class:`~svgwriter.PathData`, a ``d`` string, path commands, or a shape (its outline)."""
 TransformLike: TypeAlias = _Transform | _TransformOp | _Matrix | str
@@ -312,6 +321,13 @@ TimelineEvents: TypeAlias = (
 )
 """What ``svg.ui.Timeline`` shows: ``(date, title)`` or ``(date, title, text)`` tuples, mappings with those keys,
 or one mapping of dates to titles."""
+
+CRSLike: TypeAlias = "str | int | pyproj.CRS"
+"""A coordinate reference system: text such as ``"EPSG:32633"`` or a PROJ string, an EPSG code, or a
+``pyproj.CRS``."""
+LegendEntries: TypeAlias = Iterable[tuple[str, str, Literal["area", "line", "point"]]]
+"""What ``svg.geo.Legend`` lists: ``(name, role, swatch)`` triples, the swatch an ``"area"``, a ``"line"`` or a
+``"point"`` drawn in the role's style."""
 
 Anchor: TypeAlias = Literal["start", "middle", "end"]
 """A text anchor: where the text sits against its ``x``."""

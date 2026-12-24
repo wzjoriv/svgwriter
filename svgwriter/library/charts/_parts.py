@@ -8,6 +8,7 @@ import math
 from typing import Any, Literal
 
 from ..._internal._component import component
+from ..._internal._messages import one_of
 from ..._internal._roles import themed_role
 from ...model.color.colormap import as_colormap
 from ...model.elements import Group
@@ -19,8 +20,9 @@ from ._constants import (
     LEGEND_LINE,
     TICK_CLEARANCE,
     TICKS,
+    TITLE_ALIGNS,
 )
-from ._scale import BandScale, Scale, ScaleName, make_scale
+from ._scale import BandScale, Scale, ScaleName, check_format, make_scale
 from ._style import box, dimension, font_size, highlighted, series_role, text, text_width
 
 __all__ = ["Axis", "ColorBar", "Legend", "Title", "axis_scale", "axis_space", "domain_scale", "draw_axis", "label_step",
@@ -237,6 +239,7 @@ class Axis(Group):
         >>> len(svg.charts.Axis(["a", "b", "c"]).draw())
         4
         """
+        check_format("Axis", "format", self.format)
         scale = axis_scale(domain_scale(self.domain, self.scale == "log"), self.domain, self.size, self.side, ticks=self.ticks,
                            nice=self.nice, format=self.format)
         return draw_axis(scale, self.side, self.size, grid=self.grid, label=self.label, line=self.baseline,
@@ -417,6 +420,7 @@ class ColorBar(Group):
         if self.direction not in ("horizontal", "vertical"):
             raise ValueError(f"unknown color bar direction {self.direction!r}: use 'horizontal' or 'vertical'")
         side = "bottom" if self.direction == "horizontal" else "right"
+        check_format("ColorBar", "format", self.format)
         low, high = as_colormap(self.colormap).domain if self.domain is None else (float(v) for v in self.domain)
         return axis_scale("linear", (low, high), float(self.size), side, ticks=self.ticks, nice=False,
                           format=self.format), side
@@ -465,7 +469,7 @@ class Title(Group):
         A muted line under the title. Defaults to None.
     width : float, optional
         Width to align the lines in; with None the title is as wide as its text. Defaults to None.
-    text_align : {"start", "middle", "end"}, optional
+    text_align : {"start", "center", "end"}, optional
         Placement of the lines across `width`. Defaults to "start".
 
     Examples
@@ -507,10 +511,11 @@ class Title(Group):
         >>> len(svg.charts.Title("Sales").draw())
         1
         """
-        if self.text_align not in ("start", "middle", "end"):
-            raise ValueError(f"unknown title text_align {self.text_align!r}: use 'start', 'middle' or 'end'")
-        x = {"start": 0.0, "middle": self._width() / 2, "end": self._width()}[self.text_align]
-        return [text(words, x, y, name, self.text_align) for words, name, y in self._lines()]
+        if self.text_align not in TITLE_ALIGNS:
+            raise ValueError(f"unknown title text_align {self.text_align!r}: use {one_of(TITLE_ALIGNS)}")
+        x = {"start": 0.0, "center": self._width() / 2, "end": self._width()}[self.text_align]
+        anchor = "middle" if self.text_align == "center" else self.text_align
+        return [text(words, x, y, name, anchor) for words, name, y in self._lines()]
 
     def _layout_bbox(self) -> BBox:
         lines = self._lines()

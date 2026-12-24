@@ -85,5 +85,24 @@ print(svg.geo.features(town_map, scale=60)["features"][0]["geometry"])
 {'type': 'Point', 'coordinates': [2.0, 3.5]}
 ```
 
+`draw` keeps the coordinates as they are. `svg.geo.Map` projects longitude and latitude onto the page
+instead, so distances come out true, and stacks land, water and places in layers styled by the theme.
+`add_layer(..., role=)` picks the look of data that has no map tags (the first layer also sets the region
+shown), `marker` puts a named dot on a place, and the scale bar measures the real distance. The Maps guide
+draws real towns from OpenStreetMap the same way.
+
+```python
+atlas = svg.geo.Map(width=420, padding=24)
+atlas.add_layer(island, role="map.park")
+atlas.add_layer(river, role="map.waterway")
+for town in towns["features"]:
+    atlas.marker(town["geometry"]["coordinates"], town["properties"]["name"])
+atlas.scale_bar()
+atlas.north_arrow()
+atlas
+```
+
+<p align="center"><img src="outputs/11-1.svg" alt="Figure 3 of Maps" width="436"></p>
+
 Next: [12.1 Project files](../../12_capstone/01_project_files/) starts a whole design project
 from the command line.

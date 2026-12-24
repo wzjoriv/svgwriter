@@ -35,7 +35,7 @@ def test_plain_group_converts_too():
 
 
 def test_unreadable_object_still_raises():
-    with pytest.raises(TypeError, match="cannot append object"):
+    with pytest.raises(TypeError, match=r"cannot draw object objects: add\(\) takes elements"):
         svg.HStack(object())
 
 

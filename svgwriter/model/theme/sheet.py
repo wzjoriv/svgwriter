@@ -10,6 +10,7 @@ from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, cast
 
 from ..._internal._constants import NOTEBOOK_SCOPE_RE, ROLE_CLASS_PREFIX, SHEET_THEME_KEY
+from ..._internal._messages import suggest
 from ...errors import ThemeError
 from ..color.color import Color, parse_color
 from ._constants import (
@@ -25,7 +26,7 @@ from ._constants import (
 )
 from ._expression import is_expression
 from ._resolve import resolve_role
-from ._validate import role_hint, suggest
+from ._validate import role_hint
 from .theme import THEMES, Theme, role_state, themes
 
 _URL_RE = re.compile(r"\s*url\(\s*#([^)\s]+)\s*\)\s*")

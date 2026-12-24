@@ -76,7 +76,7 @@ def list(tag: str | None = None) -> builtins.list[str]:  # noqa: A001
 
 def __getattr__(name: str) -> object:
     if name in _RENAMED:
-        raise AttributeError(f"svg.mockups has no {name!r} (the former svg.frames.{name}); {_RENAMED[name]}",
+        raise AttributeError(f"svg.mockups has no {name!r}; {_RENAMED[name]}",
                              name=name)
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}", name=name)
 

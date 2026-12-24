@@ -35,6 +35,7 @@ def typeset(text: Any) -> bool:
     It does when the renderer would draw it as real glyphs (plain colors, no decoration, filter or mask),
     nothing in it is stroked (LaTeX fills glyphs only) and every character is one LaTeX sets with its
     standard fonts (Latin letters, the common punctuation and symbols), so the file compiles with any engine.
+    Emoji do not count: they are drawn as shapes beside the node, whose runs leave them out.
 
     Parameters
     ----------
@@ -55,7 +56,7 @@ def typeset(text: Any) -> bool:
     from ...._internal._render._rendering import native_text
     from ....model.attributes.cascade import computed
 
-    if not all(_latex_char(char) for char in text.text_content) or not native_text(text):
+    if not _latex_text(text) or not native_text(text):
         return False
     return all(str(computed(part, "stroke", "none", [])) == "none" for part in (text, *text.iter()))
 
@@ -128,6 +129,21 @@ def text_node(run: TextRun, color: Callable[[Color], str], tex_pt: float) -> str
     named = _named_family(run.family)
     comment = f"% {TIKZ_FONT_COMMENT}{named}" if named else ""
     return f"  \\node[{', '.join(options)}] at ({tikz_number(matrix.e)},{tikz_number(matrix.f)}) {{{_escape(run.text)}}};{comment}"
+
+
+def _latex_text(text: Any) -> bool:
+    """Whether LaTeX sets every character of *text* outside its emoji."""
+    if all(_latex_char(char) for char in text.text_content):
+        return True
+    skip = 0
+    for box in text.glyph_boxes():
+        if skip:
+            skip -= 1
+        elif box.color is not None:
+            skip = len(box.color.text) - 1
+        elif not _latex_char(box.char):
+            return False
+    return True
 
 
 def _latex_char(char: str) -> bool:

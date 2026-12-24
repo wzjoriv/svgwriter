@@ -13,8 +13,12 @@ array or a picture another library can use. Files and bytes are formats (`doc.sa
 it can be moved and scaled; networkx, igraph and rustworkx graphs are drawn (see [Graphs](diagrams.md#graphs)); PIL
 images, numpy pixel arrays and objects with only `_repr_png_` or `_repr_jpeg_` (the IPython display
 protocol) become an `<image>`; a `skia.Path` becomes a `<path>` and a `skia.Picture` its drawing; shapely
-and geopandas geometries are drawn as shapes (see [Maps and geometry](#maps-and-geometry)).
+and geopandas geometries are drawn as shapes (see [Maps and geometry](#maps-and-geometry)), and osmnx street
+graphs and GeoDataFrames with a CRS as maps (see [Maps](maps.md)).
 `from_object` makes a new document: one the size of the object's own `<svg>`, or fitted to the content.
+An object nothing can draw raises a `TypeError` naming what `add` and `from_object` take
+(`cannot draw float objects: add() takes elements, documents, ...`); give your class a [`__svgwriter__` method](#your-own-classes), or register a
+converter.
 
 ```python
 import numpy as np
@@ -38,6 +42,10 @@ strip
 | `doc.to_object("pil")` | a `PIL.Image` in RGBA (needs pillow) |
 | `doc.to_object("skia")` | a `skia.Picture` recorded at the document's size, to replay onto any skia canvas |
 | `doc.to_object("shapely", tolerance=0.1)` | one shapely geometry of every shape (needs `pysvgwriter[geo]`) |
+
+`svg.converters.list()` names every converter. A misspelled name raises `svg.errors.UnknownNameError`
+with the closest one, and an option the target does not take raises a `TypeError` suggesting the right
+spelling (`to_object("numpy", sclae=2)` asks for `scale`).
 
 ## Drawing onto targets
 
@@ -138,8 +146,18 @@ doc
 ## matplotlib, both ways
 
 `doc.to_object("matplotlib")` makes a figure of a drawing, and `doc.draw_on(ax)` draws onto axes you already have
-(see [Drawing onto targets](#drawing-onto-targets)), so svgwriter shapes can annotate plots and stay editable there. With `doc.add(fig)` in the other direction,
-figures and drawings move both ways.
+(see [Drawing onto targets](#drawing-onto-targets)), so svgwriter shapes can annotate plots and stay editable there.
+In the other direction, `doc.add(fig)` puts a figure into a drawing as vector shapes, a group at the
+figure's size (96 user units per inch) that places like any element:
+
+```python
+fig, ax = plt.subplots(figsize=(3, 2))
+ax.plot([0, 1, 2, 3, 4], [0, 3, 8, 3, 0])
+page = svg.Document(420, 200)
+plot = page.add(fig)                                        # 288 by 192 units
+page.text("peak at x = 2", font_size=14).right_of(plot, gap=10)
+page
+```
 
 ## Maps and geometry
 
@@ -150,6 +168,10 @@ negated and north stays up; `svg.geo.draw(geom, flip=False)` keeps y as it is, `
 degrees and `radius=` sizes the points. GeoJSON mappings work too, and a Feature keeps its id as the
 element id and its properties as `data-*` attributes (`name` also as the label). The colors are the theme's
 `geo.area`, `geo.line` and `geo.point` roles; colors set on the drawn elements win over them.
+
+Data that knows where on Earth it is, an osmnx street graph or a GeoDataFrame with a `crs`, is drawn as a map
+instead: projected onto the page, north up, each kind of feature in its own layer
+([Maps](maps.md)).
 
 `doc.to_object("shapely")` goes back: filled shapes become polygons, unfilled strokes line strings, transforms
 applied and curves flattened to within `tolerance=` user units; it takes the same `flip=` and `scale=`.

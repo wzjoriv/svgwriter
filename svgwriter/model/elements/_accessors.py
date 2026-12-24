@@ -119,7 +119,7 @@ class PresetAccessor(Generic[R_co]):
             raise AttributeError(name)
         function = self.registry.find(name)
         if function is None:
-            raise self.registry._missing(name)
+            raise self.registry._missing(name, attribute=True)
 
         @functools.wraps(function)
         def bound(*args: Any, **options: Any) -> Any:

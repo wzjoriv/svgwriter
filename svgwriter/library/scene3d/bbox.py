@@ -12,6 +12,7 @@ import math
 from collections.abc import Iterable
 from typing import TYPE_CHECKING, Any, NamedTuple, overload
 
+from ..._internal._messages import count
 from ._constants import ALIGN_SHARE, ALIGNMENTS, ANCHOR_AXES, ANCHOR_WORDS, AXES, CENTER_WORDS
 
 if TYPE_CHECKING:
@@ -86,6 +87,9 @@ class Point3D(NamedTuple):
 
 class _Anchor:
     """A named point of a :class:`BBox3D`, read as a property."""
+
+    def __init__(self) -> None:
+        self.name = ""
 
     def __set_name__(self, owner: type, name: str) -> None:
         self.name = name
@@ -329,6 +333,11 @@ class BBox3D(NamedTuple):
     bottom_right_front = _Anchor()
 
 
+for _name, _value in vars(BBox3D).items():
+    if isinstance(_value, _Anchor) and not _value.name:
+        _value.__set_name__(BBox3D, _name)
+
+
 def anchor_names() -> tuple[str, ...]:
     """The 27 canonical names of a box's points, ``vertical_horizontal_depth``, top to bottom, left to right, back to front.
 
@@ -373,7 +382,7 @@ def anchor_shares(name: str) -> tuple[float, float, float]:
 
 def _places(where: tuple[str | float, ...]) -> tuple[float, float, float]:
     if len(where) != 3:
-        raise TypeError(f"point() takes one name or three places (x, y, z), got {len(where)} values")
+        raise TypeError(f"point() takes one name or three places (x, y, z), got {count(len(where), 'value')}")
     shares = []
     for place, axis in zip(where, AXES, strict=True):
         if isinstance(place, str):

@@ -44,7 +44,7 @@ def test_pptx_reads_text_boxes_and_presets():
     back = svg.formats.reader("pptx").read(buffer.getvalue())
     tags = [e.tag for e in back.root.iter() if e.tag in ("text", "path")]
     assert "text" in tags and "path" in tags
-    with pytest.raises(IndexError, match="slides"):
+    with pytest.raises(IndexError, match=r"^the deck has 1 slide, not slide 3$"):
         svg.formats.reader("pptx").read(buffer.getvalue(), slide=3)
 
 
@@ -58,6 +58,8 @@ def test_excel_holds_editable_shapes_that_read_back():
     assert isinstance(back, svg.Document)
     assert sorted(e.tag for e in back.root.iter() if e.tag in ("path", "image")) == ["image", "path"]
     assert (back.root.get("width"), back.root.get("height")) == (200, 100)
+    with pytest.raises(IndexError, match=r"^the workbook has 1 sheet, not sheet 2$"):
+        svg.formats.reader("xlsx").read(data, sheet=2)
 
 
 def test_excel_shapes_are_placed_by_their_cell_anchors():

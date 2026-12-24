@@ -14,22 +14,26 @@ from .._constants import HTML_RE, PRIORITY_MARKUP
 from .._format import Format
 from .._sniff import text_head
 from ._constants import PAGE, SCRIPT, SVG_RE, SVG_READ_OPTIONS
+from ._model3d import check_view3d, marked_models
 
 if TYPE_CHECKING:
     from ...document import Document
+    from ...types import View3DExport
 
 __all__ = ["html_page", "read_html"]
 
 
 def html_page(document: Document, *, title: str | None = None, background: str = "white", css: str = "",
-              handlers: Mapping[str, Mapping[str, str]] | None = None) -> str:
+              handlers: Mapping[str, Mapping[str, str]] | None = None, view3d: View3DExport = "picture") -> str:
     """A standalone HTML page showing the drawing as inline SVG.
 
     The SVG itself stays static: event handlers are attached by a small
     script in the page, by element id, so the same drawing still exports
     cleanly to every other format. A drawing with a scrub
     (:func:`svgwriter.library.interactions.scrub`) also gets the script that
-    lets its knob be dragged.
+    lets its knob be dragged. Each :class:`~svgwriter.Model3D` is a model the reader turns by dragging and
+    zooms with the wheel, drawn with WebGL by a script in the page (no download); where the browser has no
+    WebGL the drawing shows instead.
 
     Parameters
     ----------
@@ -45,6 +49,9 @@ def html_page(document: Document, *, title: str | None = None, background: str =
         ``{element_id: {event: javascript}}``; the code runs with ``event``
         and ``this`` bound to the element, for example
         ``{"logo": {"click": "this.style.opacity = 0.5"}}``. Defaults to None.
+    view3d : {"picture", "model"}, optional
+        How each :class:`~svgwriter.scene3d.View3D` that is not a Model3D shows: as its drawing, or as a model
+        to turn, as a Model3D does. Defaults to ``"picture"``.
 
     Returns
     -------
@@ -54,7 +61,7 @@ def html_page(document: Document, *, title: str | None = None, background: str =
     Raises
     ------
     ValueError
-        If a handler names an id that is not in the document.
+        If a handler names an id that is not in the document, or `view3d` is not a known way.
 
     Examples
     --------
@@ -65,6 +72,7 @@ def html_page(document: Document, *, title: str | None = None, background: str =
     >>> page.startswith("<!doctype html>"), "addEventListener" in page
     (True, True)
     """
+    check_view3d(view3d)
     events = {key: dict(value) for key, value in (handlers or {}).items()}
     missing = [key for key in events if document.root.get_element_by_id(key) is None]
     if missing:
@@ -74,9 +82,10 @@ def html_page(document: Document, *, title: str | None = None, background: str =
         found = document.root.find("title")
         heading = found.text_content if found is not None and found.text_content else "svgwriter"
     script = SCRIPT.format(handlers=json.dumps(events).replace("</", "<\\/")) if events else ""
-    markup = document.to_string(xml_declaration=False)
+    with marked_models(document, view3d) as viewer:
+        markup = document.to_string(xml_declaration=False)
     return PAGE.format(title=html.escape(heading), background=background, css=css, svg=markup,
-                       script=script + scrub_script(markup))
+                       script=script + scrub_script(markup) + viewer)
 
 
 def read_html(data: bytes, **options: Any) -> Document:
@@ -140,9 +149,9 @@ class HtmlFormat(Format, name="html", mime="text/html", mimes=("application/xhtm
                  binary=False, interactive=True, animated=True, links=True, priority=PRIORITY_MARKUP,
                  read_options=SVG_READ_OPTIONS):
     def write(self, document: Document, *, title: str | None = None, background: str = "white", css: str = "",
-              handlers: Mapping[str, Mapping[str, str]] | None = None) -> str:
+              handlers: Mapping[str, Mapping[str, str]] | None = None, view3d: View3DExport = "picture") -> str:
         """A standalone HTML page showing the drawing as inline SVG."""
-        return html_page(document, title=title, background=background, css=css, handlers=handlers)
+        return html_page(document, title=title, background=background, css=css, handlers=handlers, view3d=view3d)
 
     def read(self, data: bytes, **options: Any) -> Document:
         """The first inline ``<svg>`` of an HTML page as a document."""

@@ -1,92 +1,155 @@
 # Export and import
 
-Formats are found by name or file extension, so `save` and `open` usually need nothing else:
+Save a drawing in another format by giving the file name: the extension picks the format, and keywords
+after it are that format's options. `Document.open` reads a file back the same way:
 
 ```python
 import svgwriter as svg
 
 doc = svg.Document(120, 80)
-doc.rect(10, 10, 100, 60, rx=8, fill="gold", stroke="black")
-doc.text("svgwriter", x=60, y=48, font_size=16, text_anchor="middle")
+box = doc.rect(10, 10, 100, 60, rx=8, fill="gold", stroke="black")
+doc.text("svgwriter", font_size=16, text_anchor="middle").place(box.bbox.center)
 
 doc.save("figure.svg")
-doc.save("figure.png", scale=2)
+doc.save("figure.png", scale=2)               # options of the format: twice the pixels
 doc.save("figure.pdf")
 doc.save("figure.tex", standalone=True)
-data = doc.export("eps")                      # bytes or str, without a file
+data = doc.export("eps")                      # the file's bytes or text, without writing a file
 again = svg.Document.open("figure.svg")
 print(svg.formats.writers(), svg.formats.readers())
 again
 ```
 
+`save(path, format="pdf")` names the format when the extension does not, and `doc.export(name)` returns
+what `save` would write. `svg.formats.writers()` and `svg.formats.readers()` list the format names, and
+`svg.formats.get("png").option_names()` the options of one ({doc}`../reference/formats`). Every format
+also takes `seconds=`, which exports an animated drawing as it looks at that time, and in a browser page
+`await doc.save_async(path)` saves with the same formats and options without blocking the page. The table says
+what each format is for and which options it takes; the sections after it go through the options that
+need more than a line.
+
 | Format | Extension(s) | Export | Import | Notes |
 |---|---|:---:|:---:|---|
-| SVG | `.svg` | ✓ | ✓ | the native format; ids, links, `<style>`, animation and [Inkscape data](inkscape.md) kept; `pretty`, `precision`, `compact_paths`, `plain` (see below); `cutter=` writes a file for cutting machines ([Cutting machines](#cutting-machines)) |
+| SVG | `.svg` | ✓ | ✓ | the native format; ids, links, `<style>`, animation and [Inkscape data](inkscape.md) kept; `pretty`, `precision`, `plain` and the other [SVG options](#svg-files); import takes `strictness`, `plain`, `theme`; `cutter=` writes a file for cutting machines ([Cutting machines](#cutting-machines)) |
 | SVGZ | `.svgz` | ✓ | ✓ | gzip-compressed SVG |
 | Sprite | `.sprite.svg` | ✓ | ✓ | a list of documents as `<symbol>` elements of one SVG, each named by its root `id`, for `<use href="icons.sprite.svg#home"/>`; opening one gives its first icon, `open_all` every icon (`page=` picks one), each with its `id`; an SVG whose root holds only named symbols is recognized as a sprite, and a sprite saved as plain `.svg` opens as the SVG sheet |
 | PNG | `.png` `.apng` | ✓ | ✓ | `scale`, `dpi`, `pixels`, `padding`, `background`, `icc`; text becomes pixels; the resolution, title and description are written in; import is an `<image>` at the stated physical size, with the title and description |
 | JPEG | `.jpg` `.jpeg` | ✓ | ✓ | `quality`, `icc`, `dpi` (written in); import is an `<image>` at the stated physical size, embedded as the file's own bytes until edited |
 | WebP | `.webp` | ✓ | ✓ | `quality`; import is an `<image>` |
 | BMP | `.bmp` | ✓ | ✓ | the resolution is written in; import is an `<image>` at the stated physical size |
-| GIF (incl. animated) | `.gif` | ✓ | ✓ | animated automatically when the drawing has SMIL animation (`fps`, `duration`, `loop`: how many times it plays, 0 forever; no ffmpeg); import is one `<image>` per frame shown in turn (`frame=` reads one) |
+| GIF (incl. animated) | `.gif` | ✓ | ✓ | animated automatically when the drawing has SMIL animation (`fps`, `duration`, `loop`: how many times it plays, 0 forever; `processes` draws frames in parallel, `None` on every CPU; no ffmpeg); import is one `<image>` per frame shown in turn (`frame=` reads one) |
 | APNG | `.png` `.apng` | ✓ | ✓ | `animate=True` (implied by `.apng`) plays the SMIL animation; import is one `<image>` per frame shown in turn (`frame=` reads one) |
 | Animated WebP | `.webp` | ✓ | ✓ | `animate=True`; import is one `<image>` per frame shown in turn (`frame=` reads one) |
 | PNM (PPM / PGM) | `.ppm` `.pgm` `.pnm` | ✓ | ✓ | the `pnm` format; PGM when the drawing is gray; import also reads `.pbm` |
 | TIFF | `.tif` `.tiff` | ✓ | ✓ | lossless RGBA with the `dpi`, title and description written in; a list of documents gives one page each; `icc=` with a CMYK profile writes CMYK, with `intent=`; import reads 8-bit gray, RGB, RGBA and CMYK (uncompressed, PackBits or deflate) as an `<image>` in sRGB through its embedded profile (CMYK kept as ink), `page=` (`page=None` reads every page) |
 | ICO | `.ico` | ✓ | ✓ | PNG entries at `sizes=`, `padding=`; import takes the largest image |
 | ICNS | `.icns` | ✓ | ✓ | standard and Retina sizes; import takes the largest image |
-| PDF | `.pdf` | ✓ | ✓ | vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, `page=`; the document's `<title>` and `<desc>` become the PDF title and subject, both ways; links stay clickable; a list of documents gives one page each (`page=None` reads all); `icc=` with a CMYK profile writes a CMYK print file, `intent=` chooses the rendering intent and `standard="pdf/x-4"` makes a PDF/X-4 file ([Printing](print-and-color.md#printing)); `units_per_inch` |
+| PDF | `.pdf` | ✓ | ✓ | vector (skia); text kept as text, in an embedded font subset; `title`, `author` set the file's metadata; import reads paths, images, clips, text and shadings, `page=`; the document's `<title>` and `<desc>` become the PDF title and subject, both ways; links stay clickable; a list of documents gives one page each (`page=None` reads all); `icc=` with a CMYK profile writes a CMYK print file, `intent=` chooses the rendering intent and `standard="pdf/x-4"` makes a PDF/X-4 file ([Printing](print-and-color.md#printing)); `units_per_inch` |
 | EMF | `.emf` | ✓ | — | Windows enhanced metafile for Office, LibreOffice and other Windows programs: GDI outlines with solid fills, lines, caps, joins and dashes, text as text, pictures alpha-blended at their opacity (turned or clipped ones drawn upright); no transparency (translucent shapes written opaque, reported) and gradients as their average color and text outlines dropped (both reported); `fallback=`, `dpi=` |
 | EPS / PostScript | `.eps` `.ps` | ✓ | ✓ | text kept as text (ASCII in standard fonts); clips kept as PostScript clips; the `<title>` as `%%Title`; no transparency; import is a small PostScript interpreter |
 | TikZ | `.tikz` `.tex` | ✓ | ✓ | `.tikz` is a `tikzpicture` to `\input`; `.tex` (or `standalone=True`) a compilable document; text kept as `\node`; clips kept as `\clip` scopes; import reads `\draw`, `\fill`, `\clip`, nodes, grids, shadings, `\foreach` |
 | DXF | `.dxf` | ✓ | ✓ | CAD drawing in mm: circles, polylines, dashes as line types, `text=True` for editable text; one DXF layer per `svg.Layer` (else per color); import reads lines, polylines, arcs, circles, ellipses, splines, fills, text, blocks, colors, line types and layers |
 | HPGL | `.hpgl` `.plt` | ✓ | ✓ | pen plotters and cutters, one pen per layer (else per color), `pens` |
-| G-code | `.gcode` `.nc` `.ngc` | ✓ | ✓ | `mode="mill"` or `"laser"`, `feed`, `cut_z`, `tolerance`; one pass per layer, `feeds`, `powers` |
+| G-code | `.gcode` `.nc` `.ngc` | ✓ | ✓ | `mode="mill"` or `"laser"`, `feed`, `cut_z` and `travel_z` (mill depths), `power` (laser), `tolerance`; one pass per layer, `feeds`, `powers` |
 | FCM | `.fcm` | ✓ | ✓ | Brother ScanNCut cut files: the lines of cut and draw layers (every outline without a cut layer), each element a piece, curves kept; `mat="12x12"` or `"12x24"`; import puts the pieces on `Cut` and `Draw` layers (`unit_mm=1` for millimeters) ([Cutting machines](#cutting-machines)) |
-| Excalidraw | `.excalidraw` | ✓ | ✓ | native rectangles, ellipses and diamonds, connectors as arrows bound to their shapes with arrowheads and labels, text, images, groups and links; import reads them back, bound arrows as connectors, frames as clipped groups (also `.json`) ([Excalidraw](diagrams.md#excalidraw)) |
-| draw.io | `.drawio` `.drawio.svg` `.drawio.png` | ✓ | ✓ | editable cells: rectangles, ellipses and diamonds stay native, other outlines become stencils that keep their curves, connectors become edges glued to their shapes with their labels, element ids the cell ids, centered text becomes the shape's label; groups, layers, links, one page per document (`page=None` reads all); `.drawio.svg` and `.drawio.png` are pictures that carry the diagram; `compressed=True`; import reads draw.io's shapes, stencils, edges with waypoints, labels, groups and compressed pages (also `.dio`) ([draw.io](diagrams.md#drawio)) |
-| GeoJSON | `.geojson` | ✓ | ✓ | each top-level element a Feature with its id and `data-*` properties; import draws geometries, Features and FeatureCollections (`flip`, `scale`, `radius`); no shapely needed |
+| Excalidraw | `.excalidraw` | ✓ | ✓ | native rectangles, ellipses and diamonds, connectors as arrows bound to their shapes with arrowheads and labels, text, images, groups and links; import reads them back, bound arrows as connectors, frames as clipped groups (also `.json`); `seed` fixes the random seeds Excalidraw stores ([Excalidraw](diagrams.md#excalidraw)) |
+| draw.io | `.drawio` `.drawio.svg` `.drawio.png` | ✓ | ✓ | editable cells: rectangles, ellipses and diamonds stay native, other outlines become stencils that keep their curves, connectors become edges glued to their shapes with their labels, element ids the cell ids, centered text becomes the shape's label; groups, layers, links, one page per document (`page=None` reads all); `.drawio.svg` and `.drawio.png` are pictures that carry the diagram; `compressed=True`, `container=` (`"xml"`, `"svg"`, `"png"` or `"clipboard"`) when the extension does not say; import reads draw.io's shapes, stencils, edges with waypoints, labels, groups and compressed pages (also `.dio`) ([draw.io](diagrams.md#drawio)) |
+| GeoJSON | `.geojson` | ✓ | ✓ | each top-level element a Feature with its id and `data-*` properties (`flip`, `scale`, `tolerance`, `indent`); import draws geometries, Features and FeatureCollections (`flip`, `scale`, `radius`); no shapely needed |
 | WKT | `.wkt` | ✓ | ✓ | well-known text of every shape as one geometry (`flip`, `scale`, `tolerance`); import reads WKT and EWKT, dropping Z and M |
-| HTML | `.html` `.htm` | ✓ | ✓ | standalone page with the SVG inline (text kept as text), `css=`, `handlers=`; import reads the first inline `<svg>` (nested ones included), with the SVG reader's options |
-| PowerPoint | `.pptx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes and text boxes both ways, `slide=` on import; text kept as text; a list of documents gives one slide each (`slide=None` reads all); `svg.latex` formulas become editable equations |
-| Word | `.docx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes, pictures and text boxes out; import lays out paragraphs, headings, lists and styled runs as `<text>` with pictures in flow; `svg.latex` formulas become editable equations |
+| HTML | `.html` `.htm` | ✓ | ✓ | standalone page with the SVG inline (text kept as text), `css=`, `handlers=`; an `svg.Model3D` turns with the mouse (`view3d="model"` makes every `View3D` one); import reads the first inline `<svg>` (nested ones included), with the SVG reader's options |
+| PowerPoint | `.pptx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes and text boxes both ways, `slide=` on import; text kept as text; a list of documents gives one slide each (`slide=None` reads all); `svg.latex` formulas become editable equations; an `svg.Model3D` is a 3D model, both ways (`view3d="model"` makes every `View3D` one) |
+| Word | `.docx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes, pictures and text boxes out; import lays out paragraphs, headings, lists and styled runs as `<text>` with pictures in flow; `svg.latex` formulas become editable equations; an `svg.Model3D` is a 3D model, both ways |
 | Excel | `.xlsx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes, text boxes and pictures on the first sheet, anchored at A1; import reads a sheet's shapes by their cell anchors, `sheet=` |
 | Markdown | `.md` `.markdown` | — | ✓ | headings, lists, code and bold become `<text>` |
 | Plain text | `.txt` `.text` | — | ✓ | one `<text>` per line |
-| Graphviz DOT | `.dot` `.gv` | ✓ | ✓ | import laid out by Graphviz (`dot`, or `SVGWRITER_DOT`); export writes the shapes joined by connectors as a digraph: nodes with their labels, outlines, colors and places (`pos`, for `neato -n`), edges with labels, arrowheads and dashes, groups as clusters ([diagram languages](diagrams.md#diagrams)) |
-| Mermaid | `.mmd` `.mermaid` | ✓ | ✓ | flowcharts need no tool (built-in parser and layout); other diagrams use `mmdc` (`SVGWRITER_MMDC`); export writes a flowchart of the shapes joined by connectors, with node shapes, colors (`style`), edge labels, arrowheads and dashes, groups as subgraphs |
+| Graphviz DOT | `.dot` `.gv` | ✓ | ✓ | import laid out by Graphviz (`dot`, or `SVGWRITER_DOT`; `engine="neato"` and the other layout programs, `timeout`); export writes the shapes joined by connectors as a digraph: nodes with their labels, outlines, colors and places (`pos`, for `neato -n`), edges with labels, arrowheads and dashes, groups as clusters ([diagram languages](diagrams.md#diagrams)) |
+| Mermaid | `.mmd` `.mermaid` | ✓ | ✓ | flowcharts need no tool (built-in parser and layout); other diagrams use `mmdc` (`SVGWRITER_MMDC`; `theme`, `timeout`); export writes a flowchart of the shapes joined by connectors, with node shapes, colors (`style`), edge labels, arrowheads and dashes, groups as subgraphs |
 | PlantUML | `.puml` `.plantuml` | — | ✓ | drawn by `plantuml` |
 | D2 | `.d2` | ✓ | ✓ | import drawn by `d2`; export writes the shapes joined by connectors: shapes, colors, edge labels, arrowheads and dashes, groups as containers |
 | LaTeX math | `svg.latex(...)` | — | ✓ | formulas as glyph outlines: TeX (`latex` + `dvisvgm`), else Ziamath (`pysvgwriter[math]`), else matplotlib mathtext |
-| Video | `.mp4` `.webm` `.mov` `.m4v` | ✓ | ✓ | needs a video backend (ffmpeg, PyAV, or WebCodecs in the browser; [Choosing a video backend](scenes-and-video.md#choosing-a-video-backend)): `doc.save("x.mp4")` and `to_video()` render the animation (`encoder=` picks the backend), `svg.Document.open` reads a video as a drawing holding it as an `svg.Video`, `svg.video.Footage` reads frames back; an `svg.Video` in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills ([Video in a drawing](scenes-and-video.md#video-in-a-drawing)) |
+| Video | `.mp4` `.webm` `.mov` `.m4v` | ✓ | ✓ | needs a video backend (ffmpeg, PyAV, or WebCodecs in the browser; [Choosing a video backend](scenes-and-video.md#choosing-a-video-backend)): `doc.save("x.mp4")` and `to_video()` render the animation (`encoder=` picks the backend), `svg.Document.open` reads a video as a drawing holding it as an `svg.Video` (`start`, `autoplay`, `loop`, `muted`), `svg.video.Footage` reads frames back; an `svg.Video` in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills ([Video in a drawing](scenes-and-video.md#video-in-a-drawing)) |
 
 Filters and masks have no shape in TikZ, EPS, PowerPoint, Word, Excalidraw, draw.io and the polyline formats, which
-work from a flattened copy of the drawing; [Diagrams and Office files](#pictures-where-an-effect-has-no-shape)
-says what each does with them (`fallback=`, `dpi=`). Word, PowerPoint and Excel need the `office` extra.
+work from a flattened copy of the drawing; [Pictures where an effect has no shape](#pictures-where-an-effect-has-no-shape)
+says what each does with them (`fallback=`, `dpi=`). Word, PowerPoint and Excel need the `office` extra, and a
+format whose extra is missing raises an `ImportError` naming the `pip install` command.
 
-Options are checked before anything is written or read. A misspelled name raises `TypeError` with the
-closest match and the format's options (`png has no write option 'dpii'; did you mean 'dpi'?`), and a value
-out of range raises `ValueError` (`png: dpi must be at least 1, not -1`).
+## What an export reports
 
 Whatever a format cannot keep is reported once per export, as one `svg.errors.ExportLossWarning` that
-groups and counts it:
+groups and counts it. Here a PNG drops a hover state and a link:
 
-```text
-pptx: 2 elements with filters or masks drawn as images (fallback='drop' keeps them as shapes); 1 text effect dropped (the text stays editable); 3 animations dropped (PowerPoint can't play them): animate d on <path>; 2 hover interactions dropped (resting state)
+```python
+import warnings
+
+card = svg.Document(120, 60)
+tile = card.rect(10, 10, 50, 40, fill="teal")
+tile.interact.hover(fill="gold")
+card.link(svg.Text("Docs", font_size=14), href="https://example.com").right_of(tile, gap=10)
+with warnings.catch_warnings(record=True) as caught:
+    warnings.simplefilter("always")
+    card.save("card.png")
+print(caught[0].message)       # png: 1 hover interaction dropped (resting state); 1 link dropped
+card
 ```
 
 Hover interactions survive only in SVG and HTML; every other format shows the resting state and says so.
 SMIL animation survives in SVG, HTML, PowerPoint (as slide effects) and animated GIF, APNG and WebP;
 links survive in SVG, HTML, PDF, PowerPoint, Excalidraw and draw.io. Other formats draw the document as written
-(`seconds=` picks a frame instead) and report the animations and links they dropped. A format class
-declares what it keeps with `interactive=`, `animated=` and `links=`.
-`warnings.filterwarnings("ignore", category=svg.errors.ExportLossWarning)` silences these reports alone.
+(`seconds=` picks a frame instead) and report the animations and links they dropped; the
+[table below](#what-each-format-keeps) goes feature by feature.
+A loss that is there by design can be named instead, so the warning keeps reporting anything else:
 
-## Plain SVG
+```python
+with svg.formats.expect_losses("hover", "links"):
+    card.save("card.png")          # no warning: both losses were expected
+card
+```
+
+A name matches the start of a loss's description by whole words, ignoring case (`"animations"` covers
+"animations dropped" and "animations started by an event ..."). A [project](projects.md#expected-losses)
+names the same per format with `expected_losses`, and
+`warnings.filterwarnings("ignore", category=svg.errors.ExportLossWarning)` silences every report.
+
+The other mistakes stop before anything is written or read:
+
+| Mistake | Error |
+| --- | --- |
+| a misspelled option | `TypeError: png has no write option 'dpii'; did you mean 'dpi'? (png write options: scale, pixels, ...)` |
+| a value out of range | `ValueError: png: dpi must be at least 1, not -1` |
+| an extension no format writes | `svg.errors.UnknownNameError: no format can write 'x.abc' (svg.formats.writers() lists them)`; pass `format=` |
+| writing a read-only format | `UnknownNameError: the markdown format is read-only: no format can write 'x.md' ...` |
+| a list of documents to a one-page format | `ValueError: the png format holds one document; ... multi-page format: drawio, pdf, pptx, sprite, tiff` |
+| a format whose extra is missing | `ImportError` naming the install command, such as `pip install "pysvgwriter[office]"` |
+
+## SVG files
+
+`save("figure.svg")`, `doc.to_string()` and `export("svg")` take the same options, which
+{class}`~svgwriter.formats.io.SerializeOptions` collects (pass one as `options=` to reuse it):
+
+| Option | Default | Does |
+| --- | --- | --- |
+| `pretty` | `True` | indent and break lines; `False` writes one line |
+| `indent` | two spaces | one level of indentation |
+| `precision` | `4` | most decimals written for a number |
+| `compact_paths` | `False` | path data in its shortest form |
+| `xml_declaration` | `True` | the `<?xml ...?>` line |
+| `doctype` | `False` | the SVG 1.1 `<!DOCTYPE>` |
+| `encoding` | `"utf-8"` | the encoding declared and written |
+| `namespaces` | SVG and XLink | namespace declarations on the root; other prefixes in use are added |
+| `plain` | `False` | standard SVG only (below) |
+| `reopen` | `True` | the `svgwriter:` data that reopens [components](components.md) as objects |
+| `cutter` | `None` | a file for a cutting machine's app ([Cutting machines](#cutting-machines)) |
+
+```python no-picture
+small = doc.to_string(pretty=False, precision=2, xml_declaration=False)
+print(len(doc.to_string()), "->", len(small), "characters")
+print(small[:90])
+```
 
 An SVG written by svgwriter keeps `inkscape:` and `sodipodi:` data (layers, labels, guides) so Inkscape
 reads it back as it was. For a file that goes to a browser, a CMS or a tool that rejects foreign markup,
-pass `plain=True` to `save`, `to_string` or `export("svg")`:
+pass `plain=True`:
 
 ```python
 doc = svg.Document(100, 50)
@@ -100,7 +163,118 @@ doc
 Plain output leaves out every element and attribute outside the standard SVG, XLink and XML namespaces,
 together with their `xmlns:` declarations: Inkscape and Sodipodi data, and any other namespace a parsed file
 or a later svgwriter version adds. `id`, `class`, `data-*`, `xlink:href` and `xml:space` stay. Layers
-remain ordinary groups, so the drawing looks the same.
+remain ordinary groups, so the drawing looks the same; components are written as the shapes they draw.
+
+Reading SVG takes three options. `strictness=` says what to do with elements and attributes svgwriter does
+not know: `svg.types.Strictness.LENIENT` (the default) keeps them quietly as generic elements, `WARN` keeps
+them with a warning each, and `STRICT` raises `svg.errors.SvgParseError` at the first one. `plain=True` opens
+components as the plain elements they draw, and `theme=` restyles the drawing with another theme:
+
+```python
+markup = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><blink/><rect width="20" height="20"/></svg>'
+try:
+    svg.Document.from_string(markup, strictness=svg.types.Strictness.STRICT)
+except svg.errors.SvgParseError as error:
+    print(error)                                   # unknown SVG element <blink>
+svg.Document.from_string(markup)                   # lenient: <blink> kept, the square drawn
+```
+
+## Page sizes
+
+`size=` names a canvas instead of a width and height. Paper and card sizes keep their real units, so the
+`viewBox` counts in millimeters or inches and plain numbers inside are millimeters or inches; screen sizes
+are pixels. `dpi=` on raster exports then gives the real size in pixels:
+
+```python
+poster = svg.Document(size="a4")                     # 210 x 297 mm; coordinates are millimeters
+poster.rect(10, 10, 190, 277, fill="none", stroke="black", stroke_width=0.5)
+band = poster.rect(20, 20, 170, 40, fill="steelblue")
+poster.text("Poster", font_size=20, text_anchor="middle", fill="white").place(band.bbox.center)
+poster.save("poster.png", dpi=150)                   # 1241 x 1755 pixels
+wide = svg.Document(size="a4-landscape")             # any name turns with -landscape or -portrait
+wide.rect(20, 20, 257, 40, fill="tomato")
+slide = svg.Document(size="slide-16:9")              # 1280 x 720, PowerPoint's default slide size
+slide.rect(80, 80, 1120, 160, fill="teal")
+typed = svg.Document(size=svg.sizes.letter.landscape)  # svg.sizes.<name> is a PageSize (width, height, units)
+typed.rect(0.5, 0.5, 10, 1.5, fill="gold")
+svg.registry.size("poster-50x70", "50cm", "70cm")         # your own, also svg.sizes.poster_50x70
+print(svg.registry.size.list()[:6], svg.sizes.poster_50x70.landscape)
+svg.registry.size.unregister("poster-50x70")
+svg.show(poster, wide, slide, typed)
+```
+
+`svg.sizes.<name>` gives a `PageSize` for every registered size with the name turned into an identifier
+(`svg.sizes.slide_16_9`, `svg.sizes.instagram_story`), so an editor completes it; `.landscape` and `.portrait`
+turn it. `Document(size=...)`, `Scene.size` and a project's `size` take a name or a `PageSize`.
+`svg.sizes.list()` lists them, as above; `svg.registry.size.unregister(name)` removes yours, and packages ship sizes
+through the `svgwriter.size` entry-point group (see [Write an extension](extending/packages.md)).
+
+| Kind | Names |
+|---|---|
+| Paper (mm) | `a0` to `a7`, `b4`, `b5`, `business-card-eu`, `envelope-dl`, `envelope-c5` |
+| Paper (in) | `letter`, `legal`, `tabloid`, `executive`, `half-letter`, `business-card`, `postcard`, `envelope-10` |
+| Photos and posters (in) | `photo-4x6`, `photo-5x7`, `photo-8x10`, `poster-18x24`, `poster-24x36` |
+| Slides and video (px) | `slide-16:9`, `slide-4:3`, `video-480p`, `video-720p`, `video-1080p`, `video-1440p`, `video-4k`, `youtube-thumbnail` |
+| Social images (px) | `instagram-post`, `instagram-portrait`, `instagram-story`, `og-image`, `youtube-banner`, `facebook-cover`, `x-post`, `x-header`, `linkedin-post`, `linkedin-banner`, `pinterest-pin` |
+| Web ads (px) | `ad-leaderboard` (728 x 90), `ad-rectangle` (300 x 250), `ad-skyscraper` (160 x 600), `ad-mobile-banner` (320 x 50) |
+| Devices (px) | `phone` (360 x 760), `tablet` (820 x 1180), `laptop` (1440 x 900), `desktop` (1280 x 800), the default screens of `svg.mockups.Phone`, `Tablet`, `Laptop` and `Browser` |
+| Icons (px) | `favicon` (32), `apple-touch-icon` (180), `android-icon` (192), `icon` (512), `app-store-icon` (1024) |
+
+`svgwriter sizes` lists them with their dimensions, `Scene` subclasses take the same names
+(`size = "instagram-story"`), and [project files](projects.md) use them for `size`.
+
+## Pages and slides
+
+PDF, PowerPoint, TIFF, draw.io and icon sprites hold several drawings. `svg.Document.save_all(documents,
+path)` writes one page, slide or icon per document (`svg.Document.export_all(documents, "pdf")` returns the
+bytes instead), and `Document.open_all` reads them all back as a list:
+
+```python
+cover = svg.Document(160, 90)
+cover.rect(0, 0, 160, 90, fill="navy")
+cover.text("Results", font_size=20, text_anchor="middle", fill="white").align(cover)
+body = svg.Document(120, 80)
+body.rect(10, 10, 100, 60, rx=8, fill="seagreen")
+svg.Document.save_all([cover, body], "report.pdf")            # two pages, each its own size
+svg.Document.save_all([cover, body], "deck.pptx")             # two slides
+pages = svg.Document.open_all("report.pdf")                   # [Document, Document]
+second = svg.Document.open("deck.pptx", slide=1)              # one slide, counted from 0
+svg.show(cover, body, second)
+```
+
+A PDF page takes the size of its document. A PowerPoint deck has one slide size, so it fits the
+widest and the tallest drawing, and smaller drawings are centered on their slides. An icon sprite
+(`svg.Document.save_all(icons, "icons.sprite.svg")`) holds one `<symbol>` per drawing, named by its root `id`.
+Saving one document to a multi-page format writes a single page; the other formats hold one drawing and
+raise `ValueError` for a list, naming the formats that take several. `Document.open` reads one page (`page=`,
+`slide=` for PowerPoint, `sheet=` for Excel) and `Document.open_all` reads every page, or wraps a
+single-page file in a list of one.
+
+Physical sizes, `dpi=` and `units_per_inch=` are in [Print and color](print-and-color.md);
+diagram files (Graphviz, Mermaid, PlantUML, D2, LaTeX math) are in [Diagrams and graphs](diagrams.md), and
+PowerPoint, Word and Excel files in [PowerPoint, Word and Excel](office.md).
+
+## HTML pages
+
+`doc.save("page.html")` writes a standalone page with the drawing inline, its text kept as text. The SVG
+stays static: `css=` adds a stylesheet to the page and `handlers=` attaches JavaScript to elements by id,
+`title=` names the page and `background=` colors it (white by default):
+
+```python
+badge = svg.Document(120, 60)
+badge.circle(60, 30, 20, fill="teal", id="logo")
+badge.save("page.html", title="Demo", background="#f8fafc", css="#logo:hover { opacity: 0.7 }",
+           handlers={"logo": {"click": "this.style.fill = 'tomato'"}})
+svg.Document.open("page.html")       # the first inline <svg> of the page
+```
+
+Each [`svg.Model3D`](3d.md#models-on-the-page) on the page turns when the reader drags it and zooms with
+the wheel, drawn with WebGL by a script in the page (no download); the drawing shows where WebGL is missing.
+`view3d="model"` does the same for every `scene3d.View3D`.
+
+Opening an HTML file reads its first inline `<svg>`, nested ones included, with the SVG reader's options.
+Hover states and SMIL animation of the drawing itself play in the page as they do in the SVG; for
+interactive pages with controls, see {doc}`widgets`.
 
 ## Opening files: how the format is chosen
 
@@ -163,6 +337,7 @@ in its `ExportLossWarning`.
 | transforms | yes | yes | yes | applied | applied | applied | applied | picture | applied | applied | applied |
 | markers | yes | shapes | shapes | shapes | shapes | shapes | shapes | picture | arrowheads on connectors and arrows, shapes elsewhere | arrowheads on connectors, shapes elsewhere | outlines |
 | LaTeX formulas | outlines | pixels | outlines | outlines | outlines | equations | equations | picture | outlines | outlines | outlines |
+| 3D models (`svg.Model3D`) | faces; HTML turns it (WebGL) | pixels | faces | faces | faces | 3D model, both ways | 3D model, both ways | picture | faces | faces | outlines |
 | SMIL animation | yes | as written (reported); animated GIF, APNG, WebP play it | as written (reported) | as written (reported) | as written (reported) | slide effects, both ways | as written (reported) | as written (reported) | as written (reported) | as written (reported) | as written (reported) |
 | layers (`svg.Layer`) | yes | drawn (hidden ones hidden) | optional content groups, both ways | drawn flat | drawn flat | drawn flat | drawn flat | picture | kept in each element's `customData`, locked ones locked, both ways | draw.io layers, both ways | DXF, HPGL and G-code layers, both ways |
 | links | yes | no (reported) | yes, both ways | no (reported) | no (reported) | on shapes, both ways | no (reported) | no (reported) | yes, both ways | yes, both ways | no (reported) |
@@ -210,10 +385,8 @@ Text stays editable text, so a filter on text (a neon glow) is dropped.
 
 `el.to_image(scale=...)` turns any element into a picture by hand.
 
-Each export says what it changed in one `svg.errors.ExportLossWarning`, grouped and counted: pictures,
-dropped text effects, animations PowerPoint can't play and hover interactions (shown in their resting
-state), for example `pptx: 1 element with filters or masks drawn as an image (fallback='drop' keeps it as
-shapes); 2 hover interactions dropped (resting state)`.
+The export's `ExportLossWarning` counts the pictures and dropped text effects, for example `pptx: 1 element
+with filters or masks drawn as an image (fallback='drop' keeps it as shapes)`.
 
 ```python
 card = svg.Document(width=200, height=100)
@@ -403,92 +576,6 @@ picture = svg.Document.open("memo.tex")
 svg.show(page, picture)
 ```
 
-## Page sizes
-
-`size=` names a canvas instead of a width and height. Paper and card sizes keep their real units, so the
-`viewBox` counts in millimeters or inches and plain numbers inside are millimeters or inches; screen sizes
-are pixels. `dpi=` on raster exports then gives the real size in pixels:
-
-```python
-poster = svg.Document(size="a4")                     # 210 x 297 mm; coordinates are millimeters
-poster.rect(10, 10, 190, 277, fill="none", stroke="black", stroke_width=0.5)
-poster.rect(20, 20, 170, 40, fill="steelblue")
-poster.text("Poster", x=105, y=48, font_size=20, text_anchor="middle", fill="white")
-poster.save("poster.png", dpi=150)                   # 1241 x 1755 pixels
-wide = svg.Document(size="a4-landscape")             # any name turns with -landscape or -portrait
-wide.rect(20, 20, 257, 40, fill="tomato")
-slide = svg.Document(size="slide-16:9")              # 1280 x 720, PowerPoint's default slide size
-slide.rect(80, 80, 1120, 160, fill="teal")
-typed = svg.Document(size=svg.sizes.letter.landscape)  # svg.sizes.<name> is a PageSize (width, height, units)
-typed.rect(0.5, 0.5, 10, 1.5, fill="gold")
-svg.registry.size("poster-50x70", "50cm", "70cm")         # your own, also svg.sizes.poster_50x70
-print(svg.registry.size.list()[:6], svg.sizes.poster_50x70.landscape)
-svg.registry.size.unregister("poster-50x70")
-svg.show(poster, wide, slide, typed)
-```
-
-`svg.sizes.<name>` gives a `PageSize` for every registered size with the name turned into an identifier
-(`svg.sizes.slide_16_9`, `svg.sizes.instagram_story`), so an editor completes it; `.landscape` and `.portrait`
-turn it. `Document(size=...)`, `Scene.size` and a project's `size` take a name or a `PageSize`.
-`svg.sizes.list()` lists them, as above; `svg.registry.size.unregister(name)` removes yours, and packages ship sizes
-through the `svgwriter.size` entry-point group (see [Write an extension](extending/packages.md)).
-
-| Kind | Names |
-|---|---|
-| Paper (mm) | `a0` to `a7`, `b4`, `b5`, `business-card-eu`, `envelope-dl`, `envelope-c5` |
-| Paper (in) | `letter`, `legal`, `tabloid`, `executive`, `half-letter`, `business-card`, `postcard`, `envelope-10` |
-| Photos and posters (in) | `photo-4x6`, `photo-5x7`, `photo-8x10`, `poster-18x24`, `poster-24x36` |
-| Slides and video (px) | `slide-16:9`, `slide-4:3`, `video-480p`, `video-720p`, `video-1080p`, `video-1440p`, `video-4k`, `youtube-thumbnail` |
-| Social images (px) | `instagram-post`, `instagram-portrait`, `instagram-story`, `og-image`, `youtube-banner`, `facebook-cover`, `x-post`, `x-header`, `linkedin-post`, `linkedin-banner`, `pinterest-pin` |
-| Web ads (px) | `ad-leaderboard` (728 x 90), `ad-rectangle` (300 x 250), `ad-skyscraper` (160 x 600), `ad-mobile-banner` (320 x 50) |
-| Devices (px) | `phone` (360 x 760), `tablet` (820 x 1180), `laptop` (1440 x 900), `desktop` (1280 x 800), the default screens of `svg.mockups.Phone`, `Tablet`, `Laptop` and `Browser` |
-| Icons (px) | `favicon` (32), `apple-touch-icon` (180), `android-icon` (192), `icon` (512), `app-store-icon` (1024) |
-
-`svgwriter sizes` lists them with their dimensions, `Scene` subclasses take the same names
-(`size = "instagram-story"`), and [project files](projects.md) use them for `size`.
-
-## Pages and slides
-
-PDF and PowerPoint hold several drawings. Pass a list to `export` or `save` to write one page or
-slide per document, and use `Document.open_all` to read them all back as a list:
-
-```python
-cover = svg.Document(160, 90)
-cover.rect(0, 0, 160, 90, fill="navy")
-cover.text("Results", x=80, y=50, font_size=20, text_anchor="middle", fill="white")
-body = svg.Document(120, 80)
-body.rect(10, 10, 100, 60, rx=8, fill="seagreen")
-svg.Document.save_all([cover, body], "report.pdf")            # two pages, each its own size
-svg.Document.save_all([cover, body], "deck.pptx")             # two slides
-pages = svg.Document.open_all("report.pdf")             # [Document, Document]
-second = svg.Document.open("deck.pptx", slide=1)        # one slide, as before
-svg.show(cover, body, second)
-```
-
-A PDF page takes the size of its document. A PowerPoint deck has one slide size, so it fits the
-widest and the tallest drawing, and smaller drawings are centered on their slides. An icon sprite
-(`svg.Document.save_all(icons, "icons.sprite.svg")`) holds one `<symbol>` per drawing. Saving one document
-to a multi-page format writes a single page; the other formats hold one drawing and raise `ValueError` for
-a list, naming the formats that take several. The low-level `load` returns the list too when
-the page option is `None` (`page=None` for PDF, `slide=None` for PowerPoint); `Document.open` reads
-one page and `Document.open_all` reads every page, or wraps a single-page file in a list of one.
-
-Physical sizes, `dpi=` and `units_per_inch=` are in [Print and color](print-and-color.md);
-diagram files (Graphviz, Mermaid, PlantUML, D2, LaTeX math) are in [Diagrams and graphs](diagrams.md), and
-PowerPoint, Word and Excel files in [PowerPoint, Word and Excel](office.md).
-
-## HTML pages
-
-`doc.save("page.html")` writes a standalone page with the drawing inline. The SVG stays static;
-interaction is attached by the page, by element id:
-
-```python
-# doc.save("page.html", title="Demo", css="#logo:hover { opacity: 0.7 }",
-#          handlers={"logo": {"click": "this.style.fill = 'red'"}})
-```
-
-Opening an HTML file reads its first inline `<svg>`.
-
 ## Logos and app icons
 
 Keep a logo as a Python function with variants and generate every asset from it. Output is deterministic,
@@ -525,62 +612,9 @@ As a project, `svgwriter new brand --preset logo` starts the same idea: `logo(do
 
 ## Your own formats
 
-A format is a class: the class line declares its name and extensions, and `write`, `read` or both say
-what it does. Creating the class registers it, so `doc.save`, `doc.export`, `svg.Document.open` and
-`svg.Document.from_string` use it at once.
-
-```python
-class Lines(svg.formats.Format, name="lines", extensions=(".lines",), binary=False):
-    """One polyline per text line of x,y pairs."""
-
-    def write(self, document, **options):
-        lines = [" ".join(f"{x:g},{y:g}" for x, y in shape.to_path().nodes) for shape in document]
-        return "\n".join(lines)
-
-    def read(self, data, **options):
-        out = svg.Document()
-        for line in data.decode().splitlines():
-            out.add(svg.polyline([tuple(map(float, p.split(","))) for p in line.split()],
-                                 fill="none", stroke="black"))
-        return out
-
-zigzag = svg.Document(120, 60)
-zigzag.add(svg.polyline([(10, 50), (40, 10), (70, 50), (100, 10)], fill="none", stroke="crimson", stroke_width=4))
-zigzag.save("zigzag.lines")
-again = svg.Document.open("zigzag.lines")
-svg.registry.format.unregister("lines")                      # plugins and tests can clean up
-svg.show(zigzag, again)
-```
-
-`binary=True` (the default) means `write` returns `bytes`; `multipage=True` means `write` also takes a
-list of documents and `read` returns a list when its page option (`page_option=`, `"page"` by default)
-is None. `svg.formats.writer(path)` and `svg.formats.reader(path)` find a format by name, extension or
-file path; an extension of several parts (`.sprite.svg`) wins over its last part. `read_extensions=` adds extensions the format only reads: the `svg` format also reads `.svgz`
-while `.svgz` writes through the `svgz` format, and Excalidraw also reads `.json`. A readable format
-that defines `recognizes(self, data)` (look at the head only; return `True` for your signature) is
-found from content too, at the `priority=` given in the class line (0 by default; see
-[Opening files](#opening-files-how-the-format-is-chosen)). `mime=` gives its MIME type, which
-`svg.formats.get(mime=)` and the clipboard use ([Formats of your own](extending/formats.md) takes one format through
-all of these). A package can ship formats through the `svgwriter.format` entry-point group (see
-[Write an extension](extending/packages.md)).
-
-### Options
-
-Every call of `write` and `read` checks its options first. A format's options are the keyword-only
-parameters of its `write` and `read`, plus any declared with `write_options=` and `read_options=` for
-what they pass on through `**options` (names, or `"package.module:function"` references whose keyword-only
-parameters count, imported on the first check); `limits=` bounds values with a closed range or a tuple of
-choices. A method that takes `**options` and declares nothing accepts any option, as in the example above.
-
-```python
-class Dots(svg.formats.Format, name="dots", extensions=(".dots",), binary=False, limits={"radius": (0.5, 10)}):
-    def write(self, document, *, radius=1.0):
-        return "\n".join(f"{x:g} {y:g} {radius:g}" for shape in document for x, y in shape.to_path().nodes)
-
-# doc.export("dots", raduis=2)   TypeError: dots has no write option 'raduis'; did you mean 'radius'? (dots write options: radius)
-# doc.export("dots", radius=50)  ValueError: dots: radius must be from 0.5 to 10, not 50
-svg.registry.format.unregister("dots")
-```
-
-`svg.formats.get("png").option_names()` lists a format's write options (`option_names("read")` its read
-options). Reading a write-only format (`.emf`) or writing a read-only one (`.md`, `.dot`) says so by name.
+A format is a class: the class line declares its name, extensions and MIME type, and `write`, `read` or
+both say what it does. Creating the class registers it, so `doc.save`, `doc.export`, `svg.Document.open`,
+`svg.Document.from_string`, detection and the clipboard use it at once. Its options are checked like the
+built-in ones, and a package can ship it through the `svgwriter.format` entry-point group.
+[Formats, converters and renderers](extending/formats.md) builds one format through all of these, with the
+class line's every keyword.

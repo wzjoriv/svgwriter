@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING, Any, Final
 
 from ..._internal._constants import ROLE_CLASS_PREFIX, SCOPE_THEME_KEY
 from ..._internal._generation import bump
+from ..._internal._messages import suggest
 from ..._internal._pictured import Pictured
 from ..._internal._registry import Catalog, Registry
 from ..._internal._theme_frames import (
@@ -48,7 +49,7 @@ from ._resolve import PAINTS, check_role_name, flatten_roles, resolve_role, role
 from ._standard import flat_table, standard
 from ._tables import LazyRoles, LazySpecials, RoleTables
 from ._typed import resolve_typed
-from ._validate import renamed_role, role_hint, suggest
+from ._validate import renamed_role, role_hint
 from .fonts import Fonts
 from .palette import Palette
 

@@ -9,10 +9,9 @@ from typing import TYPE_CHECKING, Any, TypeVar, overload
 
 from .._internal._constants import NON_CONTENT
 from .._internal._editor import by_label
-from .._internal._tree import element_list
 from .._internal._typing import Self
 from ..model.elements.core import Element
-from .ingest import SupportsSVG, to_element
+from .ingest import SupportsSVG, to_element, to_elements
 
 E = TypeVar("E", bound=Element)
 
@@ -29,7 +28,7 @@ class Access:
     root: Svg
 
     def __iadd__(self, elements: Element | SupportsSVG | Iterable[Element]) -> Self:
-        for element in element_list(to_element(elements)):
+        for element in to_elements(elements):
             self._place(element)  # type: ignore[type-var]
         return self
 

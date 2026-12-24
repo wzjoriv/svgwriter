@@ -169,17 +169,15 @@ def _unthemed(node: Element) -> Element:
 
 
 def _released(node: Element) -> Element:
-    """A copy of a reopened *node* without the filters a theme gave its role elements (the theme adds them again)."""
+    """A copy of a reopened *node* without the filters a theme gave its role elements (the theme adds them again).
+
+    A role's filter is written as the ``filter`` attribute; a filter in the inline ``style`` is the element's
+    own (a text effect, say), which beats the role, so it stays.
+    """
     copy = node.clone()
     for element in copy.iter():
-        if not any(name.startswith(ROLE_CLASS_PREFIX) for name in element.classes):
-            continue
-        if "filter" in element.attributes:
+        if "filter" in element.attributes and any(name.startswith(ROLE_CLASS_PREFIX) for name in element.classes):
             del element.attributes["filter"]
-        style = element.style
-        if "filter" in style:
-            del style["filter"]
-            element.style = style
     return copy
 
 
@@ -318,6 +316,21 @@ def _written(element: Element, precision: int) -> ET.Element:
     from .writer import to_string
 
     return ET.fromstring(to_string(element, plain=True, xml_declaration=False, pretty=False, precision=precision))
+
+
+def _rebuilds(cls: Any, element: Element, params: Any, reopened: Callable[[Element], Element], written: ET.Element,
+              precision: int) -> bool:
+    """Whether *cls* built again from *params* draws *element* as *written*.
+
+    The copy is a check, so what it warns about (a layout overflowing) is not said again: the element itself
+    warned when it was drawn.
+    """
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        rebuilt, _ = build(cls, _Decoder(element, reopened).decode(params))
+        _adopt(rebuilt, element)
+        reshaped = element.root.__dict__.get(RESHAPED_KEY) or frozenset()
+        return _matches(_drawn(rebuilt, precision, element.parent), written, reshaped)
 
 
 def _drawn(element: Element, precision: int, context: Element | None) -> ET.Element:
@@ -682,10 +695,7 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
                 verified = cached[1]
             else:
                 with target:
-                    rebuilt, _ = build(cls, _Decoder(element, reopened).decode(params))
-                    _adopt(rebuilt, element)
-                    reshaped = element.root.__dict__.get(RESHAPED_KEY) or frozenset()
-                    verified = _matches(_drawn(rebuilt, precision, element.parent), written, reshaped)
+                    verified = _rebuilds(cls, element, params, reopened, written, precision)
                 element.__dict__[COMPONENT_SAVED] = (key, verified)
         except Exception as error:  # noqa: BLE001 - a class that cannot rebuild itself is saved plain
             notes.add(f"{_label(cls)} couldn't be rebuilt from its arguments ({type(error).__name__}: {error}); "

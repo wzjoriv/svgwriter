@@ -179,7 +179,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
                 raise overwritten(type(self), name, value, parameter)
             self.set(name, value)
         if "attrs" in extra:
-            raise TypeError(f"{type(self).__name__}() takes attributes={{...}} for custom attributes (formerly attrs=)")
+            raise TypeError(f"{type(self).__name__}() takes attributes={{...}} for custom attributes, not attrs=")
         if "z_index" in extra:
             self.z_index = extra.pop("z_index")  # type: ignore[assignment]
         if "z" in extra and not self._z_attribute:

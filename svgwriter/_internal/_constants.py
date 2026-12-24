@@ -63,6 +63,7 @@ __all__ = [
     "LAZY_PATTERNS",
     "LAZY_SHAPES",
     "MATERIAL_LIBRARY",
+    "MESH_FORMAT_LIBRARY",
     "RENDERER_3D_LIBRARY",
     "OPS_PROVIDERS",
     "SHAPE_3D_LIBRARY",
@@ -914,6 +915,8 @@ SHAPE_3D_LIBRARY: Final = "svgwriter.library.scene3d.mesh.primitives"
 FONT_LIBRARY: Final = "svgwriter.ops.typeface"
 """The module whose ``_bundled_typeface()`` makes the built-in family of ``svg.registry.font``."""
 MATERIAL_LIBRARY: Final = "svgwriter.library.scene3d.materials"
+MESH_FORMAT_LIBRARY: Final = "svgwriter.library.scene3d.formats"
+"""The module that registers the built-in 3D model file formats of ``svg.registry.mesh_format``."""
 RENDERER_3D_LIBRARY: Final = "svgwriter.library.scene3d.renderers"
 """The module that registers the built-in 3D renderers of ``svg.registry.renderer3d``."""
 OPS_PROVIDERS: Final = MappingProxyType({"boolean": "svgwriter.ops.boolean", "offset": "svgwriter.ops.offset",

@@ -93,8 +93,8 @@ class Image(
         Separate alpha, broadcastable to ``(H, W)``. Defaults to None.
     space : str, optional
         The color space of an array `source`: a CSS space such as ``"display-p3"``, ``"lab"`` or
-        ``"oklch"`` in its CSS units, or ``"cmyk"``; see :meth:`Pixels.from_array`. Pixels are
-        stored as sRGB. Defaults to ``"srgb"``.
+        ``"oklch"`` in its CSS units, or ``"cmyk"``; see :meth:`Pixels.from_array`. The pixels keep
+        that space; drawing, encoding and filters use their sRGB view. Defaults to ``"srgb"``.
     profile : bytes, optional
         An ICC profile describing an array `source` instead of `space`, such as a printer's CMYK
         profile. Defaults to None.
@@ -115,8 +115,9 @@ class Image(
 
     Notes
     -----
-    The channels are stored as ``float32`` ``(H, W, C)`` sRGB (``C`` is 1 for grayscale,
-    else 3; read with :meth:`to_array`), kept unclipped so colors outside the sRGB gamut survive edits
+    The channels are stored as ``float32`` ``(H, W, C)`` in the image's color space, sRGB unless
+    `space` or `profile` names another (``C`` is 1 for grayscale, else the space's channel count; read
+    with :meth:`to_array`), kept unclipped so colors outside the sRGB gamut survive edits
     until the pixels are encoded, and ``alpha`` is the scalar ``1.0`` when fully opaque, else a float or a
     ``float32`` array that broadcasts against the pixels, kept in the shape
     given (a row, column or full grid). :attr:`color` is the pixels as a ``(H, W)``

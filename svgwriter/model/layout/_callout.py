@@ -50,13 +50,13 @@ class Callout(Overlay):
         ``"shout"``, another name in ``svg.registry.callout``, or an outline function. Defaults to
         ``"speech"``.
     tail : str or (length, length), optional
-        The point of the box the tip starts from: ``"bottom-left"``, ``"bottom"``, ``"bottom-right"``,
-        ``"left"``, ``"right"``, ``"top-left"``, ``"top"``, ``"top-right"``; or the tip itself as an
+        The point of the box the tip starts from: ``"bottom_left"``, ``"bottom"``, ``"bottom_right"``,
+        ``"left"``, ``"right"``, ``"top_left"``, ``"top"``, ``"top_right"``; or the tip itself as an
         ``(x, y)`` point from the box's top-left corner, as :func:`svgwriter.paths.callout` takes it (then
-        `tail_offset` is ignored). Defaults to None: ``"bottom-left"``, or with a `target` the point facing it.
+        `tail_offset` is ignored). Defaults to None: ``"bottom_left"``, or with a `target` the point facing it.
     tail_offset : (length, length), optional
         Where the tip lies from that point, right and down. Defaults to None: 14 out from the box on the
-        tail's side, and 16 in from a corner (``(16, 14)`` for ``"bottom-left"``, ``(-14, 0)`` for
+        tail's side, and 16 in from a corner (``(16, 14)`` for ``"bottom_left"``, ``(-14, 0)`` for
         ``"left"``). Ignored with a `target`.
     target : Element, optional
         An element the tip points at, stopping just off its outline (the edge of a circle, a diamond, a
@@ -201,7 +201,7 @@ class Callout(Overlay):
     def tail(self) -> str | tuple[LayoutLength, LayoutLength] | None:
         """The point of the box the tail's tip starts from, or the tip as an ``(x, y)`` point from the box's top-left.
 
-        None means ``"bottom-left"``, or the point facing :attr:`target`.
+        None means ``"bottom_left"``, or the point facing :attr:`target`.
 
         Raises
         ------
@@ -212,7 +212,7 @@ class Callout(Overlay):
         --------
         >>> import svgwriter as svg
         >>> say = svg.Callout("Hi")
-        >>> say.tail, say.tail_offset = "top-right", (-16, -14)
+        >>> say.tail, say.tail_offset = "top_right", (-16, -14)
         >>> say.parts.bubble.bbox.y < 0
         True
         >>> say.tail = (-30, 60)
@@ -225,7 +225,7 @@ class Callout(Overlay):
     @tail.setter
     def tail(self, value: str | Sequence[LayoutLength] | None) -> None:
         if value is None or isinstance(value, str):
-            self._tail = None if value is None else point_name(value).replace("_", "-")
+            self._tail = None if value is None else point_name(value)
             return
         if len(value) != 2:
             raise ValueError(f"tail is a point name or an (x, y) pair, got {value!r}")
@@ -314,8 +314,8 @@ class Callout(Overlay):
         else:
             column = "left" if dx < -width / 2 else "right" if dx > width / 2 else ""
             row = "top" if dy < -height / 2 else "bottom" if dy > height / 2 else ""
-            name = "-".join(part for part in (row, column) if part) or ("right" if abs(dx) >= abs(dy) else "bottom")
-        fx, fy = POINTS[name.replace("-", "_")]
+            name = "_".join(part for part in (row, column) if part) or ("right" if abs(dx) >= abs(dy) else "bottom")
+        fx, fy = POINTS[name]
         bx, by = fx * width, fy * height
         hit = outline_hit(target, self, (bx, by), (cx, cy))
         ex, ey = box_exit(box, bx - cx, by - cy) if hit is None else hit
@@ -401,7 +401,7 @@ class Callout(Overlay):
         scale = self._scale
         point = self._tail if aim is None and isinstance(self._tail, tuple) else None
         tail = (self._tail if isinstance(self._tail, str) else CALLOUT_TAIL) if aim is None else aim[0]
-        fx, fy = POINTS[tail.replace("-", "_")]
+        fx, fy = POINTS[tail]
         offset = self._tail_offset
         if point is not None:
             fx = fy = 0.0

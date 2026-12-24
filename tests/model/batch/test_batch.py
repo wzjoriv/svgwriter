@@ -168,6 +168,18 @@ def test_text_and_instance_items_turn_about_their_anchor_in_both_states():
     assert copies.bbox.height > 4
 
 
+@pytest.mark.parametrize("extra", [
+    lambda: svg.Animate(attribute_name="opacity", values="1;0", dur=1),
+    lambda: svg.Title("blinking"),
+])
+def test_a_compact_batch_with_an_animation_or_title_keeps_its_box_in_layouts(extra):
+    blinking = svg.batch.rects([0, 6], 0, 4, 20)
+    blinking.add(extra())
+    assert blinking.compact and blinking.visual_bbox == pytest.approx(svg.BBox(0, 0, 10, 20))
+    row = svg.HStack(blinking, svg.rect(0, 0, 5, 5), gap=2)
+    assert row[1].bbox.x == pytest.approx(12)
+
+
 def test_clones_share_nothing_mutable():
     batch = svg.batch.circles([0, 1], 0, 1)
     copy = batch.clone().set(r=[5, 6]).translate(1)

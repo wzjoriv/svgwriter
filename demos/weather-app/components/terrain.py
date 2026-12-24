@@ -88,6 +88,6 @@ def terrain(info: dict[str, str], towns: list[dict[str, str]], *, colormap: svg.
         tag = svg.HStack(svg.text(row["town"], font_size=12, font_weight="bold").as_role("terrain.label"),
                          svg.text(f"{row['temperature']}°", font_size=12).as_role("terrain.value"), gap=6,
                          padding=(4, 8), corner_radius=8, fill="terrain.tag", align="center")
-        tag.translate(head.x - tag.bbox.width / 2, head.y - tag.bbox.height)
+        tag.place(head, at="bottom_center")
         marks.append(tag)
     return view, marks

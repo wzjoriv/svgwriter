@@ -1,4 +1,4 @@
-"""A bar chart: one bar per row, scaled to the tallest value, a label under each bar."""
+"""A bar chart laid out as a row of columns: each column stacks a value, its bar and a label."""
 
 from typing import NamedTuple
 
@@ -9,18 +9,16 @@ from data import Row
 class BarChart(NamedTuple):
     """The chart and its bars, in row order, so a caller can animate or highlight one."""
 
-    group: svg.Group
+    group: svg.HStack
     bars: list[svg.Rect]
 
 
-def bar_chart(rows: list[Row], *, x: float, y: float, width: float, height: float, fill: float = 0.7) -> BarChart:
-    """Bars for *rows* in the box at (x, y); each bar takes *fill* of its slot's width."""
-    group, bars = svg.Group(), []
+def bar_chart(rows: list[Row], *, width: float, height: float, fill: float = 0.7) -> BarChart:
+    """Bars for *rows* in a row *width* wide, the tallest *height* high; each bar takes *fill* of its column."""
     top = max(row.value for row in rows)
-    step = width / len(rows)
-    for index, row in enumerate(rows):
-        tall = height * row.value / top
-        left = x + index * step + step * (1 - fill) / 2
-        bars.append(group.rect(left, y + height - tall, step * fill, tall, rx=1.5).as_role("shape"))
-        group.text(row.label, x=left + step * fill / 2, y=y + height + 8, text_anchor="middle").as_role("caption")
-    return BarChart(group, bars)
+    column = width / len(rows)
+    bars = [svg.rect(0, 0, column * fill, height * row.value / top, rx=1.5).as_role("shape") for row in rows]
+    columns = [svg.VStack(svg.text(f"{row.value:g}").as_role("caption"), bar, svg.text(row.label).as_role("caption"),
+                          gap=3, width=column, align="center")
+               for row, bar in zip(rows, bars, strict=True)]
+    return BarChart(svg.HStack(*columns, align="end"), bars)

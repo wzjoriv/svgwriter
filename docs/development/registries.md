@@ -42,8 +42,9 @@ svg.registry.effect.unregister("ember")
 ```
 
 A taken name raises `ValueError` naming the function or module that owns it, built-ins included;
-`replace=True` replaces one on purpose. `svg.errors.UnknownNameError` is a `KeyError`, a `ValueError` and an
-`AttributeError`, and every lookup raises it with one message, whether by call or attribute:
+`replace=True` replaces one on purpose. `svg.errors.UnknownNameError` is a `KeyError` and a `ValueError`, and every lookup raises it with one
+message, whether by call or attribute; read as an attribute it is the `svg.errors.UnknownMemberError` subclass,
+also an `AttributeError`, so `hasattr` works while a property that looks a name up never hides the error:
 `el.effect.neonn` and `el.effect("neonn")` both say
 `unknown effect 'neonn'; did you mean 'neon'? (svg.registry.effect adds one)`.
 
@@ -97,6 +98,7 @@ access stays flat (`svg.registry.gradient`). The Guide column links to the secti
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
 | `svg.registry.format` | an `svg.formats.Format` subclass (the class line registers it) | `doc.save("x.ext")`, `Document.open`, `svg.formats` | [Your own formats](../guides/export.md#your-own-formats) |
+| `svg.registry.mesh_format` | an `svg.scene3d.MeshFormat` subclass: a 3D model file format with its extensions, `recognizes`, `read` and `write` (`@svg.registry.mesh_format(name=)`); the built-in `glb`, `gltf`, `obj`, `stl`, `ply` and `off` | `svg.scene3d.load(path)`, `node.save(path)`, `node.export(name)`, `svg.scene3d.formats` | [Model files](../guides/3d.md#model-files) |
 | `svg.registry.converter` | an `svg.formats.Converter` subclass, for Python objects you don't own | `doc.add(obj)`, `svg.Document.from_object(obj)`, `doc.to_object(name)`, `doc.draw_on(target)`, `svg.converters` | [Your own classes](../guides/python-objects.md#your-own-classes) |
 | `svg.registry.renderer` | `f(document, seconds)` returning PNG bytes or an RGBA array | `svgwriter animate --renderer`, `svg.renderers` | [Renderers](../guides/extending/formats.md#renderers) |
 | `svg.registry.renderer3d` | `f(job)` turning an `svg.scene3d.renderers.RenderJob` (world, camera, size, options) into an `svg.scene3d.renderers.RenderResult` (the view's children); the built-in `vector` and `raster` | `View3D(renderer=name)`, saved views, `svg.scene3d.renderers` | [Renderers](../guides/3d.md#renderers) |

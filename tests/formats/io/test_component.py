@@ -750,3 +750,16 @@ def test_a_file_reopened_in_the_theme_that_made_it_keeps_its_components(name: st
         again = svg.Document.from_string(text)
         assert again.theme is roomy and isinstance(again[-1], svg.CodeBlock)
         assert again.to_string() == text
+
+
+def test_a_role_element_keeps_its_own_effect_when_its_layout_reopens() -> None:
+    doc = svg.Document(240, 80)
+    word = svg.text("Ember", x=10, y=60, font_size=48).as_role("title")
+    word.effect("fire")
+    doc.add(svg.VStack(word))
+    text = doc.to_string()
+    _reopened_like_plain(text)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        (again,) = [node for node in svg.Document.from_string(text).root if node.tag == "g"]
+    assert isinstance(again, svg.VStack) and "filter" in again[0].style

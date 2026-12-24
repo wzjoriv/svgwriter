@@ -9,6 +9,7 @@ import weakref
 from typing import TYPE_CHECKING, Any, Literal
 
 from ..._internal._component import component
+from ..._internal._messages import count
 from ...model.elements.core import Element
 from ...model.elements.structure import Group
 from ._constants import CHART_HEIGHT, CHART_WIDTH, HELD, PLOT
@@ -111,7 +112,7 @@ class Plot(Chart):
         for pick in picks:
             if isinstance(pick, int) and not isinstance(pick, bool):
                 if not -len(layers) <= pick < len(layers):
-                    raise ValueError(f"Plot right={pick} is out of range for {len(layers)} layers")
+                    raise ValueError(f"Plot right={pick} is out of range for {count(len(layers), 'layer')}")
                 found.add(pick % len(layers))
             else:
                 index = next((i for i, layer in enumerate(layers) if layer is pick), None)

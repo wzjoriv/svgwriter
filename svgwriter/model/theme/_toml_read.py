@@ -9,6 +9,7 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._messages import suggest
 from ...errors import ThemeError
 from ..color.color import Color
 from ._constants import (
@@ -27,7 +28,6 @@ from ._constants import (
     SIDE_KEYS,
     THEME_FILE_SUFFIX,
 )
-from ._validate import suggest
 
 if TYPE_CHECKING:
     import tomlkit

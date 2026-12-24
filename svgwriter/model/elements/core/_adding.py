@@ -130,7 +130,7 @@ class AddedPaths(_Adding):
         if found is None:
             found = _drawing_names().get(name)
         if found is None:
-            raise SHAPES._missing(name)
+            raise SHAPES._missing(name, attribute=True)
         return found
 
     def _names(self) -> builtins.list[str]:
@@ -234,6 +234,7 @@ class AddedComponents(_Adding):
         Wave: type[svgwriter.library.paths.Wave]
         charts: svgwriter.library.components._ChartsComponents
         formats: svgwriter.library.components._FormatsComponents
+        geo: svgwriter.library.components._GeoComponents
         mockups: svgwriter.library.components._MockupsComponents
         scene3d: svgwriter.library.components._Scene3DComponents
         ui: svgwriter.library.components._UiComponents

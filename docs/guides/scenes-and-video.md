@@ -1,13 +1,92 @@
 # Scenes and video
 
-Motion driven by Python rather than written as SMIL: scenes, per-frame updates, reusable per-frame animations, video
-files in and out, and baking that motion back into SMIL so an SVG plays it in a browser. Element animation
-itself (presets, easing, tweening) is in the [Animation guide](animation.md).
+To animate with Python, write a scene: a class that draws once in `build` and sets each moment in `step`.
+`snapshot(t)` shows any moment, and `save` writes a video, a GIF or an SVG that plays in a browser:
+
+```python
+import svgwriter as svg
+
+class Pulse(svg.video.Scene):
+    width, height, fps, duration = 120, 120, 24, 2.0
+
+    def build(self, doc):
+        doc.rect(0, 0, 120, 120, fill="midnightblue")
+        self.dot = doc.circle(60, 60, 10, fill="gold")
+
+    def step(self, seconds):
+        self.dot.r = 10 + 30 * seconds / self.duration
+
+pulse = Pulse()
+pulse.save("pulse.gif")     # no ffmpeg needed; .mp4 and .webm need a video backend
+pulse.snapshot(1.0)         # the frame at 1 s
+```
+
+This page covers scenes, how Python and SMIL motion combine in them, reusable per-frame animations,
+baking Python motion into SMIL so a plain SVG plays it, writing and reading video files, and video
+placed in a drawing. Presets, easing and tweening themselves are in the [Animation guide](animation.md).
+
+## Scenes
+
+A `svg.video.Scene` subclass is one animation. Its class attributes are:
+
+| Attribute | Default | What it sets |
+|---|---|---|
+| `width`, `height` | 640 by 360 | the size of the document `build` draws into |
+| `size` | None | a named size instead (`"video-1080p"`, `svg.sizes.instagram_story`; see [Page sizes](export.md#page-sizes)), which sets `width` and `height` |
+| `fps` | 30 | frames per second of videos, GIFs and `frames()` |
+| `duration` | the end of the last SMIL animation | seconds rendered; a scene with only Python motion must set it |
+| `renderer` | `"raster"` | what draws each frame (see [Video files](#video-files)) |
+| `theme` | the current theme | the document's [theme](themes.md), such as `svg.themes.get("one").dark` |
+| `loop` | False | bake animations that repeat forever (see [Baking](#baking-python-animation-into-smil)) |
+
+`build(doc)` draws into an empty document of that size once, and `step(seconds)` sets the state for each
+frame. SMIL animations in the drawing play as well, so a scene can use presets, Python, or both.
+
+```python
+pulse = Pulse()
+still = pulse.snapshot(1.0).export("png")  # PNG bytes of the frame at 1 s
+frames = list(pulse.frames())    # 48 frames, not encoded
+frames[12].save("frame.png")    # one frame as an image; frames[12].export("webp") for bytes
+# pulse.to_video()               # the video as svg.video.Footage, cached
+# pulse.save()                   # Pulse.mp4; or save("pulse.png") for numbered frames
+frames[12]
+```
+
+`build` receives the document rather than returning one, so the size is declared once, as class
+attributes, and `build` holds only drawing code. It runs when the scene is created; keep the elements
+that `step` changes on `self`, and read the document as `scene.document`. `step` gets absolute time, so
+frames can be drawn in any order. In a notebook a scene displays as its animated SVG; once you move it
+yourself (`scene.step(t)`, `scene.snapshot(t)` or `scene.time = t`) it shows that moment as a still, and
+`scene.time = None` plays it again. `svg.video.Scene(doc)` animates an existing document as it is (a
+class that defines `build` refuses one with a `TypeError`), and `name=` sets the name output files take.
+
+`scene.save(path)` takes `fps=`, `duration=`, `renderer=` and `encoder=` for one call; with no path it writes
+`<Name>.mp4`. In the browser, `await scene.save_async(path)` saves without blocking the page.
+`snapshot(progress=0.5)` reads a moment as a share of the duration instead; passing both `seconds` and
+`progress` raises `ValueError`. A scene whose duration is neither set nor given by SMIL raises a
+`ValueError` asking for `duration=` when it renders.
+
+A file can hold any number of scenes. A class whose name starts with `_` is skipped, so a shared base
+class stays out of the list. `svg.video.load_scenes(path, names)` returns them, and the command line
+renders them:
+
+```console
+$ python -m svgwriter animate scenes.py --list            # print the scene names
+$ python -m svgwriter animate scenes.py                   # every scene to <Name>.mp4
+$ python -m svgwriter animate scenes.py Intro Outro --format gif
+$ python -m svgwriter animate scenes.py:Intro -o intro.webm
+$ python -m svgwriter animate mypackage.scenes:Intro      # an importable module
+$ python -m svgwriter render scenes.py Intro --at 1.5   # one frame to Intro.png
+```
+
+`--fps`, `--duration` and `--renderer` override the scene's settings. An `.svg` file is accepted too and
+plays its SMIL. The course lesson {doc}`Scenes <../tutorial/07_motion/03_scenes/index>` builds scenes step by
+step, and {doc}`An explainer video <../tutorial/07_motion/04_explainer_video/index>` puts several together.
 
 ## Python updates and SMIL together
 
-A scene can drive the same drawing from Python (`step`) and from SMIL. For each
-frame at time `t`:
+A scene can drive the same drawing from Python (`step`) and from SMIL presets. For each frame at
+time `t`:
 
 1. `step(t)` runs first and changes the document;
 2. SMIL is then applied at `t` on a copy of the result (`doc.snapshot(t)`), and that copy is drawn.
@@ -21,8 +100,6 @@ first (see [Baking](#baking-python-animation-into-smil)). Video, GIF, APNG and W
 and `scene.snapshot(t)` returns the frame at `t` with per-frame animations, `step` and SMIL applied.
 
 ```python
-import svgwriter as svg
-
 class Drift(svg.video.Scene):
     width, height, fps = 120, 120, 24     # duration: 2 s, the last SMIL end
 
@@ -37,127 +114,6 @@ class Drift(svg.video.Scene):
 frame = Drift().snapshot(1.0)                   # cx 60 from Python, r 20 from SMIL, fully faded in
 frame
 ```
-
-## Video files
-
-`to_video()` draws every frame and hands it to a video backend (ffmpeg, when it is installed), returning the
-video as `svg.video.Footage`; `footage.save(path)` copies it out. A document plays its SMIL; a scene runs its
-Python too:
-
-```python
-doc = svg.Document(100, 100)
-doc.circle(50, 50, 20, fill="tomato").animate.fade_in(duration=1)
-
-# doc.to_video(fps=30).save("fade.mp4")
-# doc.save("fade.webm", fps=30)          # the same in one step: .mp4, .webm, .mov and .m4v
-# Pulse().to_video(format="gif")         # a scene (below); also "webm", "mov", "m4v", "apng"
-doc
-```
-
-Videos are kept in a cache by content: rendering the same drawing with the same settings again returns
-the cached file at once, and any change to the drawing at any frame renders anew. The cache holds the 64
-most recently used videos, up to 1 GB, and `svg.video.clear_cache()` empties it (`SVGWRITER_VIDEO_CACHE`
-moves it); `to_video(cache=False)` skips it.
-
-The built-in `"raster"` renderer returns raw RGBA frames. Any callable `renderer(document, seconds)` that
-returns PNG bytes or a uint8 `(H, W, 4)` array works, as does a `"module:function"` name; a custom
-renderer is known to the cache only by its name, so pass `cache=False` while changing one. With no backend
-that can write the file, saving raises `FFmpegNotFoundError` before any rendering; GIF, APNG and numbered
-PNG frames always work, through the built-in encoders. A stalled ffmpeg is stopped, with every process it
-started, after two minutes without progress.
-
-To work with frames rather than a video, `svg.video.frames(doc, fps=, renderer="raster")` yields each
-`svg.video.Frame` without encoding; `frame.save("frame.png")` writes one as PNG, JPEG or WebP and
-`frame.export("webp")` returns the file's bytes.
-
-## Choosing a video backend
-
-A video backend writes frames into video files, reads them back, or both. Four are built in, tried in this
-order:
-
-| Backend | Writes | Reads | Runs when |
-|---------|--------|-------|-----------|
-| `ffmpeg` | every container ffmpeg knows: `.mp4`, `.webm`, `.mov`, `.m4v`, `.mkv`, `.gif`, `.apng`, PNG frames | any video | the ffmpeg program is found (`SVGWRITER_FFMPEG`, else `PATH`) |
-| `pyav` | `.mp4`, `.m4v`, `.mov`, `.mkv`, `.webm` | any video | the optional `av` package is installed (`pip install "pysvgwriter[video]"`) |
-| `webcodecs` | `.mp4`, `.m4v`, `.mov`, `.webm` | the same | in the browser (Pyodide), through the page's `VideoEncoder` and `VideoDecoder` |
-| `builtin` | `.gif`, `.apng`, PNG frames | nothing | always |
-
-Each call takes the first backend that runs here and handles the file, so the same script makes MP4 with
-ffmpeg on a desktop and with WebCodecs in a browser, and GIF anywhere. `svgwriter doctor` lists the
-backends and marks the one in use. To pick one, pass it per call or for the session:
-
-```python
-doc.to_video(format="gif", encoder="builtin")              # this call only
-svg.video.backends.use("builtin")                          # from now on
-svg.video.backends.use(None)                               # automatic again
-with svg.video.backends.use("builtin"):                    # inside the block only
-    doc.to_video(format="apng")
-# doc.save("fade.mp4", encoder="pyav")                     # also doc.save, scene.save, footage.save
-# svg.video.Footage("clip.mp4", decoder="pyav")            # reading
-```
-
-Every API that writes video takes `encoder=` (`doc.to_video`, `doc.save` of a video file, `scene.to_video`,
-`scene.save`, `footage.save`, `sweep.save`, `svgwriter animate --encoder`), and `Footage` takes `decoder=`. A chosen
-backend that cannot handle the file raises a `ValueError` naming the ones that can. Settings live on the
-backend: `svg.video.backends.ffmpeg.configure(executable="/opt/ffmpeg/bin/ffmpeg")` is an ffmpeg backend
-that runs that program, usable wherever a name is. Earlier versions spelled this `ffmpeg="/path"`, which now
-raises an error showing the new form.
-
-Your own backend subclasses `svg.video.VideoBackend`, names the suffixes it writes and reads, and registers
-with `svg.registry.video_backend.register(backend)`. Automatic selection tries it after the built-in ones,
-except that a backend naming a suffix comes before one that takes any file.
-
-## Scenes
-
-A `svg.video.Scene` subclass is one animation: class attributes set `width`, `height`, `fps`, `duration` and
-`renderer` (defaults 640 by 360, 30 fps, the SMIL length, `"raster"`), and `theme` the document's
-[theme](themes.md) (`theme = svg.themes.get("one").dark`; default the current one), `build(doc)` draws into an empty
-document of that size once, and `step(seconds)` sets the state for each frame. SMIL animations in
-the drawing play as well, so a scene can use presets, Python, or both.
-
-```python
-class Pulse(svg.video.Scene):
-    width, height, fps, duration = 120, 120, 24, 2.0
-
-    def build(self, doc):
-        doc.rect(0, 0, 120, 120, fill="midnightblue")
-        self.dot = doc.circle(60, 60, 10, fill="gold")
-        self.dot.animate.fade_in(0.5)
-
-    def step(self, seconds):
-        self.dot.r = 10 + 30 * seconds / self.duration
-
-pulse = Pulse()
-still = pulse.snapshot(1.0).export("png")  # PNG bytes of the frame at 1 s
-pulse.snapshot(1.0)                    # the same frame as a Document
-frames = list(pulse.frames())    # 48 frames, not encoded
-frames[12].save("frame.png")    # one frame as an image; frames[12].export("webp") for bytes
-# pulse.to_video()               # the video as svg.video.Footage, cached
-# pulse.save()                   # Pulse.mp4; or save("pulse.gif"), save("pulse.png") for numbered frames
-frames[12]
-```
-
-`build` receives the document rather than returning one, so the size is declared once, as class
-attributes, and `build` holds only drawing code. It runs when the scene is created; keep the elements
-that `step` changes on `self`. `step` gets absolute time, so frames can be drawn in any order. In a
-notebook a scene displays as its animated SVG; once you move it yourself (`scene.step(t)`, `scene.snapshot(t)` or
-`scene.time = t`) it shows that moment as a still, and `scene.time = None` plays it again. `svg.video.Scene(doc)`
-animates an existing document as it is.
-
-A file can hold any number of scenes. A class whose name starts with `_` is skipped, so a shared base
-class stays out of the list. `svg.video.load_scenes` returns them, and the command line renders them:
-
-```console
-$ python -m svgwriter animate scenes.py --list            # print the scene names
-$ python -m svgwriter animate scenes.py                   # every scene to <Name>.mp4
-$ python -m svgwriter animate scenes.py Intro Outro --format gif
-$ python -m svgwriter animate scenes.py:Intro -o intro.webm
-$ python -m svgwriter animate mypackage.scenes:Intro      # an importable module
-$ python -m svgwriter render scenes.py Intro --at 1.5   # one frame to Intro.png
-```
-
-`--fps`, `--duration` and `--renderer` override the scene's settings. An `.svg` file is accepted too and
-plays its SMIL. See `tutorial/07_motion/03_scenes/scenes.py`.
 
 ## Per-frame animations
 
@@ -268,6 +224,95 @@ left out and listed in one warning. Baking runs `step` for every sample, so it l
 last moment.
 
 
+## Video files
+
+`to_video()` draws every frame and hands it to a video backend (ffmpeg, when it is installed), returning the
+video as `svg.video.Footage`; `footage.save(path)` copies it out. A document plays its SMIL; a scene runs its
+Python too. `fps=` (30 by default), `duration=` (the end of the last SMIL animation unless given),
+`renderer=`, `format=` and `encoder=` set the rest:
+
+```python
+doc = svg.Document(100, 100)
+doc.circle(50, 50, 20, fill="tomato").animate.fade_in(duration=1)
+
+# doc.to_video(fps=30).save("fade.mp4")
+# doc.save("fade.webm", fps=30)          # the same in one step: .mp4, .webm, .mov and .m4v
+# Pulse().to_video(format="gif")         # a scene; also "webm", "mov", "m4v", "apng"
+doc
+```
+
+Videos are kept in a cache by content: rendering the same drawing with the same settings again returns
+the cached file at once, and any change to the drawing at any frame renders anew. The cache holds the 64
+most recently used videos, up to 1 GB, and `svg.video.clear_cache()` empties it (`SVGWRITER_VIDEO_CACHE`
+moves it); `to_video(cache=False)` skips it.
+
+The built-in `"raster"` renderer returns raw RGBA frames. Any callable `renderer(document, seconds)` that
+returns PNG bytes or a uint8 `(H, W, 4)` array works, as does a `"module:function"` name or one registered
+with `@svg.registry.renderer` (`svg.video.renderers.list()` lists them; see
+[Extending: renderers](extending/formats.md#renderers)). A custom renderer is known to the cache only by
+its name, so pass `cache=False` while changing one.
+
+With no backend that can write the file, saving raises `svg.errors.FFmpegNotFoundError` before any
+rendering; GIF, APNG and numbered PNG frames always work, through the built-in encoders. When ffmpeg runs
+but fails, `svg.errors.FFmpegError` carries its exit status and the end of its error output. A stalled
+ffmpeg is stopped, with every process it started, after two minutes without progress.
+`svg.video.find_ffmpeg()` returns the program svgwriter would run, or raises the same error.
+
+To work with frames rather than a video, `svg.video.frames(doc, fps=, duration=, renderer="raster")` yields
+each `svg.video.Frame` without encoding, and `update=` takes a function `update(doc, seconds)` that
+changes the drawing before each frame. A frame knows its `index`, `seconds`, `width` and `height`;
+`frame.save("frame.png")` writes it as PNG, JPEG or WebP and `frame.export("webp")` returns the file's
+bytes. `svg.video.frame_times(fps, duration)` lists the moments a render samples:
+
+```python
+growing = svg.Document(100, 100)
+growing.circle(50, 50, 10, fill="teal")
+
+def grow(drawing, seconds):
+    drawing[0].r = 10 + 30 * seconds              # changes the drawing itself
+
+shots = list(svg.video.frames(growing, fps=4, duration=1, renderer="raster", update=grow))
+print([(shot.index, shot.seconds) for shot in shots], svg.video.frame_times(4, 1))
+svg.show(growing, shots[-1])                     # the drawing as the last update left it, and that frame
+```
+
+## Choosing a video backend
+
+A video backend writes frames into video files, reads them back, or both. Four are built in, tried in this
+order:
+
+| Backend | Writes | Reads | Runs when |
+|---------|--------|-------|-----------|
+| `ffmpeg` | every container ffmpeg knows: `.mp4`, `.webm`, `.mov`, `.m4v`, `.mkv`, `.gif`, `.apng`, PNG frames | any video | the ffmpeg program is found (`SVGWRITER_FFMPEG`, else `PATH`) |
+| `pyav` | `.mp4`, `.m4v`, `.mov`, `.mkv`, `.webm` | any video | the optional `av` package is installed (`pip install "pysvgwriter[video]"`) |
+| `webcodecs` | `.mp4`, `.m4v`, `.mov`, `.webm` | the same | in the browser (Pyodide), through the page's `VideoEncoder` and `VideoDecoder` |
+| `builtin` | `.gif`, `.apng`, PNG frames | nothing | always |
+
+Each call takes the first backend that runs here and handles the file, so the same script makes MP4 with
+ffmpeg on a desktop and with WebCodecs in a browser, and GIF anywhere. `svgwriter doctor` lists the
+backends and marks the one in use. To pick one, pass it per call or for the session:
+
+```python
+doc.to_video(format="gif", encoder="builtin")              # this call only
+svg.video.backends.use("builtin")                          # from now on
+svg.video.backends.use(None)                               # automatic again
+with svg.video.backends.use("builtin"):                    # inside the block only
+    doc.to_video(format="apng")
+# doc.save("fade.mp4", encoder="pyav")                     # also doc.save, scene.save, footage.save
+# svg.video.Footage("clip.mp4", decoder="pyav")            # reading
+```
+
+Every API that writes video takes `encoder=` (`doc.to_video`, `doc.save` of a video file, `scene.to_video`,
+`scene.save`, `footage.save`, `sweep.save`, `svgwriter animate --encoder`), and `Footage` takes `decoder=`. A chosen
+backend that cannot handle the file raises a `ValueError` naming the ones that can. Settings live on the
+backend: `svg.video.backends.ffmpeg.configure(executable="/opt/ffmpeg/bin/ffmpeg")` is an ffmpeg backend
+that runs that program, usable wherever a name is. Earlier versions spelled this `ffmpeg="/path"`, which now
+raises an error showing the new form.
+
+Your own backend subclasses `svg.video.VideoBackend`, names the suffixes it writes and reads, and registers
+with `svg.registry.video_backend.register(backend)`. Automatic selection tries it after the built-in ones,
+except that a backend naming a suffix comes before one that takes any file.
+
 ## Video in
 
 `svg.video.Footage(path)` reads a video lazily through a video backend (`decoder=` picks one, as above):
@@ -275,7 +320,17 @@ last moment.
 iterating streams every frame. Slices and `footage.trim(start, end)` (in seconds) are views of the same
 frames, so cutting costs nothing until a frame is used; `footage.save(path)` writes a view as a new file.
 `svg.video.Footage.from_array(frames, fps=)` makes footage from a `(count, height, width[, channels])` array
-or a list of images.
+or a list of images. `len(footage)` is the frame count, and `fps`, `duration` (seconds), `width`, `height`
+and `poster` (the first frame) describe it:
+
+```python
+import numpy as np
+
+fade = svg.video.Footage.from_array(np.linspace(0, 1, 12)[:, None, None] * np.ones((12, 45, 80)), fps=6)
+print(len(fade), fade.fps, fade.duration, fade.width, fade.height)
+second = fade.trim(1, 2)                  # a view of the second second
+svg.show(fade[0], second[0], fade.frame(1.9))
+```
 
 In the browser, frames come from the page's WebCodecs decoder, which only answers asynchronously:
 `footage = await svg.video.Footage("clip.mp4").load_async()` decodes every frame once, and the footage it
@@ -300,8 +355,11 @@ doc
 `start` is the second of footage shown when the document begins; at document time `t` the frame at
 `start + t` shows, holding the last frame at the end unless `loop=True`. `time` picks the still frame (the
 poster, `start` by default). `controls`, `autoplay` (on by default), `loop` and `muted` (on by default;
-browsers only autoplay muted video) are the playback switches, and `src=` sets the address browsers play,
-such as a URL for a published page.
+browsers only autoplay muted video) are the playback switches, and stay settable on the element
+(`clip.loop = False`). `src=url` (or `video.src = url` later) sets the address browsers play, such as a URL for a
+published page, while the frames still come from the footage. The poster is embedded as PNG, or as JPEG with
+`format="jpeg"` and `quality=` (1 to 100, 90 by default) for a smaller file, and `video.footage` is the
+footage it shows.
 
 What each output does with a video:
 
