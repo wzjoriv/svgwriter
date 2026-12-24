@@ -6,6 +6,7 @@ from __future__ import annotations
 import math
 import warnings
 from collections.abc import Callable, Iterator
+from typing import Any, cast
 
 import numpy as np
 import pytest
@@ -52,6 +53,12 @@ TARGETS: dict[str, Callable[[svg.Document], svg.Element]] = {
 }
 
 
+def _present(value: Any) -> Any:
+    """*value*, which the test expects to be there."""
+    assert value is not None
+    return value
+
+
 def _inside(target: svg.Element, point: np.ndarray) -> bool:
     """Whether the page *point* lies inside what *target* draws: its shapes' fills, or a text's turned box."""
     if target.tag in ("g", "svg"):
@@ -60,7 +67,7 @@ def _inside(target: svg.Element, point: np.ndarray) -> bool:
         x, y = space_matrix(target).inverse().map(*point)
         box = target.local_bbox
         return box.x <= x <= box.right and box.y <= y <= box.bottom
-    x, y = space_matrix(target.parent).inverse().map(*point)
+    x, y = space_matrix(_present(target.parent)).inverse().map(*point)
     return bool(target.contains(x, y))
 
 
@@ -152,7 +159,7 @@ class TestTailMeetsTheOutline:
                                    gap=30)).translate(10, 20)
         doc.to_string()
         for say, shape in zip(notes, shapes, strict=True):
-            _touches(say, shape)
+            _touches(cast("svg.Callout", say), shape)
 
     @pytest.mark.parametrize("theme", svg.themes.list())
     def test_every_theme(self, theme: str) -> None:
@@ -200,7 +207,7 @@ class TestSavedAndReopened:
         target = TARGETS[kind](doc)
         say = doc.add(svg.Callout("Saved", target=target))
         drawn = say.parts.bubble.d
-        assert say.to_params()["target"] is target
+        assert _present(say.to_params())["target"] is target
         assert "&quot;target&quot;:{&quot;$ref&quot;:" in doc.to_string()
         again = self._reopen(doc)
         opened, = self._callouts(again)
@@ -215,9 +222,10 @@ class TestSavedAndReopened:
         again = self._reopen(doc)
         opened, = self._callouts(again)
         assert is_follower(opened)
-        opened.target.translate(-150, 0)
+        target = _present(opened.target)
+        target.translate(-150, 0)
         again.to_string()
-        _touches(opened, opened.target)
+        _touches(opened, target)
 
     @pytest.mark.parametrize("order", ("target first", "callout first"))
     def test_a_target_that_is_a_component_itself(self, order: str) -> None:
@@ -285,8 +293,8 @@ class TestClonesFollow:
         assert twin.target is moved_target and is_follower(twin)
         moved_target.translate(-200, 100)
         doc.to_string()
-        _touches(twin, moved_target)
-        _touches(sheet[1], target)
+        _touches(cast("svg.Callout", twin), moved_target)
+        _touches(cast("svg.Callout", sheet[1]), target)
 
     def test_a_cloned_connector_follows_and_keeps_its_own_ends(self) -> None:
         doc = _sheet()
@@ -309,7 +317,7 @@ class TestClonesFollow:
         copy = group.clone()
         assert is_follower(copy[1])
         copy[0].translate(50, 0)
-        assert copy[1].bbox.center.x == pytest.approx(70) and badge.bbox.center.x == pytest.approx(20)
+        assert _present(copy[1].bbox).center.x == pytest.approx(70) and _present(badge.bbox).center.x == pytest.approx(20)
 
     def test_a_plain_copy_stops_following(self) -> None:
         doc = _sheet()
@@ -327,9 +335,9 @@ class TestParsedConnectorsFollow:
         doc.line(a, b)
         again = svg.Document.from_string(doc.to_string())
         wire = next(node for node in again.root.iter() if isinstance(node, svg.Connector))
-        assert is_follower(wire) and wire.source.id == a.id
+        assert is_follower(wire) and _present(wire.source).id == a.id
         before = str(wire.d)
-        wire.target.translate(0, 100)
+        _present(wire.target).translate(0, 100)
         assert str(wire.d) != before
         end = wire.d.nodes[-1]
         assert math.hypot((end[0] - 200) / 30, (end[1] - 120) / 15) == pytest.approx(1, abs=1e-3)
@@ -348,7 +356,7 @@ class TestParsedConnectorsFollow:
         again = svg.Document.from_string(doc.to_string())
         wire = next(node for node in again.root.iter() if isinstance(node, svg.Connector))
         assert (wire.start, wire.end, wire.kind) == ("bottom", "left", "elbow")
-        wire.target.translate(0, 50)
+        _present(wire.target).translate(0, 50)
         assert wire.d.nodes[0].tolist() == [20.0, 40.0] and wire.d.nodes[-1].tolist() == [200.0, 170.0]
         assert "connector-start" not in wire.detach().to_string()
 
