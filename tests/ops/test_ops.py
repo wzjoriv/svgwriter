@@ -144,6 +144,19 @@ class TestText:
             assert bold >= regular > 0
             assert ops.text_width("x", font_family=FONT, font_size=20, font_weight=300, font_style="italic") > 0
 
+    @pytest.mark.parametrize("content", ["Hello world", "Hé wörld", "a  b"])
+    @pytest.mark.parametrize("spacing", [{"letter_spacing": 3}, {"word_spacing": 7}, {"letter_spacing": "0.1em",
+                                                                                      "word_spacing": -2}])
+    def test_spacing_matches_the_element(self, content: str, spacing: dict) -> None:
+        element = svg.Text(content, x=0, y=30, font_family=FONT, font_size=20, xml_space="preserve", **spacing)
+        boxes = element.glyph_boxes()
+        laid = boxes[-1].x + boxes[-1].advance - boxes[0].x
+        assert ops.text_width(content, font_family=FONT, font_size=20, **spacing) == pytest.approx(laid)
+        outline = ops.text_outline(content, font_family=FONT, font_size=20, y=30, **spacing)
+        assert outline.bbox.width == pytest.approx(element.bbox.width, abs=1e-3)
+        assert ops.text_width(content, font_family=FONT, font_size=20, **spacing) != pytest.approx(
+            ops.text_width(content, font_family=FONT, font_size=20))
+
     def test_unknown_font_warns_and_falls_back(self) -> None:
         with pytest.warns(UserWarning, match="not found"):
             data = ops.text_outline("A", font_family="No Such Font Family 123", font_size=20)

@@ -51,8 +51,8 @@ sheet
 beside other elements without working out coordinates, place it by its named points: `baseline_left`,
 `baseline_center` and `baseline_right` lie on its baseline, and `right_of(..., align="baseline")` sets two
 texts on one line ([Placing and aligning](geometry.md#placing-and-aligning)). Measurement, outlines and PNG
-output apply all of these; `svg.ops.text_width` measures the plain string, so measure spaced text by its
-`bbox`.
+output apply all of these, and `svg.ops.text_width` and `svg.ops.text_outline` take `letter_spacing=` and
+`word_spacing=` too, so a measured string matches the spaced text drawn.
 
 ## Titles, headings and body text
 
@@ -164,6 +164,7 @@ with the same font the theme draws them in.
 ```python
 print(svg.ops.text_width("Revenue", role="chart.title"))
 print(svg.ops.text_width("Revenue", role="chart.title", theme="paper", font_weight="normal"))
+print(svg.ops.text_width("REVENUE", role="chart.title", letter_spacing="0.1em"))  # tracked capitals
 ```
 
 Text takes part in boolean operations (`rect - text`) and clipping (`art.clip(text)`) through its

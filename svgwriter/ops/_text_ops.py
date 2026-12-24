@@ -29,6 +29,7 @@ if TYPE_CHECKING:
         FontVariantLigatures,
         FontVariations,
         FontWeight,
+        LengthLike,
         OpticalSizing,
     )
 
@@ -101,6 +102,8 @@ def text_width(
     font_optical_sizing: OpticalSizing = "auto",
     font_kerning: FontKerning = "auto",
     font_variant_ligatures: FontVariantLigatures | None = None,
+    letter_spacing: LengthLike | None = None,
+    word_spacing: LengthLike | None = None,
 ) -> float:
     """Advance width of *text* set in the given font.
 
@@ -131,11 +134,17 @@ def text_width(
     font_variant_ligatures : str or sequence of str, optional
         Ligatures to draw, as the CSS property: ``"normal"`` joins ``fi``, ``ffl`` and the like in
         fonts that have them. Defaults to None (none).
+    letter_spacing : float or str, optional
+        Extra space between characters, as the CSS property: user units or a length such as ``"0.1em"``.
+        Defaults to None (none).
+    word_spacing : float or str, optional
+        Extra space after each space character, as the CSS property. Defaults to None (none).
 
     Returns
     -------
     float
-        Width in user units.
+        Width in user units, from the start of the first character to the end of the last one's advance:
+        the same as ``svg.Text(text, ...)`` with these properties lays out, spacing included.
 
     Raises
     ------
@@ -163,6 +172,8 @@ def text_width(
     True
     >>> text_width("office", font_variant_ligatures="normal") <= text_width("office")
     True
+    >>> round(text_width("a b", letter_spacing=2, word_spacing=5) - text_width("a b"), 6)
+    9.0
     >>> text_width("Sales", role="chart.title") > text_width("Sales", role="chart.tick")
     True
     >>> text_width("Sales", role="text", theme="paper") == text_width(
@@ -172,14 +183,14 @@ def text_width(
     font_family, font_size, font_weight, font_style = _font(role, theme, font_family, font_size, font_weight,
                                                             font_style)
     italic = font_style != "normal"
-    if text.isascii() and font_variant_ligatures is None:
+    if text.isascii() and font_variant_ligatures is None and letter_spacing is None and word_spacing is None:
         axes = font_axes(font_variation_settings, font_optical_sizing, font_size)
         font = resolve_font(font_family, font_size, font_weight, italic, axes)
         kerned = 0.0 if font_kerning == KERNING_OFF else sum(
             sum(pair_kerning(font, text[index:index + 2])) for index in range(len(text) - 1))
         return float(font.measureText(text)) + kerned
     boxes = _laid_out(text, font_family, font_size, font_weight, italic, font_variation_settings,
-                      font_optical_sizing, font_kerning, font_variant_ligatures)
+                      font_optical_sizing, font_kerning, font_variant_ligatures, letter_spacing, word_spacing)
     return float(boxes[-1].x + boxes[-1].advance - boxes[0].x) if boxes else 0.0
 
 
@@ -200,7 +211,8 @@ def _font(role: str | None, theme: Theme | str | None, family: str | None, size:
 
 def _laid_out(text: str, font_family: str, size: float, weight: FontWeight, italic: bool,
               variations: FontVariations | None = None, optical_sizing: OpticalSizing = "auto",
-              kerning: FontKerning = "auto", ligatures: FontVariantLigatures | None = None) -> list[Any]:
+              kerning: FontKerning = "auto", ligatures: FontVariantLigatures | None = None,
+              letter_spacing: LengthLike | None = None, word_spacing: LengthLike | None = None) -> list[Any]:
     """Glyph boxes from the full text engine (per-character font fallback and shaping included)."""
     from ..model.elements.text import Text
 
@@ -208,7 +220,7 @@ def _laid_out(text: str, font_family: str, size: float, weight: FontWeight, ital
                    font_weight=None if weight == "normal" else weight, font_style="italic" if italic else None,
                    font_variation_settings=variations or None,
                    font_optical_sizing=None if optical_sizing == "auto" else optical_sizing,
-                   font_variant_ligatures=ligatures)
+                   font_variant_ligatures=ligatures, letter_spacing=letter_spacing, word_spacing=word_spacing)
     if kerning == KERNING_OFF:
         element.set("font-kerning", kerning)
     return element.glyph_boxes()
@@ -230,6 +242,8 @@ def text_outline(
     font_optical_sizing: OpticalSizing = "auto",
     font_kerning: FontKerning = "auto",
     font_variant_ligatures: FontVariantLigatures | None = None,
+    letter_spacing: LengthLike | None = None,
+    word_spacing: LengthLike | None = None,
 ) -> PathData:
     """Glyph outlines of *text* as path data, baseline at ``(x, y)``.
 
@@ -266,6 +280,11 @@ def text_outline(
     font_variant_ligatures : str or sequence of str, optional
         Ligatures to draw, as the CSS property: ``"normal"`` joins ``fi``, ``ffl`` and the like in
         fonts that have them. Defaults to None (none).
+    letter_spacing : float or str, optional
+        Extra space between characters, as the CSS property: user units or a length such as ``"0.1em"``.
+        Defaults to None (none).
+    word_spacing : float or str, optional
+        Extra space after each space character, as the CSS property. Defaults to None (none).
 
     Returns
     -------
@@ -293,11 +312,13 @@ def text_outline(
     'path'
     >>> text_outline("Hi", role="title").bbox.height > text_outline("Hi", role="chart.tick").bbox.height
     True
+    >>> text_outline("Hi", letter_spacing=10).bbox.width > text_outline("Hi").bbox.width
+    True
     """
     font_family, font_size, font_weight, font_style = _font(role, theme, font_family, font_size, font_weight,
                                                             font_style)
     boxes = _laid_out(text, font_family, font_size, font_weight, font_style != "normal", font_variation_settings,
-                      font_optical_sizing, font_kerning, font_variant_ligatures)
+                      font_optical_sizing, font_kerning, font_variant_ligatures, letter_spacing, word_spacing)
     if not boxes:
         return PathData()
     width = boxes[-1].x + boxes[-1].advance - boxes[0].x
