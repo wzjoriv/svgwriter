@@ -32,7 +32,7 @@ need more than a line.
 |---|---|:---:|:---:|---|
 | SVG | `.svg` | ✓ | ✓ | the native format; ids, links, `<style>`, animation and [Inkscape data](inkscape.md) kept; `pretty`, `precision`, `plain` and the other [SVG options](#svg-files); import takes `strictness`, `plain`, `theme`; `cutter=` writes a file for cutting machines ([Cutting machines](#cutting-machines)) |
 | SVGZ | `.svgz` | ✓ | ✓ | gzip-compressed SVG |
-| Sprite | `.sprite.svg` | ✓ | ✓ | a list of documents as `<symbol>` elements of one SVG, each named by its root `id`, for `<use href="icons.sprite.svg#home"/>`; opening one gives its first icon, `open_all` every icon (`page=` picks one), each with its `id`; an SVG whose root holds only named symbols is recognized as a sprite, and a sprite saved as plain `.svg` opens as the SVG sheet |
+| Sprite | `.sprite.svg` | ✓ | ✓ | a list of documents as `<symbol>` elements of one SVG, each named by its root `id` or `names=`, for `<use href="icons.sprite.svg#home"/>`; an id inside a symbol that another symbol already uses is renamed, its references with it; opening one gives its first icon, `open_all` every icon (`page=` picks one), each with its `id`; an SVG whose root holds only named symbols is recognized as a sprite, and a sprite saved as plain `.svg` opens as the SVG sheet |
 | PNG | `.png` `.apng` | ✓ | ✓ | `scale`, `dpi`, `pixels`, `padding`, `background`, `icc`; text becomes pixels; the resolution, title and description are written in; import is an `<image>` at the stated physical size, with the title and description |
 | JPEG | `.jpg` `.jpeg` | ✓ | ✓ | `quality`, `icc`, `dpi` (written in); import is an `<image>` at the stated physical size, embedded as the file's own bytes until edited |
 | WebP | `.webp` | ✓ | ✓ | `quality`; import is an `<image>` |
@@ -244,7 +244,9 @@ svg.show(cover, body, second)
 
 A PDF page takes the size of its document. A PowerPoint deck has one slide size, so it fits the
 widest and the tallest drawing, and smaller drawings are centered on their slides. An icon sprite
-(`svg.Document.save_all(icons, "icons.sprite.svg")`) holds one `<symbol>` per drawing, named by its root `id`.
+(`svg.Document.save_all(icons, "icons.sprite.svg")`) holds one `<symbol>` per drawing, named by its root `id`
+or by `names=["home", ...]`. Every id in it is unique: an id inside one icon that a symbol's name or another
+icon uses becomes `<id>-2`, and the `url(#...)`, `href`, timing and `aria-*` references inside that icon follow.
 Saving one document to a multi-page format writes a single page; the other formats hold one drawing and
 raise `ValueError` for a list, naming the formats that take several. `Document.open` reads one page (`page=`,
 `slide=` for PowerPoint, `sheet=` for Excel) and `Document.open_all` reads every page, or wraps a

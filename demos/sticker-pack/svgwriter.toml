@@ -1,5 +1,5 @@
 # The sticker pack: `svgwriter preview` shows the controls beside the showcase; `svgwriter build` writes the
-# showcase, the print sheet, one PNG per sticker for chat apps and the emoji font, each page in its own formats.
+# showcase, the print sheet, an SVG and a chat-app PNG per sticker and the emoji font, each page in its own formats.
 [project]
 name = "sticker-pack"
 entry = "main:outputs"    # a dict: the showcase, the print sheet, a page per sticker, then the font
@@ -21,9 +21,9 @@ pdf = { icc = "coated-cmyk", standard = "pdf/x-4" }
 png = { scale = 4, background = "white" }   # the paper
 svg = { cutter = "print-then-cut", expected_losses = ["art elements on no cut piece"] }   # the title and note
 
-# Chat apps take stickers as 512-pixel squares with a clear background.
+# Each sticker as an SVG to scale and edit, and as the 512-pixel square with a clear background that chat apps take.
 [outputs.pages."sticker-*"]
-formats = ["png"]
+formats = ["svg", "png"]
 png = { pixels = 512 }
 
 # The font, and its cheatsheet as a picture.

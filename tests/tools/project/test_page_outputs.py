@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import struct
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 import pytest
@@ -111,3 +112,39 @@ def test_bad_page_tables_name_the_key(tmp_path: Path, text: str, message: str) -
     (tmp_path / "svgwriter.toml").write_text(text, encoding="utf-8")
     with pytest.raises(ProjectError, match=message):
         svg.Project.load(tmp_path)
+
+
+NAMED_IDS = """
+import svgwriter as svg
+
+
+def icon(name):
+    def draw(doc):
+        doc.circle(12, 12, 8, id=name, fill="url(#shade)")
+        doc.define(svg.LinearGradient.horizontal("red", "blue", id="shade"))
+        return doc
+    return draw
+
+
+outputs = {"home": icon("home"), "pin": icon("pin")}
+"""
+
+
+def test_a_page_named_like_an_id_it_draws_keeps_one_holder_of_each_id(tmp_path: Path) -> None:
+    project = _project(tmp_path, '[project]\nname = "set"\nentry = "main:outputs"\nsize = [24, 24]\n'
+                                 '[outputs]\nformats = ["svg", "sprite"]\n', NAMED_IDS)
+    written = {path.name: ET.parse(path).getroot() for path in project.build()}
+    assert set(written) == {"set-home.svg", "set-pin.svg", "set.sprite.svg"}
+    for name in ("home", "pin"):
+        page = written[f"set-{name}.svg"]
+        ids = [str(element.get("id")) for element in page.iter() if element.get("id") is not None]
+        assert page.get("id") is None and sorted(ids) == sorted([name, "shade"])
+    sprite = written["set.sprite.svg"]
+    ids = [element.get("id") for element in sprite.iter() if element.get("id") is not None]
+    assert len(ids) == len(set(ids))
+    assert [symbol.get("id") for symbol in sprite if symbol.tag.endswith("symbol")] == ["home", "pin"]
+    for symbol in (element for element in sprite if element.tag.endswith("symbol")):
+        circle = symbol.find(".//{*}circle")
+        assert circle is not None
+        gradient = str(circle.get("fill")).removeprefix("url(#").removesuffix(")")
+        assert circle.get("id") != symbol.get("id") and symbol.find(f".//*[@id='{gradient}']") is not None

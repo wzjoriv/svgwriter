@@ -38,6 +38,7 @@ from ._constants import (
     EXPECTED_LOSSES,
     FONT_FORMATS,
     KEEPS_ANIMATION,
+    NAMED_FORMATS,
     PROJECT_FORMATS,
     RASTER_SIZES_FORMATS,
     VIDEO_FORMATS,
@@ -99,10 +100,7 @@ def draw_page(config: ProjectConfig, function: Any, arguments: Mapping[str, Any]
 
 
 def _page(config: ProjectConfig, function: Any, values: Mapping[str, Any]) -> Document:
-    page = draw_page(config, function, control_arguments(function, values))
-    if isinstance(function, NamedPage) and not page.root.get("id"):
-        page.root.set("id", function.page_name)   # names the page's symbol in a sprite
-    return page
+    return draw_page(config, function, control_arguments(function, values))
 
 
 def _numbered(stem: str, count: int, extension: str) -> list[str]:
@@ -412,6 +410,9 @@ def _write_page_files(config: ProjectConfig, items: Sequence[Item], format: str,
     written = []
     for group, target in groups:
         options = dict(group[0][3])
+        if format in NAMED_FORMATS:
+            options.setdefault("names", [item.page_name if isinstance(item, NamedPage) else str(page.root.get("id") or "")
+                                         for item, page, _, _ in group])
         with expecting(options.pop(EXPECTED_LOSSES, ())):
             written += _write_pages([page for _, page, _, _ in group], [target] * len(group), format, options)
     return written

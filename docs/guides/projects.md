@@ -230,7 +230,8 @@ Still formats such as PDF and PNG show a page or scene once its animations (and 
 ended; `png = { seconds = 0 }` shows the start instead. SVG, GIF and PowerPoint keep the animations.
 
 Two outputs exist for sets of files. `sprite` writes every page as a `<symbol>` of one
-`<name>.sprite.svg`, each named by its page's key, for `<use href="icons.sprite.svg#home"/>`.
+`<name>.sprite.svg`, each named by its page's key, for `<use href="icons.sprite.svg#home"/>`. The key names only the symbol:
+each page's own SVG keeps the ids it drew.
 `webmanifest` writes `<name>.webmanifest`, listing the build's PNG and SVG files as web app icons, with
 `theme_color` and `background_color` from the theme's `primary` and `background`; keys in
 `[outputs] webmanifest = { ... }` replace any default.

@@ -40,6 +40,7 @@ __all__ = [
     "MANIFEST",
     "MARKDOWN_TAG",
     "MILLISECONDS",
+    "NAMED_FORMATS",
     "NBFORMAT",
     "NBFORMAT_MINOR",
     "NOTEBOOK_SUFFIX",
@@ -101,6 +102,8 @@ PREVIEW_CELLS: Final = (
 )
 
 KEEPS_ANIMATION: Final = frozenset({"svg", "svgz", "html", "pptx", "gif"})
+NAMED_FORMATS: Final = frozenset({"sprite"})
+"""The formats that name what each page becomes after the page: the sprite's symbols (its ``names`` option)."""
 ANIMATED_FORMATS: Final = frozenset({"gif"})
 BAKED_FORMATS: Final = KEEPS_ANIMATION - ANIMATED_FORMATS
 VIDEO_FORMATS: Final = frozenset({"mp4", "webm", "mov", "apng"})
