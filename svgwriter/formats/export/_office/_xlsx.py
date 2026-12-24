@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING, Any
 
 from ...._internal._constants import PX_PER_PT
 from ...._internal._escape import escape_quoted
+from ...._internal._messages import count
 from . import require
 from ._constants import (
     A_NS,
@@ -107,7 +108,7 @@ def read_xlsx(data: bytes, *, sheet: int = 0) -> Document:
         names = set(package.namelist())
         sheets = _sheet_paths(package)
         if not -len(sheets) <= sheet < len(sheets):
-            raise IndexError(f"the workbook has {len(sheets)} sheets, not sheet {sheet}")
+            raise IndexError(f"the workbook has {count(len(sheets), 'sheet')}, not sheet {sheet}")
         path = sheets[sheet]
         worksheet = etree.fromstring(package.read(path))
         grid = _Grid(worksheet)

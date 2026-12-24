@@ -9,6 +9,7 @@ from typing import Any, ClassVar, Literal
 import numpy as np
 
 from ..._internal._component import component
+from ..._internal._messages import count
 from ..._internal._roles import themed_role
 from ...model import batch
 from ...model.elements.core import Element
@@ -360,7 +361,7 @@ class Line(Chart):
         xs = seconds(times) if times is not None else values_of(self.x, type(self).__name__, "x")
         if len(xs) != table.values.shape[1]:
             raise ValueError(f"{type(self).__name__} has {table.values.shape[1]} values per series but "
-                             f"{len(xs)} x positions")
+                             f"{count(len(xs), 'x position')}")
         return xs
 
     def _levels(self, table: Table) -> tuple[np.ndarray, np.ndarray, tuple[float, float]]:

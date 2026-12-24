@@ -9,6 +9,7 @@ from typing import Any, ClassVar, Literal
 import numpy as np
 
 from ..._internal._component import component
+from ..._internal._messages import count
 from ..._internal._roles import themed_role
 from ...model import batch
 from ...model.elements.core import Element
@@ -150,7 +151,7 @@ class Scatter(Chart):
             xs = seconds(times) if times is not None else values_of(self.x, "Scatter", "x")
             shown = np.isfinite(xs) & np.isfinite(ys)
         if len(xs) != len(ys):
-            raise ValueError(f"Scatter has {len(xs)} x values but {len(ys)} y values")
+            raise ValueError(f"Scatter has {count(len(xs), 'x value')} but {count(len(ys), 'y value')}")
         return xs, ys, shown
 
     def _axes(self) -> tuple[Axes | None, Axes | None]:
@@ -177,7 +178,7 @@ class Scatter(Chart):
         if not np.isscalar(diameters):
             amounts = values_of(diameters, "Scatter", "size")
             if len(amounts) != len(xs):
-                raise ValueError(f"Scatter has {len(xs)} points but {len(amounts)} sizes")
+                raise ValueError(f"Scatter has {count(len(xs), 'point')} but {count(len(amounts), 'size')}")
             sizes = np.sqrt(np.clip(amounts[shown], 0, None))
             spread = float(sizes.max() - sizes.min()) or 1.0
             low, high = SCATTER_SIZES
@@ -186,7 +187,7 @@ class Scatter(Chart):
         if self.color is not None and not isinstance(self.color, str) and not np.isscalar(self.color):
             amounts = values_of(self.color, "Scatter", "color")
             if len(amounts) != len(xs):
-                raise ValueError(f"Scatter has {len(xs)} points but {len(amounts)} color values")
+                raise ValueError(f"Scatter has {count(len(xs), 'point')} but {count(len(amounts), 'color value')}")
             fill = batch.colormap(self.colormap, amounts[shown])
         elif self.color is not None:
             fill = self.color
