@@ -1,5 +1,10 @@
 # Text
 
+Write labels, titles and running text, style words inside them, set text along a curve, and measure or
+outline it, with every font installed or shipped with the drawing. Text stays real, selectable text in the
+SVG; it becomes outlines only when you ask. Text that wraps to a width is `svg.TextBlock`
+([Wrapped text](layout.md#wrapped-text)); building a font of your own is [Make a font](fonts.md).
+
 ## Text, runs and styles
 
 ```python
@@ -12,9 +17,42 @@ print(title.characters)          # 'Hello world'
 doc
 ```
 
+`x` and `y` are where the text's baseline starts. `doc.text(...)` adds the text to the document and returns
+it; `span(text, **style)` appends a `<tspan>` run with its own style.
+
 Fonts come from the computed style: attributes on the text and its `tspan`s, inherited values from
 ancestors, and CSS from `<style>` elements all apply, as in a browser. Whitespace follows SVG's
-`xml:space` rules.
+`xml:space` rules, so a newline in the string is dropped, not a line break: for several lines use
+`svg.TextBlock` or one text per line in a `svg.VStack` ([Layout](layout.md#wrapped-text)).
+
+## Placing and spacing text
+
+The usual CSS text properties work as keywords on any text, span or group:
+
+```python
+lines = [
+    svg.text("letter_spacing=4", font_size=16, letter_spacing=4),
+    svg.text("word_spacing=12 between words", font_size=16, word_spacing=12),
+    svg.text("text_decoration='underline'", font_size=16, text_decoration="underline"),
+    svg.text("line-through", font_size=16, text_decoration="line-through"),
+]
+note = svg.text("H", font_size=16)
+note.span("2", baseline_shift="sub", font_size=11)       # raised or lowered: "sub", "super" or a length
+note.span("O and x", font_size=16)
+note.span("2", baseline_shift="super", font_size=11)
+upright = svg.text("縦書き", font_size=18, writing_mode="vertical-rl")   # top to bottom, as in Japanese
+sheet = svg.Document()
+sheet += svg.HStack(svg.VStack(*lines, note, gap=8, align="start"), upright, gap=30, padding=10)
+sheet
+```
+
+`text_anchor` (`"start"`, `"middle"`, `"end"`) says which end of the text sits on `x`, and
+`dominant_baseline` (`"middle"`, `"hanging"`, `"central"`, ...) which line of it sits on `y`. To put text
+beside other elements without working out coordinates, place it by its named points: `baseline_left`,
+`baseline_center` and `baseline_right` lie on its baseline, and `right_of(..., align="baseline")` sets two
+texts on one line ([Placing and aligning](geometry.md#placing-and-aligning)). Measurement, outlines and PNG
+output apply all of these; `svg.ops.text_width` measures the plain string, so measure spaced text by its
+`bbox`.
 
 ## Titles, headings and body text
 
@@ -42,7 +80,7 @@ The `<title>` element that screen readers announce is `doc.accessible_title("...
 
 `text[i]` is a live {class}`~svgwriter.model.elements.text.Character` and `text[a:b]` a `CharacterRange`. Moving and
 rotating them edits SVG's per-character `dx`/`dy`/`rotate` lists, so the result is still real,
-selectable text: Indexes count user-perceived characters (grapheme clusters): `"é"` written as `e` plus a combining
+selectable text. Indexes count user-perceived characters (grapheme clusters): `"é"` written as `e` plus a combining
 accent, a ZWJ emoji family, a flag or a keycap is one character. Runs in complex scripts (Arabic joining, Hebrew,
 Indic conjuncts, Thai, ...) are shaped; Latin text keeps glyph-by-glyph layout. In a shaped run the first
 character of each cluster carries its glyphs.
@@ -92,7 +130,7 @@ line[9:13].effect.ice(animate=False)              # before the text joins the do
 banner.add(line)
 line[9:13].animate.fade_in(1)                     # the same layer, now animated
 line[14:19].interact.hover(fill="crimson")        # only "night" reacts to the pointer
-line[[0, 1, 2, 3]].animate.spin(4)                # a selection animates every run
+line[[0, 1, 2, 3]].animate.bounce()               # a selection animates every run
 scribble = line[0:4].path_effect.roughen(seed=1)  # a new <path>
 svg.show(banner, scribble)
 ```
@@ -127,7 +165,9 @@ print(svg.ops.text_width("Revenue", role="chart.title", theme="paper", font_weig
 ```
 
 Text takes part in boolean operations (`rect - text`) and clipping (`art.clip(text)`) through its
-outlines.
+outlines. `text.run_outlines()` gives one outline path per styled run (decoration lines included),
+`text.glyphs()` one per character (below), and `text.glyph_boxes()` the box and position of every
+character, for drawing behind or under single letters.
 
 Measurement, outlines and every export apply the font's pair kerning, as browsers do, so `AV` and `To`
 sit closer than their plain advances and measured widths match what a browser draws. The CSS property
@@ -157,6 +197,26 @@ joined = svg.text("office affine fluffy", x=0, y=80, font_family="Calibri", font
 svg.show(plain, joined)
 ```
 
+## Text along a path
+
+`svg.text_path(...)` inside a text sets its characters along a path: each letter sits on the curve, turned to
+follow it. `href=` is the path element (it gets an id by itself), `start_offset=` where along the path the
+text starts (a length or a percentage of the path's length), and `text_anchor="middle"` with
+`start_offset="50%"` centers the text on the path:
+
+```python
+doc = svg.Document(300, 120)
+arc = doc.path("M20 100 Q150 0 280 100", fill="none", stroke="#cbd5e1")
+label = doc.text(svg.text_path("Text that follows a curve", href=arc, start_offset="50%"),
+                 font_size=18, text_anchor="middle", fill="#0f766e")
+print(label.bbox)                          # measured along the curve
+doc
+```
+
+The path stays an ordinary element: draw it, or give it `stroke="none"` and only the text shows. Measurement,
+outlines (`to_path()`) and PNG and PDF output follow the path. `method=` (`"align"` or `"stretch"`) and
+`spacing=` are SVG's own `<textPath>` options.
+
 ## Fonts and scripts
 
 `font_family` names are looked up among the registered and installed fonts; it takes one name, a CSS
@@ -166,6 +226,11 @@ back per character, as browsers do: first to the later families of the list, so 
 listed after a text font draws its own characters, then to a system font that has one, so Hindi,
 Bengali, Urdu, Chinese, Japanese and other scripts render with any family; `xml:lang` (for example
 `"zh"` or `"ja"`) steers that choice for shared CJK characters.
+
+A family that is neither registered nor installed warns and uses the system's sans-serif instead
+(`UserWarning: font 'Brand' not found; using 'Segoe UI'`): register the font files
+([Registering fonts by name](#registering-fonts-by-name)) or install them. `svg.fonts.list()` names the
+registered families, `svg.fonts.get(name)` gives one as a typeface and `svg.fonts.swatches()` shows them.
 
 ### The bundled font
 
@@ -355,11 +420,16 @@ clear the cache.
 An SVG file names its fonts; viewers without them substitute others. `doc.embed_fonts()` adds a
 `<style>` with an `@font-face` rule per face the text actually uses, the font file inside as a data URI,
 so browsers draw the file with its own fonts. `doc.used_faces()` lists those faces and
-`typeface.to_css()` gives the rules of a whole family; `typeface.to_css(embed=False)` refers to the fonts
+`typeface.to_css()` gives the rules of a whole family. The whole font file goes in, so the SVG grows by
+the size of each font (about a megabyte for a full system font); `typeface.to_css(embed=False)` refers to the fonts
 instead (`local(...)` for installed faces, the file path for file faces), for SVG kept next to its fonts.
 
-```python
-doc.embed_fonts(sans)
+```python no-picture
+page = svg.Document(240, 40)
+page.text("Embedded", x=10, y=28, font_family=sans, font_size=18)
+print([face.family for face in page.used_faces()])   # the faces the text uses
+page.embed_fonts()                                    # one @font-face rule per face, the file inside
+print(page.to_string().count("@font-face"))
 ```
 
 Embed only fonts whose license allows it. For output that needs no fonts at all, convert text to
@@ -389,11 +459,14 @@ DejaVu Sans (see [the bundled font](#the-bundled-font)).
 ```python
 data = svg.Typeface("sans-serif").faces[0].data          # any .ttf/.otf path, folder or bytes
 [family] = svg.registry.font(data, name="Brand Sans")
-label = svg.text("Hello", x=0, y=40, font_family=family, font_size=32)
 print(svg.ops.text_width("Hello", font_family=family, font_size=32) > 0)
+outlined = svg.text("Hello", x=0, y=40, font_family=family, font_size=32).to_path()   # outlines: any viewer shows them
 svg.registry.font.unregister("Brand Sans")
-label
+outlined
 ```
+
+A viewer draws text by family name, so a registered font that the viewer's machine lacks shows in its
+fallback font. Embed it (above) or convert the text to outlines when the file leaves your machine.
 
 Packages ship fonts through the `svgwriter.font` entry-point group: the object is a path, a list of
 paths or a function returning them, registered under the entry point's name when a family is first
