@@ -34,7 +34,9 @@ from ._constants import (
 
 if TYPE_CHECKING:
     from ....document import Document
+    from ....model.elements.core import Element
     from ....types import View3DExport
+    from .._pictures import Picture
 
 __all__ = ["docx_model_run", "model3d_xml", "pictured_models", "pptx_model"]
 
@@ -83,6 +85,7 @@ def pictured_models(document: Document, view3d: View3DExport, scale: float | Non
         twin.insert(0, Rect(0, 0, *model["viewer"]["size"], fill="none"))
         picture = twin.to_image(scale=FALLBACK_DPI / 96 if scale is None else scale)
         picture.attributes[MODEL_ATTRIBUTE] = str(number)
+        _carry_names(twin, picture)
         parent.insert(parent.children.index(twin), picture)
         parent.remove(twin)
     return copy, [model for _, model in models]
@@ -101,7 +104,7 @@ def model3d_xml(viewer: dict[str, Any], model_id: str, picture_id: str, cx: int,
     Examples
     --------
     >>> viewer = {"eye": [0, 0, 5], "target": [0, 0, 0], "up": [0, 1, 0], "fov": 45, "ortho": None,
-    ...           "bounds": [[-0.5, -0.5, -0.5], [0.5, 0.5, 0.5]]}
+    ...           "corners": [[-0.5, -0.5, -0.5], [0.5, 0.5, 0.5]]}
     >>> xml = model3d_xml(viewer, "rId2", "rId3", 3048000, 2286000)
     >>> import re
     >>> re.findall(r'<am3d:perspective fov="(\\d+)"/>|viewportSz="(\\d+)"', xml)
@@ -115,7 +118,7 @@ def model3d_xml(viewer: dict[str, Any], model_id: str, picture_id: str, cx: int,
     right /= np.linalg.norm(right) or 1.0
     turn = np.stack([right, np.cross(ahead, right), ahead])
     fov = viewer["fov"] if viewer["fov"] is not None else math.degrees(2 * math.atan(viewer["ortho"] / 2 / reach))
-    low, high = (np.asarray(corner, dtype=float) for corner in viewer["bounds"] or (target, target))
+    low, high = (np.asarray(corner, dtype=float) for corner in viewer["corners"] or (target, target))
     middle, radius = (low + high) / 2, float(np.linalg.norm(high - low)) / 2
     field = math.degrees(2 * math.asin(radius / reach)) if 0 < radius < reach else fov
     distance = radius / math.sin(math.radians(field) / 2) if radius > 0 else reach
@@ -143,11 +146,16 @@ def model3d_xml(viewer: dict[str, Any], model_id: str, picture_id: str, cx: int,
         f'<am3d:objViewport viewportSz="{max(round(viewport), 1)}"/>{ambient}{lights}</am3d:model3d>')
 
 
-def pptx_model(slide: Any, shape: Any, model: dict[str, Any]) -> None:
+def pptx_model(slide: Any, shape: Any, model: dict[str, Any], source: Element) -> None:
     """Turn the picture *shape* on *slide* into the 3D model *model*, the picture kept as what programs without
-    3D models show."""
+    3D models show; the model takes the picture's title, alt text, link, turn and flips, and the name of the
+    element *source* it was drawn from (else a numbered ``3D Model`` name)."""
+    import copy
+
     from pptx.opc.package import Part
     from pptx.oxml import parse_xml
+
+    from ._xfrm import name_of
 
     package = slide.part.package
     part = Part(package.next_partname("/ppt/media/model3d%d.glb"), GLB_CONTENT_TYPE, package, model["glb"])
@@ -155,34 +163,61 @@ def pptx_model(slide: Any, shape: Any, model: dict[str, Any]) -> None:
     picture = shape._element
     cx, cy = int(shape.width), int(shape.height)
     graphic = model3d_xml(model["viewer"], model_id, picture.blip_rId, cx, cy)
+    frame = picture.find(f"{{{P_NS}}}spPr/{{{A_NS}}}xfrm")
+    turned = "".join(f' {name}="{frame.get(name)}"' for name in ("rot", "flipH", "flipV")
+                     if frame is not None and frame.get(name) is not None)
     choice = parse_xml(
         f'<mc:AlternateContent xmlns:mc="{MC_NS}"><mc:Choice xmlns:am3d="{AM3D_NS}" Requires="am3d">'
         f'<p:graphicFrame xmlns:p="{P_NS}" xmlns:a="{A_NS}" xmlns:r="{REL}"><p:nvGraphicFramePr>'
         f'<p:cNvPr id="{shape.shape_id}" name="3D Model {shape.shape_id}"/><p:cNvGraphicFramePr>'
         f'<a:graphicFrameLocks noChangeAspect="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr>'
-        f'<p:xfrm><a:off x="{int(shape.left)}" y="{int(shape.top)}"/><a:ext cx="{cx}" cy="{cy}"/></p:xfrm>'
+        f'<p:xfrm{turned}><a:off x="{int(shape.left)}" y="{int(shape.top)}"/><a:ext cx="{cx}" cy="{cy}"/></p:xfrm>'
         f'<a:graphic><a:graphicData uri="{AM3D_NS}">{graphic}</a:graphicData></a:graphic></p:graphicFrame>'
         f"</mc:Choice><mc:Fallback/></mc:AlternateContent>")
+    named = picture.find(f"{{{P_NS}}}nvPicPr/{{{P_NS}}}cNvPr")
+    if named is not None:
+        properties = choice[0][0][0]
+        properties.replace(properties[0], copy.deepcopy(named))
+        properties[0].set("name", name_of(source) or f"3D Model {shape.shape_id}")
     picture.addprevious(choice)
     choice[1].append(picture)
 
 
-def docx_model_run(part: Any, number: int, picture_id: str, box: Any, model: dict[str, Any]) -> str:
-    """A run holding the 3D model *model* over *box*, with the package picture *picture_id* as what programs
-    without 3D models show."""
+def docx_model_run(part: Any, number: int, picture_id: str, placed: Picture, source: Element,
+                   model: dict[str, Any]) -> str:
+    """A run holding the 3D model *model* where the picture *placed* goes, with the package picture *picture_id*
+    as what programs without 3D models show; the drawing is named and titled from *source*."""
     from docx.opc.part import Part
 
     from ._docx import NAMESPACES, anchored_drawing, picture_graphic
 
     glb = Part(part.package.next_partname("/word/media/model3d%d.glb"), GLB_CONTENT_TYPE, model["glb"], part.package)
     model_id = part.relate_to(glb, MODEL3D_RELATIONSHIP)
-    cx, cy = (max(round(side * EMU_PER_UNIT), 1) for side in (box.width, box.height))
+    box = (placed.x, placed.y, placed.width, placed.height)
+    cx, cy = (max(round(side * EMU_PER_UNIT), 1) for side in box[2:])
+    flips = (placed.flip_x, placed.flip_y)
     graphic = model3d_xml(model["viewer"], model_id, picture_id, cx, cy)
-    shown = anchored_drawing(number, "3D Model", box.x, box.y, box.width, box.height, graphic, AM3D_NS)
-    fallback = anchored_drawing(number, "3D Model", box.x, box.y, box.width, box.height,
-                                picture_graphic(number, picture_id), None)
+    shown = anchored_drawing(number, "3D Model", box, graphic, uri=AM3D_NS, angle=placed.angle, flips=flips,
+                             source=source)
+    fallback = anchored_drawing(number, "3D Model", box, picture_graphic(number, picture_id, placed),
+                                angle=placed.angle, flips=flips, source=source)
     return (f'<w:r {NAMESPACES}><mc:AlternateContent><mc:Choice xmlns:am3d="{AM3D_NS}" Requires="am3d">{shown}'
             f"</mc:Choice><mc:Fallback>{fallback}</mc:Fallback></mc:AlternateContent></w:r>")
+
+
+def _carry_names(view: Element, picture: Element) -> None:
+    """Give *picture* the id, label, title, description and aria-label of the *view* it stands for."""
+    from ....model.elements.structure import Desc, Title
+
+    for name in ("id", "aria-label"):
+        value = view.attributes.get(name)
+        if value:
+            picture.attributes[name] = value
+    if view.label:
+        picture.label = view.label
+    for child in view.children:
+        if isinstance(child, (Title, Desc)):
+            picture.add(child.clone())
 
 
 _AXES = ("x", "y", "z")

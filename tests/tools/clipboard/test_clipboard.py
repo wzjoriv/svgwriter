@@ -97,9 +97,16 @@ def test_copy_named_format_that_does_not_fit_raises(board):
         svg.clipboard.copy("words", formats=["image/png"])
 
 
-def test_copy_format_not_written_on_this_platform_raises(board):
-    with pytest.raises(ClipboardError, match="application/pdf can't be written on windows"):
-        svg.clipboard.copy(_drawing(), formats=["application/pdf"])
+def test_copy_format_not_written_on_this_platform_raises():
+    with using(MemoryBackend("linux")), pytest.raises(ClipboardError,
+                                                      match="application/x-office-drawing can't be written on linux"):
+        svg.clipboard.copy(_drawing(), formats=["application/x-office-drawing"])
+
+
+def test_named_formats_go_on_where_they_are_not_copied_by_default(board):
+    assert "application/pdf" not in svg.clipboard.copy(_drawing())
+    assert svg.clipboard.copy(_drawing(), formats=["application/pdf"]) == ["application/pdf"]
+    assert board.data["PDF"].startswith(b"%PDF")
 
 
 def test_copy_on_macos_uses_type_identifiers_and_pdf():
@@ -223,7 +230,7 @@ def test_to_accepts_a_base_class(board):
 
 def test_to_error_lists_each_format_and_what_it_becomes(board):
     board.data = {"CF_UNICODETEXT": b"hi", "Private": b"x"}
-    with pytest.raises(ClipboardError, match=r"becomes Image.*text/plain -> str, Document; Private -> raw bytes only"):
+    with pytest.raises(ClipboardError, match=r"becomes Image.*text/plain -> Document, str; Private -> raw bytes only"):
         svg.clipboard.paste().to(svg.Image)
 
 
@@ -235,7 +242,7 @@ def test_pasted_bitmaps_decode_from_every_picture_format(board):
 
 def test_registered_format_round_trips(board):
     entry = svg.registry.clipboard_format("application/x-test-note", write=lambda s: b"note" if isinstance(s, str) else None,
-                                          converts={str: bytes.decode}, rank=50)
+                                          read=bytes.decode, rank=50)
     try:
         assert entry.names("windows") == ("application/x-test-note",) and entry.names("macos") == ()
         assert svg.clipboard.copy("hi") == ["application/x-test-note", "text/plain"]
@@ -261,7 +268,8 @@ def test_registry_rejects_other_objects():
 
 def test_known_formats_are_ranked():
     ranked = svg.registry.clipboard_format.ranked()
-    assert ranked[0].mime == "image/svg+xml" and ranked[-1].mime == "text/plain"
+    copied = [entry.mime for entry in ranked if entry.platforms != ()]
+    assert ranked[0].mime == "image/svg+xml" and copied[-1] == "text/plain"
     assert svg.registry.clipboard_format.group == "svgwriter.clipboard_format"
     assert "image/tiff" in svg.clipboard.known and not svg.clipboard.known.get("image/tiff").offered_on("macos")
 
@@ -460,7 +468,7 @@ EXCALIDRAW = "application/vnd.excalidraw.clipboard+json"
 DRAWIO = "application/vnd.jgraph.mxfile"
 
 
-def test_app_formats_are_opt_in(board):
+def test_app_formats_are_written_only_when_named(board):
     pytest.importorskip("pptx")
     written = svg.clipboard.copy(_drawing())
     assert EXCALIDRAW not in written and DRAWIO not in written and "image/x-inkscape-svg" not in written
@@ -500,3 +508,79 @@ def test_inkscape_svg_pastes_and_copies_on_request():
     with using(MemoryBackend("macos")) as backend:
         svg.clipboard.copy(_drawing(), formats=["image/x-inkscape-svg"])
         assert list(backend.data) == ["org.inkscape.svg"]
+
+
+def test_old_entry_keywords_name_their_new_place():
+    with pytest.raises(TypeError, match=r"converts=\) is gone: pasting reads an entry through the Format"):
+        svg.clipboard.ClipboardFormat("application/x-test", converts={str: bytes.decode})
+    with pytest.raises(TypeError, match=r"opt_in=\) is gone: platforms=\(\)"):
+        svg.registry.clipboard_format("application/x-test", opt_in=True)
+    with pytest.raises(ValueError, match="or writes its own"):
+        svg.clipboard.ClipboardFormat("application/x-test", write=bytes, wrap=bytes)
+
+
+def test_entry_kinds_say_what_fills_them():
+    known = svg.clipboard.known
+    assert known.get("image/png").target is svg.formats.get("png")
+    assert known.get("image/x-inkscape-svg").target is svg.formats.get("svg")
+    assert known.get(EXCALIDRAW).target is svg.formats.get("excalidraw")
+    assert known.get(DRAWIO).options == {"container": "clipboard"}
+    assert known.get("text/html").target is None and known.get("text/html").write is not None
+
+
+@pytest.mark.parametrize("mime", ["image/svg+xml", "image/png", "image/jpeg", "image/tiff", "image/gif", "image/webp",
+                                  "application/pdf"])
+def test_a_formats_own_bytes_round_trip_through_its_format(board, mime):
+    assert svg.clipboard.copy(_drawing(), formats=[mime]) == [mime]
+    fmt = svg.formats.get(mime=mime)
+    assert fmt.recognizes(next(iter(board.data.values())))
+    doc = svg.clipboard.paste().to(svg.Document, mime=mime)
+    assert doc.root.width == pytest.approx(40)
+    if fmt.raster:
+        assert svg.clipboard.paste().to(svg.Image).shape == (20, 40)
+
+
+def test_a_format_with_a_mime_type_travels_with_no_entry(board):
+    assert "application/geo+json" not in svg.clipboard.known
+    assert svg.clipboard.copy(_drawing(), formats=["application/geo+json"]) == ["application/geo+json"]
+    clip = svg.clipboard.paste()
+    assert list(clip) == ["application/geo+json"]
+    assert json.loads(clip.to(str))["type"] == "FeatureCollection"
+    assert isinstance(clip.to(svg.Document), svg.Document)
+
+
+def test_a_variant_wraps_and_unwraps_its_formats_bytes_in_the_text_slot(board):
+    def wrap(data):
+        return b"NOTE:" + data
+
+    def unwrap(data):
+        if not data.startswith(b"NOTE:"):
+            raise ValueError("not a note")
+        return data[5:]
+
+    entry = svg.registry.clipboard_format("application/x-test-svg-note", windows=("CF_UNICODETEXT",),
+                                          format="image/svg+xml", wrap=wrap, unwrap=unwrap, platforms=())
+    try:
+        assert entry.target is svg.formats.get("svg")
+        assert svg.clipboard.copy(_drawing(), formats=[entry.mime]) == [entry.mime]
+        assert board.data["CF_UNICODETEXT"].startswith(b"NOTE:<?xml")
+        clip = svg.clipboard.paste()
+        assert list(clip) == ["text/plain"]
+        assert clip.to(svg.Document)[0].tag == "rect"
+        assert clip.to(str).startswith("NOTE:")
+    finally:
+        svg.registry.clipboard_format.unregister(entry.mime)
+
+
+def test_clipboard_only_content_has_its_own_writer_and_reader(board):
+    svg.clipboard.copy(_drawing(), formats=["text/html"])
+    html_text = svg.clipboard.paste().to(str)
+    assert html_text.startswith('<img src="data:image/png;base64,')
+    entry = svg.registry.clipboard_format("application/x-test-size", write=lambda s: b"%d" % len(str(s)),
+                                          read=lambda data: int(data))
+    try:
+        svg.clipboard.copy("four", formats=[entry.mime])
+        assert svg.clipboard.paste().to(int) == 4
+        assert entry.becomes() == ["object"]
+    finally:
+        svg.registry.clipboard_format.unregister(entry.mime)

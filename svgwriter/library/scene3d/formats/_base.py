@@ -34,6 +34,8 @@ class MeshFormat:
     ----------
     extensions : tuple of str
         File extensions that pick the format, lower case with the dot (``(".stl",)``).
+    mime : str or None
+        The files' MIME type (``"model/stl"``), None when the format has none.
     binary : bool
         Whether the files are binary (otherwise text in UTF-8).
     priority : int
@@ -68,6 +70,7 @@ class MeshFormat:
     """
 
     extensions: ClassVar[tuple[str, ...]] = ()
+    mime: ClassVar[str | None] = None
     binary: ClassVar[bool] = True
     priority: ClassVar[int] = 0
 

@@ -48,6 +48,7 @@ class Obj(MeshFormat):
     """
 
     extensions = (".obj",)
+    mime = "model/obj"
     binary = False
     priority = LOOSE_PRIORITY
 

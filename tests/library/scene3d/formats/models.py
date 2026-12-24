@@ -39,8 +39,8 @@ def kept(node: scene3d.Node) -> MeshSource:
     return node.source
 
 
-def bounds(node: scene3d.Node) -> tuple[tuple[float, float, float], tuple[float, float, float]]:
-    """Return the low and high corners of *node* in world space, checked to be there."""
-    box = node.world_bounds
+def bbox(node: scene3d.Node) -> scene3d.BBox3D:
+    """Return the box of *node* in world space, checked to be there."""
+    box = node.world_bbox
     assert box is not None
     return box

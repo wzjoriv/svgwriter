@@ -13,6 +13,7 @@ from ...._internal._math._omml_read import omml_to_latex
 from . import require
 from ._anim_apply import apply_effect
 from ._constants import (
+    ALPHA_SCALE,
     ASCENT,
     DEFAULT_TEXT_PT,
     EMU_PER_UNIT,
@@ -27,11 +28,12 @@ from ._constants import (
     TITLE_PLACEHOLDERS,
 )
 from ._drawingml import _a
-from ._model3d_read import slide_items
+from ._model3d_read import shape_items
 from ._pptx_guides import read_slide_guides
 from ._pptx_outline_read import _custom_path, outline
 from ._pptx_text_read import read_text_body
 from ._pptx_timing_read import read_timing, read_triggers
+from ._xfrm import group_matrix, read_names, read_package, shape_matrix, text_angle
 
 if TYPE_CHECKING:
     from ....document import Document
@@ -59,12 +61,9 @@ def read_pptx(data: bytes, index: int | None) -> Document | list[Document]:
         doc = Document(*(page or size))
         if page is not None:
             doc.root.view_box = (inset[0], inset[1], size[0] - 2 * inset[0], size[1] - 2 * inset[1])
+        read_package(doc, deck.core_properties)
         drawn: dict[int, list[Any]] = {}
-        for shape, model in slide_items(slide):
-            if model is None:
-                _read_shape(doc, shape, drawn)
-            else:
-                drawn.setdefault(shape, []).append(doc.add(model))
+        _read_shapes(doc, slide.shapes, drawn)
         for spid, effect in read_timing(slide._element, size):
             for element in drawn.get(spid, []):
                 apply_effect(element, effect)
@@ -116,6 +115,15 @@ def _clicked_effect(element: Any, effect: Any, source: Any) -> None:
             node.attributes["begin"] = EventStart(source, "click", effect.begin)
 
 
+def _read_shapes(parent: Any, shapes: Any, drawn: dict[int, list[Any]]) -> None:
+    """Add a slide's or a group's *shapes* to *parent* in drawing order, 3D models as Model3D elements."""
+    for shape, model in shape_items(shapes):
+        if model is None:
+            _read_shape(parent, shape, drawn)
+        else:
+            drawn.setdefault(shape, []).append(parent.add(model))
+
+
 def _read_shape(parent: Any, shape: Any, drawn: dict[int, list[Any]]) -> None:
     """Add *shape* (recursing into groups) to *parent* as native elements, listed in *drawn* by shape id."""
     from ....model.elements.structure import A, Group, Image, Pixels
@@ -124,27 +132,38 @@ def _read_shape(parent: Any, shape: Any, drawn: dict[int, list[Any]]) -> None:
     width, height = (shape.width or 0) / EMU_PER_UNIT, (shape.height or 0) / EMU_PER_UNIT
     if shape.shape_type is not None and shape.shape_type == require("pptx.enum.shapes").MSO_SHAPE_TYPE.GROUP:
         group = parent.add(Group())
+        placement = group_matrix(shape._element)
+        if placement is not None:
+            group.transform = placement
+        read_names(group, shape._element)
         drawn.setdefault(shape.shape_id, []).append(group)
-        for child in shape.shapes:
-            _read_shape(group, child, drawn)
+        _read_shapes(group, shape.shapes, drawn)
         return
     element: Any = None
     if hasattr(shape, "image"):
         pixels = Pixels.decode(shape.image.blob)
         element = Image(pixels.rgba(), left, top, width, height, preserve_aspect_ratio="none")
         _clip_picture(element, shape, left, top, width, height)
+        fade = shape._element.find(f".//{_a('blip')}/{_a('alphaModFix')}")
+        if fade is not None:
+            element.set("opacity", int(fade.get("amt", ALPHA_SCALE)) / ALPHA_SCALE)
     else:
         element = _outline(shape, left, top, width, height)
     if element is not None:
-        if shape.rotation:
-            element.rotate(shape.rotation, about=(left + width / 2, top + height / 2))
+        placement = shape_matrix(shape._element, left, top, width, height)
+        if placement is not None:
+            element.transform = placement
+        read_names(element, shape._element)
         address = _link(shape)
         parent.add(A(element, href=address) if address else element)
         drawn.setdefault(shape.shape_id, []).append(element)
     text = _text(shape, left, top)
     if text is not None:
-        if shape.rotation:
-            text.rotate(shape.rotation, about=(left + width / 2, top + height / 2))
+        angle = text_angle(shape._element)
+        if angle:
+            text.rotate(angle, about=(left + width / 2, top + height / 2))
+        if element is None and shape.text_frame.text.strip():
+            read_names(text, shape._element)
         label = None if element is not None else _run_link(shape)
         parent.add(A(text, href=label) if label else text)
         drawn.setdefault(shape.shape_id, []).append(text)

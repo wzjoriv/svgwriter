@@ -10,7 +10,7 @@ import pytest
 import svgwriter as svg
 from svgwriter import scene3d
 
-from .models import bounds, colors, kept, mesh, normals, parts
+from .models import bbox, colors, kept, mesh, normals, parts
 
 WRITTEN = ["glb", "gltf", "obj", "stl", "ply"]
 POLYGONS = ["obj", "ply"]
@@ -42,7 +42,7 @@ def test_geometry_comes_back(name: str) -> None:
     shop = _scene()
     back = scene3d.load(shop.export(name), format=name)
     assert _area(back) == pytest.approx(_area(shop), rel=1e-5)
-    assert np.allclose(bounds(back), bounds(shop), atol=1e-5)
+    assert np.allclose(bbox(back), bbox(shop), atol=1e-5)
 
 
 @pytest.mark.parametrize("name", WRITTEN)
@@ -168,7 +168,7 @@ def test_layouts_are_written_with_their_places() -> None:
     row = scene3d.Stack3D(gap=1)
     row.add(scene3d.box(), scene3d.box())
     back = scene3d.load(row.export("glb"))
-    assert np.allclose(bounds(back), bounds(row))
+    assert np.allclose(bbox(back), bbox(row))
 
 
 def test_an_unchanged_model_saves_as_its_own_bytes(tmp_path: Path) -> None:

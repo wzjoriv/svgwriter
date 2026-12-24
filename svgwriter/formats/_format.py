@@ -9,6 +9,7 @@ import functools
 import importlib
 import inspect
 import os
+import sys
 from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, ClassVar, Final, cast
@@ -16,11 +17,12 @@ from typing import TYPE_CHECKING, Any, ClassVar, Final, cast
 from .._internal._constants import SUGGESTIONS
 from .._internal._keywords import Rename, renamed_keyword
 from .._internal._losses import reported, reporting
-from .._internal._registry import Registry
+from .._internal._registry import Registry, owner_of
 from ..errors import UnknownNameError
 from ._constants import (
     DEFAULT_PAGE_OPTION,
     DEFAULT_PRIORITY,
+    DOCUMENT_MODULE,
     EXTENSION_DOT,
     OPTION_REFERENCE,
     READ_REPORT,
@@ -38,9 +40,10 @@ OptionLimit = tuple[float | None, float | None] | tuple[str, ...]
 
 
 def _keywords(function: Callable[..., Any]) -> list[str]:
-    """The keyword-only parameters of *function* (a class gives its constructor's)."""
+    """The options of *function*: its keyword-only parameters and those with a default (a class gives its constructor's)."""
     return [name for name, parameter in inspect.signature(function).parameters.items()
-            if parameter.kind is inspect.Parameter.KEYWORD_ONLY]
+            if parameter.kind is inspect.Parameter.KEYWORD_ONLY
+            or (parameter.kind is inspect.Parameter.POSITIONAL_OR_KEYWORD and parameter.default is not parameter.empty)]
 
 
 def _takes_any(function: Callable[..., Any]) -> bool:
@@ -79,15 +82,36 @@ def _limit_error(format: str, name: str, value: Any, limit: OptionLimit) -> str 
 
 
 def _checked(method: Any, way: str) -> Callable[..., Any]:
-    """Wrap a format's *way* method (plain, or a ``staticmethod``) so it checks its options first."""
+    """Wrap a format's *way* method (plain, or a ``staticmethod``) so it checks its options first and, reading,
+    that it gave documents."""
     function = method.__func__ if isinstance(method, staticmethod) else method
 
     @functools.wraps(function)
     def wrapper(self: Format, data: Any, /, **options: Any) -> Any:
-        self.check_options(options, way)
-        return function(data, **options) if isinstance(method, staticmethod) else function(self, data, **options)
+        self.check_options(options, way if way in WAYS else "read")
+        result = function(data, **options) if isinstance(method, staticmethod) else function(self, data, **options)
+        if way != "write":
+            _check_documents(self.name, way, result)
+        return result
 
+    if isinstance(method, staticmethod):
+        signature = inspect.signature(function)
+        itself = inspect.Parameter("self", inspect.Parameter.POSITIONAL_OR_KEYWORD)
+        wrapper.__signature__ = signature.replace(parameters=[itself, *signature.parameters.values()])  # type: ignore[attr-defined]
     return wrapper
+
+
+def _check_documents(format: str, way: str, result: Any) -> None:
+    """Raise TypeError unless *result* of a format's *way* method is a document or a list of documents.
+
+    A reader that made a document imported the document module, so the class is looked up, not imported.
+    """
+    document = getattr(sys.modules.get(DOCUMENT_MODULE), "Document", None)
+    items = result if isinstance(result, list) else [result]
+    if document is not None and all(isinstance(item, document) for item in items):
+        return
+    raise TypeError(f"the {format} format's {way}() returned {type(result).__name__}, not a Document "
+                    "(or a list of them for every page)")
 
 
 def _reading(method: Any, name: str) -> Any:
@@ -128,8 +152,16 @@ class Format:
         format that lists it first wins (``.jpg``, ``.jpeg``). Defaults to ().
     read_extensions : tuple of str, optional
         Further extensions that select the format for reading only (``(".json",)``). Defaults to ().
+    mime : str, optional
+        The format's MIME type (``"image/png"``): ``svg.formats.get(mime=...)`` finds it, detection weighs
+        it after the content, and the clipboard, uploads and previews use it. Defaults to None, none.
+    mimes : tuple of str, optional
+        Further MIME types the format is known by (``("image/x-icon",)``), found like `mime`. Defaults to ().
     binary : bool, optional
         Whether :meth:`write` returns ``bytes`` (otherwise ``str``). Defaults to True.
+    raster : bool, optional
+        Whether :meth:`read` gives a picture (one :class:`~svgwriter.Image` per frame), so a pasted clip in
+        the format becomes an ``svg.Image``. Defaults to False.
     multipage : bool, optional
         Whether :meth:`write` also takes a list of documents (one page or slide each) and :meth:`read`
         returns a list when its page option is None. Defaults to False.
@@ -169,6 +201,10 @@ class Format:
     ----------
     description : str
         The first line of the class docstring, else of the :meth:`write` (or :meth:`read`) docstring.
+    mime : str or None
+        The MIME type, as declared.
+    mimes : tuple of str
+        Every MIME type the format is known by, `mime` first.
 
     See Also
     --------
@@ -182,7 +218,9 @@ class Format:
     unknown one raises a ``TypeError`` naming the format, the closest option and every option, and a
     value outside its ``limits`` a ``ValueError``. A class attribute ``renamed_options`` maps options of
     earlier versions to their current names (or ``(name, convert)`` pairs, as for components); using one raises a
-    ``TypeError`` naming the current one.
+    ``TypeError`` naming the current one. A class attribute ``refused_options`` maps options the format knows of
+    but cannot honor to the reason (``{"icc": "cannot embed an ICC profile; use png, jpeg or tiff"}``); using
+    one raises a ``ValueError`` saying why, rather than calling it a typo.
 
     A readable format that defines :meth:`recognizes` is found from content alone: ``svg.formats.detect``,
     ``Document.open`` on a file with no or the wrong extension, and ``Document.from_string`` without a format.
@@ -209,9 +247,12 @@ class Format:
     """
 
     name: ClassVar[str] = ""
+    mime: ClassVar[str | None] = None
+    mimes: ClassVar[tuple[str, ...]] = ()
     extensions: ClassVar[tuple[str, ...]] = ()
     read_extensions: ClassVar[tuple[str, ...]] = ()
     binary: ClassVar[bool] = True
+    raster: ClassVar[bool] = False
     multipage: ClassVar[bool] = False
     page_option: ClassVar[str | None] = None
     interactive: ClassVar[bool] = False
@@ -222,6 +263,7 @@ class Format:
     priority: ClassVar[int] = DEFAULT_PRIORITY
     limits: ClassVar[dict[str, OptionLimit]] = {}
     renamed_options: ClassVar[Mapping[str, Rename]] = {}
+    refused_options: ClassVar[Mapping[str, str]] = {}
     _declared: ClassVar[dict[str, tuple[str, ...]]] = {}
     _signatures: ClassVar[dict[str, Callable[..., Any]]] = {}
 
@@ -231,11 +273,17 @@ class Format:
                           links: bool = False, replace: bool = False, priority: int = DEFAULT_PRIORITY,
                           extension_options: dict[str, dict[str, Any]] | None = None,
                           write_options: tuple[str, ...] = (), read_options: tuple[str, ...] = (),
-                          limits: Mapping[str, OptionLimit] | None = None, **kwargs: Any) -> None:
+                          limits: Mapping[str, OptionLimit] | None = None, mime: str | None = None,
+                          mimes: tuple[str, ...] = (), raster: bool = False, **kwargs: Any) -> None:
         super().__init_subclass__(**kwargs)
         if name is None:
             return
         cls.name = name.lower()
+        known = tuple(dict.fromkeys(kind.lower() for kind in ((mime,) if mime else ()) + tuple(mimes)))
+        for kind in known:
+            if "/" not in kind:
+                raise ValueError(f"format {cls.name}: a MIME type is type/subtype, not {kind!r}")
+        cls.mime, cls.mimes = (known[0] if mime else None), known
         cls.interactive = interactive
         cls.animated = animated
         cls.timed = timed
@@ -253,9 +301,12 @@ class Format:
                                           links), "write")
         if "read" in cls.__dict__:
             cls.read = _checked(_reading(cls.__dict__["read"], cls.name), "read")  # type: ignore[method-assign]
+        if "open" in cls.__dict__:
+            cls.open = _checked(_reading(cls.__dict__["open"], cls.name), "open")  # type: ignore[method-assign]
         cls.extensions = _extensions(extensions)
         cls.read_extensions = _extensions(read_extensions)
         cls.binary = binary
+        cls.raster = raster
         cls.multipage = multipage
         cls.page_option = page_option if multipage else None
         cls.extension_options = {_extensions((ext,))[0]: dict(values) for ext, values in (extension_options or {}).items()}
@@ -335,7 +386,8 @@ class Format:
             If an option is unknown; the message names the format, the closest option and every option.
             An option in ``renamed_options`` names its current spelling instead.
         ValueError
-            If a value is outside its limit.
+            If a value is outside its limit, or the option is one the format refuses (``refused_options``),
+            with the reason.
 
         Examples
         --------
@@ -350,9 +402,17 @@ class Format:
         ... except ValueError as error:
         ...     print(error)
         jpeg: quality must be from 0 to 100, not 500
+        >>> try:
+        ...     svg.formats.get("webp").check_options({"icc": "srgb"})
+        ... except ValueError as error:
+        ...     print(error)
+        webp cannot embed an ICC profile; use one of png, jpeg or tiff
         """
         if not self.renamed_options.keys().isdisjoint(options):
             raise renamed_keyword(self.name, self.renamed_options, options)
+        refused = next((name for name in options if name in self.refused_options), None)
+        if refused is not None:
+            raise ValueError(f"{self.name} {self.refused_options[refused]}")
         names = self.option_names(way)
         if names is not None:
             for name in options:
@@ -423,6 +483,39 @@ class Format:
         """
         raise NotImplementedError(f"the {self.name} format cannot be read")
 
+    def open(self, path: Path, **options: Any) -> Document | list[Document]:
+        """Read the file at *path*: its bytes through :meth:`read`, unless the format overrides this.
+
+        Override it in a format that reads from the file rather than its bytes: a video a decoder streams,
+        or a file with companion files next to it. ``Document.open`` and ``Document.open_all`` call it (with
+        the file already read once, for detection, when it is not overridden); :meth:`read` stays the way in
+        for bytes (``Document.from_string``). It takes the read options.
+
+        Parameters
+        ----------
+        path : pathlib.Path
+            The file.
+        **options
+            Format options, as for :meth:`read`.
+
+        Returns
+        -------
+        Document or list of Document
+            The document, as :meth:`read` gives it.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.formats.get("video").opens_files, svg.formats.get("pdf").opens_files
+        (True, False)
+        """
+        return self.read(Path(path).read_bytes(), **options)
+
+    @property
+    def opens_files(self) -> bool:
+        """Whether the format overrides :meth:`open` to read from the file itself."""
+        return type(self).open is not Format.open
+
     def write(self, document: Document | list[Document], **options: Any) -> bytes | str:
         """Serialize *document* (a list of documents for a multi-page format).
 
@@ -465,11 +558,15 @@ class FormatRegistry(Registry[Format]):
     >>> import svgwriter as svg
     >>> svg.formats.writer("drawing.pdf").name, svg.formats.reader(".svgz").name
     ('pdf', 'svg')
-    >>> {"svg", "png", "pdf"} <= set(svg.formats.writers()), "image" in svg.formats.readers()
+    >>> {"svg", "png", "pdf"} <= set(svg.formats.writers()), "png" in svg.formats.readers()
     (True, True)
     >>> svg.formats.detect(b"\\x89PNG\\r\\n\\x1a\\n...").name
-    'image'
+    'png'
     """
+
+    def _owner(self, name: str, item: Format) -> str:
+        """The class that defines the format, so a taken name points at the code to look at."""
+        return owner_of(type(item))
 
     def writers(self) -> list[str]:
         """The names of the formats that write documents.
@@ -532,23 +629,92 @@ class FormatRegistry(Registry[Format]):
         return self._match(key, "read", lambda found: found.readable,
                            lambda found: found.extensions + found.read_extensions)
 
-    def detect(self, data: bytes) -> Format | None:
-        """The readable format whose :meth:`~Format.recognizes` accepts *data*, highest priority first.
+    def get(self, name: str | None = None, *, mime: str | None = None) -> Format:
+        """The format registered as *name*, or the one known by the MIME type *mime*.
+
+        Parameters
+        ----------
+        name : str, optional
+            The registered name.
+        mime : str, optional
+            A MIME type instead (parameters such as ``;charset=utf-8`` are ignored): the format that declares
+            it as its ``mime`` first, else one listing it in ``mimes``.
+
+        Returns
+        -------
+        Format
+            The format.
+
+        Raises
+        ------
+        UnknownNameError
+            If nothing has that name or MIME type; the message suggests the closest.
+        TypeError
+            If neither or both of *name* and *mime* are given.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.formats.get(mime="image/svg+xml").name, svg.formats.get(mime="image/x-icon").name
+        ('svg', 'ico')
+        """
+        if (name is None) == (mime is None):
+            raise TypeError("give a format name or mime=, not both")
+        if name is not None:
+            return super().get(name)
+        found = self.find(mime=mime)
+        if found is None:
+            known = sorted({kind for each in map(super().get, self.list()) for kind in each.mimes})
+            close = difflib.get_close_matches(_bare(mime), known, n=SUGGESTIONS)  # type: ignore[arg-type]
+            hint = f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
+            raise UnknownNameError(f"no format has the MIME type {mime!r}{hint} (a Format declares mime= to add one)")
+        return found
+
+    def find(self, name: str | None = None, *, mime: str | None = None,  # type: ignore[override]
+             plugins: bool = True) -> Format | None:
+        """The format registered as *name*, or known by the MIME type *mime*; None when there is none.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.formats.find(mime="application/pdf").name, svg.formats.find(mime="x/none")
+        ('pdf', None)
+        """
+        if mime is None:
+            return None if name is None else super().find(name, plugins=plugins)
+        wanted = _bare(mime)
+        formats = [super(FormatRegistry, self).get(each) for each in self._names(plugins=plugins)]
+        return (next((each for each in formats if each.mime == wanted), None)
+                or next((each for each in formats if wanted in each.mimes), None))
+
+    def detect(self, data: bytes, *, name: str | os.PathLike[str] | None = None,
+               mime: str | None = None) -> Format | None:
+        """The readable format of *data*: the one whose :meth:`~Format.recognizes` accepts it, else the one its
+        MIME type or file name names.
+
+        The content decides first, since a renamed file or a mislabeled upload is more likely than content
+        that lies; *mime* (a clipboard slot, an upload's ``Content-Type``) comes next, then the extension of
+        *name*. Opening files, pasting, dropped files, preview uploads and browser file inputs all choose this way.
 
         Parameters
         ----------
         data : bytes
-            The file contents.
+            The contents.
+        name : str or path-like, optional
+            The file name or path the data came with. Defaults to None.
+        mime : str, optional
+            The MIME type the data came with. Defaults to None.
 
         Returns
         -------
         Format or None
-            The format, or None when no format recognizes the content.
+            The format, or None when nothing recognizes the content and neither hint names a readable format.
 
         Notes
         -----
         Formats are asked in descending :attr:`~Format.priority`, then registration order, so a binary
-        signature wins over a text heuristic. Plain text is never detected: read it with ``format="text"``.
+        signature wins over a text heuristic. Plain text is never recognized from content: read it with
+        ``format="text"``, or pass ``mime="text/plain"``.
 
         Examples
         --------
@@ -557,11 +723,22 @@ class FormatRegistry(Registry[Format]):
         ('pdf', 'dot')
         >>> svg.formats.detect(b"just words") is None
         True
+        >>> svg.formats.detect(b"just words", mime="text/plain").name, svg.formats.detect(b"x", name="a.txt").name
+        ('text', 'text')
         """
-        readable = [found for found in map(self.get, self.list()) if found.readable]
+        readable = [found for found in map(super().get, self.list()) if found.readable]
         for found in sorted(readable, key=lambda found: -found.priority):
             if found.recognizes(data):
                 return found
+        if mime is not None:
+            named = self.find(mime=mime)
+            if named is not None and named.readable:
+                return named
+        if name is not None and Path(os.fspath(name)).suffix:
+            try:
+                return self.reader(name)
+            except UnknownNameError:
+                return None
         return None
 
     def _identify(self, data: bytes) -> Format:
@@ -621,6 +798,11 @@ class FormatRegistry(Registry[Format]):
             if (not path_like and found.name == lowered) or suffix in found.extensions + found.read_extensions:
                 return found
         return None
+
+
+def _bare(mime: str) -> str:
+    """*mime* lower-cased, without parameters: ``"Text/Plain; charset=utf-8"`` gives ``"text/plain"``."""
+    return mime.split(";", 1)[0].strip().lower()
 
 
 def _load_builtins() -> None:

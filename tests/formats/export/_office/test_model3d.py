@@ -146,3 +146,27 @@ def test_a_model_whose_file_cannot_be_read_comes_back_as_its_picture() -> None:
     opened = _open(buffer.getvalue(), "pptx")
     assert not any(isinstance(element, svg.Model3D) for element in opened.root.iter())
     assert any(element.tag == "image" for element in opened.root.iter())
+
+
+def _models(doc: svg.Document) -> list[svg.Model3D]:
+    return [element for element in doc.root.iter() if isinstance(element, svg.Model3D)]
+
+
+@pytest.mark.parametrize("name", ["pptx", "docx"])
+def test_a_named_model_in_a_group_keeps_its_name_title_and_group(name: str) -> None:
+    doc = svg.Document(480, 300)
+    stand = doc.add(svg.Group(id="stand"))
+    stand.rect(0, 0, 340, 260, fill="#ddd")
+    crate = stand.add(svg.Model3D(_shop(), width=320, height=220, id="crate")).translate(10, 20)
+    crate.add(svg.Title("A crate"))
+    doc.circle(20, 0, 20, fill="gold").right_of(stand, gap=40)
+    data = _export(doc, name)
+    named = 'name="crate" descr="A crate" title="A crate"'
+    markup = _parts(data)["ppt/slides/slide1.xml" if name == "pptx" else "word/document.xml"].decode()
+    assert markup.count(named) == 2  # the model and its picture
+    if name == "pptx":
+        assert re.search(r'<p:grpSp>.*name="stand".*<mc:AlternateContent.*</p:grpSp>', markup)
+    [model] = _models(_open(data, name))
+    assert model.label == "crate" and [child.text_content for child in model.children if isinstance(child, svg.Title)] == ["A crate"]
+    if name == "pptx":
+        assert model.parent is not None and model.parent.label == "stand"

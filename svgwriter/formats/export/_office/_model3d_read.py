@@ -20,21 +20,24 @@ if TYPE_CHECKING:
 
     from ....model.elements.core import Element
 
-__all__ = ["model_frame", "read_model", "slide_items"]
+__all__ = ["model_frame", "read_model", "shape_items"]
 
 
-def slide_items(slide: Any) -> Iterator[tuple[Any, Element | None]]:
-    """The shapes of *slide* in drawing order, each with None, and each 3D model as its shape id and the
-    :class:`~svgwriter.Model3D` it reads as; a model that cannot be read gives its picture's shape instead."""
+def shape_items(shapes: Any) -> Iterator[tuple[Any, Element | None]]:
+    """The shapes of a slide's or a group's *shapes* in drawing order, each with None, and each 3D model as its
+    shape id and the :class:`~svgwriter.Model3D` it reads as; a model that cannot be read gives its picture's
+    shape instead. A model takes its frame's name, title and alt text."""
+    from ._xfrm import read_names
+
     tags = {f"{{{P_NS}}}{name}" for name in ("sp", "grpSp", "graphicFrame", "cxnSp", "pic", "contentPart")}
-    shapes = slide.shapes
     for child in shapes._spTree.iterchildren():
         if child.tag in tags:
             yield shapes._shape_factory(child), None
         elif child.tag == f"{{{MC_NS}}}AlternateContent":
             frame = child.find(f"{{{MC_NS}}}Choice/{{{P_NS}}}graphicFrame")
-            model = None if frame is None else read_model(frame, _part_blob(slide.part), *model_frame(frame))
+            model = None if frame is None else read_model(frame, _part_blob(shapes.part), *model_frame(frame))
             if model is not None and frame is not None:
+                read_names(model, frame)
                 yield int(frame.find(f".//{{{P_NS}}}cNvPr").get("id", 0)), model
                 continue
             for fallback in child.iterfind(f"{{{MC_NS}}}Fallback/*"):

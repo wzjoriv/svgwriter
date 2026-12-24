@@ -47,6 +47,7 @@ class Stl(MeshFormat):
     """
 
     extensions = (".stl",)
+    mime = "model/stl"
     priority = TEXT_PRIORITY
 
     def recognizes(self, data: bytes) -> bool:

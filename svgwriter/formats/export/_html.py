@@ -125,7 +125,7 @@ def read_html(data: bytes) -> Document:
     return Document.from_string(markup)
 
 
-class HtmlFormat(Format, name="html", extensions=(".html", ".htm"), binary=False, interactive=True,
+class HtmlFormat(Format, name="html", mime="text/html", mimes=("application/xhtml+xml",), extensions=(".html", ".htm"), binary=False, interactive=True,
                  animated=True, links=True, priority=PRIORITY_MARKUP):
     def write(self, document: Document, *, title: str | None = None, background: str = "white", css: str = "",
               handlers: Mapping[str, Mapping[str, str]] | None = None, view3d: View3DExport = "picture") -> str:

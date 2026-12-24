@@ -3,9 +3,9 @@ Renderers: how a :class:`~svgwriter.scene3d.View3D` turns its world into SVG.
 
 Built in: ``"vector"`` (one path per visible face, sorted back to front: sharp and editable) and
 ``"raster"`` (a depth-buffered picture of the faces as one image, with labels drawn on top as paths, in numpy).
-With their extras installed, ``"opengl"`` (``pysvgwriter[opengl]``: the same picture, the depth buffer on the
-graphics card) and ``"open3d"`` (``pysvgwriter[open3d]``: the nearest faces found by Open3D's ray casting) join
-them.
+When their libraries are installed (the ``pysvgwriter[3d]`` extra brings both where they publish packages),
+``"opengl"`` (the same picture, the depth buffer on the graphics card) and ``"open3d"`` (the nearest faces found by
+Open3D's ray casting) join them.
 ``View3D(renderer=None)`` picks vector up to ``max_vector_faces`` faces and raster above. Add your own with
 ``@svg.registry.renderer3d``: a function taking a :class:`RenderJob` and returning a :class:`RenderResult`.
 The module is their catalog too: ``list()``, ``get(name)`` and ``swatches()``.
@@ -32,8 +32,9 @@ if TYPE_CHECKING:
     from ....model.elements.core import Element
     from ....types import HiddenFaces, Visibility3D
     from ..camera import Camera
+    from ..ground import Ground
     from ..view import View3D
-    from ..world import Ground, Node
+    from ..world import Node
 
 __all__ = ["RenderJob", "RenderResult", "get", "list", "swatches"]
 
@@ -158,7 +159,7 @@ def _raster(job: RenderJob) -> RenderResult:
 
 def _opengl(job: RenderJob) -> RenderResult:
     """The raster renderer's picture with the depth buffer on the graphics card (``renderer="opengl"``, the
-    ``[opengl]`` extra)."""
+    ``[3d]`` extra)."""
     from ._opengl import render_opengl
 
     return render_opengl(job)
@@ -166,7 +167,7 @@ def _opengl(job: RenderJob) -> RenderResult:
 
 def _open3d(job: RenderJob) -> RenderResult:
     """The raster renderer's picture with the nearest faces found by Open3D's ray casting (``renderer="open3d"``,
-    the ``[open3d]`` extra)."""
+    the ``[3d]`` extra, where Open3D installs)."""
     from ._open3d import render_open3d
 
     return render_open3d(job)

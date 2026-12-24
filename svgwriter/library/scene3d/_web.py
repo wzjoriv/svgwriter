@@ -28,7 +28,7 @@ def model_data(view: View3D) -> dict[str, Any]:
         (``eye``, ``target``, ``up``, ``fov`` or ``ortho`` height, ``near``, ``far``), the light (``light``
         fixed in the world, or ``key`` in the camera's frame), the drawing's ``size`` and whether its
         first child is a painted background (``backed``), and the low and high corners of the model in the world
-        (``bounds``, None when it shows nothing).
+        (``corners``, None when it shows nothing).
 
     Examples
     --------
@@ -48,7 +48,7 @@ def model_data(view: View3D) -> dict[str, Any]:
     reach = float(np.linalg.norm(np.asarray(camera.target) - np.asarray(camera.position))) or 1.0
     first = view.children[0] if view.children else None
     perspective = isinstance(camera, PerspectiveCamera)
-    bounds = view.world.world_bounds
+    box = view.world.world_bbox
     glb = view.world.export("glb")
     fresh = glb if view.world.source is None else Glb().write(view.world)
     viewer = {"glb": base64.b64encode(fresh).decode("ascii"),
@@ -58,6 +58,6 @@ def model_data(view: View3D) -> dict[str, Any]:
               "ortho": None if perspective else float(getattr(camera, "height", 1.0)),
               "near": camera.near, "far": camera.far, "light": view._options.get("light"), "key": list(KEY_LIGHT),
               "size": [float(value) for value in view._size],
-              "bounds": None if bounds is None else [list(map(float, corner)) for corner in bounds],
+              "corners": None if box is None else [list(map(float, box.low)), list(map(float, box.high))],
               "backed": isinstance(first, Rect) and str(first.get("fill", "none")) != "none"}
     return {"glb": glb, "viewer": viewer}

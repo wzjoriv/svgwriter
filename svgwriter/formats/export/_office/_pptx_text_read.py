@@ -10,6 +10,7 @@ from ._constants import (
     ALPHA_SCALE,
     BODY_FONT,
     DEFAULT_TEXT_PT,
+    EMU_PER_POINT,
     EMU_PER_UNIT,
     HEADING_FONT,
     KERN_NONE,
@@ -166,7 +167,10 @@ def _run(node: Any, text: str, scheme: dict[str, str] | None, fonts: dict[str, s
     fill = solid_color(properties.find(_a("solidFill")), scheme) if properties is not None else None
     lines = {name for key, name in (("u", "underline"), ("strike", "line-through"))
              if attributes.get(key, "none") not in NO_LINE_VALUES}
+    line = properties.find(_a("ln")) if properties is not None else None
+    outline = solid_color(line.find(_a("solidFill")), scheme) if line is not None else None
+    width = int(line.get("w", EMU_PER_POINT)) / EMU_PER_UNIT if line is not None and outline is not None else 0.0
     return TextRun(text, size / POINTS_PER_UNIT, family, attributes.get("b") in ("1", "true"),
                    attributes.get("i") in ("1", "true"), fill,
-                   attributes.get("kern") != KERN_NONE, tuple(sorted(lines)))
+                   attributes.get("kern") != KERN_NONE, tuple(sorted(lines)), outline, width)
 

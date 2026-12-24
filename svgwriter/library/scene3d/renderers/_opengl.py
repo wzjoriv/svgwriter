@@ -1,5 +1,5 @@
 """
-The ``"opengl"`` renderer: the raster renderer with the depth buffer on the graphics card (the ``[opengl]`` extra).
+The ``"opengl"`` renderer: the raster renderer with the depth buffer on the graphics card (the ``[3d]`` extra).
 
 An offscreen OpenGL 3.3 context draws every opaque triangle into an integer buffer of triangle numbers and a
 buffer of corner weights, with the card's depth test; the samples come back to numpy, which lights them with

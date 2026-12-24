@@ -7,6 +7,7 @@ Primitives (``box``, ``sphere``, ``plane``) live in :mod:`svgwriter.library.scen
 
 from __future__ import annotations
 
+from functools import cached_property
 from typing import TYPE_CHECKING
 
 import numpy as np
@@ -20,8 +21,11 @@ from ._smooth import smooth_normals
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
+    from ....model.elements import Path
     from ....model.transform.matrix3d import Matrix3D
-    from ....types import ArrayLike, ColorLike, MeshShading
+    from ....types import ArrayLike, ColorLike, LengthLike, MeshShading, Point3DLike
+    from ..bbox import Point3D
+    from ._measures import Topology
 
 __all__ = ["Mesh"]
 
@@ -274,6 +278,147 @@ class Mesh(Node):
         [[0.0, 1.0, 0.0]]
         """
         return unit(face_normals(self._vertices[self._faces]))
+
+    @cached_property
+    def _topology(self) -> Topology:
+        from ._measures import topology
+
+        return topology(self._vertices, self._faces, self.face_sizes)
+
+    @property
+    def closed(self) -> bool:
+        """Whether the mesh is a closed surface: every edge has a face on each side, running opposite ways.
+
+        Corners at the same position count as one, so a sphere's poles and a lathe's seam close it.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.box().closed, scene3d.sphere().closed, scene3d.plane().closed
+        (True, True, False)
+        """
+        return self._topology.closed
+
+    @property
+    def area(self) -> float:
+        """The surface area of all faces, in square world units of the mesh's own coordinates.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.box(2, 1, 1).area
+        10.0
+        """
+        from ._measures import area
+
+        found = self._topology
+        return area(self._vertices, found.triangles, self.face_normals[found.owners])
+
+    @property
+    def volume(self) -> float:
+        """The volume a closed mesh holds, in cubic world units of its own coordinates.
+
+        Raises
+        ------
+        ValueError
+            If the mesh is not :attr:`closed`.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.box(2, 1, 3).volume
+        6.0
+        >>> round(scene3d.sphere(1, segments=64, rings=32).volume, 2)
+        4.17
+        """
+        from ._measures import volume_and_centroid
+
+        found = self._topology
+        if not found.closed:
+            raise ValueError(f"{self!r} is not closed, so it holds no volume; see Mesh.closed")
+        return abs(volume_and_centroid(self._vertices, found.triangles)[0])
+
+    @property
+    def centroid(self) -> Point3D:
+        """The middle of the mesh's mass: of its volume when :attr:`closed`, else of its surface.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> [round(v, 6) + 0.0 for v in scene3d.cone(1, 2).centroid]
+        [0.0, -0.5, 0.0]
+        """
+        from ..bbox import Point3D
+        from ._measures import surface_centroid, volume_and_centroid
+
+        found = self._topology
+        if found.closed:
+            point = volume_and_centroid(self._vertices, found.triangles)[1]
+        else:
+            point = surface_centroid(self._vertices, found.triangles, self.face_normals[found.owners])
+        return Point3D(*(float(value) + 0.0 for value in point))
+
+    def section(self, normal: str | Point3DLike = "y", at: LengthLike = 0.0) -> Path:
+        """The outline where a plane cuts the mesh, as a flat path: a cross-section.
+
+        Parameters
+        ----------
+        normal : {"x", "y", "z"} or (float, float, float), optional
+            The direction the plane faces; the path is drawn as seen from that side (``"y"``: from above,
+            x to the right and the back up the page; ``"z"``: from the front; ``"x"``: from the right).
+            Defaults to ``"y"``.
+        at : float or length, optional
+            Where the plane is along *normal*, from the mesh's origin. Defaults to 0.
+
+        Returns
+        -------
+        Path
+            One closed subpath per loop of the cut, holes included (even-odd fill), in the mesh's own units
+            with y down; empty when the plane misses the mesh.
+
+        See Also
+        --------
+        projection : The outline of the whole mesh seen from one side.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> ring = scene3d.torus(1, 0.25, segments=16, rings=8)
+        >>> cut = ring.section("y", 0)
+        >>> len(cut.d.subpaths()), round(cut.bbox.width, 3)
+        (2, 2.5)
+        """
+        from ._slicing import section
+
+        return section(self, normal, at)
+
+    def projection(self, direction: str | Point3DLike = "top") -> Path:
+        """The outline of the mesh seen from far away along *direction*: its footprint or its silhouette.
+
+        Parameters
+        ----------
+        direction : {"top", "bottom", "front", "back", "left", "right"} or (float, float, float), optional
+            The side to look from, or a direction pointing from the mesh towards the eye. Defaults to
+            ``"top"``, the footprint.
+
+        Returns
+        -------
+        Path
+            The outline, holes included, in the mesh's own units with y down.
+
+        See Also
+        --------
+        section : The outline where one plane cuts the mesh.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.box(2, 1, 3).projection("top").bbox
+        BBox(x=-1.0, y=-1.5, width=2.0, height=3.0)
+        """
+        from ._slicing import projection
+
+        return projection(self, direction)
 
     def _convex_split(self) -> tuple[list[np.ndarray], np.ndarray] | None:
         """Faces that are not convex cut into convex pieces: their vertex indices and the face each piece is

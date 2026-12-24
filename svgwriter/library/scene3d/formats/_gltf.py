@@ -45,6 +45,7 @@ class Glb(MeshFormat):
     """
 
     extensions = (".glb",)
+    mime = "model/gltf-binary"
     priority = BINARY_PRIORITY
 
     def recognizes(self, data: bytes) -> bool:
@@ -87,6 +88,7 @@ class Gltf(MeshFormat):
     """
 
     extensions = (".gltf",)
+    mime = "model/gltf+json"
     binary = False
     priority = TEXT_PRIORITY
 

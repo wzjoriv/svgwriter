@@ -38,6 +38,7 @@ class Off(MeshFormat):
     """
 
     extensions = (".off",)
+    mime = "application/x-off"
     binary = False
     priority = TEXT_PRIORITY
 

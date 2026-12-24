@@ -17,6 +17,12 @@ is imported until first used.
    :members:
 .. autoclass:: svgwriter.library.scene3d.Node
    :members:
+   :inherited-members: object
+.. autoclass:: svgwriter.library.scene3d.BBox3D
+   :members:
+.. autoclass:: svgwriter.library.scene3d.Point3D
+   :members:
+.. autofunction:: svgwriter.library.scene3d.distribute
 .. autoclass:: svgwriter.library.scene3d.Mesh
    :members:
 .. autoclass:: svgwriter.library.scene3d.Stack3D
@@ -34,6 +40,12 @@ is imported until first used.
 .. autofunction:: svgwriter.library.scene3d.prism
 .. autofunction:: svgwriter.library.scene3d.extrude
 .. autofunction:: svgwriter.library.scene3d.text
+.. autofunction:: svgwriter.library.scene3d.cylinder
+.. autofunction:: svgwriter.library.scene3d.cone
+.. autofunction:: svgwriter.library.scene3d.pyramid
+.. autofunction:: svgwriter.library.scene3d.torus
+.. autofunction:: svgwriter.library.scene3d.capsule
+.. autofunction:: svgwriter.library.scene3d.arrow
 .. autoclass:: svgwriter.library.scene3d.Label3D
    :members:
 .. autoclass:: svgwriter.library.scene3d.Camera

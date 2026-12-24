@@ -11,6 +11,7 @@ from .._constants import BODY_SIZE, BULLET, HEADING_SIZES, INDENT_PER_LEVEL, LIN
 from .._text import Figure, Line, stack
 from . import require
 from ._constants import (
+    ALPHA_SCALE,
     AM3D_NS,
     ASCENT,
     EMU_PER_UNIT,
@@ -23,6 +24,7 @@ from ._constants import (
     MC_NS,
     NUMBERED_STYLE,
     OFF_VALUES,
+    PIC,
     QUOTE_STYLES,
     REL,
     TITLE_STYLE,
@@ -36,8 +38,9 @@ from ._constants import (
 )
 from ._drawingml import _a
 from ._model3d_read import read_model
-from ._pptx_outline_read import outline
+from ._pptx_outline_read import _custom_path, outline
 from ._pptx_read import read_scheme
+from ._xfrm import read_names, read_package, shape_matrix, text_angle
 
 if TYPE_CHECKING:
     from ....document import Document
@@ -60,7 +63,8 @@ def read_docx(data: bytes) -> Document:
     from ....document import Document
 
     source = word.Document(io.BytesIO(data))
-    reader = _Reader(source.part.related_parts, read_scheme(source.part))
+    addresses = {key: rel.target_ref for key, rel in source.part.rels.items() if rel.is_external}
+    reader = _Reader(source.part.related_parts, read_scheme(source.part), addresses)
     flow: list[Line | Figure] = []
     for node in source.element.body:
         if node.tag == _w("p"):
@@ -73,6 +77,7 @@ def read_docx(data: bytes) -> Document:
             isinstance(block, Figure) or "".join(str(getattr(r, "text_content", r)) for r in block.runs).strip()
             for block in flow):
         doc = Document()
+        read_package(doc, source.core_properties)
         for element in reader.floating:
             doc.add(element)
         right = max((box.right for box in (getattr(e, "bbox", None) for e in reader.floating) if box), default=0.0)
@@ -81,6 +86,7 @@ def read_docx(data: bytes) -> Document:
         doc.root.set("height", canvas)
         return doc
     doc = Document()
+    read_package(doc, source.core_properties)
     group = stack(flow, gap=INLINE_GAP)
     if len(group):
         doc.add(group)
@@ -103,9 +109,10 @@ def _canvas_height(body: Any) -> float | None:
 class _Reader:
     """Turns Word paragraphs into lines and figures, collecting anchored items on the side."""
 
-    def __init__(self, parts: Any, scheme: dict[str, str]) -> None:
+    def __init__(self, parts: Any, scheme: dict[str, str], addresses: dict[str, str] | None = None) -> None:
         self.parts = parts
         self.scheme = scheme
+        self.addresses = addresses or {}
         self.floating: list[Element] = []
         self.counters: dict[int, int] = {}
 
@@ -168,8 +175,9 @@ class _Reader:
                 text = "".join(t.text or "" for t in child.iter(f"{{{M_NS}}}t"))
                 pieces.append((text, None))
             elif child.tag == _w("hyperlink"):
-                for run in child.iter(_w("r")):
-                    pieces.extend(self._run(run, link=True))
+                linked = [piece for run in child.iter(_w("r")) for piece in self._run(run, link=True)]
+                address = self.addresses.get(str(child.get(f"{{{REL}}}id")))
+                pieces.extend(_linked(linked, address) if address else linked)
             elif child.tag != _w("pPr"):
                 for run in child.iter(_w("r")):
                     pieces.extend(self._run(run))
@@ -277,6 +285,7 @@ def _run_style(properties: Any, scheme: dict[str, str] | None = None) -> tuple[d
     ligatures = _ligatures(properties)
     if ligatures is not None:
         style["font_variant_ligatures"] = ligatures
+    style.update(_text_outline(properties))
     return style, size
 
 
@@ -307,34 +316,62 @@ def _offset(anchor: Any, axis: str) -> float:
 
 
 def _items(holder: Any, reader: _Reader, x: float, y: float, width: float, height: float) -> list[Element]:
-    """The picture, shape and text-box text of one drawing at the given box."""
+    """The 3D model, picture, shape and text-box text of one drawing at the given box, turned, named and linked
+    as Word drew it."""
+    from ....model.elements.structure import A
+
     parts = reader.parts
-    found = [read_model(holder, lambda target: parts[target].blob if target in parts else None, x, y, width, height)
-             or _picture(holder, parts, x, y, width, height) or _shape(holder, reader.scheme, x, y, width, height)]
+    graphic = next(holder.iter(f"{{{PIC}}}pic", f"{{{WPS}}}wsp"), None)
+    model = read_model(holder, lambda target: parts[target].blob if target in parts else None, x, y, width, height)
+    shape = model or _picture(holder, parts, x, y, width, height) or _shape(holder, reader.scheme, x, y, width, height)
+    if model is None and shape is not None and graphic is not None:
+        placement = shape_matrix(graphic, x, y, width, height)
+        if placement is not None:
+            shape.transform = placement
+    found = [shape]
     content = next(holder.iter(_w("txbxContent")), None)
     if content is not None:
-        reader = _Reader(reader.parts, reader.scheme)
+        reader = _Reader(reader.parts, reader.scheme, reader.addresses)
         lines = [block for node in content.iter(_w("p")) for block in reader.paragraph(node)]
         text = stack(lines)
         if len(text):
             first = next(block for block in lines if isinstance(block, Line))
-            found.append(text.translate(x, y + first.size * (ASCENT - LINE_HEIGHT)))
-    return [element for element in found if element is not None]
+            text.translate(x, y + first.size * (ASCENT - LINE_HEIGHT))
+            angle = text_angle(graphic) if graphic is not None else 0.0
+            if angle:
+                text.rotate(angle, about=(x + width / 2, y + height / 2))
+            found.append(text)
+    found = [element for element in found if element is not None]
+    if found:
+        read_names(found[0], holder)
+    clicked = next(holder.iter(_a("hlinkClick")), None)
+    address = reader.addresses.get(str(clicked.get(f"{{{REL}}}id"))) if clicked is not None else None
+    return [A(element, href=address) for element in found] if address else found
 
 
 def _picture(holder: Any, parts: Any, x: float, y: float, width: float, height: float) -> Any:
-    """An ``<image>`` for a picture whose bytes are in the package, or None."""
+    """An ``<image>`` for a picture whose bytes are in the package, clipped to its outline and faded, or None."""
+    from ....model.elements.shapes import Path
     from ....model.elements.structure import Image, Pixels
 
     blip = next(holder.iter(_a("blip"), f"{{{AM3D_NS}}}blip"), None)
     target = blip.get(f"{{{REL}}}embed") if blip is not None else None
-    if target is None or target not in parts:
+    if blip is None or target is None or target not in parts:
         return None
     try:
         pixels = Pixels.decode(parts[target].blob)
     except ValueError:
         return None
-    return Image(pixels.rgba(), x, y, width, height, preserve_aspect_ratio="none")
+    image = Image(pixels.rgba(), x, y, width, height, preserve_aspect_ratio="none")
+    geometry = next(holder.iter(f"{{{PIC}}}spPr"), None)
+    custom = geometry.find(_a("custGeom")) if geometry is not None else None
+    data = _custom_path(custom, x, y, width, height) if custom is not None else None
+    if data is not None:
+        image.clip(Path(data[0] if isinstance(data, list) else data))
+    fade = blip.find(_a("alphaModFix"))
+    if fade is not None:
+        image.set("opacity", int(fade.get("amt", ALPHA_SCALE)) / ALPHA_SCALE)
+    return image
 
 
 def _shape(holder: Any, scheme: dict[str, str], x: float, y: float, width: float, height: float) -> Any:
@@ -365,3 +402,31 @@ def _color(node: Any, scheme: dict[str, str]) -> str | None:
         share = int(tint, 16) / 255
         channels = [channel * share + (1 - share) for channel in channels]
     return "#" + "".join(f"{round(channel * 255):02x}" for channel in channels)
+
+
+def _linked(pieces: list[tuple[Any, float | None]], address: str) -> list[tuple[Any, float | None]]:
+    """The text pieces of a hyperlink wrapped in one ``<a>`` to *address*; breaks and figures stay as they are."""
+    from ....model.elements.structure import A
+
+    out: list[tuple[Any, float | None]] = []
+    for piece, size in pieces:
+        if piece is not None and getattr(piece, "tag", None) == "tspan":
+            out.append((A(piece, href=address), size))
+        else:
+            out.append((piece, size))
+    return out
+
+
+def _text_outline(properties: Any) -> dict[str, Any]:
+    """A run's ``w14:textOutline`` in a solid color as ``stroke`` and ``stroke_width`` (and its opacity), else nothing."""
+    outline = properties.find(f"{{{W14_NS}}}textOutline")
+    color = outline.find(f"{{{W14_NS}}}solidFill/{{{W14_NS}}}srgbClr") if outline is not None else None
+    value = str(color.get(f"{{{W14_NS}}}val", "")) if color is not None else ""
+    if outline is None or color is None or not HEX_COLOR_RE.fullmatch(value):
+        return {}
+    style: dict[str, Any] = {"stroke": f"#{value.lower()}",
+                             "stroke_width": int(outline.get(f"{{{W14_NS}}}w", EMU_PER_UNIT)) / EMU_PER_UNIT}
+    alpha = color.find(f"{{{W14_NS}}}alpha")
+    if alpha is not None:
+        style["stroke_opacity"] = 1 - int(alpha.get(f"{{{W14_NS}}}val", 0)) / ALPHA_SCALE
+    return style

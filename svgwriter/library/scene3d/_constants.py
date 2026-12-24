@@ -9,6 +9,24 @@ from typing import Final
 __all__ = [
     "ALIGNMENTS",
     "ALIGN_SHARE",
+    "ANCHOR_AXES",
+    "ARROW_HEAD_RADIUS",
+    "ARROW_HEAD_SHARE",
+    "ARROW_RADIUS",
+    "ARROW_SEGMENTS",
+    "ANCHOR_WORDS",
+    "CENTER_WORDS",
+    "CURVE_MAX_SEGMENTS",
+    "CURVE_SEGMENTS",
+    "EDGE_COLOR",
+    "EDGE_CREASE",
+    "EDGE_MODES",
+    "EDGE_WIDTH",
+    "HIDDEN_EDGE_DASH",
+    "HIDDEN_EDGE_MODES",
+    "HIDDEN_EDGE_OPACITY",
+    "VIEW_DIRECTIONS",
+    "WELD_TOLERANCE",
     "AMBIENT",
     "ARC_AXIS",
     "ARC_RADIUS",
@@ -18,7 +36,6 @@ __all__ = [
     "BSP_SPLIT_COST",
     "CENTER",
     "CREASE_TOLERANCE",
-    "CURVE_STEPS",
     "DEFAULT_CREASE",
     "DEFAULT_COLOR",
     "LABEL_COLOR",
@@ -154,8 +171,18 @@ ROUND_SEGMENTS: Final = 4
 """Faces across each rounded edge of a box, a quarter turn."""
 PRISM_SIDES: Final = 6
 """Sides of a prism: a hexagonal column."""
-CURVE_STEPS: Final = 8
-"""Straight pieces each curve of an extruded outline becomes."""
+ARROW_RADIUS: Final = 0.04
+"""Shaft radius of an :func:`arrow`, in world units."""
+ARROW_HEAD_RADIUS: Final = 2.5
+"""Radius of an arrow's head as a multiple of its shaft's."""
+ARROW_HEAD_SHARE: Final = 0.25
+"""Share of an arrow's length its head takes (at most four head radii)."""
+ARROW_SEGMENTS: Final = 16
+"""Sides around an arrow's shaft and head."""
+CURVE_SEGMENTS: Final = 8
+"""Straight pieces each curve of an extruded outline becomes when no ``tolerance=`` is given."""
+CURVE_MAX_SEGMENTS: Final = 256
+"""Most straight pieces one curve becomes to meet a ``tolerance=``."""
 
 LABEL_SIZE: Final = 0.25
 """Font size of a :class:`Label3D` in world units."""
@@ -219,7 +246,7 @@ SAVED_COMPRESSION_LEVEL: Final = 9
 """zlib level for the mesh arrays of a saved view."""
 
 EPSILON: Final = 1e-12
-"""Lengths below this count as zero."""
+"""Lengths below this count as zero; outlines scale it by their size."""
 SHADINGS: Final = ("flat", "smooth")
 """How a mesh's faces may shade: each one tone, or smoothly by vertex normals."""
 DEFAULT_CREASE: Final = 30.0
@@ -228,3 +255,33 @@ CREASE_TOLERANCE: Final = 1e-9
 """Radians past the crease angle that still count as within it, so faces turning by exactly the crease stay smooth."""
 NORMAL_TOLERANCE: Final = 1e-12
 """How far from 1 the lengths of given vertex normals may be and still be kept as they are."""
+WELD_TOLERANCE: Final = 1e-9
+"""Distance, relative to a mesh's size, within which corners count as one point for measures, edges and sections."""
+
+ANCHOR_WORDS: Final = {"left": (0, 0.0), "right": (0, 1.0), "bottom": (1, 0.0), "top": (1, 1.0),
+                       "back": (2, 0.0), "front": (2, 1.0)}
+"""Words of a 3D point name: the axis each one picks and where along it (0 the low end, 1 the high end)."""
+ANCHOR_AXES: Final = ("horizontal", "vertical", "depth")
+"""What each axis of a point name is called in messages."""
+CENTER_WORDS: Final = frozenset({"center", "centre", "middle"})
+"""Words of a point name that mean the middle of an axis."""
+
+VIEW_DIRECTIONS: Final = {"front": ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0)), "back": ((-1.0, 0.0, 0.0), (0.0, 1.0, 0.0)),
+                          "top": ((1.0, 0.0, 0.0), (0.0, 0.0, -1.0)), "bottom": ((1.0, 0.0, 0.0), (0.0, 0.0, 1.0)),
+                          "right": ((0.0, 0.0, -1.0), (0.0, 1.0, 0.0)), "left": ((0.0, 0.0, 1.0), (0.0, 1.0, 0.0))}
+"""For each side a flat drawing looks from: the world directions of the drawing's right and up."""
+
+EDGE_MODES: Final = ("silhouette", "crease", "all")
+"""Lines a view draws along edges: outlines only, outlines and sharp folds, or every edge."""
+HIDDEN_EDGE_MODES: Final = ("dashed",)
+"""How a view draws the hidden parts of its edge lines (None leaves them out)."""
+EDGE_CREASE: Final = 30.0
+"""Angle in degrees between two faces beyond which their shared edge counts as a crease."""
+EDGE_WIDTH: Final = 1.0
+"""Stroke width of edge lines, in user units of the view."""
+EDGE_COLOR: Final = "foreground"
+"""Color of edge lines: the theme's text color."""
+HIDDEN_EDGE_DASH: Final = (3.0, 2.0)
+"""Dash and gap lengths of hidden edge lines, in user units of the view."""
+HIDDEN_EDGE_OPACITY: Final = 0.45
+"""Opacity of hidden edge lines."""

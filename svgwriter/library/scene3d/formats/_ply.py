@@ -45,6 +45,7 @@ class Ply(MeshFormat):
     """
 
     extensions = (".ply",)
+    mime = "application/x-ply"
     priority = BINARY_PRIORITY
 
     def recognizes(self, data: bytes) -> bool:

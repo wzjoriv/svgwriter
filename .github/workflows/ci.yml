@@ -272,7 +272,7 @@ jobs:
       - name: System libraries for skia and Mesa's software OpenGL through EGL
         run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1 libgl1-mesa-dri libegl-mesa0 libfontconfig1 fonts-dejavu-core fonts-noto-color-emoji
       - name: Install
-        run: uv pip install -e ".[test,opengl,open3d]"
+        run: uv pip install -e ".[test,3d]"
       - name: The opengl and open3d renderers against the raster renderer
         run: pytest -q -p no:cacheprovider -rs tests/library/scene3d/test_gpu_renderers.py
 

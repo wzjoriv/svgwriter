@@ -244,3 +244,14 @@ def test_unknown_content_and_names_raise() -> None:
         scene3d.load(b"\x01\x02 not a model")
     with pytest.raises(svg.errors.UnknownNameError, match="mesh_format"):
         scene3d.load(b"", format="fbxx")
+
+
+def test_each_format_has_its_mime_type_and_is_told_from_its_content() -> None:
+    mimes = {name: svg.registry.mesh_format.get(name).mime for name in ("glb", "gltf", "obj", "stl", "ply", "off")}
+    assert mimes == {"glb": "model/gltf-binary", "gltf": "model/gltf+json", "obj": "model/obj", "stl": "model/stl",
+                     "ply": "application/x-ply", "off": "application/x-off"}
+    crate = scene3d.box()
+    for name in ("glb", "gltf", "obj", "stl", "ply"):
+        assert kept(scene3d.load(crate.export(name))).format == name
+    assert kept(scene3d.load(crate.export("stl", ascii=True))).format == "stl"
+    assert kept(scene3d.load(b"OFF\n3 1 0\n0 0 0\n1 0 0\n0 1 0\n3 0 1 2\n")).format == "off"
