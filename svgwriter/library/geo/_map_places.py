@@ -4,7 +4,7 @@ Places on ``svg.geo.Map``: page positions of places and back, routes through way
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, overload
+from typing import TYPE_CHECKING, cast, overload
 
 import numpy as np
 
@@ -14,6 +14,7 @@ from ._crs import crs_text, transformer
 from ._features import is_map_data, read_features
 
 if TYPE_CHECKING:
+    from ...model.elements.core import Element
     from ...model.elements.structure import Group, Layer
     from ...model.transform import Point
     from ...types import ArrayLike, CRSLike, PointLike
@@ -182,7 +183,7 @@ class PlacesMixin:
 
         x, y = map(float, point)
         where = self.to_page((x, y), crs=crs)
-        size = float(radius if radius is not None else theme_for(self).dimension("map.marker"))
+        size = float(radius if radius is not None else theme_for(cast("Element", self)).dimension("map.marker"))
         dot = themed_role(Circle(where.x, where.y, size), MARKER_ROLE)
         group = Group(dot)
         if label is not None:
