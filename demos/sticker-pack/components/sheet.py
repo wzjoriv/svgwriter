@@ -17,7 +17,7 @@ def grid(stickers: Sequence[Sticker], *, columns: int, size: float, gap: float, 
          cut_lines: bool = False) -> svg.Grid:
     """*stickers* in rows of *columns*, each drawn to fit a *size* square, with their shadows and dashed cut
     lines if asked."""
-    cells = [_fitted(sticker.drawing(shadow=shadow, cut_line=cut_lines), size) for sticker in stickers]
+    cells = [svg.Group(sticker.drawing(shadow=shadow, cut_line=cut_lines)).fit((size, size)) for sticker in stickers]
     return svg.Grid(*cells, columns=columns, gap=gap, align="center", justify="center")
 
 
@@ -53,13 +53,6 @@ def print_sheet(doc: svg.Document, stickers: Sequence[Sticker], *, title: str, n
         cuts.add(svg.path(sticker.cut.transformed(drawing.page_matrix), fill="none", stroke=CUT_INK,
                           stroke_width=CUT_WIDTH, stroke_linejoin="round"))
     return doc
-
-
-def _fitted(drawing: svg.Group, size: float) -> svg.Group:
-    """*drawing* in a group scaled so its larger side is *size*."""
-    box = drawing.bbox
-    return svg.Group(drawing.translate(-box.x, -box.y)).scale(size / max(box.width, box.height))
-
 
 
 def _splits(count: int) -> list[tuple[int, ...]]:
