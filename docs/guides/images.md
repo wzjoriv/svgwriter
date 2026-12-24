@@ -1,7 +1,48 @@
 # Images and pixels
 
-Images are numpy arrays you can draw, read, grade and combine; patterns turn into tiles of pixels and back.
-Colors themselves are in {doc}`colors`.
+Put photos and pixel arrays into a drawing, size and crop them, and work on their pixels as numpy arrays:
+read, grade, recolor and combine them. Patterns turn into tiles of pixels and back. Colors themselves are in
+{doc}`colors`.
+
+## Put a picture in a drawing
+
+`svg.Image.open(path)` reads a PNG, JPEG, WebP, GIF or BMP file and embeds it, so the SVG carries the picture.
+Give one side and the other follows the picture's shape; give both and `preserve_aspect_ratio=` says how it
+fits the box: `"xMidYMid meet"` shows all of it, letterboxed (SVG's default), `"xMidYMid slice"` fills the box
+and crops the rest, `"none"` stretches it:
+
+```python
+import numpy as np
+from pathlib import Path
+
+import svgwriter as svg
+
+y, x = np.mgrid[0:1:90j, 0:1:160j]                  # a 160 x 90 stand-in for a photo
+Path("photo.jpg").write_bytes(svg.Image(np.dstack([0.2 + 0.6 * x, 0.4 + 0.4 * y, 0.9 - 0.5 * x])).encode("jpeg"))
+
+photo = svg.Image.open("photo.jpg", width=120)      # height 67.5, from the picture's shape
+square = {"width": 80, "height": 80}
+fitted = svg.Image.open("photo.jpg", **square, preserve_aspect_ratio="xMidYMid meet")    # all of it
+cropped = svg.Image.open("photo.jpg", **square, preserve_aspect_ratio="xMidYMid slice")  # fills, cropped
+print(photo.height, photo.shape, photo.channels)    # 67.5 (90, 160) 3: rows and columns of pixels, channels
+row = svg.Document()
+row += svg.HStack(photo, svg.Overlay(svg.rect(0, 0, 80, 80, fill="#e2e8f0"), fitted), cropped, gap=12, padding=6)
+row
+```
+
+- **Embed or link.** `Image.open` embeds; `svg.Image("photo.jpg", x, y, width, height)` only links to the
+  file, so the SVG stays small but needs the file beside it. Rendering and export read linked local files. A
+  linked image has no pixels in Python: `encode()`, `to_array()`, `grayscale()` and the pixel operations raise
+  a `TypeError` that says to use `Image.open()`.
+- **File size.** Embedded pixels are written as PNG. A JPEG opened with `Image.open` keeps its own bytes until
+  you edit its pixels; `format="jpeg", quality=` writes any opaque image as JPEG, far smaller for photos.
+- **Pixel art.** `image_rendering="pixelated"` keeps pixels square when the picture is scaled up instead of
+  blurring them.
+- **Placing.** An image is an element like any other: `place`, `align`, `fit`, layouts, clipping
+  ([Clipping and masking](paths.md#clipping-and-masking)) and filters all work on it.
+
+Every format keeps images except TikZ and the CAD and plotter formats (DXF, HPGL, G-code); see
+[What each format keeps](export.md#what-each-format-keeps).
 
 ## Images are numpy arrays
 
@@ -13,9 +54,6 @@ pixels, kept in the shape given (a row, column or full grid) with a trailing axi
 pixels as a `(H, W)` `svg.Color` with their alpha, for color math.
 
 ```python
-import numpy as np
-import svgwriter as svg
-
 y, x = np.mgrid[0:64, 0:64] / 63
 img = svg.Image(np.dstack([x, y, 1 - x]), 10, 10, 80, 80)        # floats 0..1
 img.alpha = np.clip(1.4 - 2 * np.hypot(x - 0.5, y - 0.5), 0, 1)  # (H, W) broadcasts
@@ -41,8 +79,8 @@ print(across.alpha.shape, down.alpha.shape)  # (1, 80, 1) (60, 1, 1)
 doc
 ```
 
-uint8 arrays are divided by 255. `Image.open("photo.jpg")` decodes a file; `Image("photo.jpg", ...)`
-links to it instead (linked local files are drawn when rendering). Images are written as PNG `data:` URIs.
+uint8 arrays are divided by 255. Without a width and height an embedded image is one user unit per pixel.
+`img.encode(format)` gives the file bytes (`"png"`, `"jpeg"`, `"webp"`, `"bmp"`, `"gif"` or `"ppm"`).
 
 Any element can become an image: `el.to_image(scale=2)` rasterizes it and places the result where the
 element was.
@@ -103,7 +141,7 @@ gives `channel="PANTONE 185 C"`, matched without regard to case. A profile witho
 alpha, and assigning one in any space writes it back; `np.asarray(img.color)` gives the numbers:
 
 ```python
-img.color = img.color.to("oklch").mix("white", 0.3, space="oklch")
+img.color = img.color.mix("white", 0.3, space="oklch")      # mixed in OKLCH, written back as sRGB
 softer = svg.Image(img.color.lighten(0.1))
 svg.show(img, softer)
 ```
@@ -174,16 +212,16 @@ keeps whatever is not shared. `a * b` is the multiply blend. `a.composite(b, ope
 
 ```python
 photo = svg.Image(np.dstack([x, y, 1 - x]))                 # 64 x 64
-shadow = svg.Image(np.zeros((64, 64)), alpha=0.4)
-card = photo.pixels | shadow.pixels                         # over, pixel for pixel
-glow = photo.pixels.composite(shadow.pixels, "screen")
+shade = svg.Image(np.zeros((64, 64)), alpha=0.4)            # 40% black
+dimmed = shade.pixels | photo.pixels                        # the shade over the photo, pixel for pixel
+light = photo.pixels.composite(svg.Image(np.full((64, 64), 0.5)).pixels, "screen")   # lightened by mid gray
 badge = photo.pixels & svg.circle(32, 32, 32)               # masked by a shape
 title = photo.pixels.on_grid(svg.text("hi", x=4, y=20, fill="white")) | photo.pixels   # text over the photo
-print(card.shape, svg.Image(badge.rgba()).shape)
-scene = svg.Document(80, 80)                                # the shadow offset behind the photo
-scene.rect(0, 0, 80, 80, fill="#eee")
-scene += [shadow.translate(8, 8), photo.translate(2, 2)]
-scene
+print(dimmed.shape, svg.Image(badge.rgba()).shape)
+results = [svg.Image(result.rgba()) for result in (dimmed, light, badge, title)]   # each result as an image
+row = svg.Document()
+row += svg.HStack(photo, *results, gap=10, padding=6, fill="#e2e8f0")
+row
 ```
 
 Two pixel grids combine pixel for pixel, so their shapes must broadcast. An element or a whole document
