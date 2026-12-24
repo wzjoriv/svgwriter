@@ -2,13 +2,15 @@
 Lowercase aliases for the top-level element classes.
 
 Filter primitives, the SVG-font elements and the rare or obsolete SVG elements are reached by their class names
-under ``svg.elements`` only (``svg.elements.FeGaussianBlur``, ``svg.elements.Font``, ``svg.elements.Set``).
+under ``svg.elements`` only (``svg.elements.FeGaussianBlur``, ``svg.elements.Font``, ``svg.elements.AnimateColor``).
+The animation elements SVG keeps (``animate``, ``animateTransform``, ``animateMotion``, ``set``, ``mpath``) are all
+top-level names.
 
 ``svg.circle`` is ``svg.Circle``, ``svg.linear_gradient`` is
 ``svg.LinearGradient`` and so on: the same class under the SVG-flavored
 snake_case spelling, for code that reads closer to the markup.
 
-``filter`` shadows a builtin, so it is an attribute of the
+``filter`` and ``set`` shadow builtins, so they are attributes of the
 package but left out of ``__all__``; ``from svgwriter import *`` will not
 replace the builtins. ``svg.path`` is the ``Path`` element class and the way
 to build paths (``svg.path().move_to(0, 0).line_to(5, 5)``); path data
@@ -60,6 +62,8 @@ if TYPE_CHECKING:
         Animate,
         AnimateMotion,
         AnimateTransform,
+        MPath,
+        Set,
         Text,
         TextPath,
         TSpan,
@@ -81,12 +85,14 @@ __all__ = [
     "linear_gradient",
     "marker",
     "mask",
+    "mpath",
     "path",
     "pattern",
     "polygon",
     "polyline",
     "radial_gradient",
     "rect",
+    "set",
     "stop",
     "style_tag",
     "svg",
@@ -128,6 +134,8 @@ if TYPE_CHECKING:
     animate = Animate
     animate_motion = AnimateMotion
     animate_transform = AnimateTransform
+    mpath = MPath
+    set = Set  # noqa: A001
     tspan = TSpan
     text = Text
     text_path = TextPath
@@ -136,6 +144,8 @@ _LAZY: dict[str, str] = {
     "animate": "Animate",
     "animate_motion": "AnimateMotion",
     "animate_transform": "AnimateTransform",
+    "mpath": "MPath",
+    "set": "Set",
     "tspan": "TSpan",
     "text": "Text",
     "text_path": "TextPath",

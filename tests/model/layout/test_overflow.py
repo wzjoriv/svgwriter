@@ -86,7 +86,7 @@ def test_children_taking_turns_share_their_place() -> None:
     def frames() -> svg.Element:
         names = [svg.text(name, font_size=20) for name in ("Fox", "Penguin", "Whale")]
         for index, name in enumerate(names):
-            name.add(svg.elements.Set(attribute_name="visibility", to="visible", begin=f"{index}s", end=f"{index + 1}s"))
+            name.add(svg.Set(attribute_name="visibility", to="visible", begin=f"{index}s", end=f"{index + 1}s"))
         return svg.HStack(*names, width=40)
     assert _caught(frames) == []
 
