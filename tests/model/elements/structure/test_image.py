@@ -103,6 +103,17 @@ class TestEditing:
         img.color = svg.Color(np.ones((2, 2, 3)))
         assert np.allclose(img.to_array(), 1) and img.alpha.shape == (2, 2, 1)
 
+    @pytest.mark.parametrize("space", ["oklch", "lab", "display-p3", "hsl"])
+    def test_assigning_color_in_another_space_keeps_the_look(self, space: str) -> None:
+        values = np.random.default_rng(1).random((3, 4, 3)).astype(np.float32)
+        img = svg.Image(values, opacity=0.5)
+        img.alpha = 0.75
+        img.color = img.color.to(space)
+        assert img.color.space == space and img.alpha == 0.75
+        assert np.allclose(img.to_array("srgb"), values, atol=1e-4)
+        img.color[0, 0] = "red"
+        assert np.allclose(img.to_array("srgb")[0, 0], (1, 0, 0), atol=1e-4)
+
     def test_linked_image_has_no_pixels(self) -> None:
         img = svg.Image("pic.png", 0, 0, 10, 10)
         assert img.pixels is None and str(img.get("xlink:href")) == "pic.png"

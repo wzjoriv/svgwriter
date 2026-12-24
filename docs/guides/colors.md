@@ -321,7 +321,8 @@ svg.show(image, bar, today)
 ```
 
 The same colormap colors everything that takes one: `svg.batch.colormap(heat, values, vmin=, vmax=)` colors a
-[batch](batches.md#colors-and-colormaps) (stretching the colormap to `vmin..vmax`), `svg.gradients.blend(heat)`
+[batch](batches.md#colors-and-colormaps) (stretching the colormap to `vmin..vmax`, so it is `heat.at` on
+the data, a `Color` array as well), `svg.gradients.blend(heat)`
 is its gradient, `svg.charts.Scatter(..., colormap=heat)` colors dots and `svg.charts.ColorBar(heat)` draws its
 key beside a chart or map ([Color bars](charts.md#color-bars)).
 
@@ -335,7 +336,7 @@ angles and times of day (`phase`, `day_night`), and categorical ones in hard-edg
 ```python
 change = svg.batch.colormap("red_blue", [-3, 0, 5], vmin=-5, vmax=5)       # red below zero, blue above
 kinds = svg.batch.colormap("colorblind", [0, 1, 2, 1])                     # one color per category
-print(svg.Color(change).hex, svg.Color(kinds).hex)   # plain (n, 3) arrays, for batches
+print(change.hex, kinds.hex)                         # Color arrays, as colormap.at gives
 sheet = svg.colors.colormaps.swatches()
 sheet
 ```

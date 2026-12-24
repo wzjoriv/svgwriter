@@ -150,12 +150,12 @@ def test_animation_elements() -> None:
     assert 'values="0;10;0"' in text and 'keyTimes="0;0.5;1"' in text
     assert 'keySplines="0.5 0 0.5 1;0.5 0 0.5 1"' in text and 'restart="never"' in text
     assert 'restart' not in str(svg.Animate())
-    assert str(svg.elements.Set("visibility", "hidden", begin=1)) == '<set attributeName="visibility" begin="1s" to="hidden"/>'
+    assert str(svg.Set("visibility", "hidden", begin=1)) == '<set attributeName="visibility" begin="1s" to="hidden"/>'
     assert 'attributeName="fill"' in str(svg.elements.AnimateColor(attribute_name="fill", from_="red", to="blue"))
     spin = svg.AnimateTransform.spin(5, 5, dur=3)
     assert str(spin) == '<animateTransform attributeName="transform" from="0 5 5" to="360 5 5" dur="3s" repeatCount="indefinite" type="rotate"/>'
     route = svg.Path("M0 0 L10 10", id="route")
-    motion = svg.AnimateMotion(svg.elements.MPath(route), rotate="auto", key_points=[0, 1], dur=5)
+    motion = svg.AnimateMotion(svg.MPath(route), rotate="auto", key_points=[0, 1], dur=5)
     assert '<mpath xlink:href="#route"/>' in str(motion)
     motion2 = svg.AnimateMotion(path=svg.path().move_to(0, 0).line_to(5, 5))
     assert 'path="M0 0 L5 5"' in str(motion2)

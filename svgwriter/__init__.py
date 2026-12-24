@@ -146,7 +146,17 @@ if TYPE_CHECKING:
     from .library.scene3d.model import Model3D
     from .model import batch as batch
     from .model import layout as _layout  # noqa: F401  (svgwriter.model.layout for annotations)
-    from .model.elements import Animate, AnimateMotion, AnimateTransform, Ease, Text, TextPath, TSpan
+    from .model.elements import (
+        Animate,
+        AnimateMotion,
+        AnimateTransform,
+        Ease,
+        MPath,
+        Set,
+        Text,
+        TextPath,
+        TSpan,
+    )
     from .model.elements.structure import Pixels
     from .model.layout import Callout, Cascade, Grid, HStack, Layout, Overlay, Spacer, TextBlock, VStack
     from .model.theme import Theme
@@ -202,6 +212,8 @@ _LAZY: dict[str, tuple[str, str | None]] = {
     "Animate": ("model.elements", "Animate"),
     "AnimateMotion": ("model.elements", "AnimateMotion"),
     "AnimateTransform": ("model.elements", "AnimateTransform"),
+    "MPath": ("model.elements", "MPath"),
+    "Set": ("model.elements", "Set"),
     "Ease": ("model.elements", "Ease"),
     "Text": ("model.elements", "Text"),
     "TextPath": ("model.elements", "TextPath"),
@@ -209,6 +221,8 @@ _LAZY: dict[str, tuple[str, str | None]] = {
     "animate": ("_aliases", "animate"),
     "animate_motion": ("_aliases", "animate_motion"),
     "animate_transform": ("_aliases", "animate_transform"),
+    "mpath": ("_aliases", "mpath"),
+    "set": ("_aliases", "set"),
     "tspan": ("_aliases", "tspan"),
     "text": ("_aliases", "text"),
     "text_path": ("_aliases", "text_path"),
@@ -230,14 +244,13 @@ _TYPING_NAMES = frozenset({"Any", "TYPE_CHECKING", "annotations"})
 
 _OPEN_HINT = "use svg.Document.open(path)"
 _FROM_STRING_HINT = "use svg.Document.from_string(text) (or svg.io.parse for the root element)"
-_ELEMENTS = ("AltGlyph", "AltGlyphDef", "AltGlyphItem", "AnimateColor", "ColorProfile", "GlyphRef", "Metadata", "MPath",
-             "Set", "Switch", "TRef", "View", "FeBlend", "FeColorMatrix", "FeComponentTransfer", "FeComposite",
+_ELEMENTS = ("AltGlyph", "AltGlyphDef", "AltGlyphItem", "ColorProfile", "GlyphRef", "Metadata", "Switch", "TRef", "View", "FeBlend", "FeColorMatrix", "FeComponentTransfer", "FeComposite",
              "FeConvolveMatrix", "FeDiffuseLighting", "FeDisplacementMap", "FeDistantLight", "FeFlood", "FeFuncA",
              "FeFuncB", "FeFuncG", "FeFuncR", "FeGaussianBlur", "FeImage", "FeMerge", "FeMergeNode", "FeMorphology",
              "FeOffset", "FePointLight", "FeSpecularLighting", "FeSpotLight", "FeTile", "FeTurbulence")
 _FACTORIES = {"alt_glyph": "AltGlyph", "alt_glyph_def": "AltGlyphDef", "alt_glyph_item": "AltGlyphItem",
-              "animate_color": "AnimateColor", "color_profile": "ColorProfile", "glyph_ref": "GlyphRef",
-              "metadata": "Metadata", "mpath": "MPath", "set": "Set", "switch": "Switch", "tref": "TRef", "view": "View"}
+              "color_profile": "ColorProfile", "glyph_ref": "GlyphRef",
+              "metadata": "Metadata", "switch": "Switch", "tref": "TRef", "view": "View"}
 _TYPES = ("Accumulate", "Additive", "Align", "AnimationFill", "BlendMode", "CalcMode", "Channel", "ColorMatrixType",
           "CompositeOperator", "EdgeMode", "EventStart", "FuncIRI", "IRI", "MeetOrSlice", "MorphologyOperator",
           "Motion", "PaintKeyword", "Quantity", "Restart", "StandardInput", "Strictness", "StyleSheet",
@@ -250,6 +263,8 @@ _INSTEAD = {
     **{name: f"use svg.elements.{name}" for name in _ELEMENTS},
     **{name: f"use svg.elements.{cls}" for name, cls in _FACTORIES.items()},
     **{name: f"use svg.types.{name}" for name in _TYPES},
+    **dict.fromkeys(("AnimateColor", "animate_color"), "use svg.Animate(attribute_name='fill', ...), which animates "
+                    "colors too; svg.elements.AnimateColor writes the SVG 1.1 element"),
     "Catalogue": "use svg.Catalog", "Scene": "use svg.video.Scene", "Footage": "use svg.video.Footage",
     "Registry": "use svg.registry.Registry", "Converter": "use svg.formats.Converter",
     "Format": "use svg.formats.Format", "SerializeOptions": "use svg.io.SerializeOptions",
@@ -288,8 +303,9 @@ def __dir__() -> list[str]:
     return sorted({*__all__, *_BUILTIN_SHADOWS} - {"__author__", "__version__"})
 
 
-_BUILTIN_SHADOWS = ("filter",)
-"""Lower-case aliases that would hide Python builtins under ``from svgwriter import *`` (``svg.filter`` still works)."""
+_BUILTIN_SHADOWS = ("filter", "set")
+"""Lower-case aliases that would hide Python builtins under ``from svgwriter import *`` (``svg.filter`` and ``svg.set``
+still work); this module's own code must not call the builtins of these names."""
 
 __all__ = [
     "A",
@@ -308,12 +324,14 @@ __all__ = [
     "LinearGradient",
     "Marker",
     "Mask",
+    "MPath",
     "Path",
     "Pattern",
     "Polygon",
     "Polyline",
     "RadialGradient",
     "Rect",
+    "Set",
     "Stop",
     "StyleTag",
     "Svg",

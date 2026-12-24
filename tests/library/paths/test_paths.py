@@ -26,6 +26,29 @@ class TestPresets:
             for role in ("outline", "line", "dot", "shape"):
                 assert str(theme.to_css([role])) in text
 
+    @pytest.mark.parametrize("make", [
+        lambda: builder.rounded_rect(0, 0, 40, 20, corner_radius=4),
+        lambda: builder.wave(0, 10, 60, amplitude=4, wavelength=20),
+        lambda: builder.wave([0, 30], 10, 60, amplitude=4, wavelength=20).clone(),
+        lambda: builder.star(10, 10, 5),
+    ])
+    def test_as_role_replaces_the_builder_role_and_its_paint(self, make) -> None:
+        shape = make()
+        assert len(shape.classes) == 1
+        shape.as_role("accent")
+        assert shape.classes == ["role-accent"] and not shape.has("fill") and not shape.style
+        doc = svg.Document(80, 40)
+        doc += shape
+        accent = svg.themes.get("default").style("accent")
+        assert doc.root.children[-1].computed("fill") == accent["fill"]
+
+    def test_as_role_keeps_the_callers_paint_and_later_roles_add_up(self) -> None:
+        wave = builder.wave(0, 10, 60, amplitude=4, wavelength=20, fill="none", stroke="red").as_role("box")
+        assert wave.classes == ["role-box"] and wave.style["fill"] == "none" and wave.style["stroke"] == "red"
+        wave.as_role("accent")
+        assert wave.classes == ["role-box", "role-accent"]
+        assert svg.rect(0, 0, 1, 1).as_role("box").as_role("accent").classes == ["role-box", "role-accent"]
+
     def test_duplicates_of_the_aliases_are_gone(self) -> None:
         for name in ("rect", "circle", "document", "linear_gradient"):
             assert not hasattr(builder, name)

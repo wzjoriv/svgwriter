@@ -240,15 +240,15 @@ def test_loader_guesses_say_what_to_write(name: str, hint: str) -> None:
 TOP_LEVEL = """
     A Angle Animate AnimateMotion AnimateTransform BBox Callout Cascade Catalog Circle ClipPath CodeBlock Color
     Connector Defs Desc Document Ease Element Ellipse Filter FontBuilder Grid Group Guide HStack Image Layer
-    Layout Length Line LinearGradient Marker Mask Matrix Matrix3D Model3D Overlay PageSize Path PathData Pattern
-    Pixels Point Polygon Polyline PreserveAspectRatio Project RadialGradient Rect Spacer Stop Style StyleTag
+    Layout Length Line LinearGradient Marker Mask Matrix Matrix3D Model3D MPath Overlay PageSize Path PathData Pattern
+    Pixels Point Polygon Polyline PreserveAspectRatio Project RadialGradient Rect Set Spacer Stop Style StyleTag
     Svg Symbol TSpan Text TextBlock TextPath Theme Title Transform Typeface Unit Use VStack Video ViewBox a
     angle animate animate_motion animate_transform animations batch callouts capabilities charts circle
     clip_path clipboard cm colors component components control controls converters defs deg desc drawing
     effects elements ellipse em errors events explore filter filters fonts formats geo gradients graphs
     group icon icons image inch interactions interpolators io latex length line linear_gradient marker markers mask
-    math mm mockups ops path path_effects paths pattern patterns percent polygon polyline pt px rad radial_gradient
-    rect registry renderers scene3d shapes3d show sizes stop style_tag svg sweep symbol text text_path
+    math mm mockups mpath ops path path_effects paths pattern patterns percent polygon polyline pt px rad radial_gradient
+    rect registry renderers scene3d set shapes3d show sizes stop style_tag svg sweep symbol text text_path
     themes title tspan turn types ui units use video widgets
 """.split()
 """The public top-level names; a change here is a change to the API (see the naming policy)."""
@@ -261,7 +261,7 @@ def test_top_level_names_are_the_snapshot():
 
 
 @pytest.mark.parametrize(("old", "new"), [
-    ("FeGaussianBlur", "svg.elements.FeGaussianBlur"), ("set", "svg.elements.Set"), ("BlendMode", "svg.types.BlendMode"),
+    ("FeGaussianBlur", "svg.elements.FeGaussianBlur"), ("AnimateColor", "svg.Animate(attribute_name='fill'"), ("Metadata", "svg.elements.Metadata"), ("BlendMode", "svg.types.BlendMode"),
     ("Scene", "svg.video.Scene"), ("Footage", "svg.video.Footage"), ("Catalogue", "svg.Catalog"),
     ("Registry", "svg.registry.Registry"), ("Format", "svg.formats.Format"), ("color", "svg.Color"),
 ])

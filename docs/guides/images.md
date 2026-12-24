@@ -51,7 +51,9 @@ Every format keeps images except TikZ and the CAD and plotter formats (DXF, HPGL
 `alpha`, which is the scalar `1.0` when the
 image is opaque, a float when it is uniform, and otherwise a float32 array that broadcasts against the
 pixels, kept in the shape given (a row, column or full grid) with a trailing axis. `img.color` is the
-pixels as a `(H, W)` `svg.Color` with their alpha, for color math.
+pixels as a `(H, W)` `svg.Color` in their space with their alpha, for color math. `img.shape` is that
+`(H, W)` pixel grid: unlike a numpy array it leaves out the channels, whose count changes with the space
+(`img.channels`, and `img.to_array().shape` is the full `(H, W, C)`).
 
 ```python
 y, x = np.mgrid[0:64, 0:64] / 63
@@ -138,10 +140,13 @@ gives `channel="PANTONE 185 C"`, matched without regard to case. A profile witho
 `img.color["k"]` is the black plate.
 
 `img.color` (the same as `img.pixels.color`) reads the pixels as a `(H, W)` color array with their
-alpha, and assigning one in any space writes it back; `np.asarray(img.color)` gives the numbers:
+alpha, and assigning one in any space writes it back: the image takes the color's channels and its space,
+so it looks the same and later edits happen in that space. `np.asarray(img.color)` gives the numbers:
 
 ```python
-img.color = img.color.mix("white", 0.3, space="oklch")      # mixed in OKLCH, written back as sRGB
+img.color = img.color.mix("white", 0.3, space="oklch")      # mixed in OKLCH, kept in sRGB
+img.color = img.color.to("oklch")                           # same look, now stored as OKLCH
+print(img.color.space, img.to_array().shape)                # oklch (64, 64, 3)
 softer = svg.Image(img.color.lighten(0.1))
 svg.show(img, softer)
 ```

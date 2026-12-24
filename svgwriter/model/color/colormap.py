@@ -322,8 +322,8 @@ class ColormapRegistry(Registry[Colormap]):
     >>> _ = svg.registry.colormap.unregister("ice")
     >>> [color.hex for color in svg.colors.colormaps.colorblind.at([0, 1 / 7, 1])]
     ['#e69f00', '#56b4e9', '#000000']
-    >>> svg.batch.colormap("categories", [0, 1, 2]).shape
-    (3, 3)
+    >>> svg.batch.colormap("categories", [0, 1, 2]).hex.tolist()
+    ['#3a81d7', '#ca9d33', '#808080']
 
     Notes
     -----

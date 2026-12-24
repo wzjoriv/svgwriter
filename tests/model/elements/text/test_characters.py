@@ -287,6 +287,33 @@ class TestRangeAccessors:
             "animate", "animateTransform"]
         assert not any(getattr(child, "tag", "").startswith("anim") for child in line.children)
 
+    @pytest.mark.parametrize("pick", [slice(0, 4), [0, 1, 2, 3], slice(6, 11)])
+    def test_transform_presets_pivot_on_the_range(self, pick):
+        line = text("Hello world")
+        expected = line[pick].bbox.center
+        line[pick].animate.spin(4)
+        first, last = (pick.start, pick.stop) if isinstance(pick, slice) else (pick[0], pick[-1] + 1)
+        layer = line[first:last].isolate()
+        spin = layer.children[-1]
+        whole = line.clone().local_bbox
+        assert isinstance(spin, svg.Element) and whole is not None
+        cx, cy = (float(v) for v in str(spin.get("from")).split()[1:])
+        assert (cx, cy) == pytest.approx((expected.x, expected.y))
+        assert layer.anchor == pytest.approx(expected)
+        assert layer.anchor != pytest.approx(whole.center)
+
+    def test_wipe_covers_only_the_range(self):
+        line = text("Hello world")
+        word = line[6:11]
+        assert isinstance(word, CharacterRange)
+        box = word.bbox
+        assert box is not None
+        layer = word.animate.wipe_in("left", 1).element
+        clip = layer.get("clip-path")
+        assert clip is not None
+        rect = clip.element.children[0]
+        assert float(rect.get("x")) == pytest.approx(box.x, abs=1e-3)
+
     def test_interact_reaches_only_the_range(self):
         doc = svg.Document(200, 40)
         line = doc.text("Hello world", x=0, y=30)

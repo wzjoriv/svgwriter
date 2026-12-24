@@ -23,12 +23,36 @@ from ._font_constants import (
 )
 from ._font_match import axis_tag
 
-__all__ = ["collection_member", "font_format", "sfnt_bytes"]
+__all__ = ["collection_member", "font_format", "font_subset", "sfnt_bytes"]
 
 
 def font_format(tags: list[str]) -> str:
     """The ``@font-face`` format of a face with these tables: ``opentype`` for CFF outlines, else ``truetype``."""
     return "opentype" if CFF_TABLES & set(tags) else "truetype"
+
+
+def font_subset(data: bytes, text: str) -> bytes:
+    """*data*, a standalone font file, cut down to the glyphs *text* needs (HarfBuzz's subsetter).
+
+    Upper and lower case of every character stay, so CSS ``text-transform`` still finds its glyphs, and the
+    glyphs the font's substitutions reach from them (ligatures, small caps, contextual forms) come along.
+    Variation axes are kept. When the subsetter is missing or fails, the whole file is returned.
+    """
+    from ._shaping import harfbuzz
+
+    hb = harfbuzz()
+    if hb is None:
+        return data
+    characters = set(text) | {" "}
+    characters |= {case for char in tuple(characters) for case in (char.upper(), char.lower()) if len(case) == 1}
+    wanted = hb.SubsetInput()
+    wanted.unicode_set.update(ord(char) for char in characters)
+    try:
+        cut = hb.subset(hb.Face(data), wanted)
+    except Exception:  # noqa: BLE001
+        return data
+    blob = None if cut is None else bytes(cut.blob.data)
+    return blob if blob and len(blob) < len(data) else data
 
 
 def _padded(data: bytes) -> bytes:

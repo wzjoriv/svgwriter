@@ -43,3 +43,25 @@ def test_sheet_names_follow_the_document_theme() -> None:
     for theme in (default.light, default.dark):
         sheet.theme = theme
         assert str(theme.to_css(["text"])).split("{")[1].split(";")[0] in sheet.to_string()
+
+
+def test_profile_cards_are_readable() -> None:
+    sheet = svg.colors.profiles.swatches()
+    texts = [t for t in sheet.find_all(svg.Text) if t.text_content.endswith(("display", "output"))]
+    assert texts
+    for text in texts:
+        matrix = text.parent.parent.matrix if text.parent.parent is not None else None
+        scale = 1.0 if matrix is None else matrix.a
+        assert float(str(text.get("font-size"))) * scale >= 7
+
+
+def test_long_names_never_reach_the_next_cell() -> None:
+    sheet = svg.icons.swatches()
+    rows: dict[float, list[svg.BBox]] = {}
+    for text in sheet.find_all(svg.Text)[1:]:
+        box = text.bbox
+        assert box is not None and float(str(text.get("font-size"))) >= 9 * 0.85 - 1e-6
+        rows.setdefault(round(box.y), []).append(box)
+    for boxes in rows.values():
+        boxes.sort(key=lambda box: box.x)
+        assert all(left.x + left.width < right.x for left, right in zip(boxes, boxes[1:], strict=False))

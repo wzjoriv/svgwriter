@@ -303,7 +303,11 @@ __all__ = [
     "PRESS_DEPTH",
     "PREVIEW_FONT",
     "PRIMITIVE_PREFIX",
-    "PROFILE_CARD_CHARACTERS",
+    "CARD_TEXT",
+    "ELLIPSIS",
+    "SHEET_CARD_KINDS",
+    "SHEET_GAP",
+    "SHEET_LABEL_MIN",
     "PROJECTED_CONTAINERS",
     "PROJECTED_IMAGE_DROPS",
     "PROJECTED_IMAGE_SIDE",
@@ -412,6 +416,8 @@ __all__ = [
     "XML_NS",
     "ZIAMATH_ENVIRONMENTS",
     "ZIAMATH_SIZE",
+    "EQUATION_ROLE",
+    "EQUATION_SIZE",
 ]
 
 DEFAULT_FPS: Final = 30.0
@@ -535,8 +541,8 @@ STROKE: Final = 1.0
 ACCENT: Final = "crimson"
 PREVIEW_FONT: Final = "Helvetica, Arial, 'DejaVu Sans', sans-serif"
 LABEL_SIZE: Final = 10.0
-PROFILE_CARD_CHARACTERS: Final = 18
-"""Characters of a profile description shown on its catalog card."""
+CARD_TEXT: Final = 7.5
+"""Font size of the text on a catalog card (an ICC profile's), drawn at full size on the sheet."""
 HEADING_SIZE: Final = 16.0
 EASE_BOX: Final = 100.0
 EASE_PLOT_SAMPLES: Final = 64
@@ -548,6 +554,13 @@ CHIP: Final = 20.0
 SHEET_CELL: Final = 84.0
 SHEET_SAMPLE: Final = 56.0
 SHEET_COLUMNS: Final = 6
+SHEET_GAP: Final = 4.0
+"""Space kept between neighbouring cells of a catalog sheet, so names and cards never touch."""
+SHEET_LABEL_MIN: Final = 0.85
+"""Smallest share of its size a catalog name shrinks to before it breaks onto two lines or is shortened."""
+SHEET_CARD_KINDS: Final = frozenset({"profile"})
+"""Catalog kinds whose sample is a card of text: drawn at full size across the cell instead of scaled down."""
+ELLIPSIS: Final = "\u2026"
 SHEET_LIMIT: Final = 36
 SHEET_TEXT: Final = "text"
 """Theme role that colors a catalog sheet's heading and names, so the sheet reads on a dark page too."""
@@ -859,6 +872,10 @@ LATEX_TEMPLATE: Final = (r"\documentclass[preview,border=0pt]{{standalone}}" "\n
                          r"\begin{{document}}" "\n{body}\n" r"\end{{document}}" "\n")
 ZIAMATH_SIZE: Final = 10.0
 TEX_SIZE: Final = 10.0
+EQUATION_SIZE: Final = 10.0
+"""The text size every engine sets an equation at before ``font_size=`` scales it."""
+EQUATION_ROLE: Final = "text"
+"""Theme role of an equation, so unstyled formulas take the theme's text color like text does."""
 LATEX_SOURCE: Final = "data-latex"
 MATH_SIZE: Final = "data-math-size"
 MATHML_SOURCE: Final = "data-mathml"
@@ -1000,6 +1017,8 @@ PART_LAYER: Final = "_part_layer"
 """Set on the small ``<text>`` holding one letter, word or line of a staggered text."""
 """Where a text keeps the layer each isolated ``[start, stop)`` range moved onto, so later calls reuse it."""
 HOVER_STYLE: Final = "_hover_style"
+DEFAULT_ROLE: Final = "_default_role"
+"""Set by a shape preset on what it builds: its role's class and the paint it wrote with it, which ``as_role`` replaces."""
 ANIMATION_TAGS: Final = frozenset({"animate", "animateColor", "animateMotion", "animateTransform", "set"})
 """Tags of the SMIL animation elements."""
 """Where an element keeps the properties ``interact.hover`` gave it (SVG names to value text)."""

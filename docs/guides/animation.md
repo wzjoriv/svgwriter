@@ -160,16 +160,17 @@ A batch spreads its presets the same way with `stagger=`: `batch.animate.fade_in
 ## SMIL in the document
 
 Presets write ordinary SVG 1.1 animation elements, and you can write those yourself when no preset
-fits: `svg.Animate`, `svg.AnimateTransform` and `svg.AnimateMotion` (also as the factories
-`svg.animate`, `svg.animate_transform` and `svg.animate_motion`), and the rarer `svg.elements.Set` and
-`svg.elements.AnimateColor`. Their keywords are the SMIL attributes in Python spelling (`attribute_name`,
+fits: `svg.Animate`, `svg.AnimateTransform`, `svg.AnimateMotion`, `svg.Set` (a value switched at a time)
+and `svg.MPath` (the path an `AnimateMotion` follows), also as the factories `svg.animate`,
+`svg.animate_transform`, `svg.animate_motion`, `svg.set` and `svg.mpath`. `svg.Animate` animates colors too;
+SVG 1.1's own `animateColor` is `svg.elements.AnimateColor`, for files that need it. Their keywords are the SMIL attributes in Python spelling (`attribute_name`,
 `from_`, `to`, `values`, `key_times`, `dur`, `begin`, `repeat_count`, `fill="freeze"`, `additive`...):
 
 ```python
 doc = svg.Document(100, 100)
 ball = doc.circle(20, 50, 10, fill="tomato")
 ball += svg.Animate(attribute_name="cx", from_=20, to=80, dur="2s", repeat_count="indefinite")
-ball += svg.elements.Set(attribute_name="fill", to="teal", begin="1s")
+ball += svg.Set(attribute_name="fill", to="teal", begin="1s")
 doc.snapshot(1.0)        # the ball halfway along, just turned teal
 ```
 

@@ -247,6 +247,14 @@ class TextAccess(_Host):
 
         return cached_box(cast("Element", self), "local_visible", lambda: visible_bbox(self))  # type: ignore[arg-type]
 
+    def _pivot_box(self) -> BBox | None:
+        """The box of the characters shown: an isolated range turns and scales about its own characters."""
+        from ._isolate import HIDDEN
+
+        if any(str(element.get("visibility", "")) == HIDDEN for element in cast("Element", self).iter()):
+            return self._local_visible_bbox
+        return cast("Element", self).local_bbox  # type: ignore[attr-defined, no-any-return]
+
     def _run_style(self, source: Element, *, authored: bool = False) -> dict[str, object]:
         """Presentation attributes that apply to glyphs coming from *source*.
 

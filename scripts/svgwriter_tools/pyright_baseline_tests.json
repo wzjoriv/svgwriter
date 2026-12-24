@@ -273,7 +273,7 @@
   "reportOptionalMemberAccess": 6
  },
  "tests/integration/test_typeface_layout.py": {
-  "reportOptionalMemberAccess": 2
+  "reportOptionalMemberAccess": 1
  },
  "tests/integration/test_units_layout.py": {
   "reportArgumentType": 2,

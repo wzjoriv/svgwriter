@@ -21,7 +21,7 @@ from ..._internal._typography._font_constants import (
 )
 from ..._internal._typography._font_match import FaceStyle, FontStyle, Range, axis_tag, layout_font
 from ..._internal._typography._font_names import css_family, face_count
-from ..._internal._typography._sfnt import font_format, sfnt_bytes
+from ..._internal._typography._sfnt import font_format, font_subset, sfnt_bytes
 from .._constants import DEFAULT_FONT_SIZE
 
 if TYPE_CHECKING:
@@ -351,7 +351,38 @@ class Face(Pictured):
                           font_style="normal" if self.style == "normal" else "italic",
                           font_variation_settings=self.variation or None)
 
-    def to_css(self, *, embed: bool = True) -> str:
+    def subset(self, text: str) -> bytes:
+        """The font file cut down to the glyphs *text* needs, for embedding.
+
+        A system font of a megabyte or more shrinks to a few kilobytes for a title. Both cases of every
+        character stay (CSS ``text-transform`` still finds its glyphs), and so do the glyphs the font's
+        substitutions reach from them (ligatures, small caps), the variation axes and the names.
+
+        Parameters
+        ----------
+        text : str
+            Every character the font has to draw; order and repeats do not matter.
+
+        Returns
+        -------
+        bytes
+            A standalone font file, in the face's own format; the whole file when it cannot be cut.
+
+        See Also
+        --------
+        data : The whole file.
+        svgwriter.Document.embed_fonts : Embeds subsets of the faces a document uses.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> face = svg.Typeface("sans-serif").face()
+        >>> len(face.subset("Hello")) < len(face.data)
+        True
+        """
+        return font_subset(self.data, text)
+
+    def to_css(self, *, embed: bool = True, text: str | None = None) -> str:
         """An ``@font-face`` rule for this face.
 
         Parameters
@@ -360,6 +391,9 @@ class Face(Pictured):
             Carry the font file as a data URI. Defaults to True; False writes
             ``local('Family Style')`` for an installed face and ``url(path)``
             for a file face (in-memory faces are always embedded).
+        text : str, optional
+            Embed only the glyphs these characters need (see :meth:`subset`). Defaults to None, the
+            whole file.
 
         Returns
         -------
@@ -369,20 +403,23 @@ class Face(Pictured):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.Typeface("sans-serif").face().to_css(embed=False).count("local(")
+        >>> face = svg.Typeface("sans-serif").face()
+        >>> face.to_css(embed=False).count("local(")
         1
+        >>> len(face.to_css(text="Hi")) < len(face.to_css())
+        True
         """
         family = self.family.replace("\\", "\\\\").replace('"', '\\"')
-        return (f'@font-face {{ font-family: "{family}"; src: {self._src(embed)}; '
+        return (f'@font-face {{ font-family: "{family}"; src: {self._src(embed, text)}; '
                 f"font-weight: {_span(self.weight)}; font-style: {self.style}; "
                 f"font-stretch: {_span(self.stretch, '%')}; }}")
 
-    def _src(self, embed: bool) -> str:
-        """The ``src`` descriptor: a data URI, a local name or the file's URL."""
+    def _src(self, embed: bool, text: str | None = None) -> str:
+        """The ``src`` descriptor: a data URI (of the subset *text* needs, when given), a local name or the file's URL."""
         if not embed and self.source is not None:
             return f'url("{self.source.as_posix()}") format("{self.format}")'
         if not embed and self.blob is None:
             local = f"{self.family} {self.subfamily}".replace("'", "\\'")
             return f"local('{local}')"
-        encoded = base64.b64encode(self.data).decode("ascii")
+        encoded = base64.b64encode(self.data if text is None else self.subset(text)).decode("ascii")
         return f'url(data:{FONT_MIME[self.format]};base64,{encoded}) format("{self.format}")'

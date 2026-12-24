@@ -51,8 +51,8 @@ sheet
 beside other elements without working out coordinates, place it by its named points: `baseline_left`,
 `baseline_center` and `baseline_right` lie on its baseline, and `right_of(..., align="baseline")` sets two
 texts on one line ([Placing and aligning](geometry.md#placing-and-aligning)). Measurement, outlines and PNG
-output apply all of these; `svg.ops.text_width` measures the plain string, so measure spaced text by its
-`bbox`.
+output apply all of these, and `svg.ops.text_width` and `svg.ops.text_outline` take `letter_spacing=` and
+`word_spacing=` too, so a measured string matches the spaced text drawn.
 
 ## Titles, headings and body text
 
@@ -119,7 +119,9 @@ Ranges and selections take the same accessors as elements. `effect`, `animate` a
 characters onto a layer of their own, a copy of the text placed just above it that shows only them
 (`text[a:b].isolate()`), so a filter, an animation or a hover style reaches exactly those characters while
 everything stays live text. The same range reuses its layer, and a text that is not in a document yet keeps
-the layer and places it beside itself when it joins one. `path_effect` reshapes the characters' outlines
+the layer and places it beside itself when it joins one. The layer's anchor is the middle of the characters
+it shows, so `spin`, `grow`, `pulse` and the wipes turn, scale or uncover the range about itself rather than
+about the whole line. `path_effect` reshapes the characters' outlines
 into a new `<path>` and leaves the text as it is.
 
 ```python
@@ -129,7 +131,7 @@ line[9:13].effect.ice(animate=False)              # before the text joins the do
 banner.add(line)
 line[9:13].animate.fade_in(1)                     # the same layer, now animated
 line[14:19].interact.hover(fill="crimson")        # only "night" reacts to the pointer
-line[[0, 1, 2, 3]].animate.bounce()               # a selection animates every run
+line[[0, 1, 2, 3]].animate.spin(4)                # turns about "into", not the line
 scribble = line[0:4].path_effect.roughen(seed=1)  # a new <path>
 svg.show(banner, scribble)
 ```
@@ -161,6 +163,7 @@ with the same font the theme draws them in.
 ```python
 print(svg.ops.text_width("Revenue", role="chart.title"))
 print(svg.ops.text_width("Revenue", role="chart.title", theme="paper", font_weight="normal"))
+print(svg.ops.text_width("REVENUE", role="chart.title", letter_spacing="0.1em"))  # tracked capitals
 ```
 
 Text takes part in boolean operations (`rect - text`) and clipping (`art.clip(text)`) through its
@@ -418,17 +421,20 @@ clear the cache.
 
 An SVG file names its fonts; viewers without them substitute others. `doc.embed_fonts()` adds a
 `<style>` with an `@font-face` rule per face the text actually uses, the font file inside as a data URI,
-so browsers draw the file with its own fonts. `doc.used_faces()` lists those faces and
-`typeface.to_css()` gives the rules of a whole family. The whole font file goes in, so the SVG grows by
-the size of each font (about a megabyte for a full system font); `typeface.to_css(embed=False)` refers to the fonts
-instead (`local(...)` for installed faces, the file path for file faces), for SVG kept next to its fonts.
+so browsers draw the file with its own fonts. Each font is cut down to the glyphs its text needs (both
+cases of every character, plus the ligatures and alternates the font reaches from them), so a title in a
+system font adds kilobytes rather than the megabyte of the whole file. `subset=False` embeds whole files,
+for text a script or the reader edits later; `face.subset(text)` gives the cut file itself.
+`doc.used_faces()` lists the faces and `typeface.to_css()` gives the rules of a whole family (`text=`
+subsets it too); `typeface.to_css(embed=False)` refers to the fonts instead (`local(...)` for installed
+faces, the file path for file faces), for SVG kept next to its fonts.
 
 ```python no-picture
 page = svg.Document(240, 40)
 page.text("Embedded", x=10, y=28, font_family=sans, font_size=18)
 print([face.family for face in page.used_faces()])   # the faces the text uses
-page.embed_fonts()                                    # one @font-face rule per face, the file inside
-print(page.to_string().count("@font-face"))
+page.embed_fonts()                                    # one @font-face rule per face, just its glyphs
+print(page.to_string().count("@font-face"), len(page.to_string()) < 100_000)
 ```
 
 Embed only fonts whose license allows it. For output that needs no fonts at all, convert text to
