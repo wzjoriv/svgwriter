@@ -25,6 +25,23 @@ doc
 so the drawing keeps its scale), and `doc.clone()` is an independent copy with its definitions, theme and
 metadata.
 
+### Where new elements go
+
+`doc.circle(...)` and the other shortcuts add to the insertion point, `doc.current`: the root, or the
+innermost container opened with `with`. `doc.group(...)` and `doc.layer(...)` open one they make;
+`doc.nest(element)` adds any container (a link, a layout, a group you built) and opens it the same way.
+`svg.Document.writing(path, width=..., height=...)` builds a document in a block and saves it when the
+block ends:
+
+```python
+with svg.Document.writing("badge.svg", width=120, height=60) as badge:
+    with badge.nest(svg.A(href="https://example.com")) as link:
+        print(badge.current is link)                  # True: shortcuts now go into the link
+        ring = badge.circle(30, 30, 20, fill="gold")
+    badge.text("Docs").right_of(ring, gap=10)        # back at the root
+badge
+```
+
 ### Short forms
 
 The number of positional numbers decides what they mean, and a shape without a position sits at the origin:
@@ -148,8 +165,26 @@ doc.defs += svg.Symbol(id="spare")           # or add definitions explicitly
 doc
 ```
 
-`doc.define(gradient)` and `doc.defs +=` add a definition without drawing it. `doc.add(gradient)` (or a
-filter, pattern or marker) draws a small sample that uses it, which is what a notebook shows for one.
+`doc.define(gradient)` and `doc.defs +=` add a definition without drawing it, giving it an id.
+`doc.linear_gradient(...)`, `doc.radial_gradient(...)`, `doc.clip_path(...)` and `doc.symbol(...)` build
+one straight into `<defs>`. `doc.add(gradient)` (or a filter, pattern or marker) draws a small sample
+that uses it, which is what a notebook shows for one.
+
+A shape defined once can be drawn many times with `doc.use(shape, point, **attributes)`: each `<use>`
+shows the definition, moved and painted on its own, and editing the definition changes every copy. The
+copies place like any element:
+
+```python
+row = svg.Document(200, 60)
+star = row.define(svg.paths.star(0, 0, 20))
+first = row.use(star, fill="gold").place(30, 30)
+second = row.use(star, fill="tomato").right_of(first, gap=20)
+row.use(star, fill="teal").right_of(second, gap=20)
+row
+```
+
+A fill on a `<use>` paints its copy where the definition leaves the fill open; a value set on the
+definition itself wins for every copy ([Element values beat roles](themes.md#element-values-beat-roles)).
 
 ## Sharing between documents
 
@@ -171,7 +206,7 @@ svg.show(light, dark)
 ## Auto-size
 
 A document created without a size takes it from its content whenever it is written, rendered or
-displayed; `fit_to_content()` makes that permanent.
+displayed (`doc.auto_size` is then `True`); `fit_to_content()` makes that permanent.
 
 ```python
 sketch = svg.Document()
@@ -230,7 +265,36 @@ r.expand_style()
 print(r.get("fill"))                          # teal
 ```
 
+### Stylesheets
+
+`doc.add_style(css)` adds a `<style>` sheet near the top of the document, and `class_=` (or
+`el.classes`) puts elements in its classes. Rendering and every export apply it, so a class styles a
+PNG, a PDF or a slide the same as the SVG:
+
+```python
+sheet = svg.Document(120, 50)
+sheet.add_style(".accent { fill: crimson } .quiet { fill: #cbd5e1 }")
+dot = sheet.circle(20, class_="accent").place(30, 25)
+sheet.circle(20, class_="quiet").right_of(dot, gap=20)
+print(dot.computed("fill"))                    # crimson, from the sheet
+sheet
+```
+
+Colors that follow a theme are better written as roles (`.as_role("accent")`), which the theme turns
+into a stylesheet of its own ({doc}`themes`).
+
+### Title and description
+
+`doc.accessible_title("...")` adds the `<title>` that screen readers announce and browsers show as a
+tooltip, and `doc.accessible_description("...")` a `<desc>` with a longer text. Exports carry them: they
+become the PDF's title and subject, the PowerPoint file's title and comments, and the page title of an HTML
+file. `doc.title("...")` is different: visible title text styled by the theme ({doc}`text`).
+
 ## Parsing and writing
+
+`doc.to_string()` is the SVG text and `svg.Document.from_string(text)` reads it back (any format it
+recognizes, in fact; see [Opening files](export.md#opening-files-how-the-format-is-chosen)).
+`doc.save(path)` writes a file and `svg.Document.open(path)` reads one:
 
 ```python
 text = doc.to_string()
@@ -238,6 +302,9 @@ back = svg.Document.from_string(text)
 doc.save("figure.svg", pretty=True, precision=3)
 back
 ```
+
+[SVG files](export.md#svg-files) lists every writing option (`pretty`, `precision`, `plain`, ...) and the
+reading options (`strictness`, `plain`, `theme`).
 
 ## Layers
 
@@ -317,9 +384,10 @@ doc
 Give `doc.line` or `doc.path` two objects instead of coordinates and they join them with a
 {class}`~svgwriter.Connector`: a line that follows the objects when they move and stays attached to them in
 editors. `doc.line(a, b)` is straight; `doc.path(a, b, kind=...)` is `"elbow"` (horizontal and vertical runs,
-the default), `"curved"` or `"straight"`. Each end leaves the outline facing the other object (circles and
-diamonds included), or a named point of its box with `start=` and `end=` (`"right"`, `"top"`,
-`"bottom_left"`, `"center"`, ... the names `place` and `align` take). `label="yes"` sets text beside the
+the default), `"curved"` or `"straight"`. Each end leaves the outline facing the other object (circles,
+diamonds, stars, rounded and turned rectangles, the shapes inside a group, the turned box of a text), or a
+named point of its box with `start=` and `end=` (`"right"`, `"top"`, `"bottom_left"`, `"center"`, ... the
+names `place` and `align` take). `label="yes"` sets text beside the
 middle of the line; `wire.label` is that text element. Connectors take every `Path` attribute (`stroke`,
 `marker_end`, ...), and `source`, `target`, `start`, `end`, `kind` and `label` can be reassigned.
 
@@ -327,10 +395,13 @@ Following is lazy: moving an object changes nothing until the document is saved,
 measured, and then only connectors whose ends moved are drawn again. `wire.redraw()` does it at once, for
 reading `wire.d` straight after a move. Placements follow the same way with `keep=True`
 (`b.align(a, "center_left", to="center_right", keep=True)`), and a {class}`~svgwriter.Callout` with
-`target=` points its tail at an object wherever it goes.
+`target=` points its tail at an object's outline wherever it goes ([Callouts](layout.md#pointing-at-an-element)).
+A copy follows too: `wire.clone()` joins the same objects, and a clone of a group holding a connector and
+its ends joins the copies.
 
-SVG files keep the link, so Inkscape reroutes the line when either object moves there, and files read back
-with their connectors as `Connector` objects. PowerPoint files get a native connector glued to both shapes,
+SVG files keep the link and the named points, so Inkscape reroutes the line when either object moves there,
+and files read back with their connectors as `Connector` objects that follow their ends: the line stays as
+the file draws it until an end moves. PowerPoint files get a native connector glued to both shapes,
 in its place among them; its `arrow`, `open_arrow`, `dot` and `diamond` markers become PowerPoint's own line
 ends when they are the line's color, and other markers stay shapes of their own.
 `wire.detach()` returns a plain `Path` with the same outline.

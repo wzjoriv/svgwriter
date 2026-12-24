@@ -20,10 +20,10 @@ KEYS = {"circle": ("cx", "cy", "r"), "rect": ("x", "y", "width", "height")}
 
 
 class Shapes(svg.formats.Format, name="shapes", extensions=(".shapes.json",),
-             mime="application/vnd.example.shapes+json", binary=False):
+             mime="application/vnd.example.shapes+json", binary=False, limits={"indent": (0, 8)}):
     """Circles and rectangles as JSON."""
 
-    def write(self, document, **options):
+    def write(self, document, *, indent=None):
         shapes = []
         for element in document:
             if element.tag not in KEYS:
@@ -32,9 +32,9 @@ class Shapes(svg.formats.Format, name="shapes", extensions=(".shapes.json",),
             shape = {"kind": element.tag, **{key: float(element.get(key, 0)) for key in KEYS[element.tag]}}
             shapes.append({**shape, "fill": str(element.get("fill", "black"))})
         size = {"width": float(document.root.width), "height": float(document.root.height)}
-        return json.dumps({"type": "shapes", "version": 1, **size, "shapes": shapes})
+        return json.dumps({"type": "shapes", "version": 1, **size, "shapes": shapes}, indent=indent)
 
-    def read(self, data, **options):
+    def read(self, data):
         scene = json.loads(data)
         out = svg.Document(scene["width"], scene["height"])
         for shape in scene["shapes"]:
@@ -55,7 +55,8 @@ svg.Document.open("badge.shapes.json")
 ```
 
 `binary=False` says `write` returns a `str`; a format whose files are bytes (a picture, a ZIP) leaves the
-default `binary=True` and returns `bytes`. `read` always receives bytes.
+default `binary=True` and returns `bytes`. `read` always receives bytes. A format may define only `write`
+(like EMF) or only `read` (like Markdown); using the missing half raises an error that says so by name.
 
 The writer keeps circles and rectangles and reports anything else with `svg.formats.report_loss`; the notes of
 one export join its single `svg.errors.ExportLossWarning`, as the built-in formats report theirs:
@@ -71,8 +72,53 @@ print(caught[0].message)  # shapes: 1 <text> dropped
 badge
 ```
 
-[Export and import](../export.md#your-own-formats) covers options, multi-page formats and lookups by name and
-extension.
+### Options
+
+A format's options are the keyword-only parameters of its `write` and `read`, here `indent`. Every call
+checks them before anything runs: a misspelled name raises `TypeError` with the closest match, and
+`limits=` in the class line bounds a value with a closed range `(low, high)` (`None` for no bound) or a tuple
+of allowed strings:
+
+```python
+print(svg.formats.get("shapes").option_names())      # ('indent',)
+print(badge.export("shapes", indent=2)[:40])
+for wrong in ({"indnet": 2}, {"indent": 20}):
+    try:
+        badge.export("shapes", **wrong)
+    except (TypeError, ValueError) as error:
+        print(type(error).__name__, error)
+```
+
+A method that takes `**options` passes them on to code of its own; name what it passes in the class line
+with `write_options=` and `read_options=`, as names or as `"package.module:function"` references whose
+keyword-only parameters count (imported on the first check). A method that takes `**options` and declares
+nothing accepts any option unchecked. `option_names("read")` lists the read options.
+
+### The class line
+
+Everything else a format declares goes in its class line:
+
+| Keyword | Default | Says |
+| --- | --- | --- |
+| `name` | none | the format name, as `format=` and `doc.export(name)` take it; a class line without one makes a base class for formats that share code |
+| `extensions` | `()` | extensions that choose the format for reading and writing; one of several parts (`.sprite.svg`, `.shapes.json`) wins over its last part |
+| `read_extensions` | `()` | extensions it only reads: the `svg` format also reads `.svgz`, Excalidraw also reads `.json` |
+| `mime`, `mimes` | none | its MIME type and any others it is known by, for `svg.formats.get(mime=)`, detection and the clipboard |
+| `binary` | `True` | `write` returns `bytes`; `False` for `str` |
+| `raster` | `False` | `read` gives a picture, so a pasted clip becomes an `svg.Image` |
+| `multipage`, `page_option` | `False`, `"page"` | `write` also takes a list of documents, one page each, and `read` returns a list when the page option is `None`; `Document.save_all` and `open_all` use it |
+| `interactive`, `animated`, `links` | `False` | the file keeps hover states, SMIL animation, links; otherwise an export reports them dropped |
+| `timed` | `False` | the format holds only time-based media (video), so a still document needs a `duration` |
+| `extension_options` | `{}` | options an extension implies: `{".tex": {"standalone": True}}` |
+| `priority` | `0` | the order `recognizes` is asked in (below) |
+| `write_options`, `read_options`, `limits` | none | the options above |
+| `replace` | `False` | replace a format registered under the name, a built-in one included |
+
+Two class attributes help when options change: `renamed_options` maps an old option name to its new one
+(using the old name raises a `TypeError` naming the new), and `refused_options` maps an option the format
+knows but cannot honor to the reason (`{"icc": "cannot embed an ICC profile; use png, jpeg or tiff"}`), which
+raises a `ValueError` saying why instead of calling it a typo. `svg.formats.writer(path)` and
+`svg.formats.reader(path)` find a format by name, extension or file path, the way `save` and `open` do.
 
 ### Recognizing its files
 
@@ -190,17 +236,12 @@ print("shapes" in svg.formats.list())  # False
 
 ## Drawing your own objects, and converters
 
-Formats deal in files and bytes; the next two deal in live Python objects.
+Formats deal in files and bytes; the next two deal in live Python objects, and
+{doc}`../python-objects` shows the built-in ones in use.
 
 ```python
 doc = svg.Document(120, 60)
-doc.rect(10, 10, 100, 40, rx=6)
-doc
-```
-
-```python
-doc = svg.Document(120, 60)
-doc.rect(10, 10, 100, 40, rx=6)
+doc.rect(10, 10, 100, 40, rx=6, fill="lavender")
 doc
 ```
 
@@ -240,10 +281,11 @@ class SwatchConverter(svg.formats.Converter):
         return svg.rect(0, 0, 20, 20, fill=item.color)
 
     def to(self, document):
-        return Swatch(document.root.get("fill", "none"))
+        return Swatch(str(document.find(svg.Rect).fill))
 
 
-doc.add(Swatch("gold"))
+doc.add(Swatch("gold")).place(doc[0].bbox.center)
+print(doc.to_object("swatch").color)      # lavender: the first rectangle's fill
 svg.registry.converter.unregister("swatch")
 doc
 ```
@@ -274,11 +316,16 @@ class PlotterConverter(svg.formats.Converter):
 
 
 plotter = Plotter()
-doc.draw_on(plotter, pen=2)
+print(doc.draw_on(plotter, pen=2), plotter.pages[0][1])   # 1 2: one page, drawn with pen 2
 svg.registry.converter.unregister("plotter")
 ```
 
 ## Renderers
+
+A renderer draws one frame of an animation as pixels: `renderer(document, seconds)` returns PNG bytes or
+an RGBA array. Video exports (`doc.save("clip.mp4", renderer="flat")`, `doc.to_video(renderer=...)`) and
+`svgwriter animate --renderer` use it in place of the built-in `raster`, for example to draw frames with a
+renderer of your own or to post-process each one:
 
 ```python
 @svg.registry.renderer(name="flat")

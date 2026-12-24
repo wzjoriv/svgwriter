@@ -82,9 +82,7 @@ class LayoutBounds(LayoutArranging):
                     painted = painted.union(part)
             if any(held):
                 own = geometry
-                box = self.box
-                for part in (box, self._border):
-                    drawn = part.visual_bbox if part is not None else None
+                for drawn in (self._box_paint(), self._border.visual_bbox if self._border is not None else None):
                     if drawn is not None:
                         own = own.union(drawn)    # the box's own stroke and effects still count
                 if held[0]:
@@ -100,6 +98,12 @@ class LayoutBounds(LayoutArranging):
         corners = [(box.x, box.y), (box.x + box.width, box.y), (box.x, box.y + box.height),
                    (box.x + box.width, box.y + box.height)]
         return BBox.from_points(m.map(*p) for p in corners)
+
+    def _box_paint(self) -> BBox | None:
+        """What the layout's :attr:`box` paints in its coordinates, stroke and effects included; a parent
+        layout gives the layout room for it."""
+        box = self.box
+        return box.visual_bbox if box is not None else None
 
     def _local_bbox(self) -> BBox:
         """The layout's box: its local origin to its outer size.
