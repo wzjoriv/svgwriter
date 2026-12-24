@@ -186,7 +186,7 @@ def test_documents_elements_and_protocol_objects_in_from_object():
             return svg.circle(0, 0, 2)
 
     assert svg.Document.from_object(Dot()).root.view_box == svg.ViewBox(-2, -2, 4, 4)
-    with pytest.raises(TypeError, match="no converter reads object; svg.registry.converter adds one"):
+    with pytest.raises(TypeError, match=r"cannot draw object objects: from_object\(\) takes elements.*register a converter"):
         svg.Document.from_object(object())
 
 
