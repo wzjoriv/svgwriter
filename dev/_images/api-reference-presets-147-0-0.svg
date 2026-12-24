@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-5.5 -2.688 91 91" version="1.1">
-  <style type="text/css">.sa4e39e_filtered-1{filter:url(#sa4e39e_filter1)}</style>
-  <style id="sa4e39e_svgwriter-theme" type="text/css">.sa4e39e_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <style type="text/css">.sbebc8a_filtered-1{filter:url(#sbebc8a_filter1)}</style>
+  <style id="sbebc8a_svgwriter-theme" type="text/css">.sbebc8a_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
   <defs>
-    <filter id="sa4e39e_filter1" x="-44" y="-44" width="168" height="168" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feTurbulence id="sa4e39e_feTurbulence1" baseFrequency="0.48" numOctaves="3" seed="0" type="fractalNoise" result="feTurbulence1-out"/>
-      <feDiffuseLighting id="sa4e39e_feDiffuseLighting1" in="feTurbulence1-out" surfaceScale="0.6" lighting-color="white" diffuseConstant="1" result="feDiffuseLighting1-out">
+    <filter id="sbebc8a_filter1" x="-44" y="-44" width="168" height="168" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feTurbulence id="sbebc8a_feTurbulence1" baseFrequency="0.48" numOctaves="3" seed="0" type="fractalNoise" result="feTurbulence1-out"/>
+      <feDiffuseLighting id="sbebc8a_feDiffuseLighting1" in="feTurbulence1-out" surfaceScale="0.6" lighting-color="white" diffuseConstant="1" result="feDiffuseLighting1-out">
         <feDistantLight azimuth="225" elevation="60"/>
       </feDiffuseLighting>
-      <feComposite id="sa4e39e_feComposite1" in="feDiffuseLighting1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
-      <feComposite id="sa4e39e_feComposite2" in="SourceGraphic" in2="feComposite1-out" operator="arithmetic" k1="1.1547" result="feComposite2-out"/>
-      <feColorMatrix result="feComposite281-out-alpha" in="feComposite2-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
-      <feGaussianBlur id="sa4e39e_feGaussianBlur1" in="feComposite281-out-alpha" stdDeviation="3.75" result="feGaussianBlur1-out"/>
-      <feOffset id="sa4e39e_feOffset1" in="feGaussianBlur1-out" dx="0" dy="2.812" result="feOffset1-out"/>
-      <feFlood id="sa4e39e_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sa4e39e_role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="sa4e39e_feComposite3" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite3-out"/>
+      <feComposite id="sbebc8a_feComposite1" in="feDiffuseLighting1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
+      <feComposite id="sbebc8a_feComposite2" in="SourceGraphic" in2="feComposite1-out" operator="arithmetic" k1="1.1547" result="feComposite2-out"/>
+      <feColorMatrix result="feComposite289-out-alpha" in="feComposite2-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
+      <feGaussianBlur id="sbebc8a_feGaussianBlur1" in="feComposite289-out-alpha" stdDeviation="3.75" result="feGaussianBlur1-out"/>
+      <feOffset id="sbebc8a_feOffset1" in="feGaussianBlur1-out" dx="0" dy="2.812" result="feOffset1-out"/>
+      <feFlood id="sbebc8a_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sbebc8a_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="sbebc8a_feComposite3" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite3-out"/>
       <feMerge>
         <feMergeNode in="feComposite3-out"/>
         <feMergeNode in="feComposite2-out"/>
       </feMerge>
     </filter>
   </defs>
-  <circle cx="40" cy="40" r="30" fill="tomato" class="sa4e39e_filtered-1"/>
+  <circle cx="40" cy="40" r="30" fill="tomato" class="sbebc8a_filtered-1"/>
 </svg>

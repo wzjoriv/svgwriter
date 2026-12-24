@@ -610,6 +610,9 @@ renderer draws compact batches directly. Style sheet rules that select items ind
 <span class="go">['rect', 'circle']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-batch-5-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -1008,6 +1011,9 @@ spin turns every item around the batch’s center and a fade fades them together
 <span class="go">('animate', 3, True)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-batch-20-0-0.svg" />
+</figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The presets on the batch as one unit, without expanding it</p>
@@ -1194,7 +1200,11 @@ Defaults to None, the first shape for every copy.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-batch-24-0-0.svg" />
+<a class="reference internal image-reference" href="../_images/api-reference-batch-24-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-batch-24-0-0.svg" style="width: 160px;" />
+</a>
+<a class="reference internal image-reference" href="../_images/api-reference-batch-24-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-batch-24-0-1.svg" style="width: 160px;" />
+</a>
+</figcaption>
 </figure>
 <p>Several shapes, each copy picking one:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">stars</span> <span class="o">=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">tips</span><span class="o">=</span><span class="n">count</span><span class="p">)</span> <span class="k">for</span> <span class="n">count</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">)]</span>
