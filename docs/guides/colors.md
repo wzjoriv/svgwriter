@@ -17,6 +17,7 @@ swatches.rect(140, 5, 40, 40, fill=(1.0, 0.39, 0.28, 0.8))
 c = svg.Color.from_uint8(255, 99, 71)          # 0..255 values are explicit
 print(c.hex, c.rgba, c.uint8)
 print(c.lighten(0.2).hex, c.mix("navy").hex, (c * 0.5).hex)
+swatches
 ```
 
 Tuples are always `0..1`; a value above 1 raises and points to `Color.from_uint8`. SVG 1.1 has no alpha
@@ -191,6 +192,7 @@ lab = palette.to("oklab")                   # channels in lab.channels, shape (3
 print(ramp.hex, palette[2].hex, lab.shape, palette.has_alpha)
 dots = svg.batch.circles(np.arange(5) * 12, 6, 5, fill=ramp)
 faded = svg.Color(np.random.default_rng(0).random((100, 3)), alpha=0.5)
+dots
 ```
 
 `np.asarray(colors)` gives the channels back, with alpha last when there is alpha. `fill=` and other
@@ -203,6 +205,7 @@ samples a gradient, so any gradient works as a color map:
 heat = svg.LinearGradient.from_colors(svg.Color(["black", "red", "yellow"]), offsets=[0, 0.4, 1])
 values = np.random.default_rng(1).random((32, 48))
 heatmap = svg.Image(heat.at(values))       # one color per value
+svg.show(heat, heatmap)
 ```
 
 ## Shapes, channels and alpha
@@ -273,6 +276,7 @@ temperatures = np.random.default_rng(4).uniform(-10, 30, (24, 36))
 image = svg.Image(heat.at(temperatures))                      # one color per value
 bar = svg.rect(0, 0, 240, 14, rx=7, fill=heat.gradient())      # the colormap as a bar
 today = svg.rect(0, 20, 240, 14, rx=7, fill=heat.between(4, 22).gradient())  # just today's range
+svg.show(image, bar, today)
 ```
 
 The same colormap colors everything that takes one: `svg.batch.colormap(heat, values, vmin=, vmax=)` colors a
@@ -299,6 +303,7 @@ that takes a colormap takes the name; packages ship them through the `svgwriter.
 svg.registry.colormap(svg.colors.Colormap(["#08306b", "#6baed6", "#f7fbff"]), name="ice")
 dots = svg.batch.circles(np.arange(10) * 12, 0, 5, fill=svg.batch.colormap("ice", np.arange(10)))
 svg.registry.colormap.unregister("ice")
+dots
 ```
 
 ## Your own color spaces and profiles
@@ -357,6 +362,7 @@ ink = svg.Color("tomato").to(profile="press")
 poster = svg.Document(100, 100)
 poster.rect(0, 0, 100, 100, fill=ink)
 pdf = poster.export("pdf", icc="press", standard="pdf/x-4")   # the press is the output intent
+poster
 ```
 
 `svg.colors.profiles.get(name)` answers with the loaded `lcms2.Profile`, so its `description`, `color_space`,
@@ -368,6 +374,7 @@ press = svg.colors.profiles.get("press")
 print(press.description, press.color_space, dict(press.metadata))
 print(round(svg.colors.profiles.get("display-p3").estimate_gamma(), 1))     # 2.2
 sheet = svg.colors.profiles.swatches()
+sheet
 ```
 
 Packages ship spaces and profiles through the `svgwriter.color_space` and `svgwriter.profile` entry
@@ -386,6 +393,7 @@ doc = svg.Document(100, 100)
 doc.add(svg.elements.ColorProfile("print", "press.icc", rendering_intent="relative-colorimetric"))
 ink = svg.Color.from_string("#2b6cb0 icc-color(print, 0.9, 0.4, 0, 0.1)")
 doc.rect(10, 10, 80, 80, fill=ink)
+doc
 ```
 
 `icc-color` works in `fill`, `stroke`, `stop-color`, `flood-color` and `lighting-color`. Browsers paint a
@@ -397,6 +405,7 @@ and the `icc-color` in `svgwriter:<paint>-ink`. The profile's
 
 ```python
 doc.add(svg.Image("scan.png", 0, 0, 100, 100, color_profile="print"))
+doc
 ```
 
 `svg.Pixels.decode(data, profile=..., intent=...)` does the same for raw image bytes. To tag the files you export

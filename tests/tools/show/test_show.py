@@ -8,7 +8,7 @@ import urllib.request
 import pytest
 
 import svgwriter as svg
-from svgwriter.tools.show import LiveTab, _show, _tab
+from svgwriter.tools.show import LiveTab, _constants, _show, _tab
 
 REAL_WINDOW = _show._window
 
@@ -45,6 +45,41 @@ class TestPictures:
         row = shown[0].root[0]
         assert [child.tag for child in row] == ["svg", "svg", "svg"]
         assert float(row[1].get("x")) > 0
+
+    def test_columns_wrap_into_rows(self) -> None:
+        shown = []
+        svg.show(*(svg.Document(40, 20 + n) for n in range(5)), columns=2, viewer=shown.append)
+        places = [(float(p.get("x")), float(p.get("y"))) for p in shown[0].root[0]]
+        assert places == [(0, 0), (56, 0), (0, 37), (56, 37), (0, 76)]
+        assert shown[0].size == (96.0, 100.0)
+
+    def test_a_long_row_wraps_by_itself(self) -> None:
+        shown = []
+        svg.show(*(svg.Document(300, 100) for _ in range(5)), viewer=shown.append)
+        rows = {float(p.get("y")) for p in shown[0].root[0]}
+        assert len(rows) == 2 and float(shown[0].width) <= _constants.ROW_WIDTH
+
+    def test_a_short_row_stays_one_row(self) -> None:
+        shown = []
+        svg.show(*(svg.circle(0, 0, 5) for _ in range(3)), viewer=shown.append)
+        assert {p.get("y") for p in shown[0].root[0]} == {0}
+
+    def test_auto_sized_documents_keep_their_size(self) -> None:
+        doc = svg.Document()
+        doc.rect(10, 10, 30, 20)
+        shown = []
+        svg.show(doc, svg.Document(10, 10), viewer=shown.append)
+        assert shown[0].size == (56.0, 20.0)
+
+    def test_a_page_sized_in_percent_takes_its_view_box(self) -> None:
+        page = svg.Document(width="100%", height="100%", view_box=(0, 0, 50, 30))
+        shown = []
+        svg.show(page, svg.Document(10, 10), viewer=shown.append)
+        assert shown[0].size == (76.0, 30.0)
+
+    def test_columns_below_one_is_refused(self) -> None:
+        with pytest.raises(ValueError, match="columns"):
+            svg.show(svg.circle(0, 0, 1), svg.circle(0, 0, 2), columns=0, viewer=print)
 
     def test_every_drawable(self) -> None:
         shown = []

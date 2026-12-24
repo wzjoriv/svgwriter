@@ -7,7 +7,7 @@ from __future__ import annotations
 import math
 import struct
 from collections.abc import Iterator
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path as FilePath
 from typing import TYPE_CHECKING, Protocol, runtime_checkable
 
@@ -66,7 +66,8 @@ class Frame:
     height : int
         Height in pixels.
     data : bytes
-        Encoded PNG bytes, or raw RGBA bytes when `png` is False.
+        Encoded PNG bytes, or raw RGBA bytes when `png` is False. Left out of the repr, which stays one
+        line; a notebook shows the frame as its picture.
     png : bool
         Whether `data` is a PNG file rather than raw pixels.
 
@@ -80,13 +81,15 @@ class Frame:
     >>> frame = Frame(0, 0.0, 2, 1, bytes(8), png=False)
     >>> frame.width * frame.height * 4 == len(frame.data)
     True
+    >>> frame
+    Frame(index=0, seconds=0.0, width=2, height=1, png=False)
     """
 
     index: int
     seconds: float
     width: int
     height: int
-    data: bytes
+    data: bytes = field(repr=False)
     png: bool
 
     def export(self, format: str = "png", *, quality: int = DEFAULT_QUALITY) -> bytes:

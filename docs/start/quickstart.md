@@ -12,6 +12,7 @@ hill = doc.ellipse(60, 120, 90, 40, fill="seagreen")
 title = doc.text("Hello", font_size=24)
 title.center = sky.center                          # centered on the background, whatever its size
 doc.save("hello.svg")
+doc
 ```
 
 Every SVG element is a class (`svg.Circle`) with a lowercase alias (`svg.circle`). Documents and groups
@@ -39,6 +40,7 @@ Geometry attributes (`cx`, `x`, `d`, ...) stay as written; placement goes throug
 ring = svg.circle(0, 0, 40) - svg.circle(0, 0, 25)    # boolean difference, a <path>
 print(ring.length, ring.contains(30, 0))
 doc += ring.place(100, 60).update(fill="tomato", opacity=0.7)
+doc
 ```
 
 ## Render and export
@@ -55,6 +57,7 @@ doc.save("hello.tex")                 # TikZ
 ```python
 again = svg.Document.open("hello.svg")
 print(again[0].tag, len(again))       # top-level content by index
+again
 ```
 
 ## Start a project

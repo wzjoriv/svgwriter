@@ -11,11 +11,11 @@ import typer
 
 from ._snippets import OUTPUT, write_images
 
-app = typer.Typer(name="snippets", help="Pictures of what the docs' code snippets draw.", no_args_is_help=True)
+app = typer.Typer(name="snippets", help="What the docs' code snippets show: pictures and printed text.", no_args_is_help=True)
 
 
 @app.command()
 def build(out: Annotated[Path, typer.Option(help="Folder for the SVGs.")] = OUTPUT) -> None:
-    """Render the pictures (the docs build does this itself; use this to look at them)."""
+    """Render the outputs, writing the pictures (the docs build does this itself; use this to look at them)."""
     found = write_images(out)
-    typer.echo(f"{sum(map(len, found.values()))} block(s) with pictures on {len(found)} page(s) in {out}")
+    typer.echo(f"{sum(map(len, found.values()))} block(s) with outputs on {len(found)} page(s) in {out}")

@@ -35,6 +35,7 @@ class Drift(svg.video.Scene):
         self.dot.r = 5                    # ignored: the r tween wins
 
 frame = Drift().snapshot(1.0)                   # cx 60 from Python, r 20 from SMIL, fully faded in
+frame
 ```
 
 ## Video files
@@ -50,6 +51,7 @@ doc.circle(50, 50, 20, fill="tomato").animate.fade_in(duration=1)
 # doc.to_video(fps=30).save("fade.mp4")
 # doc.save("fade.webm", fps=30)          # the same in one step: .mp4, .webm, .mov and .m4v
 # Pulse().to_video(format="gif")         # a scene (below); also "webm", "mov", "m4v", "apng"
+doc
 ```
 
 Videos are kept in a cache by content: rendering the same drawing with the same settings again returns
@@ -132,6 +134,7 @@ frames = list(pulse.frames())    # 48 frames, not encoded
 frames[12].save("frame.png")    # one frame as an image; frames[12].export("webp") for bytes
 # pulse.to_video()               # the video as svg.video.Footage, cached
 # pulse.save()                   # Pulse.mp4; or save("pulse.gif"), save("pulse.png") for numbered frames
+frames[12]
 ```
 
 `build` receives the document rather than returning one, so the size is declared once, as class
@@ -187,6 +190,7 @@ class Garden(svg.video.Scene):
 garden = Garden()
 motion = garden.bake(loop=True)   # an SVG that plays the sway and the sun's color
 svg.registry.animation.unregister("sway")
+motion
 ```
 
 `self.attach(element, function, **options)` is typed with the function's own options, so editors
@@ -221,6 +225,7 @@ class Slider(svg.video.Scene):
 
 middle = Slider().snapshot(progress=0.5)   # the scene's middle, 2 s; seconds and progress are exclusive
 svg.registry.animation.unregister("slide")
+middle
 ```
 
 ## Baking Python animation into SMIL
@@ -234,6 +239,7 @@ frame = garden.bake().snapshot(1.0)             # bake() is a Document; garden.d
                                           # the frame is the one the video shows at 1 s
 # garden.save("garden.svg")               # plays in a browser like the video
 # garden.save("garden.pptx")              # slide effects where PowerPoint has them
+frame
 ```
 
 A scene whose motion ends where it starts can loop forever: set `loop = True` on the class (or pass
@@ -288,6 +294,7 @@ clip = doc.video("footage.mp4", 0, 0, 320, 180, start=5, controls=True, loop=Tru
 doc.text("Live", x=16, y=32, fill="white")
 doc.save("page.svg")      # plays in a browser
 doc.save("overlay.mp4", duration=3)
+doc
 ```
 
 `start` is the second of footage shown when the document begins; at document time `t` the frame at

@@ -183,6 +183,7 @@ doc = svg.Document(200, 120)
 card = doc.rect(20, 20, 160, 80, rx=8, fill="teal", opacity=0.9)
 view = card.explore(width=(40, 180))          # width gets the given range; the rest are inferred
 print(view.code())  # Rect(fill='#008080', opacity=0.9, x=20, y=20, width=160, height=80, rx=8)
+doc
 ```
 
 | What the element holds | Control |
@@ -212,6 +213,7 @@ def build(doc: svg.Document, hue=200, corners=12) -> None:
 
 page = svg.Document(220, 140)
 build(page, hue=280, corners=24)                  # still a plain function, so it draws on any document
+page
 ```
 
 The form is plain HTML inputs and the server only the standard library. Editing `main.py` keeps the

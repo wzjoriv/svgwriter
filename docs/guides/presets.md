@@ -30,6 +30,7 @@ doc = svg.Document(220, 80)
 doc.rect(10, 10, 60, 60, fill=svg.patterns.stripes(angle=45, gap=6))
 doc.rect(80, 10, 60, 60, fill=svg.patterns.dots(gap=5, color="crimson", background="mistyrose"))
 doc.rect(150, 10, 60, 60, fill=svg.patterns.noise(seed=7, density=0.4))
+doc
 ```
 
 ```{svg-figure} pattern_catalog
@@ -54,6 +55,7 @@ heat = svg.gradients.blend("navy", "crimson", "gold", angle=90)
 bars = svg.Document(180, 90)                     # the three as bars, stacked
 bars += svg.VStack(*(svg.rect(0, 0, 160, 22, rx=4, fill=gradient) for gradient in (sky, brand, heat)),
                    gap=4, padding=10)
+bars
 ```
 
 ```{svg-figure} gradient_catalog
@@ -81,6 +83,7 @@ with doc.group(fill="teal") as blobs:
     doc.circle(30, 60, 12)
     doc.circle(52, 60, 12)
 blobs.filter = svg.filters.goo()                 # the circles melt together
+doc
 ```
 
 ```{svg-figure} filter_catalog
@@ -100,6 +103,7 @@ Every filter, its options and the gallery of each one on the same sample are in
 doc = svg.Document(220, 90)
 doc.path("M10 70 L110 20 L210 70", fill="none", stroke="black", stroke_width=2,
          marker_start=svg.markers.dot(), marker_mid=svg.markers.diamond(), marker_end=svg.markers.arrow())
+doc
 ```
 
 A marker can be given by its preset name (`marker_end="arrow"`; an unknown name suggests the closest), and equal definitions are written once: three lines with `marker_end=svg.markers.arrow()` share one `<marker>`. The same holds for equal gradients, patterns and filters; ones that differ, or that you gave an `id=`, stay separate.
@@ -131,6 +135,7 @@ doc.path("M10 50 C60 0 120 60 200 14", fill="none", stroke="#be123c", stroke_wid
          marker_start=svg.circle(0, 0, 1), marker_end=svg.icon("heart", filled=True))
 tip = svg.Marker(svg.polygon([(0, 0), (6, 3), (0, 6)], fill="teal"), anchor="end", size=4, orient="auto")
 doc.line(10, 56, 200, 56, stroke="teal", stroke_width=1.5, marker_end=tip)
+doc
 ```
 
 ## Effects
@@ -142,6 +147,7 @@ line = doc.text("A bitter Wind carried sparks", x=15, y=60, font_size=44, fill="
 line[9:13].effect("wind")
 svg.effects.fire(line[22:28])               # the same, by function
 doc.save("sparks.gif")
+doc
 ```
 
 ```{svg-figure} effects
@@ -179,6 +185,7 @@ looks = svg.Document(640, 120)
 looks.rect(0, 0, 640, 120, fill=svg.gradients.blend("#7c3aed", "#db2777", "#f59e0b", angle=20))
 for column, look in enumerate(["glass", "embossed_metal", "sticker", "retro_print", "spotlight_sweep"]):
     looks.rect(16 + column * 125, 20, 108, 80, rx=12, fill="#0ea5e9").effect(look)
+looks
 ```
 
 ```{svg-figure} effect_looks
@@ -224,6 +231,7 @@ wall = svg.Document(120, 60)
 wall.rect(10, 10, 100, 40, fill=svg.patterns.pavers(color="slategray"))
 print("pavers" in svg.patterns.list())
 svg.registry.pattern.unregister("pavers")
+wall
 ```
 
 ### Your own effect
@@ -244,6 +252,7 @@ title = sheet.text("still warm", x=10, y=50, font_size=44)
 title[6:].effect("ember")
 print("ember" in svg.effects.list())
 svg.registry.effect.unregister("ember")
+sheet
 ```
 
 ### Your own gradient
@@ -258,6 +267,7 @@ sky = svg.Document(60, 60)
 sky.rect(5, 5, 50, 50, fill=svg.gradients.dusk())
 print("dusk" in svg.gradients.list())
 svg.registry.gradient.unregister("dusk")
+sky
 ```
 
 ### Your own marker
@@ -273,6 +283,7 @@ link = svg.Document(120, 40)
 link.line(10, 20, 100, 20, stroke="black", marker_end=svg.markers.target(color="crimson"))
 print("target" in svg.markers.list())
 svg.registry.marker.unregister("target")
+link
 ```
 
 Filters are registered the same way; see [Your own filter](filters.md#your-own-filter).

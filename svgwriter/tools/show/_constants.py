@@ -17,6 +17,7 @@ __all__ = [
     "PORT",
     "PORT_TRIES",
     "RECONNECT_SECONDS",
+    "ROW_WIDTH",
     "TEMP_PREFIX",
     "TITLE",
     "TK_HINT",
@@ -38,6 +39,8 @@ LIVE_PANELS: Final = 8
 """Newest pictures that keep their controls working; older ones stay as pictures, their controls dropped."""
 GAP: Final = 16
 """Space between pictures shown side by side, in user units."""
+ROW_WIDTH: Final = 960
+"""Widest row of pictures ``show()`` makes before wrapping the rest into more rows, in user units."""
 MILLISECONDS: Final = 1000
 DEBOUNCE_MS: Final = 80
 """How long the page waits after the last edit of a control before sending it."""

@@ -16,6 +16,7 @@ doc.save("figure.tex", standalone=True)
 data = doc.export("eps")                      # bytes or str, without a file
 again = svg.Document.open("figure.svg")
 print(svg.formats.writers(), svg.formats.readers())
+again
 ```
 
 | Format | Extension(s) | Export | Import | Notes |
@@ -93,6 +94,7 @@ with doc.layer("Shapes"):
     doc.rect(10, 10, 30, 20)
 doc.save("figure.svg")                  # <g inkscape:groupmode="layer" inkscape:label="Shapes">
 doc.save("figure-plain.svg", plain=True)  # <g>, with no inkscape or sodipodi namespace
+doc
 ```
 
 Plain output leaves out every element and attribute outside the standard SVG, XLink and XML namespaces,
@@ -113,6 +115,7 @@ data = doc.export("pdf")
 svg.formats.detect(data).name                         # 'pdf'; None when nothing recognizes the data
 again = svg.Document.from_string(data)                # no format needed for bytes or text
 chart = svg.Document.from_string("flowchart LR\n  A --> B")   # Mermaid, from its first keyword
+svg.show(again, chart)
 ```
 
 `Document.open(path)` and `Document.open_all` choose like this:
@@ -217,6 +220,7 @@ card = svg.Document(width=200, height=100)
 card.rect(10, 10, 80, 50, rx=8, fill="teal", filter=svg.filters.drop_shadow())
 # card.save("card.pptx")                   # the shadowed card becomes a picture
 # card.save("card.pptx", fallback="drop")  # an editable card without its shadow
+card
 ```
 
 ## CAD, plotters and machines
@@ -238,6 +242,7 @@ doc.add(svg.Layer(svg.Rect(0, 0, 755, 377, fill="none", stroke="#ccc"), label="G
 doc.save("panel.dxf")
 doc.save("panel.gcode", mode="laser", powers={"Engrave": 300, "Cut": 1000})
 doc.save("panel.hpgl", pens={"Engrave": 2})
+doc
 ```
 
 **DXF.** Each layer becomes a DXF layer of the same name with its shapes on it, in their own colors.
@@ -284,6 +289,7 @@ with doc.layer("Cut", operation="cut"):
 
 doc.save("badge-print.svg", cutter="print-then-cut")   # art grouped with its cut line, for print then cut
 doc.save("badge-cut.svg", cutter="cut-only")            # the cut lines alone, for cutting vinyl or card
+doc
 ```
 
 The layer's operation is saved with the drawing (`svgwriter:operation`), so a reopened file keeps it, and
@@ -349,6 +355,7 @@ memo.text("Selectable text", x=80, y=30, font_size=16, text_anchor="middle", fil
 memo.save("memo.pdf")                  # selectable text
 memo.save("memo.pdf", text=False)      # glyph outlines only
 memo.save("memo.tex")
+memo
 ```
 
 PDF, EPS and TikZ read back as filled and stroked `<path>` elements with solid colors or gradients,
@@ -393,6 +400,7 @@ not change the picture.
 ```python
 page = svg.Document.open("memo.pdf", page=0)
 picture = svg.Document.open("memo.tex")
+svg.show(page, picture)
 ```
 
 ## Page sizes
@@ -416,6 +424,7 @@ typed.rect(0.5, 0.5, 10, 1.5, fill="gold")
 svg.registry.size("poster-50x70", "50cm", "70cm")         # your own, also svg.sizes.poster_50x70
 print(svg.registry.size.list()[:6], svg.sizes.poster_50x70.landscape)
 svg.registry.size.unregister("poster-50x70")
+svg.show(poster, wide, slide, typed)
 ```
 
 `svg.sizes.<name>` gives a `PageSize` for every registered size with the name turned into an identifier
@@ -453,6 +462,7 @@ svg.Document.save_all([cover, body], "report.pdf")            # two pages, each 
 svg.Document.save_all([cover, body], "deck.pptx")             # two slides
 pages = svg.Document.open_all("report.pdf")             # [Document, Document]
 second = svg.Document.open("deck.pptx", slide=1)        # one slide, as before
+svg.show(cover, body, second)
 ```
 
 A PDF page takes the size of its document. A PowerPoint deck has one slide size, so it fits the
@@ -501,6 +511,7 @@ for size in (16, 32, 64, 256):
 light.save("favicon.ico", sizes=(16, 32, 48))
 light.save("logo.icns")
 logo(color_scheme="dark").save("logo-dark.svg")
+light
 ```
 
 Variants are themes and their sides ([Themes](themes.md)): `logo(color_scheme="dark")`, `logo("mono")`, or any
@@ -538,6 +549,7 @@ zigzag.add(svg.polyline([(10, 50), (40, 10), (70, 50), (100, 10)], fill="none", 
 zigzag.save("zigzag.lines")
 again = svg.Document.open("zigzag.lines")
 svg.registry.format.unregister("lines")                      # plugins and tests can clean up
+svg.show(zigzag, again)
 ```
 
 `binary=True` (the default) means `write` returns `bytes`; `multipage=True` means `write` also takes a

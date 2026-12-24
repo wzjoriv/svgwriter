@@ -18,6 +18,7 @@ doc += svg.paths.arrow(110, 67, 160, 67)
 dark = doc.snapshot(0)                                  # a still of the dark one, to compare
 doc.theme = "paper"                               # restyle everything
 print(doc.to_string()[:200])
+svg.show(doc, dark)
 ```
 
 ## Using a theme
@@ -38,6 +39,7 @@ with svg.themes.get("print"):
     figure.rect(4, 4, 192, 72).as_role("box")
     figure.text("Figure 1", x=16, y=50).as_role("caption")
 print(figure.theme.name, svg.Theme.current().name)
+figure
 ```
 
 ## Built-in themes
@@ -119,6 +121,7 @@ for scheme in ("light", "dark"):
     doc.text(duo.side(scheme).label, x=30, y=60).as_role("title")
     pictures.append(doc)
 print(duo.dark.label, duo.side("light").label)
+doc
 ```
 
 Only role styles switch: presets built from theme colors (gradients, effects) and path effects come from the
@@ -160,6 +163,7 @@ night = doc.group(svg.rect(224, 16, 180, 108, rx=10).as_role("box"),
                   svg.text("Night", x=240, y=56).as_role("title"), svg.text("plain text", x=240, y=96),
                   color_scheme="dark")
 print(night.color_scheme, doc.theme.side("dark").label)
+doc
 ```
 
 - **What changes:** the roles inside take the scope's theme. A role that theme lacks keeps the document theme's
@@ -215,6 +219,7 @@ import svgwriter as svg
 warn = svg.rect(0, 0, 40, 20, stroke="red").as_role("box")   # fill from the theme, stroke red
 warn.fill = "gold"                                           # set after the role: still wins
 print(warn.style["stroke"], warn.style["fill"], warn.classes)
+warn
 ```
 
 | Where the value comes from | Wins over the role? |
@@ -287,6 +292,7 @@ menu = svg.VStack(svg.text("Open"), svg.text("Save"), gap=6, padding=12, shadow=
 doc = svg.Document(theme="default")
 doc += svg.HStack(card, menu, gap=24, padding=16)
 doc.theme = "brutalist"                                 # hard offset shadows instead
+doc
 ```
 
 Each theme decides what elevation looks like: soft shadows on `default`, darker ones on the dark sides,
@@ -311,6 +317,7 @@ for level, y in zip(range(1, 7), (42, 80, 110, 136, 157, 175)):
 doc.body("Body text at the base size", x=12, y=200)
 doc.text("A quote, muted and italic", x=12, y=220).as_role("quote")
 doc.text("A footnote", x=12, y=238).as_role("footnote")
+doc
 ```
 
 Change the scale and every heading follows; a role entry still wins for one level:
@@ -324,6 +331,7 @@ doc = svg.Document(360, 140, theme=big)
 doc.heading("Bold claim", level=1, x=12, y=62)
 doc.heading("Supporting point", level=3, x=12, y=100)
 doc.body("Details in body text.", x=12, y=126)
+doc
 ```
 
 In a theme file:
