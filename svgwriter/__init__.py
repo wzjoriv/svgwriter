@@ -145,7 +145,17 @@ if TYPE_CHECKING:
     from .library.math import latex
     from .model import batch as batch
     from .model import layout as _layout  # noqa: F401  (svgwriter.model.layout for annotations)
-    from .model.elements import Animate, AnimateMotion, AnimateTransform, Ease, MPath, Set, Text, TextPath, TSpan
+    from .model.elements import (
+        Animate,
+        AnimateMotion,
+        AnimateTransform,
+        Ease,
+        MPath,
+        Set,
+        Text,
+        TextPath,
+        TSpan,
+    )
     from .model.elements.structure import Pixels
     from .model.layout import Callout, Cascade, Grid, HStack, Layout, Overlay, Spacer, TextBlock, VStack
     from .model.theme import Theme
@@ -251,8 +261,7 @@ _INSTEAD = {
     **{name: f"use svg.elements.{name}" for name in _ELEMENTS},
     **{name: f"use svg.elements.{cls}" for name, cls in _FACTORIES.items()},
     **{name: f"use svg.types.{name}" for name in _TYPES},
-    **{name: ("use svg.Animate(attribute_name='fill', ...), which animates colors too; svg.elements.AnimateColor "
-              "writes the SVG 1.1 element") for name in ("AnimateColor", "animate_color")},
+    **dict.fromkeys(("AnimateColor", "animate_color"), "use svg.Animate(attribute_name='fill', ...), which animates colors too; svg.elements.AnimateColor " "writes the SVG 1.1 element"),
     "Catalogue": "use svg.Catalog", "Scene": "use svg.video.Scene", "Footage": "use svg.video.Footage",
     "Registry": "use svg.registry.Registry", "Converter": "use svg.formats.Converter",
     "Format": "use svg.formats.Format", "SerializeOptions": "use svg.io.SerializeOptions",

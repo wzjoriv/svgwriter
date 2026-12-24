@@ -63,4 +63,4 @@ def test_long_names_never_reach_the_next_cell() -> None:
         rows.setdefault(round(text.bbox.y), []).append(text.bbox)
     for boxes in rows.values():
         boxes.sort(key=lambda box: box.x)
-        assert all(left.x + left.width < right.x for left, right in zip(boxes, boxes[1:]))
+        assert all(left.x + left.width < right.x for left, right in zip(boxes, boxes[1:], strict=False))
