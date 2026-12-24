@@ -23,18 +23,22 @@ SHORE = 134
 """Where the sea meets the sand."""
 SAND = 172
 """Where the sand meets the paper."""
-STOPS = (("Parking lot", 26, 156), ("Lifeguard flag", 70, 147), ("Dunes", 118, 158), ("Rock pools", 160, 146),
-         ("North end", 192, 154))
+STOPS = (("Parking lot", 0.12, 0.62), ("Lifeguard flag", 0.33, 0.5), ("Dunes", 0.56, 0.68), ("Rock pools", 0.76, 0.42),
+         ("North end", 0.91, 0.58))
+"""Each stop of the walk: its name and where it lies on the sand, as shares of the page width and of the sand band."""
 ACCENTS = ("primary", "secondary", "accent")
 
 # %% [markdown]
-# `components/` draws the parts: `landscape` paints the sky, the sea and the sand with gradients, rolls the `waves`
-# pattern across the water and roughens the surf line with a path effect, `header` sets the title and the date
-# panel in a `VStack`, and the walk along the beach is a dashed `route` with markers sized in stroke widths.
-# Under the sand, an `HStack` of drawn icons says what to bring, a `Grid` read from `assets/data/schedule.csv`
-# gives the morning's plan, and `footer` carries the sign-up and credit links. Every color is a palette entry or
-# a role in the theme files listed under `[themes]` in `svgwriter.toml`. The controls restyle the poster (theme
-# and accent hue) and change the event's title, date, time and place.
+# `components/` draws the parts, each built from simple shapes and placed from the page's proportions. `landscape`
+# paints the sky and the sea with gradients and sets the sun on the horizon as a circle cut by the sky (`&`), with
+# halos the same way and a shimmer of bars placed under its center; the sand is a `wave` closed down to the paper,
+# and the wet band under the surf is that shape minus itself moved down (`-`). The walk is a smooth curve through
+# stops given as shares of the sand band, and the lifeguard flag is one rectangle split by another. Under the sand,
+# an `HStack` of icons says what to bring, each a union of rounded rectangles, circles and ellipses with cuts
+# taken out; a `Grid` read from `assets/data/schedule.csv` gives the morning's plan, and `footer` carries the
+# sign-up and credit links. Every color is a palette entry or a role in the theme files listed under `[themes]`
+# in `svgwriter.toml`. The controls restyle the poster (theme and accent hue) and change the event's title, date,
+# time and place.
 
 # %%
 @svg.widgets.controls(
@@ -60,7 +64,7 @@ def poster(doc: svg.Document, *, theme: svg.Theme | None = None, hue: float = 0,
     doc += landscape(width, horizon=HORIZON, shore=SHORE, sand=SAND)
     doc.add(header(title, date=date, time=time, place=place, display=DISPLAY, family=TEXT)).place(
         MARGIN, 18, at="top_left")
-    doc += route(STOPS, family=TEXT)
+    doc += route(STOPS, area=svg.BBox(0, SHORE, width, SAND - SHORE), family=TEXT)
     doc.text("We meet at the flag and walk the beach together", x=MARGIN, y=SAND - 3,
              font_family=TEXT).as_role("caption")
 

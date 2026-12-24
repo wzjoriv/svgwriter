@@ -1,6 +1,6 @@
 """# {{ project_name }}
 
-A diagram: steps and links read from `assets/data/flow.toml`, drawn as boxes and arrows on a grid.
+A diagram: steps and links read from `assets/data/flow.toml`, drawn as boxes on a grid joined by arrows.
 """
 
 # %%
@@ -10,32 +10,32 @@ from flow import read_flow
 import svgwriter as svg
 
 MARGIN = 60
-TOP = 150          # the grid starts below the title
-BOX = (170, 64)    # width and height of a step
+BOX = 170          # the narrowest a step's box is
 
 # %% [markdown]
-# The page arranges the pieces: `flow.py` reads the steps and links, `components/boxes.py` draws a box per
-# step and an arrow per link, and the grid's cells grow with the page. Each box keeps its center and size,
-# so a link finds its ends without looking anything up in the drawing.
+# The page arranges the pieces: `flow.py` reads the steps and links, a `Grid` puts each step's box
+# (`components/boxes.py`) in its column and row and fills the room under the title, and each link is a
+# connector: it leaves one box where the line toward the other crosses its edge, so nothing is measured
+# by hand, and it follows the boxes if they move.
 
 # %%
 def build(doc: svg.Document) -> None:
     """Draw the title and the diagram."""
-    page = doc.root.get("viewBox")
+    view = doc.root.get("viewBox")
     flow = read_flow()
-    doc.rect(0, 0, page.width, page.height).as_role("background")
-    doc.text("{{ project_name }}", x=MARGIN, y=90).as_role("title")
+    page = doc.rect(0, 0, view.width, view.height).as_role("background")
+    title = doc.text("{{ project_name }}").as_role("title")
+    title.place(page.top_left + (MARGIN, MARGIN), at="top_left")
     columns = 1 + max(step.column for step in flow.steps.values())
     rows = 1 + max(step.row for step in flow.steps.values())
-    cell_width = (page.width - 2 * MARGIN) / columns
-    cell_height = (page.height - TOP - MARGIN) / rows
-    boxes = {key: box(step.label, cx=MARGIN + (step.column + 0.5) * cell_width,
-                      cy=TOP + (step.row + 0.5) * cell_height, width=BOX[0], height=BOX[1])
-             for key, step in flow.steps.items()}
+    grid = svg.Grid(columns=columns, rows=rows, width=page.width - 2 * MARGIN,
+                    height=page.bottom - title.bottom - 2 * MARGIN, align="center", justify="center")
+    boxes = {}
+    for key, step in flow.steps.items():
+        boxes[key] = grid.span(grid.add(box(step.label, width=BOX)), column=step.column, row=step.row)
+    doc += grid.place(title.bottom_left + (0, MARGIN), at="top_left")
     for start, end in flow.links:
         doc += link(boxes[start], boxes[end])
-    for drawn in boxes.values():
-        doc += drawn.group
 
 
 # %%

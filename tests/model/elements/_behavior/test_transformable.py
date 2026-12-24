@@ -412,8 +412,17 @@ class TestNamedPoints:
         assert svg.rect(0, 0, 4, 4).align(svg.ViewBox(10, 10, 20, 20), "center").bbox == pytest.approx((18, 18, 4, 4))
         top = svg.rect(0, 0, 4, 4).align(svg.Document(100, 50), "top", to="center").bbox
         assert top is not None and top.top_center == (50, 25)
-        with pytest.raises(TypeError, match="needs a document with a size"):
+        with pytest.raises(TypeError, match="need a document with a size"):
             svg.rect(0, 0, 1, 1).align(svg.Document(), "center")
+
+    def test_fit_on_a_documents_page_or_a_view_box(self):
+        assert svg.rect(0, 0, 40, 20).fit(svg.Document(100, 50)).bbox == pytest.approx((0, 0, 100, 50))
+        page = svg.Document(size="a5")
+        card = svg.rect(0, 0, 10, 10).fit(page, at="top")
+        assert card.bbox == pytest.approx((0, 0, 148, 148))
+        assert svg.rect(0, 0, 4, 2).fit(svg.ViewBox(10, 10, 20, 20)).bbox == pytest.approx((10, 15, 20, 10))
+        with pytest.raises(TypeError, match="need a document with a size"):
+            svg.rect(0, 0, 1, 1).fit(svg.Document())
 
     def test_page_position_inside_nested_layouts_is_settled_first(self):
         doc = svg.Document(200, 200)

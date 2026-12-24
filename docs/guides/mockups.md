@@ -158,7 +158,8 @@ doc.fit_to_content(padding=20)
 Highlighting needs Pygments, the `code` extra (`pip install "pysvgwriter[code]"`). Without it the code is drawn
 plain in the text color, and naming a language warns once. `prompt=` makes the code a terminal session: lines
 starting with the prompt are commands and the others output. `font_size=` and `font_family=` set the font,
-`padding=`, `line_height=`, `tab_size=` and `corner_radius=` the spacing, `background=False` drops the box
+`padding=`, `line_height=`, `tab_size=` (4) and `corner_radius=` the spacing, `min_width=` the narrowest box
+(for a column of blocks of one width), `background=False` drops the box
 and `color_scheme="dark"` draws the block in the dark side of the theme whatever is around it. The block is a
 component (`code_block`): setting a parameter (`block.code = new`) draws it again, and a saved file reopens
 it.
@@ -232,12 +233,14 @@ doc = svg.Document(640, 860)
 phone = doc.add(svg.mockups.Phone(svg.rect(0, 0, 360, 760, fill="#f1f5f9"))).translate(30, 30)
 badge = doc.add(svg.circle(0, 0, 14, fill="crimson"))
 badge.place(phone.screen.top_right + (-24, 72))
-note = doc.add(svg.Callout("New this week", target=phone.screen, width=150, stroke="#94a3b8")).translate(470, 360)
+note = doc.add(svg.Callout("New this week", target=phone.screen, width=150, stroke="#94a3b8"))
+note.right_of(phone, gap=40)                  # the tail turns to the screen wherever the note goes
 print(phone.screen.width, phone.content is not None)
 doc
 ```
 
-`mockup.content` is the content as it was given; its fitting is on the group around it.
+`mockup.content` is the content as it was given; its fitting is on the group around it. A
+[`Callout`](layout.md#callouts) with `target=` keeps its tail on the element it names.
 
 ## Parts
 
@@ -255,7 +258,10 @@ print(list(phone.parts))
 phone
 ```
 
-`fill=` and `stroke=` paint a box the size of the mockup behind it (`mockup.box`), as on any layout.
+`fill=` and `stroke=` paint a box the size of the mockup behind it (`mockup.box`), as on any layout. Asking for
+a part the mockup does not have raises an `AttributeError` listing the ones it has; each phone shape has its
+own camera part (`island`, `notch`, `punch_hole`, ...). The `parts=` keyword takes the edits as data
+(`parts={"bezel": {"fill": "#334155"}}`), the way a saved file records them.
 
 ## Colors and dark mockups
 
@@ -326,3 +332,19 @@ print(svg.mockups.list("device"), list(watch.parts))
 svg.registry.component.unregister("studio.watch")
 doc
 ```
+
+## When a mockup complains
+
+| Message | Fix |
+| --- | --- |
+| `ValueError: unknown phone shape 'round': use 'island', 'notch', 'punch_hole', 'foldable', 'flip' or None` | one of the [phone shapes](#phone-shapes) |
+| `ValueError: unknown window chrome 'linux': use 'mac', 'windows', 'plain'` | one of the three |
+| `ValueError: fit is "contain", "cover", "fill" or "none" ..., got 'stretch'` | see [Fitting the content](#fitting-the-content) |
+| `UnknownNameError: unknown size 'watch'; ...` | a `(width, height)` pair, a `PageSize` or a registered size name |
+| `ValueError: a mockup's shadow is 'card', 'raised', 'overlay', a level of 0 or more, or None; got 'huge'` | an elevation token or a level |
+| `UnknownNameError: no highlighter for the language 'pythn': ...` | a Pygments name or alias, or `"text"` |
+
+The [mockups reference](../reference/components.md#mockups) lists every class and its parts, and
+[code blocks](../reference/components.md#code-blocks) every `CodeBlock` option. Mockups export like any
+drawing; the screen's rounded corners are a clip, and [What each format keeps](export.md#what-each-format-keeps)
+says how each format draws clipping and the shadows.

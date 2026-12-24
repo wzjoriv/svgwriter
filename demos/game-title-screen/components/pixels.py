@@ -45,3 +45,23 @@ def ridge(count: int, *, seed: int, low: float, high: float, waves: Sequence[flo
     wave = sum(np.sin(phase * frequency + rng.uniform(0, 2 * np.pi)) / frequency for frequency in waves)
     wave = (wave - wave.min()) / np.ptp(wave)
     return low + wave * (high - low)
+
+
+def pixelate(layers: Sequence[tuple[str, svg.types.Drawable]], *, area: svg.BBox, cell: float) -> list[str]:
+    """Rows of characters for :func:`sprite`, one per *cell*-sized pixel of *area*.
+
+    Each pixel takes the character of the last of *layers* (character, shape) whose shape holds its center, so
+    shapes built with boolean operations come out as pixel art; a pixel no shape holds stays ``"."``.
+    """
+    columns, rows = round(area.width / cell), round(area.height / cell)
+    xs, ys = np.meshgrid(area.x + (np.arange(columns) + 0.5) * cell, area.y + (np.arange(rows) + 0.5) * cell)
+    centers = np.column_stack([xs.ravel(), ys.ravel()])
+    grid = np.full(rows * columns, CLEAR)
+    for character, shape in layers:
+        grid[shape.contains(centers)] = character
+    return ["".join(row) for row in grid.reshape(rows, columns)]
+
+
+def snap(value: float, step: float) -> float:
+    """*value* rounded to the nearest multiple of *step*, so shapes keep to the pixel grid."""
+    return round(value / step) * step

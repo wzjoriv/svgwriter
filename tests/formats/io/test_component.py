@@ -722,3 +722,16 @@ def test_a_layout_on_an_elevated_role_reopens_without_its_shadow_as_an_edit(layo
         (again,) = [node for node in svg.Document.from_string(text).root if node.tag == "g"]
     assert type(again) is type(made) and "parts" not in again.to_params()
     assert "filter" not in again.parts.box.style
+
+
+def test_a_role_element_keeps_its_own_effect_when_its_layout_reopens() -> None:
+    doc = svg.Document(240, 80)
+    word = svg.text("Ember", x=10, y=60, font_size=48).as_role("title")
+    word.effect("fire")
+    doc.add(svg.VStack(word))
+    text = doc.to_string()
+    _reopened_like_plain(text)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        (again,) = [node for node in svg.Document.from_string(text).root if node.tag == "g"]
+    assert isinstance(again, svg.VStack) and "filter" in again[0].style

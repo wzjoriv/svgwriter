@@ -4,6 +4,28 @@ Blur, shadows, glows, lighting and photo looks: use a ready-made filter ([Ready-
 chain and tune them, or build your own from SVG filter primitives. Effects that combine a filter with paint and
 animation are in the [Presets guide](presets.md#effects).
 
+A filter is a value you give an element's `filter`:
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(220, 80)
+card = doc.rect(15, 15, 80, 50, rx=8, fill="white", filter=svg.filters.drop_shadow(2, 3))
+badge = doc.circle(0, 0, 22, fill="gold").right_of(card, gap=30)
+badge.filter = svg.filters.glow(4, color="orange")      # or set it afterwards
+doc
+```
+
+The `<filter>` goes into `<defs>` by itself, and equal filters are written once. `el.filter = None` removes
+it. Give the filter itself, not its name: `filter="glow"` is written into the file as it is, which no viewer
+reads as the preset; when the name is data, `el.effect(name)` looks it up (an unknown name suggests the
+closest).
+
+Filters are pixels at heart: SVG viewers, PNG and PDF draw them, while PowerPoint, Word, EPS and the other
+vector formats draw a filtered element as a picture, and TikZ and the plotter formats drop the filter (see
+[What each format keeps](export.md#what-each-format-keeps) and
+[Pictures where an effect has no shape](export.md#pictures-where-an-effect-has-no-shape)).
+
 ## Ready-made filters
 
 `svg.filters` holds ready-made filters, each callable with no arguments and tuned by a leading amount and
@@ -44,12 +66,12 @@ values: `grayscale`, `sepia` and `invert` a fraction where 1 is the full effect,
 is a visible amount instead (`saturate(2)`, `brightness(1.5)`, `hue_rotate(90)`, ...).
 
 ```python
-import svgwriter as svg
-
-photo = svg.Document(240, 60)
-for index, look in enumerate([svg.filters.sepia(), svg.filters.hue_rotate("0.25turn"),
-                              svg.filters.vintage()]):
-    photo.rect(10 + index * 80, 10, 60, 40, fill=svg.gradients.sunset(), filter=look)
+looks = {"none": None, "sepia()": svg.filters.sepia(), "hue_rotate('0.25turn')": svg.filters.hue_rotate("0.25turn"),
+         "vintage()": svg.filters.vintage()}
+tiles = [svg.rect(0, 0, 60, 40, fill=svg.gradients.sunset(), filter=look) for look in looks.values()]
+photo = svg.Document()
+photo += svg.Grid(*tiles, *(svg.text(name, font_size=10) for name in looks), columns=4, gap=(16, 6), padding=8,
+                  justify="center")
 photo
 ```
 
@@ -67,8 +89,12 @@ They combine with the operators above: `svg.filters.sepia() >> svg.filters.grain
 
 ## Build a filter from primitives
 
-A filter is a small graph of `fe*` primitives. Each primitive reads an input (`in_=`, and `in2=` for
-the two-input ones) and produces a result. Pass the primitive itself as an input and svgwriter names
+A filter is a small graph of `fe*` primitives, the SVG 1.1 set under `svg.elements`: `FeGaussianBlur`,
+`FeOffset`, `FeFlood`, `FeMerge`, `FeBlend`, `FeComposite`, `FeColorMatrix`, `FeComponentTransfer` (with
+`FeFuncR`, `FeFuncG`, `FeFuncB`, `FeFuncA`), `FeConvolveMatrix`, `FeMorphology`, `FeTurbulence`,
+`FeDisplacementMap`, `FeImage`, `FeTile`, and the lighting primitives `FeDiffuseLighting` and
+`FeSpecularLighting` with `FeDistantLight`, `FePointLight` or `FeSpotLight`. Each primitive reads an input
+(`in_=`, and `in2=` for the two-input ones) and produces a result. Pass the primitive itself as an input and svgwriter names
 the results for you; keywords such as `"SourceAlpha"` and `"SourceGraphic"` work too.
 
 Keyword choices (`in_=`, `type=`, `mode=`, `operator=`, `edge_mode=`, channel selectors, ...) take the Python
@@ -76,8 +102,6 @@ spelling or the SVG one, and the file gets the SVG keyword: `in_="source_alpha"`
 `type="fractal_noise"` writes `type="fractalNoise"`. An unknown keyword raises a `ValueError` listing the choices.
 
 ```python
-import svgwriter as svg
-
 blur = svg.elements.FeGaussianBlur(3, in_="SourceAlpha")
 shadow = svg.elements.FeOffset(2, 2, in_=blur)
 drop = svg.Filter(svg.elements.FeMerge(shadow, "SourceGraphic"))   # blur and offset come along
@@ -89,7 +113,12 @@ doc
 ```
 
 `Filter(...)` collects every primitive its primitives read, in dependency order, so you only name the
-last step. `a >> b` wires `b` to read `a` and returns `b`, which reads left to right:
+last step.
+
+The filter draws inside its region, by default the element's box grown by 10% on each side, so a blur or
+shadow that reaches further is cut off at the edge. Grow it with `x=`, `y=`, `width=` and `height=`
+(fractions or percentages of the element's box, such as `x="-20%", width="140%"`), or
+`filter_units="userSpaceOnUse"` for user units. The ready-made filters size their regions themselves. `a >> b` wires `b` to read `a` and returns `b`, which reads left to right:
 
 ```python
 step = svg.elements.FeGaussianBlur(2, in_="SourceAlpha") >> svg.elements.FeOffset(3, 3)

@@ -30,8 +30,21 @@
 .role-stat { stroke:none;fill:#ffb347 }
 .role-band { fill:#7c5cff }
 .role-band-title { fill:#ffffff }
-.role-rule { stroke:#3d2d6b;stroke-width:1.5px }</style>
+.role-rule { stroke:#3d2d6b;stroke-width:1.5px }
+.role-orbit { fill:#3d2d6b;opacity:0.7 }
+.role-orbit-moon { fill:#7c5cff;opacity:0.7 }</style>
   <defs>
+    <symbol id="icon-ui-edit" viewBox="0 0 24 24">
+      <path d="M4 20 L5 15.75 L15.5 5.25 a2.12 2.12 0 0 1 3 3 L8 18.75 Z M13.5 7.25 L16.5 10.25"/>
+    </symbol>
+    <symbol id="icon-arrows-refresh" viewBox="0 0 24 24">
+      <path d="M18.55 16.59 A8 8 0 1 1 17.66 6.34"/>
+      <path d="M13.66 6.34 L17.66 6.34 L17.66 2.34"/>
+    </symbol>
+    <symbol id="icon-ui-upload" viewBox="0 0 24 24">
+      <path d="M12 14.5 V3.5 M7.5 8 L12 3.5 L16.5 8"/>
+      <path d="M4 15 V18 a2 2 0 0 0 2 2 H18 a2 2 0 0 0 2 -2 V15"/>
+    </symbol>
     <linearGradient id="linearGradient1" x1="0" y1="168" x2="0" y2="568" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#ffb347"/>
       <stop offset="0.2" stop-color="#ffa045"/>
@@ -63,12 +76,12 @@
     </filter>
   </defs>
   <rect x="0" y="0" width="1200" height="2115.6904" class="role-background"/>
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;width&quot;:1200,&quot;gap&quot;:64,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="22a307e3b15b9baa">
-    <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]}],&quot;padding&quot;:{&quot;$tuple&quot;:[22,56]},&quot;width&quot;:1200,&quot;gap&quot;:34,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="730632785c3fd660">
-      <a xlink:href="https://example.org" target="_top" transform="translate(56 25.5)">
-        <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:12,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="1cae26029c80703f">
-          <path d="M0 -13 C10 -2 12 4 12 8 A12 12 0 0 1 -12 8 C-12 4 -10 -2 0 -13 Z" class="role-logo" transform="translate(12 13)"/>
-          <text style="font-size:26px;font-weight:bold" class="role-title" transform="translate(36 25.9644)">Driftwell</text>
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;width&quot;:1200,&quot;gap&quot;:64,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="5b2b1c79fd406245">
+    <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]}],&quot;padding&quot;:{&quot;$tuple&quot;:[22,56]},&quot;width&quot;:1200,&quot;gap&quot;:34,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="1f49e871a9f05c1a">
+      <a xlink:href="https://example.org" target="_top" transform="translate(56 26.5054)">
+        <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:11.700000000000001,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b20220d12d4f4ab1">
+          <path d="M-7.7216 -7.7216 L0 -15.4432 L7.7216 -7.7216 Q8.1009 -7.3423 8.4413 -6.9276 Q8.7816 -6.5129 9.0796 -6.0668 Q9.3777 -5.6208 9.6306 -5.1477 Q9.8835 -4.6745 10.0888 -4.1789 Q10.2941 -3.6833 10.4498 -3.1699 Q10.6055 -2.6565 10.7102 -2.1304 Q10.8148 -1.6042 10.8674 -1.0703 Q10.92 -0.5365 10.92 0 Q10.92 1.0755 10.7102 2.1304 Q10.5003 3.1852 10.0888 4.1789 Q9.6772 5.1726 9.0796 6.0668 Q8.4821 6.9611 7.7216 7.7216 Q6.9611 8.4821 6.0668 9.0796 Q5.1726 9.6772 4.1789 10.0888 Q3.1852 10.5003 2.1304 10.7102 Q1.0755 10.92 0 10.92 Q-1.0755 10.92 -2.1304 10.7102 Q-3.1852 10.5003 -4.1789 10.0888 Q-5.1726 9.6772 -6.0668 9.0796 Q-6.9611 8.4821 -7.7216 7.7216 Q-8.4821 6.9611 -9.0796 6.0668 Q-9.6772 5.1726 -10.0888 4.1789 Q-10.5003 3.1852 -10.7102 2.1304 Q-10.92 1.0755 -10.92 0 Q-10.92 -0.5365 -10.8674 -1.0703 Q-10.8148 -1.6042 -10.7102 -2.1304 Q-10.6055 -2.6565 -10.4498 -3.1699 Q-10.2941 -3.6833 -10.0888 -4.1789 Q-9.8835 -4.6745 -9.6306 -5.1477 Q-9.3777 -5.6208 -9.0796 -6.0668 Q-8.7816 -6.5129 -8.4413 -6.9276 Q-8.1009 -7.3423 -7.7216 -7.7216 Z" class="role-logo" transform="translate(10.92 17.7562)"/>
+          <text style="font-size:26px;font-weight:bold" class="role-title" transform="translate(33.54 24.959)">Driftwell</text>
         </g>
       </a>
       <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
@@ -116,25 +129,23 @@
               <animate attributeName="opacity" from="1" to="0.6" begin="g2.mousedown" dur="0.15s"/>
             </g>
           </a>
-          <a xlink:href="https://example.org/docs" target="_top" transform="translate(178.7947 32.3149)">
+          <a xlink:href="https://example.org/docs" target="_top" transform="translate(178.7947 32.3105)">
             <text id="text5" style="font-size:18px;font-weight:bold" class="role-link">Read the docs  →</text>
           </a>
         </g>
       </g>
     </g>
-    <g transform="translate(69.75 652)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:72,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="1fcb323911b3865f">
-      <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:36,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="6c6d7450a9a46ead">
+    <g transform="translate(69.75 652)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:72,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="2dcf09c349632209">
+      <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:36,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="9662825aa772dc54">
         <text style="font-size:36px;font-weight:bold" class="role-heading" transform="translate(338.2354 32.5898)">Everything in one flow</text>
-        <g transform="translate(0 76.2188)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:24,&quot;align&quot;:&quot;stretch&quot;}" svgwriter:hash="7a349b23124a7ae4">
+        <g transform="translate(0 76.2188)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:24,&quot;align&quot;:&quot;stretch&quot;}" svgwriter:hash="5b3b9216658cba5d">
           <a xlink:href="https://example.org/features/sketch" target="_top" transform="translate(0.75 0.75)">
-            <g id="g3" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:28,&quot;width&quot;:336.0,&quot;height&quot;:232,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:20,&quot;gap&quot;:14,&quot;parts&quot;:{&quot;box&quot;:{&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="15a97c6285fe2557">
+            <g id="g3" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:28,&quot;width&quot;:336.0,&quot;height&quot;:232,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:20,&quot;gap&quot;:14}" svgwriter:hash="ad28c02415bc795b">
               <rect x="0" y="0" width="336" height="232" rx="20" class="role-card" filter="url(#filter2)"/>
-              <g transform="translate(28 28)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:52,&quot;height&quot;:52,&quot;fill&quot;:&quot;badge&quot;,&quot;corner_radius&quot;:26}" svgwriter:hash="664761dc75cafbc3">
+              <g transform="translate(28 28)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:52,&quot;height&quot;:52,&quot;fill&quot;:&quot;badge&quot;,&quot;corner_radius&quot;:26}" svgwriter:hash="6f2584c61c3ab808">
                 <rect x="0" y="0" width="52" height="52" rx="26" class="role-badge"/>
-                <g style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" class="role-icon" transform="translate(12.5126 11.6333)">
-                  <g transform="scale(1.1667)">
-                    <path d="M4 20 L5 15.75 L15.5 5.25 a2.12 2.12 0 0 1 3 3 L8 18.75 Z M13.5 7.25 L16.5 10.25"/>
-                  </g>
+                <g style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" class="role-icon" transform="translate(12.5126 11.6333)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.edit&quot;,&quot;size&quot;:28}" svgwriter:hash="010f845543c518b3">
+                  <use width="28" height="28" xlink:href="#icon-ui-edit"/>
                 </g>
               </g>
               <text style="font-size:24px;font-weight:bold" class="role-heading" transform="translate(28 115.7266)">Sketch</text>
@@ -144,15 +155,12 @@
             </g>
           </a>
           <a xlink:href="https://example.org/features/iterate" target="_top" transform="translate(362.25 0.75)">
-            <g id="g4" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:28,&quot;width&quot;:336.0,&quot;height&quot;:232,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:20,&quot;gap&quot;:14,&quot;parts&quot;:{&quot;box&quot;:{&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="1791f6d9c64b8335">
+            <g id="g4" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:28,&quot;width&quot;:336.0,&quot;height&quot;:232,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:20,&quot;gap&quot;:14}" svgwriter:hash="b7220edbdd9ea708">
               <rect x="0" y="0" width="336" height="232" rx="20" class="role-card" filter="url(#filter2)"/>
-              <g transform="translate(28 28)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:52,&quot;height&quot;:52,&quot;fill&quot;:&quot;badge&quot;,&quot;corner_radius&quot;:26}" svgwriter:hash="1e9ace53bac4f561">
+              <g transform="translate(28 28)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:52,&quot;height&quot;:52,&quot;fill&quot;:&quot;badge&quot;,&quot;corner_radius&quot;:26}" svgwriter:hash="574d676b1e333b30">
                 <rect x="0" y="0" width="52" height="52" rx="26" class="role-badge"/>
-                <g style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" class="role-icon" transform="translate(12.4384 13.4518)">
-                  <g transform="scale(1.1667)">
-                    <path d="M19.25 15.38 A8 8 0 1 1 16.59 5.45"/>
-                    <path d="M12.65 6.14 L16.59 5.45 L15.89 1.51"/>
-                  </g>
+                <g style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" class="role-icon" transform="translate(12.8451 12.9713)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;arrows.refresh&quot;,&quot;size&quot;:28}" svgwriter:hash="010f845543c518b3">
+                  <use width="28" height="28" xlink:href="#icon-arrows-refresh"/>
                 </g>
               </g>
               <text style="font-size:24px;font-weight:bold" class="role-heading" transform="translate(28 115.7266)">Iterate</text>
@@ -162,15 +170,12 @@
             </g>
           </a>
           <a xlink:href="https://example.org/features/ship" target="_top" transform="translate(723.75 0.75)">
-            <g id="g5" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:28,&quot;width&quot;:336.0,&quot;height&quot;:232,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:20,&quot;gap&quot;:14,&quot;parts&quot;:{&quot;box&quot;:{&quot;filter&quot;:&quot;url(#filter2)&quot;}}}" svgwriter:hash="0389dfbe8f0364e7">
+            <g id="g5" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:28,&quot;width&quot;:336.0,&quot;height&quot;:232,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:20,&quot;gap&quot;:14}" svgwriter:hash="91ca3bd9551e6046">
               <rect x="0" y="0" width="336" height="232" rx="20" class="role-card" filter="url(#filter2)"/>
-              <g transform="translate(28 28)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:52,&quot;height&quot;:52,&quot;fill&quot;:&quot;badge&quot;,&quot;corner_radius&quot;:26}" svgwriter:hash="36fecf8c1142eeb1">
+              <g transform="translate(28 28)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:52,&quot;height&quot;:52,&quot;fill&quot;:&quot;badge&quot;,&quot;corner_radius&quot;:26}" svgwriter:hash="723a9754435fb5a0">
                 <rect x="0" y="0" width="52" height="52" rx="26" class="role-badge"/>
-                <g style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" class="role-icon" transform="translate(12 12.2917)">
-                  <g transform="scale(1.1667)">
-                    <path d="M12 14.5 V3.5 M7.5 8 L12 3.5 L16.5 8"/>
-                    <path d="M4 15 V18 a2 2 0 0 0 2 2 H18 a2 2 0 0 0 2 -2 V15"/>
-                  </g>
+                <g style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" class="role-icon" transform="translate(12 12.2917)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.upload&quot;,&quot;size&quot;:28}" svgwriter:hash="010f845543c518b3">
+                  <use width="28" height="28" xlink:href="#icon-ui-upload"/>
                 </g>
               </g>
               <text style="font-size:24px;font-weight:bold" class="role-heading" transform="translate(28 115.7266)">Ship</text>
@@ -261,60 +266,72 @@
         </g>
       </g>
     </g>
-    <g transform="translate(72 1896.0156)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:1056,&quot;gap&quot;:28,&quot;align&quot;:&quot;stretch&quot;}" svgwriter:hash="5bbef38b33e91d1e">
-      <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:80}" svgwriter:hash="4ca089ad795720a8">
-        <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:10}" svgwriter:hash="c90b1ae810e888db">
-          <text style="font-size:16px;font-weight:bold" class="role-text" transform="translate(0 15.3594)">Product</text>
-          <g transform="translate(0 29.0703)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" svgwriter:hash="e9acbbd19883e8c1">
-            <a xlink:href="https://example.org/features" target="_top" transform="translate(-1.3125 11.4531)">
-              <text id="text6" style="font-size:16px" class="role-nav-link">Features</text>
-            </a>
+    <g transform="translate(72 1896.0156)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:1056,&quot;gap&quot;:28,&quot;align&quot;:&quot;stretch&quot;}" svgwriter:hash="ec8c5dea1619858d">
+      <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:1056}" svgwriter:hash="264936bdfb85459e">
+        <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:14}" svgwriter:hash="23e50a26a6cab5c2">
+          <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:9.9,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b8b7d1f571c649f5">
+            <path d="M-6.5321 -6.5321 L-6.5337 -6.5337 L0 -13.0673 L6.5337 -6.5337 L6.5321 -6.5321 Q6.8531 -6.2112 7.1411 -5.8604 Q7.4291 -5.5097 7.6814 -5.1323 Q7.9337 -4.755 8.1477 -4.3548 Q8.3618 -3.9546 8.5356 -3.5353 Q8.7094 -3.116 8.8413 -2.6818 Q8.9732 -2.2475 9.0619 -1.8023 Q9.1506 -1.3572 9.1952 -0.9055 Q9.2398 -0.4539 9.24 0 Q9.2397 0.9099 9.0619 1.8022 Q8.8841 2.6945 8.5357 3.535 Q8.1873 4.3755 7.6817 5.1319 Q7.176 5.8883 6.5325 6.5316 Q5.8891 7.1749 5.1325 7.6803 Q4.3759 8.1856 3.5353 8.5338 Q2.6946 8.8819 1.8022 9.0593 Q0.9099 9.2368 0 9.2368 Q-0.9099 9.2368 -1.8022 9.0593 Q-2.6946 8.8819 -3.5353 8.5338 Q-4.3759 8.1856 -5.1325 7.6803 Q-5.8891 7.1749 -6.5325 6.5316 Q-7.176 5.8883 -7.6817 5.1319 Q-8.1873 4.3755 -8.5357 3.535 Q-8.8841 2.6945 -9.0619 1.8022 Q-9.2397 0.9099 -9.24 0 Q-9.2398 -0.4539 -9.1952 -0.9055 Q-9.1506 -1.3572 -9.0619 -1.8023 Q-8.9732 -2.2475 -8.8413 -2.6818 Q-8.7094 -3.116 -8.5356 -3.5353 Q-8.3618 -3.9546 -8.1477 -4.3548 Q-7.9337 -4.755 -7.6814 -5.1323 Q-7.4291 -5.5097 -7.1411 -5.8604 Q-6.8531 -6.2112 -6.5321 -6.5321 Z" class="role-logo" transform="translate(9.24 15.0261)"/>
+            <text style="font-size:22px;font-weight:bold" class="role-title" transform="translate(28.38 21.1191)">Driftwell</text>
           </g>
-          <g transform="translate(0 59.0703)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" svgwriter:hash="c79830c4a87e65de">
-            <a xlink:href="https://example.org/pricing" target="_top" transform="translate(-1.2344 11.4531)">
-              <text id="text7" style="font-size:16px" class="role-nav-link">Pricing</text>
-            </a>
-          </g>
-          <g transform="translate(0 89.0703)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" svgwriter:hash="6a7da7097474520e">
-            <a xlink:href="https://example.org/changelog" target="_top" transform="translate(-0.7969 11.6484)">
-              <text id="text8" style="font-size:16px" class="role-nav-link">Changelog</text>
-            </a>
+          <g style="font-size:15px" class="role-caption" transform="translate(0 40.2217)" svgwriter:component="text_block" svgwriter:params="{&quot;width&quot;:260,&quot;text&quot;:&quot;Sketch, iterate and ship drawings from plain Python.&quot;,&quot;line_height&quot;:1.5}" svgwriter:hash="86a24d0aa6cbd6b5">
+            <text><tspan x="0" y="16.6882">Sketch, iterate and ship drawings from</tspan><tspan x="0" y="39.1882">plain Python.</tspan></text>
           </g>
         </g>
-        <g transform="translate(155.5312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:10}" svgwriter:hash="40a46e2b67d0d2cf">
-          <text style="font-size:16px;font-weight:bold" class="role-text" transform="translate(0 15.3594)">Company</text>
-          <g transform="translate(0 29.0703)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" svgwriter:hash="f433c107d5067336">
-            <a xlink:href="https://example.org/about" target="_top" transform="translate(0.0234 11.4531)">
-              <text id="text9" style="font-size:16px" class="role-nav-link">About</text>
-            </a>
+        <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
+        <g transform="translate(667.6016)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:80}" svgwriter:hash="4ca089ad795720a8">
+          <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:10}" svgwriter:hash="c90b1ae810e888db">
+            <text style="font-size:16px;font-weight:bold" class="role-text" transform="translate(0 15.3594)">Product</text>
+            <g transform="translate(0 29.0703)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" svgwriter:hash="e9acbbd19883e8c1">
+              <a xlink:href="https://example.org/features" target="_top" transform="translate(-1.3125 11.4531)">
+                <text id="text6" style="font-size:16px" class="role-nav-link">Features</text>
+              </a>
+            </g>
+            <g transform="translate(0 59.0703)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" svgwriter:hash="c79830c4a87e65de">
+              <a xlink:href="https://example.org/pricing" target="_top" transform="translate(-1.2344 11.4531)">
+                <text id="text7" style="font-size:16px" class="role-nav-link">Pricing</text>
+              </a>
+            </g>
+            <g transform="translate(0 89.0703)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" svgwriter:hash="6a7da7097474520e">
+              <a xlink:href="https://example.org/changelog" target="_top" transform="translate(-0.7969 11.6484)">
+                <text id="text8" style="font-size:16px" class="role-nav-link">Changelog</text>
+              </a>
+            </g>
           </g>
-          <g transform="translate(0 59.0703)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" svgwriter:hash="392a91c171d906a0">
-            <a xlink:href="https://example.org/careers" target="_top" transform="translate(-0.7969 11.6484)">
-              <text id="text10" style="font-size:16px" class="role-nav-link">Careers</text>
-            </a>
+          <g transform="translate(155.5312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:10}" svgwriter:hash="40a46e2b67d0d2cf">
+            <text style="font-size:16px;font-weight:bold" class="role-text" transform="translate(0 15.3594)">Company</text>
+            <g transform="translate(0 29.0703)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" svgwriter:hash="f433c107d5067336">
+              <a xlink:href="https://example.org/about" target="_top" transform="translate(0.0234 11.4531)">
+                <text id="text9" style="font-size:16px" class="role-nav-link">About</text>
+              </a>
+            </g>
+            <g transform="translate(0 59.0703)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" svgwriter:hash="392a91c171d906a0">
+              <a xlink:href="https://example.org/careers" target="_top" transform="translate(-0.7969 11.6484)">
+                <text id="text10" style="font-size:16px" class="role-nav-link">Careers</text>
+              </a>
+            </g>
+            <g transform="translate(0 89.0703)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" svgwriter:hash="a4cd76ea645d88e5">
+              <a xlink:href="https://example.org/contact" target="_top" transform="translate(-0.7969 11.6484)">
+                <text id="text11" style="font-size:16px" class="role-nav-link">Contact</text>
+              </a>
+            </g>
           </g>
-          <g transform="translate(0 89.0703)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" svgwriter:hash="a4cd76ea645d88e5">
-            <a xlink:href="https://example.org/contact" target="_top" transform="translate(-0.7969 11.6484)">
-              <text id="text11" style="font-size:16px" class="role-nav-link">Contact</text>
-            </a>
-          </g>
-        </g>
-        <g transform="translate(308.4297)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:10}" svgwriter:hash="966aa2354a886581">
-          <text style="font-size:16px;font-weight:bold" class="role-text" transform="translate(0 15.3594)">Learn</text>
-          <g transform="translate(0 29.0703)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" svgwriter:hash="9d27cc4c5c859f93">
-            <a xlink:href="https://example.org/docs" target="_top" transform="translate(-1.2344 11.4531)">
-              <text id="text12" style="font-size:16px" class="role-nav-link">Docs</text>
-            </a>
-          </g>
-          <g transform="translate(0 59.0703)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" svgwriter:hash="698cb67d47bb16fb">
-            <a xlink:href="https://example.org/guides" target="_top" transform="translate(-0.8516 11.6484)">
-              <text id="text13" style="font-size:16px" class="role-nav-link">Guides</text>
-            </a>
-          </g>
-          <g transform="translate(0 89.0703)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" svgwriter:hash="c18eafec3464b2b3">
-            <a xlink:href="https://example.org/community" target="_top" transform="translate(-0.7969 11.6484)">
-              <text id="text14" style="font-size:16px" class="role-nav-link">Community</text>
-            </a>
+          <g transform="translate(308.4297)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:10}" svgwriter:hash="966aa2354a886581">
+            <text style="font-size:16px;font-weight:bold" class="role-text" transform="translate(0 15.3594)">Learn</text>
+            <g transform="translate(0 29.0703)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" svgwriter:hash="9d27cc4c5c859f93">
+              <a xlink:href="https://example.org/docs" target="_top" transform="translate(-1.2344 11.4531)">
+                <text id="text12" style="font-size:16px" class="role-nav-link">Docs</text>
+              </a>
+            </g>
+            <g transform="translate(0 59.0703)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" svgwriter:hash="698cb67d47bb16fb">
+              <a xlink:href="https://example.org/guides" target="_top" transform="translate(-0.8516 11.6484)">
+                <text id="text13" style="font-size:16px" class="role-nav-link">Guides</text>
+              </a>
+            </g>
+            <g transform="translate(0 89.0703)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" svgwriter:hash="c18eafec3464b2b3">
+              <a xlink:href="https://example.org/community" target="_top" transform="translate(-0.7969 11.6484)">
+                <text id="text14" style="font-size:16px" class="role-nav-link">Community</text>
+              </a>
+            </g>
           </g>
         </g>
       </g>
@@ -323,6 +340,12 @@
         <text style="font-size:14px" class="role-caption">© 2026 Driftwell, Inc. A made-up product for a demo.</text>
       </a>
     </g>
+  </g>
+  <g>
+    <path d="M864 547.4 Q881.6693 547.4 898.9991 543.9529 Q916.329 540.5057 932.6533 533.744 Q948.9777 526.9822 963.6692 517.1656 Q978.3607 507.3491 990.8549 494.8549 Q1003.349 482.3608 1013.1655 467.6693 Q1022.9821 452.9777 1029.7439 436.6534 Q1036.5056 420.329 1039.9528 402.9992 Q1043.3999 385.6693 1043.4 368 Q1043.3999 350.3306 1039.9528 333.0008 Q1036.5056 315.6709 1029.7439 299.3466 Q1022.9821 283.0222 1013.1655 268.3307 Q1003.349 253.6391 990.8549 241.145 Q978.3607 228.6509 963.6692 218.8343 Q948.9777 209.0177 932.6533 202.256 Q916.329 195.4942 898.9991 192.0471 Q881.6693 188.6 864 188.6 Q846.3306 188.6 829.0007 192.0471 Q811.6709 195.4942 795.3466 202.256 Q779.0222 209.0177 764.3306 218.8343 Q749.6392 228.6509 737.145 241.145 Q724.6509 253.6391 714.8344 268.3307 Q705.0177 283.0222 698.256 299.3466 Q691.4942 315.6709 688.0471 333.0008 Q684.6 350.3306 684.6 368 Q684.6 385.6693 688.0471 402.9992 Q691.4942 420.329 698.256 436.6534 Q705.0177 452.9777 714.8343 467.6693 Q724.6509 482.3608 737.145 494.8549 Q749.6392 507.3491 764.3306 517.1656 Q779.0222 526.9822 795.3466 533.7439 Q811.6709 540.5057 829.0008 543.9529 Q846.3306 547.4 864 547.4 Z M864 545.9 Q846.4783 545.9 829.2933 542.4817 Q812.1084 539.0634 795.9205 532.3582 Q779.7327 525.653 765.164 515.9185 Q750.5953 506.1839 738.2056 493.7943 Q725.816 481.4046 716.0815 466.8359 Q706.347 452.2672 699.6417 436.0793 Q692.9365 419.8915 689.5182 402.7065 Q686.1 385.5216 686.1 368 Q686.1 350.4784 689.5182 333.2934 Q692.9365 316.1085 699.6417 299.9206 Q706.347 283.7327 716.0815 269.164 Q725.816 254.5953 738.2057 242.2057 Q750.5953 229.816 765.164 220.0815 Q779.7327 210.347 795.9205 203.6418 Q812.1084 196.9366 829.2934 193.5183 Q846.4783 190.1 864 190.1 Q881.5216 190.1 898.7065 193.5183 Q915.8915 196.9366 932.0793 203.6418 Q948.2672 210.347 962.8358 220.0815 Q977.4045 229.816 989.7942 242.2057 Q1002.1838 254.5953 1011.9183 269.164 Q1021.6528 283.7327 1028.358 299.9206 Q1035.0632 316.1085 1038.4816 333.2934 Q1041.8999 350.4784 1041.9 368 Q1041.8999 385.5216 1038.4816 402.7065 Q1035.0632 419.8915 1028.358 436.0793 Q1021.6528 452.2672 1011.9183 466.8359 Q1002.1838 481.4046 989.7942 493.7943 Q977.4045 506.1839 962.8358 515.9185 Q948.2671 525.653 932.0793 532.3582 Q915.8915 539.0634 898.7065 542.4817 Q881.5216 545.9 864 545.9 Z" class="role-orbit"/>
+    <circle cx="1009.1379" cy="473.4484" r="8" class="role-orbit-moon"/>
+    <path d="M864 496.7 Q876.6758 496.7 889.1081 494.2271 Q901.5404 491.7541 913.2513 486.9033 Q924.9623 482.0524 935.5018 475.0101 Q946.0414 467.9678 955.0046 459.0046 Q963.9678 450.0414 971.0101 439.5018 Q978.0524 428.9623 982.9032 417.2513 Q987.754 405.5403 990.2269 393.1081 Q992.7 380.6758 992.7 368 Q992.7 355.3241 990.2271 342.8918 Q987.754 330.4595 982.9032 318.7486 Q978.0524 307.0376 971.01 296.498 Q963.9678 285.9585 955.0046 276.9953 Q946.0414 268.0322 935.5018 260.9898 Q924.9622 253.9475 913.2513 249.0967 Q901.5403 244.2458 889.1081 241.7729 Q876.6758 239.3 864 239.3 Q851.3241 239.3 838.8918 241.7729 Q826.4595 244.2458 814.7485 249.0967 Q803.0376 253.9475 792.498 260.9898 Q781.9584 268.0322 772.9953 276.9953 Q764.0321 285.9585 756.9898 296.498 Q749.9474 307.0376 745.0966 318.7486 Q740.2457 330.4595 737.7729 342.8918 Q735.2999 355.3241 735.3 368 Q735.2999 380.6758 737.7729 393.1081 Q740.2457 405.5403 745.0966 417.2513 Q749.9474 428.9623 756.9897 439.5019 Q764.032 450.0414 772.9952 459.0046 Q781.9584 467.9678 792.498 475.0101 Q803.0376 482.0524 814.7485 486.9033 Q826.4595 491.7541 838.8918 494.2271 Q851.3241 496.7 864 496.7 Z M864 495.2 Q851.4719 495.2 839.1844 492.7559 Q826.897 490.3118 815.3226 485.5175 Q803.7481 480.7231 793.3314 473.7629 Q782.9147 466.8027 774.056 457.944 Q765.1972 449.0853 758.2369 438.6685 Q751.2767 428.2518 746.4824 416.6773 Q741.6881 405.1028 739.244 392.8155 Q736.7999 380.5281 736.8 368 Q736.7999 355.4719 739.244 343.1844 Q741.6881 330.8971 746.4824 319.3226 Q751.2767 307.7482 758.2369 297.3315 Q765.1971 286.9147 774.0559 278.056 Q782.9146 269.1973 793.3314 262.2371 Q803.7481 255.2768 815.3226 250.4825 Q826.897 245.6882 839.1844 243.2441 Q851.4719 240.8 864 240.8 Q876.5281 240.8 888.8154 243.2441 Q901.1027 245.6882 912.6772 250.4825 Q924.2516 255.2768 934.6685 262.2371 Q945.0852 269.1973 953.9439 278.056 Q962.8026 286.9147 969.7628 297.3314 Q976.723 307.7482 981.5173 319.3226 Q986.3116 330.8971 988.7558 343.1845 Q991.2 355.4719 991.2 368 Q991.2 380.5281 988.7559 392.8155 Q986.3116 405.1028 981.5173 416.6773 Q976.723 428.2518 969.7628 438.6685 Q962.8026 449.0853 953.9438 457.944 Q945.0851 466.8027 934.6685 473.7629 Q924.2516 480.7231 912.6772 485.5175 Q901.1027 490.3118 888.8154 492.7559 Q876.5281 495.2 864 495.2 Z" class="role-orbit"/>
+    <circle cx="809.2036" cy="251.5481" r="5" class="role-orbit-moon"/>
   </g>
   <g fill="url(#linearGradient1)" filter="url(#filter1)">
     <circle cx="864" cy="368" r="78"/>
@@ -339,5 +362,5 @@
       <animateTransform attributeName="transform" values="0 0;0.560484 -7.50201;2.58285 -14.7151;6.04493 -21.3241;10.9088 -27.0401;17.1212 -31.6133;24.614 -34.8438;33.3051 -36.5905;43.0994 -36.7769;53.8895 -35.3951;65.5572 -32.5052;77.9746 -28.2337;91.0058 -22.7673;104.508 -16.3447;118.333 -9.24686;132.33 -1.78383;146.344 5.71818;160.224 12.9313;173.816 19.5403;186.972 25.2563;199.547 29.8295;211.404 33.06;222.413 34.8067;232.453 34.9931;241.414 33.6112;249.198 30.7214;255.72 26.4499;260.909 20.9834;264.706 14.5609;267.072 7.46303;267.979 0;267.419 -7.50201;265.397 -14.7151;261.935 -21.3241;257.071 -27.0401;250.858 -31.6133;243.365 -34.8438;234.674 -36.5905;224.88 -36.7769;214.09 -35.3951;202.422 -32.5052;190.005 -28.2337;176.974 -22.7673;163.472 -16.3447;149.646 -9.24686;135.65 -1.78383;121.635 5.71818;107.755 12.9313;94.1634 19.5403;81.0077 25.2563;68.4325 29.8295;56.5756 33.06;45.5668 34.8067;35.5268 34.9931;26.5655 33.6112;18.7813 30.7214;12.2592 26.4499;7.07092 20.9834;3.27315 14.5609;0.907535 7.46303;0 5.68434e-14" keyTimes="0;0.0166667;0.0333333;0.05;0.0666667;0.0833333;0.1;0.116667;0.133333;0.15;0.166667;0.183333;0.2;0.216667;0.233333;0.25;0.266667;0.283333;0.3;0.316667;0.333333;0.35;0.366667;0.383333;0.4;0.416667;0.433333;0.45;0.466667;0.483333;0.5;0.516667;0.533333;0.55;0.566667;0.583333;0.6;0.616667;0.633333;0.65;0.666667;0.683333;0.7;0.716667;0.733333;0.75;0.766667;0.783333;0.8;0.816667;0.833333;0.85;0.866667;0.883333;0.9;0.916667;0.933333;0.95;0.966667;0.983333;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate" repeatCount="indefinite"/>
     </circle>
   </g>
-  <circle cx="838" cy="337" r="13" class="role-glint"/>
+  <circle cx="836.4228" cy="340.4228" r="13" class="role-glint"/>
 </svg>
