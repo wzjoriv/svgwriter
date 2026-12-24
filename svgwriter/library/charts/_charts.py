@@ -26,7 +26,7 @@ from ._constants import (
 )
 from ._data import Table, series_table, times_of, values_of
 from ._parts import label_step
-from ._plot import Chart, nan_range, paint, value_text
+from ._plot import Chart, check_log, nan_range, paint, value_text
 from ._plot_area import Axes, PlotArea, locate
 from ._scale import BandScale, Scale, seconds
 from ._style import dimension, font_size, highlighted, text, text_width
@@ -173,6 +173,8 @@ class Bar(Chart):
 
     def _axes(self) -> tuple[Axes | None, Axes | None]:
         table, _, _, low, high = self._levels()
+        if self._log:
+            check_log(table.values, type(self).__name__, "value_scale")
         value = value_axes(self._log, low, high, self.x_label if self._horizontal else self.y_label, self.format,
                             self.ticks, labeled=self.values)
         category = Axes("category", table.categories, self.y_label if self._horizontal else self.x_label,
@@ -373,6 +375,8 @@ class Line(Chart):
              else Axes("time" if times_of(self.x) is not None else "linear", (float(np.nanmin(xs)),
                        float(np.nanmax(xs))), self.x_label, nice=False))
         _, _, (low, high) = self._levels(table)
+        if self._log:
+            check_log(table.values, type(self).__name__, "value_scale")
         return x, value_axes(self._log, low, high, self.y_label, self.format, self.ticks, labeled=self.values)
 
     def _room(self) -> tuple[float, float]:

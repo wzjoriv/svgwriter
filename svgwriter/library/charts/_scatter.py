@@ -24,7 +24,7 @@ from ._constants import (
 )
 from ._data import plain, times_of, values_of
 from ._parts import ColorBar, label_step
-from ._plot import Chart, nan_range, value_text
+from ._plot import Chart, check_log, nan_range, value_text
 from ._plot_area import Axes, PlotArea, locate
 from ._scale import seconds
 from ._style import dimension, font_size, series_role, text
@@ -160,7 +160,11 @@ class Scatter(Chart):
         elif times_of(self.x) is not None:
             x = Axes("time", nan_range(xs[shown]), self.x_label, nice=False, format=self.x_format, grid=True)
         else:
+            if self.x_scale == "log":
+                check_log(xs[shown], "Scatter", "x_scale")
             x = value_axes(self.x_scale == "log", *nan_range(xs[shown]), self.x_label, self.x_format, self.ticks, grid=True)
+        if self.y_scale == "log":
+            check_log(ys[shown], "Scatter", "y_scale")
         return x, value_axes(self.y_scale == "log", *nan_range(ys[shown]), self.y_label, self.y_format, self.ticks)
 
     def _marks(self, area: PlotArea, start: int) -> list[Element]:
