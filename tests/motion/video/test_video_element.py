@@ -75,8 +75,10 @@ class TestArrays:
     def test_src_sets_the_address_browsers_play(self):
         footage = svg.video.Footage.from_array(_ramp(4), fps=2)
         doc = svg.Document(32, 16)
-        made, added = svg.Video(footage, src="https://example.com/a.mp4"), doc.video(footage, src="https://example.com/b.mp4")
-        assert made.src == "https://example.com/a.mp4" and 'src="https://example.com/b.mp4' in doc.to_string()
+        made = svg.Video(footage, src="https://example.com/a.mp4")
+        added = doc.video(footage, src="https://example.com/b.mp4")
+        assert made.src == "https://example.com/a.mp4" and added.src == "https://example.com/b.mp4"
+        assert 'src="https://example.com/b.mp4' in doc.to_string()
         later = svg.Video(footage)
         later.src = "https://example.com/c.mp4"
         assert later.src == "https://example.com/c.mp4"
