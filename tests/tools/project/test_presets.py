@@ -165,6 +165,8 @@ def test_new_with_only_a_preset_builds(preset: str, tmp_path: Path, monkeypatch:
         page = svg.Document.open(root / "output" / "poster.svg").root
         assert str(page.get("width")) == "210mm" and page.view_box.width == 210
         assert _png_size(root / "output" / "poster.png") == tuple(math.ceil(mm * 150 / 25.4) for mm in (210, 297))
+        after_the_others = (root / "output" / "poster.png").read_bytes()
+        assert project.build(["png"])[0].read_bytes() == after_the_others
     if preset == "slides":   # PowerPoint and PDF only
         pptx = pytest.importorskip("pptx")
         presentation = pptx.Presentation(str(written[0]))
