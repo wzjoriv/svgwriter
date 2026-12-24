@@ -100,6 +100,7 @@ def test_animation_frames_decode_after_the_memory_is_reused(fmt: str, monkeypatc
     from svgwriter._internal._codecs import _skia
 
     data = _moving().export(fmt, fps=4, **ANIMATED[fmt])
+    assert isinstance(data, bytes)
     expected = _skia.skia_frames(data)
     assert expected is not None
     backend = _skia.sk
