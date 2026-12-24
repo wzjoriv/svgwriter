@@ -368,26 +368,14 @@ doc
 
 | Argument | Meaning |
 | --- | --- |
-| `tail` | the point of the box the tip starts from: `"bottom-left"` (the default), `"bottom"`, `"bottom-right"`, `"left"`, `"right"`, `"top-left"`, `"top"`, `"top-right"`; or the tip itself as an `(x, y)` point from the box's top-left corner |
+| `tail` | the point of the box the tip starts from: `"bottom-left"` (the default; with a `target`, the side facing it), `"bottom"`, `"bottom-right"`, `"left"`, `"right"`, `"top-left"`, `"top"`, `"top-right"`; or the tip itself as an `(x, y)` point from the box's top-left corner |
 | `tail_offset` | where the tip lies from that point, right and down (14 out from the box, 16 in from a corner by default) |
-| `target` | an element the tip points at, just off its edge, wherever either of them moves |
+| `target` | an element the tip points at, stopping just short of its outline, wherever either of them moves ([Pointing at an element](#pointing-at-an-element)) |
 | `shape` | the outline, below |
 | `padding`, `corner_radius` | the theme's `callout.padding` (8) and `callout.radius` [dimensions](custom-themes.md#dimensions) unless given |
 | `fill` | the theme's `surface` role unless given; `stroke`, `stroke_width`, `shadow` and the other [box](#the-box-fill-stroke-radius-and-shadow) options as on any layout |
 
-The bubble is the callout's part `bubble` and its content the part `content`. With `target=`, the callout
-turns its tail toward the element and keeps pointing at it when either moves, so a note beside a figure
-stays attached:
-
-```python
-import svgwriter as svg
-
-doc = svg.Document(300, 140)
-dot = doc.circle(60, 90, 12, fill="crimson")
-note = doc.add(svg.Callout("This one is late", target=dot, width=120, stroke="#94a3b8"))
-note.place(dot.top_right + (60, -70), at="top_left")
-doc
-```
+The bubble is the callout's part `bubble` and its content the part `content`.
 
 `shape=` picks the outline: `"speech"` (the default), `"rect"` (square corners), `"round"` (a pill),
 `"thought"` (a cloud and a trail of circles), `"shout"` (a jagged burst), `"oval"` (an ellipse),
@@ -424,6 +412,34 @@ sale
 
 `svg.callouts.list()` lists the outlines, `svg.registry.callout.unregister("sticker")` removes one, and packages
 add outlines through the `svgwriter.callout` entry-point group (see [Write an extension](extending/packages.md)).
+
+### Pointing at an element
+
+`target=` points the tail at another element. The tip stops the theme's `callout.target_gap` (4 in
+`default`) short of what the target draws, on the way from the bubble toward the target's middle: the outline
+of a shape (a circle, a diamond, a star, a rounded or turned rectangle, scaled and turned as it is drawn), the
+shapes inside a group, the box of a text turned with it. Without `tail=` the tail leaves the side of the
+bubble facing the target. When either one moves, the tail is drawn again the next time the document is saved,
+shown or measured, inside layouts too; a tail aimed at a target takes no room in a layout that holds the
+callout.
+
+```python
+import svgwriter as svg
+
+doc = svg.Document(380, 240, theme="default")
+gem = doc.polygon([(290, 30), (340, 95), (290, 160), (240, 95)], fill="#c4b5fd", stroke="#4c1d95")
+seal = doc.paths.star(90, 175, 36, fill="#fde68a", stroke="#92400e").rotate(12)
+badge = doc.text("NEW", x=300, y=215, font_size=22, font_weight="bold").rotate(-10)
+note = svg.Callout("A diamond: the tail meets its edge", width=120, target=gem, stroke="#475569")
+doc.add(note).left_of(gem, gap=80, align="top")
+doc.add(svg.Callout("A star", target=seal, stroke="#475569")).right_of(seal, gap=30, align="top")
+doc.add(svg.Callout("Text", target=badge, shape="round", stroke="#475569")).left_of(badge, gap=60)
+doc
+```
+
+A saved file links the callout to its target's id (assigning a target gives it one when it has none), so
+the reopened callout points at the same element and follows it. A clone follows the same target, or the
+target's copy when both are cloned together (`group.clone()` of a group holding the two).
 
 ## Changes re-lay the group out
 

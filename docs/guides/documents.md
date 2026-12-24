@@ -317,9 +317,10 @@ doc
 Give `doc.line` or `doc.path` two objects instead of coordinates and they join them with a
 {class}`~svgwriter.Connector`: a line that follows the objects when they move and stays attached to them in
 editors. `doc.line(a, b)` is straight; `doc.path(a, b, kind=...)` is `"elbow"` (horizontal and vertical runs,
-the default), `"curved"` or `"straight"`. Each end leaves the outline facing the other object (circles and
-diamonds included), or a named point of its box with `start=` and `end=` (`"right"`, `"top"`,
-`"bottom_left"`, `"center"`, ... the names `place` and `align` take). `label="yes"` sets text beside the
+the default), `"curved"` or `"straight"`. Each end leaves the outline facing the other object (circles,
+diamonds, stars, rounded and turned rectangles, the shapes inside a group, the turned box of a text), or a
+named point of its box with `start=` and `end=` (`"right"`, `"top"`, `"bottom_left"`, `"center"`, ... the
+names `place` and `align` take). `label="yes"` sets text beside the
 middle of the line; `wire.label` is that text element. Connectors take every `Path` attribute (`stroke`,
 `marker_end`, ...), and `source`, `target`, `start`, `end`, `kind` and `label` can be reassigned.
 
@@ -327,10 +328,13 @@ Following is lazy: moving an object changes nothing until the document is saved,
 measured, and then only connectors whose ends moved are drawn again. `wire.redraw()` does it at once, for
 reading `wire.d` straight after a move. Placements follow the same way with `keep=True`
 (`b.align(a, "center_left", to="center_right", keep=True)`), and a {class}`~svgwriter.Callout` with
-`target=` points its tail at an object wherever it goes.
+`target=` points its tail at an object's outline wherever it goes ([Callouts](layout.md#pointing-at-an-element)).
+A copy follows too: `wire.clone()` joins the same objects, and a clone of a group holding a connector and
+its ends joins the copies.
 
-SVG files keep the link, so Inkscape reroutes the line when either object moves there, and files read back
-with their connectors as `Connector` objects. PowerPoint files get a native connector glued to both shapes,
+SVG files keep the link and the named points, so Inkscape reroutes the line when either object moves there,
+and files read back with their connectors as `Connector` objects that follow their ends: the line stays as
+the file draws it until an end moves. PowerPoint files get a native connector glued to both shapes,
 in its place among them; its `arrow`, `open_arrow`, `dot` and `diamond` markers become PowerPoint's own line
 ends when they are the line's color, and other markers stay shapes of their own.
 `wire.detach()` returns a plain `Path` with the same outline.
