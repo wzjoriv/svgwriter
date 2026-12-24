@@ -21,8 +21,9 @@ from .commands import (
 from .parser import parse_path
 
 if TYPE_CHECKING:
-    from ...types import TransformLike
+    from ...types import PointLike, TransformLike
     from ..elements import PathOperand
+    from ..units.angles import Angle
 
 __all__ = ["BBox", "PathData", "point_name"]
 
@@ -240,6 +241,55 @@ class PathData(PathGeometry, Pictured, Sequence[PathCommand]):
         """
         points = list(self.extremes())
         return BBox.from_points(points) if points else None
+
+    def at_angle(self, degrees: float | Angle | str, *, about: PointLike | None = None) -> Point:
+        """The point of the outline at an angle from its center: where a ray from there leaves it.
+
+        Parameters
+        ----------
+        degrees : float, Angle or str
+            The ray's direction (numbers are degrees): 0 points along +x, 90 along +y (down the page), as
+            :meth:`~svgwriter.model.elements.Transformable.rotate` turns.
+        about : (float, float), optional
+            Where the ray starts. Defaults to None, the center of :attr:`bbox`.
+
+        Returns
+        -------
+        Point
+            The farthest point of the outline along the ray, so a ray that crosses a wavy or hollow outline
+            several times gives the last crossing.
+
+        Raises
+        ------
+        ValueError
+            If the ray misses the outline (an open path, or `about` outside it facing away).
+
+        See Also
+        --------
+        svgwriter.model.elements.PathOperand.at_angle : The same on a drawn shape, exact for circles and
+            ellipses.
+
+        Examples
+        --------
+        >>> from svgwriter.model.pathdata import PathData
+        >>> square = PathData("M0 0 H10 V10 H0 Z")
+        >>> square.at_angle(0), square.at_angle(45), square.at_angle(-90)
+        (Point(x=10.0, y=5.0), Point(x=10.0, y=10.0), Point(x=5.0, y=0.0))
+        >>> square.at_angle(180, about=(2, 2))
+        Point(x=0.0, y=2.0)
+        """
+        from ..units.angles import Angle
+        from ._rays import farthest_hit, ray_direction
+
+        box = self.bbox
+        if box is None:
+            raise ValueError("empty path data has no outline to reach")
+        origin = box.center if about is None else Point(float(about[0]), float(about[1]))
+        turn = Angle.from_string(degrees).degrees
+        hit = farthest_hit(self, origin, ray_direction(turn))
+        if hit is None:
+            raise ValueError(f"a ray at {turn:g} degrees from ({origin.x:g}, {origin.y:g}) misses the outline")
+        return hit
 
     def __svgwriter__(self) -> Any:
         """The outline as a thin unfilled ``<path>`` (``doc.add(data)``, notebook display)."""
