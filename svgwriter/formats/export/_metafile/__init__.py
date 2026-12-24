@@ -52,7 +52,7 @@ def emf(document: Document, *, fallback: Fallback = "image", dpi: float = FALLBA
     return to_emf(document, effect_scale=effect_scale(fallback, dpi))
 
 
-class EmfFormat(Format, name="emf", extensions=(".emf",)):
+class EmfFormat(Format, name="emf", mime="image/emf", mimes=("image/x-emf",), extensions=(".emf",)):
     def write(self, document: Document, *, fallback: Fallback = "image", dpi: float = FALLBACK_DPI) -> bytes:
         """Windows enhanced metafile: vector outlines, text as text and pictures, no transparency."""
         return emf(document, fallback=fallback, dpi=dpi)

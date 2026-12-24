@@ -469,7 +469,7 @@ def read_eps(data: bytes) -> Document:
     return read(data)
 
 
-class PdfFormat(Format, name="pdf", extensions=(".pdf",), multipage=True, links=True, priority=PRIORITY_BINARY):
+class PdfFormat(Format, name="pdf", mime="application/pdf", extensions=(".pdf",), multipage=True, links=True, priority=PRIORITY_BINARY):
     def write(self, document: Document | Sequence[Document], *, title: str | None = None, author: str | None = None,
               text: bool = True, units_per_inch: float = PX_PER_INCH, icc: IccLike | None = None,
               intent: RenderingIntent | None = None, standard: PdfStandard | None = None) -> bytes:
@@ -486,7 +486,7 @@ class PdfFormat(Format, name="pdf", extensions=(".pdf",), multipage=True, links=
         return PDF_MAGIC in data[:PDF_WINDOW]
 
 
-class TikzFormat(Format, name="tikz", extensions=(".tikz", ".tex"), binary=False,
+class TikzFormat(Format, name="tikz", mime="text/x-tex", mimes=("application/x-tex",), extensions=(".tikz", ".tex"), binary=False,
                  extension_options={".tex": {"standalone": True}}, priority=PRIORITY_TEX):
     def write(self, document: Document, *, standalone: bool = False, text: bool = True,
               units_per_inch: float = PX_PER_INCH) -> str:
@@ -503,7 +503,7 @@ class TikzFormat(Format, name="tikz", extensions=(".tikz", ".tex"), binary=False
         return text is not None and TIKZ_RE.search(text) is not None
 
 
-class EpsFormat(Format, name="eps", extensions=(".eps", ".ps"), priority=PRIORITY_BINARY):
+class EpsFormat(Format, name="eps", mime="application/postscript", mimes=("image/x-eps", "application/eps"), extensions=(".eps", ".ps"), priority=PRIORITY_BINARY):
     def write(self, document: Document, *, text: bool = True, units_per_inch: float = PX_PER_INCH,
               fallback: Fallback = "image", dpi: float = FALLBACK_DPI) -> bytes:
         """Encapsulated PostScript of the flattened vector content (solid paints, embedded images)."""

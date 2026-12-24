@@ -13,7 +13,7 @@
     <option value="gif">GIF, animated (.gif)</option>
     <option value="tiff">TIFF (.tif, CMYK with a profile)</option>
     <option value="bmp">BMP (.bmp)</option>
-    <option value="ppm">PPM (.ppm)</option>
+    <option value="pnm">PNM (.ppm)</option>
     <option value="video">Video (.mp4, .webm, .mov; needs ffmpeg)</option>
     <option value="html">HTML page (.html)</option>
     <option value="pptx">PowerPoint (.pptx, with animations)</option>

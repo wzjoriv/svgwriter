@@ -41,6 +41,8 @@ INKSCAPE_MIME: Final = "image/x-inkscape-svg"
 INKSCAPE_MACOS: Final = "org.inkscape.svg"
 EXCALIDRAW_MIME: Final = "application/vnd.excalidraw.clipboard+json"
 """Excalidraw's name for its clipboard data; on the system clipboard it travels as plain text."""
+EXCALIDRAW_FILE_MIME: Final = "application/vnd.excalidraw+json"
+"""The MIME type of the ``.excalidraw`` scene file, whose export the clipboard JSON wraps."""
 EXCALIDRAW_CLIPBOARD: Final = "excalidraw/clipboard"
 """The ``type`` of the JSON Excalidraw copies and pastes."""
 EMF_MIME: Final = "image/emf"
@@ -74,9 +76,21 @@ RANK_OFFICE: Final = 90
 RANK_PDF: Final = 80
 RANK_PNG: Final = 70
 RANK_PICTURE: Final = 60
-RANK_SCENE: Final = 50
 RANK_HTML: Final = 30
 RANK_TEXT: Final = 10
+RANK_SCENE: Final = 5
+"""Below text: the plain-text slot the scene data shares is listed as ``text/plain``, and pasting finds the
+format in it."""
+
+TEXT_SUFFIXES: Final = ("+xml", "+json")
+"""MIME type endings of text: their bytes also become a ``str``."""
+MOVED_KEYWORDS: Final = {
+    "converts": "pasting reads an entry through the Format with its MIME type (a Format with mime= and read), "
+                "or through read= for content with no file format",
+    "opt_in": "platforms=() writes an entry only when copy names it in formats=, and a system name entries share "
+              "is read by the format its content shows",
+}
+"""Keywords ClipboardFormat no longer takes, with where their job went."""
 
 THUMBNAIL: Final = 96
 """Largest side of the picture a pasted clip shows beside its format table."""

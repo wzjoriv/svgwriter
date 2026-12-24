@@ -292,7 +292,7 @@ def read_fcm(data: bytes, **options: Any) -> Document:
     return read(data, **options)
 
 
-class DxfFormat(Format, name="dxf", extensions=(".dxf",), binary=False, priority=PRIORITY_MARKUP,
+class DxfFormat(Format, name="dxf", mime="image/vnd.dxf", mimes=("application/dxf",), extensions=(".dxf",), binary=False, priority=PRIORITY_MARKUP,
                 write_options=(f"{DXF_WRITE_MODULE}:to_dxf",), read_options=(f"{DXF_READ_MODULE}:read_dxf",)):
     def write(self, document: Document, **options: Any) -> str:
         """AutoCAD DXF R12 polylines in mm (``tolerance``, ``unit_mm``)."""
@@ -313,7 +313,7 @@ class DxfFormat(Format, name="dxf", extensions=(".dxf",), binary=False, priority
         return lines[:2] == ["0", "SECTION"]
 
 
-class HpglFormat(Format, name="hpgl", extensions=(".hpgl", ".plt"), binary=False, priority=PRIORITY_DIAGRAM,
+class HpglFormat(Format, name="hpgl", mime="application/vnd.hp-hpgl", extensions=(".hpgl", ".plt"), binary=False, priority=PRIORITY_DIAGRAM,
                  write_options=(f"{CNC_MODULE}:to_hpgl",), read_options=(f"{CNC_READ_MODULE}:read_hpgl",)):
     def write(self, document: Document, **options: Any) -> str:
         """HPGL for pen plotters and vinyl cutters, one pen per color (``tolerance``, ``unit_mm``)."""
@@ -329,7 +329,7 @@ class HpglFormat(Format, name="hpgl", extensions=(".hpgl", ".plt"), binary=False
         return text is not None and HPGL_RE.match(text.lstrip()) is not None
 
 
-class GcodeFormat(Format, name="gcode", extensions=(".gcode", ".nc", ".ngc"), binary=False,
+class GcodeFormat(Format, name="gcode", mime="text/x-gcode", extensions=(".gcode", ".nc", ".ngc"), binary=False,
                   priority=PRIORITY_DIAGRAM, write_options=(f"{CNC_MODULE}:to_gcode",),
                   read_options=(f"{CNC_READ_MODULE}:read_gcode",), limits={"mode": GCODE_MODES}):
     def write(self, document: Document, **options: Any) -> str:
@@ -347,7 +347,7 @@ class GcodeFormat(Format, name="gcode", extensions=(".gcode", ".nc", ".ngc"), bi
         return bool(lines) and GCODE_RE.match(lines[0]) is not None
 
 
-class FcmFormat(Format, name="fcm", extensions=(".fcm",), priority=PRIORITY_BINARY,
+class FcmFormat(Format, name="fcm", mime="application/x-fcm", extensions=(".fcm",), priority=PRIORITY_BINARY,
                 write_options=(f"{FCM_MODULE}:to_fcm",), read_options=(f"{FCM_READ_MODULE}:read_fcm",),
                 limits={"mat": tuple(FCM_MATS)}):
     def write(self, document: Document, **options: Any) -> bytes:

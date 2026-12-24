@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import base64
 import hashlib
-import struct
 from typing import TYPE_CHECKING, cast
 
 from ...._internal._codecs._skia import skia_rgba
@@ -93,7 +92,9 @@ class PixelFiles:
         if is_tiff(data):
             pixels, space, embedded = decode_tiff(data)
             if space != "CMYK":
-                return cls.from_array(pixels)
+                rgba = pixels if pixels.shape[2] == 4 else np.concatenate(
+                    [pixels, np.full(pixels.shape[:2] + (1,), 255, np.uint8)], axis=2)
+                return cls.from_array(_in_srgb(rgba, embedded, profile, intent))
             chosen = profile if isinstance(profile, bytes) else embedded
             return cls.from_array(pixels, space="cmyk") if chosen is None else cls.from_array(pixels, profile=chosen)
         return cls.from_array(_profiled_rgba(data, profile, intent))
@@ -267,42 +268,44 @@ def _data_uri(mime: str, data: bytes) -> str:
 
 def _jpeg_orientation(data: bytes) -> int:
     """EXIF orientation of a JPEG (1 when absent or unreadable): viewers rotate other values, decoded pixels are not."""
-    position = 2
-    while position + 4 <= len(data) and data[position] == 0xFF:
-        marker = data[position + 1]
-        if marker == 0xDA:
-            break
-        length = struct.unpack(">H", data[position + 2:position + 4])[0]
-        segment = data[position + 4:position + 2 + length]
-        if marker == 0xE1 and segment[:6] == b"Exif\0\0":
-            tiff = segment[6:]
-            order = "<" if tiff[:2] == b"II" else ">"
-            try:
-                entries = struct.unpack(order + "I", tiff[4:8])[0]
-                count = struct.unpack(order + "H", tiff[entries:entries + 2])[0]
-                for index in range(count):
-                    start = entries + 2 + 12 * index
-                    tag, _, _, value = struct.unpack(order + "HHIH2x", tiff[start:start + 12])
-                    if tag == 0x0112:
-                        return value
-            except struct.error:
-                return 1
-        position += 2 + length
-    return 1
+    from ...._internal._codecs._codec_constants import EXIF_TAGS
+    from ...._internal._codecs._raster_info import exif_fields
+
+    return exif_fields(data).get(EXIF_TAGS["orientation"], (1,))[0]
+
+
+def _profile_choice(profile: bytes | str | None) -> bytes | str | None:
+    """*profile* as ICC bytes, ``"srgb"`` (the stored values as sRGB) or None (the file's own profile)."""
+    from ...._internal._color._icc_constants import AUTO_PROFILE, SRGB_PROFILE
+
+    if isinstance(profile, str):
+        if profile.strip().lower() == SRGB_PROFILE:
+            return SRGB_PROFILE
+        if profile.strip().lower() != AUTO_PROFILE:
+            raise ValueError(f"profile must be ICC bytes, 'sRGB' or 'auto', got {profile!r}")
+        return None
+    return profile
+
+
+def _in_srgb(rgba: np.ndarray, embedded: bytes | None, profile: bytes | str | None, intent: str | None) -> np.ndarray:
+    """Decoded ``uint8`` RGBA in the chosen profile (*profile*, else *embedded*) converted to sRGB."""
+    from ...._internal._color._icc import load_profile, pixels_to_srgb
+
+    choice = _profile_choice(profile)
+    source = embedded if choice is None else choice
+    parsed = load_profile(source) if isinstance(source, bytes) else None
+    converted = pixels_to_srgb(parsed, rgba, intent) if parsed is not None else None
+    return rgba if converted is None else converted
 
 
 def _profiled_rgba(data: bytes, profile: bytes | str | None, intent: str | None) -> np.ndarray:
     from ...._internal._color._icc import load_profile, pixels_to_srgb
-    from ...._internal._color._icc_constants import AUTO_PROFILE, SRGB_PROFILE
     from ...._internal._color._icc_embedded import embedded_profile
 
-    if isinstance(profile, str):
-        if profile.strip().lower() == SRGB_PROFILE:
-            return skia_rgba(data, managed=False)
-        if profile.strip().lower() != AUTO_PROFILE:
-            raise ValueError(f"profile must be ICC bytes, 'sRGB' or 'auto', got {profile!r}")
-        profile = None
-    source = profile if profile is not None else embedded_profile(data)
+    choice = _profile_choice(profile)
+    if isinstance(choice, str):
+        return skia_rgba(data, managed=False)
+    source = choice if choice is not None else embedded_profile(data)
     parsed = load_profile(source) if source is not None else None
     if parsed is None:
         return skia_rgba(data, managed=True)

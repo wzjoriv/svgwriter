@@ -14,6 +14,8 @@ __all__ = [
     "ASSET_FOLDER",
     "BACKGROUNDS",
     "BAKED_FORMATS",
+    "BROWSER_IMAGES",
+    "BROWSER_VIDEOS",
     "BUILD_IDLE_SECONDS",
     "BUILTIN_PRESETS",
     "CELL_MARKER",
@@ -30,7 +32,6 @@ __all__ = [
     "FONT_FOLDER",
     "FONT_SUFFIXES",
     "HEADLESS_ENV",
-    "IMAGE_TYPES",
     "KEEPS_ANIMATION",
     "KERNEL",
     "KILOBYTE",
@@ -59,7 +60,6 @@ __all__ = [
     "THEME_FILE",
     "TOP_KEYS",
     "VIDEO_FORMATS",
-    "VIDEO_TYPES",
     "WEB_MANIFEST",
     "WATCH_IGNORED",
 ]
@@ -112,9 +112,11 @@ cheatsheet."""
 RASTER_SIZES_FORMATS: Final = frozenset({"png", "jpeg", "webp"})
 WEB_MANIFEST: Final = {"display": "standalone", "start_url": "/"}
 
-IMAGE_TYPES: Final = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif",
-                      ".webp": "image/webp", ".bmp": "image/bmp", ".svg": "image/svg+xml"}
-VIDEO_TYPES: Final = {".mp4": "video/mp4", ".webm": "video/webm", ".mov": "video/quicktime"}
+BROWSER_IMAGES: Final = frozenset({"image/png", "image/jpeg", "image/gif", "image/webp", "image/bmp", "image/svg+xml",
+                                   "image/vnd.microsoft.icon"})
+"""MIME types of the files a preview shows as themselves in an ``<img>``; the formats' own types name them."""
+BROWSER_VIDEOS: Final = frozenset({"video/mp4", "video/webm", "video/quicktime"})
+"""MIME types of the files a preview plays in a ``<video>``."""
 
 TEMPLATES: Final = Path(__file__).resolve().parent / "templates"
 BUILTIN_PRESETS: Final = {

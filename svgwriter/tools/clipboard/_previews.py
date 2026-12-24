@@ -56,7 +56,7 @@ def format_picture(entry: ClipboardFormat) -> Any:
     group = _group()
     _label(group, entry.mime, 0, HEADING_SIZE, size=HEADING_SIZE)
     becomes = ", ".join(entry.becomes()) or "raw bytes only"
-    writes = "copy writes it" if entry.write is not None else "read only"
+    writes = "copy writes it" if any(entry.writable(system) for system in PLATFORMS) else "read only"
     _label(group, f"rank {entry.rank} · becomes {becomes} · {writes}", 0, HEADING_SIZE + ROW, fill=GHOST)
     rows = [(system, ", ".join(entry.names(system)) or "-", "yes" if entry.offered_on(system) else "")
             for system in PLATFORMS]
@@ -69,7 +69,8 @@ def formats_picture(entries: Sequence[ClipboardFormat]) -> Any:
     group = _group()
     _label(group, f"clipboard formats ({len(entries)})", 0, HEADING_SIZE, size=HEADING_SIZE)
     rows = [(entry.mime, str(entry.rank), ", ".join(entry.becomes()) or "-",
-             ", ".join(system for system in PLATFORMS if entry.offered_on(system)) or "read only")
+             ", ".join(system for system in PLATFORMS if entry.offered_on(system))
+             or ("when named" if any(entry.writable(system) for system in PLATFORMS) else "read only"))
             for entry in entries]
     group.add(_table(rows, ("format", "rank", "becomes", "copied on"), y=HEADING_SIZE + LABEL_SIZE * 0.5))
     return group

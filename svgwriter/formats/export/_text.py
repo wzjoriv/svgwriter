@@ -241,13 +241,13 @@ def read_markdown(data: bytes) -> Document:
     return _document(stack(lines))
 
 
-class TextFormat(Format, name="text", extensions=(".txt", ".text")):
+class TextFormat(Format, name="text", mime="text/plain", extensions=(".txt", ".text")):
     def read(self, data: bytes) -> Document:
         """A plain-text file as one ``<text>`` per line (spaces kept), stacked in a group."""
         return read_text(data)
 
 
-class MarkdownFormat(Format, name="markdown", extensions=(".md", ".markdown"), priority=PRIORITY_FALLBACK):
+class MarkdownFormat(Format, name="markdown", mime="text/markdown", extensions=(".md", ".markdown"), priority=PRIORITY_FALLBACK):
     def read(self, data: bytes) -> Document:
         """A Markdown file as themed text: headings, paragraphs, quotes, lists, links and code blocks."""
         return read_markdown(data)
