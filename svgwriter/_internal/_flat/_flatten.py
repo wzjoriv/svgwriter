@@ -409,7 +409,8 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         Leave ``<text>`` out of the outlines and return it as :attr:`Scene.texts`
         runs, for formats that write real text. With ``keep_text``, it keeps text editable: text under a
         filter or mask stays text without the effect (reported) instead of going into the effect's
-        picture. Defaults to False.
+        picture, and runs are not split where the renderer's font changes (the format picks its own
+        fallback fonts). Defaults to False.
     handled : frozenset of str, optional
         Tags the caller draws itself (``{"image"}`` for formats that embed
         pictures), left out of the warning. Defaults to an empty set.
@@ -551,7 +552,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
 
         with document._prepared():
             for at, leaf, placement, opacity in kept:
-                runs = runs_of(leaf, placement, opacity, rules, color_glyphs=color_glyphs, fonts=True)
+                runs = runs_of(leaf, placement, opacity, rules, color_glyphs=color_glyphs, fonts=not text)
                 texts += runs
                 text_at += [at] * len(runs)
     if layers:
