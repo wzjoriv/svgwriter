@@ -451,7 +451,7 @@ class Batch(ItemTransforms, ItemMeasures, Group):
             return np.full(self._count, None, dtype=object)
         return self._columns[key]
 
-    def set(self, name: str | None = None, value: Any = None, **attributes: Any) -> Self:  # type: ignore[override]
+    def set(self, name: str | None = None, value: Any = None, /, **attributes: Any) -> Self:  # type: ignore[override]
         """Set attributes on every item; arrays give each item its own value. Returns the batch.
 
         Parameters

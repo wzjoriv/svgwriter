@@ -42,6 +42,21 @@ class TestAttributeAccess:
         del r.stroke_dashoffset
         assert not r.has("stroke-dashoffset")
 
+    def test_set_takes_keywords_and_none_removes(self) -> None:
+        r = svg.Rect(0, 0, 1, 1, stroke="red", opacity=0.5)
+        assert r.set(fill="blue", stroke=None) is r
+        assert r.get("fill") == "blue" and not r.has("stroke") and r.get("opacity") == 0.5
+        r.set("stroke-width", 2, fill_opacity=0.25, opacity=None)
+        assert r.get("stroke-width") == 2 and r.get("fill-opacity") == 0.25 and not r.has("opacity")
+        r.update(fill=None, stroke="green")
+        assert r.get("fill") == "blue" and r.get("stroke") == "green"
+        r.set(name="swatch")
+        assert r.get("name") == "swatch"
+
+    def test_set_without_a_value_says_how(self) -> None:
+        with pytest.raises(TypeError, match=r"set\(fill=value\)"):
+            svg.Rect(0, 0, 1, 1).set("fill")
+
     def test_typo_suggests(self) -> None:
         with pytest.raises(AttributeError, match="did you mean 'stroke_width'"):
             svg.Rect(0, 0, 1, 1).strok_width = 2
@@ -82,7 +97,7 @@ class TestReferences:
 
     def test_href_reads_an_xlink_elements_own_link(self) -> None:
         track = svg.Path("M0 0 L1 1", id="track")
-        mpath = svg.elements.MPath(track)
+        mpath = svg.MPath(track)
         assert str(mpath.href) == "#track" and mpath.id is None
         use = svg.Use()
         use.href = track
