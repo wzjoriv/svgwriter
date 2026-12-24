@@ -8,6 +8,7 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._component import CHILD_STATES
+from ..._internal._messages import suggest
 from .._box_points import BOX_POINTS
 from .._box_points import point_name as box_point_name
 from ..elements.core import Element
@@ -28,7 +29,7 @@ PIN = "_layout_pin"
 
 
 def point_name(value: str) -> str:
-    """*value* as a point name (``"top-right"`` and ``"top_right"`` alike), else a ValueError naming them.
+    """*value* as a point name (``"top_right"``, or ``"top-right"`` alike), else a ValueError naming them.
 
     Every name :meth:`BBox.point <svgwriter.BBox.point>` reads works: ``"top_center"`` is ``"top"`` and
     ``"centre"`` is ``"center"``.
@@ -57,8 +58,8 @@ def point_name(value: str) -> str:
     spelled = box_point_name(value.replace("-", "_")) if isinstance(value, str) else value
     spelled = _SAME_POINT.get(spelled, spelled)
     if spelled not in POINTS:
-        choices = ", ".join(repr(name.replace("_", "-")) for name in POINTS)
-        raise ValueError(f"unknown point {value!r}; choose one of {choices}")
+        hint = suggest(spelled, POINTS, n=1) if isinstance(spelled, str) else ""
+        raise ValueError(f"unknown point {value!r}{hint or '; choose one of ' + ', '.join(map(repr, POINTS))}")
     return spelled
 
 
@@ -84,7 +85,7 @@ def set_pin(child: Element, point: str | Sequence[str] | None, offset: Sequence[
     >>> import svgwriter as svg
     >>> from svgwriter.model.layout._pins import pin_of, set_pin
     >>> dot = svg.circle(0, 0, 2)
-    >>> set_pin(dot, ("center", "top-right"), (2, 0))
+    >>> set_pin(dot, ("center", "top_right"), (2, 0))
     >>> pin_of(dot)
     ('center', 'top_right', (2, 0))
     """

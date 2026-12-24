@@ -47,6 +47,18 @@ def test_warns_once_per_layout() -> None:
     assert len(_caught(build)) == 1
 
 
+@pytest.mark.parametrize("write", [lambda doc: doc.to_string(), lambda doc: (doc.to_string(), doc.to_string())],
+                         ids=["once", "twice"])
+def test_writing_a_document_warns_once_per_overflow(write) -> None:
+    doc = svg.Document(200, 50)
+    doc.add(svg.HStack(svg.rect(0, 0, 100, 10), svg.rect(0, 0, 100, 10), width=50))
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        write(doc)
+    assert [str(w.message) for w in caught if w.category is svg.errors.LayoutOverflowWarning] == [
+        "HStack overflows its width: the children need 200 but it is 50"]
+
+
 def test_a_layout_in_no_document_waits() -> None:
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")

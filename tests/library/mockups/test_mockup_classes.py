@@ -96,8 +96,10 @@ def test_a_value_that_cannot_be_drawn_is_refused_and_the_old_one_kept() -> None:
     assert phone.corner_radius == 20 and phone.screen.rx == 20
     with pytest.raises(ValueError, match="shadow"):
         phone.shadow = -1
-    with pytest.raises(ValueError, match='"none"'):
+    with pytest.raises(ValueError, match=r"^fit is 'contain', 'cover', 'fill' or 'none', got None$"):
         phone.content_fit = None  # type: ignore[assignment]
+    with pytest.raises(ValueError, match=r"got 'containn'; did you mean 'contain'\?$"):
+        phone.content_fit = "containn"  # type: ignore[assignment]
 
 
 def test_part_edits_survive_a_redraw_and_reset() -> None:

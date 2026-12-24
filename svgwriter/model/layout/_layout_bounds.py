@@ -41,7 +41,7 @@ class LayoutBounds(LayoutArranging):
         >>> import svgwriter as svg
         >>> badge = svg.circle(0, 0, 5)
         >>> card = svg.VStack(svg.rect(0, 0, 40, 20), badge)
-        >>> _ = card.pin(badge, ("center", "top-right"))
+        >>> _ = card.pin(badge, ("center", "top_right"))
         >>> card.visual_bbox
         BBox(x=0.0, y=0.0, width=40.0, height=20.0)
         """

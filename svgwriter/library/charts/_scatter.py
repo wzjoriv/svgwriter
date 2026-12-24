@@ -9,6 +9,7 @@ from typing import Any, ClassVar, Literal
 import numpy as np
 
 from ..._internal._component import component
+from ..._internal._messages import count
 from ..._internal._roles import themed_role
 from ...model import batch
 from ...model.elements.core import Element
@@ -24,7 +25,7 @@ from ._constants import (
 )
 from ._data import plain, times_of, values_of
 from ._parts import ColorBar, label_step
-from ._plot import Chart, nan_range, value_text
+from ._plot import Chart, check_log, nan_range, value_text
 from ._plot_area import Axes, PlotArea, locate
 from ._scale import seconds
 from ._style import dimension, font_size, series_role, text
@@ -150,7 +151,7 @@ class Scatter(Chart):
             xs = seconds(times) if times is not None else values_of(self.x, "Scatter", "x")
             shown = np.isfinite(xs) & np.isfinite(ys)
         if len(xs) != len(ys):
-            raise ValueError(f"Scatter has {len(xs)} x values but {len(ys)} y values")
+            raise ValueError(f"Scatter has {count(len(xs), 'x value')} but {count(len(ys), 'y value')}")
         return xs, ys, shown
 
     def _axes(self) -> tuple[Axes | None, Axes | None]:
@@ -160,7 +161,11 @@ class Scatter(Chart):
         elif times_of(self.x) is not None:
             x = Axes("time", nan_range(xs[shown]), self.x_label, nice=False, format=self.x_format, grid=True)
         else:
+            if self.x_scale == "log":
+                check_log(xs[shown], "Scatter", "x_scale")
             x = value_axes(self.x_scale == "log", *nan_range(xs[shown]), self.x_label, self.x_format, self.ticks, grid=True)
+        if self.y_scale == "log":
+            check_log(ys[shown], "Scatter", "y_scale")
         return x, value_axes(self.y_scale == "log", *nan_range(ys[shown]), self.y_label, self.y_format, self.ticks)
 
     def _marks(self, area: PlotArea, start: int) -> list[Element]:
@@ -173,7 +178,7 @@ class Scatter(Chart):
         if not np.isscalar(diameters):
             amounts = values_of(diameters, "Scatter", "size")
             if len(amounts) != len(xs):
-                raise ValueError(f"Scatter has {len(xs)} points but {len(amounts)} sizes")
+                raise ValueError(f"Scatter has {count(len(xs), 'point')} but {count(len(amounts), 'size')}")
             sizes = np.sqrt(np.clip(amounts[shown], 0, None))
             spread = float(sizes.max() - sizes.min()) or 1.0
             low, high = SCATTER_SIZES
@@ -182,7 +187,7 @@ class Scatter(Chart):
         if self.color is not None and not isinstance(self.color, str) and not np.isscalar(self.color):
             amounts = values_of(self.color, "Scatter", "color")
             if len(amounts) != len(xs):
-                raise ValueError(f"Scatter has {len(xs)} points but {len(amounts)} color values")
+                raise ValueError(f"Scatter has {count(len(xs), 'point')} but {count(len(amounts), 'color value')}")
             fill = batch.colormap(self.colormap, amounts[shown])
         elif self.color is not None:
             fill = self.color

@@ -120,3 +120,36 @@ class TestFormats:
         (item,) = flatten(doc).items
         assert item.data.bbox == (10, 0, 20, 20) and item.fill.hex == "#808000"
         assert item.fill_opacity == 0.5 and item.stroke_width == pytest.approx(4)
+
+
+def _losses(doc: svg.Document, *expected: str) -> list[str]:
+    import warnings
+
+    with warnings.catch_warnings(record=True) as caught, svg.formats.expect_losses(*expected):
+        warnings.simplefilter("always")
+        doc.export("png")
+    return [str(w.message) for w in caught if w.category is svg.errors.ExportLossWarning]
+
+
+def _card() -> svg.Document:
+    doc = drawing()
+    doc.rect(0, 0, 5, 5).interact.hover(fill="gold")
+    return doc
+
+
+class TestExpectLosses:
+    def test_named_losses_leave_the_warning_and_others_stay(self) -> None:
+        assert _losses(_card()) == ["png: 1 hover interaction dropped (resting state); 1 link dropped"]
+        assert _losses(_card(), "hover") == ["png: 1 link dropped"]
+        assert _losses(_card(), "HOVER", "links") == []
+
+    def test_blocks_nest_and_end(self) -> None:
+        with svg.formats.expect_losses("hover"):
+            assert _losses(_card(), "links") == []
+            assert _losses(_card()) == ["png: 1 link dropped"]
+        assert len(_losses(_card())) == 1 and "hover" in _losses(_card())[0]
+
+    def test_names_are_strings(self) -> None:
+        with pytest.raises(TypeError, match=r"expect_losses\('hover', 'links'\); got list"):
+            with svg.formats.expect_losses(["hover"]):  # type: ignore[arg-type]
+                pass

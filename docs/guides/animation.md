@@ -63,7 +63,8 @@ and `levitate` repeat forever by default. Entrances and exits (`create`, `write`
 browsers and in `doc.snapshot(t)`, video, animated GIF, APNG and WebP.
 
 `follow(path)` turns the element along the path as it goes (`rotate=False` keeps it upright). A
-misspelled preset raises `svg.errors.UnknownNameError` (also an `AttributeError`) with the closest names.
+misspelled preset raises `svg.errors.UnknownNameError` with the closest names (`el.animate.fade_inn`, read
+as an attribute, raises its `UnknownMemberError` subclass, also an `AttributeError`).
 
 The transform presets are relative and add up: each starts from wherever the element is, after its
 own transform and any earlier preset, so `el.animate.rotate(30).rotate(30, begin=1)` ends at 60

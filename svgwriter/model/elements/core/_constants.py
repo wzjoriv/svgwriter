@@ -19,6 +19,7 @@ __all__ = [
     "JOINING",
     "KEYWORD_KINDS",
     "LAZY_TAGS",
+    "NON_NEGATIVE_ATTRIBUTES",
     "OPEN_PREFIXES",
     "PREVIEW_MIN_PIXELS",
     "PREVIEW_PADDING",
@@ -27,6 +28,9 @@ __all__ = [
     "SWITCH_ATTRIBUTES",
     "XML_NAME_RE",
 ]
+
+NON_NEGATIVE_ATTRIBUTES: Final = frozenset({"width", "height", "r", "rx", "ry"})
+"""Sizes and radii, for which SVG makes a negative value an error on every element that has them."""
 
 CONTAINER_SHORTCUTS: Final = frozenset({"group", "link", "switch"})
 """The shortcuts that make containers, which ``doc.defaults()`` leaves alone so a style is not applied twice."""

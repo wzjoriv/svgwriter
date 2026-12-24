@@ -8,11 +8,11 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
+from ..._internal._messages import suggest
 from ...errors import ThemeError
 from ..color.color import Color
 from ._constants import FONT_TABLES, REFERENCE_RE
 from ._standard import standard
-from ._validate import suggest
 
 if TYPE_CHECKING:
     from ...types import PathLike

@@ -14,6 +14,7 @@ from typing import TYPE_CHECKING, Any, overload
 import numpy as np
 
 from ..._internal._keywords import FFMPEG_DECODER, FFMPEG_ENCODER, renamed_keywords
+from ..._internal._messages import count
 from ._backends import VideoBackend
 from ._constants import FOOTAGE_EMBED_LIMIT, FOOTAGE_MEDIA_TYPES
 from ._frames import to_frame
@@ -172,7 +173,7 @@ class Footage:
     def _array(self, index: int) -> np.ndarray:
         frames = self._range
         if not -len(frames) <= index < len(frames):
-            raise IndexError(f"the footage has {len(frames)} frames, not frame {index}")
+            raise IndexError(f"the footage has {count(len(frames), 'frame')}, not frame {index}")
         return self._source.frame(frames[index])
 
     def _arrays(self) -> Iterator[np.ndarray]:

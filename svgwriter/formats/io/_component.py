@@ -294,6 +294,21 @@ def _written(element: Element, precision: int) -> ET.Element:
     return ET.fromstring(to_string(element, plain=True, xml_declaration=False, pretty=False, precision=precision))
 
 
+def _rebuilds(cls: Any, element: Element, params: Any, reopened: Callable[[Element], Element], written: ET.Element,
+              precision: int) -> bool:
+    """Whether *cls* built again from *params* draws *element* as *written*.
+
+    The copy is a check, so what it warns about (a layout overflowing) is not said again: the element itself
+    warned when it was drawn.
+    """
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        rebuilt, _ = build(cls, _Decoder(element, reopened).decode(params))
+        _adopt(rebuilt, element)
+        reshaped = element.root.__dict__.get(RESHAPED_KEY) or frozenset()
+        return _matches(_drawn(rebuilt, precision, element.parent), written, reshaped)
+
+
 def _drawn(element: Element, precision: int, context: Element | None) -> ET.Element:
     """A rebuilt *element* as written, arranged and styled as if it sat under *context*."""
     if context is not None:
@@ -648,10 +663,7 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
             if cached is not None and cached[0] == key:
                 verified = cached[1]
             else:
-                rebuilt, _ = build(cls, _Decoder(element, reopened).decode(params))
-                _adopt(rebuilt, element)
-                reshaped = element.root.__dict__.get(RESHAPED_KEY) or frozenset()
-                verified = _matches(_drawn(rebuilt, precision, element.parent), written, reshaped)
+                verified = _rebuilds(cls, element, params, reopened, written, precision)
                 element.__dict__[COMPONENT_SAVED] = (key, verified)
         except Exception as error:  # noqa: BLE001 - a class that cannot rebuild itself is saved plain
             notes.add(f"{_label(cls)} couldn't be rebuilt from its arguments ({type(error).__name__}: {error}); "

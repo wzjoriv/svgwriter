@@ -189,3 +189,16 @@ def test_a_color_array_previews_as_text_not_an_error() -> None:
     assert colormap[0]._repr_svg_().startswith("<svg")
     with pytest.raises(TypeError, match="index one color first"):
         svg.Document(10, 10).add(colormap)
+
+
+@pytest.mark.parametrize("make", [svg.Color, svg.Color.from_string, parse_color, lambda text: svg.colors.get(text),
+                                  lambda text: svg.rect(0, 0, 1, 1, fill=text)],
+                         ids=["Color", "from_string", "parse_color", "colors.get", "fill"])
+def test_a_misspelled_color_name_suggests_the_close_one(make) -> None:
+    with pytest.raises(ValueError, match=r"did you mean 'tomato'\?"):
+        make("tomatoe")
+
+
+def test_an_unknown_color_far_from_any_name_says_what_a_color_is() -> None:
+    with pytest.raises(ValueError, match=r"unknown color 'xyzzy'; use a name, #rrggbb, rgb\(\.\.\.\)"):
+        svg.Color("xyzzy")

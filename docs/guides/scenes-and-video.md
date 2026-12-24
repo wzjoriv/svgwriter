@@ -356,8 +356,8 @@ doc
 `start + t` shows, holding the last frame at the end unless `loop=True`. `time` picks the still frame (the
 poster, `start` by default). `controls`, `autoplay` (on by default), `loop` and `muted` (on by default;
 browsers only autoplay muted video) are the playback switches, and stay settable on the element
-(`clip.loop = False`). `video.src = url` sets the address browsers play, such as a URL for a published
-page (a `src=` keyword raises a `TypeError` saying so). The poster is embedded as PNG, or as JPEG with
+(`clip.loop = False`). `src=url` (or `video.src = url` later) sets the address browsers play, such as a URL for a
+published page, while the frames still come from the footage. The poster is embedded as PNG, or as JPEG with
 `format="jpeg"` and `quality=` (1 to 100, 90 by default) for a smaller file, and `video.footage` is the
 footage it shows.
 

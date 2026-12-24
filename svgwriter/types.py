@@ -222,7 +222,7 @@ Cutter: TypeAlias = Literal["print-then-cut", "cut-only"]
 """The cutting-machine file an SVG is written as (``doc.save("x.svg", cutter=)``): printed art with its cut
 lines, or the cut lines alone."""
 Pivot: TypeAlias = PointLike | str
-"""A point or an anchor name (``"center"``, ``"top-left"``)."""
+"""A point or an anchor name (``"center"``, ``"top_left"``)."""
 PathDataLike: TypeAlias = "_PathData | str | Iterable[_PathCommand] | PathOperand"
 """A :class:`~svgwriter.PathData`, a ``d`` string, path commands, or a shape (its outline)."""
 TransformLike: TypeAlias = _Transform | _TransformOp | _Matrix | str

@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from ..._internal._constants import PAGE_LENGTH_DIGITS
+from ..._internal._messages import count
 from ..._internal._page import page_unit
 from ..elements.core import Element
 from ..units.lengths import Length, Unit
@@ -167,7 +168,7 @@ def pair(value: LayoutLength | Sequence[LayoutLength], scale: float = 1.0) -> tu
         single = resolve(value, scale)
         return single, single
     if len(value) != 2:
-        raise ValueError(f"a gap is one length or an (x, y) pair, not {len(value)} values")
+        raise ValueError(f"a gap is one length or an (x, y) pair, not {count(len(value), 'value')}")
     return resolve(value[0], scale), resolve(value[1], scale)
 
 
@@ -242,4 +243,4 @@ def edges(value: PaddingLike, scale: float = 1.0) -> Edges:
     if len(sides) == 4:
         return Edges(*sides)
     raise ValueError(f"padding is one length, (vertical, horizontal) or (top, right, bottom, left), "
-                     f"not {len(sides)} values")
+                     f"not {count(len(sides), 'value')}")

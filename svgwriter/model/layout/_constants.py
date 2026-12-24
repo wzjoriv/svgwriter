@@ -109,7 +109,7 @@ POINTS: Final[dict[str, tuple[float, float]]] = {
 BOX_ALIGN: Final = "center"
 """Default alignment of the children of a box."""
 
-CALLOUT_TAIL: Final = "bottom-left"
+CALLOUT_TAIL: Final = "bottom_left"
 """Default point of a callout's box its tail starts from."""
 CALLOUT_TAIL_OFFSET: Final = (16, 14)
 """Default place of a callout's tail tip from that point, right and down."""

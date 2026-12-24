@@ -28,7 +28,7 @@ def catalog(registry: Registry[Any], module: str) -> tuple[Callable[[str], Any],
         if found is None:
             if name.startswith("__"):
                 raise AttributeError(f"module {module!r} has no attribute {name!r}")
-            raise registry._missing(name)
+            raise registry._missing(name, attribute=True)
         return found
 
     def names() -> list[str]:

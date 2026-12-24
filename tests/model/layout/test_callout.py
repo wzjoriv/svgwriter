@@ -133,6 +133,18 @@ def test_bad_shapes_raise() -> None:
         svg.Callout("x", shape=3)  # type: ignore[arg-type]
 
 
+@pytest.mark.parametrize("display", ["_repr_svg_", "_repr_html_"])
+def test_a_shape_unregistered_before_drawing_raises_on_display(display: str) -> None:
+    def boxy(box, tail):
+        return svg.rect(box.x, box.y, box.width, box.height)
+
+    svg.registry.callout.register(boxy, name="test_gone")
+    say = svg.Callout("Mine", shape="test_gone")
+    svg.registry.callout.unregister("test_gone")
+    with pytest.raises(svg.errors.UnknownNameError, match="unknown callout 'test_gone'"):
+        getattr(say, display)()
+
+
 @pytest.mark.parametrize("shape", SHAPES)
 def test_bubble_is_the_paths_callout(shape: str) -> None:
     say = svg.Callout("Same shape", shape=shape, tail="right", tail_offset=(20, 6), corner_radius=5)

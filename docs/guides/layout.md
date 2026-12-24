@@ -284,9 +284,9 @@ within the box by a point name: `"top_left"`, `"top"`, `"top_right"`, `"left"`, 
 `"right"`, `"bottom_left"`, `"bottom"`, `"bottom_right"`. The box is as large as its largest child.
 
 `layout.pin(child, point)` floats a child over its layout instead of laying it out, so it does not change
-the layout's size or take room from neighbors. `layout.pin(badge, "top-right")` puts the child's top-right
-corner on the layout's (`"top_right"` works too); a pair names the child's point and the layout's point, so
-`layout.pin(badge, ("center", "top-right"))` centers a badge on the corner. `offset=(dx, dy)` shifts it and
+the layout's size or take room from neighbors. `layout.pin(badge, "top_right")` puts the child's top-right
+corner on the layout's (`"top-right"` works too); a pair names the child's point and the layout's point, so
+`layout.pin(badge, ("center", "top_right"))` centers a badge on the corner. `offset=(dx, dy)` shifts it and
 `layout.unpin(child)` puts it back in the flow. An element not yet in the layout is added first, and one
 that belongs to another element raises a `ValueError` (remove it there, or pin a `clone()`). Pins work in
 every layout, and they are saved with it.
@@ -327,7 +327,7 @@ def tag(name, dollars, cents, unit, ribbon, paper, color, seed):
                         padding=(3, 8), fill=color, corner_radius=3)
     card = svg.Overlay(body, label, padding=(12, 18, 14, 18), width=176, fill=paper, stroke=INK, stroke_width=2,
                        corner_radius=8, shadow="raised")
-    card.pin(label, "top-left", offset=(8, 8))
+    card.pin(label, "top_left", offset=(8, 8))
     return card
 
 
@@ -384,7 +384,7 @@ doc
 
 | Argument | Meaning |
 | --- | --- |
-| `tail` | the point of the box the tip starts from: `"bottom-left"` (the default; with a `target`, the side facing it), `"bottom"`, `"bottom-right"`, `"left"`, `"right"`, `"top-left"`, `"top"`, `"top-right"`; or the tip itself as an `(x, y)` point from the box's top-left corner |
+| `tail` | the point of the box the tip starts from: `"bottom_left"` (the default; with a `target`, the side facing it), `"bottom"`, `"bottom_right"`, `"left"`, `"right"`, `"top_left"`, `"top"`, `"top_right"`; or the tip itself as an `(x, y)` point from the box's top-left corner |
 | `tail_offset` | where the tip lies from that point, right and down (14 out from the box, 16 in from a corner by default) |
 | `target` | an element the tip points at, stopping just short of its outline, wherever either of them moves ([Pointing at an element](#pointing-at-an-element)) |
 | `shape` | the outline, below |
@@ -716,7 +716,7 @@ plain groups. PDF, PowerPoint, PNG and every other [format](export.md) draw the 
 | `TypeError: Grid.__init__() missing 1 required keyword-only argument: 'columns'` | a grid needs `columns=` |
 | `ValueError: <rect> is not a child of this grid` | add the child to the grid before `span()` |
 | `ValueError: <rect> belongs to another element; remove it there first, or pin a clone()` | `pin` takes a child of this layout or a free element |
-| `ValueError: unknown point 'topright'; choose one of ...` | point names are `"top-right"` or `"top_right"` |
+| `ValueError: unknown point 'topright'; did you mean 'top_right'?` | point names are `"top_right"` (or `"top-right"`); a name close to none lists them all |
 | `UnknownNameError: unknown callout 'blob'; it is one of ...` | a name from `svg.callouts.list()`, or register the outline |
 | `LayoutOverflowWarning: HStack overflows its width: ...` | see [Sizing children](#sizing-children) |
 | `TypeError: Staircase can't be made: it doesn't define arrange()` | define `arrange(self, children, width, height)` |

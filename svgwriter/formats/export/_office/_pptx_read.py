@@ -10,6 +10,7 @@ import weakref
 from typing import TYPE_CHECKING, Any
 
 from ...._internal._math._omml_read import omml_to_latex
+from ...._internal._messages import count
 from . import require
 from ._anim_apply import apply_effect
 from ._constants import (
@@ -52,7 +53,7 @@ def read_pptx(data: bytes, index: int | None) -> Document | list[Document]:
     deck = presentation_module.Presentation(io.BytesIO(data))
     slides = list(deck.slides)
     if index is not None and not -len(slides) <= index < len(slides):
-        raise IndexError(f"the deck has {len(slides)} slides, not slide {index}")
+        raise IndexError(f"the deck has {count(len(slides), 'slide')}, not slide {index}")
     docs = []
     page = _page_size(deck)
     inset = _page_inset(deck)

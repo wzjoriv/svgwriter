@@ -60,6 +60,9 @@ class Scene(SceneMotion, SceneOutput):
         Frames per second. Default 30.0.
     duration : float or None
         Seconds to render. Default None, the end of the SMIL animations.
+    loop : bool
+        Repeat forever once baked into SMIL (a saved ``.svg`` or ``.html``, :meth:`bake`, a notebook), for a
+        scene whose motion ends where it starts. Default False.
     renderer : callable or str
         ``renderer(document, seconds)``, a registered name or
         ``"module:function"``. Default ``"raster"``.
@@ -115,6 +118,7 @@ class Scene(SceneMotion, SceneOutput):
     size: ClassVar[str | PageSize | None] = None
     fps: ClassVar[float] = DEFAULT_FPS
     duration: ClassVar[float | None] = None
+    loop: ClassVar[bool] = False
     renderer: ClassVar[Renderer | str] = SCENE_RENDERER
     theme: ClassVar[Theme | str | None] = None
     _held: float | None = None

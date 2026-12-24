@@ -185,3 +185,15 @@ def test_a_users_own_subclass_may_still_override_its_methods() -> None:
     badge = Badge()
     badge.label = lambda: "patched"  # type: ignore[method-assign]
     assert badge.label() == "patched"
+
+
+@pytest.mark.parametrize(("make", "message"), [
+    (lambda: svg.circle(0, 0, -3), r"<circle> r must be >= 0, got -3"),
+    (lambda: svg.ellipse(0, 0, 2, -1), r"<ellipse> ry must be >= 0, got -1"),
+    (lambda: svg.Use(width=-3), r"<use> width must be >= 0, got -3"),
+    (lambda: svg.Image(href="a.png", width=10, height=svg.mm(-2)), r"<image> height must be >= 0, got -2mm"),
+    (lambda: svg.rect(0, 0, 1, 1).set("rx", -1), r"<rect> rx must be >= 0, got -1"),
+], ids=["circle", "ellipse", "use", "image", "rect-rx"])
+def test_a_negative_size_or_radius_is_refused(make, message: str) -> None:
+    with pytest.raises(ValueError, match=message):
+        make()

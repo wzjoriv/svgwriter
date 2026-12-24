@@ -221,7 +221,8 @@ class PresentationAttributes(PresentationMethods, StyleAttributes):
     color : str, optional
         The ``currentColor`` value. Defaults to None.
     clip_path, mask, filter : str or Element, optional
-        Reference to a clip path, mask or filter. Defaults to None.
+        Reference to a clip path, mask or filter; `filter` also takes a preset's name (``"glow"``). Defaults to
+        None.
     font_family : str, Typeface or list of them, optional
         CSS font-family list, a typeface whose family name is written, or a Python list of either (written as one
         list; text falls back through it). Defaults to None.

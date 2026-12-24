@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
 from ..._internal._constants import ROLE_CLASS_PREFIX, SCOPE_SCHEME_KEY, SCOPE_THEME_KEY
+from ..._internal._messages import suggest
 from ...errors import ThemeError
 from ._constants import (
     COLOR_SCHEMES,
@@ -28,7 +29,6 @@ from ._constants import (
     SCOPE_ROLE,
     SCOPE_SPECIFICITY,
 )
-from ._validate import suggest
 from .theme import Theme, role_state, themes
 
 if TYPE_CHECKING:
