@@ -7,9 +7,9 @@ To put a formula in a drawing, typeset it with `svg.math.latex` (also `svg.latex
 import svgwriter as svg
 
 doc = svg.Document(320, 120)
-basel = doc.add(svg.math.latex(r"\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}", display=True, size=20))
+basel = doc.add(svg.math.latex(r"\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}", display=True, font_size=20))
 basel.align(doc, "top", offset=(0, 10))                            # centered near the top of the page
-roots = doc.add(svg.math.asciimath("x = (-b +- sqrt(b^2 - 4ac))/(2a)", size=16).update(fill="#1d4ed8"))
+roots = doc.add(svg.math.asciimath("x = (-b +- sqrt(b^2 - 4ac))/(2a)", font_size=16).update(fill="#1d4ed8"))
 roots.align(basel, "top", to="bottom", offset=(0, 14))             # under the first one
 doc.save("formulas.svg")
 doc
@@ -36,7 +36,7 @@ full-size fractions, as in a paragraph of its own. MathML and AsciiMath are type
 
 ## Size, color and placement
 
-`size=` sets an equation at a text size: `svg.math.latex(..., size=20)` matches text of `font_size=20`
+`font_size=` sets an equation at a text size, as on text: `svg.math.latex(..., font_size=20)` matches text of `font_size=20`
 (without it the size is 10). The start of its baseline is at `y = 0` of its own coordinates, its origin.
 An equation has the theme role `text`, so unstyled formulas take the theme's text color, on a dark theme
 too; color one with `fill=` on the equation, as `update(fill=...)` does above.
@@ -47,7 +47,7 @@ Like text, an equation has a baseline: `baseline_left`, `baseline_center`, `base
 ```python
 line = svg.Document(320, 70)
 label = line.text("The area is", x=20, y=42, font_size=20)
-area = line.add(svg.math.latex(r"A = \pi r^2", size=20, engine="mathtext"))
+area = line.add(svg.math.latex(r"A = \pi r^2", font_size=20, engine="mathtext"))
 area.right_of(label, gap=8, align="baseline")      # same baseline, 8 units after the text
 line
 ```

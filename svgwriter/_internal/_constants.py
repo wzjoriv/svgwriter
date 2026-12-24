@@ -843,7 +843,7 @@ LATEX_TEMPLATE: Final = (r"\documentclass[preview,border=0pt]{{standalone}}" "\n
 ZIAMATH_SIZE: Final = 10.0
 TEX_SIZE: Final = 10.0
 EQUATION_SIZE: Final = 10.0
-"""The text size every engine sets an equation at before ``size=`` scales it."""
+"""The text size every engine sets an equation at before ``font_size=`` scales it."""
 EQUATION_ROLE: Final = "text"
 """Theme role of an equation, so unstyled formulas take the theme's text color like text does."""
 LATEX_SOURCE: Final = "data-latex"

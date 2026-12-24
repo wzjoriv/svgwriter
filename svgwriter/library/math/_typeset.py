@@ -51,7 +51,7 @@ if TYPE_CHECKING:
 __all__ = ["asciimath", "available_engines", "latex", "mathml"]
 
 
-def latex(source: str, *, display: bool = False, size: float | None = None, preamble: str = "", engine: str = "auto",
+def latex(source: str, *, display: bool = False, font_size: float | None = None, preamble: str = "", engine: str = "auto",
           as_text: bool = False) -> Equation:
     r"""A LaTeX formula or snippet as an equation group.
 
@@ -67,8 +67,8 @@ def latex(source: str, *, display: bool = False, size: float | None = None, prea
         when it already contains ``$`` or ``\begin``.
     display : bool, optional
         Typeset math in display style. Defaults to False.
-    size : float, optional
-        The text size to match, as a text's ``font_size`` in user units: ``size=20`` sits beside
+    font_size : float, optional
+        The text size to match, as a text's ``font_size`` in user units: ``font_size=20`` sits beside
         ``svg.text(..., font_size=20)``. Defaults to None, size 10.
     preamble : str, optional
         Extra preamble lines (``\usepackage{...}``), TeX only. Defaults to "".
@@ -98,7 +98,7 @@ def latex(source: str, *, display: bool = False, size: float | None = None, prea
     DiagramToolError
         If ``latex`` or ``dvisvgm`` is missing or the source does not compile.
     ValueError
-        For an unknown engine, ``as_text`` with an engine other than Ziamath, or a `size` that is not
+        For an unknown engine, ``as_text`` with an engine other than Ziamath, or a `font_size` that is not
         positive.
 
     Examples
@@ -108,11 +108,11 @@ def latex(source: str, *, display: bool = False, size: float | None = None, prea
     >>> formula.get("data-latex"), formula.get("aria-label")
     ('\\int_0^1 x^2\\,dx = \\frac{1}{3}', '\\int_0^1 x^2\\,dx = \\frac{1}{3}')
     >>> label = svg.text("The area is", x=0, y=30, font_size=20)
-    >>> area = svg.math.latex(r"A = \pi r^2", size=20, engine="mathtext").right_of(label, gap=6, align="baseline")
+    >>> area = svg.math.latex(r"A = \pi r^2", font_size=20, engine="mathtext").right_of(label, gap=6, align="baseline")
     >>> area.baseline_left.y == label.baseline_left.y, area.classes
     (True, ['role-text'])
     """
-    scale = _scale(size)
+    scale = _scale(font_size)
     if engine not in ENGINES:
         raise ValueError(f"unknown engine {engine!r}; use one of {', '.join(ENGINES)}")
     if as_text and engine not in ("auto", "ziamath"):
@@ -164,7 +164,7 @@ def _engine(engine: str, environments: list[str], as_text: bool) -> str:
     raise DiagramToolError(f"{shown} is not supported by {tried}; it needs {needed}")
 
 
-def mathml(source: str, *, display: bool = False, size: float | None = None, as_text: bool = False) -> Equation:
+def mathml(source: str, *, display: bool = False, font_size: float | None = None, as_text: bool = False) -> Equation:
     """A MathML formula as an equation group, typeset by Ziamath.
 
     Parameters
@@ -174,7 +174,7 @@ def mathml(source: str, *, display: bool = False, size: float | None = None, as_
     display : bool, optional
         Typeset in display style (``display="block"``). Defaults to False,
         which keeps the element's own ``display``.
-    size : float, optional
+    font_size : float, optional
         The text size to match, as in :func:`latex`. Defaults to None, size 10.
     as_text : bool, optional
         Write real ``<text>`` in the embedded math font instead of outlines,
@@ -194,7 +194,7 @@ def mathml(source: str, *, display: bool = False, size: float | None = None, as_
     ImportError
         If Ziamath is not installed.
     ValueError
-        If *source* is not a ``<math>`` element, or `size` is not positive.
+        If *source* is not a ``<math>`` element, or `font_size` is not positive.
 
     Examples
     --------
@@ -203,7 +203,7 @@ def mathml(source: str, *, display: bool = False, size: float | None = None, as_
     >>> formula.get("aria-label")
     'x 2'
     """
-    scale = _scale(size)
+    scale = _scale(font_size)
     try:
         root = ElementTree.fromstring(source.strip())
     except ElementTree.ParseError as error:
@@ -223,7 +223,7 @@ def _mathml_group(root: ElementTree.Element, as_text: bool) -> Group:
     return _ziamath_group(lambda: ziamath.Math(text, size=ZIAMATH_SIZE), as_text=as_text)
 
 
-def asciimath(source: str, *, display: bool = False, size: float | None = None, as_text: bool = False) -> Equation:
+def asciimath(source: str, *, display: bool = False, font_size: float | None = None, as_text: bool = False) -> Equation:
     """An AsciiMath formula as an equation group, through MathML and Ziamath.
 
     Parameters
@@ -232,7 +232,7 @@ def asciimath(source: str, *, display: bool = False, size: float | None = None, 
         AsciiMath, such as ``"sum_(i=1)^n i^3=((n(n+1))/2)^2"``.
     display : bool, optional
         Typeset in display style. Defaults to False.
-    size : float, optional
+    font_size : float, optional
         The text size to match, as in :func:`latex`. Defaults to None, size 10.
     as_text : bool, optional
         Write real ``<text>`` in the embedded math font instead of outlines,
@@ -250,7 +250,7 @@ def asciimath(source: str, *, display: bool = False, size: float | None = None, 
     ImportError
         If Ziamath is not installed.
     ValueError
-        If `size` is not positive.
+        If `font_size` is not positive.
 
     Examples
     --------
@@ -261,7 +261,7 @@ def asciimath(source: str, *, display: bool = False, size: float | None = None, 
     """
     from ..._internal._math._asciimath import asciimath_to_mathml
 
-    scale = _scale(size)
+    scale = _scale(font_size)
     root = ElementTree.fromstring(asciimath_to_mathml(source, display=display))
     return _remember(_mathml_group(root, as_text), ASCIIMATH_SOURCE, source, ZIAMATH_SIZE, source, scale)
 
@@ -291,13 +291,13 @@ def _importable(module: str) -> bool:
         return False
 
 
-def _scale(size: float | None) -> float:
-    """The factor from the engines' text size to *size* (None: 1)."""
-    if size is None:
+def _scale(font_size: float | None) -> float:
+    """The factor from the engines' text size to *font_size* (None: 1)."""
+    if font_size is None:
         return 1.0
-    if not size > 0:
-        raise ValueError(f"size is the text size to match, above 0; got {size!r}")
-    return float(size) / EQUATION_SIZE
+    if not font_size > 0:
+        raise ValueError(f"font_size is the text size to match, above 0; got {font_size!r}")
+    return float(font_size) / EQUATION_SIZE
 
 
 def _remember(typeset: Group, key: str, source: str, size: float, label: str, scale: float = 1.0) -> Equation:
