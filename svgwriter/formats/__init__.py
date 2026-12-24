@@ -16,8 +16,8 @@ The catalog
 -------------
 The package looks formats up: ``list()``, ``get(name)``, ``find(name)``, ``writer(path)``,
 ``reader(path)``, ``writers()`` and ``readers()``; ``detect(data)`` finds the reader from the
-content itself, ``get(mime=...)`` by MIME type, and ``report_loss`` lets a writer say what it could not
-keep. A :class:`~svgwriter.formats.Format` subclass registers
+content itself, ``get(mime=...)`` by MIME type, ``report_loss`` lets a writer say what it could not
+keep, and ``expect_losses`` leaves the losses known by design out of the warnings. A :class:`~svgwriter.formats.Format` subclass registers
 itself in the registry, ``svg.registry.format``, which also takes ``register(instance)`` and
 ``unregister(name)``.
 
@@ -41,10 +41,10 @@ from __future__ import annotations
 from .._internal._presets import Converter
 from ._format import FORMATS as _FORMATS
 from ._format import Format, FormatRegistry
-from ._report import report_loss
+from ._report import expect_losses, report_loss
 
-__all__ = ["Converter", "Format", "FormatRegistry", "detect", "find", "get", "list", "reader", "readers",
-           "report_loss", "writer", "writers"]
+__all__ = ["Converter", "Format", "FormatRegistry", "detect", "expect_losses", "find", "get", "list", "reader",
+           "readers", "report_loss", "writer", "writers"]
 
 list = _FORMATS.list  # noqa: A001
 get = _FORMATS.get
