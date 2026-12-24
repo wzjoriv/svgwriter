@@ -79,7 +79,9 @@ class Placement(Points, _Host):
         :meth:`BBox.point` names), ``"origin"`` for local ``(0, 0)``, or,
         on text, ``"baseline"`` for the start of its first baseline.
         Assign ``None`` to go back to the center. The same names work as
-        ``about=`` in every transform method and animation preset.
+        ``about=`` in every transform method and animation preset. On text
+        the box is that of the characters shown, so the layer of an isolated
+        range (``text[a:b].isolate()``) turns about its own characters.
 
         Raises
         ------
@@ -100,7 +102,7 @@ class Placement(Points, _Host):
             return self._local_point(self._anchor)
         if self._anchor is not None:
             return Point(*self._anchor)
-        box = self.local_bbox
+        box = self._pivot_box()
         return box.center if box is not None else Point(0.0, 0.0)
 
     @anchor.setter
@@ -128,6 +130,10 @@ class Placement(Points, _Host):
         """Start of the first baseline in local coordinates; None for elements without text."""
         return None
 
+    def _pivot_box(self) -> BBox | None:
+        """The local box that named pivots and the default anchor are read on: the element's own box."""
+        return self.local_bbox
+
     def _local_point(self, name: str) -> Point:
         """A named pivot in local coordinates, read on the current local box."""
         name = point_name(name)
@@ -136,7 +142,7 @@ class Placement(Points, _Host):
             return Point(0.0, 0.0)
         if name == BASELINE:
             return self._baseline_point()  # type: ignore[return-value]
-        box = self.local_bbox
+        box = self._pivot_box()
         if box is None:
             from ._viewport import unsized_error
 
