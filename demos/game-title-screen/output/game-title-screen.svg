@@ -378,65 +378,67 @@
       </circle>
     </g>
     <g>
-      <circle cx="852" cy="82" r="64.6" fill="#f6efd2" opacity="0.06"/>
-      <circle cx="852" cy="82" r="49.4" fill="#f6efd2" opacity="0.08"/>
-      <g shape-rendering="crispEdges" transform="translate(814 44)">
-        <rect x="24" y="0" width="28" height="4" fill="#f6efd2"/>
-        <rect x="16" y="4" width="44" height="4" fill="#f6efd2"/>
-        <rect x="12" y="8" width="52" height="4" fill="#f6efd2"/>
-        <rect x="8" y="12" width="60" height="4" fill="#f6efd2"/>
-        <rect x="4" y="16" width="40" height="4" fill="#f6efd2"/>
-        <rect x="44" y="16" width="4" height="4" fill="#c7bd97"/>
-        <rect x="48" y="16" width="24" height="4" fill="#f6efd2"/>
-        <rect x="4" y="20" width="20" height="4" fill="#f6efd2"/>
-        <rect x="24" y="20" width="4" height="4" fill="#c7bd97"/>
-        <rect x="28" y="20" width="12" height="4" fill="#f6efd2"/>
-        <rect x="40" y="20" width="12" height="4" fill="#c7bd97"/>
-        <rect x="52" y="20" width="20" height="4" fill="#f6efd2"/>
-        <rect x="0" y="24" width="20" height="4" fill="#f6efd2"/>
-        <rect x="20" y="24" width="12" height="4" fill="#c7bd97"/>
-        <rect x="32" y="24" width="12" height="4" fill="#f6efd2"/>
-        <rect x="44" y="24" width="4" height="4" fill="#c7bd97"/>
-        <rect x="48" y="24" width="28" height="4" fill="#f6efd2"/>
-        <rect x="0" y="28" width="16" height="4" fill="#f6efd2"/>
-        <rect x="16" y="28" width="20" height="4" fill="#c7bd97"/>
-        <rect x="36" y="28" width="40" height="4" fill="#f6efd2"/>
-        <rect x="0" y="32" width="20" height="4" fill="#f6efd2"/>
-        <rect x="20" y="32" width="12" height="4" fill="#c7bd97"/>
-        <rect x="32" y="32" width="44" height="4" fill="#f6efd2"/>
-        <rect x="0" y="36" width="24" height="4" fill="#f6efd2"/>
-        <rect x="24" y="36" width="4" height="4" fill="#c7bd97"/>
-        <rect x="28" y="36" width="48" height="4" fill="#f6efd2"/>
-        <rect x="0" y="40" width="72" height="4" fill="#f6efd2"/>
-        <rect x="72" y="40" width="4" height="4" fill="#d9cfa9"/>
-        <rect x="0" y="44" width="44" height="4" fill="#f6efd2"/>
-        <rect x="44" y="44" width="12" height="4" fill="#c7bd97"/>
-        <rect x="56" y="44" width="12" height="4" fill="#f6efd2"/>
-        <rect x="68" y="44" width="8" height="4" fill="#d9cfa9"/>
-        <rect x="0" y="48" width="28" height="4" fill="#f6efd2"/>
-        <rect x="28" y="48" width="4" height="4" fill="#c7bd97"/>
-        <rect x="32" y="48" width="12" height="4" fill="#f6efd2"/>
-        <rect x="44" y="48" width="12" height="4" fill="#c7bd97"/>
-        <rect x="56" y="48" width="8" height="4" fill="#f6efd2"/>
-        <rect x="64" y="48" width="12" height="4" fill="#d9cfa9"/>
-        <rect x="4" y="52" width="20" height="4" fill="#f6efd2"/>
-        <rect x="24" y="52" width="12" height="4" fill="#c7bd97"/>
-        <rect x="36" y="52" width="8" height="4" fill="#f6efd2"/>
-        <rect x="44" y="52" width="12" height="4" fill="#c7bd97"/>
-        <rect x="56" y="52" width="4" height="4" fill="#f6efd2"/>
-        <rect x="60" y="52" width="12" height="4" fill="#d9cfa9"/>
-        <rect x="4" y="56" width="24" height="4" fill="#f6efd2"/>
-        <rect x="28" y="56" width="4" height="4" fill="#c7bd97"/>
-        <rect x="32" y="56" width="24" height="4" fill="#f6efd2"/>
-        <rect x="56" y="56" width="16" height="4" fill="#d9cfa9"/>
-        <rect x="8" y="60" width="44" height="4" fill="#f6efd2"/>
-        <rect x="52" y="60" width="16" height="4" fill="#d9cfa9"/>
-        <rect x="12" y="64" width="36" height="4" fill="#f6efd2"/>
-        <rect x="48" y="64" width="16" height="4" fill="#d9cfa9"/>
-        <rect x="16" y="68" width="28" height="4" fill="#f6efd2"/>
-        <rect x="44" y="68" width="16" height="4" fill="#d9cfa9"/>
-        <rect x="24" y="72" width="16" height="4" fill="#f6efd2"/>
-        <rect x="40" y="72" width="12" height="4" fill="#d9cfa9"/>
+      <circle cx="854" cy="81" r="68" fill="#f6efd2" opacity="0.06"/>
+      <circle cx="854" cy="81" r="52" fill="#f6efd2" opacity="0.08"/>
+      <g shape-rendering="crispEdges" transform="translate(814 41)">
+        <rect x="28" y="0" width="24" height="4" fill="#f6efd2"/>
+        <rect x="20" y="4" width="20" height="4" fill="#f6efd2"/>
+        <rect x="40" y="4" width="12" height="4" fill="#c7bd97"/>
+        <rect x="52" y="4" width="8" height="4" fill="#f6efd2"/>
+        <rect x="12" y="8" width="28" height="4" fill="#f6efd2"/>
+        <rect x="40" y="8" width="12" height="4" fill="#c7bd97"/>
+        <rect x="52" y="8" width="12" height="4" fill="#f6efd2"/>
+        <rect x="64" y="8" width="4" height="4" fill="#d9cfa9"/>
+        <rect x="8" y="12" width="36" height="4" fill="#f6efd2"/>
+        <rect x="44" y="12" width="4" height="4" fill="#c7bd97"/>
+        <rect x="48" y="12" width="20" height="4" fill="#f6efd2"/>
+        <rect x="68" y="12" width="4" height="4" fill="#d9cfa9"/>
+        <rect x="8" y="16" width="8" height="4" fill="#f6efd2"/>
+        <rect x="16" y="16" width="12" height="4" fill="#c7bd97"/>
+        <rect x="28" y="16" width="40" height="4" fill="#f6efd2"/>
+        <rect x="68" y="16" width="4" height="4" fill="#d9cfa9"/>
+        <rect x="4" y="20" width="8" height="4" fill="#f6efd2"/>
+        <rect x="12" y="20" width="20" height="4" fill="#c7bd97"/>
+        <rect x="32" y="20" width="40" height="4" fill="#f6efd2"/>
+        <rect x="72" y="20" width="4" height="4" fill="#d9cfa9"/>
+        <rect x="4" y="24" width="8" height="4" fill="#f6efd2"/>
+        <rect x="12" y="24" width="20" height="4" fill="#c7bd97"/>
+        <rect x="32" y="24" width="40" height="4" fill="#f6efd2"/>
+        <rect x="72" y="24" width="4" height="4" fill="#d9cfa9"/>
+        <rect x="0" y="28" width="12" height="4" fill="#f6efd2"/>
+        <rect x="12" y="28" width="20" height="4" fill="#c7bd97"/>
+        <rect x="32" y="28" width="40" height="4" fill="#f6efd2"/>
+        <rect x="72" y="28" width="8" height="4" fill="#d9cfa9"/>
+        <rect x="0" y="32" width="16" height="4" fill="#f6efd2"/>
+        <rect x="16" y="32" width="12" height="4" fill="#c7bd97"/>
+        <rect x="28" y="32" width="44" height="4" fill="#f6efd2"/>
+        <rect x="72" y="32" width="8" height="4" fill="#d9cfa9"/>
+        <rect x="0" y="36" width="72" height="4" fill="#f6efd2"/>
+        <rect x="72" y="36" width="8" height="4" fill="#d9cfa9"/>
+        <rect x="0" y="40" width="68" height="4" fill="#f6efd2"/>
+        <rect x="68" y="40" width="12" height="4" fill="#d9cfa9"/>
+        <rect x="0" y="44" width="68" height="4" fill="#f6efd2"/>
+        <rect x="68" y="44" width="12" height="4" fill="#d9cfa9"/>
+        <rect x="0" y="48" width="68" height="4" fill="#f6efd2"/>
+        <rect x="68" y="48" width="12" height="4" fill="#d9cfa9"/>
+        <rect x="4" y="52" width="44" height="4" fill="#f6efd2"/>
+        <rect x="48" y="52" width="12" height="4" fill="#c7bd97"/>
+        <rect x="60" y="52" width="4" height="4" fill="#f6efd2"/>
+        <rect x="64" y="52" width="12" height="4" fill="#d9cfa9"/>
+        <rect x="4" y="56" width="44" height="4" fill="#f6efd2"/>
+        <rect x="48" y="56" width="12" height="4" fill="#c7bd97"/>
+        <rect x="60" y="56" width="16" height="4" fill="#d9cfa9"/>
+        <rect x="8" y="60" width="40" height="4" fill="#f6efd2"/>
+        <rect x="48" y="60" width="12" height="4" fill="#c7bd97"/>
+        <rect x="60" y="60" width="12" height="4" fill="#d9cfa9"/>
+        <rect x="8" y="64" width="4" height="4" fill="#d9cfa9"/>
+        <rect x="12" y="64" width="40" height="4" fill="#f6efd2"/>
+        <rect x="52" y="64" width="20" height="4" fill="#d9cfa9"/>
+        <rect x="12" y="68" width="8" height="4" fill="#d9cfa9"/>
+        <rect x="20" y="68" width="20" height="4" fill="#f6efd2"/>
+        <rect x="40" y="68" width="28" height="4" fill="#d9cfa9"/>
+        <rect x="20" y="72" width="40" height="4" fill="#d9cfa9"/>
+        <rect x="28" y="76" width="24" height="4" fill="#d9cfa9"/>
       </g>
     </g>
     <g>
@@ -445,57 +447,58 @@
     </g>
     <g>
       <g class="role-castle">
-        <polygon points="590,450 590,438 594,438 594,430 598,430 598,422 602,422 602,418 606,418 606,414 610,414 610,410 614,410 614,410 618,410 618,406 622,406 622,402 626,402 626,402 630,402 630,398 634,398 634,398 638,398 638,394 642,394 642,394 646,394 646,390 650,390 650,390 654,390 654,390 658,390 658,386 662,386 662,386 666,386 666,386 670,386 670,386 674,386 674,382 678,382 678,382 682,382 682,382 686,382 686,382 690,382 690,382 694,382 694,382 698,382 698,378 702,378 702,378 706,378 706,378 710,378 710,378 714,378 714,378 718,378 718,378 722,378 722,378 726,378 726,378 730,378 730,378 734,378 734,378 738,378 738,378 742,378 742,378 746,378 746,378 750,378 750,378 754,378 754,378 758,378 758,378 762,378 762,382 766,382 766,382 770,382 770,382 774,382 774,382 778,382 778,382 782,382 782,382 786,382 786,386 790,386 790,386 794,386 794,386 798,386 798,386 802,386 802,390 806,390 806,390 810,390 810,390 814,390 814,394 818,394 818,394 822,394 822,398 826,398 826,398 830,398 830,402 834,402 834,402 838,402 838,406 842,406 842,410 846,410 846,410 850,410 850,414 854,414 854,418 858,418 858,422 862,422 862,430 866,430 866,438 870,438 870,450"/>
-        <rect x="640" y="300" width="26" height="96"/>
+        <polygon points="548,450 548,438 552,438 552,430 556,430 556,422 560,422 560,418 564,418 564,414 568,414 568,410 572,410 572,410 576,410 576,406 580,406 580,402 584,402 584,402 588,402 588,398 592,398 592,398 596,398 596,394 600,394 600,394 604,394 604,390 608,390 608,390 612,390 612,390 616,390 616,386 620,386 620,386 624,386 624,386 628,386 628,386 632,386 632,382 636,382 636,382 640,382 640,382 644,382 644,382 648,382 648,382 652,382 652,382 656,382 656,378 660,378 660,378 664,378 664,378 668,378 668,378 672,378 672,378 676,378 676,378 680,378 680,378 684,378 684,378 688,378 688,378 692,378 692,378 696,378 696,378 700,378 700,378 704,378 704,378 708,378 708,378 712,378 712,378 716,378 716,378 720,378 720,382 724,382 724,382 728,382 728,382 732,382 732,382 736,382 736,382 740,382 740,382 744,382 744,386 748,386 748,386 752,386 752,386 756,386 756,386 760,386 760,390 764,390 764,390 768,390 768,390 772,390 772,394 776,394 776,394 780,394 780,398 784,398 784,398 788,398 788,402 792,402 792,402 796,402 796,406 800,406 800,410 804,410 804,410 808,410 808,414 812,414 812,418 816,418 816,422 820,422 820,430 824,430 824,438 828,438 828,450"/>
+        <rect x="0" y="0" width="40" height="136" transform="translate(668 260)"/>
+        <rect x="0" y="0" width="64" height="52" transform="translate(620 344)"/>
+        <rect x="0" y="0" width="28" height="96" transform="translate(592 300)"/>
+        <rect x="0" y="0" width="52" height="60" transform="translate(704 336)"/>
+        <rect x="0" y="0" width="28" height="104" transform="translate(756 292)"/>
+        <rect x="0" y="0" width="20" height="72" transform="translate(784 324)"/>
         <g>
-          <rect x="640" y="294" width="6" height="6"/>
-          <rect x="652" y="294" width="6" height="6"/>
+          <rect x="668" y="254" width="6" height="6"/>
+          <rect x="680" y="254" width="6" height="6"/>
+          <rect x="692" y="254" width="6" height="6"/>
+          <rect x="704" y="254" width="6" height="6"/>
         </g>
-        <rect x="666" y="338" width="64" height="58"/>
         <g>
-          <rect x="666" y="332" width="6" height="6"/>
-          <rect x="678" y="332" width="6" height="6"/>
-          <rect x="690" y="332" width="6" height="6"/>
-          <rect x="702" y="332" width="6" height="6"/>
-          <rect x="714" y="332" width="6" height="6"/>
-          <rect x="726" y="332" width="6" height="6"/>
+          <rect x="620" y="338" width="6" height="6"/>
+          <rect x="632" y="338" width="6" height="6"/>
+          <rect x="644" y="338" width="6" height="6"/>
+          <rect x="656" y="338" width="6" height="6"/>
+          <rect x="668" y="338" width="6" height="6"/>
+          <rect x="680" y="338" width="6" height="6"/>
         </g>
-        <rect x="690" y="262" width="40" height="134"/>
         <g>
-          <rect x="690" y="256" width="6" height="6"/>
-          <rect x="702" y="256" width="6" height="6"/>
-          <rect x="714" y="256" width="6" height="6"/>
-          <rect x="726" y="256" width="6" height="6"/>
+          <rect x="592" y="294" width="6" height="6"/>
+          <rect x="604" y="294" width="6" height="6"/>
+          <rect x="616" y="294" width="6" height="6"/>
         </g>
-        <rect x="730" y="330" width="50" height="66"/>
         <g>
-          <rect x="730" y="324" width="6" height="6"/>
-          <rect x="742" y="324" width="6" height="6"/>
-          <rect x="754" y="324" width="6" height="6"/>
-          <rect x="766" y="324" width="6" height="6"/>
+          <rect x="704" y="330" width="6" height="6"/>
+          <rect x="716" y="330" width="6" height="6"/>
+          <rect x="728" y="330" width="6" height="6"/>
+          <rect x="740" y="330" width="6" height="6"/>
+          <rect x="752" y="330" width="6" height="6"/>
         </g>
-        <rect x="780" y="292" width="28" height="104"/>
         <g>
+          <rect x="756" y="286" width="6" height="6"/>
+          <rect x="768" y="286" width="6" height="6"/>
           <rect x="780" y="286" width="6" height="6"/>
-          <rect x="792" y="286" width="6" height="6"/>
-          <rect x="804" y="286" width="6" height="6"/>
         </g>
-        <rect x="808" y="322" width="22" height="74"/>
         <g>
-          <rect x="808" y="316" width="6" height="6"/>
-          <rect x="820" y="316" width="6" height="6"/>
+          <rect x="784" y="318" width="6" height="6"/>
+          <rect x="796" y="318" width="6" height="6"/>
         </g>
-        <rect x="709" y="226" width="2" height="30"/>
+        <rect x="0" y="0" width="2" height="36" transform="translate(687 218)"/>
       </g>
-      <polygon points="711,226 729,231 711,236" class="role-pennant"/>
+      <polygon points="0,0 18,5 0,10" transform="translate(689 218)" class="role-pennant"/>
       <g class="role-window">
-        <rect x="700" y="280" width="4" height="8"/>
-        <rect x="716" y="280" width="4" height="8"/>
-        <rect x="708" y="306" width="4" height="8"/>
-        <rect x="650" y="318" width="4" height="8"/>
-        <rect x="790" y="310" width="4" height="8"/>
-        <rect x="752" y="352" width="4" height="8"/>
-        <rect x="680" y="356" width="4" height="8"/>
+        <rect x="678" y="276" width="4" height="8"/>
+        <rect x="694" y="276" width="4" height="8"/>
+        <rect x="686" y="300" width="4" height="8"/>
+        <rect x="606" y="324" width="4" height="8"/>
+        <rect x="766" y="320" width="4" height="8"/>
+        <rect x="790" y="344" width="4" height="8"/>
       </g>
     </g>
     <g>
@@ -593,8 +596,8 @@
       <animateTransform attributeName="transform" from="0 0" to="-480 0" additive="sum" begin="0s" dur="6s" repeatCount="indefinite" type="translate"/>
     </g>
   </g>
-  <g transform="translate(185.7754 100.8467)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:30,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="3e5a4d6e8ec21ee8">
-    <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:14,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="32d0bdf4cd9ad7e8">
+  <g transform="translate(185.7754 100.8467)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:30,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="856a2a68cc102e59">
+    <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:14,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="732968dbcc08161e">
       <g transform="translate(294.2676 66.5156)">
         <text style="letter-spacing:4px;text-anchor:middle" class="role-title"><tspan visibility="hidden">Ember</tspan> <tspan visibility="hidden">Keep</tspan></text>
         <text style="letter-spacing:4px;text-anchor:middle;fill:url(#linearGradient2);stroke:#2f3338;stroke-width:1.501;filter:url(#filter1)" class="role-title"><tspan visibility="hidden">Ember </tspan>Keep</text>
@@ -608,19 +611,19 @@
         <rect x="-26.5" y="-16.5" width="166.3105" height="127.9912" style="stroke-width:3" class="role-window_outer"/>
         <rect x="-20.5" y="-10.5" width="154.3105" height="115.9912" style="stroke-width:2" class="role-window_inner"/>
       </g>
-      <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:10}" svgwriter:hash="9704102aec13eee1">
-        <g id="g1" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:12,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="66d10df1bcc9358b">
+      <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:10}" svgwriter:hash="b5b71a9ac39fa61d">
+        <g id="g1" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:12,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8fee60b661451a92">
           <g shape-rendering="crispEdges">
             <animate attributeName="opacity" values="1;1;1;0" calcMode="discrete" dur="1s" repeatCount="indefinite"/>
-            <rect x="0" y="0" width="3" height="3" fill="#ffd166"/>
-            <rect x="0" y="3" width="6" height="3" fill="#ffd166"/>
-            <rect x="0" y="6" width="9" height="3" fill="#ffd166"/>
-            <rect x="0" y="9" width="12" height="3" fill="#ffd166"/>
-            <rect x="0" y="12" width="9" height="3" fill="#ffd166"/>
-            <rect x="0" y="15" width="6" height="3" fill="#ffd166"/>
-            <rect x="0" y="18" width="3" height="3" fill="#ffd166"/>
+            <rect x="0" y="0" width="3" height="3" fill="#ffd166" transform="translate(0 1.9985)"/>
+            <rect x="0" y="3" width="6" height="3" fill="#ffd166" transform="translate(0 1.9985)"/>
+            <rect x="0" y="6" width="9" height="3" fill="#ffd166" transform="translate(0 1.9985)"/>
+            <rect x="0" y="9" width="12" height="3" fill="#ffd166" transform="translate(0 1.9985)"/>
+            <rect x="0" y="12" width="9" height="3" fill="#ffd166" transform="translate(0 1.9985)"/>
+            <rect x="0" y="15" width="6" height="3" fill="#ffd166" transform="translate(0 1.9985)"/>
+            <rect x="0" y="18" width="3" height="3" fill="#ffd166" transform="translate(0 1.9985)"/>
           </g>
-          <text style="font-size:22px" class="role-menu_selected" transform="translate(0 20.1738)">Start</text>
+          <text style="font-size:22px" class="role-menu_selected" transform="translate(24 20.1738)">Start</text>
           <animate attributeName="opacity" from="1" to="0.6" begin="g1.mousedown" dur="0.15s"/>
         </g>
         <g id="g2" transform="translate(0 34.9971)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:12,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="78e3936f3a6505db">
@@ -637,7 +640,7 @@
     </g>
     <text style="letter-spacing:6px;text-anchor:middle" class="role-prompt" transform="translate(294.2246 333.4834)">PRESS START<animate attributeName="opacity" values="1;1;0.1;1" keyTimes="0;0.5;0.75;1" begin="0s" dur="1s" repeatCount="indefinite"/></text>
   </g>
-  <g transform="translate(275.3447 292.1562)">
+  <g transform="translate(275.3447 368)">
     <g shape-rendering="crispEdges">
       <rect x="56" y="0" width="4" height="4" fill="#f2c14e"/>
       <rect x="56" y="4" width="4" height="4" fill="#8a5a2b"/>

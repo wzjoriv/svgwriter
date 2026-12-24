@@ -119,3 +119,10 @@ fill = "{palette.on_accent}"
 [roles.rule]
 stroke = "{palette.border}"
 stroke-width = 1.5
+
+[roles.orbit]
+fill = "{palette.border}"
+opacity = 0.7
+
+[roles."orbit.moon"]
+fill = "{palette.accent}"
