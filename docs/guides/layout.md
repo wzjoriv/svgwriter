@@ -164,9 +164,9 @@ within the box by a point name: `"top_left"`, `"top"`, `"top_right"`, `"left"`, 
 `"right"`, `"bottom_left"`, `"bottom"`, `"bottom_right"`. The box is as large as its largest child.
 
 `layout.pin(child, point)` floats a child over its layout instead of laying it out, so it does not change
-the layout's size or take room from neighbors. `layout.pin(badge, "top-right")` puts the child's top-right
+the layout's size or take room from neighbors. `layout.pin(badge, "top_right")` puts the child's top-right
 corner on the layout's; a pair names the child's point and the layout's point, so
-`layout.pin(badge, ("center", "top-right"))` centers a badge on the corner. `offset=(dx, dy)` shifts it and
+`layout.pin(badge, ("center", "top_right"))` centers a badge on the corner. `offset=(dx, dy)` shifts it and
 `layout.unpin(child)` puts it back in the flow. Pins work in every layout, and they are saved with it.
 
 `clip=True` on any layout group clips its content to its box, and the parent measures it by that box.
@@ -207,7 +207,7 @@ def tag(name, dollars, cents, unit, ribbon, paper, color, seed):
                     padding=(3, 8), fill=color, corner_radius=3)
     card = svg.Overlay(body, label, padding=(12, 18, 14, 18), width=176, fill=paper, stroke=INK, stroke_width=2,
                    corner_radius=8, shadow="raised")
-    card.pin(label, "top-left", offset=(8, 8))
+    card.pin(label, "top_left", offset=(8, 8))
     return card
 
 
@@ -248,7 +248,7 @@ doc
 `svg.Callout` is a speech bubble: its content in a padded box whose outline runs out to a tail, drawn as
 one path. A string becomes a `TextBlock`, which wraps when the callout has a `width` or `max_width`; any
 other elements are layered like a `Overlay`. The bubble fits the content and is drawn again when the content,
-the padding or the tail changes. `tail` names the point of the box the tip starts from (`"bottom-left"`,
+the padding or the tail changes. `tail` names the point of the box the tip starts from (`"bottom_left"`,
 `"top"`, `"right"`...) and `tail_offset` moves the tip from there, right and down; or `tail=(x, y)` puts the
 tip at a point measured from the box's top-left corner, as `svg.paths.callout` takes it. For the bare outline at
 a fixed size, `svg.paths.callout()` draws the same shape.

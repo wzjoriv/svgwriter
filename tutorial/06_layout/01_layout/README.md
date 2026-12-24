@@ -133,7 +133,7 @@ def tag(name: str, dollars: int, cents: int, unit: str, ribbon: str, paper: str,
                     padding=(3, 8), fill=color, corner_radius=3)
     card = svg.Overlay(body, label, padding=(12, 18, 14, 18), width=176, fill=paper, stroke=INK, stroke_width=2,
                    corner_radius=8, shadow="raised")
-    card.pin(label, "top-left", offset=(8, 8))
+    card.pin(label, "top_left", offset=(8, 8))
     return card
 
 
@@ -158,7 +158,7 @@ at most two lines.
 badge = svg.Overlay(svg.text("M", font_size=11).as_role("text"), padding=(2, 6),
                 fill="accent", corner_radius=8)
 display.add(badge)
-display.pin(badge, ("center", "top-right"), offset=(-8, 0))
+display.pin(badge, ("center", "top_right"), offset=(-8, 0))
 note = svg.TextBlock("Memory holds 3.14159265358979; press M again to recall it, or C twice to clear "
                      "both the display and the memory. Long-press any key to see what it does, and swipe the display "
                      "left to delete the last digit.", font_size=12, max_lines=2).as_role("caption")
