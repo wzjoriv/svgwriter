@@ -394,9 +394,10 @@ with `svg.registry.component.native_for(element, "pptx")`; attach one on the cla
 ## Categories and browsing
 
 `svg.components` browses every component like the other catalogs: `list()` names them, `get(name)`
-returns the class or function, and `swatches()` draws a sheet of them, one section per category.
-Only `@svg.component` classes and functions are listed. A component is listed under its qualified name (`avatar.parts.face`, or `__main__.dot` in a script), and
-`svg.registry.component.unregister(name)` removes it. `@svg.component` takes the category and a small
+returns the class or function, and `swatches()` draws a sheet of them, one section per category; both take a
+category and `tag=` to show one group. Only `@svg.component` classes and functions are listed. A component is listed under its qualified name (`avatar.parts.face`, or `__main__.dot` in a script), and
+`svg.registry.component.unregister(name)` removes it. A name another component already has raises an error
+naming its owner, and `replace=True` takes the name over. `@svg.component` takes the category and a small
 preview for the sheet:
 
 ```python
@@ -408,7 +409,7 @@ def pill(text: str) -> svg.Group:
 print(svg.components.list("labels"))             # ['brand.pill']
 print(svg.components.categories())
 print(svg.registry.component.describe("brand.pill"))
-svg.components.swatches()                        # a sheet of every component, one section per category
+svg.components.swatches("labels")               # one category; swatches() draws every one
 ```
 
 The preview is a function returning an element, or the arguments to call the component with: a dict of
@@ -459,7 +460,7 @@ get face back."* [Write an extension](extending/packages.md) has a complete pack
 
 | Message | Fix |
 | --- | --- |
-| `ValueError: component 'brand.pill' is already registered by __main__.pill; ...` | another class or function has the name: pick another, or `svg.registry.component.unregister("brand.pill")` first. Running the same definition again (a notebook cell) is fine |
+| `ValueError: component 'brand.pill' is already registered by __main__.pill; ...` | another class or function has the name: pick another, pass `replace=True` to take it over, or `svg.registry.component.unregister("brand.pill")` first. Running the same definition again (a notebook cell) is fine |
 | `UnknownNameError: unknown component 'brand.pil'; did you mean 'brand.pill'?` | `svg.components.get` and `doc.components` take a listed name; `svg.components.list()` names them |
 | `UnknownKeywordError: Gauge() got an unknown attribute keyword 'nope'` | a generated constructor takes the parameters and the element's attributes only |
 | `TypeError: Gauge takes 2 parameters, got 3` | too many positional arguments; pass the rest by name |

@@ -13,7 +13,7 @@ from collections.abc import Callable, Iterator
 from typing import Any, Concatenate, Generic, TypeVar, overload
 
 from ._constants import ENTRY_POINT_PREFIX, LIST_ALL_NAMES, SUGGESTIONS
-from ._errors import UnknownNameError
+from ._errors import UnknownMemberError, UnknownNameError
 from ._generation import bump
 from ._pictured import Pictured
 from ._typing import P
@@ -315,12 +315,13 @@ class Registry(Generic[T], Pictured):
             hint = f"; there are {len(names)}, among them {', '.join(map(repr, names[:LIST_ALL_NAMES]))}"
         return f"unknown {self.kind} {name!r}{hint} ({self.adds} adds one)"
 
-    def _missing(self, name: str) -> UnknownNameError:
-        """The error every lookup of an unknown *name* raises (``get``, attribute access, ``unregister``).
+    def _missing(self, name: str, *, attribute: bool = False) -> UnknownNameError:
+        """The error every lookup of an unknown *name* raises (``get``, ``unregister``, attribute access).
 
-        It is an ``AttributeError``, a ``KeyError`` and a ``ValueError``, so each access style catches it.
+        It is a ``KeyError`` and a ``ValueError``; read as an *attribute* (``svg.icons.hart``) it is the
+        :class:`~svgwriter.errors.UnknownMemberError` subclass, also an ``AttributeError``.
         """
-        return UnknownNameError(self._unknown(name))
+        return (UnknownMemberError if attribute else UnknownNameError)(self._unknown(name))
 
     def state(self) -> dict[str, T]:
         """A copy of the user entries, for :meth:`restore`."""
@@ -488,7 +489,7 @@ class Catalog(Generic[T], Pictured):
             raise AttributeError(name)
         found = self._registry.find(name)
         if found is None:
-            raise self._registry._missing(name)
+            raise self._registry._missing(name, attribute=True)
         return found
 
     def __dir__(self) -> builtins.list[str]:

@@ -119,8 +119,9 @@ class ComponentRegistry(Registry[Maker]):
         _CLASSES.clear()
         return item
 
-    def claim(self, item: Maker, name: str) -> Maker:
-        """Register *item* as it is defined; defining the same class or function again (a re-run cell) replaces it."""
+    def claim(self, item: Maker, name: str, *, replace: bool = False) -> Maker:
+        """Register *item* as it is defined; defining the same class or function again (a re-run cell), or
+        *replace*, replaces the entry."""
         if isinstance(item, type):
             type.__setattr__(item, _NAME, name)
             if importing_library(item) and self._load_builtins is not None:
@@ -128,7 +129,7 @@ class ComponentRegistry(Registry[Maker]):
                 return item
         current = self.find(name, plugins=False)
         same = current is not None and _qualified(current) == _qualified(item)
-        return self._add(name, self._prepare(name, item), replace=current is None or same)
+        return self._add(name, self._prepare(name, item), replace=replace or current is None or same)
 
     def _plugins(self) -> bool:
         """Load the entry points, keeping only names that start with their package's import name and a dot."""

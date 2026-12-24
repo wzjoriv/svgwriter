@@ -254,6 +254,8 @@ def test_looping_scenes_repeat_forever():
     looped = Spin().bake(fps=4).to_string()
     once = Spin().bake(fps=4, loop=False).to_string()
     assert 'repeatCount="indefinite"' in looped and 'repeatCount="indefinite"' not in once
+    assert svg.video.Scene.loop is False and Spin.loop is True
+    assert "loop : bool" in (svg.video.Scene.__doc__ or "")
 
 
 def test_a_component_redrawn_by_update_bakes_its_parts_in_place() -> None:

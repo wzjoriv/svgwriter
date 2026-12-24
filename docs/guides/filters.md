@@ -17,9 +17,9 @@ doc
 ```
 
 The `<filter>` goes into `<defs>` by itself, and equal filters are written once. `el.filter = None` removes
-it. Give the filter itself, not its name: `filter="glow"` is written into the file as it is, which no viewer
-reads as the preset; when the name is data, `el.effect(name)` looks it up (an unknown name suggests the
-closest).
+it. A preset's name works too: `filter="glow"` draws `svg.filters.glow()` with its defaults, as
+`marker_end="arrow"` draws the arrow preset, and an unknown name suggests the closest. CSS filter functions
+(`filter="blur(2px)"`) and references (`url(#id)`) are written as they are.
 
 Filters are pixels at heart: SVG viewers, PNG and PDF draw them, while PowerPoint, Word, EPS and the other
 vector formats draw a filtered element as a picture, and TikZ and the plotter formats drop the filter (see

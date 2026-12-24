@@ -11,10 +11,10 @@ from typing import Any, Literal
 
 import numpy as np
 
-from ._constants import NICE_STEPS, TICKS, TIME_FORMATS, TIME_STEPS, TIME_UNITS, WEEK_START
+from ._constants import NICE_STEPS, TICKS, TIME_FORMATS, TIME_PATTERN, TIME_STEPS, TIME_UNITS, WEEK_START
 
-__all__ = ["BandScale", "LinearScale", "LogScale", "Scale", "ScaleName", "TimeScale", "format_tick", "make_scale",
-           "nice_ticks", "seconds"]
+__all__ = ["BandScale", "LinearScale", "LogScale", "Scale", "ScaleName", "TimeScale", "check_format", "format_tick",
+           "make_scale", "nice_ticks", "seconds"]
 
 ScaleName = Literal["linear", "log", "category", "time"]
 
@@ -56,6 +56,43 @@ def nice_ticks(low: float, high: float, count: int = TICKS, *, extend: bool = Tr
 
 def _clean(value: float) -> float:
     return float(f"{value:.12g}") + 0.0
+
+
+def check_format(owner: str, name: str, format: object) -> None:  # noqa: A002
+    """Raise a ValueError naming *owner*'s *name* argument when *format* cannot write a number.
+
+    A time pattern (``"%b %Y"``) is left to the time axis that reads it.
+
+    Parameters
+    ----------
+    owner : str
+        The chart or part taking the format (``"Bar"``).
+    name : str
+        The argument (``"format"``, ``"y_format"``).
+    format : object
+        The given format; None passes.
+
+    Examples
+    --------
+    >>> check_format("Bar", "format", ",.1f")
+    >>> try:
+    ...     check_format("Bar", "format", "{:.0q}")
+    ... except ValueError as error:
+    ...     print(error)
+    Bar format='{:.0q}' cannot write a number (Unknown format code 'q' for object of type 'float'); use a format \
+spec like ',.1f' or a template like '{:.0%}'
+    """
+    if format is None:
+        return
+    if not isinstance(format, str):
+        raise TypeError(f"{owner} {name} is a format string like ',.1f' or '{{:.0%}}', got {type(format).__name__}")
+    if TIME_PATTERN.search(format):
+        return
+    try:
+        format.format(1.5) if "{" in format else builtin_format(1.5, format)
+    except (ValueError, TypeError, KeyError, IndexError, AttributeError) as error:
+        raise ValueError(f"{owner} {name}={format!r} cannot write a number ({error}); use a format spec like ',.1f' "
+                         "or a template like '{:.0%}'") from None
 
 
 def format_tick(value: float, step: float, format: str | None = None) -> str:  # noqa: A002

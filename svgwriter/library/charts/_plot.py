@@ -19,12 +19,13 @@ from ._constants import PLACED, PLOT
 from ._data import is_pandas, plain, times_of, values_of
 from ._parts import Legend
 from ._plot_area import Axes, PlotArea
+from ._scale import check_format
 from ._style import box, series_role
 
 if TYPE_CHECKING:
     from ...model.color import Color
 
-__all__ = ["Chart", "PlotLayer", "nan_range", "paint", "value_text"]
+__all__ = ["Chart", "PlotLayer", "check_log", "nan_range", "paint", "value_text"]
 
 TIMED = ("x", "y")
 """Parameters that may hold datetimes, kept as numpy ``datetime64`` arrays so files save them."""
@@ -97,6 +98,8 @@ class PlotLayer(Group):
         fields = cast("dict[str, Any]", self.__dict__)
         for name in type(self).parameters:
             value = fields.get(name)
+            if name.endswith("format"):
+                check_format(type(self).__name__, name, value)
             times = times_of(value) if name in TIMED else None
             if times is not None and not (isinstance(value, np.ndarray) and value.dtype == times.dtype):
                 fields[name] = times
@@ -281,6 +284,26 @@ class Chart(PlotLayer):
         top, room = self._room()
         area = PlotArea.fit(float(self.width), float(self.height), x, y, top=top, room=room)
         return area.axes(x, y) + self._marks(area, 0)
+
+
+def check_log(values: Any, owner: str, name: str) -> None:
+    """Raise a ValueError when *owner*'s *name* is ``"log"`` and *values* hold numbers at or below zero.
+
+    Examples
+    --------
+    >>> check_log([1, 10], "Bar", "value_scale")
+    >>> try:
+    ...     check_log([1, -2, 0], "Bar", "value_scale")
+    ... except ValueError as error:
+    ...     print(error)
+    Bar value_scale='log' shows only values above zero, got -2; leave out the values at or below zero, or use \
+value_scale='linear'
+    """
+    data = np.asarray(values, dtype=float)
+    low = data[np.isfinite(data) & (data <= 0)]
+    if low.size:
+        raise ValueError(f"{owner} {name}='log' shows only values above zero, got {low.min():g}; leave out the values "
+                         f"at or below zero, or use {name}='linear'")
 
 
 def nan_range(values: np.ndarray, *, include_zero: bool = False) -> tuple[float, float]:

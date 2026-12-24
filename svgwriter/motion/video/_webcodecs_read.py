@@ -15,6 +15,7 @@ from collections.abc import Iterator, Mapping
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, Protocol
 
+from ..._internal._messages import count
 from ._constants import ASYNC_LOAD
 from ._sources import Source
 
@@ -161,7 +162,7 @@ class WebCodecsSource(Source):
         """The group of pictures holding frame *index* (in showing order): the last key frame decoded before it."""
         track = self._read()
         if not 0 <= index < len(track.chunks):
-            raise IndexError(f"the footage has {len(track.chunks)} frames, not frame {index}")
+            raise IndexError(f"the footage has {count(len(track.chunks), 'frame')}, not frame {index}")
         return bisect.bisect_right(self._keys, self._shown[index]) - 1
 
     async def _decode(self, group: int) -> dict[int, np.ndarray]:

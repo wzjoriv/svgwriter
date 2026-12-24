@@ -387,3 +387,22 @@ def test_drop_shadow_under_a_wide_short_shape_is_not_cut_off() -> None:
     doc.rect(30, 30, 180, 40, fill="white").filter = svg.filters.drop_shadow(0, 6, blur=6, color="black")
     column = doc.rasterize()[:, 120, :3].mean(axis=1)
     assert column[84] < 0.99
+
+
+@pytest.mark.parametrize("name", ["glow", "sepia"])
+def test_a_preset_name_as_filter_draws_the_preset(name: str) -> None:
+    doc = svg.Document(20, 20)
+    shapes = [doc.add(svg.rect(0, 0, 10, 10, filter=name)) for _ in range(2)]
+    shapes[1].filter = name
+    text = doc.to_string()
+    assert text.count("<filter") == 1 and all(str(shape.get("filter")).startswith("url(#") for shape in shapes)
+
+
+def test_filter_references_keywords_and_functions_stay_as_written() -> None:
+    for value in ("none", "url(#mine)", "blur(2px) grayscale(1)"):
+        assert svg.rect(0, 0, 1, 1, filter=value).get("filter") == value
+
+
+def test_an_unknown_filter_name_suggests_the_preset() -> None:
+    with pytest.raises(svg.errors.UnknownNameError, match=r"unknown filter 'glw'; did you mean 'glow'\?"):
+        svg.rect(0, 0, 1, 1, filter="glw")

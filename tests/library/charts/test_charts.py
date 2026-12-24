@@ -92,6 +92,44 @@ def test_bars_start_at_zero_and_axes_can_be_log() -> None:
         svg.charts.Line([0, -1], value_scale="log")
 
 
+@pytest.mark.parametrize(("make", "message"), [
+    (lambda: svg.charts.Bar([1, -2], value_scale="log"), r"Bar value_scale='log' shows only values above zero, got -2"),
+    (lambda: svg.charts.Bar({"a": [1, 2], "b": [3, 0]}, value_scale="log", stacked=True), r"Bar value_scale='log'.*got 0"),
+    (lambda: svg.charts.Area([2, 0, 3], value_scale="log"), r"Area value_scale='log'.*got 0"),
+    (lambda: svg.charts.Scatter([1, -1], [1, 2], x_scale="log"), r"Scatter x_scale='log'.*got -1"),
+    (lambda: svg.charts.Scatter([1, 2], [0, 2], y_scale="log"), r"Scatter y_scale='log'.*got 0"),
+], ids=["bar", "stacked", "area", "scatter-x", "scatter-y"])
+def test_a_log_scale_refuses_values_at_or_below_zero(make, message: str) -> None:
+    with pytest.raises(ValueError, match=message):
+        make()
+
+
+@pytest.mark.parametrize(("make", "message"), [
+    (lambda: svg.charts.Bar([1, 2], format="{:.0q}"), r"^Bar format='\{:\.0q\}' cannot write a number \(Unknown format"),
+    (lambda: svg.charts.Pie([1, 2], format="{:q}"), r"^Pie format="),
+    (lambda: svg.charts.Scatter([1, 2], [1, 2], y_format="q"), r"^Scatter y_format='q'"),
+    (lambda: svg.charts.Plot(svg.charts.Line([1, 2]), x_format="{nope}"), r"^Plot x_format='\{nope\}'"),
+    (lambda: svg.charts.Axis((0, 5), format="{:q}"), r"^Axis format="),
+    (lambda: svg.charts.ColorBar(svg.colors.Colormap(["red", "blue"]), format="{:q}"), r"^ColorBar format="),
+], ids=["bar", "pie", "scatter", "plot", "axis", "colorbar"])
+def test_a_format_that_cannot_write_a_number_names_the_chart_and_argument(make, message: str) -> None:
+    with pytest.raises(ValueError, match=message):
+        make()
+
+
+def test_formats_that_write_numbers_or_times_pass() -> None:
+    assert "1.5" in texts(svg.charts.Bar([1.5, 3], format=",.1f", values=True))
+    times = np.array(["2026-01-01", "2026-03-01"], dtype="datetime64[D]")
+    assert svg.charts.Scatter(times, [1, 2], x_format="%b %Y").find_all("text")
+
+
+def test_a_title_aligns_with_the_words_text_align_takes_everywhere() -> None:
+    title = svg.charts.Title("Sales", width=200, text_align="center")
+    assert title.find_all("text")[0].get("x") == 100 and title.find_all("text")[0].get("text-anchor") == "middle"
+    with pytest.raises(ValueError, match=r"unknown title text_align 'middle': use 'start', 'center' or 'end'"):
+        svg.charts.Title("Sales", text_align="middle")
+
+
 def test_negative_bars_hang_from_the_zero_line() -> None:
     chart = svg.charts.Bar([3, -2], labels=["up", "down"])
     up, down = chart.find_all("rect")

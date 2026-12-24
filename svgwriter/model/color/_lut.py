@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING, Any, TypeAlias
 
 from ..._internal._color._icc_constants import CUBE_DIGITS, CUBE_SIZE, CUBE_SUFFIX, ICC_SIGNATURE
 from ..._internal._lazy import lazy_numpy
+from ..._internal._messages import count
 
 if TYPE_CHECKING:
     import numpy as np
@@ -169,7 +170,7 @@ def cube_text(look: Callable[[Any], Any] | LookLike, size: int = CUBE_SIZE, titl
     result = look(Color(grid))
     values = result.to("srgb").channels if isinstance(result, Color) else np.asarray(result, dtype=float)[..., :3]
     if values.shape != grid.shape:
-        raise ValueError(f"the look returned shape {values.shape} for {len(grid)} colors; return one color per color")
+        raise ValueError(f"the look returned shape {values.shape} for {count(len(grid), 'color')}; return one color per color")
     lines = [f'TITLE "{title}"'] if title else []
     lines.append(f"LUT_3D_SIZE {int(size)}")
     lines += [" ".join(f"{value:.{CUBE_DIGITS}f}" for value in row) for row in np.clip(values, 0.0, 1.0)]

@@ -8,6 +8,7 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._lazy import lazy_numpy
+from ..._internal._messages import count
 from ..attributes.names import KNOWN_ATTRIBUTES, svg_name
 from ..elements.core import Element
 from ._batch import Batch
@@ -421,7 +422,7 @@ def instances(shape: Element | Sequence[Element], x: ArrayLike, y: ArrayLike, *,
     if picks is not None:
         picks = picks.astype(np.int64)
         if picks.size and (picks.min() < 0 or picks.max() >= len(sources)):
-            raise ValueError(f"pick must be a position among the {len(sources)} shapes, got {picks.min()}..{picks.max()}")
+            raise ValueError(f"pick must be a position among the {count(len(sources), 'shape')}, got {picks.min()}..{picks.max()}")
     copies = []
     for source in sources:
         copy = source.clone()
