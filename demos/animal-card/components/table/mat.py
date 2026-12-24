@@ -27,11 +27,13 @@ def zone(name: str, *, opponent: bool = False, y: float = MAT_TOP) -> Placement:
     return flat(-x, -z, y=y, turned=True) if opponent else flat(x, z, y=y)
 
 
-def _rounded(where: Placement, radius: float, samples: int = 48) -> list[np.ndarray]:
-    """The outline of the rectangle *where* with corners rounded by *radius*, as world points."""
+def _rounded(where: Placement, radius: float) -> list[np.ndarray]:
+    """The outline of the rectangle *where* with corners rounded by *radius*, as world points close enough together
+    that each corner keeps its curve."""
     width, depth = where.size
     corner = where.center - where.across * width / 2 - where.down * depth / 2
-    outline = svg.rect(0, 0, width, depth, rx=radius).sample(samples)
+    rounded = svg.rect(0, 0, width, depth, rx=radius)
+    outline = rounded.sample(int(rounded.length / (radius * 0.25)))
     return [corner + where.across * x + where.down * z for x, z in outline]
 
 
