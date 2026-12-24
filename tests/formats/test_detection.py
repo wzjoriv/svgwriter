@@ -11,10 +11,12 @@ import svgwriter as svg
 from svgwriter.errors import UnknownNameError
 
 # Writer name -> the reader that reads its output back.
-READER_OF = {"svg": "svg", "svgz": "svg", "sprite": "svg", "html": "html", "pptx": "pptx", "docx": "docx", "xlsx": "xlsx",
+READER_OF = {"svg": "svg", "svgz": "svg", "sprite": "sprite", "html": "html", "pptx": "pptx", "docx": "docx", "xlsx": "xlsx",
              "dxf": "dxf", "hpgl": "hpgl", "gcode": "gcode", "fcm": "fcm", "tiff": "tiff", "png": "png", "jpeg": "jpeg",
              "webp": "webp", "bmp": "bmp", "gif": "gif", "pnm": "pnm", "ico": "ico", "icns": "icns",
              "excalidraw": "excalidraw", "drawio": "drawio", "geojson": "geojson", "wkt": "wkt", "pdf": "pdf", "tikz": "tikz", "eps": "eps"}
+# Writer name -> the more general readers whose format its output also is, asked after its own reader.
+ALSO_READ_BY = {"sprite": ["svg"]}
 # Hand-written samples of the read-only formats.
 SOURCES = {
     "dot": b"/* graph */\n// note\ndigraph G {\n  a -> b;\n}\n",
@@ -58,12 +60,13 @@ def test_every_readable_format_recognizes_something() -> None:
 def test_each_sample_is_recognized_by_exactly_its_reader(samples: dict[str, tuple[str, bytes]], name: str) -> None:
     reader, data = samples[name]
     hits = [found for found in svg.formats.readers() if svg.formats.get(found).recognizes(data)]
-    assert hits == [reader]
+    assert sorted(hits) == sorted([reader, *ALSO_READ_BY.get(name, [])])
+    assert all(svg.formats.get(reader).priority > svg.formats.get(other).priority for other in ALSO_READ_BY.get(name, []))
     assert svg.formats.detect(data).name == reader
     assert svg.registry.format._identify(data).name == reader
 
 
-@pytest.mark.parametrize("writer", ["svg", "svgz", "png", "pdf", "eps", "tikz", "excalidraw", "drawio", "dxf",
+@pytest.mark.parametrize("writer", ["svg", "svgz", "sprite", "png", "pdf", "eps", "tikz", "excalidraw", "drawio", "dxf",
                                     "hpgl", "gcode", "fcm", "html", "pptx", "tiff", "ico", "pnm"])
 def test_written_files_read_back_without_a_format(samples: dict[str, tuple[str, bytes]], writer: str) -> None:
     _, data = samples[writer]
@@ -215,6 +218,15 @@ def test_detect_weighs_content_then_mime_then_extension(samples: dict[str, tuple
     assert _name(svg.formats.detect(b"plain words", mime="text/markdown", name="a.txt")) == "markdown"
     assert _name(svg.formats.detect(b"plain words", name="notes.md")) == "markdown"
     assert _name(svg.formats.detect(b"plain words", mime="application/x-unknown", name="notes.md")) == "markdown"
+
+
+def test_a_sprite_is_told_from_plain_svg_by_its_content_before_any_mime_or_name(samples: dict[str, tuple[str, bytes]]) -> None:
+    sheet, drawing = samples["sprite"][1], samples["svg"][1]
+    sprite_mime = svg.formats.get("sprite").mime
+    assert _name(svg.formats.detect(sheet, mime="image/svg+xml", name="icons.svg")) == "sprite"
+    assert _name(svg.formats.detect(drawing, mime=sprite_mime, name="icons.sprite.svg")) == "svg"
+    assert svg.formats.get(mime=sprite_mime) is svg.formats.get("sprite")
+    assert svg.formats.get(mime="image/svg+xml") is svg.formats.get("svg")
 
 
 def _name(found: svg.formats.Format | None) -> str:

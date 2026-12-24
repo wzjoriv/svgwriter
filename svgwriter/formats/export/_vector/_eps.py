@@ -20,6 +20,7 @@ from ...._internal._numbers import format_number
 from ...._internal._typography._emoji import color_glyph_images
 from ....model.transform.matrix import Matrix
 from .._fallback import FALLBACK_DPI, Fallback, effect_scale
+from .._metadata import title_of
 from .._units import unit_scale
 from ._constants import (
     AXIAL,
@@ -30,7 +31,6 @@ from ._constants import (
     EPS_JOINS,
     EPS_PRECISION,
     HEX_LINE,
-    LEVEL_LINE,
     MASK_COVERAGE,
     MONOSPACE_WORDS,
     POSTSCRIPT_FONTS,
@@ -45,6 +45,7 @@ if TYPE_CHECKING:
     from ...._internal._flat._text_runs import TextRun
     from ....document import Document
     from ....model.color.color import Color
+    from ....model.pathdata.data import PathData
 
 __all__ = ["to_eps"]
 
@@ -53,9 +54,9 @@ def _n(value: float) -> str:
     return format_number(value, EPS_PRECISION)
 
 
-def _path(item: Item, height: float) -> str:
+def _path(data: PathData, height: float) -> str:
     parts = ["newpath"]
-    for op, args in to_cubic(item.data):
+    for op, args in to_cubic(data):
         flipped = [v if i % 2 == 0 else height - v for i, v in enumerate(args)]
         coords = " ".join(_n(v) for v in flipped)
         parts.append({"M": f"{coords} moveto", "L": f"{coords} lineto", "C": f"{coords} curveto",
@@ -117,6 +118,14 @@ def _masked_image(image: Any, matrix: Matrix, height: float) -> str:
         "/DataSource currentfile /ASCII85Decode filter /FlateDecode filter >>",
         ">> image", *_packed(color), "grestore",
     ])
+
+
+def _dsc_text(text: str) -> str:
+    """*text* on one line for a DSC comment: as it is when ASCII, else a PostScript string of its UTF-8 bytes."""
+    line = " ".join(text.split())
+    if line.isascii() and not line.startswith("("):
+        return line
+    return "(" + "".join(chr(b) if 32 <= b < 127 and b not in b"()\\" else f"\\{b:03o}" for b in line.encode()) + ")"
 
 
 def _ink(color: Color) -> bool:
@@ -198,34 +207,50 @@ def _stroke_style(width: float) -> str:
 
 
 def _text(run: TextRun, height: float) -> str:
-    """A text run as PostScript ``show`` in a standard font, or its glyph outlines when it is not ASCII.
+    """A text run as PostScript ``show`` in a standard font.
 
     Its outline is stroked over the fill, or under it when its ``paint-order`` asks for the stroke first.
     """
-    from ....ops._text_ops import text_outline
+    frame = Matrix(1, 0, 0, -1, 0, height) @ run.matrix @ Matrix.scale(1, -1)
+    escaped = "".join(PS_ESCAPES.get(char, char) for char in run.text)
+    fill = [_set_color(run.fill), f"0 0 moveto ({escaped}) {_shown(run)}"] if run.fill is not None else []
+    stroke = ([_charpath(run), _set_color(run.stroke), _stroke_style(run.stroke_width), "stroke"]
+              if run.stroke is not None and run.stroke_width > 0 else [])
+    return "\n".join([
+        "gsave", f"[{' '.join(_n(v) for v in frame.to_tuple())}] concat",
+        f"/{_postscript_font(run)} findfont {_n(run.size)} scalefont setfont",
+        *(stroke + fill if run.stroke_first else fill + stroke), "grestore",
+    ])
 
-    flip = Matrix(1, 0, 0, -1, 0, height)
-    stroked = run.stroke is not None and run.stroke_width > 0
-    if run.text.isascii():
-        frame = flip @ run.matrix @ Matrix.scale(1, -1)
-        escaped = "".join(PS_ESCAPES.get(char, char) for char in run.text)
-        fill = [_set_color(run.fill), f"0 0 moveto ({escaped}) {_shown(run)}"] if run.fill is not None else []
-        stroke = ([_charpath(run), _set_color(run.stroke), _stroke_style(run.stroke_width), "stroke"]
-                  if stroked and run.stroke is not None else [])
-        return "\n".join([
-            "gsave", f"[{' '.join(_n(v) for v in frame.to_tuple())}] concat",
-            f"/{_postscript_font(run)} findfont {_n(run.size)} scalefont setfont",
-            *(stroke + fill if run.stroke_first else fill + stroke), "grestore",
-        ])
-    outline = text_outline(run.text, font_family=run.family, font_size=run.size,
-                           font_weight="bold" if run.bold else "normal",
-                           font_style="italic" if run.italic else "normal").transformed(run.matrix)
-    path = _path(Item(outline, run.fill, 1.0, False, None, 1.0, 0.0, "butt", "miter", DEFAULT_MITER, ()), height)
-    fill = [path, _set_color(run.fill), "fill"] if run.fill is not None else []
-    scale = math.sqrt(abs(run.matrix.determinant))
-    stroke = ([path, _set_color(run.stroke), _stroke_style(run.stroke_width * scale), "stroke"]
-              if stroked and run.stroke is not None else [])
-    return "\n".join(stroke + fill if run.stroke_first else fill + stroke)
+
+def _shown_text(text: Any) -> bool:
+    """Whether a text of the render tree is written with ``show``: ASCII the standard fonts hold, drawn as real glyphs."""
+    from ...._internal._render._rendering import native_text
+
+    return text.text_content.isascii() and native_text(text)
+
+
+def _painted(item: Item, height: float) -> list[str]:
+    """The PostScript that fills (or shades) and strokes *item*."""
+    lines: list[str] = []
+    path = _path(item.data, height)
+    if item.shading is not None:
+        lines += ["gsave", path, "eoclip" if item.evenodd else "clip", _shfill(item.shading, height), "grestore"]
+    elif item.fill is not None:
+        lines += [path, _set_color(item.fill), "eofill" if item.evenodd else "fill"]
+    if item.stroke is not None and item.stroke_width > 0:
+        dashes = " ".join(_n(d) for d in item.dashes)
+        lines += [path, _set_color(item.stroke), f"{_n(item.stroke_width)} setlinewidth",
+                  f"{EPS_CAPS.get(item.linecap, 0)} setlinecap {EPS_JOINS.get(item.linejoin, 0)} setlinejoin",
+                  f"{_n(item.miter_limit)} setmiterlimit [{dashes}] {_n(item.dash_offset if dashes else 0)} setdash",
+                  "stroke"]
+    return lines
+
+
+def _translucent(item: Item) -> bool:
+    return ((item.fill is not None or item.shading is not None) and item.fill_opacity < 1) or (
+        item.stroke is not None and item.stroke_width > 0 and item.stroke_opacity < 1) or (
+        item.shading is not None and any(opacity < 1 for opacity in item.shading.opacities))
 
 
 def to_eps(document: Document, *, text: bool = True, units_per_inch: float = PX_PER_INCH, fallback: Fallback = "image",
@@ -278,9 +303,12 @@ def to_eps(document: Document, *, text: bool = True, units_per_inch: float = PX_
     >>> to_eps(doc).splitlines()[:2]
     ['%!PS-Adobe-3.0 EPSF-3.0', '%%BoundingBox: 0 0 8 8']
     """
+    from ...._internal._flat._text_runs import TextRun
+
     points = PX_PER_PT / unit_scale(document, units_per_inch)
-    scene = flatten(document, handled=frozenset({"image"}), text=text, color_glyphs=False,
-                    effect_scale=effect_scale(fallback, dpi, points * PT_PER_INCH))
+    scene = flatten(document, handled=frozenset({"image"}), keep_text=_shown_text if text else None,
+                    color_glyphs=False, effect_scale=effect_scale(fallback, dpi, points * PT_PER_INCH),
+                    native_clips=True)
     level = BASE_LEVEL
     width, height = scene.width / points, scene.height / points
     lines = [
@@ -288,44 +316,38 @@ def to_eps(document: Document, *, text: bool = True, units_per_inch: float = PX_
         f"%%BoundingBox: 0 0 {math.ceil(width)} {math.ceil(height)}",
         f"%%HiResBoundingBox: 0 0 {_n(width)} {_n(height)}",
         "%%Creator: svgwriter",
+        *([f"%%Title: {_dsc_text(title)}"] if (title := title_of(document)) else []),
         "%%LanguageLevel: {level}",
         "%%EndComments",
         "gsave",
         f"{_n(1 / points)} {_n(1 / points)} scale",
     ]
     translucent = 0
-    for item in scene.painted():
-        if isinstance(item, tuple):
-            if id(item[0]) in scene.fallbacks:
-                level = SHADING_LEVEL
-                lines.append(_masked_image(*item, scene.height))
-            else:
-                level = SHADING_LEVEL
-                lines.append(_image(*item, scene.height))
-            continue
-        if not len(item.data):
-            continue
-        translucent += ((item.fill is not None or item.shading is not None) and item.fill_opacity < 1) or (
-            item.stroke is not None and item.stroke_width > 0 and item.stroke_opacity < 1) or (
-            item.shading is not None and any(opacity < 1 for opacity in item.shading.opacities))
-        path = _path(item, scene.height)
-        if item.shading is not None:
+    clip: str | None = None
+    for entry in scene.painted_with_text():
+        source = entry[0] if isinstance(entry, tuple) else entry.source
+        region = scene.clips.get(id(source)) if source is not None else None
+        outline = None if region is None else _path(region, scene.height)
+        if outline != clip:
+            lines += ["grestore"] if clip is not None else []
+            lines += ["gsave", outline, "clip"] if outline is not None else []
+            clip = outline
+        if isinstance(entry, tuple):
             level = SHADING_LEVEL
-            lines += ["gsave", path, "eoclip" if item.evenodd else "clip", _shfill(item.shading, scene.height),
-                      "grestore"]
-        elif item.fill is not None:
-            lines += [path, _set_color(item.fill), "eofill" if item.evenodd else "fill"]
-        if item.stroke is not None and item.stroke_width > 0:
-            dashes = " ".join(_n(d) for d in item.dashes)
-            lines += [path, _set_color(item.stroke), f"{_n(item.stroke_width)} setlinewidth",
-                      f"{EPS_CAPS.get(item.linecap, 0)} setlinecap {EPS_JOINS.get(item.linejoin, 0)} setlinejoin",
-                      f"{_n(item.miter_limit)} setmiterlimit [{dashes}] 0 setdash", "stroke"]
-    lines += [_text(run, scene.height) for run in scene.texts]
+            lines.append(_masked_image(*entry, scene.height) if id(entry[0]) in scene.fallbacks
+                         else _image(*entry, scene.height))
+        elif isinstance(entry, TextRun):
+            lines.append(_text(entry, scene.height))
+        elif len(entry.data):
+            translucent += _translucent(entry)
+            level = SHADING_LEVEL if entry.shading is not None else level
+            lines += _painted(entry, scene.height)
+    lines += ["grestore"] if clip is not None else []
     for image, matrix in color_glyph_images(document):
         level = SHADING_LEVEL
         lines.append(_masked_image(image, matrix, scene.height))
     lost("translucent shape written opaque (PostScript has no transparency)",
          "translucent shapes written opaque (PostScript has no transparency)", translucent)
     lines += ["grestore", "showpage", "%%EOF"]
-    lines[LEVEL_LINE] = f"%%LanguageLevel: {level}"
+    lines[lines.index("%%LanguageLevel: {level}")] = f"%%LanguageLevel: {level}"
     return "\n".join(lines) + "\n"
