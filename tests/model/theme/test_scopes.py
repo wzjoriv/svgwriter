@@ -113,7 +113,9 @@ class TestSheet:
         assert f".theme-default-dark.theme-default-dark.role-box {{ fill:{DARK.palette.surface.hex}" in rules
         assert f".theme-default-dark.theme-default-dark.role-scope {{ fill:{DARK.palette.foreground.hex};color:" in rules
         assert '<g svgwriter:color-scheme="dark" class="role-scope theme-default-dark">' in out
-        assert 'class="role-box theme-default-dark"' in out and "<text x=\"8\" y=\"20\">plain</text>" in out
+        assert f".theme-default-dark.theme-default-dark.role-lettering {{ fill:{DARK.palette.foreground.hex} }}" in rules
+        assert 'class="role-box theme-default-dark"' in out
+        assert '<text x="8" y="20" class="role-lettering theme-default-dark">plain</text>' in out
         assert f".role-box {{ fill:{LIGHT.palette.surface.hex}" in out
 
     def test_writing_leaves_the_tree_as_it_was(self) -> None:

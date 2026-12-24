@@ -4,6 +4,7 @@ import skia
 
 import svgwriter as svg
 from svgwriter._internal._typography import _fonts, _shaping
+from svgwriter.model.theme.plain import theme_family
 from tests.conftest import box_font
 
 
@@ -81,8 +82,11 @@ def test_text_width_reads_a_role_font_and_given_arguments_win():
         assert svg.ops.text_width("AA", role="label") == pytest.approx(70, abs=0.5)
         box = svg.ops.text_outline("AA", role="label").bbox
         assert box is not None and box.height == pytest.approx(35, abs=0.5)
-    with pytest.raises(ValueError, match="role="):
-        svg.ops.text_width("AA", theme=theme)
+    paper = svg.themes.get("paper")
+    serif = svg.ops.text_width("AA", font_family=theme_family(paper))
+    assert svg.ops.text_width("AA", theme=paper) == serif != svg.ops.text_width("AA")
+    with paper:
+        assert svg.ops.text_width("AA") == serif
     with pytest.raises(svg.errors.ThemeError, match="no role"):
         svg.ops.text_width("AA", role="no.such.role")
 

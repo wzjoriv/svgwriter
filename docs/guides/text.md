@@ -156,7 +156,8 @@ svg.show(word, path)
 
 `role=` measures in a theme role's font: its family, size, weight and style in the theme in effect, or
 in `theme=`. Font arguments given win over the role's, so components size boxes around their labels
-with the same font the theme draws them in.
+with the same font the theme draws them in. Without `role=` or `font_family=`, text is measured in the
+theme's `fonts.family`, the family plain text is drawn in.
 
 ```python
 print(svg.ops.text_width("Revenue", role="chart.title"))
@@ -237,9 +238,9 @@ svgwriter ships one font family, DejaVu Sans in regular and bold, cut down to La
 arrows, currency, math and geometric symbols, with its kerning and ligatures kept. It is a built-in entry
 of `svg.registry.font`, so `font_family="DejaVu Sans"` draws the same glyphs on Windows, macOS, Linux and
 in the browser. Use it for output that must not depend on the fonts a machine has installed, such as
-tests, image comparisons or files built on several machines. The default font does not change: unstyled
-text and `sans-serif` still use the system's sans-serif. The font files are read the first time text uses
-the family.
+tests, image comparisons or files built on several machines. Text without a `font_family` is set in the
+theme's `fonts.family` (Helvetica, then Arial, then DejaVu Sans in the `default` theme), and `sans-serif`
+still uses the system's sans-serif. The font files are read the first time text uses the family.
 
 ```python
 label = svg.text("Total: 42 °C", x=0, y=40, font_family="DejaVu Sans", font_size=32)

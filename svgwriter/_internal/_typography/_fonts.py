@@ -38,6 +38,8 @@ from ._font_match import FaceStyle, instance, layout_font, match_rank, static_fo
 from ._variations import Axes, varied
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     import skia as sk
 
     from ...types import FontWeight
@@ -349,7 +351,7 @@ FONTS.on_change(_resolve_font.cache_clear)
 FONTS.on_change(_font_for.cache_clear)
 
 
-def font_key(source: Any, rules: list[Any]) -> tuple[Any, ...]:
+def font_key(source: Any, rules: list[Any], plain: Callable[[Any], str] | None = None) -> tuple[Any, ...]:
     """``(family, size, weight, italic, language, axes)`` of a text element: everything that picks its glyphs.
 
     Parameters
@@ -358,6 +360,9 @@ def font_key(source: Any, rules: list[Any]) -> tuple[Any, ...]:
         A ``<text>`` or ``<tspan>``.
     rules : list of Rule
         Style sheet rules of its tree.
+    plain : callable, optional
+        Gives the family of *source* when nothing sets one (the theme's, see
+        :func:`~svgwriter.model.theme.plain.plain_family`). Defaults to None, ``sans-serif``.
 
     Returns
     -------
@@ -380,7 +385,10 @@ def font_key(source: Any, rules: list[Any]) -> tuple[Any, ...]:
     while node is not None and language is None:
         language = node.get("xml:lang") or node.get("lang") or None
         node = node.parent
-    return (str(computed(source, "font-family", "sans-serif", rules)), size,
+    family = computed(source, "font-family", None, rules)
+    if family is None:
+        family = DEFAULT_FAMILY if plain is None else plain(source)
+    return (str(family), size,
             font_weight(computed(source, "font-weight", "normal", rules)),
             str(computed(source, "font-style", "", rules)) in ("italic", "oblique"),
             None if language is None else str(language), run_axes(source, size, rules))

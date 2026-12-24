@@ -1177,8 +1177,13 @@ def set_document_theme(root: Element, theme: Theme, *, chosen: bool = True) -> N
 
 
 def set_document_scheme(root: Element, scheme: str | None) -> None:
-    """Record the color scheme of the document whose root is *root*, for :attr:`Element.shown_theme`."""
-    root.__dict__[DOCUMENT_SCHEME_KEY] = scheme
+    """Record the color scheme of the document whose root is *root*, for :attr:`Element.shown_theme`.
+
+    A new scheme counts as a change of the tree: plain text is measured in the family of the side it shows.
+    """
+    if root.__dict__.get(DOCUMENT_SCHEME_KEY) != scheme:
+        root.__dict__[DOCUMENT_SCHEME_KEY] = scheme
+        bump()
 
 
 def scope_theme(element: Element) -> Theme | None:

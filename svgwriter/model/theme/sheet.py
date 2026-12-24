@@ -19,6 +19,7 @@ from ._constants import (
     LIGHT_HOSTS,
     PAGE_UNIT_RE,
     PAINT_PROPERTIES,
+    PLAIN_ROLES,
     ROLE_ATTRIBUTES,
     SHEET_THEME_NAME,
     STYLE_ID,
@@ -484,7 +485,8 @@ def sheet_theme(root: Element) -> Theme | None:
     sheet, so a theme that differs from another only in its sizes is found too. Else the current theme, then the
     first registered theme that does; otherwise the current theme with the sheet's role styles, named as the sheet
     names it (``"document"`` when it does not). A notebook output's sheet counts as well, its ids and classes read
-    without the output's prefix.
+    without the output's prefix. The roles writing gives plain content (``ink``, ``lettering``) count as used when
+    the sheet has them, since a component rebuilt on opening draws its plain text without them.
 
     Parameters
     ----------
@@ -521,9 +523,11 @@ def sheet_theme(root: Element) -> Theme | None:
         return None
     css = sheet.css.replace(scope, "") if scope else sheet.css
     named = sheet.attributes.get(SHEET_THEME_KEY)
+    plain = {role for role in PLAIN_ROLES if f"{Theme.selector(role)} {{" in css}
     for family in sheet_families(None if named is None else str(named)):
         for theme in (family, family.side("light" if family.is_dark else "dark")):
-            roles = used_roles(theme, root, strict=False, prefix=scope)
+            found = plain.union(used_roles(theme, root, strict=False, prefix=scope))
+            roles = [role for role in theme.roles if role in found]
             if css in (theme.to_css(roles).to_css(), sheet_css(theme, roles)):
                 return theme
     prefix = "." + ROLE_CLASS_PREFIX

@@ -228,6 +228,8 @@ __all__ = [
     "LAYER_OPERATIONS",
     "OPERATION_KEY",
     "SCOPE_CLASS_PREFIX",
+    "INK_ROLE",
+    "LETTERING_ROLE",
     "SCOPE_ROLE",
     "SCOPE_SCHEME_KEY",
     "SCOPE_THEME_KEY",
@@ -1163,14 +1165,18 @@ operation, the box points a connector's ends attach at and the name of the theme
 SCOPE_ROLE: Final = "scope"
 """The role a theme scope's element takes while it is written: the scope's ink (``fill`` and ``color``) for the
 unstyled content inside it."""
+INK_ROLE: Final = "ink"
+"""The role strokeless lines take while they are written: a ``stroke`` in the foreground color."""
+LETTERING_ROLE: Final = "lettering"
+"""The role text without a fill takes while it is written: a ``fill`` in the text color."""
 SCOPE_CLASS_PREFIX: Final = "theme-"
 """The class that marks the elements of a theme scope while it is written (``theme-dark``)."""
 SCOPE_THEME_KEY: Final = f"{{{COMPONENT_NS}}}theme"
 """The attribute holding an element's own theme (a theme, or its name in a parsed file)."""
 SCOPE_SCHEME_KEY: Final = f"{{{COMPONENT_NS}}}color-scheme"
+"""The attribute holding the side an element shows its subtree in (``"light"`` or ``"dark"``)."""
 SHEET_THEME_KEY: Final = f"{{{COMPONENT_NS}}}sheet-theme"
 """The attribute of the theme ``<style>`` holding the name of the theme that wrote it, so reopening finds it."""
-"""The attribute holding the side an element shows its subtree in (``"light"`` or ``"dark"``)."""
 COMPONENT_LIMITS: Final = {
     "params": 1 << 20,
     "depth": 32,
