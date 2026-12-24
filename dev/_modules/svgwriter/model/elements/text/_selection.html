@@ -775,13 +775,13 @@
 
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Tight box around every selected character, in the text's parent coordinates.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        BBox or None</span>
-<span class="sd">            ``None`` when no selected character has an outline.</span>
+<span class="sd">        BBox</span>
+<span class="sd">            The box; :attr:`BBox.empty` when no selected character has an outline.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -790,8 +790,10 @@
 <span class="sd">        &gt;&gt;&gt; line[[0, 4]].bbox.width &gt; line[0].bbox.width</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
-        <span class="n">boxes</span> <span class="o">=</span> <span class="p">[</span><span class="n">box</span> <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ranges</span> <span class="k">if</span> <span class="p">(</span><span class="n">box</span> <span class="o">:=</span> <span class="n">run</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">functools</span><span class="o">.</span><span class="n">reduce</span><span class="p">(</span><span class="k">lambda</span> <span class="n">total</span><span class="p">,</span> <span class="n">box</span><span class="p">:</span> <span class="n">total</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">box</span><span class="p">),</span> <span class="n">boxes</span><span class="p">)</span> <span class="k">if</span> <span class="n">boxes</span> <span class="k">else</span> <span class="kc">None</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">...pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
+
+        <span class="n">boxes</span> <span class="o">=</span> <span class="p">[</span><span class="n">run</span><span class="o">.</span><span class="n">bbox</span> <span class="k">for</span> <span class="n">run</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">ranges</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">functools</span><span class="o">.</span><span class="n">reduce</span><span class="p">(</span><span class="k">lambda</span> <span class="n">total</span><span class="p">,</span> <span class="n">box</span><span class="p">:</span> <span class="n">total</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">box</span><span class="p">),</span> <span class="n">boxes</span><span class="p">)</span> <span class="k">if</span> <span class="n">boxes</span> <span class="k">else</span> <span class="n">BBox</span><span class="o">.</span><span class="n">empty_at</span><span class="p">()</span>
 
 <div class="viewcode-block" id="CharacterSelection.translate">
 <a class="viewcode-back" href="../../../../../reference/elements.html#svgwriter.model.elements.text.CharacterSelection.translate">[docs]</a>

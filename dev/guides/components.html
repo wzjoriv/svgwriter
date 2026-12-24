@@ -510,9 +510,9 @@
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Badge</span><span class="p">(</span><span class="s2">"A"</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badges.svg"</span><span class="p">)</span>
 
-<span class="n">badge</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"badges.svg"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">badge</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>  <span class="c1"># Badge</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">badge</span><span class="p">)</span>
+<span class="n">reopened</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"badges.svg"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">reopened</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>  <span class="c1"># Badge</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">reopened</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>Badge
@@ -1047,7 +1047,7 @@ type of every built-in one.</p>
 every group has it too:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">160</span><span class="p">)</span>
 <span class="n">chart</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">({</span><span class="s2">"Q1"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"Q2"</span><span class="p">:</span> <span class="mi">18</span><span class="p">,</span> <span class="s2">"Q3"</span><span class="p">:</span> <span class="mi">9</span><span class="p">})</span>
-<span class="n">badge</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">Star</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
+<span class="n">star</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">Star</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
 </div>

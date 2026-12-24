@@ -21,9 +21,8 @@ y, x = np.mgrid[0:1:90j, 0:1:160j]                  # a 160 x 90 stand-in for a 
 Path("photo.jpg").write_bytes(svg.Image(np.dstack([0.2 + 0.6 * x, 0.4 + 0.4 * y, 0.9 - 0.5 * x])).encode("jpeg"))
 
 photo = svg.Image.open("photo.jpg", width=120)      # height 67.5, from the picture's shape
-square = {"width": 80, "height": 80}
-fitted = svg.Image.open("photo.jpg", **square, preserve_aspect_ratio="xMidYMid meet")    # all of it
-cropped = svg.Image.open("photo.jpg", **square, preserve_aspect_ratio="xMidYMid slice")  # fills, cropped
+fitted = svg.Image.open("photo.jpg", width=80, height=80, preserve_aspect_ratio="xMidYMid meet")    # all of it
+cropped = svg.Image.open("photo.jpg", width=80, height=80, preserve_aspect_ratio="xMidYMid slice")  # fills, cropped
 print(photo.height, photo.shape, photo.channels)    # 67.5 (90, 160) 3: rows and columns of pixels, channels
 row = svg.Document()
 row += svg.HStack(photo, svg.Overlay(svg.rect(0, 0, 80, 80, fill="#e2e8f0"), fitted), cropped, gap=12, padding=6)

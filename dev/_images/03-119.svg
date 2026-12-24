@@ -1,11 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="320" height="120" viewBox="0 0 320 120" version="1.1">
-  <defs>
-    <marker id="saf967c_marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
-      <polygon points="0,0 10,5 0,10" fill="#334155"/>
-    </marker>
-  </defs>
-  <rect x="0" y="0" width="320" height="120" fill="#f8fafc"/>
-  <rect id="saf967c_rect1" x="20" y="40" width="70" height="40" rx="8" fill="#bae6fd"/>
-  <circle id="saf967c_circle1" cx="250" cy="60" r="24" fill="#fde68a"/>
-  <path d="M90 60 L226 60" marker-end="url(#saf967c_marker1)" fill="none" stroke="#334155" stroke-width="2" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#saf967c_rect1" inkscape:connection-end="#saf967c_circle1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="184" viewBox="0 0 300 184" version="1.1">
+  <rect x="0" y="0" width="300" height="184" rx="16" data-svgwriter-background="true" fill="#14213d"/>
+  <circle cx="80" cy="90" r="52" fill="none" stroke="#fca311" stroke-width="6" stroke-linecap="round" stroke-dasharray="326.7 326.7" stroke-dashoffset="326.7">
+    <animate attributeName="stroke-dashoffset" begin="0.2s" dur="1.2s" fill="freeze" values="326.7;0"/>
+  </circle>
 </svg>

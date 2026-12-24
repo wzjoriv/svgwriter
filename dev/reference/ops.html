@@ -1445,7 +1445,7 @@ places are spaced as in <cite>sample</cite>. The shapes are moved in place, each
 <dd class="field-odd"><p><strong>item</strong> (<a class="reference internal" href="batch.html#svgwriter.model.batch.Batch.shape" title="svgwriter.model.batch.Batch.shape"><em>shape</em></a><em>, </em><a class="reference internal" href="scene3d.html#svgwriter.library.scene3d.Label3D.text" title="svgwriter.library.scene3d.Label3D.text"><em>text</em></a><em>, </em><a class="reference internal" href="geometry.html#svgwriter.model.pathdata.PathData" title="svgwriter.model.pathdata.PathData"><em>PathData</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The outline to measure.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>BBox</em> – The smallest axis-aligned box around the outline.</p>
+<dd class="field-even"><p><em>BBox</em> – The smallest axis-aligned box around the outline; <code class="xref py py-attr docutils literal notranslate"><span class="pre">BBox.empty</span></code> at the origin for an empty one.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
@@ -1453,6 +1453,8 @@ places are spaced as in <cite>sample</cite>. The shapes are moved in place, each
 <span class="gp">&gt;&gt;&gt; </span><span class="n">box</span> <span class="o">=</span> <span class="n">exact_bbox</span><span class="p">(</span><span class="s2">"M0 0 L10 20"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
 <span class="go">(10.0, 20.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">exact_bbox</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">empty</span>
+<span class="go">True</span>
 </pre></div>
 </div>
 </dd></dl>

@@ -1,7 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="200" viewBox="-5 -5 110 110" version="1.1">
-  <g svgwriter:component="tutorial.dial" svgwriter:params="{&quot;value&quot;:0.72,&quot;color&quot;:&quot;#0ea5e9&quot;}" svgwriter:hash="1c72945ae019e3da">
-    <circle cx="50" cy="50" r="42" fill="none" stroke="#e2e8f0" stroke-width="10"/>
-    <circle cx="50" cy="50" r="42" fill="none" stroke="#0ea5e9" stroke-width="10" stroke-dasharray="190.0035 263.8938" transform="rotate(-90 50 50)"/>
-    <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="22" transform="translate(28.1396 57.7183)">72%</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="80" viewBox="0 0 300 80" version="1.1">
+  <defs>
+    <marker id="s94d5ff_marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <polygon points="0,0 10,5 0,10" fill="#334155"/>
+    </marker>
+    <marker id="s94d5ff_marker2" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <polygon points="0,0 10,5 0,10 0,7.5 5,5 0,2.5" fill="#334155"/>
+    </marker>
+    <marker id="s94d5ff_marker3" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <circle cx="5" cy="5" r="5" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="300" height="80" fill="#f8fafc"/>
+  <line x1="20" y1="40" x2="140" y2="40" marker-end="url(#s94d5ff_marker1)" stroke="#334155" stroke-width="2"/>
+  <line x1="160" y1="40" x2="280" y2="40" marker-end="url(#s94d5ff_marker2)" marker-start="url(#s94d5ff_marker3)" stroke="#334155" stroke-width="2"/>
 </svg>

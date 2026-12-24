@@ -503,8 +503,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._sizing</span><span class="w"> </span><span class="kn">import</span> <span class="n">constrain</span><span class="p">,</span> <span class="n">prepare</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Child</span><span class="p">,</span> <span class="n">LayoutLength</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">LayoutLength</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Cascade"</span><span class="p">]</span>
 
@@ -536,7 +535,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    *children : Element</span>
+<span class="sd">    *children : Element or drawable</span>
 <span class="sd">        The content, first at the start of the pile.</span>
 <span class="sd">    offset : (length, length), optional</span>
 <span class="sd">        Step from one child's center to the next, right and down; negative steps pile up or left.</span>
@@ -585,7 +584,7 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="o">*</span><span class="n">children</span><span class="p">:</span> <span class="n">Child</span> <span class="o">|</span> <span class="n">Document</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">children</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
         <span class="n">offset</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">LayoutLength</span><span class="p">,</span> <span class="n">LayoutLength</span><span class="p">]</span> <span class="o">=</span> <span class="n">CASCADE_OFFSET</span><span class="p">,</span>
         <span class="n">reverse</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="n">rotate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span>

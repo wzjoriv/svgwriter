@@ -510,8 +510,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._tracks</span><span class="w"> </span><span class="kn">import</span> <span class="n">auto_place</span><span class="p">,</span> <span class="n">parse_tracks</span><span class="p">,</span> <span class="n">size_tracks</span><span class="p">,</span> <span class="n">subdivide</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Child</span><span class="p">,</span> <span class="n">LayoutLength</span><span class="p">,</span> <span class="n">SizingMode</span><span class="p">,</span> <span class="n">TracksLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">LayoutLength</span><span class="p">,</span> <span class="n">SizingMode</span><span class="p">,</span> <span class="n">TracksLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Grid"</span><span class="p">]</span>
 
@@ -556,7 +555,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    *children : Element</span>
+<span class="sd">    *children : Element or drawable</span>
 <span class="sd">        The content, placed left to right then top to bottom; a :class:`Spacer` leaves a cell empty.</span>
 <span class="sd">    columns : int, str or sequence</span>
 <span class="sd">        A number of equal ``"1fr"`` columns, or one size per column: ``"auto"`` (fits its widest</span>
@@ -600,7 +599,7 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
-        <span class="o">*</span><span class="n">children</span><span class="p">:</span> <span class="n">Child</span> <span class="o">|</span> <span class="n">Document</span><span class="p">,</span>
+        <span class="o">*</span><span class="n">children</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span>
         <span class="n">columns</span><span class="p">:</span> <span class="n">TracksLike</span><span class="p">,</span>
         <span class="n">rows</span><span class="p">:</span> <span class="n">TracksLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
         <span class="n">gap</span><span class="p">:</span> <span class="n">LayoutLength</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">LayoutLength</span><span class="p">,</span> <span class="n">LayoutLength</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span>

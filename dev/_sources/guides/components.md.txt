@@ -17,9 +17,9 @@ doc = svg.Document(100, 40)
 doc.add(Badge("A")).translate(10, 8)
 doc.save("badges.svg")
 
-badge = svg.Document.open("badges.svg")[0]
-print(type(badge).__name__)  # Badge
-svg.show(doc, badge)
+reopened = svg.Document.open("badges.svg")[0]
+print(type(reopened).__name__)  # Badge
+svg.show(doc, reopened)
 ```
 
 That is the whole recipe: no registration, no extra methods. Every program draws the file as an ordinary
@@ -431,7 +431,7 @@ every group has it too:
 ```python
 doc = svg.Document(240, 160)
 chart = doc.components.charts.Bar({"Q1": 12, "Q2": 18, "Q3": 9})
-badge = doc.components.Star(200, 30, 20, fill="gold")
+star = doc.components.Star(200, 30, 20, fill="gold")
 doc
 ```
 

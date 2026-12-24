@@ -803,7 +803,7 @@
         <span class="k">return</span> <span class="n">matrix</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox3D</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox3D</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The smallest box around the node's visible meshes, in its parent's coordinates.</span>
 
 <span class="sd">        The box includes the node's transform and, inside a layout such as :class:`~svgwriter.scene3d.Stack3D`,</span>
@@ -812,8 +812,8 @@
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        BBox3D or None</span>
-<span class="sd">            The box, or None when nothing visible is at or below the node.</span>
+<span class="sd">        BBox3D</span>
+<span class="sd">            The box; :attr:`BBox3D.empty` at the node's origin when nothing visible is at or below it.</span>
 
 <span class="sd">        See Also</span>
 <span class="sd">        --------</span>
@@ -827,14 +827,15 @@
 <span class="sd">        BBox3D(x=-1.0, y=0.0, z=-0.5, width=2.0, height=1.0, depth=1.0)</span>
 <span class="sd">        &gt;&gt;&gt; crate.bbox.top_center</span>
 <span class="sd">        Point3D(x=0.0, y=1.0, z=0.0)</span>
-<span class="sd">        &gt;&gt;&gt; scene3d.Group3D().bbox is None</span>
-<span class="sd">        True</span>
+<span class="sd">        &gt;&gt;&gt; scene3d.Group3D().translate(1, 0, 0).bbox</span>
+<span class="sd">        BBox3D.empty_at(1.0, 0.0, 0.0)</span>
 <span class="sd">        """</span>
         <span class="n">slot</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">_slot</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">_box</span><span class="p">(</span><span class="n">mesh_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="k">if</span> <span class="n">slot</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">slot</span><span class="p">))</span>
+        <span class="n">placed</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span> <span class="k">if</span> <span class="n">slot</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">slot</span>
+        <span class="k">return</span> <span class="n">_box</span><span class="p">(</span><span class="n">mesh_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">placed</span><span class="p">),</span> <span class="n">placed</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">t</span><span class="p">))</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">world_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox3D</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">world_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox3D</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The smallest box around the node's visible meshes, in world coordinates.</span>
 
 <span class="sd">        :attr:`bbox` is in the parent's coordinates; this one follows every ancestor's transform and</span>
@@ -842,8 +843,8 @@
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        BBox3D or None</span>
-<span class="sd">            The box, or None when nothing visible is at or below the node.</span>
+<span class="sd">        BBox3D</span>
+<span class="sd">            The box; :attr:`BBox3D.empty` at the node's origin when nothing visible is at or below it.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -860,11 +861,12 @@
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">bbox</span>
         <span class="n">slot</span> <span class="o">=</span> <span class="n">parent</span><span class="o">.</span><span class="n">_slot</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
         <span class="n">base</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">parent</span><span class="o">.</span><span class="n">world_matrix</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">_box</span><span class="p">(</span><span class="n">mesh_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">base</span> <span class="k">if</span> <span class="n">slot</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">base</span> <span class="o">@</span> <span class="n">slot</span><span class="p">))</span>
+        <span class="n">placed</span> <span class="o">=</span> <span class="n">base</span> <span class="k">if</span> <span class="n">slot</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">base</span> <span class="o">@</span> <span class="n">slot</span>
+        <span class="k">return</span> <span class="n">_box</span><span class="p">(</span><span class="n">mesh_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">placed</span><span class="p">),</span> <span class="n">placed</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">t</span><span class="p">))</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">_local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox3D</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox3D</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The box in the node's own coordinates, before its transform."""</span>
-        <span class="k">return</span> <span class="n">_box</span><span class="p">(</span><span class="n">mesh_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">t</span><span class="p">))))</span>
+        <span class="k">return</span> <span class="n">_box</span><span class="p">(</span><span class="n">mesh_points</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">t</span><span class="p">))),</span> <span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
 
 <div class="viewcode-block" id="Node.clone">
 <a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Node.clone">[docs]</a>
@@ -1078,8 +1080,11 @@
     <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">concatenate</span><span class="p">(</span><span class="n">clouds</span><span class="p">)</span> <span class="k">if</span> <span class="n">clouds</span> <span class="k">else</span> <span class="kc">None</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_box</span><span class="p">(</span><span class="n">points</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox3D</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">points</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">BBox3D</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="n">points</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">points</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_box</span><span class="p">(</span><span class="n">points</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">origin</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox3D</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The box around *points*; without points, the empty box where *origin* (a 4x4 matrix) puts the node's origin."""</span>
+    <span class="k">if</span> <span class="n">points</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">BBox3D</span><span class="o">.</span><span class="n">empty_at</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">origin</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">/</span> <span class="n">origin</span><span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">]))</span>
+    <span class="k">return</span> <span class="n">BBox3D</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="n">points</span><span class="o">.</span><span class="n">min</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="n">points</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
 
 
 <span class="n">_RENAMED</span><span class="p">:</span> <span class="n">Final</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"bounds"</span><span class="p">:</span> <span class="s2">"bbox (a BBox3D)"</span><span class="p">,</span> <span class="s2">"world_bounds"</span><span class="p">:</span> <span class="s2">"world_bbox (a BBox3D)"</span><span class="p">,</span>

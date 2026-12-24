@@ -492,7 +492,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">numbers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Real</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">TypeVar</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._boxes</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_box</span><span class="p">,</span> <span class="n">cached_shape_box</span><span class="p">,</span> <span class="n">shape_bounded</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._boxes</span><span class="w"> </span><span class="kn">import</span> <span class="n">cached_box</span><span class="p">,</span> <span class="n">cached_shape_box</span><span class="p">,</span> <span class="n">measured_box</span><span class="p">,</span> <span class="n">shape_bounded</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">MATRIX_3D</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">moved</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._lazy</span><span class="w"> </span><span class="kn">import</span> <span class="n">lazy_numpy</span>
@@ -572,7 +572,7 @@
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="k">continue</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Transformable</span><span class="p">):</span>
-            <span class="n">box</span> <span class="o">=</span> <span class="n">child</span><span class="o">.</span><span class="n">bbox</span>
+            <span class="n">box</span> <span class="o">=</span> <span class="n">measured_box</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span>
         <span class="k">elif</span> <span class="n">child</span><span class="o">.</span><span class="n">tag</span> <span class="o">==</span> <span class="s2">"svg"</span><span class="p">:</span>
             <span class="n">box</span> <span class="o">=</span> <span class="n">positioned_bbox</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
@@ -677,28 +677,30 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">matrix</span> <span class="o">=</span> <span class="n">value</span>
 
     <span class="nd">@property</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Bounding box in local coordinates (before :attr:`t`), if known.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Bounding box in local coordinates (before :attr:`t`).</span>
 
 <span class="sd">        Kept until anything changes, so repeated reads cost nothing.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
-<span class="sd">        BBox or None</span>
-<span class="sd">            The box, or None when the element has no known extent.</span>
+<span class="sd">        BBox</span>
+<span class="sd">            The box; :attr:`BBox.empty` at the local origin when the element has no extent.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; svg.rect(1, 2, 3, 4).local_bbox</span>
 <span class="sd">        BBox(x=1.0, y=2.0, width=3.0, height=4.0)</span>
+<span class="sd">        &gt;&gt;&gt; svg.group().local_bbox.empty</span>
+<span class="sd">        True</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="n">shape_bounded</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-            <span class="k">return</span> <span class="n">cached_shape_box</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"local"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_local_bbox</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">cached_box</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"local"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_local_bbox</span><span class="p">)</span>
+        <span class="n">box</span> <span class="o">=</span> <span class="p">(</span><span class="n">cached_shape_box</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"local"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_local_bbox</span><span class="p">)</span> <span class="k">if</span> <span class="n">shape_bounded</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+               <span class="k">else</span> <span class="n">cached_box</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"local"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_local_bbox</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">box</span> <span class="k">if</span> <span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">BBox</span><span class="o">.</span><span class="n">empty_at</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_local_bbox</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BBox</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Compute :attr:`local_bbox`; subclasses with an extent override this."""</span>
+<span class="w">        </span><span class="sd">"""Compute :attr:`local_bbox`; subclasses with an extent override this, returning None for no extent."""</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 
 </pre></div>

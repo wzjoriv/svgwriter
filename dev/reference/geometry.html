@@ -2490,7 +2490,9 @@ applied first) and also accepts single operations and matrices.</p>
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">BBox</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">width</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/model/pathdata/data.html#BBox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.pathdata.BBox" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">_BBoxFields</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">BoxPoints</span></code></p>
 <p>Axis-aligned bounding box.</p>
-<p>A named tuple, so it unpacks as <code class="docutils literal notranslate"><span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">width,</span> <span class="pre">height</span></code>.</p>
+<p>A named tuple, so it unpacks as <code class="docutils literal notranslate"><span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">width,</span> <span class="pre">height</span></code>. Elements always have one: an element with
+nothing to measure (an empty group or path, text without glyphs) has an <em>empty</em> box at its origin,
+with zero width and height, <a class="reference internal" href="#svgwriter.model.pathdata.BBox.empty" title="svgwriter.model.pathdata.BBox.empty"><code class="xref py py-attr docutils literal notranslate"><span class="pre">empty</span></code></a> true and a false truth value. Unions skip empty boxes.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -2506,6 +2508,8 @@ applied first) and also accepts single operations and matrices.</p>
 <dl class="simple">
 <dt><a class="reference internal" href="#svgwriter.model.pathdata.PathData.bbox" title="svgwriter.model.pathdata.PathData.bbox"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PathData.bbox</span></code></a></dt><dd><p>The bounding box of path data.</p>
 </dd>
+<dt><a class="reference internal" href="#svgwriter.model.pathdata.BBox.empty_at" title="svgwriter.model.pathdata.BBox.empty_at"><code class="xref py py-obj docutils literal notranslate"><span class="pre">empty_at</span></code></a></dt><dd><p>An empty box at a point.</p>
+</dd>
 </dl>
 </div>
 <p class="rubric">Examples</p>
@@ -2513,8 +2517,55 @@ applied first) and also accepts single operations and matrices.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">h</span> <span class="o">=</span> <span class="n">BBox</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">w</span><span class="p">,</span> <span class="n">h</span>
 <span class="go">(3, 4)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">()</span><span class="o">.</span><span class="n">bbox</span>
+<span class="go">BBox.empty_at(0.0, 0.0)</span>
 </pre></div>
 </div>
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.model.pathdata.BBox.empty_at">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">empty_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/pathdata/data.html#BBox.empty_at"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.pathdata.BBox.empty_at" title="Link to this definition">¶</a></dt>
+<dd><p>Return an empty box at a point: what an element with nothing to measure reports.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Where the box sits, usually the element’s origin. Defaults to 0.</p></li>
+<li><p><strong>y</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Where the box sits, usually the element’s origin. Defaults to 0.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>BBox</em> – A box of zero width and height whose <a class="reference internal" href="#svgwriter.model.pathdata.BBox.empty" title="svgwriter.model.pathdata.BBox.empty"><code class="xref py py-attr docutils literal notranslate"><span class="pre">empty</span></code></a> is true.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.pathdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">box</span> <span class="o">=</span> <span class="n">BBox</span><span class="o">.</span><span class="n">empty_at</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">box</span><span class="o">.</span><span class="n">empty</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="nb">bool</span><span class="p">(</span><span class="n">box</span><span class="p">)</span>
+<span class="go">(True, 0.0, False)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">BBox</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">box</span><span class="p">)</span>
+<span class="go">BBox(x=0, y=0, width=2, height=2)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.pathdata.BBox.empty">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">empty</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#svgwriter.model.pathdata.BBox.empty" title="Link to this definition">¶</a></dt>
+<dd><p>the element has no extent, so the box only marks its origin.</p>
+<p>A zero-size box of a real point (a path of one point, a line of zero length) is not empty.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">()</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">empty</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">empty</span>
+<span class="go">(True, False)</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>Whether nothing was measured</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.BBox.from_points">
 <span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_points</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">points</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable" title="(in Python v3.15)"><span class="pre">Iterable</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#svgwriter.model.transform.Point" title="svgwriter.model.transform.matrix.Point"><span class="pre">Point</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/pathdata/data.html#BBox.from_points"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.pathdata.BBox.from_points" title="Link to this definition">¶</a></dt>
@@ -2524,13 +2575,15 @@ applied first) and also accepts single operations and matrices.</p>
 <dd class="field-odd"><p><strong>points</strong> (<em>iterable</em><em> of </em><a class="reference internal" href="#svgwriter.model.transform.Point" title="svgwriter.model.transform.Point"><em>Point</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em> of </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) – The points to enclose.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>BBox</em> – The enclosing box; an empty input gives a zero box at the origin.</p>
+<dd class="field-even"><p><em>BBox</em> – The enclosing box; an empty input gives an empty box at the origin.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.pathdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">BBox</span><span class="o">.</span><span class="n">from_points</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])</span>
 <span class="go">BBox(x=0, y=0, width=4, height=2)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">BBox</span><span class="o">.</span><span class="n">from_points</span><span class="p">([])</span><span class="o">.</span><span class="n">empty</span>
+<span class="go">True</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -2538,19 +2591,21 @@ applied first) and also accepts single operations and matrices.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.BBox.union">
 <span class="sig-name descname"><span class="pre">union</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/model/pathdata/data.html#BBox.union"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.pathdata.BBox.union" title="Link to this definition">¶</a></dt>
-<dd><p>Return the smallest box containing this box and another.</p>
+<dd><p>Return the smallest box containing this box and another; an empty box adds nothing.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>other</strong> (<a class="reference internal" href="#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.BBox"><em>BBox</em></a>) – The box to merge with.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>BBox</em> – The combined box.</p>
+<dd class="field-even"><p><em>BBox</em> – The combined box; empty only when both are.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.pathdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">BBox</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">BBox</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">BBox</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
 <span class="go">BBox(x=0, y=0, width=11, height=11)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">BBox</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="n">BBox</span><span class="o">.</span><span class="n">empty_at</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="go">BBox(x=5, y=5, width=1, height=1)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -3599,19 +3654,19 @@ transformation with <code class="docutils literal notranslate"><span class="pre"
 </div>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.pathdata.PathData.bbox">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bbox</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="reference internal" href="../_modules/svgwriter/model/pathdata/data.html#PathData.bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.pathdata.PathData.bbox" title="Link to this definition">¶</a></dt>
-<dd><p>Exact bounding box, or <code class="docutils literal notranslate"><span class="pre">None</span></code> for empty data.</p>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">bbox</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.model.pathdata.BBox" title="svgwriter.model.pathdata.data.BBox"><span class="pre">BBox</span></a></span><a class="reference internal" href="../_modules/svgwriter/model/pathdata/data.html#PathData.bbox"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.model.pathdata.PathData.bbox" title="Link to this definition">¶</a></dt>
+<dd><p>Exact bounding box; empty data has an empty box at the origin.</p>
 <p>Computed from the segment ends and the analytic extremes of curves and arcs (<a class="reference internal" href="#svgwriter.model.pathdata.PathData.extremes" title="svgwriter.model.pathdata.PathData.extremes"><code class="xref py py-meth docutils literal notranslate"><span class="pre">extremes()</span></code></a>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p><em>BBox or None</em> – The box around the outline, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when there are no points.</p>
+<dd class="field-odd"><p><em>BBox</em> – The box around the outline; <a class="reference internal" href="#svgwriter.model.pathdata.BBox.empty" title="svgwriter.model.pathdata.BBox.empty"><code class="xref py py-attr docutils literal notranslate"><span class="pre">BBox.empty</span></code></a> when there are no points.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.pathdata</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">PathData</span><span class="p">(</span><span class="s2">"M0 0 L10 0 L10 10"</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span>
 <span class="go">BBox(x=0.0, y=0.0, width=10.0, height=10.0)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">PathData</span><span class="p">()</span><span class="o">.</span><span class="n">bbox</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">PathData</span><span class="p">()</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">empty</span>
 <span class="go">True</span>
 </pre></div>
 </div>
@@ -4105,6 +4160,8 @@ node has both coordinates.</p>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.BBox"><code class="docutils literal notranslate"><span class="pre">BBox</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.model.pathdata.BBox.empty_at"><code class="docutils literal notranslate"><span class="pre">BBox.empty_at()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.pathdata.BBox.empty"><code class="docutils literal notranslate"><span class="pre">BBox.empty</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.BBox.from_points"><code class="docutils literal notranslate"><span class="pre">BBox.from_points()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.pathdata.BBox.union"><code class="docutils literal notranslate"><span class="pre">BBox.union()</span></code></a></li>
 </ul>

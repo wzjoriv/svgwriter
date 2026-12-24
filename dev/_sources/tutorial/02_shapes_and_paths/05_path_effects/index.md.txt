@@ -78,7 +78,7 @@ def spikes(data: svg.PathData, *, points: int = 8, depth: float = 0.5) -> svg.Pa
         r = radius if index % 2 == 0 else radius * depth
         angle = math.pi * index / points - math.pi / 2
         corners.append((cx + r * math.cos(angle), cy + r * math.sin(angle)))
-    return svg.polygon(corners).to_path().get("d")
+    return svg.polygon(corners).to_path().d
 
 
 compass = svg.circle(380, 48, 26, fill=INK).path_effect("spikes", points=8, depth=0.35)
