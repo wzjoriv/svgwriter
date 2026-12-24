@@ -148,7 +148,7 @@ shelf.save("01_shelf_tags.svg")
 shelf
 ```
 
-<p align="center"><img src="outputs/15-1.png" alt="Figure 7 of Layout" width="480"></p>
+<p align="center"><img src="outputs/15-1.svg" alt="Figure 7 of Layout" width="480"></p>
 
 A layout can float a child, too. `display.pin` puts a memory badge on the display's top-right corner
 without changing the display's size, and a `TextBlock` wraps a long note to the card's width,
@@ -167,7 +167,7 @@ doc.save("01_calculator_note.svg")
 doc
 ```
 
-<p align="center"><img src="outputs/17-1.png" alt="Figure 8 of Layout" width="352"></p>
+<p align="center"><img src="outputs/17-1.svg" alt="Figure 8 of Layout" width="352"></p>
 
 Two more layouts. A `Cascade` piles its children, each one `offset` further on and turned by an angle from
 the `rotate` range, like notes dropped on a desk. A `Callout` is a speech bubble: its outline fits the text
@@ -187,7 +187,7 @@ desk.save("01_callouts.svg")
 desk
 ```
 
-<p align="center"><img src="outputs/19-1.png" alt="Figure 9 of Layout" width="438"></p>
+<p align="center"><img src="outputs/19-1.svg" alt="Figure 9 of Layout" width="438"></p>
 
 `shape=` picks the bubble's outline: `"speech"` (the default), `"rect"`, `"round"`, `"thought"` and
 `"shout"`. Each one fits the text and follows the tail, and `svg.paths.callout(shape=...)` draws the same
