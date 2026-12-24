@@ -11,6 +11,7 @@ from typing import TYPE_CHECKING, Any, cast, overload
 
 from ..._internal._constants import DEFINITION_KEY
 from ..._internal._generation import generation, set_generation
+from ..._internal._numbers import is_real
 from ..._internal._parts import Parts, adopt, part_map
 from ...model.elements import Element, Group, Symbol, Use
 from ._constants import BOARD, GRID, LINK, NAME, PART, STYLE, SYMBOL_PREFIX, VARIANT_SUFFIX
@@ -218,6 +219,8 @@ def icon(name: str, size: float = GRID, *, filled: bool = False, **properties: A
     ------
     UnknownNameError
         If no icon has the name, or more than one ends with it; the message names the closest ones.
+    ValueError
+        If `size` is not a positive length.
 
     See Also
     --------
@@ -240,6 +243,9 @@ def icon(name: str, size: float = GRID, *, filled: bool = False, **properties: A
     >>> svg.icon("heart", filled=True)["heart"].get("fill")
     'currentColor'
     """
+    number = size if is_real(size) else getattr(size, "value", None)
+    if not is_real(number) or number <= 0:  # type: ignore[operator]
+        raise ValueError(f"an icon's size is a positive length, got {size!r}")
     full = ICONS.resolve(name) or name
     draw = ICONS.get(full)
     style: dict[str, Any] = {**STYLE, **properties}

@@ -129,3 +129,15 @@ def test_an_attribute_error_inside_a_property_surfaces_as_itself() -> None:
     with pytest.raises(AttributeError) as raised:
         _ = Badge().label_width
     assert "missing_helper" in str(raised.value) and "label_width" not in str(raised.value)
+
+
+@pytest.mark.parametrize(("make", "message"), [
+    (lambda: svg.circle(0, 0, -3), r"<circle> r must be >= 0, got -3"),
+    (lambda: svg.ellipse(0, 0, 2, -1), r"<ellipse> ry must be >= 0, got -1"),
+    (lambda: svg.Use(width=-3), r"<use> width must be >= 0, got -3"),
+    (lambda: svg.Image(href="a.png", width=10, height=svg.mm(-2)), r"<image> height must be >= 0, got -2mm"),
+    (lambda: svg.rect(0, 0, 1, 1).set("rx", -1), r"<rect> rx must be >= 0, got -1"),
+], ids=["circle", "ellipse", "use", "image", "rect-rx"])
+def test_a_negative_size_or_radius_is_refused(make, message: str) -> None:
+    with pytest.raises(ValueError, match=message):
+        make()

@@ -12,6 +12,7 @@ from ...._internal._constants import INKSCAPE_LABEL
 from ...._internal._generation import _CURRENT
 from ...._internal._ids import next_id
 from ...._internal._messages import suggest
+from ...._internal._numbers import is_real
 from ...._internal._page import page_length, page_unit
 from ...._internal._registry import chainable
 from ...._internal._typing import ElementId, Self
@@ -30,7 +31,14 @@ from ...color import standard_name
 from ...color.color import Color, as_color
 from ...units.lengths import Length, Unit
 from ._categories import Category
-from ._constants import COLOR_ATTRIBUTES, COLOR_OPACITY, HREF_ATTRIBUTES, SWITCH_ATTRIBUTES, XML_NAME_RE
+from ._constants import (
+    COLOR_ATTRIBUTES,
+    COLOR_OPACITY,
+    HREF_ATTRIBUTES,
+    NON_NEGATIVE_ATTRIBUTES,
+    SWITCH_ATTRIBUTES,
+    XML_NAME_RE,
+)
 
 _set_item = dict.__setitem__
 
@@ -41,6 +49,7 @@ __all__ = ["AttributeAccess"]
 
 
 _MARKER_KEYS = frozenset({"marker", "marker-start", "marker-mid", "marker-end"})
+_PRESET_KEYS = _MARKER_KEYS | {"filter"}
 
 
 FOLLOWS_STROKE = "_follows_stroke"
@@ -103,24 +112,27 @@ def follow_strokes(root: Element) -> None:
             defs.remove(marker)
 
 
-def _marker_preset(text: str) -> Any:
-    """The marker a preset name stands for (``marker_end="arrow"``); other values (``url(#id)``, ``none``) as given.
+def _definition_preset(key: str, text: str) -> Any:
+    """The marker or filter a preset name stands for (``marker_end="arrow"``, ``filter="glow"``); other values
+    (``url(#id)``, ``none``, CSS filter functions such as ``blur(2px)``) as given.
 
     Raises
     ------
     UnknownNameError
-        If *text* is neither a reference, a keyword nor a registered marker; the message suggests names.
+        If *text* is a bare name but no registered marker or filter; the message suggests names.
     """
     word = text.strip()
-    if not word or word.startswith("url(") or word.lower() in {"none", "inherit", "initial", "unset"}:
+    if not word or "(" in word or word.lower() in {"none", "inherit", "initial", "unset"}:
         return text
-    from ...._internal._presets import MARKERS
+    from ...._internal._presets import FILTERS, MARKERS
 
-    found = MARKERS.find(word)
+    registry = FILTERS if key == "filter" else MARKERS
+    found = registry.find(word)
     if found is None:
-        raise MARKERS._missing(word)
+        raise registry._missing(word)
     preset = found()
-    object.__setattr__(preset, FOLLOWS_STROKE, True)
+    if registry is MARKERS:
+        object.__setattr__(preset, FOLLOWS_STROKE, True)
     return preset
 
 
@@ -158,6 +170,12 @@ def _colored(marker: Element, color: Color) -> Element:
                 shape.attributes.pop("class")
             shape.fill = color
     return copy
+
+
+def _negative(value: object) -> bool:
+    """Whether *value* is a number or length below zero."""
+    number = value if is_real(value) else getattr(value, "value", None)
+    return is_real(number) and number < 0  # type: ignore[operator]
 
 
 def _check_paint(key: str, text: str) -> None:
@@ -387,10 +405,12 @@ class AttributeAccess(_Host):
         if isinstance(value, bool) and key in SWITCH_ATTRIBUTES:
             value = SWITCH_ATTRIBUTES[key][not value]
         check_dimension(key, value)
+        if key in NON_NEGATIVE_ATTRIBUTES and _negative(value) and self.category is not Category.ANIMATION:
+            raise ValueError(f"<{self.tag}> {key} must be >= 0, got {value}")
         if isinstance(value, str) and key in choices():
             value = normalize_choice(self.tag, key, value)
-        if key in _MARKER_KEYS and isinstance(value, str):
-            value = _marker_preset(value)
+        if key in _PRESET_KEYS and isinstance(value, str):
+            value = _definition_preset(key, value)
         elif key in _MARKER_KEYS and isinstance(value, AttributeAccess) and getattr(value, "tag", "marker") != "marker":
             from ._element_markers import as_marker
 
