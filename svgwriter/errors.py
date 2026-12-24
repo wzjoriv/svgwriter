@@ -37,6 +37,7 @@ from ._internal._errors import (
     ThemeError,
     UnknownAttributeError,
     UnknownKeywordError,
+    UnknownMemberError,
     UnknownNameError,
 )
 
@@ -61,6 +62,7 @@ __all__ = [
     "ThemeError",
     "UnknownAttributeError",
     "UnknownKeywordError",
+    "UnknownMemberError",
     "UnknownNameError",
 ]
 

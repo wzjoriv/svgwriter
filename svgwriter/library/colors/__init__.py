@@ -34,7 +34,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any, Final, overload
 
 from ..._internal._color._icc_constants import CUBE_SIZE
-from ..._internal._errors import UnknownNameError
+from ..._internal._errors import UnknownMemberError, UnknownNameError
 from ..._internal._messages import suggest
 from ..._internal._registry import Catalog
 from ...model.color import NAMED_COLORS, PROFILES, SPACES, Color, as_color, convert_array, parse_color
@@ -360,7 +360,10 @@ def __getattr__(name: str) -> Color:
         raise AttributeError(f"svg.colors.{name} is gone; {_RENAMED[name]}", name=name)
     if name.startswith("_"):
         raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
-    return get(name)
+    try:
+        return get(name)
+    except UnknownNameError as error:
+        raise UnknownMemberError(str(error)) from None
 
 
 def __dir__() -> builtins.list[str]:
