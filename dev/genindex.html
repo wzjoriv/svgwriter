@@ -387,6 +387,7 @@
 <li class="toctree-l1"><a class="reference internal" href="development/key-ideas.html">Key ideas</a></li>
 <li class="toctree-l1"><a class="reference internal" href="development/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="development/registries.html">Registries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="development/formats-and-clipboard.html">Formats, detection and the clipboard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="development/cli.html">Command line</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="reference/document.html">Document</a></li>
@@ -1744,8 +1745,6 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements._behavior.Convertible">Convertible (class in svgwriter.model.elements._behavior)</a>
 </li>
-        <li><a href="reference/clipboard.html#svgwriter.tools.clipboard.ClipboardFormat.converts">converts (ClipboardFormat attribute)</a>
-</li>
         <li><a href="reference/presets.html#svgwriter.library.filters.cool">cool() (in module svgwriter.library.filters)</a>
 </li>
         <li><a href="reference/geometry.html#svgwriter.model.pathdata.ArcTo.coordinates">coordinates (ArcTo attribute)</a>
@@ -2707,6 +2706,8 @@
 </li>
           <li><a href="reference/elements.html#svgwriter.model.elements.Element.find">(Element method)</a>
 </li>
+          <li><a href="reference/formats.html#svgwriter.formats.FormatRegistry.find">(FormatRegistry method)</a>
+</li>
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.find">(Layout method)</a>
 </li>
           <li><a href="reference/registry.html#svgwriter.model.color._registry.ProfileRegistry.find">(ProfileRegistry method)</a>
@@ -2898,9 +2899,11 @@
         </ul></li>
         <li><a href="reference/formats.html#svgwriter.formats.Format">Format (class in svgwriter.formats)</a>
 </li>
-        <li><a href="reference/charts.html#svgwriter.library.charts.ColorBar.format">format (ColorBar attribute)</a>
+        <li><a href="reference/clipboard.html#svgwriter.tools.clipboard.ClipboardFormat.format">format (ClipboardFormat attribute)</a>
 
         <ul>
+          <li><a href="reference/charts.html#svgwriter.library.charts.ColorBar.format">(ColorBar attribute)</a>
+</li>
           <li><a href="reference/ops.html#svgwriter.ops.Face.format">(Face property)</a>
 </li>
           <li><a href="reference/charts.html#svgwriter.library.charts.Histogram.format">(Histogram attribute)</a>
@@ -3127,6 +3130,8 @@
         <ul>
           <li><a href="reference/elements.html#svgwriter.model.elements.Element.get">(Element method)</a>
 </li>
+          <li><a href="reference/formats.html#svgwriter.formats.FormatRegistry.get">(FormatRegistry method)</a>
+</li>
           <li><a href="reference/presets.html#svgwriter.library.colors.get">(in module svgwriter.library.colors)</a>
 </li>
           <li><a href="reference/components.html#svgwriter.library.components.get">(in module svgwriter.library.components)</a>
@@ -3156,6 +3161,8 @@
           <li><a href="reference/registry.html#svgwriter.registry.Registry.get">(Registry method)</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/document.html#svgwriter.Document.get_element_by_id">get_element_by_id() (Document method)</a>
 
         <ul>
@@ -3164,8 +3171,6 @@
           <li><a href="reference/layout.html#svgwriter.model.layout.Layout.get_element_by_id">(Layout method)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/presets.html#svgwriter.library.effects.glass">glass() (in module svgwriter.library.effects)</a>
 
         <ul>
@@ -4241,7 +4246,11 @@
         <ul>
           <li><a href="reference/clipboard.html#svgwriter.tools.clipboard.ClipItem.mime">(ClipItem attribute)</a>
 </li>
+          <li><a href="reference/formats.html#svgwriter.formats.Format.mime">(Format attribute)</a>
+</li>
         </ul></li>
+        <li><a href="reference/formats.html#svgwriter.formats.Format.mimes">mimes (Format attribute)</a>
+</li>
         <li><a href="reference/widgets.html#svgwriter.tools.widgets.NumberInput.min">min (NumberInput attribute)</a>
 
         <ul>
@@ -4264,10 +4273,10 @@
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.text.MissingGlyph">MissingGlyph (class in svgwriter.model.elements.text)</a>
 </li>
-        <li><a href="reference/color.html#svgwriter.Color.mix">mix() (Color method)</a>
-</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference/color.html#svgwriter.Color.mix">mix() (Color method)</a>
+</li>
         <li><a href="reference/units.html#svgwriter.model.units.Unit.MM">MM (Unit attribute)</a>
 </li>
         <li><a href="reference/components.html#svgwriter.library.mockups.Mockup">Mockup (class in svgwriter.library.mockups)</a>
@@ -4610,6 +4619,8 @@
         <li><a href="reference/document.html#svgwriter.Document.open">open() (Document class method)</a>
 
         <ul>
+          <li><a href="reference/formats.html#svgwriter.formats.Format.open">(Format method)</a>
+</li>
           <li><a href="reference/elements.html#svgwriter.model.elements.structure.Image.open">(Image class method)</a>
 </li>
           <li><a href="reference/video.html#svgwriter.motion.video.Video.open">(Video class method)</a>
@@ -4619,11 +4630,11 @@
 </li>
         <li><a href="reference/presets.html#svgwriter.library.markers.open_arrow">open_arrow() (in module svgwriter.library.markers)</a>
 </li>
+        <li><a href="reference/formats.html#svgwriter.formats.Format.opens_files">opens_files (Format property)</a>
+</li>
         <li><a href="reference/elements.html#svgwriter.model.elements.structure.Layer.operation">operation (Layer property)</a>
 </li>
         <li><a href="reference/types.html#svgwriter.types.Operator">Operator (in module svgwriter.types)</a>
-</li>
-        <li><a href="reference/clipboard.html#svgwriter.tools.clipboard.ClipboardFormat.opt_in">opt_in (ClipboardFormat attribute)</a>
 </li>
         <li><a href="reference/types.html#svgwriter.types.OpticalSizing">OpticalSizing (in module svgwriter.types)</a>
 </li>
@@ -4631,9 +4642,11 @@
 </li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
-        <li><a href="reference/widgets.html#svgwriter.tools.widgets.Dropdown.options">options (Dropdown attribute)</a>
+        <li><a href="reference/clipboard.html#svgwriter.tools.clipboard.ClipboardFormat.options">options (ClipboardFormat attribute)</a>
 
         <ul>
+          <li><a href="reference/widgets.html#svgwriter.tools.widgets.Dropdown.options">(Dropdown attribute)</a>
+</li>
           <li><a href="reference/widgets.html#svgwriter.tools.widgets.MultiSelect.options">(MultiSelect attribute)</a>
 </li>
           <li><a href="reference/project.html#svgwriter.tools.project.ProjectConfig.options">(ProjectConfig attribute)</a>
@@ -5317,6 +5330,8 @@
 </li>
         <li><a href="reference/clipboard.html#svgwriter.tools.clipboard.ClipboardFormat.rank">rank (ClipboardFormat attribute)</a>
 </li>
+        <li><a href="reference/formats.html#svgwriter.formats.Format.raster">raster (Format attribute)</a>
+</li>
         <li><a href="reference/elements.html#svgwriter.model.elements._behavior.Convertible.rasterize">rasterize() (Convertible method)</a>
 
         <ul>
@@ -5332,6 +5347,8 @@
         <li><a href="reference/components.html#svgwriter.library.ui.Rating">Rating (class in svgwriter.library.ui)</a>
 </li>
         <li><a href="reference/color.html#svgwriter.Color.ravel">ravel() (Color method)</a>
+</li>
+        <li><a href="reference/clipboard.html#svgwriter.tools.clipboard.ClipboardFormat.read">read (ClipboardFormat attribute)</a>
 </li>
         <li><a href="reference/formats.html#svgwriter.formats.Format.read">read() (Format method)</a>
 
@@ -5429,6 +5446,8 @@
           <li><a href="reference/components.html#svgwriter.library.ui.Toggle.redraw">(Toggle method)</a>
 </li>
         </ul></li>
+        <li><a href="reference/formats.html#svgwriter.formats.Format.refused_options">refused_options (Format attribute)</a>
+</li>
         <li><a href="reference/registry.html#svgwriter.registry.Registry.register">register() (Registry method)</a>
 
         <ul>
@@ -5515,10 +5534,10 @@
 </li>
         <li><a href="reference/scene3d.html#svgwriter.library.scene3d.renderers.RenderResult">RenderResult (class in svgwriter.library.scene3d.renderers)</a>
 </li>
-        <li><a href="reference/io.html#svgwriter.formats.io.SerializeOptions.reopen">reopen (SerializeOptions attribute)</a>
-</li>
     </ul></td>
     <td style="width: 33%; vertical-align: top;"><ul>
+        <li><a href="reference/io.html#svgwriter.formats.io.SerializeOptions.reopen">reopen (SerializeOptions attribute)</a>
+</li>
         <li><a href="reference/layout.html#svgwriter.model.layout.Layout.reorder">reorder() (Layout method)</a>
 </li>
         <li><a href="reference/scene3d.html#svgwriter.library.scene3d.renderers.RenderResult.repaint">repaint (RenderResult attribute)</a>
@@ -7236,6 +7255,8 @@
         <ul>
           <li><a href="reference/scene3d.html#svgwriter.library.scene3d.Camera.target">(Camera property)</a>
 </li>
+          <li><a href="reference/clipboard.html#svgwriter.tools.clipboard.ClipboardFormat.target">(ClipboardFormat property)</a>
+</li>
           <li><a href="reference/elements.html#svgwriter.model.elements.shapes.Connector.target">(Connector property)</a>
 </li>
           <li><a href="reference/attributes.html#svgwriter.model.attributes.IRI.target">(IRI attribute)</a>
@@ -7326,6 +7347,8 @@
         <li><a href="reference/batch.html#svgwriter.model.batch.texts">texts() (in module svgwriter.model.batch)</a>
 </li>
         <li><a href="reference/attributes.html#svgwriter.model.attributes.TextSink">TextSink (class in svgwriter.model.attributes)</a>
+</li>
+        <li><a href="reference/clipboard.html#svgwriter.tools.clipboard.ClipboardFormat.textual">textual (ClipboardFormat property)</a>
 </li>
         <li><a href="reference/theme.html#svgwriter.model.theme.Theme">Theme (class in svgwriter.model.theme)</a>
 </li>
@@ -7961,6 +7984,8 @@
           <li><a href="reference/registry.html#svgwriter.model.color._registry.SpaceRegistry.unregister">(SpaceRegistry method)</a>
 </li>
         </ul></li>
+        <li><a href="reference/clipboard.html#svgwriter.tools.clipboard.ClipboardFormat.unwrap">unwrap (ClipboardFormat attribute)</a>
+</li>
         <li><a href="reference/types.html#svgwriter.types.Update">Update (in module svgwriter.types)</a>
 </li>
         <li><a href="reference/elements.html#svgwriter.model.elements.Element.update">update() (Element method)</a>
@@ -8247,8 +8272,6 @@
           <li><a href="reference/paths.html#svgwriter.library.paths.Wave.width">(Wave property)</a>
 </li>
         </ul></li>
-    </ul></td>
-    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/presets.html#svgwriter.library.path_effects.wiggle">wiggle() (in module svgwriter.library.path_effects)</a>
 
         <ul>
@@ -8257,6 +8280,8 @@
           <li><a href="reference/ops.html#svgwriter.ops.wiggle">(in module svgwriter.ops)</a>
 </li>
         </ul></li>
+    </ul></td>
+    <td style="width: 33%; vertical-align: top;"><ul>
         <li><a href="reference/presets.html#svgwriter.library.effects.wind">wind() (in module svgwriter.library.effects)</a>
 </li>
         <li><a href="reference/components.html#svgwriter.library.mockups.Window">Window (class in svgwriter.library.mockups)</a>
@@ -8299,6 +8324,8 @@
 </li>
         <li><a href="reference/scene3d.html#svgwriter.library.scene3d.Node.world_position">world_position (Node property)</a>
 </li>
+        <li><a href="reference/clipboard.html#svgwriter.tools.clipboard.ClipboardFormat.wrap">wrap (ClipboardFormat attribute)</a>
+</li>
         <li><a href="reference/elements.html#svgwriter.model.elements.filters.EdgeMode.WRAP">WRAP (EdgeMode attribute)</a>
 </li>
         <li><a href="reference/units.html#svgwriter.model.units.Angle.wrap">wrap() (Angle method)</a>
@@ -8306,6 +8333,8 @@
         <li><a href="reference/layout.html#svgwriter.model.layout.TextBlock.wraps">wraps (TextBlock attribute)</a>
 </li>
         <li><a href="reference/formats.html#svgwriter.formats.Format.writable">writable (Format property)</a>
+</li>
+        <li><a href="reference/clipboard.html#svgwriter.tools.clipboard.ClipboardFormat.writable">writable() (ClipboardFormat method)</a>
 </li>
         <li><a href="reference/clipboard.html#svgwriter.tools.clipboard.ClipboardFormat.write">write (ClipboardFormat attribute)</a>
 </li>

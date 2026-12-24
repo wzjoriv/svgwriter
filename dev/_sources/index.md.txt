@@ -78,6 +78,7 @@ guides/extending/index
 development/key-ideas
 development/architecture
 development/registries
+development/formats-and-clipboard
 development/cli
 API reference <reference/index>
 ```

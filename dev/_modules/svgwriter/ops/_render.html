@@ -388,6 +388,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../development/key-ideas.html">Key ideas</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../development/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../development/registries.html">Registries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development/formats-and-clipboard.html">Formats, detection and the clipboard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../development/cli.html">Command line</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/document.html">Document</a></li>
@@ -723,8 +724,12 @@
 
 <span class="k">def</span><span class="w"> </span><span class="nf">rasterize_prepared</span><span class="p">(</span><span class="n">document</span><span class="p">:</span> <span class="n">Document</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">scale</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">1.0</span><span class="p">,</span> <span class="n">pixels</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                        <span class="n">padding</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">background</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">snapshot</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">""":func:`rasterize` on a document already prepared for output (theme applied, layout settled)."""</span>
-    <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">document_size</span><span class="p">(</span><span class="n">document</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">""":func:`rasterize` on a document already prepared for output (theme applied, layout settled).</span>
+
+<span class="sd">    The pixels cover the exact page size times *scale*, rounded up once, so a page in millimeters at a given</span>
+<span class="sd">    resolution gets the pixel count that resolution gives.</span>
+<span class="sd">    """</span>
+    <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="n">page_size</span><span class="p">(</span><span class="n">document</span><span class="p">)</span>
     <span class="n">box</span> <span class="o">=</span> <span class="n">document</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">view_box</span>
     <span class="n">padded</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="k">if</span> <span class="n">padding</span><span class="p">:</span>

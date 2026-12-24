@@ -388,6 +388,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../development/key-ideas.html">Key ideas</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../development/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../development/registries.html">Registries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development/formats-and-clipboard.html">Formats, detection and the clipboard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../development/cli.html">Command line</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/document.html">Document</a></li>
@@ -492,6 +493,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Final</span><span class="p">,</span> <span class="n">cast</span>
@@ -499,11 +501,12 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">SUGGESTIONS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._keywords</span><span class="w"> </span><span class="kn">import</span> <span class="n">Rename</span><span class="p">,</span> <span class="n">renamed_keyword</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._losses</span><span class="w"> </span><span class="kn">import</span> <span class="n">reported</span><span class="p">,</span> <span class="n">reporting</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Registry</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._registry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Registry</span><span class="p">,</span> <span class="n">owner_of</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">UnknownNameError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">DEFAULT_PAGE_OPTION</span><span class="p">,</span>
     <span class="n">DEFAULT_PRIORITY</span><span class="p">,</span>
+    <span class="n">DOCUMENT_MODULE</span><span class="p">,</span>
     <span class="n">EXTENSION_DOT</span><span class="p">,</span>
     <span class="n">OPTION_REFERENCE</span><span class="p">,</span>
     <span class="n">READ_REPORT</span><span class="p">,</span>
@@ -521,9 +524,10 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_keywords</span><span class="p">(</span><span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""The keyword-only parameters of *function* (a class gives its constructor's)."""</span>
+<span class="w">    </span><span class="sd">"""The options of *function*: its keyword-only parameters and those with a default (a class gives its constructor's)."""</span>
     <span class="k">return</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">parameter</span> <span class="ow">in</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">function</span><span class="p">)</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
-            <span class="k">if</span> <span class="n">parameter</span><span class="o">.</span><span class="n">kind</span> <span class="ow">is</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">KEYWORD_ONLY</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">parameter</span><span class="o">.</span><span class="n">kind</span> <span class="ow">is</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">KEYWORD_ONLY</span>
+            <span class="ow">or</span> <span class="p">(</span><span class="n">parameter</span><span class="o">.</span><span class="n">kind</span> <span class="ow">is</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">POSITIONAL_OR_KEYWORD</span> <span class="ow">and</span> <span class="n">parameter</span><span class="o">.</span><span class="n">default</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">parameter</span><span class="o">.</span><span class="n">empty</span><span class="p">)]</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_takes_any</span><span class="p">(</span><span class="n">function</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
@@ -562,15 +566,36 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_checked</span><span class="p">(</span><span class="n">method</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">way</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
-<span class="w">    </span><span class="sd">"""Wrap a format's *way* method (plain, or a ``staticmethod``) so it checks its options first."""</span>
+<span class="w">    </span><span class="sd">"""Wrap a format's *way* method (plain, or a ``staticmethod``) so it checks its options first and, reading,</span>
+<span class="sd">    that it gave documents."""</span>
     <span class="n">function</span> <span class="o">=</span> <span class="n">method</span><span class="o">.</span><span class="vm">__func__</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="nb">staticmethod</span><span class="p">)</span> <span class="k">else</span> <span class="n">method</span>
 
     <span class="nd">@functools</span><span class="o">.</span><span class="n">wraps</span><span class="p">(</span><span class="n">function</span><span class="p">)</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">wrapper</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="n">Format</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="o">/</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">check_options</span><span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">way</span><span class="p">)</span>
-        <span class="k">return</span> <span class="n">function</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="nb">staticmethod</span><span class="p">)</span> <span class="k">else</span> <span class="n">function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">check_options</span><span class="p">(</span><span class="n">options</span><span class="p">,</span> <span class="n">way</span> <span class="k">if</span> <span class="n">way</span> <span class="ow">in</span> <span class="n">WAYS</span> <span class="k">else</span> <span class="s2">"read"</span><span class="p">)</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">function</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="nb">staticmethod</span><span class="p">)</span> <span class="k">else</span> <span class="n">function</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">way</span> <span class="o">!=</span> <span class="s2">"write"</span><span class="p">:</span>
+            <span class="n">_check_documents</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">way</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">result</span>
 
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="nb">staticmethod</span><span class="p">):</span>
+        <span class="n">signature</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">signature</span><span class="p">(</span><span class="n">function</span><span class="p">)</span>
+        <span class="n">itself</span> <span class="o">=</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="s2">"self"</span><span class="p">,</span> <span class="n">inspect</span><span class="o">.</span><span class="n">Parameter</span><span class="o">.</span><span class="n">POSITIONAL_OR_KEYWORD</span><span class="p">)</span>
+        <span class="n">wrapper</span><span class="o">.</span><span class="n">__signature__</span> <span class="o">=</span> <span class="n">signature</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">parameters</span><span class="o">=</span><span class="p">[</span><span class="n">itself</span><span class="p">,</span> <span class="o">*</span><span class="n">signature</span><span class="o">.</span><span class="n">parameters</span><span class="o">.</span><span class="n">values</span><span class="p">()])</span>  <span class="c1"># type: ignore[attr-defined]</span>
     <span class="k">return</span> <span class="n">wrapper</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_check_documents</span><span class="p">(</span><span class="nb">format</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">way</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">result</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Raise TypeError unless *result* of a format's *way* method is a document or a list of documents.</span>
+
+<span class="sd">    A reader that made a document imported the document module, so the class is looked up, not imported.</span>
+<span class="sd">    """</span>
+    <span class="n">document</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">DOCUMENT_MODULE</span><span class="p">),</span> <span class="s2">"Document"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+    <span class="n">items</span> <span class="o">=</span> <span class="n">result</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">result</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="k">else</span> <span class="p">[</span><span class="n">result</span><span class="p">]</span>
+    <span class="k">if</span> <span class="n">document</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="nb">all</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">document</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span><span class="p">):</span>
+        <span class="k">return</span>
+    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the </span><span class="si">{</span><span class="nb">format</span><span class="si">}</span><span class="s2"> format's </span><span class="si">{</span><span class="n">way</span><span class="si">}</span><span class="s2">() returned </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">result</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">, not a Document "</span>
+                    <span class="s2">"(or a list of them for every page)"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_reading</span><span class="p">(</span><span class="n">method</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
@@ -613,8 +638,16 @@
 <span class="sd">        format that lists it first wins (``.jpg``, ``.jpeg``). Defaults to ().</span>
 <span class="sd">    read_extensions : tuple of str, optional</span>
 <span class="sd">        Further extensions that select the format for reading only (``(".json",)``). Defaults to ().</span>
+<span class="sd">    mime : str, optional</span>
+<span class="sd">        The format's MIME type (``"image/png"``): ``svg.formats.get(mime=...)`` finds it, detection weighs</span>
+<span class="sd">        it after the content, and the clipboard, uploads and previews use it. Defaults to None, none.</span>
+<span class="sd">    mimes : tuple of str, optional</span>
+<span class="sd">        Further MIME types the format is known by (``("image/x-icon",)``), found like `mime`. Defaults to ().</span>
 <span class="sd">    binary : bool, optional</span>
 <span class="sd">        Whether :meth:`write` returns ``bytes`` (otherwise ``str``). Defaults to True.</span>
+<span class="sd">    raster : bool, optional</span>
+<span class="sd">        Whether :meth:`read` gives a picture (one :class:`~svgwriter.Image` per frame), so a pasted clip in</span>
+<span class="sd">        the format becomes an ``svg.Image``. Defaults to False.</span>
 <span class="sd">    multipage : bool, optional</span>
 <span class="sd">        Whether :meth:`write` also takes a list of documents (one page or slide each) and :meth:`read`</span>
 <span class="sd">        returns a list when its page option is None. Defaults to False.</span>
@@ -654,6 +687,10 @@
 <span class="sd">    ----------</span>
 <span class="sd">    description : str</span>
 <span class="sd">        The first line of the class docstring, else of the :meth:`write` (or :meth:`read`) docstring.</span>
+<span class="sd">    mime : str or None</span>
+<span class="sd">        The MIME type, as declared.</span>
+<span class="sd">    mimes : tuple of str</span>
+<span class="sd">        Every MIME type the format is known by, `mime` first.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
@@ -667,7 +704,9 @@
 <span class="sd">    unknown one raises a ``TypeError`` naming the format, the closest option and every option, and a</span>
 <span class="sd">    value outside its ``limits`` a ``ValueError``. A class attribute ``renamed_options`` maps options of</span>
 <span class="sd">    earlier versions to their current names (or ``(name, convert)`` pairs, as for components); using one raises a</span>
-<span class="sd">    ``TypeError`` naming the current one.</span>
+<span class="sd">    ``TypeError`` naming the current one. A class attribute ``refused_options`` maps options the format knows of</span>
+<span class="sd">    but cannot honor to the reason (``{"icc": "cannot embed an ICC profile; use png, jpeg or tiff"}``); using</span>
+<span class="sd">    one raises a ``ValueError`` saying why, rather than calling it a typo.</span>
 
 <span class="sd">    A readable format that defines :meth:`recognizes` is found from content alone: ``svg.formats.detect``,</span>
 <span class="sd">    ``Document.open`` on a file with no or the wrong extension, and ``Document.from_string`` without a format.</span>
@@ -694,9 +733,12 @@
 <span class="sd">    """</span>
 
     <span class="n">name</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">""</span>
+    <span class="n">mime</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">mimes</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="p">()</span>
     <span class="n">extensions</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="p">()</span>
     <span class="n">read_extensions</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]</span> <span class="o">=</span> <span class="p">()</span>
     <span class="n">binary</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+    <span class="n">raster</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">multipage</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
     <span class="n">page_option</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">interactive</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
@@ -707,6 +749,7 @@
     <span class="n">priority</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="n">DEFAULT_PRIORITY</span>
     <span class="n">limits</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">OptionLimit</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">renamed_options</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Rename</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">refused_options</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">_declared</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
     <span class="n">_signatures</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
 
@@ -716,11 +759,17 @@
                           <span class="n">links</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">replace</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">priority</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">DEFAULT_PRIORITY</span><span class="p">,</span>
                           <span class="n">extension_options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                           <span class="n">write_options</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span> <span class="n">read_options</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span>
-                          <span class="n">limits</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">OptionLimit</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+                          <span class="n">limits</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">OptionLimit</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">mime</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                          <span class="n">mimes</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(),</span> <span class="n">raster</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__init_subclass__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span>
         <span class="bp">cls</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
+        <span class="n">known</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">kind</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span> <span class="k">for</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">((</span><span class="n">mime</span><span class="p">,)</span> <span class="k">if</span> <span class="n">mime</span> <span class="k">else</span> <span class="p">())</span> <span class="o">+</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">mimes</span><span class="p">)))</span>
+        <span class="k">for</span> <span class="n">kind</span> <span class="ow">in</span> <span class="n">known</span><span class="p">:</span>
+            <span class="k">if</span> <span class="s2">"/"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">kind</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"format </span><span class="si">{</span><span class="bp">cls</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">: a MIME type is type/subtype, not </span><span class="si">{</span><span class="n">kind</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="bp">cls</span><span class="o">.</span><span class="n">mime</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">mimes</span> <span class="o">=</span> <span class="p">(</span><span class="n">known</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">if</span> <span class="n">mime</span> <span class="k">else</span> <span class="kc">None</span><span class="p">),</span> <span class="n">known</span>
         <span class="bp">cls</span><span class="o">.</span><span class="n">interactive</span> <span class="o">=</span> <span class="n">interactive</span>
         <span class="bp">cls</span><span class="o">.</span><span class="n">animated</span> <span class="o">=</span> <span class="n">animated</span>
         <span class="bp">cls</span><span class="o">.</span><span class="n">timed</span> <span class="o">=</span> <span class="n">timed</span>
@@ -738,9 +787,12 @@
                                           <span class="n">links</span><span class="p">),</span> <span class="s2">"write"</span><span class="p">)</span>
         <span class="k">if</span> <span class="s2">"read"</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">:</span>
             <span class="bp">cls</span><span class="o">.</span><span class="n">read</span> <span class="o">=</span> <span class="n">_checked</span><span class="p">(</span><span class="n">_reading</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s2">"read"</span><span class="p">],</span> <span class="bp">cls</span><span class="o">.</span><span class="n">name</span><span class="p">),</span> <span class="s2">"read"</span><span class="p">)</span>  <span class="c1"># type: ignore[method-assign]</span>
+        <span class="k">if</span> <span class="s2">"open"</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">:</span>
+            <span class="bp">cls</span><span class="o">.</span><span class="n">open</span> <span class="o">=</span> <span class="n">_checked</span><span class="p">(</span><span class="n">_reading</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="s2">"open"</span><span class="p">],</span> <span class="bp">cls</span><span class="o">.</span><span class="n">name</span><span class="p">),</span> <span class="s2">"open"</span><span class="p">)</span>  <span class="c1"># type: ignore[method-assign]</span>
         <span class="bp">cls</span><span class="o">.</span><span class="n">extensions</span> <span class="o">=</span> <span class="n">_extensions</span><span class="p">(</span><span class="n">extensions</span><span class="p">)</span>
         <span class="bp">cls</span><span class="o">.</span><span class="n">read_extensions</span> <span class="o">=</span> <span class="n">_extensions</span><span class="p">(</span><span class="n">read_extensions</span><span class="p">)</span>
         <span class="bp">cls</span><span class="o">.</span><span class="n">binary</span> <span class="o">=</span> <span class="n">binary</span>
+        <span class="bp">cls</span><span class="o">.</span><span class="n">raster</span> <span class="o">=</span> <span class="n">raster</span>
         <span class="bp">cls</span><span class="o">.</span><span class="n">multipage</span> <span class="o">=</span> <span class="n">multipage</span>
         <span class="bp">cls</span><span class="o">.</span><span class="n">page_option</span> <span class="o">=</span> <span class="n">page_option</span> <span class="k">if</span> <span class="n">multipage</span> <span class="k">else</span> <span class="kc">None</span>
         <span class="bp">cls</span><span class="o">.</span><span class="n">extension_options</span> <span class="o">=</span> <span class="p">{</span><span class="n">_extensions</span><span class="p">((</span><span class="n">ext</span><span class="p">,))[</span><span class="mi">0</span><span class="p">]:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">values</span><span class="p">)</span> <span class="k">for</span> <span class="n">ext</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="p">(</span><span class="n">extension_options</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
@@ -828,7 +880,8 @@
 <span class="sd">            If an option is unknown; the message names the format, the closest option and every option.</span>
 <span class="sd">            An option in ``renamed_options`` names its current spelling instead.</span>
 <span class="sd">        ValueError</span>
-<span class="sd">            If a value is outside its limit.</span>
+<span class="sd">            If a value is outside its limit, or the option is one the format refuses (``refused_options``),</span>
+<span class="sd">            with the reason.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -843,9 +896,17 @@
 <span class="sd">        ... except ValueError as error:</span>
 <span class="sd">        ...     print(error)</span>
 <span class="sd">        jpeg: quality must be from 0 to 100, not 500</span>
+<span class="sd">        &gt;&gt;&gt; try:</span>
+<span class="sd">        ...     svg.formats.get("webp").check_options({"icc": "srgb"})</span>
+<span class="sd">        ... except ValueError as error:</span>
+<span class="sd">        ...     print(error)</span>
+<span class="sd">        webp cannot embed an ICC profile; use one of png, jpeg or tiff</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">renamed_options</span><span class="o">.</span><span class="n">keys</span><span class="p">()</span><span class="o">.</span><span class="n">isdisjoint</span><span class="p">(</span><span class="n">options</span><span class="p">):</span>
             <span class="k">raise</span> <span class="n">renamed_keyword</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">renamed_options</span><span class="p">,</span> <span class="n">options</span><span class="p">)</span>
+        <span class="n">refused</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">options</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">refused_options</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">refused</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">refused_options</span><span class="p">[</span><span class="n">refused</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">names</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">option_names</span><span class="p">(</span><span class="n">way</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">names</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">options</span><span class="p">:</span>
@@ -923,6 +984,42 @@
         <span class="k">raise</span> <span class="ne">NotImplementedError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> format cannot be read"</span><span class="p">)</span></div>
 
 
+<div class="viewcode-block" id="Format.open">
+<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.Format.open">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">open</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Document</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Document</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Read the file at *path*: its bytes through :meth:`read`, unless the format overrides this.</span>
+
+<span class="sd">        Override it in a format that reads from the file rather than its bytes: a video a decoder streams,</span>
+<span class="sd">        or a file with companion files next to it. ``Document.open`` and ``Document.open_all`` call it (with</span>
+<span class="sd">        the file already read once, for detection, when it is not overridden); :meth:`read` stays the way in</span>
+<span class="sd">        for bytes (``Document.from_string``). It takes the read options.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        path : pathlib.Path</span>
+<span class="sd">            The file.</span>
+<span class="sd">        **options</span>
+<span class="sd">            Format options, as for :meth:`read`.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Document or list of Document</span>
+<span class="sd">            The document, as :meth:`read` gives it.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; svg.formats.get("video").opens_files, svg.formats.get("pdf").opens_files</span>
+<span class="sd">        (True, False)</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">(),</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">opens_files</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Whether the format overrides :meth:`open` to read from the file itself."""</span>
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">open</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">Format</span><span class="o">.</span><span class="n">open</span>
+
 <div class="viewcode-block" id="Format.write">
 <a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.Format.write">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">document</span><span class="p">:</span> <span class="n">Document</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Document</span><span class="p">],</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="nb">str</span><span class="p">:</span>
@@ -971,11 +1068,15 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; svg.formats.writer("drawing.pdf").name, svg.formats.reader(".svgz").name</span>
 <span class="sd">    ('pdf', 'svg')</span>
-<span class="sd">    &gt;&gt;&gt; {"svg", "png", "pdf"} &lt;= set(svg.formats.writers()), "image" in svg.formats.readers()</span>
+<span class="sd">    &gt;&gt;&gt; {"svg", "png", "pdf"} &lt;= set(svg.formats.writers()), "png" in svg.formats.readers()</span>
 <span class="sd">    (True, True)</span>
 <span class="sd">    &gt;&gt;&gt; svg.formats.detect(b"\\x89PNG\\r\\n\\x1a\\n...").name</span>
-<span class="sd">    'image'</span>
+<span class="sd">    'png'</span>
 <span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_owner</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Format</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The class that defines the format, so a taken name points at the code to look at."""</span>
+        <span class="k">return</span> <span class="n">owner_of</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">item</span><span class="p">))</span>
 
 <div class="viewcode-block" id="FormatRegistry.writers">
 <a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.FormatRegistry.writers">[docs]</a>
@@ -1050,25 +1151,100 @@
                            <span class="k">lambda</span> <span class="n">found</span><span class="p">:</span> <span class="n">found</span><span class="o">.</span><span class="n">extensions</span> <span class="o">+</span> <span class="n">found</span><span class="o">.</span><span class="n">read_extensions</span><span class="p">)</span></div>
 
 
+<div class="viewcode-block" id="FormatRegistry.get">
+<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.FormatRegistry.get">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">mime</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Format</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The format registered as *name*, or the one known by the MIME type *mime*.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        name : str, optional</span>
+<span class="sd">            The registered name.</span>
+<span class="sd">        mime : str, optional</span>
+<span class="sd">            A MIME type instead (parameters such as ``;charset=utf-8`` are ignored): the format that declares</span>
+<span class="sd">            it as its ``mime`` first, else one listing it in ``mimes``.</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        Format</span>
+<span class="sd">            The format.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        UnknownNameError</span>
+<span class="sd">            If nothing has that name or MIME type; the message suggests the closest.</span>
+<span class="sd">        TypeError</span>
+<span class="sd">            If neither or both of *name* and *mime* are given.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; svg.formats.get(mime="image/svg+xml").name, svg.formats.get(mime="image/x-icon").name</span>
+<span class="sd">        ('svg', 'ico')</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="n">mime</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"give a format name or mime=, not both"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">mime</span><span class="o">=</span><span class="n">mime</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">known</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">({</span><span class="n">kind</span> <span class="k">for</span> <span class="n">each</span> <span class="ow">in</span> <span class="nb">map</span><span class="p">(</span><span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">list</span><span class="p">())</span> <span class="k">for</span> <span class="n">kind</span> <span class="ow">in</span> <span class="n">each</span><span class="o">.</span><span class="n">mimes</span><span class="p">})</span>
+            <span class="n">close</span> <span class="o">=</span> <span class="n">difflib</span><span class="o">.</span><span class="n">get_close_matches</span><span class="p">(</span><span class="n">_bare</span><span class="p">(</span><span class="n">mime</span><span class="p">),</span> <span class="n">known</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="n">SUGGESTIONS</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span>
+            <span class="n">hint</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"; did you mean </span><span class="si">{</span><span class="s1">' or '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">close</span><span class="p">))</span><span class="si">}</span><span class="s2">?"</span> <span class="k">if</span> <span class="n">close</span> <span class="k">else</span> <span class="s2">""</span>
+            <span class="k">raise</span> <span class="n">UnknownNameError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no format has the MIME type </span><span class="si">{</span><span class="n">mime</span><span class="si">!r}{</span><span class="n">hint</span><span class="si">}</span><span class="s2"> (a Format declares mime= to add one)"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">found</span></div>
+
+
+<div class="viewcode-block" id="FormatRegistry.find">
+<a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.FormatRegistry.find">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">mime</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>  <span class="c1"># type: ignore[override]</span>
+             <span class="n">plugins</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Format</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The format registered as *name*, or known by the MIME type *mime*; None when there is none.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">        &gt;&gt;&gt; svg.formats.find(mime="application/pdf").name, svg.formats.find(mime="x/none")</span>
+<span class="sd">        ('pdf', None)</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">mime</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">plugins</span><span class="o">=</span><span class="n">plugins</span><span class="p">)</span>
+        <span class="n">wanted</span> <span class="o">=</span> <span class="n">_bare</span><span class="p">(</span><span class="n">mime</span><span class="p">)</span>
+        <span class="n">formats</span> <span class="o">=</span> <span class="p">[</span><span class="nb">super</span><span class="p">(</span><span class="n">FormatRegistry</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">each</span><span class="p">)</span> <span class="k">for</span> <span class="n">each</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_names</span><span class="p">(</span><span class="n">plugins</span><span class="o">=</span><span class="n">plugins</span><span class="p">)]</span>
+        <span class="k">return</span> <span class="p">(</span><span class="nb">next</span><span class="p">((</span><span class="n">each</span> <span class="k">for</span> <span class="n">each</span> <span class="ow">in</span> <span class="n">formats</span> <span class="k">if</span> <span class="n">each</span><span class="o">.</span><span class="n">mime</span> <span class="o">==</span> <span class="n">wanted</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="nb">next</span><span class="p">((</span><span class="n">each</span> <span class="k">for</span> <span class="n">each</span> <span class="ow">in</span> <span class="n">formats</span> <span class="k">if</span> <span class="n">wanted</span> <span class="ow">in</span> <span class="n">each</span><span class="o">.</span><span class="n">mimes</span><span class="p">),</span> <span class="kc">None</span><span class="p">))</span></div>
+
+
 <div class="viewcode-block" id="FormatRegistry.detect">
 <a class="viewcode-back" href="../../../reference/formats.html#svgwriter.formats.FormatRegistry.detect">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">detect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Format</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The readable format whose :meth:`~Format.recognizes` accepts *data*, highest priority first.</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">detect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+               <span class="n">mime</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Format</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The readable format of *data*: the one whose :meth:`~Format.recognizes` accepts it, else the one its</span>
+<span class="sd">        MIME type or file name names.</span>
+
+<span class="sd">        The content decides first, since a renamed file or a mislabeled upload is more likely than content</span>
+<span class="sd">        that lies; *mime* (a clipboard slot, an upload's ``Content-Type``) comes next, then the extension of</span>
+<span class="sd">        *name*. Opening files, pasting, dropped files, preview uploads and browser file inputs all choose this way.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        data : bytes</span>
-<span class="sd">            The file contents.</span>
+<span class="sd">            The contents.</span>
+<span class="sd">        name : str or path-like, optional</span>
+<span class="sd">            The file name or path the data came with. Defaults to None.</span>
+<span class="sd">        mime : str, optional</span>
+<span class="sd">            The MIME type the data came with. Defaults to None.</span>
 
 <span class="sd">        Returns</span>
 <span class="sd">        -------</span>
 <span class="sd">        Format or None</span>
-<span class="sd">            The format, or None when no format recognizes the content.</span>
+<span class="sd">            The format, or None when nothing recognizes the content and neither hint names a readable format.</span>
 
 <span class="sd">        Notes</span>
 <span class="sd">        -----</span>
 <span class="sd">        Formats are asked in descending :attr:`~Format.priority`, then registration order, so a binary</span>
-<span class="sd">        signature wins over a text heuristic. Plain text is never detected: read it with ``format="text"``.</span>
+<span class="sd">        signature wins over a text heuristic. Plain text is never recognized from content: read it with</span>
+<span class="sd">        ``format="text"``, or pass ``mime="text/plain"``.</span>
 
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
@@ -1077,11 +1253,22 @@
 <span class="sd">        ('pdf', 'dot')</span>
 <span class="sd">        &gt;&gt;&gt; svg.formats.detect(b"just words") is None</span>
 <span class="sd">        True</span>
+<span class="sd">        &gt;&gt;&gt; svg.formats.detect(b"just words", mime="text/plain").name, svg.formats.detect(b"x", name="a.txt").name</span>
+<span class="sd">        ('text', 'text')</span>
 <span class="sd">        """</span>
-        <span class="n">readable</span> <span class="o">=</span> <span class="p">[</span><span class="n">found</span> <span class="k">for</span> <span class="n">found</span> <span class="ow">in</span> <span class="nb">map</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">list</span><span class="p">())</span> <span class="k">if</span> <span class="n">found</span><span class="o">.</span><span class="n">readable</span><span class="p">]</span>
+        <span class="n">readable</span> <span class="o">=</span> <span class="p">[</span><span class="n">found</span> <span class="k">for</span> <span class="n">found</span> <span class="ow">in</span> <span class="nb">map</span><span class="p">(</span><span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">list</span><span class="p">())</span> <span class="k">if</span> <span class="n">found</span><span class="o">.</span><span class="n">readable</span><span class="p">]</span>
         <span class="k">for</span> <span class="n">found</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">readable</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">found</span><span class="p">:</span> <span class="o">-</span><span class="n">found</span><span class="o">.</span><span class="n">priority</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">found</span><span class="o">.</span><span class="n">recognizes</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
                 <span class="k">return</span> <span class="n">found</span>
+        <span class="k">if</span> <span class="n">mime</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">named</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">mime</span><span class="o">=</span><span class="n">mime</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">named</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">named</span><span class="o">.</span><span class="n">readable</span><span class="p">:</span>
+                <span class="k">return</span> <span class="n">named</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">Path</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">fspath</span><span class="p">(</span><span class="n">name</span><span class="p">))</span><span class="o">.</span><span class="n">suffix</span><span class="p">:</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">reader</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">except</span> <span class="n">UnknownNameError</span><span class="p">:</span>
+                <span class="k">return</span> <span class="kc">None</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 
 
@@ -1143,6 +1330,11 @@
                 <span class="k">return</span> <span class="n">found</span>
         <span class="k">return</span> <span class="kc">None</span></div>
 
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_bare</span><span class="p">(</span><span class="n">mime</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""*mime* lower-cased, without parameters: ``"Text/Plain; charset=utf-8"`` gives ``"text/plain"``."""</span>
+    <span class="k">return</span> <span class="n">mime</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">";"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_load_builtins</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>

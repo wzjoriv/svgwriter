@@ -23,15 +23,15 @@ print(svg.formats.writers(), svg.formats.readers())
 | SVG | `.svg` | ✓ | ✓ | the native format; ids, links, `<style>`, animation and [Inkscape data](inkscape.md) kept; `pretty`, `precision`, `compact_paths`, `plain` (see below); `cutter=` writes a file for cutting machines ([Cutting machines](#cutting-machines)) |
 | SVGZ | `.svgz` | ✓ | ✓ | gzip-compressed SVG |
 | Sprite | `.sprite.svg` | ✓ |  | a list of documents as `<symbol>` elements of one SVG, each named by its root `id`, for `<use href="icons.sprite.svg#home"/>` |
-| PNG | `.png` | ✓ | ✓ | `scale`, `size`, `padding`, `background`, `icc`; text becomes pixels; import is an `<image>` |
-| JPEG | `.jpg` `.jpeg` | ✓ | ✓ | `quality`, `icc`; import is an `<image>` |
+| PNG | `.png` `.apng` | ✓ | ✓ | `scale`, `dpi`, `pixels`, `padding`, `background`, `icc`; text becomes pixels; the resolution, title and description are written in; import is an `<image>` at the stated physical size, with the title and description |
+| JPEG | `.jpg` `.jpeg` | ✓ | ✓ | `quality`, `icc`, `dpi` (written in); import is an `<image>` at the stated physical size, embedded as the file's own bytes until edited |
 | WebP | `.webp` | ✓ | ✓ | `quality`; import is an `<image>` |
-| BMP | `.bmp` | ✓ | ✓ | import is an `<image>` |
-| GIF (incl. animated) | `.gif` | ✓ | ✓ | animated automatically when the drawing has SMIL animation (`fps`, `duration`, `loop`; no ffmpeg); import is the first frame as an `<image>` |
-| APNG | `.png` | ✓ | ✓ | `animate=True` plays the SMIL animation; import is the first frame |
-| Animated WebP | `.webp` | ✓ | ✓ | `animate=True`; import is the first frame |
-| PPM / PGM / PNM | `.ppm` `.pgm` `.pnm` | ✓ | ✓ | import also reads `.pbm` |
-| TIFF | `.tif` `.tiff` | ✓ | ✓ | lossless RGBA with the `dpi` written in; `icc=` with a CMYK profile writes CMYK, with `intent=`; import reads 8-bit gray, RGB, RGBA and CMYK (uncompressed, PackBits or deflate) as an `<image>` |
+| BMP | `.bmp` | ✓ | ✓ | the resolution is written in; import is an `<image>` at the stated physical size |
+| GIF (incl. animated) | `.gif` | ✓ | ✓ | animated automatically when the drawing has SMIL animation (`fps`, `duration`, `loop`: how many times it plays, 0 forever; no ffmpeg); import is one `<image>` per frame shown in turn (`frame=` reads one) |
+| APNG | `.png` `.apng` | ✓ | ✓ | `animate=True` (implied by `.apng`) plays the SMIL animation; import is one `<image>` per frame shown in turn (`frame=` reads one) |
+| Animated WebP | `.webp` | ✓ | ✓ | `animate=True`; import is one `<image>` per frame shown in turn (`frame=` reads one) |
+| PNM (PPM / PGM) | `.ppm` `.pgm` `.pnm` | ✓ | ✓ | the `pnm` format; PGM when the drawing is gray; import also reads `.pbm` |
+| TIFF | `.tif` `.tiff` | ✓ | ✓ | lossless RGBA with the `dpi`, title and description written in; a list of documents gives one page each; `icc=` with a CMYK profile writes CMYK, with `intent=`; import reads 8-bit gray, RGB, RGBA and CMYK (uncompressed, PackBits or deflate) as an `<image>` in sRGB through its embedded profile (CMYK kept as ink), `page=` (`page=None` reads every page) |
 | ICO | `.ico` | ✓ | ✓ | PNG entries at `sizes=`, `padding=`; import takes the largest image |
 | ICNS | `.icns` | ✓ | ✓ | standard and Retina sizes; import takes the largest image |
 | PDF | `.pdf` | ✓ | ✓ | vector (skia); text kept as text, in an embedded font subset; import reads paths, images, clips, text and shadings, `page=`; links stay clickable; a list of documents gives one page each (`page=None` reads all); `icc=` with a CMYK profile writes a CMYK print file, `intent=` chooses the rendering intent and `standard="pdf/x-4"` makes a PDF/X-4 file ([Printing](print-and-color.md#printing)); `units_per_inch` |
@@ -57,7 +57,7 @@ print(svg.formats.writers(), svg.formats.readers())
 | PlantUML | `.puml` `.plantuml` | — | ✓ | drawn by `plantuml` |
 | D2 | `.d2` | ✓ | ✓ | import drawn by `d2`; export writes the shapes joined by connectors: shapes, colors, edge labels, arrowheads and dashes, groups as containers |
 | LaTeX math | `svg.latex(...)` | — | ✓ | formulas as glyph outlines: TeX (`latex` + `dvisvgm`), else Ziamath (`pysvgwriter[math]`), else matplotlib mathtext |
-| Video | `.mp4` `.webm` `.mov` `.m4v` | ✓ | ✓ | needs a video backend (ffmpeg, PyAV, or WebCodecs in the browser; [Choosing a video backend](scenes-and-video.md#choosing-a-video-backend)): `doc.save("x.mp4")` and `to_video()` render the animation (`encoder=` picks the backend), `svg.video.Footage` reads frames back; an `svg.Video` in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills ([Video in a drawing](scenes-and-video.md#video-in-a-drawing)) |
+| Video | `.mp4` `.webm` `.mov` `.m4v` | ✓ | ✓ | needs a video backend (ffmpeg, PyAV, or WebCodecs in the browser; [Choosing a video backend](scenes-and-video.md#choosing-a-video-backend)): `doc.save("x.mp4")` and `to_video()` render the animation (`encoder=` picks the backend), `svg.Document.open` reads a video as a drawing holding it as an `svg.Video`, `svg.video.Footage` reads frames back; an `svg.Video` in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills ([Video in a drawing](scenes-and-video.md#video-in-a-drawing)) |
 
 Filters and masks have no shape in TikZ, EPS, PowerPoint, Word, Excalidraw, draw.io and the polyline formats, which
 work from a flattened copy of the drawing; [Diagrams and Office files](#pictures-where-an-effect-has-no-shape)
@@ -173,7 +173,7 @@ PDF, EPS, PowerPoint, Word and Excalidraw give `<path>` outlines with their pain
 gradients and (PDF) clip paths, patterns, masks and layers, on the same page in pixels (a page in millimeters comes back
 96 px per inch, the same physical size); DXF, HPGL and G-code give stroked outlines on the page they
 record; draw.io gives rectangles, ellipses and paths, `<text>`, `<image>` and connectors glued to their
-shapes; rasters give one `<image>` (the first frame of an animation). Reading a file and writing it
+shapes; rasters give one `<image>` at the physical size the file states, one per frame for an animation. Reading a file and writing it
 again in the same format gives the same drawing.
 
 PowerPoint keeps SMIL as slide effects; the table of what carries over is under
@@ -542,7 +542,9 @@ file path; an extension of several parts (`.sprite.svg`) wins over its last part
 while `.svgz` writes through the `svgz` format, and Excalidraw also reads `.json`. A readable format
 that defines `recognizes(self, data)` (look at the head only; return `True` for your signature) is
 found from content too, at the `priority=` given in the class line (0 by default; see
-[Opening files](#opening-files-how-the-format-is-chosen)). A package can ship formats through the `svgwriter.format` entry-point group (see
+[Opening files](#opening-files-how-the-format-is-chosen)). `mime=` gives its MIME type, which
+`svg.formats.get(mime=)` and the clipboard use ([Formats of your own](extending/formats.md) takes one format through
+all of these). A package can ship formats through the `svgwriter.format` entry-point group (see
 [Write an extension](extending/packages.md)).
 
 ### Options

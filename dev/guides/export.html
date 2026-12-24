@@ -389,6 +389,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../development/key-ideas.html">Key ideas</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../development/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../development/registries.html">Registries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/formats-and-clipboard.html">Formats, detection and the clipboard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../development/cli.html">Command line</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../reference/document.html">Document</a></li>
@@ -545,16 +546,16 @@
 <td><p>a list of documents as <code class="docutils literal notranslate"><span class="pre">&lt;symbol&gt;</span></code> elements of one SVG, each named by its root <code class="docutils literal notranslate"><span class="pre">id</span></code>, for <code class="docutils literal notranslate"><span class="pre">&lt;use</span> <span class="pre">href=&quot;icons.sprite.svg#home&quot;/&gt;</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>PNG</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">.png</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.png</span></code> <code class="docutils literal notranslate"><span class="pre">.apng</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">size</span></code>, <code class="docutils literal notranslate"><span class="pre">padding</span></code>, <code class="docutils literal notranslate"><span class="pre">background</span></code>, <code class="docutils literal notranslate"><span class="pre">icc</span></code>; text becomes pixels; import is an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">dpi</span></code>, <code class="docutils literal notranslate"><span class="pre">pixels</span></code>, <code class="docutils literal notranslate"><span class="pre">padding</span></code>, <code class="docutils literal notranslate"><span class="pre">background</span></code>, <code class="docutils literal notranslate"><span class="pre">icc</span></code>; text becomes pixels; the resolution, title and description are written in; import is an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code> at the stated physical size, with the title and description</p></td>
 </tr>
 <tr class="row-even"><td><p>JPEG</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.jpg</span></code> <code class="docutils literal notranslate"><span class="pre">.jpeg</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">quality</span></code>, <code class="docutils literal notranslate"><span class="pre">icc</span></code>; import is an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">quality</span></code>, <code class="docutils literal notranslate"><span class="pre">icc</span></code>, <code class="docutils literal notranslate"><span class="pre">dpi</span></code> (written in); import is an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code> at the stated physical size, embedded as the file’s own bytes until edited</p></td>
 </tr>
 <tr class="row-odd"><td><p>WebP</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.webp</span></code></p></td>
@@ -566,37 +567,37 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">.bmp</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>import is an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code></p></td>
+<td><p>the resolution is written in; import is an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code> at the stated physical size</p></td>
 </tr>
 <tr class="row-odd"><td><p>GIF (incl. animated)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.gif</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>animated automatically when the drawing has SMIL animation (<code class="docutils literal notranslate"><span class="pre">fps</span></code>, <code class="docutils literal notranslate"><span class="pre">duration</span></code>, <code class="docutils literal notranslate"><span class="pre">loop</span></code>; no ffmpeg); import is the first frame as an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code></p></td>
+<td><p>animated automatically when the drawing has SMIL animation (<code class="docutils literal notranslate"><span class="pre">fps</span></code>, <code class="docutils literal notranslate"><span class="pre">duration</span></code>, <code class="docutils literal notranslate"><span class="pre">loop</span></code>: how many times it plays, 0 forever; no ffmpeg); import is one <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code> per frame shown in turn (<code class="docutils literal notranslate"><span class="pre">frame=</span></code> reads one)</p></td>
 </tr>
 <tr class="row-even"><td><p>APNG</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">.png</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.png</span></code> <code class="docutils literal notranslate"><span class="pre">.apng</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">animate=True</span></code> plays the SMIL animation; import is the first frame</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">animate=True</span></code> (implied by <code class="docutils literal notranslate"><span class="pre">.apng</span></code>) plays the SMIL animation; import is one <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code> per frame shown in turn (<code class="docutils literal notranslate"><span class="pre">frame=</span></code> reads one)</p></td>
 </tr>
 <tr class="row-odd"><td><p>Animated WebP</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.webp</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">animate=True</span></code>; import is the first frame</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">animate=True</span></code>; import is one <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code> per frame shown in turn (<code class="docutils literal notranslate"><span class="pre">frame=</span></code> reads one)</p></td>
 </tr>
-<tr class="row-even"><td><p>PPM / PGM / PNM</p></td>
+<tr class="row-even"><td><p>PNM (PPM / PGM)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.ppm</span></code> <code class="docutils literal notranslate"><span class="pre">.pgm</span></code> <code class="docutils literal notranslate"><span class="pre">.pnm</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>import also reads <code class="docutils literal notranslate"><span class="pre">.pbm</span></code></p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">pnm</span></code> format; PGM when the drawing is gray; import also reads <code class="docutils literal notranslate"><span class="pre">.pbm</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>TIFF</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.tif</span></code> <code class="docutils literal notranslate"><span class="pre">.tiff</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>lossless RGBA with the <code class="docutils literal notranslate"><span class="pre">dpi</span></code> written in; <code class="docutils literal notranslate"><span class="pre">icc=</span></code> with a CMYK profile writes CMYK, with <code class="docutils literal notranslate"><span class="pre">intent=</span></code>; import reads 8-bit gray, RGB, RGBA and CMYK (uncompressed, PackBits or deflate) as an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code></p></td>
+<td><p>lossless RGBA with the <code class="docutils literal notranslate"><span class="pre">dpi</span></code>, title and description written in; a list of documents gives one page each; <code class="docutils literal notranslate"><span class="pre">icc=</span></code> with a CMYK profile writes CMYK, with <code class="docutils literal notranslate"><span class="pre">intent=</span></code>; import reads 8-bit gray, RGB, RGBA and CMYK (uncompressed, PackBits or deflate) as an <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code> in sRGB through its embedded profile (CMYK kept as ink), <code class="docutils literal notranslate"><span class="pre">page=</span></code> (<code class="docutils literal notranslate"><span class="pre">page=None</span></code> reads every page)</p></td>
 </tr>
 <tr class="row-even"><td><p>ICO</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.ico</span></code></p></td>
@@ -752,7 +753,7 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">.mp4</span></code> <code class="docutils literal notranslate"><span class="pre">.webm</span></code> <code class="docutils literal notranslate"><span class="pre">.mov</span></code> <code class="docutils literal notranslate"><span class="pre">.m4v</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>needs a video backend (ffmpeg, PyAV, or WebCodecs in the browser; <a class="reference internal" href="scenes-and-video.html#choosing-a-video-backend"><span class="std std-ref">Choosing a video backend</span></a>): <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;x.mp4&quot;)</span></code> and <code class="docutils literal notranslate"><span class="pre">to_video()</span></code> render the animation (<code class="docutils literal notranslate"><span class="pre">encoder=</span></code> picks the backend), <code class="docutils literal notranslate"><span class="pre">svg.video.Footage</span></code> reads frames back; an <code class="docutils literal notranslate"><span class="pre">svg.Video</span></code> in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills (<a class="reference internal" href="scenes-and-video.html#video-in-a-drawing"><span class="std std-ref">Video in a drawing</span></a>)</p></td>
+<td><p>needs a video backend (ffmpeg, PyAV, or WebCodecs in the browser; <a class="reference internal" href="scenes-and-video.html#choosing-a-video-backend"><span class="std std-ref">Choosing a video backend</span></a>): <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;x.mp4&quot;)</span></code> and <code class="docutils literal notranslate"><span class="pre">to_video()</span></code> render the animation (<code class="docutils literal notranslate"><span class="pre">encoder=</span></code> picks the backend), <code class="docutils literal notranslate"><span class="pre">svg.Document.open</span></code> reads a video as a drawing holding it as an <code class="docutils literal notranslate"><span class="pre">svg.Video</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.video.Footage</span></code> reads frames back; an <code class="docutils literal notranslate"><span class="pre">svg.Video</span></code> in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills (<a class="reference internal" href="scenes-and-video.html#video-in-a-drawing"><span class="std std-ref">Video in a drawing</span></a>)</p></td>
 </tr>
 </tbody>
 </table>
@@ -1128,7 +1129,7 @@ PDF, EPS, PowerPoint, Word and Excalidraw give <code class="docutils literal not
 gradients and (PDF) clip paths, patterns, masks and layers, on the same page in pixels (a page in millimeters comes back
 96 px per inch, the same physical size); DXF, HPGL and G-code give stroked outlines on the page they
 record; draw.io gives rectangles, ellipses and paths, <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code> and connectors glued to their
-shapes; rasters give one <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code> (the first frame of an animation). Reading a file and writing it
+shapes; rasters give one <code class="docutils literal notranslate"><span class="pre">&lt;image&gt;</span></code> at the physical size the file states, one per frame for an animation. Reading a file and writing it
 again in the same format gives the same drawing.</p>
 <p>PowerPoint keeps SMIL as slide effects; the table of what carries over is under
 <a class="reference internal" href="office.html#slide-effects"><span class="std std-ref">Slide effects</span></a>.</p>
@@ -1560,7 +1561,9 @@ file path; an extension of several parts (<code class="docutils literal notransl
 while <code class="docutils literal notranslate"><span class="pre">.svgz</span></code> writes through the <code class="docutils literal notranslate"><span class="pre">svgz</span></code> format, and Excalidraw also reads <code class="docutils literal notranslate"><span class="pre">.json</span></code>. A readable format
 that defines <code class="docutils literal notranslate"><span class="pre">recognizes(self,</span> <span class="pre">data)</span></code> (look at the head only; return <code class="docutils literal notranslate"><span class="pre">True</span></code> for your signature) is
 found from content too, at the <code class="docutils literal notranslate"><span class="pre">priority=</span></code> given in the class line (0 by default; see
-<a class="reference internal" href="#opening-files-how-the-format-is-chosen">Opening files</a>). A package can ship formats through the <code class="docutils literal notranslate"><span class="pre">svgwriter.format</span></code> entry-point group (see
+<a class="reference internal" href="#opening-files-how-the-format-is-chosen">Opening files</a>). <code class="docutils literal notranslate"><span class="pre">mime=</span></code> gives its MIME type, which
+<code class="docutils literal notranslate"><span class="pre">svg.formats.get(mime=)</span></code> and the clipboard use (<a class="reference internal" href="extending/formats.html"><span class="std std-doc">Formats of your own</span></a> takes one format through
+all of these). A package can ship formats through the <code class="docutils literal notranslate"><span class="pre">svgwriter.format</span></code> entry-point group (see
 <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a>).</p>
 <section id="options">
 <h3>Options<a class="headerlink" href="#options" title="Link to this heading">¶</a></h3>

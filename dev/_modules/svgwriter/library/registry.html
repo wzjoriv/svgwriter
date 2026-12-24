@@ -388,6 +388,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../development/key-ideas.html">Key ideas</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../development/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../development/registries.html">Registries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development/formats-and-clipboard.html">Formats, detection and the clipboard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../development/cli.html">Command line</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../reference/document.html">Document</a></li>
@@ -488,7 +489,7 @@
 <span class="sd">materials and 3D renderers (``renderer3d``) register by decorator (bare, or with ``name=`` and ``replace=``), themes, project presets and formats by a call with</span>
 <span class="sd">the instance (``svg.registry.theme(theme)``; a :class:`~svgwriter.formats.Format` subclass registers itself), sizes by a call (``svg.registry.size(name, width, height)``), color spaces by a call</span>
 <span class="sd">(``svg.registry.color_space(name, to_xyz=, from_xyz=, channels=)``), clipboard formats by a call</span>
-<span class="sd">(``svg.registry.clipboard_format(mime, write=, converts=)``), ICC profiles by a call</span>
+<span class="sd">(``svg.registry.clipboard_format(mime, windows=, format=, wrap=)``), ICC profiles by a call</span>
 <span class="sd">(``svg.registry.profile(name, path)``), colormaps by a call (``svg.registry.colormap(colormap, name="heat")``), icons by decorator</span>
 <span class="sd">(``@svg.registry.icon(name="brand.logo")``), events by a call</span>
 <span class="sd">(``svg.registry.event(name, svg_event="mousedown")``) and fonts by a call with files or folders (``svg.registry.font(path)``);</span>

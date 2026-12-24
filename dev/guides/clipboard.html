@@ -389,6 +389,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../development/key-ideas.html">Key ideas</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../development/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../development/registries.html">Registries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../development/formats-and-clipboard.html">Formats, detection and the clipboard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../development/cli.html">Command line</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../reference/document.html">Document</a></li>
@@ -548,9 +549,9 @@ a <code class="docutils literal notranslate"><span class="pre">str</span></code>
 </tbody>
 </table>
 </div>
-<p>Some applications paste their own shapes only from their own data. Those formats are opt-in: <code class="docutils literal notranslate"><span class="pre">copy</span></code>
-writes them only when you name them, since they travel in the same system slot as plain text (or as
-SVG) and copying them by default would replace it:</p>
+<p>Some applications paste their own shapes only from their own data. <code class="docutils literal notranslate"><span class="pre">copy</span></code> writes those formats only when
+you name them, since they travel in the same system slot as plain text (or as SVG) and copying them by
+default would replace it:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -575,6 +576,10 @@ SVG) and copying them by default would replace it:</p>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">image/emf</span></code></p></td>
 <td><p>the EMF export, as a Windows metafile (<code class="docutils literal notranslate"><span class="pre">CF_ENHMETAFILE</span></code>; <code class="docutils literal notranslate"><span class="pre">image/x-emf</span></code> on Linux)</p></td>
 <td><p>a vector picture in Windows programs that take metafiles (LibreOffice, older Office, Inkscape)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">image/jpeg</span></code>, <code class="docutils literal notranslate"><span class="pre">image/tiff</span></code>, <code class="docutils literal notranslate"><span class="pre">image/gif</span></code>, <code class="docutils literal notranslate"><span class="pre">image/webp</span></code></p></td>
+<td><p>the export in that format</p></td>
+<td><p>a picture in programs that want one of these</p></td>
 </tr>
 </tbody>
 </table>
@@ -668,26 +673,22 @@ waiting again. The plain <code class="docutils literal notranslate"><span class=
 </section>
 <section id="formats-of-your-own">
 <h2>Formats of your own<a class="headerlink" href="#formats-of-your-own" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">svg.clipboard.known</span></code> lists the formats, richest first; show it in a notebook for a table of what each
-becomes and where <code class="docutils literal notranslate"><span class="pre">copy</span></code> writes it. Register another with <code class="docutils literal notranslate"><span class="pre">svg.registry.clipboard_format</span></code>, keyed by MIME
-type: its names on each system, a writer taking a <code class="docutils literal notranslate"><span class="pre">Document</span></code> or a <code class="docutils literal notranslate"><span class="pre">str</span></code> (return None when it does not fit),
-converters from the raw bytes, and a rank.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
-
-<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">clipboard_format</span><span class="p">(</span>
-    <span class="s2">"application/vnd.example.shapes+json"</span><span class="p">,</span>
-    <span class="n">write</span><span class="o">=</span><span class="k">lambda</span> <span class="n">source</span><span class="p">:</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"svg"</span><span class="p">:</span> <span class="n">source</span><span class="o">.</span><span class="n">to_string</span><span class="p">()})</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span>
-    <span class="n">converts</span><span class="o">=</span><span class="p">{</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span> <span class="k">lambda</span> <span class="n">data</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">data</span><span class="p">)[</span><span class="s2">"svg"</span><span class="p">])},</span>
-    <span class="n">rank</span><span class="o">=</span><span class="mi">95</span><span class="p">,</span>
-<span class="p">)</span>
+<p><code class="docutils literal notranslate"><span class="pre">svg.clipboard.known</span></code> lists the clipboard entries, richest first; show it in a notebook for a table of what
+each becomes and where <code class="docutils literal notranslate"><span class="pre">copy</span></code> writes it. Every format svgwriter reads and writes travels on the clipboard
+through its MIME type: a format of your own with <code class="docutils literal notranslate"><span class="pre">mime=</span></code> copies and pastes with no clipboard code at all
+(<code class="docutils literal notranslate"><span class="pre">svg.clipboard.copy(doc,</span> <span class="pre">formats=[&quot;application/vnd.example.shapes+json&quot;])</span></code>), and pasting reads every format
+through the same reader <code class="docutils literal notranslate"><span class="pre">svg.Document.open</span></code> uses.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">clip</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">item</span><span class="o">.</span><span class="n">mime</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">clip</span><span class="o">.</span><span class="n">formats</span><span class="p">])</span>
+<span class="n">clip</span>
 </pre></div>
 </div>
-<p>Names default to the MIME type on Windows (a registered clipboard format) and Linux; give <code class="docutils literal notranslate"><span class="pre">macos=</span></code> the
-uniform type identifiers for macOS, and <code class="docutils literal notranslate"><span class="pre">platforms=</span></code> to limit where <code class="docutils literal notranslate"><span class="pre">copy</span></code> writes it (formats are read
-wherever their names appear). <code class="docutils literal notranslate"><span class="pre">opt_in=True</span></code> makes <code class="docutils literal notranslate"><span class="pre">copy</span></code> write it only when named in <code class="docutils literal notranslate"><span class="pre">formats=</span></code>; a format
-that shares system names with another should be opt-in, and on paste the shared name is listed under the
-format that is not. Packages register formats through the <code class="docutils literal notranslate"><span class="pre">svgwriter.clipboard_format</span></code> entry-point
-group, whose object is a <code class="docutils literal notranslate"><span class="pre">ClipboardFormat</span></code>.</p>
+<p>An entry in <code class="docutils literal notranslate"><span class="pre">svg.registry.clipboard_format</span></code> adds the names other systems give a format, the systems <code class="docutils literal notranslate"><span class="pre">copy</span></code>
+writes it on (<code class="docutils literal notranslate"><span class="pre">platforms=</span></code>, <code class="docutils literal notranslate"><span class="pre">()</span></code> for only when named), a different envelope around the format’s bytes
+(<code class="docutils literal notranslate"><span class="pre">format=</span></code>, <code class="docutils literal notranslate"><span class="pre">wrap=</span></code>, <code class="docutils literal notranslate"><span class="pre">unwrap=</span></code>), or a writer and reader of its own for content with no file format.
+<a class="reference internal" href="extending/formats.html#the-clipboard"><span class="std std-ref">Formats of your own: the clipboard</span></a> builds each kind on one example
+format, and <a class="reference internal" href="../development/formats-and-clipboard.html"><span class="doc">Formats, detection and the clipboard</span></a> explains how formats, detection and the clipboard
+fit.</p>
 </section>
 </section>
 

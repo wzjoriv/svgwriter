@@ -388,6 +388,7 @@
 <li class="toctree-l1"><a class="reference internal" href="../../../../development/key-ideas.html">Key ideas</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../development/architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../development/registries.html">Registries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../../development/formats-and-clipboard.html">Formats, detection and the clipboard</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../../../../development/cli.html">Command line</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="../../../../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
 <li class="toctree-l2"><a class="reference internal" href="../../../../reference/document.html">Document</a></li>
@@ -495,6 +496,9 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...formats</span><span class="w"> </span><span class="kn">import</span> <span class="n">Format</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._backends</span><span class="w"> </span><span class="kn">import</span> <span class="n">Backend</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._format</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClipboardFormat</span>
 
@@ -545,8 +549,8 @@
 
 <span class="sd">    Nothing is read or converted until asked for: ``clip[mime]`` reads one format (once; later reads</span>
 <span class="sd">    reuse it) and :meth:`to` converts the richest format that can become the type asked for, through the</span>
-<span class="sd">    converters each :class:`~svgwriter.tools.clipboard.ClipboardFormat` registers. A format svgwriter does</span>
-<span class="sd">    not know is still there under the system's name for it.</span>
+<span class="sd">    :class:`~svgwriter.formats.Format` with its MIME type. A format svgwriter does not know is still there</span>
+<span class="sd">    under the system's name for it.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
@@ -622,10 +626,17 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">to</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">T</span><span class="p">],</span> <span class="n">mime</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">T</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The clipboard as *target*: the richest format that converts to it (``svg.Document``, ``svg.Image``, ``str``).</span>
 
+<span class="sd">        A format becomes a Document through the :class:`~svgwriter.formats.Format` with its MIME type (after</span>
+<span class="sd">        the entry's ``unwrap``), an Image when that Format is a raster one, and a ``str`` when it is text.</span>
+<span class="sd">        Text in a slot several formats share (the plain-text slot Excalidraw and draw.io data travel in)</span>
+<span class="sd">        becomes a Document through the format its content shows (``svg.formats.detect``). An entry with a</span>
+<span class="sd">        ``read`` of its own gives what that returns.</span>
+
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
 <span class="sd">        target : type</span>
-<span class="sd">            What to make: any type a clipboard format's ``converts`` names, or a base class of one.</span>
+<span class="sd">            What to make: ``svg.Document``, ``svg.Image``, ``str``, what an entry's ``read`` returns, or a base</span>
+<span class="sd">            class of one.</span>
 <span class="sd">        mime : str, optional</span>
 <span class="sd">            Convert this format only. Defaults to None, which tries the formats on offer by rank.</span>
 
@@ -651,28 +662,22 @@
 <span class="sd">        ...     clip.to(svg.Image).shape</span>
 <span class="sd">        (20, 30)</span>
 <span class="sd">        """</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">._format</span><span class="w"> </span><span class="kn">import</span> <span class="n">CLIPBOARD_FORMATS</span>
-
         <span class="k">if</span> <span class="n">mime</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="p">[</span><span class="n">mime</span><span class="p">]</span>  <span class="c1"># noqa: B018 - raises KeyError naming what is on offer</span>
-            <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">mime</span><span class="p">]</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">ranked</span> <span class="o">=</span> <span class="p">[</span><span class="n">entry</span><span class="o">.</span><span class="n">mime</span> <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">CLIPBOARD_FORMATS</span><span class="o">.</span><span class="n">ranked</span><span class="p">()]</span>
-            <span class="n">names</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_entries</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">name</span><span class="p">:</span> <span class="n">ranked</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">ranked</span> <span class="k">else</span> <span class="nb">len</span><span class="p">(</span><span class="n">ranked</span><span class="p">))</span>
+        <span class="n">names</span> <span class="o">=</span> <span class="p">[</span><span class="n">mime</span><span class="p">]</span> <span class="k">if</span> <span class="n">mime</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_entries</span><span class="p">)</span>
         <span class="n">failures</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">names</span><span class="p">:</span>
             <span class="n">entry</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_entries</span><span class="p">[</span><span class="n">name</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
-            <span class="n">convert</span> <span class="o">=</span> <span class="n">_converter</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+            <span class="n">convert</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">entry</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_converter</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="n">target</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_backend</span><span class="o">.</span><span class="n">platform</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">convert</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">continue</span>
             <span class="k">try</span><span class="p">:</span>
-                <span class="n">data</span> <span class="o">=</span> <span class="bp">self</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
-                <span class="k">return</span> <span class="n">convert</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>  <span class="c1"># type: ignore[no-any-return]</span>
+                <span class="k">return</span> <span class="n">convert</span><span class="p">(</span><span class="bp">self</span><span class="p">[</span><span class="n">name</span><span class="p">])</span>  <span class="c1"># type: ignore[no-any-return]</span>
             <span class="k">except</span> <span class="n">ClipboardError</span><span class="p">:</span>
                 <span class="k">raise</span>
             <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>  <span class="c1"># noqa: BLE001 - try the next format, report every failure at the end</span>
                 <span class="n">failures</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> failed (</span><span class="si">{</span><span class="n">error</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
-        <span class="n">offer</span> <span class="o">=</span> <span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">becomes</span><span class="p">())</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="ow">and</span><span class="w"> </span><span class="n">entry</span><span class="o">.</span><span class="n">converts</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'raw bytes only'</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">offer</span> <span class="o">=</span> <span class="s2">"; "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> -&gt; </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">becomes</span><span class="p">()</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">entry</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">())</span><span class="w"> </span><span class="ow">or</span><span class="w"> </span><span class="s1">'raw bytes only'</span><span class="si">}</span><span class="s2">"</span>
                           <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="p">(</span><span class="n">_</span><span class="p">,</span> <span class="n">entry</span><span class="p">)</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_entries</span><span class="o">.</span><span class="n">items</span><span class="p">())</span> <span class="ow">or</span> <span class="s2">"nothing"</span>
         <span class="n">tried</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"; </span><span class="si">{</span><span class="s1">'; '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">failures</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">failures</span> <span class="k">else</span> <span class="s2">""</span>
         <span class="k">raise</span> <span class="n">ClipboardError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"nothing on the clipboard becomes </span><span class="si">{</span><span class="nb">getattr</span><span class="p">(</span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="s1">'__name__'</span><span class="p">,</span><span class="w"> </span><span class="n">target</span><span class="p">)</span><span class="si">}{</span><span class="n">tried</span><span class="si">}</span><span class="s2">. "</span>
@@ -707,14 +712,87 @@
 
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_converter</span><span class="p">(</span><span class="n">entry</span><span class="p">:</span> <span class="n">ClipboardFormat</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="nb">type</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""The converter of *entry* to *target* or to a subclass of it, or None."""</span>
-    <span class="k">if</span> <span class="n">entry</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_converter</span><span class="p">(</span><span class="n">entry</span><span class="p">:</span> <span class="n">ClipboardFormat</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="nb">type</span><span class="p">,</span> <span class="n">platform</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">bytes</span><span class="p">],</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""How *entry*'s bytes become *target* (or a subclass of it), or None when they can't."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">makes</span><span class="p">(</span><span class="n">kind</span><span class="p">:</span> <span class="nb">type</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">target</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">makes</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">entry</span><span class="o">.</span><span class="n">textual</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_text</span>
+    <span class="n">read</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">read</span>
+    <span class="k">if</span> <span class="n">read</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="k">lambda</span> <span class="n">data</span><span class="p">:</span> <span class="n">_made</span><span class="p">(</span><span class="n">read</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">target</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">makes</span><span class="p">(</span><span class="n">Document</span><span class="p">)</span> <span class="ow">or</span> <span class="n">makes</span><span class="p">(</span><span class="n">Image</span><span class="p">)):</span>
         <span class="k">return</span> <span class="kc">None</span>
-    <span class="k">for</span> <span class="n">kind</span><span class="p">,</span> <span class="n">convert</span> <span class="ow">in</span> <span class="n">entry</span><span class="o">.</span><span class="n">converts</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-        <span class="k">if</span> <span class="n">kind</span> <span class="ow">is</span> <span class="n">target</span> <span class="ow">or</span> <span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="n">target</span><span class="p">)):</span>
-            <span class="k">return</span> <span class="n">convert</span>
-    <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">pictures</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">makes</span><span class="p">(</span><span class="n">Document</span><span class="p">)</span>
+    <span class="n">fmt</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">target</span>
+    <span class="k">if</span> <span class="n">fmt</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">fmt</span><span class="o">.</span><span class="n">readable</span> <span class="ow">or</span> <span class="p">(</span><span class="n">pictures</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">fmt</span><span class="o">.</span><span class="n">raster</span><span class="p">):</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="k">return</span> <span class="k">lambda</span> <span class="n">data</span><span class="p">:</span> <span class="n">_made</span><span class="p">(</span><span class="n">_read</span><span class="p">(</span><span class="n">fmt</span><span class="p">,</span> <span class="n">entry</span><span class="p">,</span> <span class="n">data</span><span class="p">),</span> <span class="n">target</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">entry</span><span class="o">.</span><span class="n">textual</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="k">return</span> <span class="k">lambda</span> <span class="n">data</span><span class="p">:</span> <span class="n">_made</span><span class="p">(</span><span class="n">_recognized</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="n">data</span><span class="p">,</span> <span class="n">platform</span><span class="p">,</span> <span class="n">pictures</span><span class="p">),</span> <span class="n">target</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_text</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="k">return</span> <span class="n">data</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8-sig"</span><span class="p">,</span> <span class="s2">"replace"</span><span class="p">)</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"</span><span class="se">\x00</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_made</span><span class="p">(</span><span class="n">made</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="nb">type</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""*made* as *target*: itself, the first page of a list, or the picture a document holds."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">made</span><span class="p">,</span> <span class="nb">list</span><span class="p">)</span> <span class="ow">and</span> <span class="n">made</span><span class="p">:</span>
+        <span class="n">made</span> <span class="o">=</span> <span class="n">made</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">made</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">made</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="nb">type</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">issubclass</span><span class="p">(</span><span class="n">Image</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
+        <span class="n">root</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">made</span><span class="p">,</span> <span class="s2">"root"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="nb">next</span><span class="p">((</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">,</span> <span class="p">())</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Image</span><span class="p">)),</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">found</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">found</span>
+    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"it gives </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">made</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">, not </span><span class="si">{</span><span class="nb">getattr</span><span class="p">(</span><span class="n">target</span><span class="p">,</span><span class="w"> </span><span class="s1">'__name__'</span><span class="p">,</span><span class="w"> </span><span class="n">target</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read</span><span class="p">(</span><span class="n">fmt</span><span class="p">:</span> <span class="n">Format</span><span class="p">,</span> <span class="n">entry</span><span class="p">:</span> <span class="n">ClipboardFormat</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""What *fmt* reads from *data*, taken out of *entry*'s envelope."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
+
+    <span class="k">if</span> <span class="n">entry</span><span class="o">.</span><span class="n">unwrap</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">unwrap</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">fmt</span><span class="o">.</span><span class="n">binary</span><span class="p">:</span>
+        <span class="n">data</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="sa">b</span><span class="s2">"</span><span class="se">\x00</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">fmt</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_recognized</span><span class="p">(</span><span class="n">entry</span><span class="p">:</span> <span class="n">ClipboardFormat</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">platform</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">pictures</span><span class="p">:</span> <span class="nb">bool</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The drawing in a slot several formats share: a variant whose unwrapped bytes its Format recognizes,</span>
+<span class="sd">    else the format the content shows."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...formats</span><span class="w"> </span><span class="kn">import</span> <span class="n">detect</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._format</span><span class="w"> </span><span class="kn">import</span> <span class="n">CLIPBOARD_FORMATS</span>
+
+    <span class="n">text</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="sa">b</span><span class="s2">"</span><span class="se">\x00</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">shared</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">names</span><span class="p">(</span><span class="n">platform</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">variant</span> <span class="ow">in</span> <span class="n">CLIPBOARD_FORMATS</span><span class="o">.</span><span class="n">ranked</span><span class="p">():</span>
+        <span class="n">fmt</span> <span class="o">=</span> <span class="n">variant</span><span class="o">.</span><span class="n">target</span>
+        <span class="k">if</span> <span class="p">(</span><span class="n">variant</span><span class="o">.</span><span class="n">unwrap</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">fmt</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">fmt</span><span class="o">.</span><span class="n">readable</span> <span class="ow">or</span> <span class="p">(</span><span class="n">pictures</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">fmt</span><span class="o">.</span><span class="n">raster</span><span class="p">)</span>
+                <span class="ow">or</span> <span class="ow">not</span> <span class="n">shared</span><span class="o">.</span><span class="n">intersection</span><span class="p">(</span><span class="n">variant</span><span class="o">.</span><span class="n">names</span><span class="p">(</span><span class="n">platform</span><span class="p">))):</span>
+            <span class="k">continue</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">inner</span> <span class="o">=</span> <span class="n">variant</span><span class="o">.</span><span class="n">unwrap</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>  <span class="c1"># noqa: BLE001, S112 - bytes of another format in the shared slot</span>
+            <span class="k">continue</span>
+        <span class="k">if</span> <span class="n">fmt</span><span class="o">.</span><span class="n">recognizes</span><span class="p">(</span><span class="n">inner</span><span class="p">):</span>
+            <span class="k">return</span> <span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">inner</span><span class="p">,</span> <span class="n">fmt</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="n">fmt</span> <span class="o">=</span> <span class="n">detect</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">mime</span><span class="o">=</span><span class="n">entry</span><span class="o">.</span><span class="n">mime</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">fmt</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="p">(</span><span class="n">pictures</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">fmt</span><span class="o">.</span><span class="n">raster</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"no format recognizes it"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_read</span><span class="p">(</span><span class="n">fmt</span><span class="p">,</span> <span class="n">entry</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
 </pre></div>
         </article>
       </div>
