@@ -8,33 +8,33 @@ import math
 import weakref
 from typing import TYPE_CHECKING, Any, Literal
 
+from ...._internal._aim import outline_hit
 from ...._internal._constants import (
     CONNECTION_END,
+    CONNECTION_END_POINT,
     CONNECTION_START,
+    CONNECTION_START_POINT,
     CONNECTOR_ATTRIBUTES,
     CONNECTOR_CURVATURE,
     CONNECTOR_CURVED,
     CONNECTOR_KINDS,
     CONNECTOR_LABEL,
     CONNECTOR_TYPE,
+    FOLLOW_PARSED,
 )
 from ...._internal._follow import box_exit, follow_one, track
 from ...._internal._frames import space_matrix
 from ...._internal._pathbuilder import PathBuilder
-from ...._internal._tree import resolve
+from ...._internal._tree import link_id, linked
 from ...pathdata.data import BBox, point_name
 from ..core import Element
-from ._constants import (
-    CONNECTOR_LABEL_GAP,
-    CONNECTOR_LOOP,
-    CONNECTOR_REACH,
-    CONNECTOR_REFINE,
-    CONNECTOR_SAMPLES,
-    CONNECTOR_SIDES,
-)
+from ._constants import CONNECTOR_LABEL_GAP, CONNECTOR_LOOP, CONNECTOR_REACH, CONNECTOR_SIDES
 from ._path import Path
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
+
+    from ...._internal._typing import Self
     from ....types import PathDataLike
     from ...pathdata import PathData
     from ...transform.matrix import Matrix
@@ -45,24 +45,7 @@ __all__ = ["Connector", "ConnectorKind"]
 ConnectorKind = Literal["straight", "elbow", "curved"]
 
 _ENDS = (CONNECTION_START, CONNECTION_END)
-
-
-def _outlined(element: Element) -> bool:
-    """Whether *element*'s outline differs from its box, so a line meets the outline instead."""
-    from ._circle import Circle
-    from ._ellipse import Ellipse
-    from ._polygon import Polygon
-
-    return isinstance(element, (Circle, Ellipse, Polygon)) or type(element) is Path
-
-
-def _port_name(value: str | None) -> str | None:
-    if value is None:
-        return None
-    name = point_name(str(value)).replace("-", "_")
-    if name not in BBox.point_names():
-        raise ValueError(f"unknown connector end {value!r}; choose one of {', '.join(BBox.point_names())}")
-    return name
+_POINTS = (CONNECTION_START_POINT, CONNECTION_END_POINT)
 
 
 class Connector(Path):
@@ -70,9 +53,11 @@ class Connector(Path):
 
     Usually made with ``doc.line(a, b)`` or ``doc.path(a, b, kind=...)``. The line runs from `source` to
     `target`, leaving each at a named point (`start`, `end`) or, by default, where the way toward the other
-    end crosses its outline. When either object moves, the line is drawn again the next time the document is
-    saved, rendered or the connector measured. SVG files keep the link for Inkscape and PowerPoint files get
-    a native connector glued to both shapes.
+    end meets its outline: the edge of a circle, a diamond, a rounded or turned rectangle, the shapes in a
+    group, the turned box of a text. When either object moves, the line is drawn again the next time the
+    document is saved, rendered or the connector measured. SVG files keep the link and the named points, so
+    a reopened, copied or cloned connector follows its ends too; Inkscape reads the link and PowerPoint files
+    get a native connector glued to both shapes.
 
     Parameters
     ----------
@@ -105,6 +90,7 @@ class Connector(Path):
     Following is lazy: moving an end marks nothing. Saving, rendering or measuring the connector compares
     change markers of the ends with the ones it was drawn for and draws again only when they differ, so a
     document where nothing moved saves as fast as without connectors. Reading :attr:`d` draws again too.
+    A connector read from a file keeps the line the file has until an end moves.
 
     Examples
     --------
@@ -125,7 +111,8 @@ class Connector(Path):
         kwargs.setdefault("fill", "none")
         super().__init__(**kwargs)
         self._refs: list[Any] = [None, None]
-        self._ports = [_port_name(start), _port_name(end)]
+        self._set_point(0, start)
+        self._set_point(1, end)
         vars(self)[CONNECTOR_LABEL] = None
         self._set_kind(kind)
         self._attach(0, source, target)
@@ -135,6 +122,67 @@ class Connector(Path):
         self.redraw()
         track(self)
 
+    @classmethod
+    def from_attributes(cls, attributes: Mapping[str, str]) -> Self:
+        """A connector from raw SVG attributes, as a file has it: it follows its ends from now on.
+
+        The line stays as the attributes draw it until an end moves; the ends are found by the ids
+        ``inkscape:connection-start`` and ``inkscape:connection-end`` name, in the tree the connector joins.
+
+        Parameters
+        ----------
+        attributes : mapping of str to str
+            Attributes by SVG name, stored as given.
+
+        Returns
+        -------
+        Connector
+            A new connector, following its ends.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> doc = svg.Document(100, 40)
+        >>> a, b = doc.rect(0, 10, 20, 20, id="a"), doc.rect(80, 10, 20, 20, id="b")
+        >>> wire = doc.add(svg.Connector.from_attributes({"d": "M20 20 L80 20", "inkscape:connector-type":
+        ...                                               "polyline", "inkscape:connection-start": "#a",
+        ...                                               "inkscape:connection-end": "#b"}))
+        >>> wire.source is a, str(wire.d)
+        (True, 'M20 20 L80 20')
+        >>> _ = b.translate(0, 10)
+        >>> str(wire.d)
+        'M20 21.25 L80 28.75'
+        """
+        made = super().from_attributes(attributes)
+        made._refs = [None, None]
+        vars(made)[CONNECTOR_LABEL] = None
+        track(made)
+        vars(made)[FOLLOW_PARSED] = True
+        return made
+
+    def _follow_copied(self, placed: Mapping[int, Element]) -> None:
+        """Point a clone's ends at the copies of ends cloned with it; the others stay the same elements."""
+        refs = []
+        for ref in self.__dict__.get("_refs", (None, None)):
+            held = ref() if ref is not None else None
+            moved = placed.get(id(held)) if held is not None else None
+            refs.append(ref if moved is None else weakref.ref(moved))
+        self._refs = refs
+
+    def _set_point(self, index: int, value: str | None) -> None:
+        """Attach end *index* at the box point *value* names, or at the outline (None)."""
+        if value is None:
+            self.attributes.pop(_POINTS[index], None)
+            return
+        name = point_name(str(value)).replace("-", "_")
+        if name not in BBox.point_names():
+            raise ValueError(f"unknown connector end {value!r}; choose one of {', '.join(BBox.point_names())}")
+        self.attributes[_POINTS[index]] = name
+
+    def _port(self, index: int) -> str | None:
+        value = self.attributes.get(_POINTS[index])
+        return None if value is None else str(value)
+
     def _attach(self, index: int, target: Element | None, other: Element | None = None) -> None:
         """Point end *index* at *target*; an id it lacks is numbered in the document of the connector or *other*."""
         self._refs[index] = None if target is None else weakref.ref(target)
@@ -142,24 +190,12 @@ class Connector(Path):
         if target is None:
             self.attributes.pop(name, None)
             return
-        if target.id is None and target.root.tag != "svg":
-            home = next((node.root for node in (self, other) if node is not None and node.root.tag == "svg"), None)
-            if home is not None:
-                target.id = home._auto_id_for(target.tag or "el")
-                object.__setattr__(target, "_id_owner", home)
-                object.__setattr__(target, "_auto_id", True)
-        self.attributes[name] = f"#{target.ensure_id()}"
+        self.attributes[name] = f"#{link_id(target, self, other)}"
 
     def _end(self, index: int) -> Element | None:
         """End *index*: the element it was given while that still has the linked id, else found by id."""
-        value = self.attributes.get(_ENDS[index])
         ref = self.__dict__.get("_refs", (None, None))[index]
-        held = ref() if ref is not None else None
-        if held is not None and value is not None and f"#{held.id}" == str(value) and (
-                self.parent is None or held.root is self.root):
-            return held
-        found = resolve(self, value)
-        return found if found is not None else held
+        return linked(self, ref() if ref is not None else None, self.attributes.get(_ENDS[index]))
 
     @property
     def source(self) -> Element | None:
@@ -214,11 +250,11 @@ class Connector(Path):
         >>> str(wire.d)
         'M10 20 L80 11.25'
         """
-        return self._ports[0]
+        return self._port(0)
 
     @start.setter
     def start(self, value: str | None) -> None:
-        self._ports[0] = _port_name(value)
+        self._set_point(0, value)
         self.redraw()
 
     @property
@@ -233,11 +269,11 @@ class Connector(Path):
         >>> wire.end, str(wire.d)
         ('top_left', 'M20 8.5714 L80 0')
         """
-        return self._ports[1]
+        return self._port(1)
 
     @end.setter
     def end(self, value: str | None) -> None:
-        self._ports[1] = _port_name(value)
+        self._set_point(1, value)
         self.redraw()
 
     @property
@@ -372,51 +408,31 @@ class Connector(Path):
         self._place_label()
 
     def _point(self, index: int, end: Element, frame: Matrix | None) -> tuple[float, float]:
-        point = end._named_point(self._ports[index])  # type: ignore[attr-defined, arg-type]
+        point = end._named_point(self._port(index))  # type: ignore[attr-defined, arg-type]
         return (point.x, point.y) if frame is None else tuple(frame.map(point.x, point.y))  # type: ignore[return-value]
 
-    def _boundary(self, end: Element, box: BBox, frame: Matrix | None, toward: tuple[float, float]) -> tuple[float, float]:
-        """Where the ray from *box*'s center toward *toward* leaves *end*'s outline."""
+    def _boundary(self, end: Element, box: BBox, toward: tuple[float, float]) -> tuple[float, float]:
+        """Where the way from *toward* to the middle of *end*'s box first meets what *end* draws."""
         cx, cy = box.center
-        dx, dy = toward[0] - cx, toward[1] - cy
-        if not dx and not dy:
+        if toward[0] == cx and toward[1] == cy:
             return cx, cy
-        far = box_exit(tuple(box), dx, dy)
-        if not _outlined(end):
-            return far
-        import numpy as np
-
-        steps = np.linspace(0.0, 1.0, CONNECTOR_SAMPLES + 1)
-        points = np.column_stack((cx + (far[0] - cx) * steps, cy + (far[1] - cy) * steps))
-        back = None if frame is None else frame.inverse()
-        probe = points if back is None else np.array([tuple(back.map(x, y)) for x, y in points])
-        inside = np.asarray(end.contains(probe))  # type: ignore[attr-defined]
-        if not inside[0] or inside.all():
-            return far
-        low = float(steps[int(np.argmin(inside)) - 1])
-        high = low + 1.0 / CONNECTOR_SAMPLES
-        for _ in range(CONNECTOR_REFINE):
-            middle = (low + high) / 2
-            x, y = cx + (far[0] - cx) * middle, cy + (far[1] - cy) * middle
-            if back is not None:
-                x, y = back.map(x, y)
-            low, high = (middle, high) if end.contains(x, y) else (low, middle)  # type: ignore[attr-defined]
-        return cx + (far[0] - cx) * low, cy + (far[1] - cy) * low
+        hit = outline_hit(end, self, toward, (cx, cy))
+        return box_exit(tuple(box), toward[0] - cx, toward[1] - cy) if hit is None else hit
 
     def _straight(self, ends: tuple[Element, Element], found: tuple[tuple[BBox, Any], tuple[BBox, Any]]) -> Any:
         (box1, frame1), (box2, frame2) = found
-        p2 = self._point(1, ends[1], frame2) if self._ports[1] else None
-        p1 = (self._point(0, ends[0], frame1) if self._ports[0]
-              else self._boundary(ends[0], box1, frame1, p2 or (box2.center.x, box2.center.y)))
+        p2 = self._point(1, ends[1], frame2) if self._port(1) else None
+        p1 = (self._point(0, ends[0], frame1) if self._port(0)
+              else self._boundary(ends[0], box1, p2 or (box2.center.x, box2.center.y)))
         if p2 is None:
-            p2 = self._boundary(ends[1], box2, frame2, p1 if self._ports[0] else (box1.center.x, box1.center.y))
+            p2 = self._boundary(ends[1], box2, p1 if self._port(0) else (box1.center.x, box1.center.y))
         return PathBuilder().move_to(*p1).line_to(*p2).build()
 
     def _sides(self, found: tuple[tuple[BBox, Any], tuple[BBox, Any]]) -> list[tuple[float, float]]:
         """The way the line leaves each end, outward: from a side port, or along the axis the ends lie on."""
         box1, box2 = found[0][0], found[1][0]
         dx, dy = box2.center.x - box1.center.x, box2.center.y - box1.center.y
-        sides: list[tuple[float, float] | None] = [CONNECTOR_SIDES.get(name or "") for name in self._ports]
+        sides: list[tuple[float, float] | None] = [CONNECTOR_SIDES.get(self._port(index) or "") for index in (0, 1)]
         apart = {0: box1.right < box2.x or box2.right < box1.x, 1: box1.bottom < box2.y or box2.bottom < box1.y}
         for index in (0, 1):
             if sides[index] is not None:
@@ -437,11 +453,12 @@ class Connector(Path):
         points = []
         for index, side in enumerate(sides):
             box, frame = found[index]
-            if self._ports[index]:
+            if self._port(index):
                 points.append(self._point(index, ends[index], frame))
             else:
                 center = box.center
-                points.append(self._boundary(ends[index], box, frame, (center.x + side[0], center.y + side[1])))
+                reach = box.width + box.height + 1.0
+                points.append(self._boundary(ends[index], box, (center.x + side[0] * reach, center.y + side[1] * reach)))
         return points
 
     def _elbow(self, ends: tuple[Element, Element], found: tuple[tuple[BBox, Any], tuple[BBox, Any]]) -> Any:
