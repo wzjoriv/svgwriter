@@ -136,7 +136,7 @@ pptx = { deck = true }      # every scene as one slide of a single deck
 |---|---|---|
 | `project.name` | folder name | The project name; outputs are `output/<name>.<ext>` |
 | `project.entry` | `"main:build"` | What draws the project (see below) |
-| `project.size` | none (fits the content) | A [named size](export.md#page-sizes) or `[width, height]`; `ProjectConfig(size=svg.sizes.a4)` takes a `PageSize` |
+| `project.size` | none (fits the content) | A [named size](export.md#page-sizes) or `[width, height]`; `svgwriter.tools.project.ProjectConfig(size=svg.sizes.a4)` takes a `PageSize` |
 | `project.theme` | first of `[themes]`, else none | A theme file or a registered theme name |
 | `project.fonts` | `"assets/fonts"` | Font folder |
 | `project.assets` | `"assets"` | The folder `Project.asset()` resolves against |
@@ -284,26 +284,42 @@ A logo kept as a function that writes every size and variant of its assets is a 
 | `diagram` ![](../_static/presets/diagram.png) | boxes and arrows placed on a grid from `assets/data/flow.toml` | svg, png, pdf |
 | `chart` ![](../_static/presets/chart.png) | a line chart from `assets/data/visits.csv` drawn with svgwriter shapes: grid, value labels, area, points and the latest value | svg, png, pdf |
 
-Every preset builds out of the box, with no other choice (`svgwriter new NAME --preset logo`). Presets are a registry, so a team can ship its own starter folder;
-`extends=` lays it over another preset, so the folder only holds what differs:
+Every preset builds out of the box, with no other choice (`svgwriter new NAME --preset logo`). Presets are a
+registry, so a team can ship its own starter folder, laid over a built-in one: see
+{doc}`extending/project-presets`.
+
+## Projects from Python
+
+Everything the commands do, `svg.Project` does from Python, so a test, a notebook or another tool can
+build a project:
 
 ```python
-import pathlib
+import svgwriter as svg
 
-folder = pathlib.Path("badge-preset")
-folder.mkdir(exist_ok=True)
-(folder / "svgwriter.toml").write_text('[project]\nname = "{{ project_name }}"\nsize = "icon"\n'
-                                       '[outputs]\nformats = ["svg", "png"]\n', encoding="utf-8")
-svg.registry.project_preset.register(svg.Project.Preset("badge", "A 512 x 512 app icon", folder, extends="blank"))
-print(svg.Project.presets.list())
-svg.registry.project_preset.unregister("badge")
+card = svg.Project.new("card", preset="blank")    # svgwriter new card --preset blank
+card = svg.Project.load("card")                    # the folder, or one inside it
+print(card.name, card.root.name, card.output.name, list(card.controls()))
+print([path.name for path in card.build(["svg"])])
 ```
 
-Packages ship presets through the `svgwriter.project_preset` entry-point group (see [Write an extension](extending/packages.md)).
+| Command | Python |
+| --- | --- |
+| `svgwriter new NAME --preset P --theme T --size S` | `svg.Project.new(NAME, preset=P, theme=T, size=S)`; `name=` names the project apart from its folder |
+| `svgwriter build`, `-f png`, `--path FOLDER` | `svg.Project.load(FOLDER).build()`, `build(["png"])`; `build(values={...})` sets control values |
+| `svgwriter preview --port 8001 --no-open` | `project.serve(8001, open_browser=False)`, which runs until Ctrl+C |
+| in a notebook | `project.preview()`, `project.draw(page)`, `project.explore(page)` (below) |
 
-In a preset folder, a `-tpl` suffix is dropped from file names (`main.py-tpl` becomes `main.py`, so the
-templates are not importable modules), a `dot-` prefix becomes a dot (`dot-gitignore`), and
-`{{ project_name }}` and `{{ preset }}` are replaced in text files.
+`project.controls()` gives the controls the entry's pages declare, `project.theme` and `project.themes`
+the loaded themes, and `project.output` the output folder. Every problem raises
+`svg.errors.ProjectError` with the fix in its message:
+
+| Problem | Message |
+| --- | --- |
+| no project here | `no svgwriter.toml (or [tool.svgwriter] in pyproject.toml) in ... or above; create a project with svgwriter new NAME` |
+| the folder of `new` is taken | `card already exists and is not empty; choose a new folder name` |
+| a misspelled preset | `unknown preset 'postr'; did you mean 'poster'? ... presets: blank, poster, ...` |
+| a missing asset | the asset's folder and what it holds |
+| an unknown key or a bad value in `svgwriter.toml` | the file and the key |
 
 ## Notebook projects
 
