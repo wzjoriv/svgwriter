@@ -33,6 +33,7 @@ __all__ = ["ElementFactory"]
 E = TypeVar("E", bound="Element")
 P = ParamSpec("P")
 R = TypeVar("R")
+R_co = TypeVar("R_co", covariant=True)
 
 PLACED: Final = {
     "rect": ("shapes", "Rect"), "circle": ("shapes", "Circle"), "ellipse": ("shapes", "Ellipse"),
@@ -144,19 +145,19 @@ def _join(owner: Any, attribute: str, source: Any, target: Any, *rest: Any, **kw
 if TYPE_CHECKING:
     def _typed(cls: Callable[P, R]) -> Callable[Concatenate[Any, P], R]: ...
 
-    class _Joining(Protocol[P, R]):
+    class _Joining(Protocol[P, R_co]):
         @overload
         def __call__(self, source: Element, target: Element, /, *, start: str | None = None, end: str | None = None,
                      kind: ConnectorKind = ..., label: str | Text | None = None, **kwargs: Any) -> Connector: ...
         @overload
-        def __call__(self, *args: P.args, **kwargs: P.kwargs) -> R: ...
+        def __call__(self, *args: P.args, **kwargs: P.kwargs) -> R_co: ...
 
     def _joining(cls: Callable[P, R]) -> _Joining[P, R]: ...
 
-    class _Settable(Protocol[P, R]):
+    class _Settable(Protocol[P, R_co]):
         """A shortcut named like an SVG attribute: called, it adds the element; assigned, it sets the attribute."""
 
-        def __get__(self, owner: Any, owner_type: type | None = None) -> Callable[P, R]: ...
+        def __get__(self, owner: Any, owner_type: type | None = None) -> Callable[P, R_co]: ...
         def __set__(self, owner: Any, value: str | Element | None) -> None: ...
 
     def _settable(cls: Callable[P, R]) -> _Settable[P, R]: ...
