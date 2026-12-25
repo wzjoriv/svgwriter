@@ -173,3 +173,11 @@ def test_a_copy_in_a_dark_document_paints_its_own_world() -> None:
     written = doc.to_string().lower()
     assert dark in written and [str(face.d) for face in copy.faces] == drawn
     assert all(path.lower() in written for path in drawn)
+
+
+def test_a_model_read_from_a_file_copies_with_its_source() -> None:
+    part = scene3d.load(scene3d.box().export("obj"))
+    twin = part.clone()
+    assert twin.source is not None and twin.source.format == "obj"
+    model = svg.Model3D(part, width=SIZE, height=SIZE)
+    assert model.clone().world.source is not None

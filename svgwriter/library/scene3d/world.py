@@ -378,8 +378,9 @@ class Node(NodeMoves, NodePlacement, Pictured):
     def clone(self: N) -> N:
         """A copy of the node and everything below it, with no parent.
 
-        The copy shares the read-only vertex and face arrays of meshes and the materials, so clones are
-        cheap; transforms, names and children are its own. ``copy.deepcopy(node)`` does the same.
+        The copy shares the read-only vertex and face arrays of meshes, the materials and the model file it was
+        read from, so clones are cheap; transforms, names and children are its own. ``copy.deepcopy(node)``
+        does the same.
 
         Returns
         -------
@@ -406,6 +407,9 @@ class Node(NodeMoves, NodePlacement, Pictured):
         material = vars(self).get("material")
         if material is not None:
             memo.setdefault(id(material), material)
+        source = vars(self).get("_source")
+        if source is not None:
+            memo.setdefault(id(source), source)
         twin = type(self).__new__(type(self))
         memo[id(self)] = twin
         for key, value in vars(self).items():
