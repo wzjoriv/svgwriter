@@ -26,7 +26,7 @@ from ._constants import (
 )
 from ._math import as_degrees, as_point_3d, transform_points
 from ._previews import swatch
-from ._units import page_length
+from ._units import inside, page_length
 from ._view_drawing import (
     automatic,
     drawn_state,
@@ -584,7 +584,7 @@ class View3D(Group):
         Parameters
         ----------
         point : (float, float, float)
-            A point in world coordinates.
+            A point in world coordinates: numbers in the world's unit, or lengths.
 
         Returns
         -------
@@ -610,7 +610,9 @@ class View3D(Group):
 
         settle_camera(self._camera, self._world)
         across, down = self._size
-        eye = transform_points(np.linalg.inv(np.asarray(self._camera.world_matrix)), as_point_3d(point)[None])
+        with inside(self._world):
+            spot = as_point_3d(point)
+        eye = transform_points(np.linalg.inv(np.asarray(self._camera.world_matrix)), spot[None])
         x, y = to_viewport(eye, self._camera, across / down, across, down)[0]
         return self.matrix.map(float(x), float(y))
 

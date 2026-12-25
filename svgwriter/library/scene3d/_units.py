@@ -24,7 +24,7 @@ from ._constants import DEFAULT_UNIT, PROBE_SCALE, PROBE_UNIT, WORLD_UNITS
 if TYPE_CHECKING:
     from ...types import LengthLike
 
-__all__ = ["converted_from_pixels", "into", "kept", "noted", "page_length", "pixels_in", "positive_lengths", "reading",
+__all__ = ["converted_from_pixels", "inside", "into", "kept", "noted", "page_length", "pixels_in", "positive_lengths", "reading",
            "reading_unit", "scale_between", "tracking", "unit_name", "world_length"]
 
 
@@ -156,6 +156,30 @@ def reading(unit: str) -> Iterator[None]:
         yield
     finally:
         _INTO.reset(token)
+
+
+@contextmanager
+def inside(node: Any) -> Iterator[None]:
+    """Convert lengths into the space of *node*'s own numbers while inside, when it is in a world.
+
+    Outside any world nothing changes: lengths read in pixels, as for a node not added yet.
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> from svgwriter.library.scene3d._units import inside, world_length
+    >>> desk = scene3d.World(unit="cm")
+    >>> plate = desk.add(scene3d.box())
+    >>> with inside(plate):
+    ...     world_length("5mm")
+    0.5
+    """
+    space = node._space()
+    if space is None:
+        yield
+        return
+    with into(space):
+        yield
 
 
 def reading_unit() -> str:

@@ -11,7 +11,7 @@ import numpy as np
 
 from .._math import unit, view_frame
 from .._outlines import flat_path, signed_area
-from .._units import world_length
+from .._units import inside, world_length
 
 if TYPE_CHECKING:
     from ....model.elements import Path
@@ -33,7 +33,8 @@ def section(mesh: Mesh, normal: str | Point3DLike, at: LengthLike) -> Path:
     """
     right, up = view_frame(normal)
     facing = unit(np.cross(right, up))
-    level = world_length(at, "section offset")
+    with inside(mesh):
+        level = world_length(at, "section offset")
     found = mesh._topology
     points = mesh.vertices
     triangles = found.ids[found.triangles]

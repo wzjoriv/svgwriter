@@ -180,6 +180,20 @@ def test_an_orthographic_drawing_at_full_size() -> None:
     assert _close(right.x - left.x, 40 * PX_PER_MM)
 
 
+def test_a_view_projects_a_point_given_in_lengths_in_the_world_unit() -> None:
+    world = scene3d.World(unit="mm")
+    world.add(scene3d.box(40, 40, 40))
+    camera = scene3d.OrthographicCamera(height=60).orbit(distance=300)
+    view = scene3d.View3D(world, camera, width=200, height=200)
+    assert view.project(("2cm", 0, "2cm")) == view.project((20, 0, 20))
+
+
+def test_a_section_offset_given_as_a_length_is_in_the_unit_of_the_mesh() -> None:
+    world = scene3d.World(unit="mm")
+    plate = world.add(scene3d.box(40, 40, 40))
+    assert plate.section("z", at="1cm").d == plate.section("z", at=10).d
+
+
 def test_a_view_of_a_world_in_millimetres_looks_like_one_in_pixels_at_the_same_numbers() -> None:
     def drawn(unit: str) -> str:
         world = scene3d.World(unit=unit)
