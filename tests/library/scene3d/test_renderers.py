@@ -65,6 +65,8 @@ def test_the_job_carries_the_view_options() -> None:
         world = scene3d.World(ground=0)
         view = scene3d.View3D(world, _camera(), width=50, height=40, visibility="sort", hidden="keep", seam=0,
                               light=(0, 1, 0), dpi=96, renderer="zz-record")
+        assert not seen
+        assert len(view) == 1
         job = seen[0]
         assert (job.world, job.camera, job.width, job.height) == (world, view.camera, 50.0, 40.0)
         assert (job.visibility, job.hidden, job.seam, job.light, job.dpi) == ("sort", "keep", 0.0, (0, 1, 0), 96.0)

@@ -12,6 +12,7 @@ import numpy as np
 
 from ..._internal._component import component, keeps_constructor
 from ...model.elements import Group, Path, Rect
+from ._changes import count
 from ._constants import (
     CREASE_ANGLE,
     DEFAULT_HEIGHT,
@@ -25,7 +26,7 @@ from ._constants import (
     RASTER_DPI,
     SEAM_WIDTH,
 )
-from ._math import as_point_3d, transform_points
+from ._math import as_point_3d, transform_points, world_length
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
@@ -37,6 +38,7 @@ if TYPE_CHECKING:
         EdgeLines,
         HiddenEdges,
         HiddenFaces,
+        LengthLike,
         Point3DLike,
         View3DExport,
         Visibility3D,
@@ -60,10 +62,13 @@ class View3D(Group):
     The view is a group: one ``<path>`` per visible face, painted back to front, over a rectangle the size
     of the view when a background paints it (a view with nothing to draw keeps an unpainted one, so it still has
     its size), so it places, aligns, scales and exports like any element; without a background it measures as the
-    faces it shows. It renders once, when made; make a new view to see later changes to the world. Materials
-    named by palette color (``Lambert("accent")``) follow the theme of the document the view is written in, so a
-    view made before that theme is in effect (in :meth:`Scene.build <svgwriter.video.Scene.build>`) paints with it,
-    even with a name only that theme's palette has.
+    faces it shows. It draws when it is first written, measured, shown or read (its children, faces or
+    attributes), and draws again the next time after its world, camera or materials change, so later moves show:
+    edits to the face paths last until then. A copy (:meth:`clone`) gets its own copy of the world and camera,
+    and stays as it was. Materials named by palette color (``Lambert("accent")``) follow the theme of the
+    document the view is written in, so a view made before that theme is in effect (in
+    :meth:`Scene.build <svgwriter.video.Scene.build>`) paints with it, even with a name only that theme's
+    palette has.
 
     Parameters
     ----------
@@ -71,8 +76,8 @@ class View3D(Group):
         What to draw: a :class:`~svgwriter.scene3d.World`, or any node with what is below it.
     camera : Camera
         Where to look from.
-    width, height : float, optional
-        Size of the view in user units. Default to 400 by 300.
+    width, height : float or length, optional
+        Size of the view in user units, or lengths with an absolute unit (``"8cm"``). Default to 400 by 300.
     background : color, optional
         Paint behind the world. Defaults to None, the world's own background (none if it has none).
     visibility : {"exact", "sort"}, optional
@@ -84,7 +89,7 @@ class View3D(Group):
     hidden : {"drop", "keep"}, optional
         Faces wholly covered by opaque faces in front are left out (``"drop"``), or kept beneath them,
         for editing the drawing later (``"keep"``). Defaults to ``"drop"``.
-    seam : float, optional
+    seam : float or length, optional
         Width in user units of the same-color stroke around opaque faces that hides hairline gaps
         between neighbors; 0 for none. See-through faces never get it. The width and joins are set once on
         the view (its ``stroke_width``), each face only names its color; a view drawn smaller than its
@@ -94,9 +99,9 @@ class View3D(Group):
         (``(1, 0, 0)``: light from the right of the world). Defaults to None, the key light that moves with
         the camera (above, to the left of and in front of it).
     fit : bool, Node or list of Node, optional
-        Move the camera before drawing so the world (``True``) or the given nodes fill the view, looking the
-        same way it does (see :meth:`Camera.fit_to <svgwriter.scene3d.Camera.fit_to>`; it changes the camera).
-        Defaults to False.
+        Move the camera now, when the view is made, so the world (``True``) or the given nodes fill the view,
+        looking the same way it does (see :meth:`Camera.fit_to <svgwriter.scene3d.Camera.fit_to>`; it changes
+        the camera, once). Defaults to False.
     renderer : str, optional
         How the faces become SVG: ``"vector"`` draws a path per visible face (sharp, editable), ``"raster"``
         one picture of them at `dpi`, hidden surfaces resolved per pixel, with labels drawn on top as paths;
@@ -146,10 +151,17 @@ class View3D(Group):
     >>> filled.bbox
     BBox(x=0.0, y=0.0, width=200.0, height=150.0)
 
+    Moving things after the view is made shows in it:
+
+    >>> narrow = view.bbox.width
+    >>> crate = world.add(scene3d.box()).right_of(world.children[0], gap=0.5)
+    >>> view.bbox.width > narrow
+    True
+
     ``fit=True`` frames the world from the camera's direction, however far away it stood:
 
     >>> far = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25, distance=40)
-    >>> framed = scene3d.View3D(world, far, width=200, height=150, fit=True)
+    >>> framed = scene3d.View3D(scene3d.box(), far, width=200, height=150, fit=True)
     >>> round(framed.bbox.height)   # 150 less the 5% margin above and below
     135
 
@@ -167,66 +179,44 @@ class View3D(Group):
     _options: dict[str, Any]
     _renderer: str
 
-    def __init__(self, world: Node, camera: Camera, *, width: float = DEFAULT_WIDTH,
-                 height: float = DEFAULT_HEIGHT, background: ColorLike | None = None,
-                 visibility: Visibility3D = "exact", hidden: HiddenFaces = "drop", seam: float = SEAM_WIDTH,
+    def __init__(self, world: Node, camera: Camera, *, width: LengthLike = DEFAULT_WIDTH,
+                 height: LengthLike = DEFAULT_HEIGHT, background: ColorLike | None = None,
+                 visibility: Visibility3D = "exact", hidden: HiddenFaces = "drop", seam: LengthLike = SEAM_WIDTH,
                  fit: bool | Node | Iterable[Node] = False, light: Point3DLike | None = None,
                  renderer: str | None = None, max_vector_faces: int = MAX_VECTOR_FACES, dpi: float = RASTER_DPI,
                  edges: EdgeLines | None = None, crease: float = CREASE_ANGLE, hidden_edges: HiddenEdges | None = None,
                  **kwargs: Any) -> None:
-        from ...model.theme.theme import remember_redraw, theme_probe
-        from .materials import later_names
         from .render import check_modes
         from .render.edges import check_edge_modes
-        from .renderers import RenderJob
 
-        across, down = float(width), float(height)
+        across, down = world_length(width, "view width"), world_length(height, "view height")
         if not (across > 0 and down > 0):
             raise ValueError(f"a view needs a positive size, got {width} by {height}")
-        if not seam >= 0:
+        stroke = world_length(seam, "seam")
+        if not stroke >= 0:
             raise ValueError(f"seam is a width of 0 or more, got {seam}")
         if not dpi > 0:
             raise ValueError(f"dpi is a positive number, got {dpi}")
         check_modes(visibility, hidden)
         check_edge_modes(edges, hidden_edges, crease)
-        render = _renderer(renderer)
+        _renderer(renderer)
+        direction = None if light is None else [float(value) for value in as_point_3d(light, "light direction")]
         if fit is not False:
             camera.fit_to(world if fit is True else fit, aspect=across / down)  # type: ignore[arg-type]
         super().__init__(**kwargs)
-        name = renderer if renderer is not None else _automatic(world, max_vector_faces)
-        if renderer is None and name != "vector":
-            render = _renderer(name)
-        paint = background if background is not None else getattr(world, "background", None)
-        job = RenderJob(world, camera, across, down, visibility=visibility, hidden=hidden, seam=float(seam), light=light,
-                        ground=getattr(world, "ground", None), dpi=float(dpi))
-        with theme_probe() as themed, later_names() as waiting:
-            drawn = render(job)
-            lines = None if edges is None else _edge_group(world, camera, across, down, edges, crease, hidden_edges)
-        backdrop = None
-        if paint is not None or not drawn.children:
-            backdrop = self.add(Rect(0, 0, across, down, fill="none" if paint is None else paint))
-        for key, value in drawn.attributes.items():
-            self.attributes.setdefault(key, value)
-        for child in drawn.children:
-            self.add(child)
-        if lines is not None:
-            self.add(lines)
-            self._edge_stroke = lines.stroke
-        self._shadow = drawn.shadow
-        self._edges = lines
-        if themed[0]:
-            redraw = cast("Callable[[Element], None]", drawn.repaint or partial(_rerender, render, job, backdrop))
-            if lines is not None:
-                redraw = partial(_with_edges, redraw)
-            remember_redraw(self, redraw, always=bool(waiting))
         self._world = world
         self._camera = camera
         self._size = (across, down)
         self._background = background
-        self._renderer = name
-        self._options = {"visibility": visibility, "hidden": hidden, "seam": float(seam)}
-        if light is not None:
-            self._options["light"] = [float(value) for value in as_point_3d(light, "light direction")]
+        self._asked = renderer
+        self._max_vector_faces = int(max_vector_faces)
+        self._dpi = float(dpi)
+        self._lines = None if edges is None else (edges, float(crease), hidden_edges)
+        self._light = light
+        self._renderer = renderer if renderer is not None else _automatic(world, self._max_vector_faces)
+        self._options = {"visibility": visibility, "hidden": hidden, "seam": stroke}
+        if direction is not None:
+            self._options["light"] = direction
         if renderer is not None:
             self._options["renderer"] = renderer
         if max_vector_faces != MAX_VECTOR_FACES:
@@ -235,6 +225,118 @@ class View3D(Group):
             self._options["dpi"] = float(dpi)
         if edges is not None:
             self._options.update(edges=edges, crease=float(crease), hidden_edges=hidden_edges)
+        self._drawn_state = None
+
+    if not TYPE_CHECKING:
+        @property
+        def children(self) -> Any:
+            """The drawn paths: reading them draws the view first when its world or camera changed since."""
+            self._refresh()
+            return self.__dict__["children"]
+
+        @children.setter
+        def children(self, value: Any) -> None:
+            self.__dict__["children"] = value
+
+        @property
+        def attributes(self) -> Any:
+            """The group's attributes, with those the renderer sets: reading them draws the view first, as above."""
+            self._refresh()
+            return self.__dict__["attributes"]
+
+        @attributes.setter
+        def attributes(self, value: Any) -> None:
+            self.__dict__["attributes"] = value
+
+    def _refresh(self) -> None:
+        """Draw the view again if its world, its camera or what they hold changed since it was last drawn."""
+        fields = self.__dict__
+        if fields.get("_seen") == count() or fields.get("_drawing") or "_drawn_state" not in fields:
+            return
+        now = _state(self)
+        if now != fields["_drawn_state"]:
+            fields["_drawing"] = True
+            try:
+                self._draw()
+            finally:
+                fields["_drawing"] = False
+            now = _state(self)
+        fields["_drawn_state"] = now
+        fields["_seen"] = count()
+
+    def _draw(self) -> None:
+        """Render the world into the view's children, replacing what was drawn before."""
+        from ...model.theme._recipes import RECIPE
+        from ...model.theme.theme import remember_redraw, theme_probe
+        from .materials import later_names
+        from .renderers import RenderJob
+
+        world, camera = self._world, self._camera
+        across, down = self._size
+        name = self._renderer
+        if self._asked is None and self.__dict__.get("_drawn_state") is not None:
+            name = _automatic(world, self._max_vector_faces, warn=name != "raster")
+        render = _renderer(name)
+        paint = self._background if self._background is not None else getattr(world, "background", None)
+        job = RenderJob(world, camera, across, down, visibility=self._options["visibility"],
+                        hidden=self._options["hidden"], seam=self._options["seam"], light=self._light,
+                        ground=getattr(world, "ground", None), dpi=self._dpi)
+        with theme_probe() as themed, later_names() as waiting:
+            drawn = render(job)
+            lines = None if self._lines is None else _edge_group(world, camera, across, down, *self._lines)
+        self.clear()
+        backdrop = None
+        if paint is not None or not drawn.children:
+            backdrop = self.add(Rect(0, 0, across, down, fill="none" if paint is None else paint))
+        self._paint_attributes(drawn.attributes)
+        for child in drawn.children:
+            self.add(child)
+        if lines is not None:
+            self.add(lines)
+            self._edge_stroke = lines.stroke
+        self._shadow = drawn.shadow
+        self._edges = lines
+        self._renderer = name
+        if themed[0]:
+            redraw = cast("Callable[[Element], None]", drawn.repaint or partial(_rerender, render, job, backdrop))
+            if lines is not None:
+                redraw = partial(_with_edges, redraw)
+            remember_redraw(self, redraw, always=bool(waiting))
+        else:
+            self.__dict__.pop(RECIPE, None)
+
+    def _paint_attributes(self, wanted: dict[str, Any]) -> None:
+        """Set the renderer's group attributes the view was not given, taking back first the ones a former
+        drawing set that nobody changed since."""
+        attributes = self.attributes
+        for key, value in self.__dict__.get("_drawn_attributes", {}).items():
+            if attributes.get(key) is value:
+                del attributes[key]
+        added = {key: value for key, value in wanted.items() if key not in attributes}
+        attributes.update(added)
+        self._drawn_attributes = added
+
+    def _duplicate(self) -> Element:
+        """A copy drawn as this view is now, with its own copy of the world and camera.
+
+        Later changes to this view's world leave the copy as it was, as with any copy of an element.
+        """
+        import copy
+
+        self._refresh()
+        twin = cast("View3D", super()._duplicate())
+        world, camera = copy.deepcopy((self._world, self._camera))
+        fields = twin.__dict__
+        fields["_world"], fields["_camera"] = world, camera
+        for name in ("_shadow", "_edges"):
+            mine = self.__dict__.get(name)
+            if mine is not None:
+                fields[name] = next(copied for original, copied in zip(self.iter(), twin.iter(), strict=True)
+                                    if original is mine)
+        if "_drawn_state" in fields:
+            fields["_drawn_state"] = _state(twin)
+            fields["_seen"] = count()
+        return twin
 
     def to_params(self) -> dict[str, Any] | None:
         """The world, camera, size, background and options as data (saved in SVG files, so the view opens as itself).
@@ -334,6 +436,7 @@ class View3D(Group):
         >>> scene3d.View3D(scene3d.box(), scene3d.PerspectiveCamera()).renderer
         'vector'
         """
+        self._refresh()
         return self._renderer
 
     @property
@@ -363,6 +466,7 @@ class View3D(Group):
         >>> scene3d.View3D(scene3d.sphere(), camera).shadow is None
         True
         """
+        self._refresh()
         return self._shadow
 
     @property
@@ -382,6 +486,7 @@ class View3D(Group):
         >>> scene3d.View3D(scene3d.box(), camera).edges is None
         True
         """
+        self._refresh()
         return self.__dict__.get("_edges")
 
     def silhouette(self, node: Node | None = None) -> Path:
@@ -499,20 +604,35 @@ def _renderer(name: str | None) -> Callable[[RenderJob], RenderResult]:
     return RENDERERS3D.get("vector" if name is None else name)
 
 
-def _automatic(world: Node, limit: int) -> str:
-    """``"vector"`` for a world of at most *limit* faces, else ``"raster"``, warning once that the view switched."""
+def _automatic(world: Node, limit: int, *, warn: bool = True) -> str:
+    """``"vector"`` for a world of at most *limit* faces, else ``"raster"``, warning (with *warn*) that the view switched."""
     import warnings
 
     from ..._internal._errors import ExportLossWarning
     from ..._internal._losses import outside_stacklevel
     from .render.project import face_count
 
-    count = face_count(world)
-    if count <= limit:
+    faces = face_count(world)
+    if faces <= limit:
         return "vector"
-    warnings.warn(f"View3D: {count:,} faces, drawn as raster; pass renderer=\"vector\" to keep paths",
+    if not warn:
+        return "raster"
+    warnings.warn(f"View3D: {faces:,} faces, drawn as raster; pass renderer=\"vector\" to keep paths",
                   ExportLossWarning, stacklevel=outside_stacklevel())
     return "raster"
+
+
+def _state(view: View3D) -> tuple[Any, ...]:
+    """What *view* draws from now: its world, and its camera with the nodes the camera hangs from."""
+    from ._changes import state, version
+
+    camera = view.camera
+    holders = []
+    node = camera.parent
+    while node is not None:
+        holders.append(node)
+        node = node.parent
+    return (state(view.world, camera), tuple((id(holder), version(holder)) for holder in holders))
 
 
 def _rerender(render: Callable[[RenderJob], RenderResult], job: RenderJob, backdrop: Rect | None, view: Element) -> None:

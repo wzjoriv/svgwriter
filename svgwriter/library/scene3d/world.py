@@ -16,6 +16,8 @@ import numpy as np
 
 from ..._internal._pictured import Pictured
 from ...model.transform.matrix3d import Matrix3D
+from ._changes import changed
+from ._constants import UNTRACKED_FIELDS
 from ._math import transform_points
 from ._moves import NodeMoves
 from ._placement import NodePlacement
@@ -65,6 +67,11 @@ class Node(NodeMoves, NodePlacement, Pictured):
         self.parent: Node | None = None
         self.children: list[Node] = []
         self._source: tuple[MeshSource, tuple[Any, ...]] | None = None
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        object.__setattr__(self, name, value)
+        if name not in UNTRACKED_FIELDS:
+            changed(self)
 
     def __svgwriter__(self) -> Any:
         """The node and its children from a camera that frames them (``doc.add(node)``, notebook display)."""
@@ -152,6 +159,7 @@ class Node(NodeMoves, NodePlacement, Pictured):
             node.parent.remove(node)
         node.parent = self
         self.children.append(node)
+        changed(self)
         return node
 
     def remove(self, node: Node) -> Node:
@@ -174,6 +182,7 @@ class Node(NodeMoves, NodePlacement, Pictured):
             raise ValueError(f"{node!r} is not a child of {self!r}")
         self.children.remove(node)
         node.parent = None
+        changed(self)
         return node
 
     def walk(self) -> Iterator[Node]:

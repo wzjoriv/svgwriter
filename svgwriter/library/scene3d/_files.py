@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._presets import MESH_FORMATS
+from ._constants import UNTRACKED_FIELDS
 
 if TYPE_CHECKING:
     from ...types import PathLike
@@ -182,7 +183,7 @@ def fingerprint(node: Node) -> tuple[Any, ...]:
         return repr(value)
 
     return tuple((type(item), tuple(sorted((key, plain(value)) for key, value in vars(item).items()
-                                           if key not in _UNTRACKED)), len(item.children)) for item in node.walk())
+                                           if key not in UNTRACKED_FIELDS)), len(item.children)) for item in node.walk())
 
 
 def _writer(name: str) -> MeshFormat:
@@ -195,10 +196,6 @@ def _writer(name: str) -> MeshFormat:
 
 def _names(way: str) -> list[str]:
     return [name for name in MESH_FORMATS.list() if getattr(made(name), "readable" if way == "read" else "writable")]
-
-
-_UNTRACKED = frozenset({"parent", "children", "_source", "_pieces"})
-"""Node attributes that are links or caches, not what the node is."""
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
