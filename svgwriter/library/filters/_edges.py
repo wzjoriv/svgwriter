@@ -42,14 +42,14 @@ from ._constants import (
 from ._parts import flood, region
 
 if TYPE_CHECKING:
-    from ...types import ColorLike
+    from ...types import ColorLike, RoleLike
 
 __all__ = ["emboss", "engrave", "goo", "outline"]
 
 
 @filter
 def outline(width: float = OUTLINE_WIDTH, *, color: ColorLike | None = None, opacity: Opacity = 1.0,
-            role: str | None = INK_ROLE, **kwargs: Any) -> Filter:
+            role: RoleLike | None = INK_ROLE, **kwargs: Any) -> Filter:
     """A solid ring *width* units wide around the shape, grown from its alpha; text stays text.
 
     Parameters
@@ -60,7 +60,7 @@ def outline(width: float = OUTLINE_WIDTH, *, color: ColorLike | None = None, opa
         Ring color. Defaults to None, which takes the theme `role`.
     opacity : float, optional
         Ring opacity. Defaults to 1.
-    role : str or None, optional
+    role : str, Role or None, optional
         Theme role giving the ``flood-color`` when no `color` is given. Defaults to ``"filter.ink"`` (the
         palette's foreground).
     **kwargs

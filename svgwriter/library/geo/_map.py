@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from ..._internal._roles import themed_role
+from ..._internal._roles import as_role_name, themed_role
 from ...model.elements.structure import Layer
 from ._constants import (
     BACKGROUND_ROLE,
@@ -31,7 +31,7 @@ from ._render import feature_element, ranked, road_elements, stroke_of
 
 if TYPE_CHECKING:
     from ...model.elements.core import Element
-    from ...types import CRSLike, PointLike
+    from ...types import CRSLike, PointLike, RoleLike
 
 __all__ = ["Map"]
 
@@ -197,7 +197,7 @@ class Map(PlacesMixin, FurnitureMixin, TerrainMixin, Layer):
         """
         return {str(child.label): child for child in self.children if isinstance(child, Layer)}
 
-    def add_layer(self, data: object, *, label: str | None = None, role: str | None = None, crs: CRSLike | None = None,
+    def add_layer(self, data: object, *, label: str | None = None, role: RoleLike | None = None, crs: CRSLike | None = None,
                   keep: Sequence[str] | bool = (LABEL_PROPERTY,)) -> Layer:
         """Draw geographic data into the map, projected, and return the layer it went into.
 
@@ -211,7 +211,7 @@ class Map(PlacesMixin, FurnitureMixin, TerrainMixin, Layer):
         label : str, optional
             The layer's name; data of one name stacks in one layer. Defaults to None: the layer of its features'
             kind (``"Buildings"``, ``"Water"``, ``"Roads"``, ``"Data"`` for untagged features).
-        role : str, optional
+        role : str or Role, optional
             One theme role for every feature, instead of the roles their tags give. Defaults to None.
         crs : str, int or pyproj.CRS, optional
             The data's CRS when it names none. Defaults to None (its own, else lon / lat).
@@ -238,7 +238,7 @@ class Map(PlacesMixin, FurnitureMixin, TerrainMixin, Layer):
         >>> m.add_layer(pond, label="Ponds").label
         'Ponds'
         """
-        source = source_of(data, crs=crs, label=label, role=role, keep=keep)
+        source = source_of(data, crs=crs, label=label, role=as_role_name(role), keep=keep)
         if self.__dict__.get("_projection") is None:
             self._settle([source])
         return self._draw_source(source)

@@ -14,14 +14,14 @@ from ..registry import marker
 from ._constants import BAR_WIDTH, BOX, CHEVRON_WIDTH, FALLBACK_INK, MARKER_SIZE, REF_DIGITS, ROLE
 
 if TYPE_CHECKING:
-    from ...types import ColorLike
+    from ...types import ColorLike, RoleLike
 
 __all__ = ["arrow", "bar", "diamond", "dot", "open_arrow", "square"]
 
 MIDDLE = BOX / 2
 
 
-def _marker(shape: Element, size: float, color: ColorLike | None, role: str | None, tip: float,
+def _marker(shape: Element, size: float, color: ColorLike | None, role: RoleLike | None, tip: float,
             kwargs: dict[str, Any]) -> Marker:
     """A marker drawing *shape* (in a ``BOX`` square) *size* stroke widths wide, anchored at ``(tip, middle)``."""
     if color is not None or role is None:
@@ -48,7 +48,7 @@ def _line_end(size: float) -> float:
 
 
 @marker
-def arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
+def arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: RoleLike | None = ROLE,
           **kwargs: Any) -> Marker:
     """A filled triangular arrowhead pointing past the line's end.
 
@@ -66,7 +66,7 @@ def arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: st
     color : Color or str, optional
         Fill. Defaults to None, which takes the theme `role`. A marker given by name
         (``marker_end="arrow"``) takes the plain stroke color of the shape it is placed on instead.
-    role : str or None, optional
+    role : str, Role or None, optional
         Theme role when no `color` is given. Defaults to ``"arrow.head"`` (the palette's foreground); None
         draws black.
     **kwargs
@@ -89,7 +89,7 @@ def arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: st
 
 
 @marker
-def open_arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
+def open_arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: RoleLike | None = ROLE,
                **kwargs: Any) -> Marker:
     """An open chevron arrowhead (``>``) pointing past the line's end, which it covers as :func:`arrow` does.
 
@@ -116,7 +116,7 @@ def open_arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, rol
 
 
 @marker
-def dot(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
+def dot(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: RoleLike | None = ROLE,
         **kwargs: Any) -> Marker:
     """A filled circle centered on the vertex.
 
@@ -140,7 +140,7 @@ def dot(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str 
 
 
 @marker
-def bar(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
+def bar(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: RoleLike | None = ROLE,
         **kwargs: Any) -> Marker:
     """A short bar across the line at the vertex, as on a dimension line.
 
@@ -164,7 +164,7 @@ def bar(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str 
 
 
 @marker
-def diamond(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
+def diamond(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: RoleLike | None = ROLE,
             **kwargs: Any) -> Marker:
     """A filled diamond centered on the vertex.
 
@@ -189,7 +189,7 @@ def diamond(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: 
 
 
 @marker
-def square(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
+def square(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: RoleLike | None = ROLE,
            **kwargs: Any) -> Marker:
     """A filled square centered on the vertex.
 

@@ -11,6 +11,7 @@ from ..._internal._component import keeps_constructor
 from ..._internal._component_behavior import parts as _parts
 from ..._internal._constants import ROLE_FILTER_KEY
 from ..._internal._parts import SAME, unscoped
+from ..._internal._roles import as_role_name
 from ..elements import Group, Path, Rect
 from ..elements.core import Element
 from ._constants import VISUAL
@@ -21,7 +22,8 @@ from ._lengths import edges
 from ._pass import MADE
 
 if TYPE_CHECKING:
-    from ...types import Child, LayoutLength, PaddingLike, PaintLike, RadiusLike, SizingMode
+    from ...types import Child, LayoutLength, PaddingLike, PaintLike, RadiusLike, RoleLike, SizingMode
+    from ..theme.roles import Role
 
 __all__ = ["Layout"]
 
@@ -62,20 +64,21 @@ class Layout(LayoutBounds):
     clip : bool, optional
         Clip the content to the layout's box, so nothing paints outside it and the parent
         measures the layout by its box alone. Defaults to False.
-    fill : str, Color or paint, optional
+    fill : str, Role, Color or paint, optional
         Fill of the layout's :attr:`box`, the rect sized to the layout behind the children: a theme
-        role name (``"surface"``), a color (``"#eef"``, ``"tomato"``, a :class:`~svgwriter.Color`)
+        role, by name (``"surface"``) or read from a theme (``theme.roles.surface``), a color (``"#eef"``, ``"tomato"``, a :class:`~svgwriter.Color`)
         or a gradient or pattern. A string that parses as a color is a color; any other string is
         a role name, and so is a role that shares its name with a CSS system color (``"background"``). On a text block it paints the box; the text takes `text_fill`. Defaults to None.
-    stroke : str, Color or paint, optional
-        Outline of the box. Defaults to None.
+    stroke : str, Role, Color or paint, optional
+        Outline of the box: a color or paint, or a palette color or role (by name or as a role read from a
+        theme) whose color the box takes. Defaults to None.
     stroke_width : length or sequence of lengths, optional
         Outline width of the box: one length, or a width per side like `padding` (``(0, 0, 2, 0)``
         strokes the bottom only). Defaults to None.
     corner_radius : length or sequence of four lengths, optional
         Corner radius of the box: one length, or one per corner (top left, top right, bottom right,
         bottom left). Defaults to None (square corners, or the shadow role's radius).
-    shadow : {"card", "raised", "overlay"}, optional
+    shadow : {"card", "raised", "overlay"} or Role, optional
         Elevation of the box: the theme's shadow token of that level, from the role of the same name
         (soft shadows on ``default``, solid offset ones on ``brutalist``, none on ``print``). Without a
         `fill`, the box also takes that role's panel look. Defaults to None.
@@ -143,19 +146,20 @@ class Layout(LayoutBounds):
         max_height: LayoutLength | None = None,
         aspect_ratio: float | None = None,
         clip: bool = False,
-        fill: PaintLike = None,
-        stroke: PaintLike = None,
+        fill: PaintLike | Role = None,
+        stroke: PaintLike | Role = None,
         stroke_width: PaddingLike | None = None,
         corner_radius: RadiusLike | None = None,
-        shadow: str | None = None,
+        shadow: RoleLike | None = None,
         sizing: SizingMode = VISUAL,
         parts: Mapping[str, Mapping[str, Any]] | None = None,
         **kwargs: Any,
     ) -> None:
         MADE[0] = True
         self.sizing = sizing
-        box: dict[str, Any] = {"fill": fill, "stroke": stroke, "stroke_width": check_widths(stroke_width),
-                               "corner_radius": check_radius(corner_radius), "shadow": check_shadow(shadow)}
+        box: dict[str, Any] = {"fill": as_role_name(fill), "stroke": as_role_name(stroke),
+                               "stroke_width": check_widths(stroke_width), "corner_radius": check_radius(corner_radius),
+                               "shadow": check_shadow(as_role_name(shadow))}
         super().__init__(*cast("tuple[Child, ...]", children), **kwargs)
         edges(padding)
         self._padding = padding

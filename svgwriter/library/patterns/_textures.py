@@ -46,7 +46,7 @@ from ._constants import (
 from ._tile import ink, tile
 
 if TYPE_CHECKING:
-    from ...types import ColorLike
+    from ...types import ColorLike, RoleLike
 
 __all__ = ["clouds", "grain", "marble", "paper", "turbulence", "wood"]
 
@@ -96,7 +96,7 @@ def _layer(paint: Rect, mask: Filter) -> Rect:
 @pattern
 def turbulence(*, scale: float = TURBULENCE_SCALE, octaves: int = 3, kind: NoiseKind = "fractal", seed: int = 0,
                mono: bool = True, contrast: float = TURBULENCE_CONTRAST, size: float = TEXTURE_TILE,
-               color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
+               color: ColorLike | None = None, role: RoleLike | None = ROLE, background: ColorLike | None = None,
                **kwargs: Any) -> Pattern:
     """Smooth noise as a paint: soft clouds of one color (``mono``) or of every color, repeating seamlessly.
 
@@ -159,7 +159,7 @@ def turbulence(*, scale: float = TURBULENCE_SCALE, octaves: int = 3, kind: Noise
 
 @pattern
 def grain(*, amount: float = GRAIN_AMOUNT, seed: int = 0, size: float = TEXTURE_TILE / 4,
-          color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
+          color: ColorLike | None = None, role: RoleLike | None = ROLE, background: ColorLike | None = None,
           **kwargs: Any) -> Pattern:
     """Fine film grain: a light dusting of tiny specks, to lay over flat colors.
 

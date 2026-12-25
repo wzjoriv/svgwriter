@@ -13,14 +13,14 @@ from ...model.elements.core import Element
 from ._constants import FALLBACK_INK
 
 if TYPE_CHECKING:
-    from ...types import ColorLike
+    from ...types import ColorLike, RoleLike
 
 __all__ = ["ink", "tile"]
 
 E = TypeVar("E", bound=Element)
 
 
-def ink(shape: E, color: ColorLike | None, role: str | None) -> E:
+def ink(shape: E, color: ColorLike | None, role: RoleLike | None) -> E:
     """Fill *shape* with *color*, or with the theme *role* (black without a theme) when *color* is None."""
     if color is not None:
         shape.fill = color

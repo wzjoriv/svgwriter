@@ -12,14 +12,14 @@ from ._constants import DEFAULT_ANGLE, DEFAULT_GAP, DOT_RADIUS, LINE_WIDTH, ROLE
 from ._tile import ink, tile
 
 if TYPE_CHECKING:
-    from ...types import ColorLike
+    from ...types import ColorLike, RoleLike
 
 __all__ = ["checker", "crosshatch", "dots", "grid", "hatch", "stripes"]
 
 
 @pattern
 def stripes(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, stroke_width: float | None = None,
-            color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
+            color: ColorLike | None = None, role: RoleLike | None = ROLE, background: ColorLike | None = None,
             **kwargs: Any) -> Pattern:
     """Parallel bands, *stroke_width* thick and *gap* apart, turned by *angle* degrees.
 
@@ -33,7 +33,7 @@ def stripes(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, stroke_wi
         Thickness of a band. Defaults to None, which equals `gap`.
     color : Color or str, optional
         Band color. Defaults to None, which takes the theme `role`.
-    role : str or None, optional
+    role : str, Role or None, optional
         Theme role of the bands when no `color` is given. Defaults to ``"pattern"`` (the palette's primary
         color); None draws them black.
     background : Color or str, optional
@@ -65,7 +65,7 @@ def stripes(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, stroke_wi
 
 @pattern
 def hatch(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, stroke_width: float = LINE_WIDTH,
-          color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
+          color: ColorLike | None = None, role: RoleLike | None = ROLE, background: ColorLike | None = None,
           **kwargs: Any) -> Pattern:
     """Thin parallel lines, as in a technical drawing's section fill.
 
@@ -98,7 +98,7 @@ def hatch(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, stroke_widt
     return stripes(angle=angle, gap=gap, stroke_width=stroke_width, color=color, role=role, background=background, **kwargs)
 
 
-def _lattice(angle: float, gap: float, stroke_width: float, color: ColorLike | None, role: str | None,
+def _lattice(angle: float, gap: float, stroke_width: float, color: ColorLike | None, role: RoleLike | None,
              background: ColorLike | None, kwargs: dict[str, Any]) -> Pattern:
     period = gap + stroke_width
     lines = [ink(Rect(0, 0, stroke_width, period), color, role), ink(Rect(0, 0, period, stroke_width), color, role)]
@@ -107,7 +107,7 @@ def _lattice(angle: float, gap: float, stroke_width: float, color: ColorLike | N
 
 @pattern
 def crosshatch(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, stroke_width: float = LINE_WIDTH,
-               color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
+               color: ColorLike | None = None, role: RoleLike | None = ROLE, background: ColorLike | None = None,
                **kwargs: Any) -> Pattern:
     """Thin lines in two perpendicular directions, turned by *angle* degrees.
 
@@ -142,7 +142,7 @@ def crosshatch(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, stroke
 
 @pattern
 def grid(*, gap: float = 2 * DEFAULT_GAP, stroke_width: float = LINE_WIDTH, angle: float = 0.0,
-         color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
+         color: ColorLike | None = None, role: RoleLike | None = ROLE, background: ColorLike | None = None,
          **kwargs: Any) -> Pattern:
     """Graph paper: horizontal and vertical lines *gap* apart.
 
@@ -173,7 +173,7 @@ def grid(*, gap: float = 2 * DEFAULT_GAP, stroke_width: float = LINE_WIDTH, angl
 
 @pattern
 def checker(*, size: float = 2 * DEFAULT_GAP, angle: float = 0.0, color: ColorLike | None = None,
-            role: str | None = ROLE, background: ColorLike | None = None, **kwargs: Any) -> Pattern:
+            role: RoleLike | None = ROLE, background: ColorLike | None = None, **kwargs: Any) -> Pattern:
     """A checkerboard of *size* squares.
 
     Parameters
@@ -202,7 +202,7 @@ def checker(*, size: float = 2 * DEFAULT_GAP, angle: float = 0.0, color: ColorLi
 
 @pattern
 def dots(*, gap: float = DEFAULT_GAP, radius: float = DOT_RADIUS, stagger: bool = True, angle: float = 0.0,
-         color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
+         color: ColorLike | None = None, role: RoleLike | None = ROLE, background: ColorLike | None = None,
          **kwargs: Any) -> Pattern:
     """Polka dots of *radius*, *gap* apart, in a staggered or square arrangement.
 

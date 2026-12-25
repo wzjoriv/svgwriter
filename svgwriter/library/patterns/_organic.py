@@ -26,7 +26,7 @@ from ._constants import (
 from ._tile import ink, tile
 
 if TYPE_CHECKING:
-    from ...types import ColorLike
+    from ...types import ColorLike, RoleLike
 
 __all__ = ["noise", "waves", "zigzag"]
 
@@ -43,7 +43,7 @@ def _band(profile: Callable[[float], float], wavelength: float, samples: int, mi
 @pattern
 def waves(*, wavelength: float = WAVE_LENGTH, amplitude: float = WAVE_AMPLITUDE, gap: float = DEFAULT_GAP,
           width: float = 2 * LINE_WIDTH, angle: float = 0.0, color: ColorLike | None = None,
-          role: str | None = ROLE, background: ColorLike | None = None, **kwargs: Any) -> Pattern:
+          role: RoleLike | None = ROLE, background: ColorLike | None = None, **kwargs: Any) -> Pattern:
     """Rows of sine waves.
 
     Parameters
@@ -85,7 +85,7 @@ def waves(*, wavelength: float = WAVE_LENGTH, amplitude: float = WAVE_AMPLITUDE,
 @pattern
 def zigzag(*, wavelength: float = WAVE_LENGTH / 2, amplitude: float = WAVE_AMPLITUDE, gap: float = DEFAULT_GAP,
            width: float = 2 * LINE_WIDTH, angle: float = 0.0, color: ColorLike | None = None,
-           role: str | None = ROLE, background: ColorLike | None = None, **kwargs: Any) -> Pattern:
+           role: RoleLike | None = ROLE, background: ColorLike | None = None, **kwargs: Any) -> Pattern:
     """Rows of chevrons.
 
     Parameters
@@ -123,7 +123,7 @@ def zigzag(*, wavelength: float = WAVE_LENGTH / 2, amplitude: float = WAVE_AMPLI
 
 @pattern
 def noise(*, seed: int = 0, density: float = NOISE_DENSITY, cell: float = NOISE_CELL, size: int = NOISE_TILE,
-          color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
+          color: ColorLike | None = None, role: RoleLike | None = ROLE, background: ColorLike | None = None,
           **kwargs: Any) -> Pattern:
     """Grain: a tile of *cell*-sized specks of random opacity, the same for the same *seed*.
 
