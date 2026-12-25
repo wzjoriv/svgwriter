@@ -245,6 +245,21 @@ def test_attribute_typos_suggest() -> None:
     assert getattr(doc, "nope", None) is None
 
 
+@pytest.mark.parametrize(("mistake", "advice"), [("doc.sav", "did you mean 'save'"),
+                                               ("doc.circel", "did you mean 'circle'"),
+                                               ("dot.z", "use .z_index"),
+                                               ("dot.rotate = 3", "call it instead of assigning")])
+def test_a_shown_error_advises_once(mistake: str, advice: str) -> None:
+    import traceback
+
+    doc, dot = vs.Document(10, 10), vs.circle(0, 0, 1)
+    with pytest.raises(AttributeError) as raised:
+        exec(mistake, {"doc": doc, "dot": dot})
+    shown = "".join(traceback.format_exception_only(raised.value))
+    assert advice in shown
+    assert "Did you mean:" not in shown, shown  # Python's own suggestion, added after ours
+
+
 def test_root_svg_bbox_is_content_and_nested_svg_is_viewport():
     doc = vs.Document(200, 200)
     assert doc.root.bbox.empty
