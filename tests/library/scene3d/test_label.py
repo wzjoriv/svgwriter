@@ -80,7 +80,9 @@ def test_labels_cut_curves_like_extruded_text() -> None:
     coarse = scene3d.Label3D("Os", size=1, segments=2)
     fine = scene3d.Label3D("Os", size=1, tolerance=0.0001)
     assert len(coarse.vertices) < len(scene3d.Label3D("Os", size=1).vertices) < len(fine.vertices)
-    reopened = scene3d.View3D.from_params(scene3d.View3D(fine, _camera(0)).to_params()).world
+    params = scene3d.View3D(fine, _camera(0)).to_params()
+    assert params is not None
+    reopened = scene3d.View3D.from_params(params).world
     assert isinstance(reopened, scene3d.Label3D) and reopened.curves == {"tolerance": 0.0001}
     with pytest.raises(ValueError, match="not both"):
         scene3d.Label3D("a", segments=4, tolerance=0.01)
