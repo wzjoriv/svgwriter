@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING, Any, Literal, TypeVar
 
 import numpy as np
 
-from ..._internal._registry import chainable
 from ._constants import AXES
 from ._kept import move, moves
 from ._math import as_point_3d, transform_points
@@ -53,7 +52,6 @@ class NodePlacement:
         def translate(self, dx: LengthLike, dy: LengthLike = 0.0, dz: LengthLike = 0.0, *,
                       local: bool = False) -> Any: ...
 
-    @chainable
     @moves
     def place(self, point: Point3DLike, /, *, at: str | None = None) -> None:
         """Move the node so its origin, or the named point *at* of its box, lands on *point*; return ``self``.
@@ -79,7 +77,6 @@ class NodePlacement:
         here = np.asarray(self.position if at is None else self._point(at))
         self.translate(*(goal - here).tolist())
 
-    @chainable
     @moves
     def align(self, target: Node | BBox3D | Point3DLike, at: str = "center", *, to: str | None = None,
               offset: Point3DLike = (0.0, 0.0, 0.0)) -> None:
@@ -133,7 +130,6 @@ class NodePlacement:
         shift = goal + as_point_3d(offset, "offset") - np.asarray(self._point(at))
         self.translate(*shift.tolist())
 
-    @chainable
     @moves
     def right_of(self, target: Node | BBox3D, *, gap: LengthLike = 0.0, align: str = "center") -> None:
         """Sit the node *gap* to the right of *target* (along +x) and return ``self``.
@@ -159,7 +155,6 @@ class NodePlacement:
         """
         self._beside(target, align, "left", "right", (world_length(gap, "gap"), 0.0, 0.0))
 
-    @chainable
     @moves
     def left_of(self, target: Node | BBox3D, *, gap: LengthLike = 0.0, align: str = "center") -> None:
         """Sit the node *gap* to the left of *target* (along -x) and return ``self``; see :meth:`right_of`.
@@ -172,7 +167,6 @@ class NodePlacement:
         """
         self._beside(target, align, "right", "left", (-world_length(gap, "gap"), 0.0, 0.0))
 
-    @chainable
     @moves
     def above(self, target: Node | BBox3D, *, gap: LengthLike = 0.0, align: str = "center") -> None:
         """Stand the node *gap* above *target* (along +y) and return ``self``; see :meth:`right_of`.
@@ -188,7 +182,6 @@ class NodePlacement:
         """
         self._beside(target, align, "bottom", "top", (0.0, world_length(gap, "gap"), 0.0))
 
-    @chainable
     @moves
     def below(self, target: Node | BBox3D, *, gap: LengthLike = 0.0, align: str = "center") -> None:
         """Hang the node *gap* below *target* (along -y) and return ``self``; see :meth:`above`.
@@ -201,7 +194,6 @@ class NodePlacement:
         """
         self._beside(target, align, "top", "bottom", (0.0, -world_length(gap, "gap"), 0.0))
 
-    @chainable
     @moves
     def in_front_of(self, target: Node | BBox3D, *, gap: LengthLike = 0.0, align: str = "center") -> None:
         """Put the node *gap* in front of *target* (along +z, towards the viewer) and return ``self``.
@@ -217,7 +209,6 @@ class NodePlacement:
         """
         self._beside(target, align, "back", "front", (0.0, 0.0, world_length(gap, "gap")))
 
-    @chainable
     @moves
     def behind(self, target: Node | BBox3D, *, gap: LengthLike = 0.0, align: str = "center") -> None:
         """Put the node *gap* behind *target* (along -z) and return ``self``; see :meth:`in_front_of`.
@@ -230,7 +221,6 @@ class NodePlacement:
         """
         self._beside(target, align, "front", "back", (0.0, 0.0, -world_length(gap, "gap")))
 
-    @chainable
     @moves
     def place_along(self, path: Geometry | ArrayLike, position: LengthLike = 0.0, *,
                     by: Literal["fraction", "length"] = "fraction", at: str | None = None,

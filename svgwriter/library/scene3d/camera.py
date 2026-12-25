@@ -12,7 +12,6 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from ..._internal._registry import chainable
 from ...model.transform.matrix3d import Matrix3D
 from ._constants import (
     DEFAULT_DISTANCE,
@@ -64,9 +63,9 @@ class Camera(Node):
     (0.0, 0.0, 0.0)
     """
 
-    near = LengthField("near distance")
+    near: LengthField[float, LengthLike] = LengthField("near distance")
     """The nearest distance drawn, in the camera's unit (faces nearer are cut off); set a number or a length."""
-    far = LengthField("far distance")
+    far: LengthField[float, LengthLike] = LengthField("far distance")
     """The farthest distance drawn, in the camera's unit; set a number or a length."""
     _KEPT = (("_t", "_t_split"), ("_target", "_target_split"))
     _MOVED = ("up", "_height")
@@ -104,7 +103,6 @@ class Camera(Node):
             return self._target
         return kept(self._target, split)
 
-    @chainable
     @moves
     def look_at(self, target: Point3DLike, *, up: Point3DLike | None = None) -> None:
         """Aim the camera at *target* from where it stands and return ``self``.
@@ -134,7 +132,6 @@ class Camera(Node):
         self._target = (float(point[0]) + 0.0, float(point[1]) + 0.0, float(point[2]) + 0.0)
         vars(self).pop("_target_split", None)
 
-    @chainable
     @moves
     def orbit(self, *, azimuth: AngleLike = 0.0, elevation: AngleLike = 0.0, distance: LengthLike | None = None,
               target: Point3DLike | None = None) -> None:
@@ -173,7 +170,6 @@ class Camera(Node):
         self.t = Matrix3D.translate(*(float(v) for v in eye))
         self.look_at(center)
 
-    @chainable
     @moves
     def fit_to(self, nodes: Node | Iterable[Node], *, aspect: float = 1.0, margin: float = FIT_MARGIN) -> None:
         """Frame *nodes*: keep the direction the camera looks and move it so they fill the view; return ``self``.
@@ -366,7 +362,7 @@ class OrthographicCamera(Camera):
     10.0
     """
 
-    height = LengthField("camera height")
+    height: LengthField[float, LengthLike] = LengthField("camera height")
     """The world units shown from the bottom to the top of the view; set a number or a length."""
 
     def __init__(self, *, height: LengthLike = DEFAULT_ORTHOGRAPHIC_HEIGHT, position: Point3DLike = _FRONT,

@@ -13,7 +13,7 @@ from __future__ import annotations
 import functools
 from collections.abc import Callable
 from contextvars import ContextVar
-from typing import TYPE_CHECKING, Any, TypeVar
+from typing import TYPE_CHECKING, Any, Concatenate, Generic, ParamSpec, TypeVar, cast, overload
 
 import numpy as np
 
@@ -28,6 +28,10 @@ if TYPE_CHECKING:
 __all__ = ["LengthField", "length_fields", "move", "moves", "remade", "settle"]
 
 F = TypeVar("F", bound=Callable[..., Any])
+S = TypeVar("S")
+P = ParamSpec("P")
+Read = TypeVar("Read")
+Given = TypeVar("Given")
 
 
 def remade(make: F) -> F:
@@ -56,12 +60,13 @@ def remade(make: F) -> F:
     return call  # type: ignore[return-value]
 
 
-def moves(method: F) -> F:
-    """Make *method*, which changes its node's transform, convert lengths into the unit of the node's parent, or
-    keep them when that unit is not known yet.
+def moves(method: Callable[Concatenate[S, P], object]) -> Callable[Concatenate[S, P], S]:
+    """Make *method*, which changes its node's transform, return the node, and convert lengths into the unit of
+    the node's parent, or keep them when that unit is not known yet.
 
     A node outside any world moves once reading everything in pixels; when that read a length, it moves again
-    reading everything in inches, and the two give the part of the translation that came from lengths.
+    reading lengths in a unit twice the pixel, and the two give the part of the translation that came from
+    lengths.
 
     Raises
     ------
@@ -77,10 +82,11 @@ def moves(method: F) -> F:
     (Point3D(x=96.0, y=2.0, z=0.0), [96.0, 0.0, 0.0])
     """
     @functools.wraps(method)
-    def call(self: Node, *args: Any, **kwargs: Any) -> Any:
-        return move(self, functools.partial(method, self, *args, **kwargs))
+    def call(self: S, /, *args: P.args, **kwargs: P.kwargs) -> S:
+        move(cast("Node", self), functools.partial(method, self, *args, **kwargs))
+        return self
 
-    return call  # type: ignore[return-value]
+    return call
 
 
 def move(node: Node, step: Callable[[], Any]) -> Any:
@@ -108,9 +114,12 @@ def move(node: Node, step: Callable[[], Any]) -> Any:
         _MOVING.reset(token)
 
 
-class LengthField:
+class LengthField(Generic[Read, Given]):
     """A node's distance setting (a layout's gap, a camera's near limit), a length kept as given until its unit is
     known: the setting reads as a number in the node's unit, or in pixels before the node is in a world.
+
+    ``LengthField[float, LengthLike]`` reads as a float and takes a number or a length; a setting that also
+    takes a pair names the pair in both.
 
     Parameters
     ----------
@@ -135,6 +144,10 @@ class LengthField:
     def __set_name__(self, owner: type, name: str) -> None:
         self._slot = f"_{name}"
 
+    @overload
+    def __get__(self, node: None, owner: type | None = None) -> LengthField[Read, Given]: ...
+    @overload
+    def __get__(self, node: object, owner: type | None = None) -> Read: ...
     def __get__(self, node: Any, owner: type | None = None) -> Any:
         if node is None:
             return self
@@ -143,7 +156,7 @@ class LengthField:
             return value
         return _converted(value, self._what)
 
-    def __set__(self, node: Any, value: Any) -> None:
+    def __set__(self, node: Any, value: Given) -> None:
         space = node._space()
         if space is not None:
             with into(space):

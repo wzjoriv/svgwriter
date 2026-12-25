@@ -150,7 +150,8 @@ def test_a_ground_height_given_as_a_length_converts_into_the_world_unit() -> Non
     world = scene3d.World(unit="mm", ground=scene3d.Ground("-1cm"))
     assert world.ground is not None and world.ground.y == -10.0
     world.ground = "5mm"
-    assert world.ground.y == 5.0
+    level = world.ground
+    assert level is not None and level.y == 5.0
     assert scene3d.Ground("1in").y == 96.0
 
 

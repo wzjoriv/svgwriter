@@ -8,7 +8,6 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from ..._internal._registry import chainable
 from ...model.transform.matrix3d import Matrix3D
 from ._constants import DEFAULT_UP
 from ._kept import moves
@@ -42,7 +41,6 @@ class NodeMoves:
 
         def _local_bbox(self) -> BBox3D: ...
 
-    @chainable
     @moves
     def translate(self, dx: LengthLike, dy: LengthLike = 0.0, dz: LengthLike = 0.0, *, local: bool = False) -> None:
         """Move by ``(dx, dy, dz)`` and return ``self``.
@@ -63,7 +61,6 @@ class NodeMoves:
         op = Matrix3D.translate(world_length(dx, "offset"), world_length(dy, "offset"), world_length(dz, "offset"))
         self.t = self.t @ op if local else op @ self.t
 
-    @chainable
     @moves
     def rotate_x(self, degrees: AngleLike, *, about: Pivot3D | None = None, local: bool = False) -> None:
         """Turn about the x axis through the pivot and return ``self``.
@@ -89,7 +86,6 @@ class NodeMoves:
         """
         self._compose(Matrix3D.rotate_x(_degrees(degrees)), local, about)
 
-    @chainable
     @moves
     def rotate_y(self, degrees: AngleLike, *, about: Pivot3D | None = None, local: bool = False) -> None:
         """Turn about the vertical (y) axis through the pivot and return ``self``.
@@ -119,7 +115,6 @@ class NodeMoves:
         """
         self._compose(Matrix3D.rotate_y(_degrees(degrees)), local, about)
 
-    @chainable
     @moves
     def rotate_z(self, degrees: AngleLike, *, about: Pivot3D | None = None, local: bool = False) -> None:
         """Turn about the z axis through the pivot and return ``self``.
@@ -143,7 +138,6 @@ class NodeMoves:
         """
         self._compose(Matrix3D.rotate_z(_degrees(degrees)), local, about)
 
-    @chainable
     @moves
     def rotate3d(self, x: float, y: float, z: float, degrees: AngleLike, *, about: Pivot3D | None = None,
                  local: bool = False) -> None:
@@ -173,7 +167,6 @@ class NodeMoves:
         """
         self._compose(Matrix3D.rotate3d(x, y, z, _degrees(degrees)), local, about)
 
-    @chainable
     @moves
     def scale(self, sx: float, sy: float | None = None, sz: float | None = None, *, about: Pivot3D | None = None,
               local: bool = False) -> None:
@@ -201,7 +194,6 @@ class NodeMoves:
         x = _factor(sx)
         self._compose(Matrix3D.scale(x, x if sy is None else _factor(sy), x if sz is None else _factor(sz)), local, about)
 
-    @chainable
     @moves
     def flip_x(self, *, about: Pivot3D | None = None, local: bool = False) -> None:
         """Mirror left-right, across the plane ``x = about.x``, and return ``self``.
@@ -225,7 +217,6 @@ class NodeMoves:
         """
         self._compose(Matrix3D.scale(-1.0, 1.0, 1.0), local, about)
 
-    @chainable
     @moves
     def flip_y(self, *, about: Pivot3D | None = None, local: bool = False) -> None:
         """Mirror top-bottom, across the plane ``y = about.y``, and return ``self``.
@@ -245,7 +236,6 @@ class NodeMoves:
         """
         self._compose(Matrix3D.scale(1.0, -1.0, 1.0), local, about)
 
-    @chainable
     @moves
     def flip_z(self, *, about: Pivot3D | None = None, local: bool = False) -> None:
         """Mirror front-back, across the plane ``z = about.z``, and return ``self``.
@@ -265,7 +255,6 @@ class NodeMoves:
         """
         self._compose(Matrix3D.scale(1.0, 1.0, -1.0), local, about)
 
-    @chainable
     @moves
     def apply(self, matrix: Matrix3D | ArrayLike, *, local: bool = False) -> None:
         """Compose *matrix* with the transform (after it, in the parent's frame) and return ``self``.
@@ -289,7 +278,6 @@ class NodeMoves:
         op = as_matrix_3d(matrix)
         self.t = self.t @ op if local else op @ self.t
 
-    @chainable
     @moves
     def reset(self) -> None:
         """Clear the transform to the identity and return ``self``.
@@ -302,7 +290,6 @@ class NodeMoves:
         """
         self.t = Matrix3D()
 
-    @chainable
     @moves
     def look_at(self, target: Point3DLike, *, up: Point3DLike = DEFAULT_UP) -> None:
         """Turn the node in place so its -z axis points at *target* and return ``self``.

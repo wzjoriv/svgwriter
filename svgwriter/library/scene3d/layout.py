@@ -209,7 +209,7 @@ class Stack3D(Layout3D):
     0.0
     """
 
-    gap = LengthField("gap")
+    gap: LengthField[float, LengthLike] = LengthField("gap")
     """The space between neighboring children, in the layout's unit; set a number or a length."""
     _settings = ("align", "axis", "gap")
 
@@ -314,7 +314,7 @@ class Grid3D(Layout3D):
     [1.0, 0.4, 0.5]
     """
 
-    gap = LengthField("gap")
+    gap: LengthField[float | tuple[float, float], LengthLike | tuple[LengthLike, LengthLike]] = LengthField("gap")
     """The space between columns and rows (one number, or a pair: across, then down), in the layout's unit."""
     _settings = ("align", "columns", "gap", "plane")
 
@@ -468,9 +468,9 @@ class Arc3D(Layout3D):
     0.26
     """
 
-    gap = LengthField("gap")
+    gap: LengthField[float, LengthLike] = LengthField("gap")
     """The space along the arc between neighboring children, in the layout's unit."""
-    radius = LengthField("radius")
+    radius: LengthField[float, LengthLike] = LengthField("radius")
     """The distance from the arc's center to each child's middle, in the layout's unit."""
     _settings = ("align", "axis", "face", "gap", "radius", "span", "step")
     _frames: ClassVar[dict[str, tuple[int, int, float]]] = {"y": (2, 0, 1.0), "z": (1, 0, -1.0), "x": (1, 2, 1.0)}
