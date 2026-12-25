@@ -292,7 +292,7 @@ class Callout(Overlay):
         if self._target is None:
             return super()._box_paint()
         width, height = self._size
-        stroke = self.box.get("stroke") if self.box is not None else None
+        stroke = self.box.get("stroke")
         half = 0.0 if stroke in (None, "none") else float(resolve(single_length(
             self._box_options.get("stroke_width")) or 1, self._scale)) / 2
         return BBox(-half, -half, width + 2 * half, height + 2 * half)
@@ -356,8 +356,8 @@ class Callout(Overlay):
     def _layout_parts(self) -> dict[str, Element]:
         """The bubble outline and the content (the first child)."""
         found: dict[str, Element] = {}
-        if self.box is not None:
-            found["bubble"] = self.box
+        if self._drawn_box is not None:
+            found["bubble"] = self._drawn_box
         content = next(iter(self.slots), None)
         if content is not None:
             found["content"] = content
@@ -377,12 +377,16 @@ class Callout(Overlay):
         edits.pop("content", None)
         return edits
 
+    def _wants_box(self, shape: Element) -> bool:
+        """Always: a callout is its bubble."""
+        return True
+
     def _build_box(self) -> None:
-        """Make or restyle the bubble path (always present: a callout is its bubble)."""
+        """Make or restyle the bubble path (always drawn: a callout is its bubble)."""
         options = self._box_options
         if is_per_corner(options.get("corner_radius")) or is_per_side(options.get("stroke_width")):
             raise ValueError("a callout's corner_radius and stroke_width are one length each, the same all round")
-        bubble = self.box
+        bubble = self._box_child
         if bubble is None:
             bubble = Path("M0 0")
             self._box_child = bubble  # type: ignore[assignment]

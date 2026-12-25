@@ -1,4 +1,4 @@
-"""The box of a layout: a radius per corner and a stroke width per side, and their exports."""
+"""The box of a layout: always there, drawn when styled, a radius per corner and a stroke width per side, and their exports."""
 
 import warnings
 import zipfile
@@ -99,7 +99,7 @@ class TestSideWidths:
         assert list(card.parts) == ["box"] and len(card.children) == 2
         card.stroke = "red"
         card.fill = card.stroke = None
-        assert card.box is None and len(card.children) == 1
+        assert not card.has_box and len(card.children) == 1
 
     def test_clone_clear_and_reopen_keep_the_border(self):
         card = svg.VStack(square(), fill="white", stroke="black", stroke_width=(0, 0, 3, 0), corner_radius=(4, 4, 0, 0))
@@ -115,6 +115,84 @@ class TestSideWidths:
     def test_bad_width_raises(self):
         with pytest.raises(ValueError):
             svg.VStack(square(), stroke="black", stroke_width=(1, 2, 3))
+
+
+class TestAlwaysThere:
+    def test_an_unstyled_box_covers_the_layout_and_is_not_drawn_or_saved(self):
+        card = svg.VStack(square(30), padding=5)
+        assert card.box.bbox == svg.BBox(0, 0, 40, 40) and card.box.parent is None
+        assert not card.has_box and len(card.children) == 1 and "parts" not in (card.to_params() or {})
+        doc = svg.Document(100, 100)
+        doc.add(card)
+        assert doc.to_string().count("<rect") == 1
+        card.add(square())
+        assert card.box.bbox == svg.BBox(0, 0, 40, 50) and not card.has_box
+
+    @pytest.mark.parametrize("style", [{"fill": "#eef"}, {"stroke": "navy"}, {"class": "panel"},
+                                       {"style": "fill:#eef"}])
+    def test_styling_the_box_draws_it_and_saves_it(self, style):
+        card = svg.VStack(square(), padding=2)
+        box = card.box
+        box.set(**{key.replace("-", "_"): value for key, value in style.items()})
+        assert card.has_box and card.children[0] is box and len(card) == 1 and box not in card.slots
+        back = reopen(card)
+        assert isinstance(back, svg.VStack) and back.has_box and back.children[0] is back.box
+        assert {key: back.box.attributes.get(key) for key in style} == style
+        assert back.box.bbox == svg.BBox(0, 0, 14, 14)
+
+    def test_a_filter_draws_the_box(self):
+        card = svg.VStack(square(), padding=2)
+        card.box.filter = svg.filters.glow(2)
+        assert card.has_box and card.box.get("filter") is not None
+
+    def test_unstyling_takes_it_out_and_keeps_the_rest(self):
+        card = svg.VStack(square(), padding=2)
+        box = card.box
+        box.stroke_dasharray = "4 2"
+        assert not card.has_box
+        box.stroke = "navy"
+        assert card.has_box and len(card.children) == 2
+        box.stroke = None
+        assert not card.has_box and len(card.children) == 1 and card.box is box
+        card.fill = "white"
+        assert card.has_box and card.box is box and box.stroke_dasharray == "4 2" and str(box.fill) == "white"
+        card.fill = None
+        assert not card.has_box and card.box is box and box.get("fill") == "none"
+
+    def test_box_parameters_keep_a_paint_set_on_the_box(self):
+        card = svg.VStack(square(), padding=2)
+        card.box.fill = "tomato"
+        card.corner_radius = 4
+        card.stroke_width = 2
+        assert card.has_box and str(card.box.fill) == "tomato" and card.box.rx == 4
+        card.corner_radius = (4, 4, 0, 0)
+        assert card.box.tag == "path" and str(card.box.fill) == "tomato" and card.has_box
+        card.fill = "navy"
+        assert str(card.box.fill) == "navy"
+        card.fill = None
+        assert card.box.get("fill") == "none" and not card.has_box
+
+    def test_a_parameter_wins_over_the_paint_it_styles(self):
+        card = svg.VStack(square(), padding=2, fill="white", stroke="black")
+        card.box.fill = "tomato"
+        card.stroke = "red"
+        assert str(card.box.fill) == "tomato" and str(card.box.stroke) == "red"
+        card.fill = "navy"
+        assert str(card.box.fill) == "navy"
+
+    def test_clone_keeps_its_own_undrawn_box(self):
+        card = svg.VStack(square(), padding=2)
+        card.box.stroke_dasharray = "4 2"
+        twin = card.clone()
+        assert twin.box is not card.box and twin.box.stroke_dasharray == "4 2" and not twin.has_box
+        twin.box.fill = "red"
+        assert twin.has_box and not card.has_box and card.box.get("fill") == "none"
+
+    def test_clear_keeps_a_box_styled_by_hand(self):
+        card = svg.VStack(square(), padding=2)
+        card.box.fill = "red"
+        card.clear()
+        assert len(card) == 0 and card.has_box and card.children == [card.box]
 
 
 @pytest.mark.parametrize("fmt", ["svg", "pdf", "png", "pptx"])
