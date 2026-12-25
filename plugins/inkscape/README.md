@@ -52,16 +52,17 @@ Four effects under **Extensions > svgwriter** (Inkscape 1.2 or newer):
 
    - **Keep Inkscape's Python for everything else.** Set the environment variable
      `SVGWRITER_PYTHON` to a Python that has svgwriter installed. The svgwriter extensions
-     start under Inkscape's Python, notice svgwriter is missing and run themselves again
-     with that Python; other extensions are unaffected.
+     start under Inkscape's Python, notice svgwriter or a package it needs is missing and run
+     themselves again with that Python; other extensions are unaffected.
 
    - **Install into Inkscape's Python.** On Linux and macOS, where Inkscape uses the system
      or a regular Python, `python3 -m pip install --user pysvgwriter` for that Python is
      enough. The Python bundled with Inkscape on Windows has no `pip` and cannot load
      skia-python, so use one of the options above there.
 
-   If svgwriter cannot be found, the extensions say so in Inkscape's error dialog, naming
-   the Python Inkscape ran and the `SVGWRITER_PYTHON` fix.
+   If svgwriter or a package it needs cannot be found, the extensions say so in Inkscape's
+   error dialog, naming the Python Inkscape ran, the missing packages and the
+   `SVGWRITER_PYTHON` fix.
 
 ## Run svgwriter Code
 

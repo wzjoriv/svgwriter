@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import importlib.util
 import os
 import subprocess
 import sys
 import xml.etree.ElementTree as ET
+from importlib import metadata
 from pathlib import Path
+from types import ModuleType
 
 import pytest
 
@@ -201,3 +204,45 @@ def test_relaunches_with_svgwriter_python(tmp_path: Path) -> None:
                              str(DRAWING)], capture_output=True, env=env, cwd=tmp_path, check=False, timeout=120)
     assert result.returncode == 0, result.stderr
     assert ET.fromstring(result.stdout).find(f".//{SVG}circle") is not None
+
+
+def _extension() -> ModuleType:
+    spec = importlib.util.spec_from_file_location("_svgwriter_extension_test", PLUGIN / "svgwriter_extension.py")
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def test_requirements_of_this_install_are_found() -> None:
+    assert _extension().missing_requirements() == []
+
+
+def test_missing_requirements_name_the_packages(monkeypatch: pytest.MonkeyPatch) -> None:
+    extension = _extension()
+    monkeypatch.setattr(metadata, "requires", lambda name: ["numpy>=1.24", "surely-not-installed-pkg>=1",
+                                                            'python-pptx>=1.0; extra == "office"'])
+    assert extension.missing_requirements() == ["surely-not-installed-pkg"]
+
+
+def test_missing_requirements_relaunch_with_svgwriter_python(monkeypatch: pytest.MonkeyPatch) -> None:
+    extension = _extension()
+    calls: list[list[str]] = []
+    monkeypatch.setattr(extension, "missing_requirements", lambda: ["numpy"])
+    monkeypatch.setattr(extension.subprocess, "run",
+                        lambda command, **_: calls.append(command) or subprocess.CompletedProcess(command, 0))
+    monkeypatch.setenv("SVGWRITER_PYTHON", sys.executable)
+    monkeypatch.delenv("SVGWRITER_RELAUNCHED", raising=False)
+    with pytest.raises(SystemExit) as stopped:
+        extension.require_svgwriter()
+    assert stopped.value.code == 0 and calls and calls[0][0] == sys.executable
+
+
+def test_missing_requirements_explain_the_fix(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    extension = _extension()
+    monkeypatch.setattr(extension, "missing_requirements", lambda: ["numpy", "uharfbuzz"])
+    monkeypatch.delenv("SVGWRITER_PYTHON", raising=False)
+    with pytest.raises(SystemExit):
+        extension.require_svgwriter()
+    message = capsys.readouterr().err
+    assert "numpy, uharfbuzz" in message and "pip install --upgrade pysvgwriter" in message
