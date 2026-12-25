@@ -183,7 +183,7 @@ class TestOldKeywords:
             call()
 
     def test_footage_names_the_decoder_spelling(self) -> None:
-        with pytest.raises(TypeError, match=r"^Footage\(ffmpeg='x'\) is now decoder=svg\.video\.backends\.ffmpeg\.configure"):
+        with pytest.raises(TypeError, match=r"^Footage\(ffmpeg='x'\) is now decoder=vs\.video\.backends\.ffmpeg\.configure"):
             vs.video.Footage("clip.mp4", ffmpeg="x")  # pyright: ignore[reportCallIssue]
 
     def test_saving_a_video_file(self, tmp_path: Path) -> None:

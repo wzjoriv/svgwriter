@@ -180,11 +180,11 @@ def test_a_box_paints_behind_the_mockup_and_stays_through_a_redraw() -> None:
 
 
 def test_svg_frames_is_gone_and_names_svg_mockups() -> None:
-    with pytest.raises(AttributeError, match=r"use svg\.mockups .*svg\.frames\.DeviceFrame is svg\.mockups\.Mockup"):
+    with pytest.raises(AttributeError, match=r"use vs\.mockups .*vs\.frames\.DeviceFrame is vs\.mockups\.Mockup"):
         _ = vs.frames  # type: ignore[attr-defined]
-    with pytest.raises(AttributeError, match=r"use svg\.mockups\.Mockup"):
+    with pytest.raises(AttributeError, match=r"use vs\.mockups\.Mockup"):
         _ = vs.mockups.DeviceFrame  # type: ignore[attr-defined]
-    with pytest.raises(AttributeError, match=r"use svg\.mockups\.Phone"):
+    with pytest.raises(AttributeError, match=r"use vs\.mockups\.Phone"):
         _ = vs.mockups.phone  # type: ignore[attr-defined]
     assert "frames" not in dir(vs) and "mockups" in dir(vs)
 

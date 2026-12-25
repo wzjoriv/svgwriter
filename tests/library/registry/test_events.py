@@ -84,7 +84,7 @@ def test_custom_event_with_an_svg_token(longpress):
 
 
 def test_unknown_events_suggest_the_closest_names(longpress):
-    with pytest.raises(vs.errors.UnknownNameError, match=r"did you mean 'longpress'.*svg\.registry\.event adds one"):
+    with pytest.raises(vs.errors.UnknownNameError, match=r"did you mean 'longpress'.*vs\.registry\.event adds one"):
         vs.rect(0, 0, 1, 1).animate.on("longpres")
 
 

@@ -53,7 +53,7 @@ window.runSync = (code) => settle(() => pyodide.runPython(code));
 window.ready = (async () => {{
   window.pyodide = await loadPyodide();
   await pyodide.loadPackage("micropip");
-  return runAsync("import micropip\\nawait micropip.install('{wheel}')\\nimport vecscript as vs\\nsvg.__version__");
+  return runAsync("import micropip\\nawait micropip.install('{wheel}')\\nimport vecscript as vs\\nvs.__version__");
 }})();
 document.getElementById("act").onclick = () => {{
   window.clicked = window.pending.sync ? runSync(window.pending.code) : runAsync(window.pending.code);

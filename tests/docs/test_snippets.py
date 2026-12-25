@@ -88,7 +88,7 @@ def test_drawing_blocks_end_with_what_they_show(page: Path) -> None:
 
 def test_a_block_shows_what_a_notebook_cell_would() -> None:
     cells = tool.render_blocks([
-        "import vecscript as vs\nprint('before')\nsvg.circle(0, 0, 5).show()\nprint('after')\n3 * 7",
+        "import vecscript as vs\nprint('before')\nvs.circle(0, 0, 5).show()\nprint('after')\n3 * 7",
         "doc = vs.Document(20, 20)\ndoc.rect(0, 0, 5, 5)",
         "doc",
         "doc.view_box;",
@@ -130,7 +130,7 @@ def test_fence_words_come_with_each_block() -> None:
 
 
 def test_a_saved_path_shows_nothing() -> None:
-    cells = tool.render_blocks(["import vecscript as vs\nprint('saved')\nsvg.Document(10, 10).save('a.svg')"], "test")
+    cells = tool.render_blocks(["import vecscript as vs\nprint('saved')\nvs.Document(10, 10).save('a.svg')"], "test")
     assert cells[0].outputs == [tool.Output("text", "saved")]
 
 

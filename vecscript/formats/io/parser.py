@@ -305,11 +305,14 @@ def parse_file(path: PathLike, *, strictness: Strictness = Strictness.LENIENT, p
 
 def _current_names(source: str | bytes) -> str | bytes:
     """*source* with what a file written under the library's former name holds (:data:`FORMER_NAMES`) as written now."""
-    text = isinstance(source, str)
-    if (FORMER_NAME if text else FORMER_NAME.encode()) not in source:
+    if isinstance(source, str):
+        if FORMER_NAME in source:
+            for old, new in FORMER_NAMES:
+                source = source.replace(old, new)
         return source
-    for old, new in FORMER_NAMES:
-        source = source.replace(old, new) if text else source.replace(old.encode(), new.encode())  # type: ignore[arg-type]
+    if FORMER_NAME.encode() in source:
+        for old, new in FORMER_NAMES:
+            source = source.replace(old.encode(), new.encode())
     return source
 
 

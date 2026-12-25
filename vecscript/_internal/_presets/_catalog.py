@@ -86,11 +86,11 @@ def browsing(registry: Registry[T], module: str, path: str | None = None, *, lim
     Examples
     --------
     >>> import vecscript as vs
-    >>> names = svg.{short}.list()
+    >>> names = vs.{short}.list()
     >>> names == sorted(names)
     True
     """
-    get.__doc__ = f"""The {kind} called *name*; the lookup behind ``svg.{short}.<name>``, for names held in a variable.
+    get.__doc__ = f"""The {kind} called *name*; the lookup behind ``vs.{short}.<name>``, for names held in a variable.
 
     Parameters
     ----------
@@ -100,7 +100,7 @@ def browsing(registry: Registry[T], module: str, path: str | None = None, *, lim
     Returns
     -------
     object
-        The entry, as ``svg.{short}.<name>`` gives it.
+        The entry, as ``vs.{short}.<name>`` gives it.
 
     Raises
     ------
@@ -110,10 +110,10 @@ def browsing(registry: Registry[T], module: str, path: str | None = None, *, lim
     Examples
     --------
     >>> import vecscript as vs
-    >>> all(svg.{short}.get(name) is not None for name in svg.{short}.list()[:1])
+    >>> all(vs.{short}.get(name) is not None for name in vs.{short}.list()[:1])
     True
     """
-    swatches.__doc__ = f"""A sheet of every {kind} with its name, as a document (``doc.add(svg.{short}.swatches())``).
+    swatches.__doc__ = f"""A sheet of every {kind} with its name, as a document (``doc.add(vs.{short}.swatches())``).
 
     Returns
     -------
@@ -123,7 +123,7 @@ def browsing(registry: Registry[T], module: str, path: str | None = None, *, lim
     Examples
     --------
     >>> import vecscript as vs
-    >>> sheet = svg.{short}.swatches()
+    >>> sheet = vs.{short}.swatches()
     >>> sheet.width > 0
     True
     """

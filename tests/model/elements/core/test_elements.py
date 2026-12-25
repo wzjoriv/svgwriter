@@ -403,7 +403,7 @@ class TestClipping:
 
 class TestErrorMessages:
     def test_add_string_points_to_parse(self) -> None:
-        with pytest.raises(TypeError, match=r"svg\.io\.parse"):
+        with pytest.raises(TypeError, match=r"vs\.io\.parse"):
             vs.Document(5, 5).add("<rect/>")
 
     def test_string_index_points_to_ids(self) -> None:

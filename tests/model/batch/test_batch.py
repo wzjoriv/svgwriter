@@ -98,7 +98,7 @@ def test_colormaps():
 
 
 def test_the_colormap_list_moved_to_the_colormaps_catalog():
-    with pytest.raises(AttributeError, match=r"svg\.colors\.colormaps\.list\(\)"):
+    with pytest.raises(AttributeError, match=r"vs\.colors\.colormaps\.list\(\)"):
         vs.batch.colormaps  # noqa: B018
 
 

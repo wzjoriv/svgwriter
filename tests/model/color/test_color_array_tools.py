@@ -216,5 +216,5 @@ class TestCompositing:
     def test_raw_arrays_are_refused(self):
         for call in (lambda: vs.colors.red.mix(np.array([0, 0, 1.0])), lambda: vs.colors.red.over(np.zeros((2, 3))),
                      lambda: _grid().blend(np.zeros((4, 6, 3)), "multiply")):
-            with pytest.raises(TypeError, match=r"svg\.Color\(array"):
+            with pytest.raises(TypeError, match=r"vs\.Color\(array"):
                 call()

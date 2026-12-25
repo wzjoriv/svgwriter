@@ -30,9 +30,9 @@ def test_calls_without_old_keywords_pass_through() -> None:
 
 def test_the_old_keyword_names_the_new_spelling() -> None:
     with pytest.raises(TypeError, match=r"^make\(ffmpeg='/opt/ff'\) is now "
-                                        r"encoder=svg\.video\.backends\.ffmpeg\.configure\(executable='/opt/ff'\)$"):
+                                        r"encoder=vs\.video\.backends\.ffmpeg\.configure\(executable='/opt/ff'\)$"):
         make("a", ffmpeg="/opt/ff")  # pyright: ignore[reportCallIssue]
-    with pytest.raises(TypeError, match=r"^make\(ffmpeg=None\) is now encoder=svg\.video\.backends\.ffmpeg$"):
+    with pytest.raises(TypeError, match=r"^make\(ffmpeg=None\) is now encoder=vs\.video\.backends\.ffmpeg$"):
         make("a", ffmpeg=None)  # pyright: ignore[reportCallIssue]
 
 

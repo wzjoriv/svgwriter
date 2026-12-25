@@ -115,7 +115,7 @@ def test_stdin_script_and_named_function(runner: CliRunner, tmp_path: Path, monk
 
 def test_last_shown_picture_is_the_drawing(runner: CliRunner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
-    status, report = _report(runner, "-", stdin="import vecscript as vs\nsvg.circle(5, 5, 4, fill='red').show()\n")
+    status, report = _report(runner, "-", stdin="import vecscript as vs\nvs.circle(5, 5, 4, fill='red').show()\n")
     assert status == 0 and "<circle" in report["outputs"][0]["data"]
 
 
