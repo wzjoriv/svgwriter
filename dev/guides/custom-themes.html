@@ -1090,6 +1090,45 @@ every renderer and exporter sees the same look. <code class="docutils literal no
 property came from and the chain of roles merged, for finding where a value is set. The effect a parent
 names is inherited too; <code class="docutils literal notranslate"><span class="pre">&quot;effect&quot;:</span> <span class="pre">&quot;none&quot;</span></code> on the child drops it. State roles (below) do not inherit: their
 rules apply over the role’s own rule.</p>
+<section id="roles-in-code">
+<h3>Roles in code<a class="headerlink" href="#roles-in-code" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">theme.roles</span></code> holds every role, and dots walk the nested names the way they walk
+<a class="reference internal" href="#palette-groups">palette groups</a>: <code class="docutils literal notranslate"><span class="pre">people.roles.man.head</span></code> is the role <code class="docutils literal notranslate"><span class="pre">man.head</span></code>, as is
+<code class="docutils literal notranslate"><span class="pre">people.roles[&quot;man.head&quot;]</span></code>. A role reads its look in that theme, inherited values included: <code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>,
+<code class="docutils literal notranslate"><span class="pre">style</span></code>, <code class="docutils literal notranslate"><span class="pre">effect</span></code>, <code class="docutils literal notranslate"><span class="pre">path_effect</span></code> and <code class="docutils literal notranslate"><span class="pre">attributes</span></code>, with <code class="docutils literal notranslate"><span class="pre">source</span></code> for what the theme gives it as written and
+<code class="docutils literal notranslate"><span class="pre">name</span></code> for its dotted name. A name that is not a Python word, such as <code class="docutils literal notranslate"><span class="pre">chart.series.1</span></code>, reads by key.</p>
+<p><code class="docutils literal notranslate"><span class="pre">as_role</span></code> takes a role as it takes its name, and so does every parameter that takes a role name: a layout’s
+<code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code> and <code class="docutils literal notranslate"><span class="pre">shadow</span></code>, <code class="docutils literal notranslate"><span class="pre">Document(background=)</span></code>, the <code class="docutils literal notranslate"><span class="pre">role=</span></code> of markers, patterns, filters and
+<code class="docutils literal notranslate"><span class="pre">svg.ops.text_width</span></code>, and the theme’s own <code class="docutils literal notranslate"><span class="pre">style</span></code>, <code class="docutils literal notranslate"><span class="pre">resolve</span></code> and <code class="docutils literal notranslate"><span class="pre">to_css</span></code>. A role stands for its name, so the
+element follows the theme in effect where it is drawn, whichever theme the role was read from: a role read from
+<code class="docutils literal notranslate"><span class="pre">paper</span></code> marks a card that a <code class="docutils literal notranslate"><span class="pre">default</span></code> document draws in <code class="docutils literal notranslate"><span class="pre">default</span></code>’s look, and the look changes with
+<code class="docutils literal notranslate"><span class="pre">doc.theme</span></code>. A theme that lacks the role raises, as for the name.</p>
+<p>A name the theme lacks raises with the closest names: <code class="docutils literal notranslate"><span class="pre">people.roles.man.haed</span></code> raises an <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>
+that suggests <code class="docutils literal notranslate"><span class="pre">man.head</span></code>. A parent written with only child roles,
+like <code class="docutils literal notranslate"><span class="pre">chart</span></code> of the standard roles, leads to its roles but has no look of its own.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+
+<span class="n">people</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">roles</span><span class="o">=</span><span class="p">{</span>
+    <span class="s2">"man"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"stroke"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.foreground}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"stroke-width"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"none"</span><span class="p">,</span>
+            <span class="s2">"head"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"fill"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.surface}</span><span class="s2">"</span><span class="p">}},</span>
+<span class="p">})</span>
+<span class="n">head</span> <span class="o">=</span> <span class="n">people</span><span class="o">.</span><span class="n">roles</span><span class="o">.</span><span class="n">man</span><span class="o">.</span><span class="n">head</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">head</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">fill</span><span class="p">,</span> <span class="n">head</span><span class="o">.</span><span class="n">stroke</span><span class="p">)</span>      <span class="c1"># man.head #f4f6f8 #1f2933</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">people</span><span class="p">)</span>
+<span class="n">face</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">head</span><span class="p">)</span>
+<span class="n">note</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Hi"</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="n">people</span><span class="o">.</span><span class="n">roles</span><span class="o">.</span><span class="n">caption</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span>
+                          <span class="n">fill</span><span class="o">=</span><span class="n">people</span><span class="o">.</span><span class="n">roles</span><span class="o">.</span><span class="n">surface</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">people</span><span class="o">.</span><span class="n">roles</span><span class="o">.</span><span class="n">man</span><span class="p">))</span>
+<span class="n">note</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">face</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>man.head #f4f6f8 #1f2933
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/guides-custom-themes-13-0.svg" />
+</figure>
+</section>
 </section>
 <section id="role-states">
 <h2>Role states<a class="headerlink" href="#role-states" title="Link to this heading">¶</a></h2>
@@ -1148,7 +1187,7 @@ is the one in effect for the element, as for <a class="reference internal" href=
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-custom-themes-14-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-custom-themes-15-0.svg" />
 </figure>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[motion]</span>
 <span class="n">duration</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.4</span>
@@ -1176,7 +1215,7 @@ name does: <code class="docutils literal notranslate"><span class="pre">Document
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/guides-custom-themes-15-0.svg"><img alt="What the code above draws" src="../_images/guides-custom-themes-15-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/guides-custom-themes-16-0.svg"><img alt="What the code above draws" src="../_images/guides-custom-themes-16-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <p>A package ships themes through the <code class="docutils literal notranslate"><span class="pre">svgwriter.theme</span></code> entry-point group (see
@@ -1299,7 +1338,7 @@ keys by their names, <code class="docutils literal notranslate"><span class="pre
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/guides-custom-themes-17-0.svg" />
+<img alt="What the code above draws" src="../_images/guides-custom-themes-18-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">replace(data={&quot;frame&quot;:</span> <span class="pre">{&quot;width&quot;:</span> <span class="pre">&quot;6in&quot;}})</span></code> changes keys of a variant, flat or nested, None unsetting a key or a
 whole table; files that <code class="docutils literal notranslate"><span class="pre">extends</span></code> another merge them key by key, both sides of a theme share them (a <code class="docutils literal notranslate"><span class="pre">[dark]</span></code>
@@ -1431,7 +1470,10 @@ theme each time it is written.</p></li>
 <li><a class="reference internal" href="#role-effects">Role effects</a></li>
 <li><a class="reference internal" href="#hand-drawn-roles-path-effects">Hand-drawn roles: path effects</a></li>
 <li><a class="reference internal" href="#gradient-and-pattern-roles">Gradient and pattern roles</a></li>
-<li><a class="reference internal" href="#nested-roles-and-inheritance">Nested roles and inheritance</a></li>
+<li><a class="reference internal" href="#nested-roles-and-inheritance">Nested roles and inheritance</a><ul>
+<li><a class="reference internal" href="#roles-in-code">Roles in code</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#role-states">Role states</a></li>
 <li><a class="reference internal" href="#motion">Motion</a></li>
 <li><a class="reference internal" href="#your-own-theme">Your own theme</a></li>

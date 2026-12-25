@@ -496,6 +496,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">themed_role</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.structure</span><span class="w"> </span><span class="kn">import</span> <span class="n">Layer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme.roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_role_name</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">BACKGROUND_ROLE</span><span class="p">,</span>
     <span class="n">LABEL_PROPERTY</span><span class="p">,</span>
@@ -516,7 +517,7 @@
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">CRSLike</span><span class="p">,</span> <span class="n">PointLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">CRSLike</span><span class="p">,</span> <span class="n">PointLike</span><span class="p">,</span> <span class="n">RoleLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Map"</span><span class="p">]</span>
 
@@ -690,7 +691,7 @@
 
 <div class="viewcode-block" id="Map.add_layer">
 <a class="viewcode-back" href="../../../../reference/geo.html#svgwriter.library.geo.Map.add_layer">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">add_layer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">crs</span><span class="p">:</span> <span class="n">CRSLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">add_layer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="n">RoleLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">crs</span><span class="p">:</span> <span class="n">CRSLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                   <span class="n">keep</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="nb">bool</span> <span class="o">=</span> <span class="p">(</span><span class="n">LABEL_PROPERTY</span><span class="p">,))</span> <span class="o">-&gt;</span> <span class="n">Layer</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Draw geographic data into the map, projected, and return the layer it went into.</span>
 
@@ -704,7 +705,7 @@
 <span class="sd">        label : str, optional</span>
 <span class="sd">            The layer's name; data of one name stacks in one layer. Defaults to None: the layer of its features'</span>
 <span class="sd">            kind (``"Buildings"``, ``"Water"``, ``"Roads"``, ``"Data"`` for untagged features).</span>
-<span class="sd">        role : str, optional</span>
+<span class="sd">        role : str or Role, optional</span>
 <span class="sd">            One theme role for every feature, instead of the roles their tags give. Defaults to None.</span>
 <span class="sd">        crs : str, int or pyproj.CRS, optional</span>
 <span class="sd">            The data's CRS when it names none. Defaults to None (its own, else lon / lat).</span>
@@ -731,7 +732,7 @@
 <span class="sd">        &gt;&gt;&gt; m.add_layer(pond, label="Ponds").label</span>
 <span class="sd">        'Ponds'</span>
 <span class="sd">        """</span>
-        <span class="n">source</span> <span class="o">=</span> <span class="n">source_of</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="n">crs</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="n">role</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="n">keep</span><span class="p">)</span>
+        <span class="n">source</span> <span class="o">=</span> <span class="n">source_of</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">crs</span><span class="o">=</span><span class="n">crs</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="n">label</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="n">as_role_name</span><span class="p">(</span><span class="n">role</span><span class="p">),</span> <span class="n">keep</span><span class="o">=</span><span class="n">keep</span><span class="p">)</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_projection"</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_settle</span><span class="p">([</span><span class="n">source</span><span class="p">])</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_draw_source</span><span class="p">(</span><span class="n">source</span><span class="p">)</span></div>

@@ -554,7 +554,7 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">Character</span><span class="p">,</span> <span class="n">CharacterRange</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.model.pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">.model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Palette</span><span class="p">,</span> <span class="n">Theme</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Palette</span><span class="p">,</span> <span class="n">Role</span><span class="p">,</span> <span class="n">Theme</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.motion.video</span><span class="w"> </span><span class="kn">import</span> <span class="n">RGBAArray</span><span class="p">,</span> <span class="n">VideoBackend</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">Corner</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.ops.typeface</span><span class="w"> </span><span class="kn">import</span> <span class="n">Typeface</span>
@@ -638,6 +638,7 @@
     <span class="s2">"RendererName"</span><span class="p">,</span>
     <span class="s2">"FormatName"</span><span class="p">,</span>
     <span class="s2">"RepeatCount"</span><span class="p">,</span>
+    <span class="s2">"RoleLike"</span><span class="p">,</span>
     <span class="s2">"RoleSource"</span><span class="p">,</span>
     <span class="s2">"SortKey"</span><span class="p">,</span>
     <span class="s2">"SpreadMethod"</span><span class="p">,</span>
@@ -778,6 +779,8 @@
 <span class="sd">"""A palette entry: a color, or a function of the palette that returns one."""</span>
 <span class="n">RoleSource</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"StyleLike | Callable[[Theme], StyleLike]"</span>
 <span class="sd">"""A theme role: a style, or a function of the theme that returns one."""</span>
+<span class="n">RoleLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"str | Role"</span>
+<span class="sd">"""A theme role to mark or read: its name (``"arrow.head"``) or a role read from a theme (``theme.roles.arrow.head``)."""</span>
 
 <span class="n">PathLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
 <span class="sd">"""A file system path: a string or a :class:`pathlib.Path` (any ``os.PathLike``)."""</span>
@@ -816,9 +819,9 @@
 <span class="n">CRSLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"str | int | pyproj.CRS"</span>
 <span class="sd">"""A coordinate reference system: text such as ``"EPSG:32633"`` or a PROJ string, an EPSG code, or a</span>
 <span class="sd">``pyproj.CRS``."""</span>
-<span class="n">LegendEntries</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"area"</span><span class="p">,</span> <span class="s2">"line"</span><span class="p">,</span> <span class="s2">"point"</span><span class="p">]]]</span>
-<span class="sd">"""What ``svg.geo.Legend`` lists: ``(name, role, swatch)`` triples, the swatch an ``"area"``, a ``"line"`` or a</span>
-<span class="sd">``"point"`` drawn in the role's style."""</span>
+<span class="n">LegendEntries</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"Iterable[tuple[str, RoleLike, Literal['area', 'line', 'point']]]"</span>
+<span class="sd">"""What ``svg.geo.Legend`` lists: ``(name, role, swatch)`` triples, the role a name or a role read from a theme,</span>
+<span class="sd">the swatch an ``"area"``, a ``"line"`` or a ``"point"`` drawn in the role's style."""</span>
 
 <span class="n">Anchor</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"middle"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">]</span>
 <span class="sd">"""A text anchor: where the text sits against its ``x``."""</span>

@@ -1181,15 +1181,14 @@ named for what layouts take it for.</p>
 
 <dl class="py data">
 <dt class="sig sig-object py" id="svgwriter.types.LegendEntries">
-<span class="sig-name descname"><span class="pre">LegendEntries</span></span><a class="headerlink" href="#svgwriter.types.LegendEntries" title="Link to this definition">¶</a></dt>
-<dd><p><code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">role,</span> <span class="pre">swatch)</span></code> triples, the swatch an <code class="docutils literal notranslate"><span class="pre">&quot;area&quot;</span></code>, a <code class="docutils literal notranslate"><span class="pre">&quot;line&quot;</span></code> or a
-<code class="docutils literal notranslate"><span class="pre">&quot;point&quot;</span></code> drawn in the role’s style.</p>
+<span class="sig-name descname"><span class="pre">LegendEntries</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&quot;Iterable[tuple[str,</span> <span class="pre">RoleLike,</span> <span class="pre">Literal['area',</span> <span class="pre">'line',</span> <span class="pre">'point']]]&quot;</span></span><a class="headerlink" href="#svgwriter.types.LegendEntries" title="Link to this definition">¶</a></dt>
+<dd><p><code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">role,</span> <span class="pre">swatch)</span></code> triples, the role a name or a role read from a theme,
+the swatch an <code class="docutils literal notranslate"><span class="pre">&quot;area&quot;</span></code>, a <code class="docutils literal notranslate"><span class="pre">&quot;line&quot;</span></code> or a <code class="docutils literal notranslate"><span class="pre">&quot;point&quot;</span></code> drawn in the role’s style.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>What <code class="docutils literal notranslate"><span class="pre">svg.geo.Legend</span></code> lists</p>
 </dd>
 </dl>
-<p>alias of <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iterable</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">tuple</span></code></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘area’, ‘line’, ‘point’]]]</p>
 </dd></dl>
 
 <dl class="py data">
@@ -1403,6 +1402,17 @@ registered later is named the same way.</p>
 <span class="sig-name descname"><span class="pre">RepeatCount</span></span><a class="headerlink" href="#svgwriter.types.RepeatCount" title="Link to this definition">¶</a></dt>
 <dd><p>A number of repeats or <code class="docutils literal notranslate"><span class="pre">&quot;indefinite&quot;</span></code>.</p>
 <p>alias of <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">float</span></code></a> | <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Literal</span></code></a>[‘indefinite’]</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="svgwriter.types.RoleLike">
+<span class="sig-name descname"><span class="pre">RoleLike</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.TypeAlias" title="(in Python v3.15)"><span class="pre">TypeAlias</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'str</span> <span class="pre">|</span> <span class="pre">Role'</span></span><a class="headerlink" href="#svgwriter.types.RoleLike" title="Link to this definition">¶</a></dt>
+<dd><p>its name (<code class="docutils literal notranslate"><span class="pre">&quot;arrow.head&quot;</span></code>) or a role read from a theme (<code class="docutils literal notranslate"><span class="pre">theme.roles.arrow.head</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A theme role to mark or <a class="reference internal" href="clipboard.html#svgwriter.tools.clipboard.ClipboardFormat.read" title="svgwriter.tools.clipboard.ClipboardFormat.read">read</a></p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py data">
@@ -2318,6 +2328,7 @@ holds the common presentation keywords (<code class="docutils literal notranslat
 <li><a class="reference internal" href="#svgwriter.types.RendererName"><code class="docutils literal notranslate"><span class="pre">RendererName</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.FormatName"><code class="docutils literal notranslate"><span class="pre">FormatName</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.RepeatCount"><code class="docutils literal notranslate"><span class="pre">RepeatCount</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.types.RoleLike"><code class="docutils literal notranslate"><span class="pre">RoleLike</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.RoleSource"><code class="docutils literal notranslate"><span class="pre">RoleSource</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.SortKey"><code class="docutils literal notranslate"><span class="pre">SortKey</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.types.SpreadMethod"><code class="docutils literal notranslate"><span class="pre">SpreadMethod</span></code></a></li>
