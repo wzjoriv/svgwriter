@@ -383,10 +383,10 @@ def _names(block: str) -> list[str]:
 
 
 def _picture(value: Any) -> str | None:
-    """The SVG a notebook would show for *value* when it is a document or element, else None."""
+    """The SVG a notebook would show for *value* when it is a document, element or path data, else None."""
     import svgwriter as svg
 
-    if not isinstance(value, (svg.Document, svg.Element)):
+    if not isinstance(value, (svg.Document, svg.Element, svg.PathData)):
         return None
     try:
         return value._repr_svg_()
@@ -444,6 +444,8 @@ def _inside_shown(value: Any, drawn: list[tuple[str, Any, str]]) -> bool:
         return False
     root = value.root
     for _, other, _ in drawn:
+        if not isinstance(other, (svg.Document, svg.Element)):
+            continue
         holder = other.root if isinstance(other, svg.Document) else other
         if other is not value and holder is not value and (holder is root or value in holder.iter()):
             return True
