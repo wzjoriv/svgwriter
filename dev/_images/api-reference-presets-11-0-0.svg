@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="141.6058" viewBox="-8.5 -8.5 137 97" version="1.1">
-  <style type="text/css">.s7c103f_filtered-1{filter:url(#s7c103f_filter1)}</style>
-  <style id="s7c103f_svgwriter-theme" type="text/css">.s7c103f_role-pattern { fill:#0f766e;stroke:none }</style>
+  <style type="text/css">.sd9412c_filtered-1{filter:url(#sd9412c_filter1)}</style>
+  <style id="sd9412c_vecscript-theme" type="text/css">.sd9412c_role-pattern { fill:#0f766e;stroke:none }</style>
   <defs>
-    <filter id="s7c103f_filter1" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feTurbulence id="s7c103f_feTurbulence1" baseFrequency="0.7109 0.7109" numOctaves="2" seed="1" stitchTiles="stitch" type="fractalNoise" result="feTurbulence1-out"/>
-      <feColorMatrix id="s7c103f_feColorMatrix1" in="feTurbulence1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix1-out"/>
-      <feComponentTransfer id="s7c103f_feComponentTransfer1" in="feColorMatrix1-out" result="feComponentTransfer1-out">
+    <filter id="sd9412c_filter1" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="sd9412c_feTurbulence1" baseFrequency="0.7109 0.7109" numOctaves="2" seed="1" stitchTiles="stitch" type="fractalNoise" result="feTurbulence1-out"/>
+      <feColorMatrix id="sd9412c_feColorMatrix1" in="feTurbulence1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix1-out"/>
+      <feComponentTransfer id="sd9412c_feComponentTransfer1" in="feColorMatrix1-out" result="feComponentTransfer1-out">
         <feFuncA type="linear" slope="1.4" intercept="-0.56"/>
       </feComponentTransfer>
       <feComposite in="SourceGraphic" in2="feComponentTransfer1-out" operator="in"/>
     </filter>
   </defs>
   <g>
-    <pattern id="s7c103f_pattern1" x="0" y="0" width="128" height="128" patternUnits="userSpaceOnUse">
-      <rect x="0" y="0" width="128" height="128" fill="#0f766e" class="s7c103f_role-pattern s7c103f_filtered-1" stroke="none"/>
+    <pattern id="sd9412c_pattern1" x="0" y="0" width="128" height="128" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="128" height="128" fill="#0f766e" class="sd9412c_role-pattern sd9412c_filtered-1" stroke="none"/>
     </pattern>
-    <rect x="0" y="0" width="120" height="80" fill="url(#s7c103f_pattern1) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+    <rect x="0" y="0" width="120" height="80" fill="url(#sd9412c_pattern1) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
   </g>
 </svg>

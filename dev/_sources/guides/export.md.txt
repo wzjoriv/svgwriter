@@ -4,25 +4,25 @@ Save a drawing in another format by giving the file name: the extension picks th
 after it are that format's options. `Document.open` reads a file back the same way:
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 
-doc = svg.Document(120, 80)
+doc = vs.Document(120, 80)
 box = doc.rect(10, 10, 100, 60, rx=8, fill="gold", stroke="black")
-doc.text("svgwriter", font_size=16, text_anchor="middle").place(box.bbox.center)
+doc.text("vecscript", font_size=16, text_anchor="middle").place(box.bbox.center)
 
 doc.save("figure.svg")
 doc.save("figure.png", scale=2)               # options of the format: twice the pixels
 doc.save("figure.pdf")
 doc.save("figure.tex", standalone=True)
 data = doc.export("eps")                      # the file's bytes or text, without writing a file
-again = svg.Document.open("figure.svg")
-print(svg.formats.writers(), svg.formats.readers())
+again = vs.Document.open("figure.svg")
+print(vs.formats.writers(), vs.formats.readers())
 again
 ```
 
 `save(path, format="pdf")` names the format when the extension does not, and `doc.export(name)` returns
-what `save` would write. `svg.formats.writers()` and `svg.formats.readers()` list the format names, and
-`svg.formats.get("png").option_names()` the options of one ({doc}`../reference/formats`). Every format
+what `save` would write. `vs.formats.writers()` and `vs.formats.readers()` list the format names, and
+`vs.formats.get("png").option_names()` the options of one ({doc}`../reference/formats`). Every format
 also takes `seconds=`, which exports an animated drawing as it looks at that time, and in a browser page
 `await doc.save_async(path)` saves with the same formats and options without blocking the page. The table says
 what each format is for and which options it takes; the sections after it go through the options that
@@ -48,7 +48,7 @@ need more than a line.
 | EMF | `.emf` | ✓ | — | Windows enhanced metafile for Office, LibreOffice and other Windows programs: GDI outlines with solid fills, lines, caps, joins and dashes, text as text, pictures alpha-blended at their opacity (turned or clipped ones drawn upright); no transparency (translucent shapes written opaque, reported) and gradients as their average color and text outlines dropped (both reported); `fallback=`, `dpi=` |
 | EPS / PostScript | `.eps` `.ps` | ✓ | ✓ | text kept as text (ASCII in standard fonts); clips kept as PostScript clips; the `<title>` as `%%Title`; no transparency; import is a small PostScript interpreter |
 | TikZ | `.tikz` `.tex` | ✓ | ✓ | `.tikz` is a `tikzpicture` to `\input`; `.tex` (or `standalone=True`) a compilable document; text kept as `\node`; clips kept as `\clip` scopes; import reads `\draw`, `\fill`, `\clip`, nodes, grids, shadings, `\foreach` |
-| DXF | `.dxf` | ✓ | ✓ | CAD drawing in mm: circles, polylines, dashes as line types, `text=True` for editable text; one DXF layer per `svg.Layer` (else per color); import reads lines, polylines, arcs, circles, ellipses, splines, fills, text, blocks, colors, line types and layers |
+| DXF | `.dxf` | ✓ | ✓ | CAD drawing in mm: circles, polylines, dashes as line types, `text=True` for editable text; one DXF layer per `vs.Layer` (else per color); import reads lines, polylines, arcs, circles, ellipses, splines, fills, text, blocks, colors, line types and layers |
 | HPGL | `.hpgl` `.plt` | ✓ | ✓ | pen plotters and cutters, one pen per layer (else per color), `pens` |
 | G-code | `.gcode` `.nc` `.ngc` | ✓ | ✓ | `mode="mill"` or `"laser"`, `feed`, `cut_z` and `travel_z` (mill depths), `power` (laser), `tolerance`; one pass per layer, `feeds`, `powers` |
 | FCM | `.fcm` | ✓ | ✓ | Brother ScanNCut cut files: the lines of cut and draw layers (every outline without a cut layer), each element a piece, curves kept; `mat="12x12"` or `"12x24"`; import puts the pieces on `Cut` and `Draw` layers (`unit_mm=1` for millimeters) ([Cutting machines](#cutting-machines)) |
@@ -56,18 +56,18 @@ need more than a line.
 | draw.io | `.drawio` `.drawio.svg` `.drawio.png` | ✓ | ✓ | editable cells: rectangles, ellipses and diamonds stay native, other outlines become stencils that keep their curves, connectors become edges glued to their shapes with their labels, element ids the cell ids, centered text becomes the shape's label; groups, layers, links, one page per document (`page=None` reads all); `.drawio.svg` and `.drawio.png` are pictures that carry the diagram; `compressed=True`, `container=` (`"xml"`, `"svg"`, `"png"` or `"clipboard"`) when the extension does not say; import reads draw.io's shapes, stencils, edges with waypoints, labels, groups and compressed pages (also `.dio`) ([draw.io](diagrams.md#drawio)) |
 | GeoJSON | `.geojson` | ✓ | ✓ | each top-level element a Feature with its id and `data-*` properties (`flip`, `scale`, `tolerance`, `indent`); import draws geometries, Features and FeatureCollections (`flip`, `scale`, `radius`); no shapely needed |
 | WKT | `.wkt` | ✓ | ✓ | well-known text of every shape as one geometry (`flip`, `scale`, `tolerance`); import reads WKT and EWKT, dropping Z and M |
-| HTML | `.html` `.htm` | ✓ | ✓ | standalone page with the SVG inline (text kept as text), `css=`, `handlers=`; an `svg.Model3D` turns with the mouse (`view3d="model"` makes every `View3D` one); import reads the first inline `<svg>` (nested ones included), with the SVG reader's options |
-| PowerPoint | `.pptx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes and text boxes both ways, `slide=` on import; text kept as text; a list of documents gives one slide each (`slide=None` reads all); `svg.latex` formulas become editable equations; an `svg.Model3D` is a 3D model, both ways (`view3d="model"` makes every `View3D` one) |
-| Word | `.docx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes, pictures and text boxes out; import lays out paragraphs, headings, lists and styled runs as `<text>` with pictures in flow; `svg.latex` formulas become editable equations; an `svg.Model3D` is a 3D model, both ways |
-| Excel | `.xlsx` | ✓ | ✓ | needs `pysvgwriter[office]`; editable shapes, text boxes and pictures on the first sheet, anchored at A1; import reads a sheet's shapes by their cell anchors, `sheet=` |
+| HTML | `.html` `.htm` | ✓ | ✓ | standalone page with the SVG inline (text kept as text), `css=`, `handlers=`; an `vs.Model3D` turns with the mouse (`view3d="model"` makes every `View3D` one); import reads the first inline `<svg>` (nested ones included), with the SVG reader's options |
+| PowerPoint | `.pptx` | ✓ | ✓ | needs `vecscript[office]`; editable shapes and text boxes both ways, `slide=` on import; text kept as text; a list of documents gives one slide each (`slide=None` reads all); `vs.latex` formulas become editable equations; an `vs.Model3D` is a 3D model, both ways (`view3d="model"` makes every `View3D` one) |
+| Word | `.docx` | ✓ | ✓ | needs `vecscript[office]`; editable shapes, pictures and text boxes out; import lays out paragraphs, headings, lists and styled runs as `<text>` with pictures in flow; `vs.latex` formulas become editable equations; an `vs.Model3D` is a 3D model, both ways |
+| Excel | `.xlsx` | ✓ | ✓ | needs `vecscript[office]`; editable shapes, text boxes and pictures on the first sheet, anchored at A1; import reads a sheet's shapes by their cell anchors, `sheet=` |
 | Markdown | `.md` `.markdown` | — | ✓ | headings, lists, code and bold become `<text>` |
 | Plain text | `.txt` `.text` | — | ✓ | one `<text>` per line |
-| Graphviz DOT | `.dot` `.gv` | ✓ | ✓ | import laid out by Graphviz (`dot`, or `SVGWRITER_DOT`; `engine="neato"` and the other layout programs, `timeout`); export writes the shapes joined by connectors as a digraph: nodes with their labels, outlines, colors and places (`pos`, for `neato -n`), edges with labels, arrowheads and dashes, groups as clusters ([diagram languages](diagrams.md#diagrams)) |
-| Mermaid | `.mmd` `.mermaid` | ✓ | ✓ | flowcharts need no tool (built-in parser and layout); other diagrams use `mmdc` (`SVGWRITER_MMDC`; `theme`, `timeout`); export writes a flowchart of the shapes joined by connectors, with node shapes, colors (`style`), edge labels, arrowheads and dashes, groups as subgraphs |
+| Graphviz DOT | `.dot` `.gv` | ✓ | ✓ | import laid out by Graphviz (`dot`, or `VECSCRIPT_DOT`; `engine="neato"` and the other layout programs, `timeout`); export writes the shapes joined by connectors as a digraph: nodes with their labels, outlines, colors and places (`pos`, for `neato -n`), edges with labels, arrowheads and dashes, groups as clusters ([diagram languages](diagrams.md#diagrams)) |
+| Mermaid | `.mmd` `.mermaid` | ✓ | ✓ | flowcharts need no tool (built-in parser and layout); other diagrams use `mmdc` (`VECSCRIPT_MMDC`; `theme`, `timeout`); export writes a flowchart of the shapes joined by connectors, with node shapes, colors (`style`), edge labels, arrowheads and dashes, groups as subgraphs |
 | PlantUML | `.puml` `.plantuml` | — | ✓ | drawn by `plantuml` |
 | D2 | `.d2` | ✓ | ✓ | import drawn by `d2`; export writes the shapes joined by connectors: shapes, colors, edge labels, arrowheads and dashes, groups as containers |
-| LaTeX math | `svg.latex(...)` | — | ✓ | formulas as glyph outlines: TeX (`latex` + `dvisvgm`), else Ziamath (`pysvgwriter[math]`), else matplotlib mathtext |
-| Video | `.mp4` `.webm` `.mov` `.m4v` | ✓ | ✓ | needs a video backend (ffmpeg, PyAV, or WebCodecs in the browser; [Choosing a video backend](scenes-and-video.md#choosing-a-video-backend)): `doc.save("x.mp4")` and `to_video()` render the animation (`encoder=` picks the backend), `svg.Document.open` reads a video as a drawing holding it as an `svg.Video` (`start`, `autoplay`, `loop`, `muted`), `svg.video.Footage` reads frames back; an `svg.Video` in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills ([Video in a drawing](scenes-and-video.md#video-in-a-drawing)) |
+| LaTeX math | `vs.latex(...)` | — | ✓ | formulas as glyph outlines: TeX (`latex` + `dvisvgm`), else Ziamath (`vecscript[math]`), else matplotlib mathtext |
+| Video | `.mp4` `.webm` `.mov` `.m4v` | ✓ | ✓ | needs a video backend (ffmpeg, PyAV, or WebCodecs in the browser; [Choosing a video backend](scenes-and-video.md#choosing-a-video-backend)): `doc.save("x.mp4")` and `to_video()` render the animation (`encoder=` picks the backend), `vs.Document.open` reads a video as a drawing holding it as an `vs.Video` (`start`, `autoplay`, `loop`, `muted`), `vs.video.Footage` reads frames back; an `vs.Video` in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills ([Video in a drawing](scenes-and-video.md#video-in-a-drawing)) |
 
 Filters and masks have no shape in TikZ, EPS, PowerPoint, Word, Excalidraw, draw.io and the polyline formats, which
 work from a flattened copy of the drawing; [Pictures where an effect has no shape](#pictures-where-an-effect-has-no-shape)
@@ -76,16 +76,16 @@ format whose extra is missing raises an `ImportError` naming the `pip install` c
 
 ## What an export reports
 
-Whatever a format cannot keep is reported once per export, as one `svg.errors.ExportLossWarning` that
+Whatever a format cannot keep is reported once per export, as one `vs.errors.ExportLossWarning` that
 groups and counts it. Here a PNG drops a hover state and a link:
 
 ```python
 import warnings
 
-card = svg.Document(120, 60)
+card = vs.Document(120, 60)
 tile = card.rect(10, 10, 50, 40, fill="teal")
 tile.interact.hover(fill="gold")
-card.link(svg.Text("Docs", font_size=14), href="https://example.com").right_of(tile, gap=10)
+card.link(vs.Text("Docs", font_size=14), href="https://example.com").right_of(tile, gap=10)
 with warnings.catch_warnings(record=True) as caught:
     warnings.simplefilter("always")
     card.save("card.png")
@@ -101,7 +101,7 @@ links survive in SVG, HTML, PDF, PowerPoint, Excalidraw and draw.io. Other forma
 A loss that is there by design can be named instead, so the warning keeps reporting anything else:
 
 ```python
-with svg.formats.expect_losses("hover", "links"):
+with vs.formats.expect_losses("hover", "links"):
     card.save("card.png")          # no warning: both losses were expected
 card
 ```
@@ -109,7 +109,7 @@ card
 A name matches the start of a loss's description by whole words, ignoring case (`"animations"` covers
 "animations dropped" and "animations started by an event ..."). A [project](projects.md#expected-losses)
 names the same per format with `expected_losses`, and
-`warnings.filterwarnings("ignore", category=svg.errors.ExportLossWarning)` silences every report.
+`warnings.filterwarnings("ignore", category=vs.errors.ExportLossWarning)` silences every report.
 
 The other mistakes stop before anything is written or read:
 
@@ -117,15 +117,15 @@ The other mistakes stop before anything is written or read:
 | --- | --- |
 | a misspelled option | `TypeError: png has no write option 'dpii'; did you mean 'dpi'? (png write options: scale, pixels, ...)` |
 | a value out of range | `ValueError: png: dpi must be at least 1, not -1` |
-| an extension no format writes | `svg.errors.UnknownNameError: no format can write 'x.abc' (svg.formats.writers() lists them)`; pass `format=` |
+| an extension no format writes | `vs.errors.UnknownNameError: no format can write 'x.abc' (vs.formats.writers() lists them)`; pass `format=` |
 | writing a read-only format | `UnknownNameError: the markdown format is read-only: no format can write 'x.md' ...` |
 | a list of documents to a one-page format | `ValueError: the png format holds one document; ... multi-page format: drawio, pdf, pptx, sprite, tiff` |
-| a format whose extra is missing | `ImportError` naming the install command, such as `pip install "pysvgwriter[office]"` |
+| a format whose extra is missing | `ImportError` naming the install command, such as `pip install "vecscript[office]"` |
 
 ## SVG files
 
 `save("figure.svg")`, `doc.to_string()` and `export("svg")` take the same options, which
-{class}`~svgwriter.formats.io.SerializeOptions` collects (pass one as `options=` to reuse it):
+{class}`~vecscript.formats.io.SerializeOptions` collects (pass one as `options=` to reuse it):
 
 | Option | Default | Does |
 | --- | --- | --- |
@@ -138,7 +138,7 @@ The other mistakes stop before anything is written or read:
 | `encoding` | `"utf-8"` | the encoding declared and written |
 | `namespaces` | SVG and XLink | namespace declarations on the root; other prefixes in use are added |
 | `plain` | `False` | standard SVG only (below) |
-| `reopen` | `True` | the `svgwriter:` data that reopens [components](components.md) as objects |
+| `reopen` | `True` | the `vecscript:` data that reopens [components](components.md) as objects |
 | `cutter` | `None` | a file for a cutting machine's app ([Cutting machines](#cutting-machines)) |
 
 ```python no-picture
@@ -147,12 +147,12 @@ print(len(doc.to_string()), "->", len(small), "characters")
 print(small[:90])
 ```
 
-An SVG written by svgwriter keeps `inkscape:` and `sodipodi:` data (layers, labels, guides) so Inkscape
+An SVG written by vecscript keeps `inkscape:` and `sodipodi:` data (layers, labels, guides) so Inkscape
 reads it back as it was. For a file that goes to a browser, a CMS or a tool that rejects foreign markup,
 pass `plain=True`:
 
 ```python
-doc = svg.Document(100, 50)
+doc = vs.Document(100, 50)
 with doc.layer("Shapes"):
     doc.rect(10, 10, 30, 20)
 doc.save("figure.svg")                  # <g inkscape:groupmode="layer" inkscape:label="Shapes">
@@ -162,21 +162,21 @@ doc
 
 Plain output leaves out every element and attribute outside the standard SVG, XLink and XML namespaces,
 together with their `xmlns:` declarations: Inkscape and Sodipodi data, and any other namespace a parsed file
-or a later svgwriter version adds. `id`, `class`, `data-*`, `xlink:href` and `xml:space` stay. Layers
+or a later vecscript version adds. `id`, `class`, `data-*`, `xlink:href` and `xml:space` stay. Layers
 remain ordinary groups, so the drawing looks the same; components are written as the shapes they draw.
 
-Reading SVG takes three options. `strictness=` says what to do with elements and attributes svgwriter does
-not know: `svg.types.Strictness.LENIENT` (the default) keeps them quietly as generic elements, `WARN` keeps
-them with a warning each, and `STRICT` raises `svg.errors.SvgParseError` at the first one. `plain=True` opens
+Reading SVG takes three options. `strictness=` says what to do with elements and attributes vecscript does
+not know: `vs.types.Strictness.LENIENT` (the default) keeps them quietly as generic elements, `WARN` keeps
+them with a warning each, and `STRICT` raises `vs.errors.SvgParseError` at the first one. `plain=True` opens
 components as the plain elements they draw, and `theme=` restyles the drawing with another theme:
 
 ```python
 markup = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><blink/><rect width="20" height="20"/></svg>'
 try:
-    svg.Document.from_string(markup, strictness=svg.types.Strictness.STRICT)
-except svg.errors.SvgParseError as error:
+    vs.Document.from_string(markup, strictness=vs.types.Strictness.STRICT)
+except vs.errors.SvgParseError as error:
     print(error)                                   # unknown SVG element <blink>
-svg.Document.from_string(markup)                   # lenient: <blink> kept, the square drawn
+vs.Document.from_string(markup)                   # lenient: <blink> kept, the square drawn
 ```
 
 ## Page sizes
@@ -186,28 +186,28 @@ svg.Document.from_string(markup)                   # lenient: <blink> kept, the 
 are pixels. `dpi=` on raster exports then gives the real size in pixels:
 
 ```python
-poster = svg.Document(size="a4")                     # 210 x 297 mm; coordinates are millimeters
+poster = vs.Document(size="a4")                     # 210 x 297 mm; coordinates are millimeters
 poster.rect(10, 10, 190, 277, fill="none", stroke="black", stroke_width=0.5)
 band = poster.rect(20, 20, 170, 40, fill="steelblue")
 poster.text("Poster", font_size=20, text_anchor="middle", fill="white").place(band.bbox.center)
 poster.save("poster.png", dpi=150)                   # 1241 x 1755 pixels
-wide = svg.Document(size="a4-landscape")             # any name turns with -landscape or -portrait
+wide = vs.Document(size="a4-landscape")             # any name turns with -landscape or -portrait
 wide.rect(20, 20, 257, 40, fill="tomato")
-slide = svg.Document(size="slide-16:9")              # 1280 x 720, PowerPoint's default slide size
+slide = vs.Document(size="slide-16:9")              # 1280 x 720, PowerPoint's default slide size
 slide.rect(80, 80, 1120, 160, fill="teal")
-typed = svg.Document(size=svg.sizes.letter.landscape)  # svg.sizes.<name> is a PageSize (width, height, units)
+typed = vs.Document(size=vs.sizes.letter.landscape)  # vs.sizes.<name> is a PageSize (width, height, units)
 typed.rect(0.5, 0.5, 10, 1.5, fill="gold")
-svg.registry.size("poster-50x70", "50cm", "70cm")         # your own, also svg.sizes.poster_50x70
-print(svg.registry.size.list()[:6], svg.sizes.poster_50x70.landscape)
-svg.registry.size.unregister("poster-50x70")
-svg.show(poster, wide, slide, typed)
+vs.registry.size("poster-50x70", "50cm", "70cm")         # your own, also vs.sizes.poster_50x70
+print(vs.registry.size.list()[:6], vs.sizes.poster_50x70.landscape)
+vs.registry.size.unregister("poster-50x70")
+vs.show(poster, wide, slide, typed)
 ```
 
-`svg.sizes.<name>` gives a `PageSize` for every registered size with the name turned into an identifier
-(`svg.sizes.slide_16_9`, `svg.sizes.instagram_story`), so an editor completes it; `.landscape` and `.portrait`
+`vs.sizes.<name>` gives a `PageSize` for every registered size with the name turned into an identifier
+(`vs.sizes.slide_16_9`, `vs.sizes.instagram_story`), so an editor completes it; `.landscape` and `.portrait`
 turn it. `Document(size=...)`, `Scene.size` and a project's `size` take a name or a `PageSize`.
-`svg.sizes.list()` lists them, as above; `svg.registry.size.unregister(name)` removes yours, and packages ship sizes
-through the `svgwriter.size` entry-point group (see [Write an extension](extending/packages.md)).
+`vs.sizes.list()` lists them, as above; `vs.registry.size.unregister(name)` removes yours, and packages ship sizes
+through the `vecscript.size` entry-point group (see [Write an extension](extending/packages.md)).
 
 | Kind | Names |
 |---|---|
@@ -217,34 +217,34 @@ through the `svgwriter.size` entry-point group (see [Write an extension](extendi
 | Slides and video (px) | `slide-16:9`, `slide-4:3`, `video-480p`, `video-720p`, `video-1080p`, `video-1440p`, `video-4k`, `youtube-thumbnail` |
 | Social images (px) | `instagram-post`, `instagram-portrait`, `instagram-story`, `og-image`, `youtube-banner`, `facebook-cover`, `x-post`, `x-header`, `linkedin-post`, `linkedin-banner`, `pinterest-pin` |
 | Web ads (px) | `ad-leaderboard` (728 x 90), `ad-rectangle` (300 x 250), `ad-skyscraper` (160 x 600), `ad-mobile-banner` (320 x 50) |
-| Devices (px) | `phone` (360 x 760), `tablet` (820 x 1180), `laptop` (1440 x 900), `desktop` (1280 x 800), the default screens of `svg.mockups.Phone`, `Tablet`, `Laptop` and `Browser` |
+| Devices (px) | `phone` (360 x 760), `tablet` (820 x 1180), `laptop` (1440 x 900), `desktop` (1280 x 800), the default screens of `vs.mockups.Phone`, `Tablet`, `Laptop` and `Browser` |
 | Icons (px) | `favicon` (32), `apple-touch-icon` (180), `android-icon` (192), `icon` (512), `app-store-icon` (1024) |
 
-`svgwriter sizes` lists them with their dimensions, `Scene` subclasses take the same names
+`vecscript sizes` lists them with their dimensions, `Scene` subclasses take the same names
 (`size = "instagram-story"`), and [project files](projects.md) use them for `size`.
 
 ## Pages and slides
 
-PDF, PowerPoint, TIFF, draw.io and icon sprites hold several drawings. `svg.Document.save_all(documents,
-path)` writes one page, slide or icon per document (`svg.Document.export_all(documents, "pdf")` returns the
+PDF, PowerPoint, TIFF, draw.io and icon sprites hold several drawings. `vs.Document.save_all(documents,
+path)` writes one page, slide or icon per document (`vs.Document.export_all(documents, "pdf")` returns the
 bytes instead), and `Document.open_all` reads them all back as a list:
 
 ```python
-cover = svg.Document(160, 90)
+cover = vs.Document(160, 90)
 cover.rect(0, 0, 160, 90, fill="navy")
 cover.text("Results", font_size=20, text_anchor="middle", fill="white").align(cover)
-body = svg.Document(120, 80)
+body = vs.Document(120, 80)
 body.rect(10, 10, 100, 60, rx=8, fill="seagreen")
-svg.Document.save_all([cover, body], "report.pdf")            # two pages, each its own size
-svg.Document.save_all([cover, body], "deck.pptx")             # two slides
-pages = svg.Document.open_all("report.pdf")                   # [Document, Document]
-second = svg.Document.open("deck.pptx", slide=1)              # one slide, counted from 0
-svg.show(cover, body, second)
+vs.Document.save_all([cover, body], "report.pdf")            # two pages, each its own size
+vs.Document.save_all([cover, body], "deck.pptx")             # two slides
+pages = vs.Document.open_all("report.pdf")                   # [Document, Document]
+second = vs.Document.open("deck.pptx", slide=1)              # one slide, counted from 0
+vs.show(cover, body, second)
 ```
 
 A PDF page takes the size of its document. A PowerPoint deck has one slide size, so it fits the
 widest and the tallest drawing, and smaller drawings are centered on their slides. An icon sprite
-(`svg.Document.save_all(icons, "icons.sprite.svg")`) holds one `<symbol>` per drawing, named by its root `id`
+(`vs.Document.save_all(icons, "icons.sprite.svg")`) holds one `<symbol>` per drawing, named by its root `id`
 or by `names=["home", ...]`. Every id in it is unique: an id inside one icon that a symbol's name or another
 icon uses becomes `<id>-2`, and the `url(#...)`, `href`, timing and `aria-*` references inside that icon follow.
 Saving one document to a multi-page format writes a single page; the other formats hold one drawing and
@@ -263,14 +263,14 @@ stays static: `css=` adds a stylesheet to the page and `handlers=` attaches Java
 `title=` names the page and `background=` colors it (white by default):
 
 ```python
-badge = svg.Document(120, 60)
+badge = vs.Document(120, 60)
 badge.circle(60, 30, 20, fill="teal", id="logo")
 badge.save("page.html", title="Demo", background="#f8fafc", css="#logo:hover { opacity: 0.7 }",
            handlers={"logo": {"click": "this.style.fill = 'tomato'"}})
-svg.Document.open("page.html")       # the first inline <svg> of the page
+vs.Document.open("page.html")       # the first inline <svg> of the page
 ```
 
-Each [`svg.Model3D`](3d.md#models-on-the-page) on the page turns when the reader drags it and zooms with
+Each [`vs.Model3D`](3d.md#models-on-the-page) on the page turns when the reader drags it and zooms with
 the wheel, drawn with WebGL by a script in the page (no download); the drawing shows where WebGL is missing.
 `view3d="model"` does the same for every `scene3d.View3D`.
 
@@ -288,24 +288,24 @@ requirement:
 
 ```python
 data = doc.export("pdf")
-svg.formats.detect(data).name                         # 'pdf'; None when nothing recognizes the data
-again = svg.Document.from_string(data)                # no format needed for bytes or text
-chart = svg.Document.from_string("flowchart LR\n  A --> B")   # Mermaid, from its first keyword
-svg.show(again, chart)
+vs.formats.detect(data).name                         # 'pdf'; None when nothing recognizes the data
+again = vs.Document.from_string(data)                # no format needed for bytes or text
+chart = vs.Document.from_string("flowchart LR\n  A --> B")   # Mermaid, from its first keyword
+vs.show(again, chart)
 ```
 
 `Document.open(path)` and `Document.open_all` choose like this:
 
 1. `format=` given: that format, no questions asked.
 2. No extension, or one no format reads: the format the content shows; when none recognizes it, a
-   `ValueError` (`svg.errors.UnknownNameError`) quotes the first bytes and lists the readers.
+   `ValueError` (`vs.errors.UnknownNameError`) quotes the first bytes and lists the readers.
 3. A known extension whose format recognizes the content, or content no format recognizes: the
    extension's format.
 4. A known extension but content of another format (a PNG saved as `figure.svg`): the content wins, with
    a `UserWarning` naming both, since a renamed file is more likely than content that lies.
 
 `Document.from_string(data)` without a format detects the same way and reads unrecognized markup as SVG,
-so SVG parse errors stay as they were; other unrecognized text raises. `svg.formats.detect(data)` returns the
+so SVG parse errors stay as they were; other unrecognized text raises. `vs.formats.detect(data)` returns the
 format, or `None` when nothing recognizes the content.
 
 Formats are asked by `priority`, highest first: binary signatures (100); markup and structured text
@@ -339,9 +339,9 @@ in its `ExportLossWarning`.
 | transforms | yes | yes | yes | applied | applied | applied | applied | picture | applied | applied | applied |
 | markers | yes | shapes | shapes | shapes | shapes | shapes | shapes | picture | arrowheads on connectors and arrows, shapes elsewhere | arrowheads on connectors, shapes elsewhere | outlines |
 | LaTeX formulas | outlines | pixels | outlines | outlines | outlines | equations | equations | picture | outlines | outlines | outlines |
-| 3D models (`svg.Model3D`) | faces; HTML turns it (WebGL) | pixels | faces | faces | faces | 3D model, both ways | 3D model, both ways | picture | faces | faces | outlines |
+| 3D models (`vs.Model3D`) | faces; HTML turns it (WebGL) | pixels | faces | faces | faces | 3D model, both ways | 3D model, both ways | picture | faces | faces | outlines |
 | SMIL animation | yes | as written (reported); animated GIF, APNG, WebP play it | as written (reported) | as written (reported) | as written (reported) | slide effects, both ways | as written (reported) | as written (reported) | as written (reported) | as written (reported) | as written (reported) |
-| layers (`svg.Layer`) | yes | drawn (hidden ones hidden) | optional content groups, both ways | drawn flat | drawn flat | drawn flat | drawn flat | picture | kept in each element's `customData`, locked ones locked, both ways | draw.io layers, both ways | DXF, HPGL and G-code layers, both ways |
+| layers (`vs.Layer`) | yes | drawn (hidden ones hidden) | optional content groups, both ways | drawn flat | drawn flat | drawn flat | drawn flat | picture | kept in each element's `customData`, locked ones locked, both ways | draw.io layers, both ways | DXF, HPGL and G-code layers, both ways |
 | links | yes | no (reported) | yes, both ways | no (reported) | no (reported) | on shapes, both ways | no (reported) | no (reported) | yes, both ways | yes, both ways | no (reported) |
 | page size | yes | in pixels | yes | yes | yes | slide size | height (width ends at the drawing) | picture | yes | yes | yes |
 
@@ -391,8 +391,8 @@ The export's `ExportLossWarning` counts the pictures and dropped text effects, f
 with filters or masks drawn as an image (fallback='drop' keeps it as shapes)`.
 
 ```python
-card = svg.Document(width=200, height=100)
-card.rect(10, 10, 80, 50, rx=8, fill="teal", filter=svg.filters.drop_shadow())
+card = vs.Document(width=200, height=100)
+card.rect(10, 10, 80, 50, rx=8, fill="teal", filter=vs.filters.drop_shadow())
 # card.save("card.pptx")                   # the shadowed card becomes a picture
 # card.save("card.pptx", fallback="drop")  # an editable card without its shadow
 card
@@ -402,17 +402,17 @@ card
 
 DXF, HPGL and G-code write every outline as a polyline in millimeters (96 user units per inch, `unit_mm`
 to change it), with curves cut into segments no more than `tolerance` mm off. Group the drawing into
-`svg.Layer`s and each format keeps them:
+`vs.Layer`s and each format keeps them:
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 
-doc = svg.Document("200mm", "100mm")
-cut = doc.add(svg.Layer(label="Cut"))
+doc = vs.Document("200mm", "100mm")
+cut = doc.add(vs.Layer(label="Cut"))
 cut.rect(10, 10, 300, 200, fill="none", stroke="red")
-engrave = doc.add(svg.Layer(label="Engrave"))
+engrave = doc.add(vs.Layer(label="Engrave"))
 engrave.text("Hello", x=40, y=120, font_size=48)
-doc.add(svg.Layer(svg.Rect(0, 0, 755, 377, fill="none", stroke="#ccc"), label="Guides", visible=False))
+doc.add(vs.Layer(vs.Rect(0, 0, 755, 377, fill="none", stroke="#ccc"), label="Guides", visible=False))
 
 doc.save("panel.dxf")
 doc.save("panel.gcode", mode="laser", powers={"Engrave": 300, "Cut": 1000})
@@ -423,7 +423,7 @@ doc
 **DXF.** Each layer becomes a DXF layer of the same name with its shapes on it, in their own colors.
 Hidden layers are kept but switched off and frozen, locked layers are locked, and shapes outside every
 layer go on layer `0`. A layer inside a layer is named `Outer$Inner`, since DXF does not allow `/` in a
-layer name. Reading a DXF file gives each layer back as an `svg.Layer` (nested again for `Outer$Inner`)
+layer name. Reading a DXF file gives each layer back as an `vs.Layer` (nested again for `Outer$Inner`)
 with its visibility and lock; layer `0` and layers named by a hex color stay plain paths. A document
 without layers writes one DXF layer per color, named by its hex code.
 
@@ -442,7 +442,7 @@ a layer. G-code opens each
 pass with a `(layer name)` comment and takes `feeds={"name": mm_per_min}` and, with `mode="laser"`,
 `powers={"name": power}` per layer; other layers use `feed` and `power`. These options name layers as
 `"Outer/Inner"` for a layer in a layer and `"0"` for shapes outside every layer. Reading HPGL or G-code back
-puts each pass in an `svg.Layer` again. Without layers HPGL takes one pen per color and G-code one pass
+puts each pass in an `vs.Layer` again. Without layers HPGL takes one pen per color and G-code one pass
 over everything.
 
 ## Cutting machines
@@ -452,9 +452,9 @@ at its real size. Put each piece's cut line on a layer with `operation="cut"` (p
 `operation="draw"`), then save with `cutter=`:
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 
-doc = svg.Document(100 * svg.mm, 60 * svg.mm)
+doc = vs.Document(100 * vs.mm, 60 * vs.mm)
 with doc.layer("Art"):
     badge = doc.circle(30, 30, 18, fill="white")
     face = doc.circle(30, 28, 11, fill="tomato", stroke="navy", stroke_width=0.8)
@@ -467,7 +467,7 @@ doc.save("badge-cut.svg", cutter="cut-only")            # the cut lines alone, f
 doc
 ```
 
-The layer's operation is saved with the drawing (`svgwriter:operation`), so a reopened file keeps it, and
+The layer's operation is saved with the drawing (`vecscript:operation`), so a reopened file keeps it, and
 PDF writes the cut layer as a layer of its own, the way print shops take a `CutContour` layer.
 
 What the cutter file holds:
@@ -494,7 +494,7 @@ What the cutter file holds:
 - Animation, hovers and links are left out and reported, as in any still format.
 
 Registration marks are the cutter app's job: it adds them when it prints the page. The same options go to
-`doc.to_string(cutter=...)` and `svg.io.SerializeOptions(cutter=...)`.
+`doc.to_string(cutter=...)` and `vs.io.SerializeOptions(cutter=...)`.
 
 **Brother ScanNCut.** `doc.save("badge.fcm")` writes the machine's own FCM file: the lines of the cut layers
 cut (and of draw layers drawn with the pen), each element one piece the machine moves as a unit, its curves
@@ -502,7 +502,7 @@ kept as curves, the page's top-left corner on the mat's. Without a cut layer eve
 machine is told it may cut or draw it. The mat is the 12 x 12 in one when the page fits it, else the
 12 x 24 in one (`mat=` picks one); a page larger than the mat raises `ValueError`. Opening an FCM file gives
 its pieces back as paths on `Cut` and `Draw` layers, the size of the file's cut area, in CSS pixels like the
-other plotter files; `svg.Document.open("badge.fcm", unit_mm=1)` gives a document in millimeters.
+other plotter files; `vs.Document.open("badge.fcm", unit_mm=1)` gives a document in millimeters.
 
 ## Text stays text
 
@@ -524,7 +524,7 @@ Pass `text=False` to `pdf`, `tikz` or `eps` to get exact outlines everywhere, fo
 reader of the file may lack the fonts:
 
 ```python
-memo = svg.Document(160, 50)
+memo = vs.Document(160, 50)
 memo.rect(0, 0, 160, 50, fill="lavender")
 memo.text("Selectable text", x=80, y=30, font_size=16, text_anchor="middle", fill="indigo")
 memo.save("memo.pdf")                  # selectable text
@@ -543,7 +543,7 @@ PDF writers embed. Glyphs placed one at a time are joined back into words, and t
 comes from the font's name. Axial and radial shadings become gradients and tiling patterns become
 `<pattern>`. Colors keep their space where the file names one: a spot ink (`Separation` or `DeviceN`)
 whose alternate is an ICC profile listing the same inks comes back as a color in that profile, so a spot
-color saved to PDF reopens as the same `svg.Color`; other spot inks are shown through their tint
+color saved to PDF reopens as the same `vs.Color`; other spot inks are shown through their tint
 transform. CMYK images come back as CMYK pixels, in their ICC profile when they have one. The EPS reader is a small PostScript interpreter. It handles paths, `arc`, painting,
 colors, line styles, `gsave`/`grestore`, transforms, `image`/`colorimage`, `clip`, `shfill`, `show` and
 `charpath` with `findfont`, and procedures and dictionaries with `def`. It honors `%%BoundingBox` and `%%Title` and ignores
@@ -551,10 +551,10 @@ operators it does not know. The TikZ reader takes `\draw`, `\fill`, `\filldraw` 
 `--`, `.. controls ..`, `cycle`, `rectangle`, `circle` and `grid`. It also reads colors from `\definecolor`
 and xcolor mixes, the common line options, shadings (`top color`, `inner color` and the like), nodes (with shapes and names), `\tikzset` styles,
 `scope`, `\clip` and `\foreach`. Other macros are not expanded. CMYK colors (`setcmykcolor`, `DeviceCMYK`,
-xcolor's `cmyk` model) come back as ink, `svg.Color([c, m, y, k], space="cmyk")`, so they show and print as the
-ink colors svgwriter writes.
+xcolor's `cmyk` model) come back as ink, `vs.Color([c, m, y, k], space="cmyk")`, so they show and print as the
+ink colors vecscript writes.
 
-A TikZ file svgwriter wrote reads back with the same drawing: every shape (rectangles, rounded corners,
+A TikZ file vecscript wrote reads back with the same drawing: every shape (rectangles, rounded corners,
 circles, ellipses, lines, polylines, polygons, paths with curves and arcs) comes back as a `<path>` with the
 same outline, transforms already applied, and the same fill and stroke color, opacity, width, caps, joins,
 miter limit, dash pattern and dash offset. Markers come back as the shapes they draw; clip paths (on a shape,
@@ -573,9 +573,9 @@ colors) or translucent stops (shadings are opaque). The export's `ExportLossWarn
 not change the picture.
 
 ```python
-page = svg.Document.open("memo.pdf", page=0)
-picture = svg.Document.open("memo.tex")
-svg.show(page, picture)
+page = vs.Document.open("memo.pdf", page=0)
+picture = vs.Document.open("memo.tex")
+vs.show(page, picture)
 ```
 
 ## Logos and app icons
@@ -584,12 +584,12 @@ Keep a logo as a Python function with variants and generate every asset from it.
 so regenerating and comparing bytes tells whether checked-in assets are stale.
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 
-def logo(theme: svg.Theme | str = "default", color_scheme: str | None = None) -> svg.Document:
-    chosen = svg.Theme.of(theme)
+def logo(theme: vs.Theme | str = "default", color_scheme: str | None = None) -> vs.Document:
+    chosen = vs.Theme.of(theme)
     palette = (chosen if color_scheme is None else chosen.side(color_scheme)).palette
-    doc = svg.Document(root=svg.Svg(view_box=(-50, -50, 100, 100)))
+    doc = vs.Document(root=vs.Svg(view_box=(-50, -50, 100, 100)))
     doc.rect(-50, -50, 100, 100, rx=22, fill=palette.primary)
     doc.path(fill="none", stroke=palette.on_primary, stroke_width=12).move_to(-22, 18).line_to(0, -24).line_to(22, 18)
     return doc
@@ -604,19 +604,19 @@ light
 ```
 
 Variants are themes and their sides ([Themes](themes.md)): `logo(color_scheme="dark")`, `logo("mono")`, or any
-`svg.themes.get("default").replace(palette={...})`. `tutorial/12_capstone/02_logo/logo.py` in the repository is a complete version with light, dark and mono variants and the full
+`vs.themes.get("default").replace(palette={...})`. `tutorial/12_capstone/02_logo/logo.py` in the repository is a complete version with light, dark and mono variants and the full
 asset set.
 
-As a project, `svgwriter new brand --preset logo` starts the same idea: `logo(doc)` draws the mark once, and
-`svgwriter build` writes the SVG, PNGs at 16, 32, 180, 192 and 512 pixels, the favicon `.ico`, the macOS
+As a project, `vecscript new brand --preset logo` starts the same idea: `logo(doc)` draws the mark once, and
+`vecscript build` writes the SVG, PNGs at 16, 32, 180, 192 and 512 pixels, the favicon `.ico`, the macOS
 `.icns` and a web app manifest colored from `theme.toml` (see [Projects](projects.md#presets)).
-`svgwriter new set --preset icons` does the same for an icon set: one SVG per icon and a sprite.
+`vecscript new set --preset icons` does the same for an icon set: one SVG per icon and a sprite.
 
 ## Your own formats
 
 A format is a class: the class line declares its name, extensions and MIME type, and `write`, `read` or
-both say what it does. Creating the class registers it, so `doc.save`, `doc.export`, `svg.Document.open`,
-`svg.Document.from_string`, detection and the clipboard use it at once. Its options are checked like the
-built-in ones, and a package can ship it through the `svgwriter.format` entry-point group.
+both say what it does. Creating the class registers it, so `doc.save`, `doc.export`, `vs.Document.open`,
+`vs.Document.from_string`, detection and the clipboard use it at once. Its options are checked like the
+built-in ones, and a package can ship it through the `vecscript.format` entry-point group.
 [Formats, converters and renderers](extending/formats.md) builds one format through all of these, with the
 class line's every keyword.

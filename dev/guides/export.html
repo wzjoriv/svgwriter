@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Export and import - svgwriter</title>
+        <title>Export and import - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
 
 <div class="announcement">
   <aside class="announcement-content">
-     Development docs for the next release. <a href="https://wzjoriv.github.io/svgwriter/stable/">Stable docs</a>. 
+     Development docs for the next release. <a href="https://wzjoriv.github.io/vecscript/stable/">Stable docs</a>. 
   </aside>
 </div>
 
@@ -175,7 +175,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -199,12 +199,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="current">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="current">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -441,7 +441,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -471,12 +471,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/export.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/guides/export.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/export.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/guides/export.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -497,19 +497,19 @@
 <h1>Export and import<a class="headerlink" href="#export-and-import" title="Link to this heading">¶</a></h1>
 <p>Save a drawing in another format by giving the file name: the extension picks the format, and keywords
 after it are that format’s options. <code class="docutils literal notranslate"><span class="pre">Document.open</span></code> reads a file back the same way:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
 <span class="n">box</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"svgwriter"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">center</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"vecscript"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">center</span><span class="p">)</span>
 
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure.svg"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure.png"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>               <span class="c1"># options of the format: twice the pixels</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure.pdf"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure.tex"</span><span class="p">,</span> <span class="n">standalone</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">data</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"eps"</span><span class="p">)</span>                      <span class="c1"># the file's bytes or text, without writing a file</span>
-<span class="n">again</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"figure.svg"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">writers</span><span class="p">(),</span> <span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">readers</span><span class="p">())</span>
+<span class="n">again</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"figure.svg"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">writers</span><span class="p">(),</span> <span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">readers</span><span class="p">())</span>
 <span class="n">again</span>
 </pre></div>
 </div>
@@ -521,8 +521,8 @@ after it are that format’s options. <code class="docutils literal notranslate"
 </a>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">save(path,</span> <span class="pre">format=&quot;pdf&quot;)</span></code> names the format when the extension does not, and <code class="docutils literal notranslate"><span class="pre">doc.export(name)</span></code> returns
-what <code class="docutils literal notranslate"><span class="pre">save</span></code> would write. <code class="docutils literal notranslate"><span class="pre">svg.formats.writers()</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.formats.readers()</span></code> list the format names, and
-<code class="docutils literal notranslate"><span class="pre">svg.formats.get(&quot;png&quot;).option_names()</span></code> the options of one (<a class="reference internal" href="../reference/formats.html"><span class="doc">Formats</span></a>). Every format
+what <code class="docutils literal notranslate"><span class="pre">save</span></code> would write. <code class="docutils literal notranslate"><span class="pre">vs.formats.writers()</span></code> and <code class="docutils literal notranslate"><span class="pre">vs.formats.readers()</span></code> list the format names, and
+<code class="docutils literal notranslate"><span class="pre">vs.formats.get(&quot;png&quot;).option_names()</span></code> the options of one (<a class="reference internal" href="../reference/formats.html"><span class="doc">Formats</span></a>). Every format
 also takes <code class="docutils literal notranslate"><span class="pre">seconds=</span></code>, which exports an animated drawing as it looks at that time, and in a browser page
 <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">doc.save_async(path)</span></code> saves with the same formats and options without blocking the page. The table says
 what each format is for and which options it takes; the sections after it go through the options that
@@ -650,7 +650,7 @@ need more than a line.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">.dxf</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>CAD drawing in mm: circles, polylines, dashes as line types, <code class="docutils literal notranslate"><span class="pre">text=True</span></code> for editable text; one DXF layer per <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code> (else per color); import reads lines, polylines, arcs, circles, ellipses, splines, fills, text, blocks, colors, line types and layers</p></td>
+<td><p>CAD drawing in mm: circles, polylines, dashes as line types, <code class="docutils literal notranslate"><span class="pre">text=True</span></code> for editable text; one DXF layer per <code class="docutils literal notranslate"><span class="pre">vs.Layer</span></code> (else per color); import reads lines, polylines, arcs, circles, ellipses, splines, fills, text, blocks, colors, line types and layers</p></td>
 </tr>
 <tr class="row-odd"><td><p>HPGL</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.hpgl</span></code> <code class="docutils literal notranslate"><span class="pre">.plt</span></code></p></td>
@@ -698,25 +698,25 @@ need more than a line.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">.html</span></code> <code class="docutils literal notranslate"><span class="pre">.htm</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>standalone page with the SVG inline (text kept as text), <code class="docutils literal notranslate"><span class="pre">css=</span></code>, <code class="docutils literal notranslate"><span class="pre">handlers=</span></code>; an <code class="docutils literal notranslate"><span class="pre">svg.Model3D</span></code> turns with the mouse (<code class="docutils literal notranslate"><span class="pre">view3d=&quot;model&quot;</span></code> makes every <code class="docutils literal notranslate"><span class="pre">View3D</span></code> one); import reads the first inline <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> (nested ones included), with the SVG reader’s options</p></td>
+<td><p>standalone page with the SVG inline (text kept as text), <code class="docutils literal notranslate"><span class="pre">css=</span></code>, <code class="docutils literal notranslate"><span class="pre">handlers=</span></code>; an <code class="docutils literal notranslate"><span class="pre">vs.Model3D</span></code> turns with the mouse (<code class="docutils literal notranslate"><span class="pre">view3d=&quot;model&quot;</span></code> makes every <code class="docutils literal notranslate"><span class="pre">View3D</span></code> one); import reads the first inline <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> (nested ones included), with the SVG reader’s options</p></td>
 </tr>
 <tr class="row-odd"><td><p>PowerPoint</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.pptx</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>needs <code class="docutils literal notranslate"><span class="pre">pysvgwriter[office]</span></code>; editable shapes and text boxes both ways, <code class="docutils literal notranslate"><span class="pre">slide=</span></code> on import; text kept as text; a list of documents gives one slide each (<code class="docutils literal notranslate"><span class="pre">slide=None</span></code> reads all); <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code> formulas become editable equations; an <code class="docutils literal notranslate"><span class="pre">svg.Model3D</span></code> is a 3D model, both ways (<code class="docutils literal notranslate"><span class="pre">view3d=&quot;model&quot;</span></code> makes every <code class="docutils literal notranslate"><span class="pre">View3D</span></code> one)</p></td>
+<td><p>needs <code class="docutils literal notranslate"><span class="pre">vecscript[office]</span></code>; editable shapes and text boxes both ways, <code class="docutils literal notranslate"><span class="pre">slide=</span></code> on import; text kept as text; a list of documents gives one slide each (<code class="docutils literal notranslate"><span class="pre">slide=None</span></code> reads all); <code class="docutils literal notranslate"><span class="pre">vs.latex</span></code> formulas become editable equations; an <code class="docutils literal notranslate"><span class="pre">vs.Model3D</span></code> is a 3D model, both ways (<code class="docutils literal notranslate"><span class="pre">view3d=&quot;model&quot;</span></code> makes every <code class="docutils literal notranslate"><span class="pre">View3D</span></code> one)</p></td>
 </tr>
 <tr class="row-even"><td><p>Word</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.docx</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>needs <code class="docutils literal notranslate"><span class="pre">pysvgwriter[office]</span></code>; editable shapes, pictures and text boxes out; import lays out paragraphs, headings, lists and styled runs as <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code> with pictures in flow; <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code> formulas become editable equations; an <code class="docutils literal notranslate"><span class="pre">svg.Model3D</span></code> is a 3D model, both ways</p></td>
+<td><p>needs <code class="docutils literal notranslate"><span class="pre">vecscript[office]</span></code>; editable shapes, pictures and text boxes out; import lays out paragraphs, headings, lists and styled runs as <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code> with pictures in flow; <code class="docutils literal notranslate"><span class="pre">vs.latex</span></code> formulas become editable equations; an <code class="docutils literal notranslate"><span class="pre">vs.Model3D</span></code> is a 3D model, both ways</p></td>
 </tr>
 <tr class="row-odd"><td><p>Excel</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.xlsx</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>needs <code class="docutils literal notranslate"><span class="pre">pysvgwriter[office]</span></code>; editable shapes, text boxes and pictures on the first sheet, anchored at A1; import reads a sheet’s shapes by their cell anchors, <code class="docutils literal notranslate"><span class="pre">sheet=</span></code></p></td>
+<td><p>needs <code class="docutils literal notranslate"><span class="pre">vecscript[office]</span></code>; editable shapes, text boxes and pictures on the first sheet, anchored at A1; import reads a sheet’s shapes by their cell anchors, <code class="docutils literal notranslate"><span class="pre">sheet=</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Markdown</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.md</span></code> <code class="docutils literal notranslate"><span class="pre">.markdown</span></code></p></td>
@@ -734,13 +734,13 @@ need more than a line.</p>
 <td><p><code class="docutils literal notranslate"><span class="pre">.dot</span></code> <code class="docutils literal notranslate"><span class="pre">.gv</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>import laid out by Graphviz (<code class="docutils literal notranslate"><span class="pre">dot</span></code>, or <code class="docutils literal notranslate"><span class="pre">SVGWRITER_DOT</span></code>; <code class="docutils literal notranslate"><span class="pre">engine=&quot;neato&quot;</span></code> and the other layout programs, <code class="docutils literal notranslate"><span class="pre">timeout</span></code>); export writes the shapes joined by connectors as a digraph: nodes with their labels, outlines, colors and places (<code class="docutils literal notranslate"><span class="pre">pos</span></code>, for <code class="docutils literal notranslate"><span class="pre">neato</span> <span class="pre">-n</span></code>), edges with labels, arrowheads and dashes, groups as clusters (<a class="reference internal" href="diagrams.html#diagrams"><span class="std std-ref">diagram languages</span></a>)</p></td>
+<td><p>import laid out by Graphviz (<code class="docutils literal notranslate"><span class="pre">dot</span></code>, or <code class="docutils literal notranslate"><span class="pre">VECSCRIPT_DOT</span></code>; <code class="docutils literal notranslate"><span class="pre">engine=&quot;neato&quot;</span></code> and the other layout programs, <code class="docutils literal notranslate"><span class="pre">timeout</span></code>); export writes the shapes joined by connectors as a digraph: nodes with their labels, outlines, colors and places (<code class="docutils literal notranslate"><span class="pre">pos</span></code>, for <code class="docutils literal notranslate"><span class="pre">neato</span> <span class="pre">-n</span></code>), edges with labels, arrowheads and dashes, groups as clusters (<a class="reference internal" href="diagrams.html#diagrams"><span class="std std-ref">diagram languages</span></a>)</p></td>
 </tr>
 <tr class="row-odd"><td><p>Mermaid</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.mmd</span></code> <code class="docutils literal notranslate"><span class="pre">.mermaid</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>flowcharts need no tool (built-in parser and layout); other diagrams use <code class="docutils literal notranslate"><span class="pre">mmdc</span></code> (<code class="docutils literal notranslate"><span class="pre">SVGWRITER_MMDC</span></code>; <code class="docutils literal notranslate"><span class="pre">theme</span></code>, <code class="docutils literal notranslate"><span class="pre">timeout</span></code>); export writes a flowchart of the shapes joined by connectors, with node shapes, colors (<code class="docutils literal notranslate"><span class="pre">style</span></code>), edge labels, arrowheads and dashes, groups as subgraphs</p></td>
+<td><p>flowcharts need no tool (built-in parser and layout); other diagrams use <code class="docutils literal notranslate"><span class="pre">mmdc</span></code> (<code class="docutils literal notranslate"><span class="pre">VECSCRIPT_MMDC</span></code>; <code class="docutils literal notranslate"><span class="pre">theme</span></code>, <code class="docutils literal notranslate"><span class="pre">timeout</span></code>); export writes a flowchart of the shapes joined by connectors, with node shapes, colors (<code class="docutils literal notranslate"><span class="pre">style</span></code>), edge labels, arrowheads and dashes, groups as subgraphs</p></td>
 </tr>
 <tr class="row-even"><td><p>PlantUML</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.puml</span></code> <code class="docutils literal notranslate"><span class="pre">.plantuml</span></code></p></td>
@@ -755,16 +755,16 @@ need more than a line.</p>
 <td><p>import drawn by <code class="docutils literal notranslate"><span class="pre">d2</span></code>; export writes the shapes joined by connectors: shapes, colors, edge labels, arrowheads and dashes, groups as containers</p></td>
 </tr>
 <tr class="row-even"><td><p>LaTeX math</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.latex(...)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vs.latex(...)</span></code></p></td>
 <td class="text-center"><p>—</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>formulas as glyph outlines: TeX (<code class="docutils literal notranslate"><span class="pre">latex</span></code> + <code class="docutils literal notranslate"><span class="pre">dvisvgm</span></code>), else Ziamath (<code class="docutils literal notranslate"><span class="pre">pysvgwriter[math]</span></code>), else matplotlib mathtext</p></td>
+<td><p>formulas as glyph outlines: TeX (<code class="docutils literal notranslate"><span class="pre">latex</span></code> + <code class="docutils literal notranslate"><span class="pre">dvisvgm</span></code>), else Ziamath (<code class="docutils literal notranslate"><span class="pre">vecscript[math]</span></code>), else matplotlib mathtext</p></td>
 </tr>
 <tr class="row-odd"><td><p>Video</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">.mp4</span></code> <code class="docutils literal notranslate"><span class="pre">.webm</span></code> <code class="docutils literal notranslate"><span class="pre">.mov</span></code> <code class="docutils literal notranslate"><span class="pre">.m4v</span></code></p></td>
 <td class="text-center"><p>✓</p></td>
 <td class="text-center"><p>✓</p></td>
-<td><p>needs a video backend (ffmpeg, PyAV, or WebCodecs in the browser; <a class="reference internal" href="scenes-and-video.html#choosing-a-video-backend"><span class="std std-ref">Choosing a video backend</span></a>): <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;x.mp4&quot;)</span></code> and <code class="docutils literal notranslate"><span class="pre">to_video()</span></code> render the animation (<code class="docutils literal notranslate"><span class="pre">encoder=</span></code> picks the backend), <code class="docutils literal notranslate"><span class="pre">svg.Document.open</span></code> reads a video as a drawing holding it as an <code class="docutils literal notranslate"><span class="pre">svg.Video</span></code> (<code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">autoplay</span></code>, <code class="docutils literal notranslate"><span class="pre">loop</span></code>, <code class="docutils literal notranslate"><span class="pre">muted</span></code>), <code class="docutils literal notranslate"><span class="pre">svg.video.Footage</span></code> reads frames back; an <code class="docutils literal notranslate"><span class="pre">svg.Video</span></code> in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills (<a class="reference internal" href="scenes-and-video.html#video-in-a-drawing"><span class="std std-ref">Video in a drawing</span></a>)</p></td>
+<td><p>needs a video backend (ffmpeg, PyAV, or WebCodecs in the browser; <a class="reference internal" href="scenes-and-video.html#choosing-a-video-backend"><span class="std std-ref">Choosing a video backend</span></a>): <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;x.mp4&quot;)</span></code> and <code class="docutils literal notranslate"><span class="pre">to_video()</span></code> render the animation (<code class="docutils literal notranslate"><span class="pre">encoder=</span></code> picks the backend), <code class="docutils literal notranslate"><span class="pre">vs.Document.open</span></code> reads a video as a drawing holding it as an <code class="docutils literal notranslate"><span class="pre">vs.Video</span></code> (<code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">autoplay</span></code>, <code class="docutils literal notranslate"><span class="pre">loop</span></code>, <code class="docutils literal notranslate"><span class="pre">muted</span></code>), <code class="docutils literal notranslate"><span class="pre">vs.video.Footage</span></code> reads frames back; an <code class="docutils literal notranslate"><span class="pre">vs.Video</span></code> in a drawing plays in SVG, HTML and PowerPoint and shows its poster in stills (<a class="reference internal" href="scenes-and-video.html#video-in-a-drawing"><span class="std std-ref">Video in a drawing</span></a>)</p></td>
 </tr>
 </tbody>
 </table>
@@ -775,14 +775,14 @@ says what each does with them (<code class="docutils literal notranslate"><span 
 format whose extra is missing raises an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code> naming the <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span></code> command.</p>
 <section id="what-an-export-reports">
 <h2>What an export reports<a class="headerlink" href="#what-an-export-reports" title="Link to this heading">¶</a></h2>
-<p>Whatever a format cannot keep is reported once per export, as one <code class="docutils literal notranslate"><span class="pre">svg.errors.ExportLossWarning</span></code> that
+<p>Whatever a format cannot keep is reported once per export, as one <code class="docutils literal notranslate"><span class="pre">vs.errors.ExportLossWarning</span></code> that
 groups and counts it. Here a PNG drops a hover state and a link:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
-<span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">card</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
 <span class="n">tile</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
 <span class="n">tile</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">hover</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
-<span class="n">card</span><span class="o">.</span><span class="n">link</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">"Docs"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">),</span> <span class="n">href</span><span class="o">=</span><span class="s2">"https://example.com"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">tile</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<span class="n">card</span><span class="o">.</span><span class="n">link</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">"Docs"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">),</span> <span class="n">href</span><span class="o">=</span><span class="s2">"https://example.com"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">tile</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">caught</span><span class="p">:</span>
     <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"always"</span><span class="p">)</span>
     <span class="n">card</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"card.png"</span><span class="p">)</span>
@@ -795,11 +795,11 @@ groups and counts it. Here a PNG drops a hover state and a link:</p>
 </div>
 <figure class="snippet-result align-default">
 <div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="60" viewBox="0 0 120 60" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="se26da2_svgwriter-hover" type="text/css">#se26da2_rect1:hover { fill:gold !important }</style>
-  <style id="se26da2_svgwriter-theme" type="text/css">.se26da2_role-lettering { fill:#1f2933 }</style>
-  <rect id="se26da2_rect1" x="10" y="10" width="50" height="40" fill="teal"/>
+  <style id="s07ba24_vecscript-hover" type="text/css">#s07ba24_rect1:hover { fill:gold !important }</style>
+  <style id="s07ba24_vecscript-theme" type="text/css">.s07ba24_role-lettering { fill:#1f2933 }</style>
+  <rect id="s07ba24_rect1" x="10" y="10" width="50" height="40" fill="teal"/>
   <a xlink:href="https://example.com" transform="translate(68.8516 34.7476)">
-    <text font-size="14" class="se26da2_role-lettering" fill="#1f2933">Docs</text>
+    <text font-size="14" class="s07ba24_role-lettering" fill="#1f2933">Docs</text>
   </a>
 </svg>
 </div></figure>
@@ -809,25 +809,25 @@ links survive in SVG, HTML, PDF, PowerPoint, Excalidraw and draw.io. Other forma
 (<code class="docutils literal notranslate"><span class="pre">seconds=</span></code> picks a frame instead) and report the animations and links they dropped; the
 <a class="reference internal" href="#what-each-format-keeps">table below</a> goes feature by feature.
 A loss that is there by design can be named instead, so the warning keeps reporting anything else:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">expect_losses</span><span class="p">(</span><span class="s2">"hover"</span><span class="p">,</span> <span class="s2">"links"</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">expect_losses</span><span class="p">(</span><span class="s2">"hover"</span><span class="p">,</span> <span class="s2">"links"</span><span class="p">):</span>
     <span class="n">card</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"card.png"</span><span class="p">)</span>          <span class="c1"># no warning: both losses were expected</span>
 <span class="n">card</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="60" viewBox="0 0 120 60" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="se26da2_svgwriter-hover" type="text/css">#se26da2_rect1:hover { fill:gold !important }</style>
-  <style id="se26da2_svgwriter-theme" type="text/css">.se26da2_role-lettering { fill:#1f2933 }</style>
-  <rect id="se26da2_rect1" x="10" y="10" width="50" height="40" fill="teal"/>
+  <style id="s07ba24_vecscript-hover" type="text/css">#s07ba24_rect1:hover { fill:gold !important }</style>
+  <style id="s07ba24_vecscript-theme" type="text/css">.s07ba24_role-lettering { fill:#1f2933 }</style>
+  <rect id="s07ba24_rect1" x="10" y="10" width="50" height="40" fill="teal"/>
   <a xlink:href="https://example.com" transform="translate(68.8516 34.7476)">
-    <text font-size="14" class="se26da2_role-lettering" fill="#1f2933">Docs</text>
+    <text font-size="14" class="s07ba24_role-lettering" fill="#1f2933">Docs</text>
   </a>
 </svg>
 </div></figure>
 <p>A name matches the start of a loss’s description by whole words, ignoring case (<code class="docutils literal notranslate"><span class="pre">&quot;animations&quot;</span></code> covers
 “animations dropped” and “animations started by an event …”). A <a class="reference internal" href="projects.html#expected-losses"><span class="std std-ref">project</span></a>
 names the same per format with <code class="docutils literal notranslate"><span class="pre">expected_losses</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">warnings.filterwarnings(&quot;ignore&quot;,</span> <span class="pre">category=svg.errors.ExportLossWarning)</span></code> silences every report.</p>
+<code class="docutils literal notranslate"><span class="pre">warnings.filterwarnings(&quot;ignore&quot;,</span> <span class="pre">category=vs.errors.ExportLossWarning)</span></code> silences every report.</p>
 <p>The other mistakes stop before anything is written or read:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -844,7 +844,7 @@ names the same per format with <code class="docutils literal notranslate"><span 
 <td><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">png:</span> <span class="pre">dpi</span> <span class="pre">must</span> <span class="pre">be</span> <span class="pre">at</span> <span class="pre">least</span> <span class="pre">1,</span> <span class="pre">not</span> <span class="pre">-1</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>an extension no format writes</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownNameError:</span> <span class="pre">no</span> <span class="pre">format</span> <span class="pre">can</span> <span class="pre">write</span> <span class="pre">'x.abc'</span> <span class="pre">(svg.formats.writers()</span> <span class="pre">lists</span> <span class="pre">them)</span></code>; pass <code class="docutils literal notranslate"><span class="pre">format=</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vs.errors.UnknownNameError:</span> <span class="pre">no</span> <span class="pre">format</span> <span class="pre">can</span> <span class="pre">write</span> <span class="pre">'x.abc'</span> <span class="pre">(vs.formats.writers()</span> <span class="pre">lists</span> <span class="pre">them)</span></code>; pass <code class="docutils literal notranslate"><span class="pre">format=</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>writing a read-only format</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">UnknownNameError:</span> <span class="pre">the</span> <span class="pre">markdown</span> <span class="pre">format</span> <span class="pre">is</span> <span class="pre">read-only:</span> <span class="pre">no</span> <span class="pre">format</span> <span class="pre">can</span> <span class="pre">write</span> <span class="pre">'x.md'</span> <span class="pre">...</span></code></p></td>
@@ -853,7 +853,7 @@ names the same per format with <code class="docutils literal notranslate"><span 
 <td><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">the</span> <span class="pre">png</span> <span class="pre">format</span> <span class="pre">holds</span> <span class="pre">one</span> <span class="pre">document;</span> <span class="pre">...</span> <span class="pre">multi-page</span> <span class="pre">format:</span> <span class="pre">drawio,</span> <span class="pre">pdf,</span> <span class="pre">pptx,</span> <span class="pre">sprite,</span> <span class="pre">tiff</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>a format whose extra is missing</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">ImportError</span></code> naming the install command, such as <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[office]&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ImportError</span></code> naming the install command, such as <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;vecscript[office]&quot;</span></code></p></td>
 </tr>
 </tbody>
 </table>
@@ -862,7 +862,7 @@ names the same per format with <code class="docutils literal notranslate"><span 
 <section id="svg-files">
 <h2>SVG files<a class="headerlink" href="#svg-files" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">save(&quot;figure.svg&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.to_string()</span></code> and <code class="docutils literal notranslate"><span class="pre">export(&quot;svg&quot;)</span></code> take the same options, which
-<a class="reference internal" href="../reference/io.html#svgwriter.formats.io.SerializeOptions" title="svgwriter.formats.io.SerializeOptions"><code class="xref py py-class docutils literal notranslate"><span class="pre">SerializeOptions</span></code></a> collects (pass one as <code class="docutils literal notranslate"><span class="pre">options=</span></code> to reuse it):</p>
+<a class="reference internal" href="../reference/io.html#vecscript.formats.io.SerializeOptions" title="vecscript.formats.io.SerializeOptions"><code class="xref py py-class docutils literal notranslate"><span class="pre">SerializeOptions</span></code></a> collects (pass one as <code class="docutils literal notranslate"><span class="pre">options=</span></code> to reuse it):</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -910,7 +910,7 @@ names the same per format with <code class="docutils literal notranslate"><span 
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">reopen</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
-<td><p>the <code class="docutils literal notranslate"><span class="pre">svgwriter:</span></code> data that reopens <a class="reference internal" href="components.html"><span class="std std-doc">components</span></a> as objects</p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">vecscript:</span></code> data that reopens <a class="reference internal" href="components.html"><span class="std std-doc">components</span></a> as objects</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cutter</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">None</span></code></p></td>
@@ -928,10 +928,10 @@ names the same per format with <code class="docutils literal notranslate"><span 
 &lt;svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80" versi
 </pre></div>
 </div>
-<p>An SVG written by svgwriter keeps <code class="docutils literal notranslate"><span class="pre">inkscape:</span></code> and <code class="docutils literal notranslate"><span class="pre">sodipodi:</span></code> data (layers, labels, guides) so Inkscape
+<p>An SVG written by vecscript keeps <code class="docutils literal notranslate"><span class="pre">inkscape:</span></code> and <code class="docutils literal notranslate"><span class="pre">sodipodi:</span></code> data (layers, labels, guides) so Inkscape
 reads it back as it was. For a file that goes to a browser, a CMS or a tool that rejects foreign markup,
 pass <code class="docutils literal notranslate"><span class="pre">plain=True</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
 <span class="k">with</span> <span class="n">doc</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s2">"Shapes"</span><span class="p">):</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure.svg"</span><span class="p">)</span>                  <span class="c1"># &lt;g inkscape:groupmode="layer" inkscape:label="Shapes"&gt;</span>
@@ -945,18 +945,18 @@ pass <code class="docutils literal notranslate"><span class="pre">plain=True</sp
 </figure>
 <p>Plain output leaves out every element and attribute outside the standard SVG, XLink and XML namespaces,
 together with their <code class="docutils literal notranslate"><span class="pre">xmlns:</span></code> declarations: Inkscape and Sodipodi data, and any other namespace a parsed file
-or a later svgwriter version adds. <code class="docutils literal notranslate"><span class="pre">id</span></code>, <code class="docutils literal notranslate"><span class="pre">class</span></code>, <code class="docutils literal notranslate"><span class="pre">data-*</span></code>, <code class="docutils literal notranslate"><span class="pre">xlink:href</span></code> and <code class="docutils literal notranslate"><span class="pre">xml:space</span></code> stay. Layers
+or a later vecscript version adds. <code class="docutils literal notranslate"><span class="pre">id</span></code>, <code class="docutils literal notranslate"><span class="pre">class</span></code>, <code class="docutils literal notranslate"><span class="pre">data-*</span></code>, <code class="docutils literal notranslate"><span class="pre">xlink:href</span></code> and <code class="docutils literal notranslate"><span class="pre">xml:space</span></code> stay. Layers
 remain ordinary groups, so the drawing looks the same; components are written as the shapes they draw.</p>
-<p>Reading SVG takes three options. <code class="docutils literal notranslate"><span class="pre">strictness=</span></code> says what to do with elements and attributes svgwriter does
-not know: <code class="docutils literal notranslate"><span class="pre">svg.types.Strictness.LENIENT</span></code> (the default) keeps them quietly as generic elements, <code class="docutils literal notranslate"><span class="pre">WARN</span></code> keeps
-them with a warning each, and <code class="docutils literal notranslate"><span class="pre">STRICT</span></code> raises <code class="docutils literal notranslate"><span class="pre">svg.errors.SvgParseError</span></code> at the first one. <code class="docutils literal notranslate"><span class="pre">plain=True</span></code> opens
+<p>Reading SVG takes three options. <code class="docutils literal notranslate"><span class="pre">strictness=</span></code> says what to do with elements and attributes vecscript does
+not know: <code class="docutils literal notranslate"><span class="pre">vs.types.Strictness.LENIENT</span></code> (the default) keeps them quietly as generic elements, <code class="docutils literal notranslate"><span class="pre">WARN</span></code> keeps
+them with a warning each, and <code class="docutils literal notranslate"><span class="pre">STRICT</span></code> raises <code class="docutils literal notranslate"><span class="pre">vs.errors.SvgParseError</span></code> at the first one. <code class="docutils literal notranslate"><span class="pre">plain=True</span></code> opens
 components as the plain elements they draw, and <code class="docutils literal notranslate"><span class="pre">theme=</span></code> restyles the drawing with another theme:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">markup</span> <span class="o">=</span> <span class="s1">'&lt;svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"&gt;&lt;blink/&gt;&lt;rect width="20" height="20"/&gt;&lt;/svg&gt;'</span>
 <span class="k">try</span><span class="p">:</span>
-    <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">markup</span><span class="p">,</span> <span class="n">strictness</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Strictness</span><span class="o">.</span><span class="n">STRICT</span><span class="p">)</span>
-<span class="k">except</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">SvgParseError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">markup</span><span class="p">,</span> <span class="n">strictness</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Strictness</span><span class="o">.</span><span class="n">STRICT</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">vs</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">SvgParseError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>                                   <span class="c1"># unknown SVG element &lt;blink&gt;</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">markup</span><span class="p">)</span>                   <span class="c1"># lenient: &lt;blink&gt; kept, the square drawn</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">markup</span><span class="p">)</span>                   <span class="c1"># lenient: &lt;blink&gt; kept, the square drawn</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>unknown SVG element &lt;blink&gt;
@@ -972,21 +972,21 @@ components as the plain elements they draw, and <code class="docutils literal no
 <p><code class="docutils literal notranslate"><span class="pre">size=</span></code> names a canvas instead of a width and height. Paper and card sizes keep their real units, so the
 <code class="docutils literal notranslate"><span class="pre">viewBox</span></code> counts in millimeters or inches and plain numbers inside are millimeters or inches; screen sizes
 are pixels. <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> on raster exports then gives the real size in pixels:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">poster</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"a4"</span><span class="p">)</span>                     <span class="c1"># 210 x 297 mm; coordinates are millimeters</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">poster</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"a4"</span><span class="p">)</span>                     <span class="c1"># 210 x 297 mm; coordinates are millimeters</span>
 <span class="n">poster</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">190</span><span class="p">,</span> <span class="mi">277</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="n">band</span> <span class="o">=</span> <span class="n">poster</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">170</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">)</span>
 <span class="n">poster</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Poster"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">band</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">center</span><span class="p">)</span>
 <span class="n">poster</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"poster.png"</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>                   <span class="c1"># 1241 x 1755 pixels</span>
-<span class="n">wide</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"a4-landscape"</span><span class="p">)</span>             <span class="c1"># any name turns with -landscape or -portrait</span>
+<span class="n">wide</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"a4-landscape"</span><span class="p">)</span>             <span class="c1"># any name turns with -landscape or -portrait</span>
 <span class="n">wide</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">257</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
-<span class="n">slide</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"slide-16:9"</span><span class="p">)</span>              <span class="c1"># 1280 x 720, PowerPoint's default slide size</span>
+<span class="n">slide</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"slide-16:9"</span><span class="p">)</span>              <span class="c1"># 1280 x 720, PowerPoint's default slide size</span>
 <span class="n">slide</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">1120</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
-<span class="n">typed</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">sizes</span><span class="o">.</span><span class="n">letter</span><span class="o">.</span><span class="n">landscape</span><span class="p">)</span>  <span class="c1"># svg.sizes.&lt;name&gt; is a PageSize (width, height, units)</span>
+<span class="n">typed</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">sizes</span><span class="o">.</span><span class="n">letter</span><span class="o">.</span><span class="n">landscape</span><span class="p">)</span>  <span class="c1"># vs.sizes.&lt;name&gt; is a PageSize (width, height, units)</span>
 <span class="n">typed</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="s2">"poster-50x70"</span><span class="p">,</span> <span class="s2">"50cm"</span><span class="p">,</span> <span class="s2">"70cm"</span><span class="p">)</span>         <span class="c1"># your own, also svg.sizes.poster_50x70</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">list</span><span class="p">()[:</span><span class="mi">6</span><span class="p">],</span> <span class="n">svg</span><span class="o">.</span><span class="n">sizes</span><span class="o">.</span><span class="n">poster_50x70</span><span class="o">.</span><span class="n">landscape</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"poster-50x70"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">poster</span><span class="p">,</span> <span class="n">wide</span><span class="p">,</span> <span class="n">slide</span><span class="p">,</span> <span class="n">typed</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="s2">"poster-50x70"</span><span class="p">,</span> <span class="s2">"50cm"</span><span class="p">,</span> <span class="s2">"70cm"</span><span class="p">)</span>         <span class="c1"># your own, also vs.sizes.poster_50x70</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">list</span><span class="p">()[:</span><span class="mi">6</span><span class="p">],</span> <span class="n">vs</span><span class="o">.</span><span class="n">sizes</span><span class="o">.</span><span class="n">poster_50x70</span><span class="o">.</span><span class="n">landscape</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"poster-50x70"</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">poster</span><span class="p">,</span> <span class="n">wide</span><span class="p">,</span> <span class="n">slide</span><span class="p">,</span> <span class="n">typed</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['a0', 'a1', 'a2', 'a3', 'a4', 'a5'] 70cm x 50cm
@@ -995,11 +995,11 @@ are pixels. <code class="docutils literal notranslate"><span class="pre">dpi=</s
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-export-6-0.svg" />
 </figure>
-<p><code class="docutils literal notranslate"><span class="pre">svg.sizes.&lt;name&gt;</span></code> gives a <code class="docutils literal notranslate"><span class="pre">PageSize</span></code> for every registered size with the name turned into an identifier
-(<code class="docutils literal notranslate"><span class="pre">svg.sizes.slide_16_9</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.sizes.instagram_story</span></code>), so an editor completes it; <code class="docutils literal notranslate"><span class="pre">.landscape</span></code> and <code class="docutils literal notranslate"><span class="pre">.portrait</span></code>
+<p><code class="docutils literal notranslate"><span class="pre">vs.sizes.&lt;name&gt;</span></code> gives a <code class="docutils literal notranslate"><span class="pre">PageSize</span></code> for every registered size with the name turned into an identifier
+(<code class="docutils literal notranslate"><span class="pre">vs.sizes.slide_16_9</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.sizes.instagram_story</span></code>), so an editor completes it; <code class="docutils literal notranslate"><span class="pre">.landscape</span></code> and <code class="docutils literal notranslate"><span class="pre">.portrait</span></code>
 turn it. <code class="docutils literal notranslate"><span class="pre">Document(size=...)</span></code>, <code class="docutils literal notranslate"><span class="pre">Scene.size</span></code> and a project’s <code class="docutils literal notranslate"><span class="pre">size</span></code> take a name or a <code class="docutils literal notranslate"><span class="pre">PageSize</span></code>.
-<code class="docutils literal notranslate"><span class="pre">svg.sizes.list()</span></code> lists them, as above; <code class="docutils literal notranslate"><span class="pre">svg.registry.size.unregister(name)</span></code> removes yours, and packages ship sizes
-through the <code class="docutils literal notranslate"><span class="pre">svgwriter.size</span></code> entry-point group (see <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a>).</p>
+<code class="docutils literal notranslate"><span class="pre">vs.sizes.list()</span></code> lists them, as above; <code class="docutils literal notranslate"><span class="pre">vs.registry.size.unregister(name)</span></code> removes yours, and packages ship sizes
+through the <code class="docutils literal notranslate"><span class="pre">vecscript.size</span></code> entry-point group (see <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a>).</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -1027,7 +1027,7 @@ through the <code class="docutils literal notranslate"><span class="pre">svgwrit
 <td><p><code class="docutils literal notranslate"><span class="pre">ad-leaderboard</span></code> (728 x 90), <code class="docutils literal notranslate"><span class="pre">ad-rectangle</span></code> (300 x 250), <code class="docutils literal notranslate"><span class="pre">ad-skyscraper</span></code> (160 x 600), <code class="docutils literal notranslate"><span class="pre">ad-mobile-banner</span></code> (320 x 50)</p></td>
 </tr>
 <tr class="row-even"><td><p>Devices (px)</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">phone</span></code> (360 x 760), <code class="docutils literal notranslate"><span class="pre">tablet</span></code> (820 x 1180), <code class="docutils literal notranslate"><span class="pre">laptop</span></code> (1440 x 900), <code class="docutils literal notranslate"><span class="pre">desktop</span></code> (1280 x 800), the default screens of <code class="docutils literal notranslate"><span class="pre">svg.mockups.Phone</span></code>, <code class="docutils literal notranslate"><span class="pre">Tablet</span></code>, <code class="docutils literal notranslate"><span class="pre">Laptop</span></code> and <code class="docutils literal notranslate"><span class="pre">Browser</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">phone</span></code> (360 x 760), <code class="docutils literal notranslate"><span class="pre">tablet</span></code> (820 x 1180), <code class="docutils literal notranslate"><span class="pre">laptop</span></code> (1440 x 900), <code class="docutils literal notranslate"><span class="pre">desktop</span></code> (1280 x 800), the default screens of <code class="docutils literal notranslate"><span class="pre">vs.mockups.Phone</span></code>, <code class="docutils literal notranslate"><span class="pre">Tablet</span></code>, <code class="docutils literal notranslate"><span class="pre">Laptop</span></code> and <code class="docutils literal notranslate"><span class="pre">Browser</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>Icons (px)</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">favicon</span></code> (32), <code class="docutils literal notranslate"><span class="pre">apple-touch-icon</span></code> (180), <code class="docutils literal notranslate"><span class="pre">android-icon</span></code> (192), <code class="docutils literal notranslate"><span class="pre">icon</span></code> (512), <code class="docutils literal notranslate"><span class="pre">app-store-icon</span></code> (1024)</p></td>
@@ -1035,23 +1035,23 @@ through the <code class="docutils literal notranslate"><span class="pre">svgwrit
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">sizes</span></code> lists them with their dimensions, <code class="docutils literal notranslate"><span class="pre">Scene</span></code> subclasses take the same names
+<p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">sizes</span></code> lists them with their dimensions, <code class="docutils literal notranslate"><span class="pre">Scene</span></code> subclasses take the same names
 (<code class="docutils literal notranslate"><span class="pre">size</span> <span class="pre">=</span> <span class="pre">&quot;instagram-story&quot;</span></code>), and <a class="reference internal" href="projects.html"><span class="std std-doc">project files</span></a> use them for <code class="docutils literal notranslate"><span class="pre">size</span></code>.</p>
 </section>
 <section id="pages-and-slides">
 <h2>Pages and slides<a class="headerlink" href="#pages-and-slides" title="Link to this heading">¶</a></h2>
-<p>PDF, PowerPoint, TIFF, draw.io and icon sprites hold several drawings. <code class="docutils literal notranslate"><span class="pre">svg.Document.save_all(documents,</span> <span class="pre">path)</span></code> writes one page, slide or icon per document (<code class="docutils literal notranslate"><span class="pre">svg.Document.export_all(documents,</span> <span class="pre">&quot;pdf&quot;)</span></code> returns the
+<p>PDF, PowerPoint, TIFF, draw.io and icon sprites hold several drawings. <code class="docutils literal notranslate"><span class="pre">vs.Document.save_all(documents,</span> <span class="pre">path)</span></code> writes one page, slide or icon per document (<code class="docutils literal notranslate"><span class="pre">vs.Document.export_all(documents,</span> <span class="pre">&quot;pdf&quot;)</span></code> returns the
 bytes instead), and <code class="docutils literal notranslate"><span class="pre">Document.open_all</span></code> reads them all back as a list:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cover</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cover</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
 <span class="n">cover</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">)</span>
 <span class="n">cover</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Results"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">cover</span><span class="p">)</span>
-<span class="n">body</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+<span class="n">body</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
 <span class="n">body</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"seagreen"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">save_all</span><span class="p">([</span><span class="n">cover</span><span class="p">,</span> <span class="n">body</span><span class="p">],</span> <span class="s2">"report.pdf"</span><span class="p">)</span>            <span class="c1"># two pages, each its own size</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">save_all</span><span class="p">([</span><span class="n">cover</span><span class="p">,</span> <span class="n">body</span><span class="p">],</span> <span class="s2">"deck.pptx"</span><span class="p">)</span>             <span class="c1"># two slides</span>
-<span class="n">pages</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open_all</span><span class="p">(</span><span class="s2">"report.pdf"</span><span class="p">)</span>                   <span class="c1"># [Document, Document]</span>
-<span class="n">second</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"deck.pptx"</span><span class="p">,</span> <span class="n">slide</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>              <span class="c1"># one slide, counted from 0</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">cover</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">second</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">save_all</span><span class="p">([</span><span class="n">cover</span><span class="p">,</span> <span class="n">body</span><span class="p">],</span> <span class="s2">"report.pdf"</span><span class="p">)</span>            <span class="c1"># two pages, each its own size</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">save_all</span><span class="p">([</span><span class="n">cover</span><span class="p">,</span> <span class="n">body</span><span class="p">],</span> <span class="s2">"deck.pptx"</span><span class="p">)</span>             <span class="c1"># two slides</span>
+<span class="n">pages</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open_all</span><span class="p">(</span><span class="s2">"report.pdf"</span><span class="p">)</span>                   <span class="c1"># [Document, Document]</span>
+<span class="n">second</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"deck.pptx"</span><span class="p">,</span> <span class="n">slide</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>              <span class="c1"># one slide, counted from 0</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">cover</span><span class="p">,</span> <span class="n">body</span><span class="p">,</span> <span class="n">second</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1059,7 +1059,7 @@ bytes instead), and <code class="docutils literal notranslate"><span class="pre"
 </figure>
 <p>A PDF page takes the size of its document. A PowerPoint deck has one slide size, so it fits the
 widest and the tallest drawing, and smaller drawings are centered on their slides. An icon sprite
-(<code class="docutils literal notranslate"><span class="pre">svg.Document.save_all(icons,</span> <span class="pre">&quot;icons.sprite.svg&quot;)</span></code>) holds one <code class="docutils literal notranslate"><span class="pre">&lt;symbol&gt;</span></code> per drawing, named by its root <code class="docutils literal notranslate"><span class="pre">id</span></code>
+(<code class="docutils literal notranslate"><span class="pre">vs.Document.save_all(icons,</span> <span class="pre">&quot;icons.sprite.svg&quot;)</span></code>) holds one <code class="docutils literal notranslate"><span class="pre">&lt;symbol&gt;</span></code> per drawing, named by its root <code class="docutils literal notranslate"><span class="pre">id</span></code>
 or by <code class="docutils literal notranslate"><span class="pre">names=[&quot;home&quot;,</span> <span class="pre">...]</span></code>. Every id in it is unique: an id inside one icon that a symbol’s name or another
 icon uses becomes <code class="docutils literal notranslate"><span class="pre">&lt;id&gt;-2</span></code>, and the <code class="docutils literal notranslate"><span class="pre">url(#...)</span></code>, <code class="docutils literal notranslate"><span class="pre">href</span></code>, timing and <code class="docutils literal notranslate"><span class="pre">aria-*</span></code> references inside that icon follow.
 Saving one document to a multi-page format writes a single page; the other formats hold one drawing and
@@ -1075,18 +1075,18 @@ PowerPoint, Word and Excel files in <a class="reference internal" href="office.h
 <p><code class="docutils literal notranslate"><span class="pre">doc.save(&quot;page.html&quot;)</span></code> writes a standalone page with the drawing inline, its text kept as text. The SVG
 stays static: <code class="docutils literal notranslate"><span class="pre">css=</span></code> adds a stylesheet to the page and <code class="docutils literal notranslate"><span class="pre">handlers=</span></code> attaches JavaScript to elements by id,
 <code class="docutils literal notranslate"><span class="pre">title=</span></code> names the page and <code class="docutils literal notranslate"><span class="pre">background=</span></code> colors it (white by default):</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">badge</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">badge</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
 <span class="n">badge</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"logo"</span><span class="p">)</span>
 <span class="n">badge</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"page.html"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Demo"</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="s2">"#f8fafc"</span><span class="p">,</span> <span class="n">css</span><span class="o">=</span><span class="s2">"#logo:hover { opacity: 0.7 }"</span><span class="p">,</span>
            <span class="n">handlers</span><span class="o">=</span><span class="p">{</span><span class="s2">"logo"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"click"</span><span class="p">:</span> <span class="s2">"this.style.fill = 'tomato'"</span><span class="p">}})</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"page.html"</span><span class="p">)</span>       <span class="c1"># the first inline &lt;svg&gt; of the page</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"page.html"</span><span class="p">)</span>       <span class="c1"># the first inline &lt;svg&gt; of the page</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <a class="reference internal image-reference" href="../_images/guides-export-8-0.svg"><img alt="What the code above draws" src="../_images/guides-export-8-0.svg" style="width: 160px;" />
 </a>
 </figure>
-<p>Each <a class="reference internal" href="3d.html#models-on-the-page"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">svg.Model3D</span></code></span></a> on the page turns when the reader drags it and zooms with
+<p>Each <a class="reference internal" href="3d.html#models-on-the-page"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">vs.Model3D</span></code></span></a> on the page turns when the reader drags it and zooms with
 the wheel, drawn with WebGL by a script in the page (no download); the drawing shows where WebGL is missing.
 <code class="docutils literal notranslate"><span class="pre">view3d=&quot;model&quot;</span></code> does the same for every <code class="docutils literal notranslate"><span class="pre">scene3d.View3D</span></code>.</p>
 <p>Opening an HTML file reads its first inline <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>, nested ones included, with the SVG reader’s options.
@@ -1101,10 +1101,10 @@ the header for text (an <code class="docutils literal notranslate"><span class="
 G-code commands; TikZ; the first keyword of Mermaid, DOT and PlantUML). So the extension is a hint, not a
 requirement:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"pdf"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>                         <span class="c1"># 'pdf'; None when nothing recognizes the data</span>
-<span class="n">again</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>                <span class="c1"># no format needed for bytes or text</span>
-<span class="n">chart</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"flowchart LR</span><span class="se">\n</span><span class="s2">  A --&gt; B"</span><span class="p">)</span>   <span class="c1"># Mermaid, from its first keyword</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">again</span><span class="p">,</span> <span class="n">chart</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>                         <span class="c1"># 'pdf'; None when nothing recognizes the data</span>
+<span class="n">again</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>                <span class="c1"># no format needed for bytes or text</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"flowchart LR</span><span class="se">\n</span><span class="s2">  A --&gt; B"</span><span class="p">)</span>   <span class="c1"># Mermaid, from its first keyword</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">again</span><span class="p">,</span> <span class="n">chart</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1114,14 +1114,14 @@ requirement:</p>
 <ol class="arabic simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">format=</span></code> given: that format, no questions asked.</p></li>
 <li><p>No extension, or one no format reads: the format the content shows; when none recognizes it, a
-<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> (<code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownNameError</span></code>) quotes the first bytes and lists the readers.</p></li>
+<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> (<code class="docutils literal notranslate"><span class="pre">vs.errors.UnknownNameError</span></code>) quotes the first bytes and lists the readers.</p></li>
 <li><p>A known extension whose format recognizes the content, or content no format recognizes: the
 extension’s format.</p></li>
 <li><p>A known extension but content of another format (a PNG saved as <code class="docutils literal notranslate"><span class="pre">figure.svg</span></code>): the content wins, with
 a <code class="docutils literal notranslate"><span class="pre">UserWarning</span></code> naming both, since a renamed file is more likely than content that lies.</p></li>
 </ol>
 <p><code class="docutils literal notranslate"><span class="pre">Document.from_string(data)</span></code> without a format detects the same way and reads unrecognized markup as SVG,
-so SVG parse errors stay as they were; other unrecognized text raises. <code class="docutils literal notranslate"><span class="pre">svg.formats.detect(data)</span></code> returns the
+so SVG parse errors stay as they were; other unrecognized text raises. <code class="docutils literal notranslate"><span class="pre">vs.formats.detect(data)</span></code> returns the
 format, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when nothing recognizes the content.</p>
 <p>Formats are asked by <code class="docutils literal notranslate"><span class="pre">priority</span></code>, highest first: binary signatures (100); markup and structured text
 (SVG, HTML, Excalidraw, draw.io, DXF: 80); TikZ (60); Mermaid, DOT, PlantUML, HPGL and G-code (40); D2 (-10, a weak
@@ -1361,7 +1361,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>outlines</p></td>
 <td><p>outlines</p></td>
 </tr>
-<tr class="row-even"><td><p>3D models (<code class="docutils literal notranslate"><span class="pre">svg.Model3D</span></code>)</p></td>
+<tr class="row-even"><td><p>3D models (<code class="docutils literal notranslate"><span class="pre">vs.Model3D</span></code>)</p></td>
 <td><p>faces; HTML turns it (WebGL)</p></td>
 <td><p>pixels</p></td>
 <td><p>faces</p></td>
@@ -1387,7 +1387,7 @@ in its <code class="docutils literal notranslate"><span class="pre">ExportLossWa
 <td><p>as written (reported)</p></td>
 <td><p>as written (reported)</p></td>
 </tr>
-<tr class="row-even"><td><p>layers (<code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code>)</p></td>
+<tr class="row-even"><td><p>layers (<code class="docutils literal notranslate"><span class="pre">vs.Layer</span></code>)</p></td>
 <td><p>yes</p></td>
 <td><p>drawn (hidden ones hidden)</p></td>
 <td><p>optional content groups, both ways</p></td>
@@ -1467,8 +1467,8 @@ effect and the report says so: <code class="docutils literal notranslate"><span 
 </ul>
 <p><code class="docutils literal notranslate"><span class="pre">el.to_image(scale=...)</span></code> turns any element into a picture by hand.</p>
 <p>The export’s <code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code> counts the pictures and dropped text effects, for example <code class="docutils literal notranslate"><span class="pre">pptx:</span> <span class="pre">1</span> <span class="pre">element</span> <span class="pre">with</span> <span class="pre">filters</span> <span class="pre">or</span> <span class="pre">masks</span> <span class="pre">drawn</span> <span class="pre">as</span> <span class="pre">an</span> <span class="pre">image</span> <span class="pre">(fallback='drop'</span> <span class="pre">keeps</span> <span class="pre">it</span> <span class="pre">as</span> <span class="pre">shapes)</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
-<span class="n">card</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">drop_shadow</span><span class="p">())</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">card</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">drop_shadow</span><span class="p">())</span>
 <span class="c1"># card.save("card.pptx")                   # the shadowed card becomes a picture</span>
 <span class="c1"># card.save("card.pptx", fallback="drop")  # an editable card without its shadow</span>
 <span class="n">card</span>
@@ -1482,15 +1482,15 @@ effect and the report says so: <code class="docutils literal notranslate"><span 
 <h2>CAD, plotters and machines<a class="headerlink" href="#cad-plotters-and-machines" title="Link to this heading">¶</a></h2>
 <p>DXF, HPGL and G-code write every outline as a polyline in millimeters (96 user units per inch, <code class="docutils literal notranslate"><span class="pre">unit_mm</span></code>
 to change it), with curves cut into segments no more than <code class="docutils literal notranslate"><span class="pre">tolerance</span></code> mm off. Group the drawing into
-<code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code>s and each format keeps them:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<code class="docutils literal notranslate"><span class="pre">vs.Layer</span></code>s and each format keeps them:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="s2">"200mm"</span><span class="p">,</span> <span class="s2">"100mm"</span><span class="p">)</span>
-<span class="n">cut</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">"Cut"</span><span class="p">))</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="s2">"200mm"</span><span class="p">,</span> <span class="s2">"100mm"</span><span class="p">)</span>
+<span class="n">cut</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">"Cut"</span><span class="p">))</span>
 <span class="n">cut</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"red"</span><span class="p">)</span>
-<span class="n">engrave</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">"Engrave"</span><span class="p">))</span>
+<span class="n">engrave</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">"Engrave"</span><span class="p">))</span>
 <span class="n">engrave</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">48</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">755</span><span class="p">,</span> <span class="mi">377</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#ccc"</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Guides"</span><span class="p">,</span> <span class="n">visible</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">755</span><span class="p">,</span> <span class="mi">377</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#ccc"</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Guides"</span><span class="p">,</span> <span class="n">visible</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
 
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"panel.dxf"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"panel.gcode"</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"laser"</span><span class="p">,</span> <span class="n">powers</span><span class="o">=</span><span class="p">{</span><span class="s2">"Engrave"</span><span class="p">:</span> <span class="mi">300</span><span class="p">,</span> <span class="s2">"Cut"</span><span class="p">:</span> <span class="mi">1000</span><span class="p">})</span>
@@ -1504,7 +1504,7 @@ to change it), with curves cut into segments no more than <code class="docutils 
 <p><strong>DXF.</strong> Each layer becomes a DXF layer of the same name with its shapes on it, in their own colors.
 Hidden layers are kept but switched off and frozen, locked layers are locked, and shapes outside every
 layer go on layer <code class="docutils literal notranslate"><span class="pre">0</span></code>. A layer inside a layer is named <code class="docutils literal notranslate"><span class="pre">Outer$Inner</span></code>, since DXF does not allow <code class="docutils literal notranslate"><span class="pre">/</span></code> in a
-layer name. Reading a DXF file gives each layer back as an <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code> (nested again for <code class="docutils literal notranslate"><span class="pre">Outer$Inner</span></code>)
+layer name. Reading a DXF file gives each layer back as an <code class="docutils literal notranslate"><span class="pre">vs.Layer</span></code> (nested again for <code class="docutils literal notranslate"><span class="pre">Outer$Inner</span></code>)
 with its visibility and lock; layer <code class="docutils literal notranslate"><span class="pre">0</span></code> and layers named by a hex color stay plain paths. A document
 without layers writes one DXF layer per color, named by its hex code.</p>
 <p>Circles stay DXF circles, dashed strokes get a line type of their dash pattern, and <code class="docutils literal notranslate"><span class="pre">text=True</span></code> writes
@@ -1521,7 +1521,7 @@ a layer. G-code opens each
 pass with a <code class="docutils literal notranslate"><span class="pre">(layer</span> <span class="pre">name)</span></code> comment and takes <code class="docutils literal notranslate"><span class="pre">feeds={&quot;name&quot;:</span> <span class="pre">mm_per_min}</span></code> and, with <code class="docutils literal notranslate"><span class="pre">mode=&quot;laser&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">powers={&quot;name&quot;:</span> <span class="pre">power}</span></code> per layer; other layers use <code class="docutils literal notranslate"><span class="pre">feed</span></code> and <code class="docutils literal notranslate"><span class="pre">power</span></code>. These options name layers as
 <code class="docutils literal notranslate"><span class="pre">&quot;Outer/Inner&quot;</span></code> for a layer in a layer and <code class="docutils literal notranslate"><span class="pre">&quot;0&quot;</span></code> for shapes outside every layer. Reading HPGL or G-code back
-puts each pass in an <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code> again. Without layers HPGL takes one pen per color and G-code one pass
+puts each pass in an <code class="docutils literal notranslate"><span class="pre">vs.Layer</span></code> again. Without layers HPGL takes one pen per color and G-code one pass
 over everything.</p>
 </section>
 <section id="cutting-machines">
@@ -1529,9 +1529,9 @@ over everything.</p>
 <p>Craft cutters (Cricut, Silhouette, Brother ScanNCut) import SVG through their apps, which want a plain file
 at its real size. Put each piece’s cut line on a layer with <code class="docutils literal notranslate"><span class="pre">operation=&quot;cut&quot;</span></code> (pen lines on one with
 <code class="docutils literal notranslate"><span class="pre">operation=&quot;draw&quot;</span></code>), then save with <code class="docutils literal notranslate"><span class="pre">cutter=</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">,</span> <span class="mi">60</span> <span class="o">*</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">vs</span><span class="o">.</span><span class="n">mm</span><span class="p">,</span> <span class="mi">60</span> <span class="o">*</span> <span class="n">vs</span><span class="o">.</span><span class="n">mm</span><span class="p">)</span>
 <span class="k">with</span> <span class="n">doc</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s2">"Art"</span><span class="p">):</span>
     <span class="n">badge</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
     <span class="n">face</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
@@ -1547,7 +1547,7 @@ at its real size. Put each piece’s cut line on a layer with <code class="docut
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-export-12-0.svg" />
 </figure>
-<p>The layer’s operation is saved with the drawing (<code class="docutils literal notranslate"><span class="pre">svgwriter:operation</span></code>), so a reopened file keeps it, and
+<p>The layer’s operation is saved with the drawing (<code class="docutils literal notranslate"><span class="pre">vecscript:operation</span></code>), so a reopened file keeps it, and
 PDF writes the cut layer as a layer of its own, the way print shops take a <code class="docutils literal notranslate"><span class="pre">CutContour</span></code> layer.</p>
 <p>What the cutter file holds:</p>
 <ul class="simple">
@@ -1573,14 +1573,14 @@ one, and <code class="docutils literal notranslate"><span class="pre">fallback=&
 <li><p>Animation, hovers and links are left out and reported, as in any still format.</p></li>
 </ul>
 <p>Registration marks are the cutter app’s job: it adds them when it prints the page. The same options go to
-<code class="docutils literal notranslate"><span class="pre">doc.to_string(cutter=...)</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.io.SerializeOptions(cutter=...)</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">doc.to_string(cutter=...)</span></code> and <code class="docutils literal notranslate"><span class="pre">vs.io.SerializeOptions(cutter=...)</span></code>.</p>
 <p><strong>Brother ScanNCut.</strong> <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;badge.fcm&quot;)</span></code> writes the machine’s own FCM file: the lines of the cut layers
 cut (and of draw layers drawn with the pen), each element one piece the machine moves as a unit, its curves
 kept as curves, the page’s top-left corner on the mat’s. Without a cut layer every outline is written and the
 machine is told it may cut or draw it. The mat is the 12 x 12 in one when the page fits it, else the
 12 x 24 in one (<code class="docutils literal notranslate"><span class="pre">mat=</span></code> picks one); a page larger than the mat raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code>. Opening an FCM file gives
 its pieces back as paths on <code class="docutils literal notranslate"><span class="pre">Cut</span></code> and <code class="docutils literal notranslate"><span class="pre">Draw</span></code> layers, the size of the file’s cut area, in CSS pixels like the
-other plotter files; <code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;badge.fcm&quot;,</span> <span class="pre">unit_mm=1)</span></code> gives a document in millimeters.</p>
+other plotter files; <code class="docutils literal notranslate"><span class="pre">vs.Document.open(&quot;badge.fcm&quot;,</span> <span class="pre">unit_mm=1)</span></code> gives a document in millimeters.</p>
 </section>
 <section id="text-stays-text">
 <h2>Text stays text<a class="headerlink" href="#text-stays-text" title="Link to this heading">¶</a></h2>
@@ -1629,7 +1629,7 @@ same but are shapes. Only raster formats turn text into pixels.</p>
 </div>
 <p>Pass <code class="docutils literal notranslate"><span class="pre">text=False</span></code> to <code class="docutils literal notranslate"><span class="pre">pdf</span></code>, <code class="docutils literal notranslate"><span class="pre">tikz</span></code> or <code class="docutils literal notranslate"><span class="pre">eps</span></code> to get exact outlines everywhere, for example when the
 reader of the file may lack the fonts:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">memo</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">memo</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
 <span class="n">memo</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"lavender"</span><span class="p">)</span>
 <span class="n">memo</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Selectable text"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"indigo"</span><span class="p">)</span>
 <span class="n">memo</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"memo.pdf"</span><span class="p">)</span>                  <span class="c1"># selectable text</span>
@@ -1651,7 +1651,7 @@ PDF writers embed. Glyphs placed one at a time are joined back into words, and t
 comes from the font’s name. Axial and radial shadings become gradients and tiling patterns become
 <code class="docutils literal notranslate"><span class="pre">&lt;pattern&gt;</span></code>. Colors keep their space where the file names one: a spot ink (<code class="docutils literal notranslate"><span class="pre">Separation</span></code> or <code class="docutils literal notranslate"><span class="pre">DeviceN</span></code>)
 whose alternate is an ICC profile listing the same inks comes back as a color in that profile, so a spot
-color saved to PDF reopens as the same <code class="docutils literal notranslate"><span class="pre">svg.Color</span></code>; other spot inks are shown through their tint
+color saved to PDF reopens as the same <code class="docutils literal notranslate"><span class="pre">vs.Color</span></code>; other spot inks are shown through their tint
 transform. CMYK images come back as CMYK pixels, in their ICC profile when they have one. The EPS reader is a small PostScript interpreter. It handles paths, <code class="docutils literal notranslate"><span class="pre">arc</span></code>, painting,
 colors, line styles, <code class="docutils literal notranslate"><span class="pre">gsave</span></code>/<code class="docutils literal notranslate"><span class="pre">grestore</span></code>, transforms, <code class="docutils literal notranslate"><span class="pre">image</span></code>/<code class="docutils literal notranslate"><span class="pre">colorimage</span></code>, <code class="docutils literal notranslate"><span class="pre">clip</span></code>, <code class="docutils literal notranslate"><span class="pre">shfill</span></code>, <code class="docutils literal notranslate"><span class="pre">show</span></code> and
 <code class="docutils literal notranslate"><span class="pre">charpath</span></code> with <code class="docutils literal notranslate"><span class="pre">findfont</span></code>, and procedures and dictionaries with <code class="docutils literal notranslate"><span class="pre">def</span></code>. It honors <code class="docutils literal notranslate"><span class="pre">%%BoundingBox</span></code> and <code class="docutils literal notranslate"><span class="pre">%%Title</span></code> and ignores
@@ -1659,9 +1659,9 @@ operators it does not know. The TikZ reader takes <code class="docutils literal 
 <code class="docutils literal notranslate"><span class="pre">--</span></code>, <code class="docutils literal notranslate"><span class="pre">..</span> <span class="pre">controls</span> <span class="pre">..</span></code>, <code class="docutils literal notranslate"><span class="pre">cycle</span></code>, <code class="docutils literal notranslate"><span class="pre">rectangle</span></code>, <code class="docutils literal notranslate"><span class="pre">circle</span></code> and <code class="docutils literal notranslate"><span class="pre">grid</span></code>. It also reads colors from <code class="docutils literal notranslate"><span class="pre">\definecolor</span></code>
 and xcolor mixes, the common line options, shadings (<code class="docutils literal notranslate"><span class="pre">top</span> <span class="pre">color</span></code>, <code class="docutils literal notranslate"><span class="pre">inner</span> <span class="pre">color</span></code> and the like), nodes (with shapes and names), <code class="docutils literal notranslate"><span class="pre">\tikzset</span></code> styles,
 <code class="docutils literal notranslate"><span class="pre">scope</span></code>, <code class="docutils literal notranslate"><span class="pre">\clip</span></code> and <code class="docutils literal notranslate"><span class="pre">\foreach</span></code>. Other macros are not expanded. CMYK colors (<code class="docutils literal notranslate"><span class="pre">setcmykcolor</span></code>, <code class="docutils literal notranslate"><span class="pre">DeviceCMYK</span></code>,
-xcolor’s <code class="docutils literal notranslate"><span class="pre">cmyk</span></code> model) come back as ink, <code class="docutils literal notranslate"><span class="pre">svg.Color([c,</span> <span class="pre">m,</span> <span class="pre">y,</span> <span class="pre">k],</span> <span class="pre">space=&quot;cmyk&quot;)</span></code>, so they show and print as the
-ink colors svgwriter writes.</p>
-<p>A TikZ file svgwriter wrote reads back with the same drawing: every shape (rectangles, rounded corners,
+xcolor’s <code class="docutils literal notranslate"><span class="pre">cmyk</span></code> model) come back as ink, <code class="docutils literal notranslate"><span class="pre">vs.Color([c,</span> <span class="pre">m,</span> <span class="pre">y,</span> <span class="pre">k],</span> <span class="pre">space=&quot;cmyk&quot;)</span></code>, so they show and print as the
+ink colors vecscript writes.</p>
+<p>A TikZ file vecscript wrote reads back with the same drawing: every shape (rectangles, rounded corners,
 circles, ellipses, lines, polylines, polygons, paths with curves and arcs) comes back as a <code class="docutils literal notranslate"><span class="pre">&lt;path&gt;</span></code> with the
 same outline, transforms already applied, and the same fill and stroke color, opacity, width, caps, joins,
 miter limit, dash pattern and dash offset. Markers come back as the shapes they draw; clip paths (on a shape,
@@ -1677,9 +1677,9 @@ and masks, the overlap of a group’s opacity (each shape gets it on its own), a
 with more than three colors, uneven stops, a moved focus (TikZ shadings have two or three evenly spaced
 colors) or translucent stops (shadings are opaque). The export’s <code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code> lists each of these, apart from ids, classes and groups, which do
 not change the picture.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"memo.pdf"</span><span class="p">,</span> <span class="n">page</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-<span class="n">picture</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"memo.tex"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">page</span><span class="p">,</span> <span class="n">picture</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">page</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"memo.pdf"</span><span class="p">,</span> <span class="n">page</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">picture</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"memo.tex"</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">page</span><span class="p">,</span> <span class="n">picture</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -1690,12 +1690,12 @@ not change the picture.</p>
 <h2>Logos and app icons<a class="headerlink" href="#logos-and-app-icons" title="Link to this heading">¶</a></h2>
 <p>Keep a logo as a Python function with variants and generate every asset from it. Output is deterministic,
 so regenerating and comparing bytes tells whether checked-in assets are stale.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="k">def</span><span class="w"> </span><span class="nf">logo</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Theme</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"default"</span><span class="p">,</span> <span class="n">color_scheme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
-    <span class="n">chosen</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Theme</span><span class="o">.</span><span class="n">of</span><span class="p">(</span><span class="n">theme</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">logo</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">Theme</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"default"</span><span class="p">,</span> <span class="n">color_scheme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
+    <span class="n">chosen</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Theme</span><span class="o">.</span><span class="n">of</span><span class="p">(</span><span class="n">theme</span><span class="p">)</span>
     <span class="n">palette</span> <span class="o">=</span> <span class="p">(</span><span class="n">chosen</span> <span class="k">if</span> <span class="n">color_scheme</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">chosen</span><span class="o">.</span><span class="n">side</span><span class="p">(</span><span class="n">color_scheme</span><span class="p">))</span><span class="o">.</span><span class="n">palette</span>
-    <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">Svg</span><span class="p">(</span><span class="n">view_box</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)))</span>
+    <span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">Svg</span><span class="p">(</span><span class="n">view_box</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)))</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="p">)</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">on_primary</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="o">-</span><span class="mi">22</span><span class="p">,</span> <span class="mi">18</span><span class="p">)</span><span class="o">.</span><span class="n">line_to</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">24</span><span class="p">)</span><span class="o">.</span><span class="n">line_to</span><span class="p">(</span><span class="mi">22</span><span class="p">,</span> <span class="mi">18</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">doc</span>
@@ -1713,19 +1713,19 @@ so regenerating and comparing bytes tells whether checked-in assets are stale.</
 <img alt="What the code above draws" src="../_images/guides-export-15-0.svg" />
 </figure>
 <p>Variants are themes and their sides (<a class="reference internal" href="themes.html"><span class="std std-doc">Themes</span></a>): <code class="docutils literal notranslate"><span class="pre">logo(color_scheme=&quot;dark&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">logo(&quot;mono&quot;)</span></code>, or any
-<code class="docutils literal notranslate"><span class="pre">svg.themes.get(&quot;default&quot;).replace(palette={...})</span></code>. <code class="docutils literal notranslate"><span class="pre">tutorial/12_capstone/02_logo/logo.py</span></code> in the repository is a complete version with light, dark and mono variants and the full
+<code class="docutils literal notranslate"><span class="pre">vs.themes.get(&quot;default&quot;).replace(palette={...})</span></code>. <code class="docutils literal notranslate"><span class="pre">tutorial/12_capstone/02_logo/logo.py</span></code> in the repository is a complete version with light, dark and mono variants and the full
 asset set.</p>
-<p>As a project, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">brand</span> <span class="pre">--preset</span> <span class="pre">logo</span></code> starts the same idea: <code class="docutils literal notranslate"><span class="pre">logo(doc)</span></code> draws the mark once, and
-<code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">build</span></code> writes the SVG, PNGs at 16, 32, 180, 192 and 512 pixels, the favicon <code class="docutils literal notranslate"><span class="pre">.ico</span></code>, the macOS
+<p>As a project, <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">new</span> <span class="pre">brand</span> <span class="pre">--preset</span> <span class="pre">logo</span></code> starts the same idea: <code class="docutils literal notranslate"><span class="pre">logo(doc)</span></code> draws the mark once, and
+<code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">build</span></code> writes the SVG, PNGs at 16, 32, 180, 192 and 512 pixels, the favicon <code class="docutils literal notranslate"><span class="pre">.ico</span></code>, the macOS
 <code class="docutils literal notranslate"><span class="pre">.icns</span></code> and a web app manifest colored from <code class="docutils literal notranslate"><span class="pre">theme.toml</span></code> (see <a class="reference internal" href="projects.html#presets"><span class="std std-ref">Projects</span></a>).
-<code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">set</span> <span class="pre">--preset</span> <span class="pre">icons</span></code> does the same for an icon set: one SVG per icon and a sprite.</p>
+<code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">new</span> <span class="pre">set</span> <span class="pre">--preset</span> <span class="pre">icons</span></code> does the same for an icon set: one SVG per icon and a sprite.</p>
 </section>
 <section id="your-own-formats">
 <h2>Your own formats<a class="headerlink" href="#your-own-formats" title="Link to this heading">¶</a></h2>
 <p>A format is a class: the class line declares its name, extensions and MIME type, and <code class="docutils literal notranslate"><span class="pre">write</span></code>, <code class="docutils literal notranslate"><span class="pre">read</span></code> or
-both say what it does. Creating the class registers it, so <code class="docutils literal notranslate"><span class="pre">doc.save</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.export</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Document.open</span></code>,
-<code class="docutils literal notranslate"><span class="pre">svg.Document.from_string</span></code>, detection and the clipboard use it at once. Its options are checked like the
-built-in ones, and a package can ship it through the <code class="docutils literal notranslate"><span class="pre">svgwriter.format</span></code> entry-point group.
+both say what it does. Creating the class registers it, so <code class="docutils literal notranslate"><span class="pre">doc.save</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.export</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.Document.open</span></code>,
+<code class="docutils literal notranslate"><span class="pre">vs.Document.from_string</span></code>, detection and the clipboard use it at once. Its options are checked like the
+built-in ones, and a package can ship it through the <code class="docutils literal notranslate"><span class="pre">vecscript.format</span></code> entry-point group.
 <a class="reference internal" href="extending/formats.html"><span class="std std-doc">Formats, converters and renderers</span></a> builds one format through all of these, with the
 class line’s every keyword.</p>
 </section>
@@ -1811,15 +1811,15 @@ class line’s every keyword.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=416ed1e6"></script>
-    <script src="../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../_static/navigation.js?v=6ccee884"></script>
+    <script src="../_static/replay.js?v=6d11a48d"></script>
+    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

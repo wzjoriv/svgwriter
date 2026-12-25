@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="225.8452" height="40.9074" viewBox="-10.6292 -8 225.8452 40.9074" version="1.1">
-  <style id="sa6cda2_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sa6cda2_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="225.8452" height="40.9074" viewBox="-10.6292 -8 225.8452 40.9074" version="1.1">
+  <style id="saa4bd6_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.saa4bd6_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }</style>
   <defs>
-    <linearGradient id="sa6cda2_linearGradient1" x1="0" y1="0.5" x2="1" y2="0.5">
+    <linearGradient id="saa4bd6_linearGradient1" x1="0" y1="0.5" x2="1" y2="0.5">
       <stop offset="0" stop-color="#440154"/>
       <stop offset="0.1111" stop-color="#482878"/>
       <stop offset="0.2222" stop-color="#3e4989"/>
@@ -14,12 +14,12 @@
       <stop offset="1" stop-color="#fde725"/>
     </linearGradient>
   </defs>
-  <g svgwriter:component="charts.colorbar" svgwriter:params="{&quot;colormap&quot;:&quot;viridis&quot;,&quot;domain&quot;:{&quot;$tuple&quot;:[0,1]},&quot;size&quot;:200.0,&quot;thickness&quot;:null,&quot;direction&quot;:&quot;horizontal&quot;,&quot;ticks&quot;:2,&quot;format&quot;:null,&quot;label&quot;:null}" svgwriter:hash="952904d0f6eea5e8">
-    <rect x="0" y="0" width="200" height="10" rx="2" fill="url(#sa6cda2_linearGradient1) #54896e"/>
+  <g vecscript:component="charts.colorbar" vecscript:params="{&quot;colormap&quot;:&quot;viridis&quot;,&quot;domain&quot;:{&quot;$tuple&quot;:[0,1]},&quot;size&quot;:200.0,&quot;thickness&quot;:null,&quot;direction&quot;:&quot;horizontal&quot;,&quot;ticks&quot;:2,&quot;format&quot;:null,&quot;label&quot;:null}" vecscript:hash="952904d0f6eea5e8">
+    <rect x="0" y="0" width="200" height="10" rx="2" fill="url(#saa4bd6_linearGradient1) #54896e"/>
     <g transform="translate(0 10)">
-      <text x="0" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sa6cda2_role-chart-tick">0</text>
-      <text x="100" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sa6cda2_role-chart-tick">0.5</text>
-      <text x="200" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sa6cda2_role-chart-tick">1.0</text>
+      <text x="0" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="saa4bd6_role-chart-tick">0</text>
+      <text x="100" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="saa4bd6_role-chart-tick">0.5</text>
+      <text x="200" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="saa4bd6_role-chart-tick">1.0</text>
     </g>
   </g>
 </svg>

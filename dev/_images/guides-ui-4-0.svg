@@ -1,29 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="340" height="90" viewBox="0 0 340 90" version="1.1">
-  <style id="s186897_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s186897_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
-.s186897_role-ui-track { fill:#dddfe0;stroke:none;color:#dddfe0 }
-.s186897_role-ui-star { fill:#fbbf24;stroke:none }
-.s186897_role-ui-star-empty { fill:#dddfe0;stroke:none }
-.s186897_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }
-.s186897_role-ui-success { fill:#15803d;stroke:none;color:#15803d }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="340" height="90" viewBox="0 0 340 90" version="1.1">
+  <style id="s68c33c_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s68c33c_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s68c33c_role-ui-track { fill:#dddfe0;stroke:none;color:#dddfe0 }
+.s68c33c_role-ui-star { fill:#fbbf24;stroke:none }
+.s68c33c_role-ui-star-empty { fill:#dddfe0;stroke:none }
+.s68c33c_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }
+.s68c33c_role-ui-success { fill:#15803d;stroke:none;color:#15803d }</style>
   <g transform="translate(16 20)">
-    <rect x="0" y="0" width="180" height="8" rx="4" class="s186897_role-ui-track" fill="#dddfe0" stroke="none" color="#dddfe0"/>
-    <rect x="0" y="0" width="111.6" height="8" rx="4" class="s186897_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
-    <text x="188" y="7.85" style="font-size:11px" class="s186897_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.0">62%</text>
+    <rect x="0" y="0" width="180" height="8" rx="4" class="s68c33c_role-ui-track" fill="#dddfe0" stroke="none" color="#dddfe0"/>
+    <rect x="0" y="0" width="111.6" height="8" rx="4" class="s68c33c_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+    <text x="188" y="7.85" style="font-size:11px" class="s68c33c_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.0">62%</text>
   </g>
   <g transform="translate(246.264 -4)">
-    <circle cx="28" cy="28" r="24.64" style="fill:none;stroke:currentColor;stroke-width:6.72;stroke-linecap:round" class="s186897_role-ui-track" fill="none" stroke="currentColor" color="#dddfe0" stroke-width="6.72" stroke-linecap="round"/>
-    <path d="M28 3.36 A24.64 24.64 0 1 1 4.566 20.386" style="fill:none;stroke:currentColor;stroke-width:6.72;stroke-linecap:round" class="s186897_role-ui-success" fill="none" stroke="currentColor" color="#15803d" stroke-width="6.72" stroke-linecap="round"/>
-    <text x="28" y="33.096" style="font-size:14.56px;text-anchor:middle;font-weight:bold" class="s186897_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.56" text-anchor="middle" font-weight="bold">80%</text>
+    <circle cx="28" cy="28" r="24.64" style="fill:none;stroke:currentColor;stroke-width:6.72;stroke-linecap:round" class="s68c33c_role-ui-track" fill="none" stroke="currentColor" color="#dddfe0" stroke-width="6.72" stroke-linecap="round"/>
+    <path d="M28 3.36 A24.64 24.64 0 1 1 4.566 20.386" style="fill:none;stroke:currentColor;stroke-width:6.72;stroke-linecap:round" class="s68c33c_role-ui-success" fill="none" stroke="currentColor" color="#15803d" stroke-width="6.72" stroke-linecap="round"/>
+    <text x="28" y="33.096" style="font-size:14.56px;text-anchor:middle;font-weight:bold" class="s68c33c_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.56" text-anchor="middle" font-weight="bold">80%</text>
   </g>
   <g transform="translate(74.412 46)">
-    <g class="s186897_role-ui-star-empty" fill="#dddfe0" stroke="none">
+    <g class="s68c33c_role-ui-star-empty" fill="#dddfe0" stroke="none">
       <polygon points="8,0 10.2249,5.3494 16,5.8123 11.6,9.5814 12.9443,15.2169 8,12.197 3.0557,15.2169 4.4,9.5814 0,5.8123 5.7751,5.3494"/>
       <polygon points="27.2,0 29.4249,5.3494 35.2,5.8123 30.8,9.5814 32.1443,15.2169 27.2,12.197 22.2557,15.2169 23.6,9.5814 19.2,5.8123 24.9751,5.3494"/>
       <polygon points="46.4,0 48.6249,5.3494 54.4,5.8123 50,9.5814 51.3443,15.2169 46.4,12.197 41.4557,15.2169 42.8,9.5814 38.4,5.8123 44.1751,5.3494"/>
       <polygon points="65.6,0 67.8249,5.3494 73.6,5.8123 69.2,9.5814 70.5443,15.2169 65.6,12.197 60.6557,15.2169 62,9.5814 57.6,5.8123 63.3751,5.3494"/>
       <polygon points="84.8,0 87.0249,5.3494 92.8,5.8123 88.4,9.5814 89.7443,15.2169 84.8,12.197 79.8557,15.2169 81.2,9.5814 76.8,5.8123 82.5751,5.3494"/>
     </g>
-    <g class="s186897_role-ui-star" fill="#fbbf24" stroke="none">
+    <g class="s68c33c_role-ui-star" fill="#fbbf24" stroke="none">
       <polygon points="8,0 10.2249,5.3494 16,5.8123 11.6,9.5814 12.9443,15.2169 8,12.197 3.0557,15.2169 4.4,9.5814 0,5.8123 5.7751,5.3494"/>
       <polygon points="27.2,0 29.4249,5.3494 35.2,5.8123 30.8,9.5814 32.1443,15.2169 27.2,12.197 22.2557,15.2169 23.6,9.5814 19.2,5.8123 24.9751,5.3494"/>
       <polygon points="46.4,0 48.6249,5.3494 54.4,5.8123 50,9.5814 51.3443,15.2169 46.4,12.197 41.4557,15.2169 42.8,9.5814 38.4,5.8123 44.1751,5.3494"/>

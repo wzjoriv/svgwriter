@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="293.9653" height="152" viewBox="0 0 293.9653 152" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="s5b95eb_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s5b95eb_role-lettering { fill:#1f2933 }</style>
-  <g svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16]},{&quot;$child&quot;:[17]},{&quot;$child&quot;:[18]},{&quot;$child&quot;:[19]},{&quot;$child&quot;:[20]},{&quot;$child&quot;:[21]},{&quot;$child&quot;:[22]},{&quot;$child&quot;:[23]},{&quot;$child&quot;:[24]},{&quot;$child&quot;:[25]},{&quot;$child&quot;:[26]},{&quot;$child&quot;:[27]},{&quot;$child&quot;:[28]},{&quot;$child&quot;:[29]},{&quot;$child&quot;:[30]},{&quot;$child&quot;:[31]},{&quot;$child&quot;:[32]},{&quot;$child&quot;:[33]},{&quot;$child&quot;:[34]},{&quot;$child&quot;:[35]},{&quot;$child&quot;:[36]},{&quot;$child&quot;:[37]},{&quot;$child&quot;:[38]},{&quot;$child&quot;:[39]},{&quot;$child&quot;:[40]},{&quot;$child&quot;:[41]},{&quot;$child&quot;:[42]},{&quot;$child&quot;:[43]},{&quot;$child&quot;:[44]},{&quot;$child&quot;:[45]},{&quot;$child&quot;:[46]},{&quot;$child&quot;:[47]},{&quot;$child&quot;:[48]},{&quot;$child&quot;:[49]},{&quot;$child&quot;:[50]},{&quot;$child&quot;:[51]},{&quot;$child&quot;:[52]},{&quot;$child&quot;:[53]},{&quot;$child&quot;:[54]},{&quot;$child&quot;:[55]},{&quot;$child&quot;:[56]},{&quot;$child&quot;:[57]},{&quot;$child&quot;:[58]},{&quot;$child&quot;:[59]},{&quot;$child&quot;:[60]},{&quot;$child&quot;:[61]},{&quot;$child&quot;:[62]},{&quot;$child&quot;:[63]},{&quot;$child&quot;:[64]},{&quot;$child&quot;:[65]},{&quot;$child&quot;:[66]},{&quot;$child&quot;:[67]},{&quot;$child&quot;:[68]},{&quot;$child&quot;:[69]},{&quot;$child&quot;:[70]},{&quot;$child&quot;:[71]},{&quot;$child&quot;:[72]},{&quot;$child&quot;:[73]},{&quot;$child&quot;:[74]},{&quot;$child&quot;:[75]},{&quot;$child&quot;:[76]},{&quot;$child&quot;:[77]},{&quot;$child&quot;:[78]},{&quot;$child&quot;:[79]},{&quot;$child&quot;:[80]},{&quot;$child&quot;:[81]},{&quot;$child&quot;:[82]},{&quot;$child&quot;:[83]}],&quot;columns&quot;:[&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;],&quot;gap&quot;:2,&quot;align&quot;:&quot;center&quot;,&quot;justify&quot;:&quot;start&quot;}" svgwriter:hash="f1e399b4551771a0">
-    <text font-size="11" transform="translate(0 13.8135)" class="s5b95eb_role-lettering" fill="#1f2933">srgb</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="293.9653" height="152" viewBox="0 0 293.9653 152" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s280911_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s280911_role-lettering { fill:#1f2933 }</style>
+  <g vecscript:component="grid" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16]},{&quot;$child&quot;:[17]},{&quot;$child&quot;:[18]},{&quot;$child&quot;:[19]},{&quot;$child&quot;:[20]},{&quot;$child&quot;:[21]},{&quot;$child&quot;:[22]},{&quot;$child&quot;:[23]},{&quot;$child&quot;:[24]},{&quot;$child&quot;:[25]},{&quot;$child&quot;:[26]},{&quot;$child&quot;:[27]},{&quot;$child&quot;:[28]},{&quot;$child&quot;:[29]},{&quot;$child&quot;:[30]},{&quot;$child&quot;:[31]},{&quot;$child&quot;:[32]},{&quot;$child&quot;:[33]},{&quot;$child&quot;:[34]},{&quot;$child&quot;:[35]},{&quot;$child&quot;:[36]},{&quot;$child&quot;:[37]},{&quot;$child&quot;:[38]},{&quot;$child&quot;:[39]},{&quot;$child&quot;:[40]},{&quot;$child&quot;:[41]},{&quot;$child&quot;:[42]},{&quot;$child&quot;:[43]},{&quot;$child&quot;:[44]},{&quot;$child&quot;:[45]},{&quot;$child&quot;:[46]},{&quot;$child&quot;:[47]},{&quot;$child&quot;:[48]},{&quot;$child&quot;:[49]},{&quot;$child&quot;:[50]},{&quot;$child&quot;:[51]},{&quot;$child&quot;:[52]},{&quot;$child&quot;:[53]},{&quot;$child&quot;:[54]},{&quot;$child&quot;:[55]},{&quot;$child&quot;:[56]},{&quot;$child&quot;:[57]},{&quot;$child&quot;:[58]},{&quot;$child&quot;:[59]},{&quot;$child&quot;:[60]},{&quot;$child&quot;:[61]},{&quot;$child&quot;:[62]},{&quot;$child&quot;:[63]},{&quot;$child&quot;:[64]},{&quot;$child&quot;:[65]},{&quot;$child&quot;:[66]},{&quot;$child&quot;:[67]},{&quot;$child&quot;:[68]},{&quot;$child&quot;:[69]},{&quot;$child&quot;:[70]},{&quot;$child&quot;:[71]},{&quot;$child&quot;:[72]},{&quot;$child&quot;:[73]},{&quot;$child&quot;:[74]},{&quot;$child&quot;:[75]},{&quot;$child&quot;:[76]},{&quot;$child&quot;:[77]},{&quot;$child&quot;:[78]},{&quot;$child&quot;:[79]},{&quot;$child&quot;:[80]},{&quot;$child&quot;:[81]},{&quot;$child&quot;:[82]},{&quot;$child&quot;:[83]}],&quot;columns&quot;:[&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;,&quot;auto&quot;],&quot;gap&quot;:2,&quot;align&quot;:&quot;center&quot;,&quot;justify&quot;:&quot;start&quot;}" vecscript:hash="f1e399b4551771a0">
+    <text font-size="11" transform="translate(0 13.8135)" class="s280911_role-lettering" fill="#1f2933">srgb</text>
     <rect x="0" y="0" width="20" height="20" fill="#ff0000" transform="translate(53.9653)"/>
     <rect x="0" y="0" width="20" height="20" fill="#e6001a" transform="translate(75.9653)"/>
     <rect x="0" y="0" width="20" height="20" fill="#cc0033" transform="translate(97.9653)"/>
@@ -13,7 +13,7 @@
     <rect x="0" y="0" width="20" height="20" fill="#3300cc" transform="translate(229.9653)"/>
     <rect x="0" y="0" width="20" height="20" fill="#1900e6" transform="translate(251.9653)"/>
     <rect x="0" y="0" width="20" height="20" fill="#0000ff" transform="translate(273.9653)"/>
-    <text font-size="11" transform="translate(0 35.8135)" class="s5b95eb_role-lettering" fill="#1f2933">srgb-linear</text>
+    <text font-size="11" transform="translate(0 35.8135)" class="s280911_role-lettering" fill="#1f2933">srgb-linear</text>
     <rect x="0" y="0" width="20" height="20" fill="#ff0000" transform="translate(53.9653 22)"/>
     <rect x="0" y="0" width="20" height="20" fill="#f30059" transform="translate(75.9653 22)"/>
     <rect x="0" y="0" width="20" height="20" fill="#e7007c" transform="translate(97.9653 22)"/>
@@ -25,7 +25,7 @@
     <rect x="0" y="0" width="20" height="20" fill="#7c00e7" transform="translate(229.9653 22)"/>
     <rect x="0" y="0" width="20" height="20" fill="#5900f3" transform="translate(251.9653 22)"/>
     <rect x="0" y="0" width="20" height="20" fill="#0000ff" transform="translate(273.9653 22)"/>
-    <text font-size="11" transform="translate(0 57.8135)" class="s5b95eb_role-lettering" fill="#1f2933">oklab</text>
+    <text font-size="11" transform="translate(0 57.8135)" class="s280911_role-lettering" fill="#1f2933">oklab</text>
     <rect x="0" y="0" width="20" height="20" fill="#ff0000" transform="translate(53.9653 44)"/>
     <rect x="0" y="0" width="20" height="20" fill="#e83342" transform="translate(75.9653 44)"/>
     <rect x="0" y="0" width="20" height="20" fill="#d14460" transform="translate(97.9653 44)"/>
@@ -37,7 +37,7 @@
     <rect x="0" y="0" width="20" height="20" fill="#4441db" transform="translate(229.9653 44)"/>
     <rect x="0" y="0" width="20" height="20" fill="#2930ed" transform="translate(251.9653 44)"/>
     <rect x="0" y="0" width="20" height="20" fill="#0000ff" transform="translate(273.9653 44)"/>
-    <text font-size="11" transform="translate(0 79.8135)" class="s5b95eb_role-lettering" fill="#1f2933">lab</text>
+    <text font-size="11" transform="translate(0 79.8135)" class="s280911_role-lettering" fill="#1f2933">lab</text>
     <rect x="0" y="0" width="20" height="20" fill="#ff0000" transform="translate(53.9653 66)"/>
     <rect x="0" y="0" width="20" height="20" fill="#f4002a" transform="translate(75.9653 66)"/>
     <rect x="0" y="0" width="20" height="20" fill="#e90043" transform="translate(97.9653 66)"/>
@@ -49,7 +49,7 @@
     <rect x="0" y="0" width="20" height="20" fill="#8400ce" transform="translate(229.9653 66)"/>
     <rect x="0" y="0" width="20" height="20" fill="#6000e6" transform="translate(251.9653 66)"/>
     <rect x="0" y="0" width="20" height="20" fill="#0000ff" transform="translate(273.9653 66)"/>
-    <text font-size="11" transform="translate(0 101.8135)" class="s5b95eb_role-lettering" fill="#1f2933">oklch</text>
+    <text font-size="11" transform="translate(0 101.8135)" class="s280911_role-lettering" fill="#1f2933">oklch</text>
     <rect x="0" y="0" width="20" height="20" fill="#ff0000" transform="translate(53.9653 88)"/>
     <rect x="0" y="0" width="20" height="20" fill="#f90047" transform="translate(75.9653 88)"/>
     <rect x="0" y="0" width="20" height="20" fill="#ef006b" transform="translate(97.9653 88)"/>
@@ -61,7 +61,7 @@
     <rect x="0" y="0" width="20" height="20" fill="#6b00fa" transform="translate(229.9653 88)"/>
     <rect x="0" y="0" width="20" height="20" fill="#4900ff" transform="translate(251.9653 88)"/>
     <rect x="0" y="0" width="20" height="20" fill="#0000ff" transform="translate(273.9653 88)"/>
-    <text font-size="11" transform="translate(0 123.8135)" class="s5b95eb_role-lettering" fill="#1f2933">lch</text>
+    <text font-size="11" transform="translate(0 123.8135)" class="s280911_role-lettering" fill="#1f2933">lch</text>
     <rect x="0" y="0" width="20" height="20" fill="#ff0000" transform="translate(53.9653 110)"/>
     <rect x="0" y="0" width="20" height="20" fill="#ff0025" transform="translate(75.9653 110)"/>
     <rect x="0" y="0" width="20" height="20" fill="#ff003d" transform="translate(97.9653 110)"/>
@@ -73,7 +73,7 @@
     <rect x="0" y="0" width="20" height="20" fill="#a900d5" transform="translate(229.9653 110)"/>
     <rect x="0" y="0" width="20" height="20" fill="#7a00ec" transform="translate(251.9653 110)"/>
     <rect x="0" y="0" width="20" height="20" fill="#0000ff" transform="translate(273.9653 110)"/>
-    <text font-size="11" transform="translate(0 145.8135)" class="s5b95eb_role-lettering" fill="#1f2933">hsl</text>
+    <text font-size="11" transform="translate(0 145.8135)" class="s280911_role-lettering" fill="#1f2933">hsl</text>
     <rect x="0" y="0" width="20" height="20" fill="#ff0000" transform="translate(53.9653 132)"/>
     <rect x="0" y="0" width="20" height="20" fill="#ff0033" transform="translate(75.9653 132)"/>
     <rect x="0" y="0" width="20" height="20" fill="#ff0066" transform="translate(97.9653 132)"/>

@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="141.6058" viewBox="-8.5 -8.5 137 97" version="1.1">
-  <style id="scb7fbe_svgwriter-theme" type="text/css">.scb7fbe_role-pattern { fill:#0f766e;stroke:none }</style>
+  <style id="s10050e_vecscript-theme" type="text/css">.s10050e_role-pattern { fill:#0f766e;stroke:none }</style>
   <g>
-    <pattern id="scb7fbe_pattern1" x="0" y="0" width="4" height="4" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
-      <rect x="0" y="0" width="1" height="4" fill="#0f766e" class="scb7fbe_role-pattern" stroke="none"/>
+    <pattern id="s10050e_pattern1" x="0" y="0" width="4" height="4" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="4" fill="#0f766e" class="s10050e_role-pattern" stroke="none"/>
     </pattern>
-    <rect x="0" y="0" width="120" height="80" fill="url(#scb7fbe_pattern1) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+    <rect x="0" y="0" width="120" height="80" fill="url(#s10050e_pattern1) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
   </g>
 </svg>

@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>5.4 Making fonts - svgwriter</title>
+        <title>5.4 Making fonts - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
 
 <div class="announcement">
   <aside class="announcement-content">
-     Development docs for the next release. <a href="https://wzjoriv.github.io/svgwriter/stable/">Stable docs</a>. 
+     Development docs for the next release. <a href="https://wzjoriv.github.io/vecscript/stable/">Stable docs</a>. 
   </aside>
 </div>
 
@@ -175,7 +175,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../../../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -199,12 +199,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="current">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="current">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -441,7 +441,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -471,12 +471,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/05_text/04_making_fonts/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/05_text/04_making_fonts/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/05_text/04_making_fonts/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/05_text/04_making_fonts/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -495,12 +495,12 @@
         <article role="main" id="furo-main-content">
           <section id="making-fonts">
 <span id="54-making-fonts"></span><h1>5.4 Making fonts<a class="headerlink" href="#making-fonts" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/05_text/04_making_fonts/fonts.ipynb"><code class="docutils literal notranslate"><span class="pre">fonts.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/05_text/04_making_fonts/fonts.py"><code class="docutils literal notranslate"><span class="pre">fonts.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/05_text/04_making_fonts">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/05_text/04_making_fonts/fonts.ipynb"><code class="docutils literal notranslate"><span class="pre">fonts.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/05_text/04_making_fonts/fonts.py"><code class="docutils literal notranslate"><span class="pre">fonts.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/05_text/04_making_fonts">the lesson folder</a></p>
 <p>You will build: a handwritten font you draw with a pen and type with at once, and an icon font with its
 stylesheet and cheatsheet.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">fonts.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">fonts.ipynb</span></code>. Saving fonts needs the fonts
-extra: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[fonts]&quot;</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+extra: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;vecscript[fonts]&quot;</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 </pre></div>
 </div>
 <p>Each letter is a pen stroke sitting on the line <code class="docutils literal notranslate"><span class="pre">y=0</span></code>: small letters reach up to <code class="docutils literal notranslate"><span class="pre">y=-40</span></code>, tall ones to
@@ -517,9 +517,9 @@ extra: <code class="docutils literal notranslate"><span class="pre">pip</span> <
     <span class="s2">"d"</span><span class="p">:</span> <span class="sa">f</span><span class="s2">"M34 -70 V0 M34 -20 </span><span class="si">{</span><span class="n">BOWL</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
 <span class="p">}</span>
 
-<span class="n">hand</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">FontBuilder</span><span class="p">(</span><span class="n">family</span><span class="o">=</span><span class="s2">"Example Hand"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">cap_height</span><span class="o">=</span><span class="mi">700</span><span class="p">,</span> <span class="n">x_height</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
+<span class="n">hand</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">FontBuilder</span><span class="p">(</span><span class="n">family</span><span class="o">=</span><span class="s2">"Example Hand"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">cap_height</span><span class="o">=</span><span class="mi">700</span><span class="p">,</span> <span class="n">x_height</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">char</span><span class="p">,</span> <span class="n">d</span> <span class="ow">in</span> <span class="n">LETTERS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-    <span class="n">hand</span><span class="o">.</span><span class="n">glyph</span><span class="p">(</span><span class="n">char</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="o">**</span><span class="n">PEN</span><span class="p">),</span> <span class="n">left</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+    <span class="n">hand</span><span class="o">.</span><span class="n">glyph</span><span class="p">(</span><span class="n">char</span><span class="p">,</span> <span class="n">vs</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="o">**</span><span class="n">PEN</span><span class="p">),</span> <span class="n">left</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">right</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
 <span class="n">hand</span><span class="o">.</span><span class="n">glyph</span><span class="p">(</span><span class="s2">" "</span><span class="p">,</span> <span class="n">advance</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>
 <span class="n">hand</span><span class="o">.</span><span class="n">kern</span><span class="p">(</span><span class="s2">"w"</span><span class="p">,</span> <span class="s2">"o"</span><span class="p">,</span> <span class="o">-</span><span class="mi">60</span><span class="p">)</span>
 <span class="n">hand</span><span class="o">.</span><span class="n">kern</span><span class="p">(</span><span class="s2">"r"</span><span class="p">,</span> <span class="s2">"l"</span><span class="p">,</span> <span class="o">-</span><span class="mi">40</span><span class="p">)</span>
@@ -528,7 +528,7 @@ extra: <code class="docutils literal notranslate"><span class="pre">pip</span> <
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">typeface()</span></code> lets text use the new font right away, no install needed; <code class="docutils literal notranslate"><span class="pre">embed_fonts()</span></code> packs it into the SVG.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">written</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">520</span><span class="p">,</span> <span class="mi">110</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">written</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">520</span><span class="p">,</span> <span class="mi">110</span><span class="p">)</span>
 <span class="n">written</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">520</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f8fafc"</span><span class="p">)</span>
 <span class="n">written</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"hello world"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">78</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">hand</span><span class="o">.</span><span class="n">typeface</span><span class="p">(),</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">72</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#1e3a8a"</span><span class="p">)</span>
 <span class="n">written</span><span class="o">.</span><span class="n">embed_fonts</span><span class="p">()</span>
@@ -541,19 +541,19 @@ extra: <code class="docutils literal notranslate"><span class="pre">pip</span> <
 <p>An icon font holds small drawings instead of letters. The rocket’s fins start inside the body’s
 bottom corners and <code class="docutils literal notranslate"><span class="pre">|</span></code> joins them into one outline, so they stay attached at any size.
 <code class="docutils literal notranslate"><span class="pre">save_css</span></code> writes a stylesheet so a web page can show each icon by name.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">body</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M12 2 C16 5 17 10 16 16 H8 C7 10 8 5 12 2 Z"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">body</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M12 2 C16 5 17 10 16 16 H8 C7 10 8 5 12 2 Z"</span><span class="p">)</span>
 <span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">=</span> <span class="n">body</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">body</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">body</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">bottom</span>
-<span class="n">fins</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="n">left</span> <span class="o">+</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">-</span> <span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="n">left</span> <span class="o">-</span> <span class="mf">3.5</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">left</span> <span class="o">+</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">bottom</span><span class="p">)])</span>
-<span class="n">fins</span> <span class="o">|=</span> <span class="n">svg</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="n">right</span> <span class="o">-</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">-</span> <span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="n">right</span> <span class="o">+</span> <span class="mf">3.5</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">right</span> <span class="o">-</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">bottom</span><span class="p">)])</span>
-<span class="n">flame</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="mi">10</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">+</span> <span class="mi">6</span><span class="p">)])</span>
-<span class="n">window</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">)</span>
-<span class="n">icons</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">FontBuilder</span><span class="p">(</span><span class="n">family</span><span class="o">=</span><span class="s2">"Example Icons"</span><span class="p">)</span>
+<span class="n">fins</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="n">left</span> <span class="o">+</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">-</span> <span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="n">left</span> <span class="o">-</span> <span class="mf">3.5</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">left</span> <span class="o">+</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">bottom</span><span class="p">)])</span>
+<span class="n">fins</span> <span class="o">|=</span> <span class="n">vs</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="n">right</span> <span class="o">-</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">-</span> <span class="mi">6</span><span class="p">),</span> <span class="p">(</span><span class="n">right</span> <span class="o">+</span> <span class="mf">3.5</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">+</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">right</span> <span class="o">-</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">bottom</span><span class="p">)])</span>
+<span class="n">flame</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="mi">10</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="n">bottom</span> <span class="o">+</span> <span class="mi">6</span><span class="p">)])</span>
+<span class="n">window</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">)</span>
+<span class="n">icons</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">FontBuilder</span><span class="p">(</span><span class="n">family</span><span class="o">=</span><span class="s2">"Example Icons"</span><span class="p">)</span>
 <span class="n">icons</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"rocket"</span><span class="p">,</span> <span class="p">(</span><span class="n">body</span> <span class="o">|</span> <span class="n">fins</span> <span class="o">|</span> <span class="n">flame</span><span class="p">)</span> <span class="o">-</span> <span class="n">window</span><span class="p">)</span>
-<span class="n">icons</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"star"</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
-<span class="n">icons</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"home"</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M2 11 L12 2 L22 11 V22 H15 V15 H9 V22 H2 Z"</span><span class="p">))</span>
-<span class="n">icons</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"bell"</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span>
-    <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M6 17 V11 C6 7 8.5 4.5 12 4.5 C15.5 4.5 18 7 18 11 V17 L20 19 H4 Z"</span><span class="p">),</span>
-    <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+<span class="n">icons</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"star"</span><span class="p">,</span> <span class="n">vs</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+<span class="n">icons</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"home"</span><span class="p">,</span> <span class="n">vs</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M2 11 L12 2 L22 11 V22 H15 V15 H9 V22 H2 Z"</span><span class="p">))</span>
+<span class="n">icons</span><span class="o">.</span><span class="n">icon</span><span class="p">(</span><span class="s2">"bell"</span><span class="p">,</span> <span class="n">vs</span><span class="o">.</span><span class="n">group</span><span class="p">(</span>
+    <span class="n">vs</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M6 17 V11 C6 7 8.5 4.5 12 4.5 C15.5 4.5 18 7 18 11 V17 L20 19 H4 Z"</span><span class="p">),</span>
+    <span class="n">vs</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">21</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
 <span class="p">))</span>
 <span class="n">icons</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"04_icons.woff"</span><span class="p">)</span>
 <span class="n">icons</span><span class="o">.</span><span class="n">save_css</span><span class="p">(</span><span class="s2">"04_icons.css"</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="s2">"04_icons.woff"</span><span class="p">)</span>
@@ -564,7 +564,7 @@ bottom corners and <code class="docutils literal notranslate"><span class="pre">
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">icon_face</span> <span class="o">=</span> <span class="n">icons</span><span class="o">.</span><span class="n">typeface</span><span class="p">()</span>
-<span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
+<span class="n">row</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">360</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
 <span class="n">row</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0f172a"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">index</span><span class="p">,</span> <span class="n">char</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">icons</span><span class="o">.</span><span class="n">icons</span><span class="o">.</span><span class="n">values</span><span class="p">()):</span>
     <span class="n">row</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">char</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">24</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="mi">84</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">66</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">icon_face</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">56</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#fbbf24"</span><span class="p">)</span>
@@ -584,8 +584,8 @@ both fonts. Next: <a class="reference internal" href="../05_math/index.html"><sp
 </div>
 <a class="reference internal image-reference" href="../../../_images/10-1.svg"><img alt="Figure 3 of Making fonts" class="align-center" src="../../../_images/10-1.svg" style="width: 480px;" />
 </a>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">both</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
-<span class="n">both</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">written</span><span class="p">,</span> <span class="n">sheet</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">both</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">both</span> <span class="o">+=</span> <span class="n">vs</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">written</span><span class="p">,</span> <span class="n">sheet</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
 <span class="n">both</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"04_fonts.svg"</span><span class="p">)</span>
 <span class="n">both</span>
 </pre></div>
@@ -643,15 +643,15 @@ both fonts. Next: <a class="reference internal" href="../05_math/index.html"><sp
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=416ed1e6"></script>
-    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../../../_static/navigation.js?v=6ccee884"></script>
+    <script src="../../../_static/replay.js?v=6d11a48d"></script>
+    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../../../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

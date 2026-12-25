@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Maps - svgwriter</title>
+        <title>Maps - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
 
 <div class="announcement">
   <aside class="announcement-content">
-     Development docs for the next release. <a href="https://wzjoriv.github.io/svgwriter/stable/">Stable docs</a>. 
+     Development docs for the next release. <a href="https://wzjoriv.github.io/vecscript/stable/">Stable docs</a>. 
   </aside>
 </div>
 
@@ -175,7 +175,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -199,12 +199,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="current">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="current">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -441,7 +441,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -471,12 +471,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/maps.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/guides/maps.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/maps.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/guides/maps.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -495,20 +495,20 @@
         <article role="main" id="furo-main-content">
           <section id="maps">
 <h1>Maps<a class="headerlink" href="#maps" title="Link to this heading">¶</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">svg.geo.Map</span></code> draws geographic data as a map: projected onto the page with north up and true to aspect, each
+<p><code class="docutils literal notranslate"><span class="pre">vs.geo.Map</span></code> draws geographic data as a map: projected onto the page with north up and true to aspect, each
 kind of feature in its own layer, colored by the theme. It takes what map tools hand you: GeoDataFrames
 (buildings, water, parks), street networks from <a class="reference external" href="https://osmnx.readthedocs.io/">osmnx</a>, shapely geometries
 and GeoJSON. Routes, markers, contour lines, hill shading, a scale bar, a north arrow, a legend and the data’s
 credits go on top. Everything stays editable SVG, and the layers open as layers in Inkscape and PDF readers.
-Maps need <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[geo]&quot;</span></code> for data from OpenStreetMap and for projections other than
-svgwriter’s own (<a class="reference internal" href="../start/extras.html"><span class="std std-doc">extras</span></a>).</p>
+Maps need <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;vecscript[geo]&quot;</span></code> for data from OpenStreetMap and for projections other than
+vecscript’s own (<a class="reference internal" href="../start/extras.html"><span class="std std-doc">extras</span></a>).</p>
 <section id="a-town-from-openstreetmap">
 <h2>A town from OpenStreetMap<a class="headerlink" href="#a-town-from-openstreetmap" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">svg.geo.place</span></code> looks a place up in OpenStreetMap and fetches its water, green areas, streets and buildings
+<p><code class="docutils literal notranslate"><span class="pre">vs.geo.place</span></code> looks a place up in OpenStreetMap and fetches its water, green areas, streets and buildings
 through osmnx, the square <code class="docutils literal notranslate"><span class="pre">dist</span></code> meters around it:</p>
-<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-py notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">town</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="s2">"Heidelberg, Germany"</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="mi">900</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">600</span><span class="p">)</span>
+<span class="n">town</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="s2">"Heidelberg, Germany"</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="mi">900</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">600</span><span class="p">)</span>
 <span class="n">town</span><span class="o">.</span><span class="n">scale_bar</span><span class="p">()</span>
 <span class="n">town</span><span class="o">.</span><span class="n">north_arrow</span><span class="p">()</span>
 <span class="n">town</span>
@@ -522,7 +522,7 @@ have <code class="docutils literal notranslate"><span class="pre">x</span></code
 <span class="kn">import</span><span class="w"> </span><span class="nn">networkx</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nx</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">LineString</span><span class="p">,</span> <span class="n">Polygon</span><span class="p">,</span> <span class="n">box</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
 <span class="n">LON</span><span class="p">,</span> <span class="n">LAT</span> <span class="o">=</span> <span class="mf">8.69</span><span class="p">,</span> <span class="mf">49.41</span>
 
@@ -563,7 +563,7 @@ have <code class="docutils literal notranslate"><span class="pre">x</span></code
 <p>Hand the map the data. Each kind of feature goes into its own layer, stacked the way maps are (land use,
 water, roads, buildings) whatever order the data comes in. Roads are drawn by class, as wide as they are on the
 ground (or the theme’s width, if that is wider), each on a darker edge:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">m</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">nature</span><span class="p">,</span> <span class="n">streets</span><span class="p">,</span> <span class="n">houses</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">560</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">m</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">nature</span><span class="p">,</span> <span class="n">streets</span><span class="p">,</span> <span class="n">houses</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">560</span><span class="p">)</span>
 <span class="n">m</span>
 </pre></div>
 </div>
@@ -584,7 +584,7 @@ properties kept as <code class="docutils literal notranslate"><span class="pre">
 you can place your own elements relative to the map:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">walk</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">route</span><span class="p">([</span><span class="n">spot</span><span class="p">(</span><span class="o">-</span><span class="mi">400</span><span class="p">,</span> <span class="o">-</span><span class="mi">400</span><span class="p">),</span> <span class="n">spot</span><span class="p">(</span><span class="o">-</span><span class="mi">450</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">spot</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">spot</span><span class="p">(</span><span class="mi">150</span><span class="p">,</span> <span class="mi">150</span><span class="p">)],</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Walk"</span><span class="p">)</span>
 <span class="n">station</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">marker</span><span class="p">(</span><span class="n">spot</span><span class="p">(</span><span class="o">-</span><span class="mi">400</span><span class="p">,</span> <span class="o">-</span><span class="mi">400</span><span class="p">),</span> <span class="s2">"Station"</span><span class="p">)</span>
-<span class="n">note</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"fish here"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">font_style</span><span class="o">=</span><span class="s2">"italic"</span><span class="p">))</span>
+<span class="n">note</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"fish here"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">font_style</span><span class="o">=</span><span class="s2">"italic"</span><span class="p">))</span>
 <span class="n">note</span><span class="o">.</span><span class="n">top_center</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">to_page</span><span class="p">(</span><span class="n">spot</span><span class="p">(</span><span class="mi">230</span><span class="p">,</span> <span class="mi">175</span><span class="p">))</span>
 <span class="n">m</span>
 </pre></div>
@@ -612,8 +612,8 @@ straight up in the map’s projection. The legend lists each kind of feature dra
 <code class="docutils literal notranslate"><span class="pre">names={&quot;map.building&quot;:</span> <span class="pre">&quot;Houses&quot;,</span> <span class="pre">&quot;map.road.minor&quot;:</span> <span class="pre">None}</span></code> renames or leaves out entries. Each one takes <code class="docutils literal notranslate"><span class="pre">at=</span></code>,
 the corner it sits in (<code class="docutils literal notranslate"><span class="pre">&quot;bottom_left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;top_right&quot;</span></code>, …); here the scale bar leaves its usual bottom left
 corner to the station. They are components too, to build and place
-yourself: <code class="docutils literal notranslate"><span class="pre">svg.geo.ScaleBar(500,</span> <span class="pre">&quot;m&quot;,</span> <span class="pre">size=120)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.geo.NorthArrow(angle=12)</span></code>,
-<code class="docutils literal notranslate"><span class="pre">svg.geo.Legend([(&quot;Water&quot;,</span> <span class="pre">&quot;map.water&quot;,</span> <span class="pre">&quot;area&quot;)])</span></code>.</p>
+yourself: <code class="docutils literal notranslate"><span class="pre">vs.geo.ScaleBar(500,</span> <span class="pre">&quot;m&quot;,</span> <span class="pre">size=120)</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.geo.NorthArrow(angle=12)</span></code>,
+<code class="docutils literal notranslate"><span class="pre">vs.geo.Legend([(&quot;Water&quot;,</span> <span class="pre">&quot;map.water&quot;,</span> <span class="pre">&quot;area&quot;)])</span></code>.</p>
 </section>
 <section id="terrain">
 <h2>Terrain<a class="headerlink" href="#terrain" title="Link to this heading">¶</a></h2>
@@ -624,7 +624,7 @@ shading and contour lines, reprojected so they line up with every other layer:</
 <span class="n">rows</span><span class="p">,</span> <span class="n">columns</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mgrid</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span><span class="mi">1</span><span class="p">:</span><span class="mi">80</span><span class="n">j</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">:</span><span class="mi">1</span><span class="p">:</span><span class="mi">80</span><span class="n">j</span><span class="p">]</span>
 <span class="n">heights</span> <span class="o">=</span> <span class="mi">180</span> <span class="o">+</span> <span class="mi">70</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="mi">4</span> <span class="o">*</span> <span class="p">((</span><span class="n">columns</span> <span class="o">+</span> <span class="mf">0.4</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">+</span> <span class="p">(</span><span class="n">rows</span> <span class="o">-</span> <span class="mf">0.3</span><span class="p">)</span> <span class="o">**</span> <span class="mi">2</span><span class="p">))</span> <span class="o">+</span> <span class="mi">20</span> <span class="o">*</span> <span class="n">columns</span>
 <span class="n">area</span> <span class="o">=</span> <span class="p">(</span><span class="o">*</span><span class="n">spot</span><span class="p">(</span><span class="o">-</span><span class="mi">600</span><span class="p">,</span> <span class="o">-</span><span class="mi">600</span><span class="p">),</span> <span class="o">*</span><span class="n">spot</span><span class="p">(</span><span class="mi">600</span><span class="p">,</span> <span class="mi">600</span><span class="p">))</span>
-<span class="n">hills</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">nature</span><span class="p">,</span> <span class="n">streets</span><span class="p">,</span> <span class="n">houses</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">560</span><span class="p">)</span>
+<span class="n">hills</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">nature</span><span class="p">,</span> <span class="n">streets</span><span class="p">,</span> <span class="n">houses</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">560</span><span class="p">)</span>
 <span class="n">hills</span><span class="o">.</span><span class="n">hillshade</span><span class="p">(</span><span class="n">heights</span><span class="p">,</span> <span class="n">area</span><span class="p">,</span> <span class="n">exaggeration</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">hills</span><span class="o">.</span><span class="n">contours</span><span class="p">(</span><span class="n">heights</span><span class="p">,</span> <span class="n">area</span><span class="p">,</span> <span class="n">levels</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
 <span class="n">hills</span>
@@ -640,7 +640,7 @@ interval (or the levels you list), every <code class="docutils literal notransla
 </section>
 <section id="projections">
 <h2>Projections<a class="headerlink" href="#projections" title="Link to this heading">¶</a></h2>
-<p>A map of longitude and latitude data uses svgwriter’s local projection, centered on the map: distances from
+<p>A map of longitude and latitude data uses vecscript’s local projection, centered on the map: distances from
 the middle are true and north is straight up, which suits towns and regions and needs no extra library. Give
 <code class="docutils literal notranslate"><span class="pre">crs=&quot;EPSG:32633&quot;</span></code> (any CRS pyproj knows) for another projection; a map whose data is already projected, such
 as an osmnx graph after <code class="docutils literal notranslate"><span class="pre">ox.project_graph</span></code>, keeps that projection. <code class="docutils literal notranslate"><span class="pre">m.crs</span></code> is the map’s CRS as text, so
@@ -662,8 +662,8 @@ geopandas reprojects into it:</p>
 map. Colors, fonts and the legend, scale bar and north arrow follow a theme set later; the sizes drawn into the
 features (the map’s width when it is given no size, road widths and casings, marker dots and the margins of its
 furniture) come from the nearest theme when the map is built:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">dark</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="n">m</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">dark</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
@@ -720,8 +720,8 @@ and <code class="docutils literal notranslate"><span class="pre">geo.point</span
 <section id="adding-data-to-a-document">
 <h2>Adding data to a document<a class="headerlink" href="#adding-data-to-a-document" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">doc.add(data)</span></code> draws data that knows where on Earth it is (an osmnx street graph, a GeoDataFrame with a
-<code class="docutils literal notranslate"><span class="pre">crs</span></code>) as a map, with the defaults: the same as <code class="docutils literal notranslate"><span class="pre">doc.add(svg.geo.Map(data))</span></code>. Geometries without a CRS keep
-their own coordinates, drawn by <code class="docutils literal notranslate"><span class="pre">svg.geo.draw</span></code> (<a class="reference internal" href="python-objects.html#maps-and-geometry"><span class="std std-ref">Python objects</span></a>). A map is
+<code class="docutils literal notranslate"><span class="pre">crs</span></code>) as a map, with the defaults: the same as <code class="docutils literal notranslate"><span class="pre">doc.add(vs.geo.Map(data))</span></code>. Geometries without a CRS keep
+their own coordinates, drawn by <code class="docutils literal notranslate"><span class="pre">vs.geo.draw</span></code> (<a class="reference internal" href="python-objects.html#maps-and-geometry"><span class="std std-ref">Python objects</span></a>). A map is
 a <a class="reference internal" href="documents.html#layers"><span class="std std-ref">layer</span></a> of its own holding the kinds of features as sublayers, so Inkscape lists them in
 its Layers panel, a PDF lists the map as one layer and DXF files keep the nesting in each layer’s name.</p>
 </section>
@@ -802,15 +802,15 @@ its Layers panel, a PDF lists the map as one layer and DXF files keep the nestin
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=416ed1e6"></script>
-    <script src="../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../_static/navigation.js?v=6ccee884"></script>
+    <script src="../_static/replay.js?v=6d11a48d"></script>
+    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

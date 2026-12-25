@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="170.5489" height="200" viewBox="-8 -8 38.1177 44.7" version="1.1">
-  <style id="s22db0f_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s22db0f_role-chart-legend { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
-.s22db0f_role-chart-series-1 { fill:#0f766e;stroke:none }
-.s22db0f_role-chart-series-2 { fill:#4f46e5;stroke:none }</style>
-  <g svgwriter:component="charts.legend" svgwriter:params="{&quot;names&quot;:[&quot;a&quot;,&quot;b&quot;],&quot;swatch&quot;:&quot;square&quot;,&quot;direction&quot;:&quot;vertical&quot;,&quot;highlight&quot;:null,&quot;series&quot;:null,&quot;highlight_among&quot;:null}" svgwriter:hash="364ac6bd0918946d">
-    <rect x="0" y="0" width="10" height="10" rx="2" fill="#0f766e" stroke="none" class="s22db0f_role-chart-series-1"/>
-    <text x="16" y="8.85" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s22db0f_role-chart-legend">a</text>
-    <rect x="0" y="18.7" width="10" height="10" rx="2" fill="#4f46e5" stroke="none" class="s22db0f_role-chart-series-2"/>
-    <text x="16" y="27.55" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s22db0f_role-chart-legend">b</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="170.5489" height="200" viewBox="-8 -8 38.1177 44.7" version="1.1">
+  <style id="s3e7fd7_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s3e7fd7_role-chart-legend { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
+.s3e7fd7_role-chart-series-1 { fill:#0f766e;stroke:none }
+.s3e7fd7_role-chart-series-2 { fill:#4f46e5;stroke:none }</style>
+  <g vecscript:component="charts.legend" vecscript:params="{&quot;names&quot;:[&quot;a&quot;,&quot;b&quot;],&quot;swatch&quot;:&quot;square&quot;,&quot;direction&quot;:&quot;vertical&quot;,&quot;highlight&quot;:null,&quot;series&quot;:null,&quot;highlight_among&quot;:null}" vecscript:hash="364ac6bd0918946d">
+    <rect x="0" y="0" width="10" height="10" rx="2" fill="#0f766e" stroke="none" class="s3e7fd7_role-chart-series-1"/>
+    <text x="16" y="8.85" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s3e7fd7_role-chart-legend">a</text>
+    <rect x="0" y="18.7" width="10" height="10" rx="2" fill="#4f46e5" stroke="none" class="s3e7fd7_role-chart-series-2"/>
+    <text x="16" y="27.55" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s3e7fd7_role-chart-legend">b</text>
   </g>
 </svg>

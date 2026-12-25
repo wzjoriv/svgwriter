@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>11.3 Maps - svgwriter</title>
+        <title>11.3 Maps - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
 
 <div class="announcement">
   <aside class="announcement-content">
-     Development docs for the next release. <a href="https://wzjoriv.github.io/svgwriter/stable/">Stable docs</a>. 
+     Development docs for the next release. <a href="https://wzjoriv.github.io/vecscript/stable/">Stable docs</a>. 
   </aside>
 </div>
 
@@ -175,7 +175,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../../../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -199,12 +199,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="current">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="current">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -441,7 +441,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -471,12 +471,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/11_data_graphics/03_maps/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/11_data_graphics/03_maps/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/11_data_graphics/03_maps/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/11_data_graphics/03_maps/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -495,12 +495,12 @@
         <article role="main" id="furo-main-content">
           <section id="maps">
 <span id="113-maps"></span><h1>11.3 Maps<a class="headerlink" href="#maps" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/11_data_graphics/03_maps/maps.ipynb"><code class="docutils literal notranslate"><span class="pre">maps.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/11_data_graphics/03_maps/maps.py"><code class="docutils literal notranslate"><span class="pre">maps.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/11_data_graphics/03_maps">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/11_data_graphics/03_maps/maps.ipynb"><code class="docutils literal notranslate"><span class="pre">maps.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/11_data_graphics/03_maps/maps.py"><code class="docutils literal notranslate"><span class="pre">maps.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/11_data_graphics/03_maps">the lesson folder</a></p>
 <p>You will build: a map of a small made-up island, drawn from GeoJSON map data, with a lake, a river and
 three towns, then saved as GeoJSON and read back.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">maps.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">maps.ipynb</span></code>. Nothing extra to install: GeoJSON
 is plain data. Shapely and geopandas shapes work the same way when you have them.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 </pre></div>
 </div>
 <p>GeoJSON describes places with coordinates: a <code class="docutils literal notranslate"><span class="pre">Polygon</span></code> is an area (its second ring is a hole), a
@@ -510,9 +510,9 @@ Coordinates are longitude and latitude, in degrees.</p>
 <span class="n">LAKE</span> <span class="o">=</span> <span class="p">[[</span><span class="mf">2.2</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.2</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">],</span> <span class="p">[</span><span class="mf">3.5</span><span class="p">,</span> <span class="mf">2.2</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.6</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.2</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">]]</span>
 <span class="n">island</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Feature"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">:</span> <span class="s2">"island"</span><span class="p">,</span> <span class="s2">"properties"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Pebble Island"</span><span class="p">},</span>
           <span class="s2">"geometry"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Polygon"</span><span class="p">,</span> <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">[</span><span class="n">ISLAND</span><span class="p">,</span> <span class="n">LAKE</span><span class="p">]}}</span>
-<span class="n">shape</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">island</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="n">shape</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">island</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
 <span class="n">shape</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"#bbf7d0"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#15803d"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/03-132.svg"><img alt="Figure 1 of Maps" class="align-center" src="../../../_images/03-132.svg" style="width: 380px;" />
@@ -534,11 +534,11 @@ Coordinates are longitude and latitude, in degrees.</p>
 you can read back with <code class="docutils literal notranslate"><span class="pre">element.label</span></code>. <code class="docutils literal notranslate"><span class="pre">fit</span></code> sizes the page to the map, and the sea, a rect as big as
 the page, goes behind everything with <code class="docutils literal notranslate"><span class="pre">to_back</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">FONT</span> <span class="o">=</span> <span class="s2">"Arial, Helvetica, sans-serif"</span>
-<span class="n">world</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">world</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="n">world</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
-<span class="n">world</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">river</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">60</span><span class="p">))</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#0284c7"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<span class="n">world</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">river</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">60</span><span class="p">))</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#0284c7"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
                                                  <span class="n">stroke_linecap</span><span class="o">=</span><span class="s2">"round"</span><span class="p">)</span>
-<span class="n">places</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">towns</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
+<span class="n">places</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">towns</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">5</span><span class="p">))</span>
 <span class="k">for</span> <span class="n">town</span> <span class="ow">in</span> <span class="n">places</span><span class="p">:</span>
     <span class="n">town</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"#b91c1c"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">1.5</span><span class="p">)</span>
     <span class="n">name</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">town</span><span class="o">.</span><span class="n">label</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#1f2937"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">)</span>
@@ -555,25 +555,25 @@ the page, goes behind everything with <code class="docutils literal notranslate"
 one feature, named by its label, and <code class="docutils literal notranslate"><span class="pre">scale=60</span></code> turns units back into degrees. Reading the file draws
 the towns again.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">world</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"03_map.svg"</span><span class="p">)</span>
-<span class="n">town_map</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">town_map</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">feature</span> <span class="ow">in</span> <span class="n">towns</span><span class="p">[</span><span class="s2">"features"</span><span class="p">]:</span>
-    <span class="n">town_map</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">feature</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">60</span><span class="p">))</span>
+    <span class="n">town_map</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">feature</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">60</span><span class="p">))</span>
 <span class="n">town_map</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"03_towns.geojson"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
-<span class="n">back</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"03_towns.geojson"</span><span class="p">)</span>
+<span class="n">back</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"03_towns.geojson"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">([</span><span class="n">town</span><span class="o">.</span><span class="n">label</span> <span class="k">for</span> <span class="n">town</span> <span class="ow">in</span> <span class="n">back</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">features</span><span class="p">(</span><span class="n">town_map</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">60</span><span class="p">)[</span><span class="s2">"features"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"geometry"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">features</span><span class="p">(</span><span class="n">town_map</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">60</span><span class="p">)[</span><span class="s2">"features"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"geometry"</span><span class="p">])</span>
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>['Northport', 'Mill End', 'Saltby']
 {'type': 'Point', 'coordinates': [2.0, 3.5]}
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">draw</span></code> keeps the coordinates as they are. <code class="docutils literal notranslate"><span class="pre">svg.geo.Map</span></code> projects longitude and latitude onto the page
+<p><code class="docutils literal notranslate"><span class="pre">draw</span></code> keeps the coordinates as they are. <code class="docutils literal notranslate"><span class="pre">vs.geo.Map</span></code> projects longitude and latitude onto the page
 instead, so distances come out true, and stacks land, water and places in layers styled by the theme.
 <code class="docutils literal notranslate"><span class="pre">add_layer(...,</span> <span class="pre">role=)</span></code> picks the look of data that has no map tags (the first layer also sets the region
 shown), <code class="docutils literal notranslate"><span class="pre">marker</span></code> puts a named dot on a place, and the scale bar measures the real distance. The Maps guide
 draws real towns from OpenStreetMap the same way.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">atlas</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">420</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">atlas</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">420</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span>
 <span class="n">atlas</span><span class="o">.</span><span class="n">add_layer</span><span class="p">(</span><span class="n">island</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">"map.park"</span><span class="p">)</span>
 <span class="n">atlas</span><span class="o">.</span><span class="n">add_layer</span><span class="p">(</span><span class="n">river</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="s2">"map.waterway"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">town</span> <span class="ow">in</span> <span class="n">towns</span><span class="p">[</span><span class="s2">"features"</span><span class="p">]:</span>
@@ -638,15 +638,15 @@ from the command line.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=416ed1e6"></script>
-    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../../../_static/navigation.js?v=6ccee884"></script>
+    <script src="../../../_static/replay.js?v=6d11a48d"></script>
+    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../../../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

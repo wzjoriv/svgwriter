@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-8 -8 56 56" version="1.1">
-  <style id="s9f655b_svgwriter-theme" type="text/css">.s9f655b_role-mockup-screen { fill:#ffffff;stroke:none }</style>
+  <style id="s7eca6a_vecscript-theme" type="text/css">.s7eca6a_role-mockup-screen { fill:#ffffff;stroke:none }</style>
   <defs>
-    <clipPath id="s9f655b_clipPath1">
+    <clipPath id="s7eca6a_clipPath1">
       <rect x="0" y="0" width="40" height="40"/>
     </clipPath>
   </defs>
   <g>
-    <g clip-path="url(#s9f655b_clipPath1)">
-      <rect x="0" y="0" width="40" height="40" class="s9f655b_role-mockup-screen" fill="#ffffff" stroke="none"/>
+    <g clip-path="url(#s7eca6a_clipPath1)">
+      <rect x="0" y="0" width="40" height="40" class="s7eca6a_role-mockup-screen" fill="#ffffff" stroke="none"/>
       <g transform="scale(4)">
         <rect x="0" y="0" width="10" height="10"/>
       </g>

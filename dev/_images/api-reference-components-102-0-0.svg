@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="200" viewBox="-8 -8 32.1 32.1" version="1.1">
-  <style id="sd2f262_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sd2f262_role-ui-field { fill:#ffffff;stroke:#bcbfc2;stroke-width:1px }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="200" viewBox="-8 -8 32.1 32.1" version="1.1">
+  <style id="se2f274_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.se2f274_role-ui-field { fill:#ffffff;stroke:#bcbfc2;stroke-width:1px }</style>
   <g>
-    <circle cx="8.05" cy="8.05" r="7.55" class="sd2f262_role-ui-field" fill="#ffffff" stroke="#bcbfc2" stroke-width="1px"/>
+    <circle cx="8.05" cy="8.05" r="7.55" class="se2f274_role-ui-field" fill="#ffffff" stroke="#bcbfc2" stroke-width="1px"/>
   </g>
 </svg>

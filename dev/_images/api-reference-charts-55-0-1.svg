@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="414.3706" height="275.062" viewBox="-28.5773 -28.5773 414.3706 275.062" version="1.1">
-  <style id="sad2cb0_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sad2cb0_role-chart-legend { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
-.sad2cb0_role-chart-series-1 { fill:#0f766e;stroke:none }
-.sad2cb0_role-chart-line-2 { fill:none;stroke:#4f46e5;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }</style>
-  <g svgwriter:component="charts.legend" svgwriter:params="{&quot;names&quot;:[&quot;trials&quot;,&quot;fit&quot;],&quot;swatch&quot;:[&quot;dot&quot;,&quot;line&quot;],&quot;direction&quot;:&quot;vertical&quot;,&quot;highlight&quot;:null,&quot;series&quot;:[0,1],&quot;highlight_among&quot;:null}" svgwriter:hash="997bcd1d4b7ecda3">
-    <circle cx="5" cy="5" r="5" fill="#0f766e" stroke="none" class="sad2cb0_role-chart-series-1"/>
-    <text x="16" y="8.85" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sad2cb0_role-chart-legend">trials</text>
-    <line x1="0" y1="23.7" x2="14" y2="23.7" fill="none" stroke="#4f46e5" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="sad2cb0_role-chart-line-2"/>
-    <text x="20" y="27.55" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sad2cb0_role-chart-legend">fit</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="414.3706" height="275.062" viewBox="-28.5773 -28.5773 414.3706 275.062" version="1.1">
+  <style id="sc2ab45_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.sc2ab45_role-chart-legend { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
+.sc2ab45_role-chart-series-1 { fill:#0f766e;stroke:none }
+.sc2ab45_role-chart-line-2 { fill:none;stroke:#4f46e5;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }</style>
+  <g vecscript:component="charts.legend" vecscript:params="{&quot;names&quot;:[&quot;trials&quot;,&quot;fit&quot;],&quot;swatch&quot;:[&quot;dot&quot;,&quot;line&quot;],&quot;direction&quot;:&quot;vertical&quot;,&quot;highlight&quot;:null,&quot;series&quot;:[0,1],&quot;highlight_among&quot;:null}" vecscript:hash="997bcd1d4b7ecda3">
+    <circle cx="5" cy="5" r="5" fill="#0f766e" stroke="none" class="sc2ab45_role-chart-series-1"/>
+    <text x="16" y="8.85" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sc2ab45_role-chart-legend">trials</text>
+    <line x1="0" y1="23.7" x2="14" y2="23.7" fill="none" stroke="#4f46e5" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="sc2ab45_role-chart-line-2"/>
+    <text x="20" y="27.55" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sc2ab45_role-chart-legend">fit</text>
   </g>
 </svg>

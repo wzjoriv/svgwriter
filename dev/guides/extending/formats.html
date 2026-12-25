@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Formats, converters and renderers - svgwriter</title>
+        <title>Formats, converters and renderers - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
 
 <div class="announcement">
   <aside class="announcement-content">
-     Development docs for the next release. <a href="https://wzjoriv.github.io/svgwriter/stable/">Stable docs</a>. 
+     Development docs for the next release. <a href="https://wzjoriv.github.io/vecscript/stable/">Stable docs</a>. 
   </aside>
 </div>
 
@@ -175,7 +175,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -199,12 +199,12 @@
     <img class="sidebar-logo" src="../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="current">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="current">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -441,7 +441,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -471,12 +471,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/extending/formats.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/guides/extending/formats.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/extending/formats.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/guides/extending/formats.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -495,8 +495,8 @@
         <article role="main" id="furo-main-content">
           <section id="formats-converters-and-renderers">
 <h1>Formats, converters and renderers<a class="headerlink" href="#formats-converters-and-renderers" title="Link to this heading">¶</a></h1>
-<p>A format of your own works everywhere svgwriter reads and writes: <code class="docutils literal notranslate"><span class="pre">doc.save</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Document.open</span></code>,
-<code class="docutils literal notranslate"><span class="pre">svg.Document.from_string</span></code>, detection, the clipboard. This page builds one small format, a JSON file of circles
+<p>A format of your own works everywhere vecscript reads and writes: <code class="docutils literal notranslate"><span class="pre">doc.save</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.Document.open</span></code>,
+<code class="docutils literal notranslate"><span class="pre">vs.Document.from_string</span></code>, detection, the clipboard. This page builds one small format, a JSON file of circles
 and rectangles, and takes it through each of those; <a class="reference internal" href="../../development/formats-and-clipboard.html"><span class="doc">Formats, detection and the clipboard</span></a> explains how
 the pieces fit.</p>
 <section id="formats">
@@ -505,13 +505,13 @@ the pieces fit.</p>
 the file and <code class="docutils literal notranslate"><span class="pre">read</span></code> turns the file back into a document; creating the class registers it:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
 <span class="n">KEYS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"circle"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"cx"</span><span class="p">,</span> <span class="s2">"cy"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">),</span> <span class="s2">"rect"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">)}</span>
 <span class="sd">"""The numbers each kind of shape keeps."""</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">Shapes</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">Format</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"shapes"</span><span class="p">,</span> <span class="n">extensions</span><span class="o">=</span><span class="p">(</span><span class="s2">".shapes.json"</span><span class="p">,),</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Shapes</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">Format</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"shapes"</span><span class="p">,</span> <span class="n">extensions</span><span class="o">=</span><span class="p">(</span><span class="s2">".shapes.json"</span><span class="p">,),</span>
              <span class="n">mime</span><span class="o">=</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">,</span> <span class="n">binary</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">limits</span><span class="o">=</span><span class="p">{</span><span class="s2">"indent"</span><span class="p">:</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">8</span><span class="p">)}):</span>
 <span class="w">    </span><span class="sd">"""Circles and rectangles as JSON."""</span>
 
@@ -519,7 +519,7 @@ the file and <code class="docutils literal notranslate"><span class="pre">read</
         <span class="n">shapes</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">document</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">element</span><span class="o">.</span><span class="n">tag</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">KEYS</span><span class="p">:</span>
-                <span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">report_loss</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt; dropped"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt; elements dropped"</span><span class="p">)</span>
+                <span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">report_loss</span><span class="p">(</span><span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt; dropped"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"&lt;</span><span class="si">{</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span><span class="si">}</span><span class="s2">&gt; elements dropped"</span><span class="p">)</span>
                 <span class="k">continue</span>
             <span class="n">shape</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"kind"</span><span class="p">:</span> <span class="n">element</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="o">**</span><span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">KEYS</span><span class="p">[</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span><span class="p">]}}</span>
             <span class="n">shapes</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="o">**</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"fill"</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">,</span> <span class="s2">"black"</span><span class="p">))})</span>
@@ -528,9 +528,9 @@ the file and <code class="docutils literal notranslate"><span class="pre">read</
 
     <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
         <span class="n">scene</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
-        <span class="n">out</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">scene</span><span class="p">[</span><span class="s2">"width"</span><span class="p">],</span> <span class="n">scene</span><span class="p">[</span><span class="s2">"height"</span><span class="p">])</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">scene</span><span class="p">[</span><span class="s2">"width"</span><span class="p">],</span> <span class="n">scene</span><span class="p">[</span><span class="s2">"height"</span><span class="p">])</span>
         <span class="k">for</span> <span class="n">shape</span> <span class="ow">in</span> <span class="n">scene</span><span class="p">[</span><span class="s2">"shapes"</span><span class="p">]:</span>
-            <span class="n">make</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span> <span class="k">if</span> <span class="n">shape</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"circle"</span> <span class="k">else</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span>
+            <span class="n">make</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">circle</span> <span class="k">if</span> <span class="n">shape</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]</span> <span class="o">==</span> <span class="s2">"circle"</span> <span class="k">else</span> <span class="n">vs</span><span class="o">.</span><span class="n">rect</span>
             <span class="n">out</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">make</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">shape</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="n">KEYS</span><span class="p">[</span><span class="n">shape</span><span class="p">[</span><span class="s2">"kind"</span><span class="p">]]),</span> <span class="n">fill</span><span class="o">=</span><span class="n">shape</span><span class="p">[</span><span class="s2">"fill"</span><span class="p">]))</span>
         <span class="k">return</span> <span class="n">out</span>
 
@@ -539,11 +539,11 @@ the file and <code class="docutils literal notranslate"><span class="pre">read</
         <span class="k">return</span> <span class="n">head</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="sa">b</span><span class="s2">"{"</span><span class="p">)</span> <span class="ow">and</span> <span class="sa">b</span><span class="s1">'"type":"shapes"'</span> <span class="ow">in</span> <span class="n">head</span>
 
 
-<span class="n">badge</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">badge</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
 <span class="n">badge</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
 <span class="n">badge</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">35</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
 <span class="n">badge</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badge.shapes.json"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"badge.shapes.json"</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"badge.shapes.json"</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -553,8 +553,8 @@ the file and <code class="docutils literal notranslate"><span class="pre">read</
 <p><code class="docutils literal notranslate"><span class="pre">binary=False</span></code> says <code class="docutils literal notranslate"><span class="pre">write</span></code> returns a <code class="docutils literal notranslate"><span class="pre">str</span></code>; a format whose files are bytes (a picture, a ZIP) leaves the
 default <code class="docutils literal notranslate"><span class="pre">binary=True</span></code> and returns <code class="docutils literal notranslate"><span class="pre">bytes</span></code>. <code class="docutils literal notranslate"><span class="pre">read</span></code> always receives bytes. A format may define only <code class="docutils literal notranslate"><span class="pre">write</span></code>
 (like EMF) or only <code class="docutils literal notranslate"><span class="pre">read</span></code> (like Markdown); using the missing half raises an error that says so by name.</p>
-<p>The writer keeps circles and rectangles and reports anything else with <code class="docutils literal notranslate"><span class="pre">svg.formats.report_loss</span></code>; the notes of
-one export join its single <code class="docutils literal notranslate"><span class="pre">svg.errors.ExportLossWarning</span></code>, as the built-in formats report theirs:</p>
+<p>The writer keeps circles and rectangles and reports anything else with <code class="docutils literal notranslate"><span class="pre">vs.formats.report_loss</span></code>; the notes of
+one export join its single <code class="docutils literal notranslate"><span class="pre">vs.errors.ExportLossWarning</span></code>, as the built-in formats report theirs:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
 <span class="n">badge</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Gold"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">56</span><span class="p">)</span>
@@ -578,7 +578,7 @@ one export join its single <code class="docutils literal notranslate"><span clas
 checks them before anything runs: a misspelled name raises <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> with the closest match, and
 <code class="docutils literal notranslate"><span class="pre">limits=</span></code> in the class line bounds a value with a closed range <code class="docutils literal notranslate"><span class="pre">(low,</span> <span class="pre">high)</span></code> (<code class="docutils literal notranslate"><span class="pre">None</span></code> for no bound) or a tuple
 of allowed strings:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"shapes"</span><span class="p">)</span><span class="o">.</span><span class="n">option_names</span><span class="p">())</span>      <span class="c1"># ('indent',)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"shapes"</span><span class="p">)</span><span class="o">.</span><span class="n">option_names</span><span class="p">())</span>      <span class="c1"># ('indent',)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">badge</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"shapes"</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)[:</span><span class="mi">40</span><span class="p">])</span>
 <span class="k">for</span> <span class="n">wrong</span> <span class="ow">in</span> <span class="p">({</span><span class="s2">"indnet"</span><span class="p">:</span> <span class="mi">2</span><span class="p">},</span> <span class="p">{</span><span class="s2">"indent"</span><span class="p">:</span> <span class="mi">20</span><span class="p">}):</span>
     <span class="k">try</span><span class="p">:</span>
@@ -627,7 +627,7 @@ nothing accepts any option unchecked. <code class="docutils literal notranslate"
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mime</span></code>, <code class="docutils literal notranslate"><span class="pre">mimes</span></code></p></td>
 <td><p>none</p></td>
-<td><p>its MIME type and any others it is known by, for <code class="docutils literal notranslate"><span class="pre">svg.formats.get(mime=)</span></code>, detection and the clipboard</p></td>
+<td><p>its MIME type and any others it is known by, for <code class="docutils literal notranslate"><span class="pre">vs.formats.get(mime=)</span></code>, detection and the clipboard</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">binary</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">True</span></code></p></td>
@@ -635,7 +635,7 @@ nothing accepts any option unchecked. <code class="docutils literal notranslate"
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">raster</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">read</span></code> gives a picture, so a pasted clip becomes an <code class="docutils literal notranslate"><span class="pre">svg.Image</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">read</span></code> gives a picture, so a pasted clip becomes an <code class="docutils literal notranslate"><span class="pre">vs.Image</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">multipage</span></code>, <code class="docutils literal notranslate"><span class="pre">page_option</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">False</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;page&quot;</span></code></p></td>
@@ -671,21 +671,21 @@ nothing accepts any option unchecked. <code class="docutils literal notranslate"
 <p>Two class attributes help when options change: <code class="docutils literal notranslate"><span class="pre">renamed_options</span></code> maps an old option name to its new one
 (using the old name raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> naming the new), and <code class="docutils literal notranslate"><span class="pre">refused_options</span></code> maps an option the format
 knows but cannot honor to the reason (<code class="docutils literal notranslate"><span class="pre">{&quot;icc&quot;:</span> <span class="pre">&quot;cannot</span> <span class="pre">embed</span> <span class="pre">an</span> <span class="pre">ICC</span> <span class="pre">profile;</span> <span class="pre">use</span> <span class="pre">png,</span> <span class="pre">jpeg</span> <span class="pre">or</span> <span class="pre">tiff&quot;}</span></code>), which
-raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> saying why instead of calling it a typo. <code class="docutils literal notranslate"><span class="pre">svg.formats.writer(path)</span></code> and
-<code class="docutils literal notranslate"><span class="pre">svg.formats.reader(path)</span></code> find a format by name, extension or file path, the way <code class="docutils literal notranslate"><span class="pre">save</span></code> and <code class="docutils literal notranslate"><span class="pre">open</span></code> do.</p>
+raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> saying why instead of calling it a typo. <code class="docutils literal notranslate"><span class="pre">vs.formats.writer(path)</span></code> and
+<code class="docutils literal notranslate"><span class="pre">vs.formats.reader(path)</span></code> find a format by name, extension or file path, the way <code class="docutils literal notranslate"><span class="pre">save</span></code> and <code class="docutils literal notranslate"><span class="pre">open</span></code> do.</p>
 </section>
 <section id="recognizing-its-files">
 <h3>Recognizing its files<a class="headerlink" href="#recognizing-its-files" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">recognizes(data)</span></code> looks at the head of the bytes and answers whether they are this format’s. With it,
-<code class="docutils literal notranslate"><span class="pre">svg.formats.detect</span></code> finds the format from the content alone, which matters when an extension is shared: a
+<code class="docutils literal notranslate"><span class="pre">vs.formats.detect</span></code> finds the format from the content alone, which matters when an extension is shared: a
 plain <code class="docutils literal notranslate"><span class="pre">.json</span></code> file opens as shapes only when it is one, and an Excalidraw scene saved as <code class="docutils literal notranslate"><span class="pre">.json</span></code> still opens as
 Excalidraw. Readable formats are asked in descending <code class="docutils literal notranslate"><span class="pre">priority=</span></code> (0 by default; built-in binary signatures use
 100):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"badge.shapes.json"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
 <span class="nb">open</span><span class="p">(</span><span class="s2">"copy.json"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"copy.json"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># shapes</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="sa">b</span><span class="s1">'{"type": "excalidraw", "elements": []}'</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"copy.json"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># excalidraw</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"copy.json"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"copy.json"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># shapes</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="sa">b</span><span class="s1">'{"type": "excalidraw", "elements": []}'</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"copy.json"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># excalidraw</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"copy.json"</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>shapes
@@ -698,8 +698,8 @@ excalidraw
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">detect(data,</span> <span class="pre">name=,</span> <span class="pre">mime=)</span></code> weighs the content first, then the MIME type, then the extension. The MIME type
 finds the format too:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mime</span><span class="o">=</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># shapes</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="sa">b</span><span class="s2">"</span><span class="si">{}</span><span class="s2">"</span><span class="p">,</span> <span class="n">mime</span><span class="o">=</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># shapes</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mime</span><span class="o">=</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># shapes</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="sa">b</span><span class="s2">"</span><span class="si">{}</span><span class="s2">"</span><span class="p">,</span> <span class="n">mime</span><span class="o">=</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># shapes</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>shapes
@@ -710,13 +710,13 @@ shapes
 </section>
 <section id="the-clipboard">
 <h2>The clipboard<a class="headerlink" href="#the-clipboard" title="Link to this heading">¶</a></h2>
-<p>A format with a MIME type copies and pastes with no more code: <code class="docutils literal notranslate"><span class="pre">svg.clipboard.copy</span></code> writes it through <code class="docutils literal notranslate"><span class="pre">write</span></code>,
+<p>A format with a MIME type copies and pastes with no more code: <code class="docutils literal notranslate"><span class="pre">vs.clipboard.copy</span></code> writes it through <code class="docutils literal notranslate"><span class="pre">write</span></code>,
 and pasting reads it back through <code class="docutils literal notranslate"><span class="pre">read</span></code>. It travels under its MIME type, which is its clipboard name on Linux,
 in the browser and between Python programs on Windows:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">badge</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">])</span>
-<span class="n">clip</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">badge</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">])</span>
+<span class="n">clip</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">clip</span><span class="p">))</span>  <span class="c1"># ['application/vnd.example.shapes+json']</span>
-<span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span>
+<span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['application/vnd.example.shapes+json']
@@ -731,9 +731,9 @@ Windows, macOS and Linux, a <code class="docutils literal notranslate"><span cla
 (<code class="docutils literal notranslate"><span class="pre">()</span></code>: only when named in <code class="docutils literal notranslate"><span class="pre">formats=</span></code>). What fills it comes in three kinds.</p>
 <p><strong>A format’s own bytes.</strong> The entry names only the slots; the Format with its MIME type writes and reads them.
 The built-in SVG, PNG, JPEG, TIFF, GIF, WebP, PDF and EMF entries are this kind:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">clipboard_format</span><span class="p">(</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">,</span> <span class="n">windows</span><span class="o">=</span><span class="p">(</span><span class="s2">"Example Shapes"</span><span class="p">,),</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">clipboard_format</span><span class="p">(</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">,</span> <span class="n">windows</span><span class="o">=</span><span class="p">(</span><span class="s2">"Example Shapes"</span><span class="p">,),</span>
                               <span class="n">macos</span><span class="o">=</span><span class="p">(</span><span class="s2">"com.example.shapes"</span><span class="p">,),</span> <span class="n">platforms</span><span class="o">=</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">known</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">)</span><span class="o">.</span><span class="n">target</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># shapes</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">known</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">)</span><span class="o">.</span><span class="n">target</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># shapes</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>shapes
@@ -756,14 +756,14 @@ too). Here shapes travel as text, <code class="docutils literal notranslate"><sp
     <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="o">**</span><span class="n">scene</span><span class="p">,</span> <span class="s2">"type"</span><span class="p">:</span> <span class="s2">"shapes"</span><span class="p">})</span><span class="o">.</span><span class="n">encode</span><span class="p">()</span>
 
 
-<span class="n">text</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">known</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"text/plain"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">clipboard_format</span><span class="p">(</span><span class="s2">"application/vnd.example.shapes.clipboard+json"</span><span class="p">,</span> <span class="n">windows</span><span class="o">=</span><span class="n">text</span><span class="o">.</span><span class="n">windows</span><span class="p">,</span>
+<span class="n">text</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">known</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"text/plain"</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">clipboard_format</span><span class="p">(</span><span class="s2">"application/vnd.example.shapes.clipboard+json"</span><span class="p">,</span> <span class="n">windows</span><span class="o">=</span><span class="n">text</span><span class="o">.</span><span class="n">windows</span><span class="p">,</span>
                               <span class="n">macos</span><span class="o">=</span><span class="n">text</span><span class="o">.</span><span class="n">macos</span><span class="p">,</span> <span class="n">linux</span><span class="o">=</span><span class="n">text</span><span class="o">.</span><span class="n">linux</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">,</span>
                               <span class="n">wrap</span><span class="o">=</span><span class="n">wrap</span><span class="p">,</span> <span class="n">unwrap</span><span class="o">=</span><span class="n">unwrap</span><span class="p">,</span> <span class="n">platforms</span><span class="o">=</span><span class="p">())</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">badge</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"application/vnd.example.shapes.clipboard+json"</span><span class="p">])</span>
-<span class="n">clip</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">badge</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"application/vnd.example.shapes.clipboard+json"</span><span class="p">])</span>
+<span class="n">clip</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">clip</span><span class="p">),</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="nb">str</span><span class="p">)[:</span><span class="mi">28</span><span class="p">])</span>  <span class="c1"># ['text/plain'] {"type": "shapes/clipboard",</span>
-<span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span>
+<span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['text/plain'] {"type": "shapes/clipboard",
@@ -774,34 +774,34 @@ too). Here shapes travel as text, <code class="docutils literal notranslate"><sp
 </a>
 </figure>
 <p>A slot several entries share is listed under the highest-ranked one (here <code class="docutils literal notranslate"><span class="pre">text/plain</span></code>); pasting finds the
-format inside it, trying each variant’s <code class="docutils literal notranslate"><span class="pre">unwrap</span></code> before <code class="docutils literal notranslate"><span class="pre">svg.formats.detect</span></code>, so plain text stays text and
+format inside it, trying each variant’s <code class="docutils literal notranslate"><span class="pre">unwrap</span></code> before <code class="docutils literal notranslate"><span class="pre">vs.formats.detect</span></code>, so plain text stays text and
 the shapes come back as a drawing.</p>
 <p><strong>Content with no file format.</strong> HTML for mail, plain text and the Office drawing data have no Format behind
 them; their entries carry a <code class="docutils literal notranslate"><span class="pre">write</span></code> (and a <code class="docutils literal notranslate"><span class="pre">read</span></code>) of their own:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">clipboard_format</span><span class="p">(</span><span class="s2">"text/x-shape-count"</span><span class="p">,</span> <span class="n">write</span><span class="o">=</span><span class="k">lambda</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">source</span><span class="p">))</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">clipboard_format</span><span class="p">(</span><span class="s2">"text/x-shape-count"</span><span class="p">,</span> <span class="n">write</span><span class="o">=</span><span class="k">lambda</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">source</span><span class="p">))</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span>
                               <span class="n">read</span><span class="o">=</span><span class="k">lambda</span> <span class="n">data</span><span class="p">:</span> <span class="nb">int</span><span class="p">(</span><span class="n">data</span><span class="p">))</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">badge</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"text/x-shape-count"</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span>  <span class="c1"># 3</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">badge</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"text/x-shape-count"</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="nb">int</span><span class="p">))</span>  <span class="c1"># 3</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>3
 </pre></div>
 </div>
-<p>A package ships formats through the <code class="docutils literal notranslate"><span class="pre">svgwriter.format</span></code> entry-point group and clipboard entries through
-<code class="docutils literal notranslate"><span class="pre">svgwriter.clipboard_format</span></code>, whose object is a <code class="docutils literal notranslate"><span class="pre">ClipboardFormat</span></code> (see <a class="reference internal" href="packages.html"><span class="doc">Write an extension</span></a>):</p>
-<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.entry-points.</span><span class="s2">"svgwriter.format"</span><span class="k">]</span>
+<p>A package ships formats through the <code class="docutils literal notranslate"><span class="pre">vecscript.format</span></code> entry-point group and clipboard entries through
+<code class="docutils literal notranslate"><span class="pre">vecscript.clipboard_format</span></code>, whose object is a <code class="docutils literal notranslate"><span class="pre">ClipboardFormat</span></code> (see <a class="reference internal" href="packages.html"><span class="doc">Write an extension</span></a>):</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.entry-points.</span><span class="s2">"vecscript.format"</span><span class="k">]</span>
 <span class="n">shapes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"example_shapes:Shapes"</span>
 
-<span class="k">[project.entry-points.</span><span class="s2">"svgwriter.clipboard_format"</span><span class="k">]</span>
+<span class="k">[project.entry-points.</span><span class="s2">"vecscript.clipboard_format"</span><span class="k">]</span>
 <span class="n">shapes-clipboard</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"example_shapes:CLIPBOARD"</span>
 </pre></div>
 </div>
 <p>Plugins and tests can clean up: <code class="docutils literal notranslate"><span class="pre">unregister</span></code> takes the name back.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">mime</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">,</span> <span class="s2">"application/vnd.example.shapes.clipboard+json"</span><span class="p">,</span>
              <span class="s2">"text/x-shape-count"</span><span class="p">):</span>
-    <span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">clipboard_format</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="n">mime</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">format</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"shapes"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"shapes"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>  <span class="c1"># False</span>
+    <span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">clipboard_format</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="n">mime</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">format</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"shapes"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"shapes"</span> <span class="ow">in</span> <span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>  <span class="c1"># False</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>False
@@ -812,7 +812,7 @@ them; their entries carry a <code class="docutils literal notranslate"><span cla
 <h2>Drawing your own objects, and converters<a class="headerlink" href="#drawing-your-own-objects-and-converters" title="Link to this heading">¶</a></h2>
 <p>Formats deal in files and bytes; the next two deal in live Python objects, and
 <a class="reference internal" href="../python-objects.html"><span class="doc">Python objects in and out</span></a> shows the built-in ones in use.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"lavender"</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
@@ -821,15 +821,15 @@ them; their entries carry a <code class="docutils literal notranslate"><span cla
 <a class="reference internal image-reference" href="../../_images/guides-extending-formats-10-0.svg"><img alt="What the code above draws" src="../../_images/guides-extending-formats-10-0.svg" style="width: 160px;" />
 </a>
 </figure>
-<p>A class you write draws itself: give it <code class="docutils literal notranslate"><span class="pre">__svgwriter__()</span></code>, returning an element, a document or anything
-else <code class="docutils literal notranslate"><span class="pre">doc.add</span></code> takes, and <code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(obj)</span></code> use it. No registry is
+<p>A class you write draws itself: give it <code class="docutils literal notranslate"><span class="pre">__vecscript__()</span></code>, returning an element, a document or anything
+else <code class="docutils literal notranslate"><span class="pre">doc.add</span></code> takes, and <code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code> and <code class="docutils literal notranslate"><span class="pre">vs.Document.from_object(obj)</span></code> use it. No registry is
 involved:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Sticker</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">color</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">color</span> <span class="o">=</span> <span class="n">color</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">__vecscript__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">vs</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">)</span>
 
 
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Sticker</span><span class="p">(</span><span class="s2">"tomato"</span><span class="p">))</span>
@@ -840,7 +840,7 @@ involved:</p>
 <a class="reference internal image-reference" href="../../_images/guides-extending-formats-11-0.svg"><img alt="What the code above draws" src="../../_images/guides-extending-formats-11-0.svg" style="width: 160px;" />
 </a>
 </figure>
-<p>A <strong>converter</strong> covers what <code class="docutils literal notranslate"><span class="pre">__svgwriter__</span></code> cannot: types you don’t own (matplotlib figures, PIL images,
+<p>A <strong>converter</strong> covers what <code class="docutils literal notranslate"><span class="pre">__vecscript__</span></code> cannot: types you don’t own (matplotlib figures, PIL images,
 networkx graphs, …), objects made from a document (<code class="docutils literal notranslate"><span class="pre">doc.to_object(name)</span></code>), and live targets drawn on
 (<code class="docutils literal notranslate"><span class="pre">doc.draw_on(target)</span></code>). Override <code class="docutils literal notranslate"><span class="pre">reads</span></code> with <code class="docutils literal notranslate"><span class="pre">read</span></code> to take an object in, <code class="docutils literal notranslate"><span class="pre">to</span></code> to make one:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Swatch</span><span class="p">:</span>
@@ -848,21 +848,21 @@ networkx graphs, …), objects made from a document (<code class="docutils liter
         <span class="bp">self</span><span class="o">.</span><span class="n">color</span> <span class="o">=</span> <span class="n">color</span>
 
 
-<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">converter</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"swatch"</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">SwatchConverter</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">Converter</span><span class="p">):</span>
+<span class="nd">@vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">converter</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"swatch"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">SwatchConverter</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">Converter</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">reads</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
         <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">Swatch</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">item</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">item</span><span class="o">.</span><span class="n">color</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">vs</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">item</span><span class="o">.</span><span class="n">color</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">to</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">document</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">Swatch</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">document</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">)</span><span class="o">.</span><span class="n">fill</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">Swatch</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">document</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Rect</span><span class="p">)</span><span class="o">.</span><span class="n">fill</span><span class="p">))</span>
 
 
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Swatch</span><span class="p">(</span><span class="s2">"gold"</span><span class="p">))</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">doc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">center</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">to_object</span><span class="p">(</span><span class="s2">"swatch"</span><span class="p">)</span><span class="o">.</span><span class="n">color</span><span class="p">)</span>      <span class="c1"># lavender: the first rectangle's fill</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">converter</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"swatch"</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">converter</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"swatch"</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
@@ -874,9 +874,9 @@ networkx graphs, …), objects made from a document (<code class="docutils liter
 </a>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code> looks in this order: an element is added as it is; an object whose class has
-<code class="docutils literal notranslate"><span class="pre">__svgwriter__</span></code> is drawn by it; a document is nested in a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code>; anything else goes to the first converter
+<code class="docutils literal notranslate"><span class="pre">__vecscript__</span></code> is drawn by it; a document is nested in a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code>; anything else goes to the first converter
 that <code class="docutils literal notranslate"><span class="pre">reads</span></code> it, yours newest first, then the built-in ones (<code class="docutils literal notranslate"><span class="pre">graph</span></code>, <code class="docutils literal notranslate"><span class="pre">numpy</span></code>, <code class="docutils literal notranslate"><span class="pre">matplotlib</span></code>, <code class="docutils literal notranslate"><span class="pre">pil</span></code>, <code class="docutils literal notranslate"><span class="pre">skia</span></code>,
-<code class="docutils literal notranslate"><span class="pre">shapely</span></code>, <code class="docutils literal notranslate"><span class="pre">ipython</span></code>). So an object’s own <code class="docutils literal notranslate"><span class="pre">__svgwriter__</span></code> always wins, and a converter is the fallback for
+<code class="docutils literal notranslate"><span class="pre">shapely</span></code>, <code class="docutils literal notranslate"><span class="pre">ipython</span></code>). So an object’s own <code class="docutils literal notranslate"><span class="pre">__vecscript__</span></code> always wins, and a converter is the fallback for
 types that have none.</p>
 <p>Override <code class="docutils literal notranslate"><span class="pre">draws_on</span></code> with <code class="docutils literal notranslate"><span class="pre">draw_on</span></code> to add a target to <code class="docutils literal notranslate"><span class="pre">doc.draw_on(target,</span> <span class="pre">**options)</span></code>; the first converter
 whose <code class="docutils literal notranslate"><span class="pre">draws_on</span></code> accepts the target draws on it, and its options are yours to choose:</p>
@@ -885,8 +885,8 @@ whose <code class="docutils literal notranslate"><span class="pre">draws_on</spa
         <span class="bp">self</span><span class="o">.</span><span class="n">pages</span> <span class="o">=</span> <span class="p">[]</span>
 
 
-<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">converter</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"plotter"</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">PlotterConverter</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">Converter</span><span class="p">):</span>
+<span class="nd">@vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">converter</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"plotter"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">PlotterConverter</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">Converter</span><span class="p">):</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">draws_on</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">target</span><span class="p">):</span>
         <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">Plotter</span><span class="p">)</span>
 
@@ -897,7 +897,7 @@ whose <code class="docutils literal notranslate"><span class="pre">draws_on</spa
 
 <span class="n">plotter</span> <span class="o">=</span> <span class="n">Plotter</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">draw_on</span><span class="p">(</span><span class="n">plotter</span><span class="p">,</span> <span class="n">pen</span><span class="o">=</span><span class="mi">2</span><span class="p">),</span> <span class="n">plotter</span><span class="o">.</span><span class="n">pages</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">])</span>   <span class="c1"># 1 2: one page, drawn with pen 2</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">converter</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"plotter"</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">converter</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"plotter"</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>1 2
@@ -911,25 +911,25 @@ whose <code class="docutils literal notranslate"><span class="pre">draws_on</spa
 <h2>Renderers<a class="headerlink" href="#renderers" title="Link to this heading">¶</a></h2>
 <p>A renderer draws one frame of an animation as pixels: <code class="docutils literal notranslate"><span class="pre">renderer(document,</span> <span class="pre">seconds)</span></code> returns PNG bytes or
 an RGBA array. Video exports (<code class="docutils literal notranslate"><span class="pre">doc.save(&quot;clip.mp4&quot;,</span> <span class="pre">renderer=&quot;flat&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.to_video(renderer=...)</span></code>) and
-<code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">animate</span> <span class="pre">--renderer</span></code> use it in place of the built-in <code class="docutils literal notranslate"><span class="pre">raster</span></code>, for example to draw frames with a
+<code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">animate</span> <span class="pre">--renderer</span></code> use it in place of the built-in <code class="docutils literal notranslate"><span class="pre">raster</span></code>, for example to draw frames with a
 renderer of your own or to post-process each one:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">renderer</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"flat"</span><span class="p">)</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">flat</span><span class="p">(</span><span class="n">document</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">renderer</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"flat"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">flat</span><span class="p">(</span><span class="n">document</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
     <span class="k">return</span> <span class="n">document</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"png"</span><span class="p">)</span>
 
 
-<span class="c1"># svgwriter animate scene.py --renderer flat</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"flat"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">renderers</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"flat"</span><span class="p">)</span>
+<span class="c1"># vecscript animate scene.py --renderer flat</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"flat"</span> <span class="ow">in</span> <span class="n">vs</span><span class="o">.</span><span class="n">renderers</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">renderer</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"flat"</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>True
 </pre></div>
 </div>
-<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function flat at 0x7f7afe0e6840&gt;
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function flat at 0x7f3c786a6980&gt;
 </pre></div>
 </div>
-<p>Packages ship renderers through the <code class="docutils literal notranslate"><span class="pre">svgwriter.renderer</span></code> entry-point group (see <a class="reference internal" href="packages.html"><span class="doc">Write an extension</span></a>).</p>
+<p>Packages ship renderers through the <code class="docutils literal notranslate"><span class="pre">vecscript.renderer</span></code> entry-point group (see <a class="reference internal" href="packages.html"><span class="doc">Write an extension</span></a>).</p>
 </section>
 </section>
 
@@ -1009,15 +1009,15 @@ renderer of your own or to post-process each one:</p>
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../_static/replay.js?v=416ed1e6"></script>
-    <script src="../../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../../_static/navigation.js?v=6ccee884"></script>
+    <script src="../../_static/replay.js?v=6d11a48d"></script>
+    <script src="../../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

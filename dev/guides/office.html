@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>PowerPoint, Word and Excel - svgwriter</title>
+        <title>PowerPoint, Word and Excel - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
 
 <div class="announcement">
   <aside class="announcement-content">
-     Development docs for the next release. <a href="https://wzjoriv.github.io/svgwriter/stable/">Stable docs</a>. 
+     Development docs for the next release. <a href="https://wzjoriv.github.io/vecscript/stable/">Stable docs</a>. 
   </aside>
 </div>
 
@@ -175,7 +175,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -199,12 +199,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="current">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="current">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -441,7 +441,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -471,12 +471,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/office.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/guides/office.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/office.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/guides/office.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -497,23 +497,23 @@
 <span id="powerpoint-word-and-excel"></span><h1>PowerPoint, Word and Excel<a class="headerlink" href="#office-files" title="Link to this heading">¶</a></h1>
 <p>Save a drawing as a <code class="docutils literal notranslate"><span class="pre">.pptx</span></code>, <code class="docutils literal notranslate"><span class="pre">.docx</span></code> or <code class="docutils literal notranslate"><span class="pre">.xlsx</span></code> file and it opens in Office as shapes, text boxes and
 connectors you can edit, not as a picture. Opening those files gives a drawing back:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">180</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">180</span><span class="p">)</span>
 <span class="n">card</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Quarterly"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">center</span><span class="p">)</span>
 <span class="n">dot</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">dot</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">marker_end</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">markers</span><span class="o">.</span><span class="n">arrow</span><span class="p">())</span>   <span class="c1"># a connector glued to both</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">dot</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">marker_end</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">markers</span><span class="o">.</span><span class="n">arrow</span><span class="p">())</span>   <span class="c1"># a connector glued to both</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure.pptx"</span><span class="p">)</span>                  <span class="c1"># one slide</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure.docx"</span><span class="p">)</span>                  <span class="c1"># shapes floating in a Word page</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure.xlsx"</span><span class="p">)</span>                  <span class="c1"># shapes on the first sheet</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"figure.pptx"</span><span class="p">))</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"figure.pptx"</span><span class="p">))</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-office-0-0.svg" />
 </figure>
-<p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[office]&quot;</span></code> adds the three formats; without the extra they raise an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code>
+<p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;vecscript[office]&quot;</span></code> adds the three formats; without the extra they raise an <code class="docutils literal notranslate"><span class="pre">ImportError</span></code>
 that names the install command. The writers take two options: filters and masks have no Office shape, so
 an element with one is drawn as a picture at <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> (192 by default), or kept as shapes without the effect
 with <code class="docutils literal notranslate"><span class="pre">fallback=&quot;drop&quot;</span></code> (see <a class="reference internal" href="export.html#pictures-where-an-effect-has-no-shape"><span class="std std-ref">Pictures where an effect has no shape</span></a>).
@@ -525,7 +525,7 @@ and a list of documents makes a deck (<a class="reference internal" href="export
 (curves, solid or gradient fill, solid or gradient outline with dashes, dash offset, caps and joins,
 transparency, hyperlink), text as editable text boxes (with their outline), images as pictures and
 SMIL as slide effects, all in the drawing’s paint order. Groups of several shapes and every
-<code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code> become PowerPoint groups named like the element (its <code class="docutils literal notranslate"><span class="pre">label</span></code>, else its <code class="docutils literal notranslate"><span class="pre">id</span></code>), and a hidden
+<code class="docutils literal notranslate"><span class="pre">vs.Layer</span></code> become PowerPoint groups named like the element (its <code class="docutils literal notranslate"><span class="pre">label</span></code>, else its <code class="docutils literal notranslate"><span class="pre">id</span></code>), and a hidden
 layer stays in the deck as a hidden group you can show from the selection pane. Shapes take the same
 names, their <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;desc&gt;</span></code> become their title and alt text, and the drawing’s own <code class="docutils literal notranslate"><span class="pre">&lt;title&gt;</span></code>
 and <code class="docutils literal notranslate"><span class="pre">&lt;desc&gt;</span></code> become the file’s title and comments. Pictures keep their turn, mirror, clip path,
@@ -537,7 +537,7 @@ and other markers are drawn as shapes. Horizontal and vertical guides become the
 their labels and colors.</p>
 <p>Reading a deck gives the shapes, pictures, text boxes and effects of a slide as native SVG elements and
 presets, with the same paints and links. <code class="docutils literal notranslate"><span class="pre">slide=</span></code> picks one, counted from 0 (the first by default);
-<code class="docutils literal notranslate"><span class="pre">svg.Document.open_all(&quot;deck.pptx&quot;)</span></code> reads every slide, and a slide past the end raises <code class="docutils literal notranslate"><span class="pre">IndexError</span></code>
+<code class="docutils literal notranslate"><span class="pre">vs.Document.open_all(&quot;deck.pptx&quot;)</span></code> reads every slide, and a slide past the end raises <code class="docutils literal notranslate"><span class="pre">IndexError</span></code>
 (<code class="docutils literal notranslate"><span class="pre">the</span> <span class="pre">deck</span> <span class="pre">has</span> <span class="pre">2</span> <span class="pre">slides,</span> <span class="pre">not</span> <span class="pre">slide</span> <span class="pre">2</span></code>). Groups come back as groups (moved, resized, turned and
 flipped as PowerPoint shows them), shapes keep their flips, names (as <code class="docutils literal notranslate"><span class="pre">label</span></code>), titles, alt text and
 hidden state, and freeforms keep their arcs and PowerPoint’s even-odd fill.</p>
@@ -555,13 +555,13 @@ paragraph’s alignment, line spacing, space before and after, indent level and 
 Runs keep their own font, size, color, bold and italics. A box set to shrink text on overflow uses
 the scale PowerPoint saved, or shrinks the text until it fits when none was saved; a box set to
 resize to its text grows to fit it.</p>
-<p>On the way out, an <code class="docutils literal notranslate"><span class="pre">svg.TextBlock</span></code> (and a text box read from a deck) becomes one editable PowerPoint
+<p>On the way out, an <code class="docutils literal notranslate"><span class="pre">vs.TextBlock</span></code> (and a text box read from a deck) becomes one editable PowerPoint
 text box with the same wrap, insets, anchor, autofit and paragraphs, so a deck read and written again
 keeps text you can edit and reflow in PowerPoint:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">480</span><span class="p">,</span> <span class="mi">270</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">(</span><span class="s2">"Reef fish gather where the current brings plankton past the coral heads."</span><span class="p">,</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">480</span><span class="p">,</span> <span class="mi">270</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">TextBlock</span><span class="p">(</span><span class="s2">"Reef fish gather where the current brings plankton past the coral heads."</span><span class="p">,</span>
                       <span class="n">width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">16</span><span class="p">))</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="s2">"top_left"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"pptx"</span><span class="p">)</span>   <span class="c1"># one wrapping text box, 8 px insets</span>
 <span class="n">doc</span>
@@ -582,25 +582,25 @@ bottom like Markdown, with each run’s bold, italics, underline, strike-through
 font as a styled <code class="docutils literal notranslate"><span class="pre">&lt;tspan&gt;</span></code>. Inline pictures and shapes take their place in the flow; floating ones
 keep their position, and their text boxes come back as text. Shape and text colors taken from the
 document’s theme (with tint, shade or luminance changes) are resolved through it. Table cells are read as paragraphs.
-A file svgwriter wrote comes back as the drawing in place, as tall as the drawing and as wide as its
+A file vecscript wrote comes back as the drawing in place, as tall as the drawing and as wide as its
 rightmost shape (Word records no width for it). Hyperlinks in text and on shapes come back as links,
 and shapes and pictures keep their turn, flips, clip, names and alt text.</p>
 </section>
 <section id="d-models">
 <span id="3d-models"></span><h2>3D models<a class="headerlink" href="#d-models" title="Link to this heading">¶</a></h2>
-<p>An <a class="reference internal" href="3d.html#models-on-the-page"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">svg.Model3D</span></code></span></a> becomes a 3D model in PowerPoint and Word: the reader turns it
+<p>An <a class="reference internal" href="3d.html#models-on-the-page"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">vs.Model3D</span></code></span></a> becomes a 3D model in PowerPoint and Word: the reader turns it
 with its handle and resizes it like one inserted there, and it looks as the drawing does until turned. The
 model goes in as a GLB part (the very bytes it was read from when it came from an unchanged GLB file) with
 the drawing as its picture, which programs without 3D models show. A painted background stays a shape behind
 it. <code class="docutils literal notranslate"><span class="pre">view3d=&quot;model&quot;</span></code> makes every <code class="docutils literal notranslate"><span class="pre">scene3d.View3D</span></code> a 3D model too; the default, <code class="docutils literal notranslate"><span class="pre">&quot;picture&quot;</span></code>, keeps them as
 shapes.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">480</span><span class="p">,</span> <span class="mi">270</span><span class="p">)</span>
-<span class="n">crate</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Model3D</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="n">material</span><span class="o">=</span><span class="n">scene3d</span><span class="o">.</span><span class="n">Lambert</span><span class="p">(</span><span class="s2">"tomato"</span><span class="p">)),</span> <span class="n">width</span><span class="o">=</span><span class="mi">240</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">200</span><span class="p">))</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">480</span><span class="p">,</span> <span class="mi">270</span><span class="p">)</span>
+<span class="n">crate</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Model3D</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="n">material</span><span class="o">=</span><span class="n">scene3d</span><span class="o">.</span><span class="n">Lambert</span><span class="p">(</span><span class="s2">"tomato"</span><span class="p">)),</span> <span class="n">width</span><span class="o">=</span><span class="mi">240</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">200</span><span class="p">))</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Turn me"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">crate</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"crate.pptx"</span><span class="p">)</span>
-<span class="n">back</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"crate.pptx"</span><span class="p">)</span>   <span class="c1"># the model comes back as a Model3D, seen the same way</span>
+<span class="n">back</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"crate.pptx"</span><span class="p">)</span>   <span class="c1"># the model comes back as a Model3D, seen the same way</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
@@ -608,7 +608,7 @@ shapes.</p>
 <img alt="What the code above draws" src="../_images/guides-office-2-0.svg" />
 </figure>
 <p>Reading a deck or document gives each 3D model as a <code class="docutils literal notranslate"><span class="pre">Model3D</span></code> with the camera it is seen through, whether
-svgwriter or PowerPoint and Word wrote it; a model whose file cannot be read comes back as its picture.</p>
+vecscript or PowerPoint and Word wrote it; a model whose file cannot be read comes back as its picture.</p>
 </section>
 <section id="excel">
 <h2>Excel<a class="headerlink" href="#excel" title="Link to this heading">¶</a></h2>
@@ -617,26 +617,26 @@ pictures, equations, links and named groups as a PowerPoint slide, gathered in o
 cell A1 at the drawing’s natural size. Slide effects and guides have no place on a sheet and are left
 out (and reported).</p>
 <p>Reading a workbook gives the shapes, pictures and text boxes drawn on a sheet
-(<code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;book.xlsx&quot;,</span> <span class="pre">sheet=1)</span></code>, counted from 0; a sheet past the end raises <code class="docutils literal notranslate"><span class="pre">IndexError</span></code>), read
+(<code class="docutils literal notranslate"><span class="pre">vs.Document.open(&quot;book.xlsx&quot;,</span> <span class="pre">sheet=1)</span></code>, counted from 0; a sheet past the end raises <code class="docutils literal notranslate"><span class="pre">IndexError</span></code>), read
 as from a slide and placed by their cell anchors with the sheet’s column widths and row heights. Cell values
 are not read; for a chart of cell data, read the cells with a spreadsheet library and draw it with
 <a class="reference internal" href="charts.html"><span class="doc">Charts</span></a>.</p>
 </section>
 <section id="equations">
 <h2>Equations<a class="headerlink" href="#equations" title="Link to this heading">¶</a></h2>
-<p>Formulas made with <code class="docutils literal notranslate"><span class="pre">svg.math</span></code> (LaTeX, MathML or AsciiMath) remember their source, so the
+<p>Formulas made with <code class="docutils literal notranslate"><span class="pre">vs.math</span></code> (LaTeX, MathML or AsciiMath) remember their source, so the
 PowerPoint and Word exports write them as native, editable Office equations instead of outlines.
 The LaTeX goes through MathML (<code class="docutils literal notranslate"><span class="pre">latex2mathml</span></code>) to Office Math: fractions, scripts, roots, sums and
 integrals, accents, bars, limits, <code class="docutils literal notranslate"><span class="pre">\left</span></code>/<code class="docutils literal notranslate"><span class="pre">\right</span></code> delimiters, matrices, text and Greek letters.
 Each equation is centered on the box the formula occupied, in Cambria Math at the drawn size; in Word
 it floats over the shapes, or becomes an equation paragraph when the drawing holds nothing else.
 LaTeX with no Office equivalent stays as outlines. Reading a deck back typesets each equation again
-from its structure, as a <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code> formula at the same size and place; without a math engine it
+from its structure, as a <code class="docutils literal notranslate"><span class="pre">vs.latex</span></code> formula at the same size and place; without a math engine it
 comes back as its characters.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">slide</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
-<span class="n">slide</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\int_0^1 x^2\,dx = \frac</span><span class="si">{1}{3}</span><span class="s2">"</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">slide</span><span class="p">)</span>
+<span class="n">slide</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">320</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
+<span class="n">slide</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\int_0^1 x^2\,dx = \frac</span><span class="si">{1}{3}</span><span class="s2">"</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">slide</span><span class="p">)</span>
 <span class="n">slide</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"formula.pptx"</span><span class="p">)</span>      <span class="c1"># an editable equation, not shapes</span>
 <span class="n">slide</span>
 </pre></div>
@@ -762,15 +762,15 @@ dropped, and listed in the export’s one report (see
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=416ed1e6"></script>
-    <script src="../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../_static/navigation.js?v=6ccee884"></script>
+    <script src="../_static/replay.js?v=6d11a48d"></script>
+    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

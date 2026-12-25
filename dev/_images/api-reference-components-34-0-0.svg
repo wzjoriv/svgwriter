@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="376" height="60.8" viewBox="-8 -8 376 60.8" version="1.1">
-  <style id="s1e84cc_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s1e84cc_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
-.s1e84cc_role-ui-info { fill:#4f46e5;stroke:none;color:#4f46e5 }
-.s1e84cc_role-ui-info-soft { fill:#eae9fc;stroke:none;color:#4f46e5 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="376" height="60.8" viewBox="-8 -8 376 60.8" version="1.1">
+  <style id="sc5c83b_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.sc5c83b_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.sc5c83b_role-ui-info { fill:#4f46e5;stroke:none;color:#4f46e5 }
+.sc5c83b_role-ui-info-soft { fill:#eae9fc;stroke:none;color:#4f46e5 }</style>
   <g>
-    <rect x="0" y="0" width="360" height="44.8" rx="8" class="s1e84cc_role-ui-info" fill="#4f46e5" stroke="none" color="#4f46e5"/>
-    <path d="M4 0 H352 A8 8 0 0 1 360 8 V36.8 A8 8 0 0 1 352 44.8 H4 Z" class="s1e84cc_role-ui-info-soft" fill="#eae9fc" stroke="none" color="#4f46e5"/>
+    <rect x="0" y="0" width="360" height="44.8" rx="8" class="sc5c83b_role-ui-info" fill="#4f46e5" stroke="none" color="#4f46e5"/>
+    <path d="M4 0 H352 A8 8 0 0 1 360 8 V36.8 A8 8 0 0 1 352 44.8 H4 Z" class="sc5c83b_role-ui-info-soft" fill="#eae9fc" stroke="none" color="#4f46e5"/>
     <g>
-      <text x="16.6" y="27.3" style="font-size:14px" class="s1e84cc_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Hi</text>
+      <text x="16.6" y="27.3" style="font-size:14px" class="sc5c83b_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Hi</text>
     </g>
   </g>
 </svg>

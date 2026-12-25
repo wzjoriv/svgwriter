@@ -4,9 +4,9 @@ To animate with Python, write a scene: a class that draws once in `build` and se
 `snapshot(t)` shows any moment, and `save` writes a video, a GIF or an SVG that plays in a browser:
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 
-class Pulse(svg.video.Scene):
+class Pulse(vs.video.Scene):
     width, height, fps, duration = 120, 120, 24, 2.0
 
     def build(self, doc):
@@ -27,16 +27,16 @@ placed in a drawing. Presets, easing and tweening themselves are in the [Animati
 
 ## Scenes
 
-A `svg.video.Scene` subclass is one animation. Its class attributes are:
+A `vs.video.Scene` subclass is one animation. Its class attributes are:
 
 | Attribute | Default | What it sets |
 |---|---|---|
 | `width`, `height` | 640 by 360 | the size of the document `build` draws into |
-| `size` | None | a named size instead (`"video-1080p"`, `svg.sizes.instagram_story`; see [Page sizes](export.md#page-sizes)), which sets `width` and `height` |
+| `size` | None | a named size instead (`"video-1080p"`, `vs.sizes.instagram_story`; see [Page sizes](export.md#page-sizes)), which sets `width` and `height` |
 | `fps` | 30 | frames per second of videos, GIFs and `frames()` |
 | `duration` | the end of the last SMIL animation | seconds rendered; a scene with only Python motion must set it |
 | `renderer` | `"raster"` | what draws each frame (see [Video files](#video-files)) |
-| `theme` | the current theme | the document's [theme](themes.md), such as `svg.themes.get("one").dark` |
+| `theme` | the current theme | the document's [theme](themes.md), such as `vs.themes.get("one").dark` |
 | `loop` | False | bake animations that repeat forever (see [Baking](#baking-python-animation-into-smil)) |
 
 `build(doc)` draws into an empty document of that size once, and `step(seconds)` sets the state for each
@@ -47,7 +47,7 @@ pulse = Pulse()
 still = pulse.snapshot(1.0).export("png")  # PNG bytes of the frame at 1 s
 frames = list(pulse.frames())    # 48 frames, not encoded
 frames[12].save("frame.png")    # one frame as an image; frames[12].export("webp") for bytes
-# pulse.to_video()               # the video as svg.video.Footage, cached
+# pulse.to_video()               # the video as vs.video.Footage, cached
 # pulse.save()                   # Pulse.mp4; or save("pulse.png") for numbered frames
 frames[12]
 ```
@@ -57,7 +57,7 @@ attributes, and `build` holds only drawing code. It runs when the scene is creat
 that `step` changes on `self`, and read the document as `scene.document`. `step` gets absolute time, so
 frames can be drawn in any order. In a notebook a scene displays as its animated SVG; once you move it
 yourself (`scene.step(t)`, `scene.snapshot(t)` or `scene.time = t`) it shows that moment as a still, and
-`scene.time = None` plays it again. `svg.video.Scene(doc)` animates an existing document as it is (a
+`scene.time = None` plays it again. `vs.video.Scene(doc)` animates an existing document as it is (a
 class that defines `build` refuses one with a `TypeError`), and `name=` sets the name output files take.
 
 `scene.save(path)` takes `fps=`, `duration=`, `renderer=` and `encoder=` for one call; with no path it writes
@@ -67,16 +67,16 @@ class that defines `build` refuses one with a `TypeError`), and `name=` sets the
 `ValueError` asking for `duration=` when it renders.
 
 A file can hold any number of scenes. A class whose name starts with `_` is skipped, so a shared base
-class stays out of the list. `svg.video.load_scenes(path, names)` returns them, and the command line
+class stays out of the list. `vs.video.load_scenes(path, names)` returns them, and the command line
 renders them:
 
 ```console
-$ python -m svgwriter animate scenes.py --list            # print the scene names
-$ python -m svgwriter animate scenes.py                   # every scene to <Name>.mp4
-$ python -m svgwriter animate scenes.py Intro Outro --format gif
-$ python -m svgwriter animate scenes.py:Intro -o intro.webm
-$ python -m svgwriter animate mypackage.scenes:Intro      # an importable module
-$ python -m svgwriter render scenes.py Intro --at 1.5   # one frame to Intro.png
+$ python -m vecscript animate scenes.py --list            # print the scene names
+$ python -m vecscript animate scenes.py                   # every scene to <Name>.mp4
+$ python -m vecscript animate scenes.py Intro Outro --format gif
+$ python -m vecscript animate scenes.py:Intro -o intro.webm
+$ python -m vecscript animate mypackage.scenes:Intro      # an importable module
+$ python -m vecscript render scenes.py Intro --at 1.5   # one frame to Intro.png
 ```
 
 `--fps`, `--duration` and `--renderer` override the scene's settings. An `.svg` file is accepted too and
@@ -100,7 +100,7 @@ first (see [Baking](#baking-python-animation-into-smil)). Video, GIF, APNG and W
 and `scene.snapshot(t)` returns the frame at `t` with per-frame animations, `step` and SMIL applied.
 
 ```python
-class Drift(svg.video.Scene):
+class Drift(vs.video.Scene):
     width, height, fps = 120, 120, 24     # duration: 2 s, the last SMIL end
 
     def build(self, doc):
@@ -118,34 +118,34 @@ frame
 ## Per-frame animations
 
 A per-frame animation is Python motion you can reuse: a function of the element and the time in seconds
-that a scene runs before every frame. Register it with `@svg.registry.animation(per_frame=True)`, the
+that a scene runs before every frame. Register it with `@vs.registry.animation(per_frame=True)`, the
 registry of the ready-made animations; the element and the time come first, and every option is
 keyword-only with a default (checked when the function is decorated):
 
 ```python
 import math
 
-@svg.registry.animation(per_frame=True)
-def sway(element: svg.types.Drawable, seconds: float, *, angle: float = 10, period: float = 2) -> None:
+@vs.registry.animation(per_frame=True)
+def sway(element: vs.types.Drawable, seconds: float, *, angle: float = 10, period: float = 2) -> None:
     """Rock about the anchor by up to *angle* degrees."""
     element.matrix = element.home.matrix
     element.rotate(angle * math.sin(2 * math.pi * seconds / period))
 
 
-class Garden(svg.video.Scene):
+class Garden(vs.video.Scene):
     width, height, duration = 160, 100, 2.0
 
     def build(self, doc):
         stem = doc.rect(76, 30, 8, 60, fill="seagreen", anchor="bottom")
         stem.animate.sway(angle=15)                        # by name, once it is in the scene
-        self.sun = self.attach(doc.circle(30, 25, 12, fill="gold"), svg.video.per_frame.bob, height=6)
+        self.sun = self.attach(doc.circle(30, 25, 12, fill="gold"), vs.video.per_frame.bob, height=6)
 
     def step(self, seconds):
-        self.sun.fill = svg.Color(1, 0.84 - 0.3 * seconds / self.duration, 0)
+        self.sun.fill = vs.Color(1, 0.84 - 0.3 * seconds / self.duration, 0)
 
 garden = Garden()
 motion = garden.bake(loop=True)   # an SVG that plays the sway and the sun's color
-svg.registry.animation.unregister("sway")
+vs.registry.animation.unregister("sway")
 motion
 ```
 
@@ -158,8 +158,8 @@ the order they were attached, all before `step(seconds)`, so `step` sees their r
 `element.home` is a copy of the element taken when its first per-frame animation is attached. Start each frame
 from it (`element.matrix = element.home.matrix`, then a relative move) rather than from the current state: the
 motion is computed afresh every frame, so it never drifts and frames can be drawn in any order. The
-built-in per-frame animations `wiggle`, `bob` and `breathe` (in `svg.video.per_frame`) work this way,
-about the element's anchor. They share `svg.registry.animation` with the keyframe animations, so one
+built-in per-frame animations `wiggle`, `bob` and `breathe` (in `vs.video.per_frame`) work this way,
+about the element's anchor. They share `vs.registry.animation` with the keyframe animations, so one
 `list()`, one set of names and one unknown-name error cover both, and `name=` and `replace=True` work as
 for any registry.
 
@@ -167,20 +167,20 @@ A per-frame animation whose second parameter is named `progress` gets 0..1 inste
 call's `duration=` (default: the scene's) from `begin=`, eased by `ease=`; it is 0 before and 1 after:
 
 ```python
-@svg.registry.animation(per_frame=True)
-def slide(element: svg.types.Drawable, progress: float, *, distance: float = 50) -> None:
+@vs.registry.animation(per_frame=True)
+def slide(element: vs.types.Drawable, progress: float, *, distance: float = 50) -> None:
     element.matrix = element.home.matrix
     element.translate(distance * progress, 0)
 
 
-class Slider(svg.video.Scene):
+class Slider(vs.video.Scene):
     width, height, duration = 120, 30, 4.0
 
     def build(self, doc):
         doc.circle(10, 15, 8).animate.slide(distance=80, begin=1, duration=2, ease="ease-out")
 
 middle = Slider().snapshot(progress=0.5)   # the scene's middle, 2 s; seconds and progress are exclusive
-svg.registry.animation.unregister("slide")
+vs.registry.animation.unregister("slide")
 middle
 ```
 
@@ -227,12 +227,12 @@ last moment.
 ## Video files
 
 `to_video()` draws every frame and hands it to a video backend (ffmpeg, when it is installed), returning the
-video as `svg.video.Footage`; `footage.save(path)` copies it out. A document plays its SMIL; a scene runs its
+video as `vs.video.Footage`; `footage.save(path)` copies it out. A document plays its SMIL; a scene runs its
 Python too. `fps=` (30 by default), `duration=` (the end of the last SMIL animation unless given),
 `renderer=`, `format=` and `encoder=` set the rest:
 
 ```python
-doc = svg.Document(100, 100)
+doc = vs.Document(100, 100)
 doc.circle(50, 50, 20, fill="tomato").animate.fade_in(duration=1)
 
 # doc.to_video(fps=30).save("fade.mp4")
@@ -243,37 +243,37 @@ doc
 
 Videos are kept in a cache by content: rendering the same drawing with the same settings again returns
 the cached file at once, and any change to the drawing at any frame renders anew. The cache holds the 64
-most recently used videos, up to 1 GB, and `svg.video.clear_cache()` empties it (`SVGWRITER_VIDEO_CACHE`
+most recently used videos, up to 1 GB, and `vs.video.clear_cache()` empties it (`VECSCRIPT_VIDEO_CACHE`
 moves it); `to_video(cache=False)` skips it.
 
 The built-in `"raster"` renderer returns raw RGBA frames. Any callable `renderer(document, seconds)` that
 returns PNG bytes or a uint8 `(H, W, 4)` array works, as does a `"module:function"` name or one registered
-with `@svg.registry.renderer` (`svg.video.renderers.list()` lists them; see
+with `@vs.registry.renderer` (`vs.video.renderers.list()` lists them; see
 [Extending: renderers](extending/formats.md#renderers)). A custom renderer is known to the cache only by
 its name, so pass `cache=False` while changing one.
 
-With no backend that can write the file, saving raises `svg.errors.FFmpegNotFoundError` before any
+With no backend that can write the file, saving raises `vs.errors.FFmpegNotFoundError` before any
 rendering; GIF, APNG and numbered PNG frames always work, through the built-in encoders. When ffmpeg runs
-but fails, `svg.errors.FFmpegError` carries its exit status and the end of its error output. A stalled
+but fails, `vs.errors.FFmpegError` carries its exit status and the end of its error output. A stalled
 ffmpeg is stopped, with every process it started, after two minutes without progress.
-`svg.video.find_ffmpeg()` returns the program svgwriter would run, or raises the same error.
+`vs.video.find_ffmpeg()` returns the program vecscript would run, or raises the same error.
 
-To work with frames rather than a video, `svg.video.frames(doc, fps=, duration=, renderer="raster")` yields
-each `svg.video.Frame` without encoding, and `update=` takes a function `update(doc, seconds)` that
+To work with frames rather than a video, `vs.video.frames(doc, fps=, duration=, renderer="raster")` yields
+each `vs.video.Frame` without encoding, and `update=` takes a function `update(doc, seconds)` that
 changes the drawing before each frame. A frame knows its `index`, `seconds`, `width` and `height`;
 `frame.save("frame.png")` writes it as PNG, JPEG or WebP and `frame.export("webp")` returns the file's
-bytes. `svg.video.frame_times(fps, duration)` lists the moments a render samples:
+bytes. `vs.video.frame_times(fps, duration)` lists the moments a render samples:
 
 ```python
-growing = svg.Document(100, 100)
+growing = vs.Document(100, 100)
 growing.circle(50, 50, 10, fill="teal")
 
 def grow(drawing, seconds):
     drawing[0].r = 10 + 30 * seconds              # changes the drawing itself
 
-shots = list(svg.video.frames(growing, fps=4, duration=1, renderer="raster", update=grow))
-print([(shot.index, shot.seconds) for shot in shots], svg.video.frame_times(4, 1))
-svg.show(growing, shots[-1])                     # the drawing as the last update left it, and that frame
+shots = list(vs.video.frames(growing, fps=4, duration=1, renderer="raster", update=grow))
+print([(shot.index, shot.seconds) for shot in shots], vs.video.frame_times(4, 1))
+vs.show(growing, shots[-1])                     # the drawing as the last update left it, and that frame
 ```
 
 ## Choosing a video backend
@@ -283,68 +283,68 @@ order:
 
 | Backend | Writes | Reads | Runs when |
 |---------|--------|-------|-----------|
-| `ffmpeg` | every container ffmpeg knows: `.mp4`, `.webm`, `.mov`, `.m4v`, `.mkv`, `.gif`, `.apng`, PNG frames | any video | the ffmpeg program is found (`SVGWRITER_FFMPEG`, else `PATH`) |
-| `pyav` | `.mp4`, `.m4v`, `.mov`, `.mkv`, `.webm` | any video | the optional `av` package is installed (`pip install "pysvgwriter[video]"`) |
+| `ffmpeg` | every container ffmpeg knows: `.mp4`, `.webm`, `.mov`, `.m4v`, `.mkv`, `.gif`, `.apng`, PNG frames | any video | the ffmpeg program is found (`VECSCRIPT_FFMPEG`, else `PATH`) |
+| `pyav` | `.mp4`, `.m4v`, `.mov`, `.mkv`, `.webm` | any video | the optional `av` package is installed (`pip install "vecscript[video]"`) |
 | `webcodecs` | `.mp4`, `.m4v`, `.mov`, `.webm` | the same | in the browser (Pyodide), through the page's `VideoEncoder` and `VideoDecoder` |
 | `builtin` | `.gif`, `.apng`, PNG frames | nothing | always |
 
 Each call takes the first backend that runs here and handles the file, so the same script makes MP4 with
-ffmpeg on a desktop and with WebCodecs in a browser, and GIF anywhere. `svgwriter doctor` lists the
+ffmpeg on a desktop and with WebCodecs in a browser, and GIF anywhere. `vecscript doctor` lists the
 backends and marks the one in use. To pick one, pass it per call or for the session:
 
 ```python
 doc.to_video(format="gif", encoder="builtin")              # this call only
-svg.video.backends.use("builtin")                          # from now on
-svg.video.backends.use(None)                               # automatic again
-with svg.video.backends.use("builtin"):                    # inside the block only
+vs.video.backends.use("builtin")                          # from now on
+vs.video.backends.use(None)                               # automatic again
+with vs.video.backends.use("builtin"):                    # inside the block only
     doc.to_video(format="apng")
 # doc.save("fade.mp4", encoder="pyav")                     # also doc.save, scene.save, footage.save
-# svg.video.Footage("clip.mp4", decoder="pyav")            # reading
+# vs.video.Footage("clip.mp4", decoder="pyav")            # reading
 ```
 
 Every API that writes video takes `encoder=` (`doc.to_video`, `doc.save` of a video file, `scene.to_video`,
-`scene.save`, `footage.save`, `sweep.save`, `svgwriter animate --encoder`), and `Footage` takes `decoder=`. A chosen
+`scene.save`, `footage.save`, `sweep.save`, `vecscript animate --encoder`), and `Footage` takes `decoder=`. A chosen
 backend that cannot handle the file raises a `ValueError` naming the ones that can. Settings live on the
-backend: `svg.video.backends.ffmpeg.configure(executable="/opt/ffmpeg/bin/ffmpeg")` is an ffmpeg backend
+backend: `vs.video.backends.ffmpeg.configure(executable="/opt/ffmpeg/bin/ffmpeg")` is an ffmpeg backend
 that runs that program, usable wherever a name is. Earlier versions spelled this `ffmpeg="/path"`, which now
 raises an error showing the new form.
 
-Your own backend subclasses `svg.video.VideoBackend`, names the suffixes it writes and reads, and registers
-with `svg.registry.video_backend.register(backend)`. Automatic selection tries it after the built-in ones,
+Your own backend subclasses `vs.video.VideoBackend`, names the suffixes it writes and reads, and registers
+with `vs.registry.video_backend.register(backend)`. Automatic selection tries it after the built-in ones,
 except that a backend naming a suffix comes before one that takes any file.
 
 ## Video in
 
-`svg.video.Footage(path)` reads a video lazily through a video backend (`decoder=` picks one, as above):
-`footage[i]` is frame `i` as an `svg.Image`, `footage.frame(seconds)` the frame shown at that time, and
+`vs.video.Footage(path)` reads a video lazily through a video backend (`decoder=` picks one, as above):
+`footage[i]` is frame `i` as an `vs.Image`, `footage.frame(seconds)` the frame shown at that time, and
 iterating streams every frame. Slices and `footage.trim(start, end)` (in seconds) are views of the same
 frames, so cutting costs nothing until a frame is used; `footage.save(path)` writes a view as a new file.
-`svg.video.Footage.from_array(frames, fps=)` makes footage from a `(count, height, width[, channels])` array
+`vs.video.Footage.from_array(frames, fps=)` makes footage from a `(count, height, width[, channels])` array
 or a list of images. `len(footage)` is the frame count, and `fps`, `duration` (seconds), `width`, `height`
 and `poster` (the first frame) describe it:
 
 ```python
 import numpy as np
 
-fade = svg.video.Footage.from_array(np.linspace(0, 1, 12)[:, None, None] * np.ones((12, 45, 80)), fps=6)
+fade = vs.video.Footage.from_array(np.linspace(0, 1, 12)[:, None, None] * np.ones((12, 45, 80)), fps=6)
 print(len(fade), fade.fps, fade.duration, fade.width, fade.height)
 second = fade.trim(1, 2)                  # a view of the second second
-svg.show(fade[0], second[0], fade.frame(1.9))
+vs.show(fade[0], second[0], fade.frame(1.9))
 ```
 
 In the browser, frames come from the page's WebCodecs decoder, which only answers asynchronously:
-`footage = await svg.video.Footage("clip.mp4").load_async()` decodes every frame once, and the footage it
+`footage = await vs.video.Footage("clip.mp4").load_async()` decodes every frame once, and the footage it
 returns works like any other. Under JavaScript Promise Integration, `footage[i]` also works directly. MP4, MOV
 (H.264, VP9) and WebM (VP8, VP9, H.264) files are read this way; the alpha channel of a transparent WebM
 is not.
 
 ## Video in a drawing
 
-`doc.video(source, x, y, width, height)` places an `svg.Video`: footage (or a video file) that plays with
+`doc.video(source, x, y, width, height)` places an `vs.Video`: footage (or a video file) that plays with
 the document. `doc.add(footage)` does the same at the origin.
 
 ```python
-doc = svg.Document(320, 180)
+doc = vs.Document(320, 180)
 clip = doc.video("footage.mp4", 0, 0, 320, 180, start=5, controls=True, loop=True)
 doc.text("Live", x=16, y=32, fill="white")
 doc.save("page.svg")      # plays in a browser
@@ -369,14 +369,14 @@ What each output does with a video:
 | PNG, PDF, EPS and other stills | the poster; `doc.snapshot(t)` shows the frame at that moment |
 | `to_video()`, `.mp4`, `.gif`, ... | the footage frame by frame in time with the document, through any filter on the video |
 | PowerPoint | the file embedded as a movie, with the poster |
-| Opening a saved SVG | an `svg.Video` again; a relative path is found next to the SVG file |
+| Opening a saved SVG | an `vs.Video` again; a relative path is found next to the SVG file |
 
 A filter on the video applies to every frame in every output, browsers included. Footage made with
 `Footage.from_array` has no file to play, so it is written as its poster. With `autoplay=False` the
 poster stays until `video.time` changes, so a scene's `step` can drive the footage by hand:
 
 ```python
-class Overlay(svg.video.Scene):
+class Overlay(vs.video.Scene):
     width, height, duration = 320, 180, 3.0
 
     def build(self, doc):

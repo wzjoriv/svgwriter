@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="220" height="90" viewBox="0 0 220 90" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="s81d627_svgwriter-theme" type="text/css">.s81d627_role-lettering { fill:#1f2933 }</style>
+  <style id="sa34c21_vecscript-theme" type="text/css">.sa34c21_role-lettering { fill:#1f2933 }</style>
   <defs>
-    <linearGradient id="s81d627_linearGradient1" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="sa34c21_linearGradient1" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="white"/>
       <stop offset="1" stop-color="black"/>
     </linearGradient>
-    <symbol id="s81d627_spare"/>
+    <symbol id="sa34c21_spare"/>
   </defs>
   <circle cx="90" cy="45" r="30" fill="tomato"/>
   <circle cx="140" cy="45" r="30" fill="teal"/>
   <circle cx="40" cy="45" r="30" fill="gold"/>
-  <text x="20" y="52" font-size="28" font-weight="bold" class="s81d627_role-lettering" fill="#1f2933">Behind?</text>
-  <rect x="0" y="0" width="200" height="100" fill="url(#s81d627_linearGradient1) #808080"/>
+  <text x="20" y="52" font-size="28" font-weight="bold" class="sa34c21_role-lettering" fill="#1f2933">Behind?</text>
+  <rect x="0" y="0" width="200" height="100" fill="url(#sa34c21_linearGradient1) #808080"/>
 </svg>

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="144" height="174" viewBox="0 0 144 174" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="sd8882f_svgwriter-theme" type="text/css">.sd8882f_role-lettering { fill:#1f2933 }</style>
+  <style id="sabd4bc_vecscript-theme" type="text/css">.sabd4bc_role-lettering { fill:#1f2933 }</style>
   <rect x="0" y="0" width="100%" height="100%" fill="white"/>
   <rect x="12" y="12" width="120" height="150" rx="6" fill="none" stroke="#cbd5e1"/>
   <path d="M82.1976 61.2776 L105 64.591 L88.5 80.6746 L92.3951 103.3849 L72 92.6625 L51.6049 103.3849 L55.5 80.6746 L39 64.591 L61.8024 61.2776 L72 40.6151 Z" fill="black"/>
-  <text x="72" y="132" font-size="11" text-anchor="middle" class="sd8882f_role-lettering" fill="#1f2933">star</text>
+  <text x="72" y="132" font-size="11" text-anchor="middle" class="sabd4bc_role-lettering" fill="#1f2933">star</text>
   <text x="72" y="147" fill="#64748b" font-size="11" text-anchor="middle">U+E000</text>
 </svg>

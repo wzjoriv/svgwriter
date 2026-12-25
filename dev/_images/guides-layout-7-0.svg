@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="83.775" viewBox="-8.5 -8.5 123.0044 51.5234" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="s58466f_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s58466f_role-lettering { fill:#1f2933 }</style>
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:10,&quot;parts&quot;:{&quot;box&quot;:{&quot;fill&quot;:&quot;#fef3c7&quot;,&quot;stroke&quot;:&quot;#f59e0b&quot;}}}" svgwriter:hash="3f2097ccd504d9c4">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="83.775" viewBox="-8.5 -8.5 123.0044 51.5234" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="sd5e6f1_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.sd5e6f1_role-lettering { fill:#1f2933 }</style>
+  <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:10,&quot;parts&quot;:{&quot;box&quot;:{&quot;fill&quot;:&quot;#fef3c7&quot;,&quot;stroke&quot;:&quot;#f59e0b&quot;}}}" vecscript:hash="3f2097ccd504d9c4">
     <rect x="0" y="0" width="106.0044" height="34.5234" fill="#fef3c7" stroke="#f59e0b"/>
-    <text font-size="13" transform="translate(10 21.7686)" class="s58466f_role-lettering" fill="#1f2933">Styled by hand</text>
+    <text font-size="13" transform="translate(10 21.7686)" class="sd5e6f1_role-lettering" fill="#1f2933">Styled by hand</text>
   </g>
 </svg>

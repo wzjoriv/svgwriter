@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>9.1 Live preview - svgwriter</title>
+        <title>9.1 Live preview - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
 
 <div class="announcement">
   <aside class="announcement-content">
-     Development docs for the next release. <a href="https://wzjoriv.github.io/svgwriter/stable/">Stable docs</a>. 
+     Development docs for the next release. <a href="https://wzjoriv.github.io/vecscript/stable/">Stable docs</a>. 
   </aside>
 </div>
 
@@ -175,7 +175,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../../../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -199,12 +199,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="current">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="current">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -441,7 +441,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -471,12 +471,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/09_interactivity/01_live_preview/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/09_interactivity/01_live_preview/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/09_interactivity/01_live_preview/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/09_interactivity/01_live_preview/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -495,12 +495,12 @@
         <article role="main" id="furo-main-content">
           <section id="live-preview">
 <span id="91-live-preview"></span><h1>9.1 Live preview<a class="headerlink" href="#live-preview" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/09_interactivity/01_live_preview/live_preview.ipynb"><code class="docutils literal notranslate"><span class="pre">live_preview.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/09_interactivity/01_live_preview/live_preview.py"><code class="docutils literal notranslate"><span class="pre">live_preview.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/09_interactivity/01_live_preview">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/09_interactivity/01_live_preview/live_preview.ipynb"><code class="docutils literal notranslate"><span class="pre">live_preview.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/09_interactivity/01_live_preview/live_preview.py"><code class="docutils literal notranslate"><span class="pre">live_preview.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/09_interactivity/01_live_preview">the lesson folder</a></p>
 <p>You will build: a badge you watch change as you work on it, shown step by step, side by side and at a moment
 of its animation, then tuned with sliders.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">live_preview.py</span></code>: the pictures open in one browser tab that updates
 as the script runs. Or open <code class="docutils literal notranslate"><span class="pre">live_preview.ipynb</span></code>, where they appear under each cell.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">show()</span></code> shows a picture now, wherever the code runs. In a notebook it lands under the cell, even from the
@@ -510,16 +510,16 @@ one step per loop.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">FONT</span> <span class="o">=</span> <span class="s2">"Arial, Helvetica, sans-serif"</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">badge</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"#2563eb"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">badge</span><span class="p">(</span><span class="n">size</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"#2563eb"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">vs</span><span class="o">.</span><span class="n">Group</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A round badge *size* units across with a star in the middle."""</span>
-    <span class="n">ring</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">()</span>
+    <span class="n">ring</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">group</span><span class="p">()</span>
     <span class="n">ring</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="n">size</span> <span class="o">/</span> <span class="mi">12</span><span class="p">)</span>
-    <span class="n">ring</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">4</span><span class="p">,</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">9</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">))</span>
+    <span class="n">ring</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">4</span><span class="p">,</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">9</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">ring</span>
 
 
 <span class="k">for</span> <span class="n">size</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">100</span><span class="p">):</span>
-    <span class="n">frame</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
+    <span class="n">frame</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
     <span class="n">frame</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">badge</span><span class="p">(</span><span class="n">size</span><span class="p">))</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
     <span class="n">frame</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
 </pre></div>
@@ -530,15 +530,15 @@ one step per loop.</p>
 </a>
 <a class="reference internal image-reference" href="../../../_images/03-3.svg"><img alt="Figure 3 of Live preview" class="align-center" src="../../../_images/03-3.svg" style="width: 120px;" />
 </a>
-<p><code class="docutils literal notranslate"><span class="pre">svg.show(a,</span> <span class="pre">b,</span> <span class="pre">c)</span></code> puts several pictures side by side in one view, handy for comparing versions.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">badge</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="s2">"#2563eb"</span><span class="p">),</span> <span class="n">badge</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="s2">"#16a34a"</span><span class="p">),</span> <span class="n">badge</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="s2">"#dc2626"</span><span class="p">))</span>
+<p><code class="docutils literal notranslate"><span class="pre">vs.show(a,</span> <span class="pre">b,</span> <span class="pre">c)</span></code> puts several pictures side by side in one view, handy for comparing versions.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">badge</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="s2">"#2563eb"</span><span class="p">),</span> <span class="n">badge</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="s2">"#16a34a"</span><span class="p">),</span> <span class="n">badge</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="s2">"#dc2626"</span><span class="p">))</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/05-130.svg"><img alt="Figure 4 of Live preview" class="align-center" src="../../../_images/05-130.svg" style="width: 480px;" />
 </a>
 <p>An animation can be shown at one moment: <code class="docutils literal notranslate"><span class="pre">seconds=</span></code> picks the time. The badge spins once a second, so at
 0.125 seconds it has turned an eighth of the way.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
 <span class="n">spinner</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">badge</span><span class="p">(</span><span class="mi">100</span><span class="p">))</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
 <span class="n">spinner</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">spin</span><span class="p">(</span><span class="n">duration</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">repeat</span><span class="o">=</span><span class="s2">"indefinite"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="mf">0.125</span><span class="p">)</span>
@@ -548,9 +548,9 @@ one step per loop.</p>
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">explore</span></code> adds controls to one shape: sliders for its numbers and a color picker for its paint. Every
 change is applied to the shape, and <code class="docutils literal notranslate"><span class="pre">.code()</span></code> gives the call that makes it as it is now. In a notebook the
-controls sit beside the picture (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[widget]&quot;</span></code>); in a script they open in the browser
+controls sit beside the picture (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;vecscript[widget]&quot;</span></code>); in a script they open in the browser
 tab. Here the sliders are moved from code.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dot</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f59e0b"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">dot</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f59e0b"</span><span class="p">)</span>
 <span class="n">view</span> <span class="o">=</span> <span class="n">dot</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">r</span><span class="o">=</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">55</span><span class="p">))</span>
 <span class="n">view</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">r</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0ea5e9"</span><span class="p">)</span>
 <span class="n">view</span><span class="o">.</span><span class="n">code</span><span class="p">()</span>
@@ -621,15 +621,15 @@ hovers.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=416ed1e6"></script>
-    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../../../_static/navigation.js?v=6ccee884"></script>
+    <script src="../../../_static/replay.js?v=6d11a48d"></script>
+    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../../../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

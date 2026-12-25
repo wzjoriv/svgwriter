@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="96.8115" viewBox="-7.4468 -5.0838 95.374 46.1665" version="1.1">
-  <style id="s7c6f5a_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s7c6f5a_role-chart-title { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:18px;font-weight:700 }
-.s7c6f5a_role-chart-subtitle { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }</style>
-  <g svgwriter:component="charts.title" svgwriter:params="{&quot;title&quot;:&quot;Revenue&quot;,&quot;subtitle&quot;:&quot;2026, by quarter&quot;,&quot;width&quot;:null,&quot;text_align&quot;:&quot;start&quot;}" svgwriter:hash="92a17411199a065f">
-    <text x="0" y="15.3" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="18px" font-weight="700" class="s7c6f5a_role-chart-title">Revenue</text>
-    <text x="0" y="30.8" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s7c6f5a_role-chart-subtitle">2026, by quarter</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="96.8115" viewBox="-7.4468 -5.0838 95.374 46.1665" version="1.1">
+  <style id="s27360d_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s27360d_role-chart-title { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:18px;font-weight:700 }
+.s27360d_role-chart-subtitle { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }</style>
+  <g vecscript:component="charts.title" vecscript:params="{&quot;title&quot;:&quot;Revenue&quot;,&quot;subtitle&quot;:&quot;2026, by quarter&quot;,&quot;width&quot;:null,&quot;text_align&quot;:&quot;start&quot;}" vecscript:hash="92a17411199a065f">
+    <text x="0" y="15.3" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="18px" font-weight="700" class="s27360d_role-chart-title">Revenue</text>
+    <text x="0" y="30.8" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s27360d_role-chart-subtitle">2026, by quarter</text>
   </g>
 </svg>

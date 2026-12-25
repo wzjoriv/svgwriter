@@ -3,11 +3,11 @@
 Draw pictures, diagrams, animations, slides and fonts with plain Python, one small lesson at a time.
 
 ```console
-$ pip install pysvgwriter
+$ pip install vecscript
 ```
 
 The course has twelve modules, from a first drawing to 3D, interactivity, export and data graphics, and ends
-with a capstone. Most modules end with a small project that puts their skills together. Some lessons need an extra: `pip install "pysvgwriter[office]"` for
+with a capstone. Most modules end with a small project that puts their skills together. Some lessons need an extra: `pip install "vecscript[office]"` for
 PowerPoint, `[math]` for formulas, `[3d]` for 3D, `[widget]` for notebook controls and `[fonts]` for making fonts.
 
 **Start here: [1.1 Your first drawing](01_basics/01_first_drawing/index.md).** Each lesson folder holds a script, a
@@ -103,6 +103,6 @@ In a hurry? These ten lessons cover the essentials in about an hour:
 | 11.2 | [Charts](11_data_graphics/02_charts/index.md) | A dashboard of native charts with a title and legend, and a matplotlib figure |
 | 11.3 | [Maps](11_data_graphics/03_maps/index.md) | A map of a made-up island from GeoJSON |
 | **12** | **[Capstone](12_capstone/index.md)** | |
-| 12.1 | [Project files](12_capstone/01_project_files/index.md) | Social cards for a book club, from svgwriter new to build |
+| 12.1 | [Project files](12_capstone/01_project_files/index.md) | Social cards for a book club, from vecscript new to build |
 | 12.2 | [Logo](12_capstone/02_logo/index.md) | An app logo in three versions, with PNGs, favicon and app icons |
 | 12.3 | [Project: brand kit](12_capstone/03_project_brand_kit/index.md) | A bakery's logo, palette, business card and banner from one hue |

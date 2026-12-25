@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="117.2414" viewBox="-18 6 116 68" version="1.1">
-  <style id="sc65c77_svgwriter-theme" type="text/css">.sc65c77_role-arrow-head { fill:#1f2933;stroke:none }</style>
+  <style id="s88e891_vecscript-theme" type="text/css">.s88e891_role-arrow-head { fill:#1f2933;stroke:none }</style>
   <g>
-    <marker id="sc65c77_marker1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <polygon points="-0.5303,0.5303 9.4697,10.5303 10.5303,9.4697 0.5303,-0.5303" fill="#1f2933" class="sc65c77_role-arrow-head" stroke="none"/>
-      <polygon points="0.5303,10.5303 10.5303,0.5303 9.4697,-0.5303 -0.5303,9.4697" fill="#1f2933" class="sc65c77_role-arrow-head" stroke="none"/>
+    <marker id="s88e891_marker1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <polygon points="-0.5303,0.5303 9.4697,10.5303 10.5303,9.4697 0.5303,-0.5303" fill="#1f2933" class="s88e891_role-arrow-head" stroke="none"/>
+      <polygon points="0.5303,10.5303 10.5303,0.5303 9.4697,-0.5303 -0.5303,9.4697" fill="#1f2933" class="s88e891_role-arrow-head" stroke="none"/>
     </marker>
-    <polyline points="0,56 40,24 80,56" marker-end="url(#sc65c77_marker1)" marker-mid="url(#sc65c77_marker1)" marker-start="url(#sc65c77_marker1)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+    <polyline points="0,56 40,24 80,56" marker-end="url(#s88e891_marker1)" marker-mid="url(#s88e891_marker1)" marker-start="url(#s88e891_marker1)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
   </g>
 </svg>

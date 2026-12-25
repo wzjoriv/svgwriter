@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Diagrams and graphs - svgwriter</title>
+        <title>Diagrams and graphs - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
 
 <div class="announcement">
   <aside class="announcement-content">
-     Development docs for the next release. <a href="https://wzjoriv.github.io/svgwriter/stable/">Stable docs</a>. 
+     Development docs for the next release. <a href="https://wzjoriv.github.io/vecscript/stable/">Stable docs</a>. 
   </aside>
 </div>
 
@@ -175,7 +175,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -199,12 +199,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="current">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="current">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -441,7 +441,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -471,12 +471,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/diagrams.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/guides/diagrams.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/diagrams.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/guides/diagrams.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -507,13 +507,13 @@ saving and the other formats are in <a class="reference internal" href="export.h
 </thead>
 <tbody>
 <tr class="row-even"><td><p>draw a <code class="docutils literal notranslate"><span class="pre">.dot</span></code>, <code class="docutils literal notranslate"><span class="pre">.mmd</span></code>, <code class="docutils literal notranslate"><span class="pre">.puml</span></code> or <code class="docutils literal notranslate"><span class="pre">.d2</span></code> file</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.Document.open(path)</span></code> (<a class="reference internal" href="#diagram-languages">Diagram languages</a>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vs.Document.open(path)</span></code> (<a class="reference internal" href="#diagram-languages">Diagram languages</a>)</p></td>
 </tr>
 <tr class="row-odd"><td><p>turn shapes and connectors into DOT, Mermaid or D2 source</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">doc.export(&quot;dot&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;flow.mmd&quot;)</span></code> (<a class="reference internal" href="#diagram-languages">below</a>)</p></td>
 </tr>
 <tr class="row-even"><td><p>draw a networkx, igraph or rustworkx graph</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">doc.add(G)</span></code> or <code class="docutils literal notranslate"><span class="pre">svg.graphs.draw(G,</span> <span class="pre">...)</span></code> (<a class="reference internal" href="#graphs">Graphs</a>)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doc.add(G)</span></code> or <code class="docutils literal notranslate"><span class="pre">vs.graphs.draw(G,</span> <span class="pre">...)</span></code> (<a class="reference internal" href="#graphs">Graphs</a>)</p></td>
 </tr>
 <tr class="row-odd"><td><p>hand a diagram to draw.io or Excalidraw, or read one</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">doc.save(&quot;flow.drawio&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;flow.excalidraw&quot;)</span></code> (<a class="reference internal" href="#draw-io">draw.io</a>, <a class="reference internal" href="#excalidraw">Excalidraw</a>)</p></td>
@@ -526,18 +526,18 @@ line glued to two shapes, which follows them when they move (<a class="reference
 <section id="diagrams">
 <span id="diagram-languages"></span><h2>Diagram languages<a class="headerlink" href="#diagrams" title="Link to this heading">¶</a></h2>
 <p>Graphviz (<code class="docutils literal notranslate"><span class="pre">.dot</span></code>, <code class="docutils literal notranslate"><span class="pre">.gv</span></code>) and Mermaid (<code class="docutils literal notranslate"><span class="pre">.mmd</span></code>, <code class="docutils literal notranslate"><span class="pre">.mermaid</span></code>) files load through their own command-line
-tools, so layouts match what those tools draw: <code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;graph.dot&quot;)</span></code> runs <code class="docutils literal notranslate"><span class="pre">dot</span> <span class="pre">-Tsvg</span></code>, and
-<code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;flow.mmd&quot;)</span></code> runs <code class="docutils literal notranslate"><span class="pre">mmdc</span></code> with SVG (not HTML) labels. The result is an ordinary document to
+tools, so layouts match what those tools draw: <code class="docutils literal notranslate"><span class="pre">vs.Document.open(&quot;graph.dot&quot;)</span></code> runs <code class="docutils literal notranslate"><span class="pre">dot</span> <span class="pre">-Tsvg</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">vs.Document.open(&quot;flow.mmd&quot;)</span></code> runs <code class="docutils literal notranslate"><span class="pre">mmdc</span></code> with SVG (not HTML) labels. The result is an ordinary document to
 edit, combine or export to any format. Install Graphviz or <code class="docutils literal notranslate"><span class="pre">&#64;mermaid-js/mermaid-cli</span></code>, or point
-<code class="docutils literal notranslate"><span class="pre">SVGWRITER_DOT</span></code> / <code class="docutils literal notranslate"><span class="pre">SVGWRITER_MMDC</span></code> at the executables; a missing tool raises <code class="docutils literal notranslate"><span class="pre">DiagramToolError</span></code> with
-the install hint. A tool gets 60 seconds before it is stopped: <code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;flow.mmd&quot;,</span> <span class="pre">timeout=180)</span></code>
-allows more for one file, and the <code class="docutils literal notranslate"><span class="pre">SVGWRITER_TOOL_TIMEOUT</span></code> environment variable (in seconds) for every call,
+<code class="docutils literal notranslate"><span class="pre">VECSCRIPT_DOT</span></code> / <code class="docutils literal notranslate"><span class="pre">VECSCRIPT_MMDC</span></code> at the executables; a missing tool raises <code class="docutils literal notranslate"><span class="pre">DiagramToolError</span></code> with
+the install hint. A tool gets 60 seconds before it is stopped: <code class="docutils literal notranslate"><span class="pre">vs.Document.open(&quot;flow.mmd&quot;,</span> <span class="pre">timeout=180)</span></code>
+allows more for one file, and the <code class="docutils literal notranslate"><span class="pre">VECSCRIPT_TOOL_TIMEOUT</span></code> environment variable (in seconds) for every call,
 LaTeX included.
 Without <code class="docutils literal notranslate"><span class="pre">mmdc</span></code>, Mermaid flowcharts (<code class="docutils literal notranslate"><span class="pre">graph</span></code> / <code class="docutils literal notranslate"><span class="pre">flowchart</span></code>: node shapes, edge styles and labels, chains, <code class="docutils literal notranslate"><span class="pre">&amp;</span></code>
-groups, subgraphs) are parsed and laid out by svgwriter itself, so they need no tool at all.</p>
+groups, subgraphs) are parsed and laid out by vecscript itself, so they need no tool at all.</p>
 <p>PlantUML (<code class="docutils literal notranslate"><span class="pre">.puml</span></code>) and D2 (<code class="docutils literal notranslate"><span class="pre">.d2</span></code>) load the same way through <code class="docutils literal notranslate"><span class="pre">plantuml</span></code> and <code class="docutils literal notranslate"><span class="pre">d2</span></code>. Math comes from LaTeX
-itself: <code class="docutils literal notranslate"><span class="pre">svg.latex(r&quot;\int_0^1</span> <span class="pre">x^2\,dx</span> <span class="pre">=</span> <span class="pre">\frac{1}{3}&quot;,</span> <span class="pre">display=True)</span></code> returns the typeset formula as
-outlines. Without TeX it falls back to Ziamath (pure Python, <code class="docutils literal notranslate"><span class="pre">pysvgwriter[math]</span></code>) and then to matplotlib’s
+itself: <code class="docutils literal notranslate"><span class="pre">vs.latex(r&quot;\int_0^1</span> <span class="pre">x^2\,dx</span> <span class="pre">=</span> <span class="pre">\frac{1}{3}&quot;,</span> <span class="pre">display=True)</span></code> returns the typeset formula as
+outlines. Without TeX it falls back to Ziamath (pure Python, <code class="docutils literal notranslate"><span class="pre">vecscript[math]</span></code>) and then to matplotlib’s
 mathtext; <code class="docutils literal notranslate"><span class="pre">engine=&quot;tex&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ziamath&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;mathtext&quot;</span></code> picks one. MathML, AsciiMath, text equations and
 conversions are in <a class="reference internal" href="equations.html"><span class="std std-doc">Equations</span></a>.</p>
 <p>The other way, a drawing of shapes joined by connectors saves as DOT, Mermaid or D2 source: each shape a
@@ -546,9 +546,9 @@ connector joins (or that has text centered on it) becomes a node with that text 
 dashes; and each group holding two or more nodes a cluster, subgraph or container. DOT also keeps every node’s
 place, so <code class="docutils literal notranslate"><span class="pre">neato</span> <span class="pre">-n</span></code> draws the same layout while <code class="docutils literal notranslate"><span class="pre">dot</span></code> lays it out anew. Anything else on the page is left out
 and reported.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
 <span class="n">ask</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"ask"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#a5d8ff"</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Ask"</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">ask</span><span class="o">.</span><span class="n">center</span>   <span class="c1"># a text centered on a shape is its label</span>
 <span class="n">done</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"done"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">ask</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
@@ -573,8 +573,8 @@ and <code class="docutils literal notranslate"><span class="pre">&quot;flow.d2&q
 <section id="graphs">
 <h2>Graphs<a class="headerlink" href="#graphs" title="Link to this heading">¶</a></h2>
 <p>networkx, python-igraph and rustworkx graphs draw themselves: <code class="docutils literal notranslate"><span class="pre">doc.add(G)</span></code>, or
-<code class="docutils literal notranslate"><span class="pre">svg.graphs.draw(G,</span> <span class="pre">layout=&quot;circular&quot;,</span> <span class="pre">node_radius=8)</span></code> for options. Install the library
-with <code class="docutils literal notranslate"><span class="pre">pysvgwriter[graph]</span></code> (all three), or install just the one you use.
+<code class="docutils literal notranslate"><span class="pre">vs.graphs.draw(G,</span> <span class="pre">layout=&quot;circular&quot;,</span> <span class="pre">node_radius=8)</span></code> for options. Install the library
+with <code class="docutils literal notranslate"><span class="pre">vecscript[graph]</span></code> (all three), or install just the one you use.
 Nodes are circles with ids <code class="docutils literal notranslate"><span class="pre">node-&lt;name&gt;</span></code>, edges are lines (arcs when a directed edge runs both ways)
 with arrowheads for directed graphs, and node or edge attributes (<code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">radius</span></code>, <code class="docutils literal notranslate"><span class="pre">label</span></code>,
 <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">width</span></code>) style single items; <code class="docutils literal notranslate"><span class="pre">edge_labels=True</span></code> writes each edge’s <code class="docutils literal notranslate"><span class="pre">label</span></code> or <code class="docutils literal notranslate"><span class="pre">weight</span></code>.
@@ -582,15 +582,15 @@ The colors and the label font come from the theme’s <code class="docutils lite
 <code class="docutils literal notranslate"><span class="pre">graph.label</span></code> and <code class="docutils literal notranslate"><span class="pre">graph.edge.label</span></code> roles, so a theme and its dark side restyle the graph;
 <code class="docutils literal notranslate"><span class="pre">node_fill=</span></code>, <code class="docutils literal notranslate"><span class="pre">edge_stroke=</span></code> and <code class="docutils literal notranslate"><span class="pre">edge_width=</span></code> set them for one drawing. The layout is fitted into a square
 <code class="docutils literal notranslate"><span class="pre">size=</span></code> units on a side (400); <code class="docutils literal notranslate"><span class="pre">node_radius=</span></code> sizes the nodes without a <code class="docutils literal notranslate"><span class="pre">radius</span></code> (12) and <code class="docutils literal notranslate"><span class="pre">labels=False</span></code>
-leaves the names out. <code class="docutils literal notranslate"><span class="pre">svg.graphs.is_graph(obj)</span></code> says whether an object is a graph svgwriter can draw.</p>
+leaves the names out. <code class="docutils literal notranslate"><span class="pre">vs.graphs.is_graph(obj)</span></code> says whether an object is a graph vecscript can draw.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">igraph</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ig</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
 <span class="n">g</span> <span class="o">=</span> <span class="n">ig</span><span class="o">.</span><span class="n">Graph</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)],</span> <span class="n">directed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">g</span><span class="o">.</span><span class="n">vs</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">,</span> <span class="s2">"c"</span><span class="p">]</span>
 <span class="n">g</span><span class="o">.</span><span class="n">es</span><span class="p">[</span><span class="s2">"weight"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
-<span class="n">graph</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
-<span class="n">graph</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">graphs</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"kamada_kawai"</span><span class="p">,</span> <span class="n">edge_labels</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="n">graph</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">graph</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">graphs</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">g</span><span class="p">,</span> <span class="n">layout</span><span class="o">=</span><span class="s2">"kamada_kawai"</span><span class="p">,</span> <span class="n">edge_labels</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 <span class="n">graph</span><span class="o">.</span><span class="n">fit_to_content</span><span class="p">(</span><span class="n">padding</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>                    <span class="c1"># the page wraps the drawing, with a margin</span>
 </pre></div>
 </div>
@@ -611,9 +611,9 @@ object that is not a graph raises a <code class="docutils literal notranslate"><
 <section id="draw-io">
 <span id="drawio"></span><h2>draw.io<a class="headerlink" href="#draw-io" title="Link to this heading">¶</a></h2>
 <p>draw.io (diagrams.net) files go both ways, and every part stays editable in draw.io:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">260</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">260</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
 <span class="n">ask</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#dae8fc"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#6c8ebf"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Ask"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">ask</span><span class="o">.</span><span class="n">center</span>
 <span class="n">done</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">ellipse</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#d5e8d4"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#82b366"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">ask</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span>
@@ -621,8 +621,8 @@ object that is not a graph raises a <code class="docutils literal notranslate"><
 
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"flow.drawio"</span><span class="p">)</span>          <span class="c1"># open it in draw.io and move the boxes: the arrow follows</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"flow.drawio.svg"</span><span class="p">)</span>      <span class="c1"># an SVG picture that draw.io also opens as the diagram</span>
-<span class="n">again</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"flow.drawio"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">again</span><span class="p">)</span>
+<span class="n">again</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"flow.drawio"</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">again</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -641,7 +641,7 @@ where it leaves and meets each shape and its bends.</p></li>
 shape’s label; other text becomes text cells with its font, size, weight, style, color and rotation,
 set so the baseline stays where it was.</p></li>
 <li><p>Each shape and connector keeps its element id as its cell id, and reading gives the ids back.</p></li>
-<li><p>A group of two or more shapes becomes a draw.io group, each <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code> a draw.io layer (hidden and
+<li><p>A group of two or more shapes becomes a draw.io group, each <code class="docutils literal notranslate"><span class="pre">vs.Layer</span></code> a draw.io layer (hidden and
 locked kept), each link a link, each picture a picture, and each document of a list a page named by
 its <code class="docutils literal notranslate"><span class="pre">accessible_title</span></code> (else <code class="docutils literal notranslate"><span class="pre">Page-1</span></code>, <code class="docutils literal notranslate"><span class="pre">Page-2</span></code>, …).</p></li>
 <li><p>Gradients become draw.io’s two-color gradients along a side or radial ones, filters and masks pictures
@@ -657,26 +657,26 @@ ellipses, rhombuses, triangles, hexagons, parallelograms, cylinders, documents, 
 the other common shapes are drawn from their outlines, inline stencils from their paths, labels as text by
 their alignment and spacing, edges between two shapes as connectors glued to them, other edges as paths
 through their waypoints, with arrowheads as markers and an edge’s label as the connector’s <code class="docutils literal notranslate"><span class="pre">label</span></code>. Groups and containers become groups, layers
-<code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code>s, links links. Shapes from draw.io’s online libraries (AWS, Azure, …) come in as their boxes
+<code class="docutils literal notranslate"><span class="pre">vs.Layer</span></code>s, links links. Shapes from draw.io’s online libraries (AWS, Azure, …) come in as their boxes
 with their labels, and rich-text labels as plain text; the reading’s one report lists them
-(<code class="docutils literal notranslate"><span class="pre">reading</span> <span class="pre">drawio:</span> <span class="pre">1</span> <span class="pre">draw.io</span> <span class="pre">shape</span> <span class="pre">drawn</span> <span class="pre">as</span> <span class="pre">its</span> <span class="pre">box:</span> <span class="pre">...</span></code>). A file svgwriter wrote
+(<code class="docutils literal notranslate"><span class="pre">reading</span> <span class="pre">drawio:</span> <span class="pre">1</span> <span class="pre">draw.io</span> <span class="pre">shape</span> <span class="pre">drawn</span> <span class="pre">as</span> <span class="pre">its</span> <span class="pre">box:</span> <span class="pre">...</span></code>). A file vecscript wrote
 keeps its page; any other diagram is fitted to its drawing.</p>
 </section>
 <section id="excalidraw">
 <h2>Excalidraw<a class="headerlink" href="#excalidraw" title="Link to this heading">¶</a></h2>
 <p>Excalidraw scenes go both ways too, and a diagram stays a diagram there: boxes are Excalidraw boxes and
 arrows stay bound to them.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">260</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">260</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
 <span class="n">ask</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#a5d8ff"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#1e1e1e"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Ask"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">ask</span><span class="o">.</span><span class="n">center</span>
 <span class="n">done</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">ellipse</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#b2f2bb"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#1e1e1e"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">ask</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">ask</span><span class="p">,</span> <span class="n">done</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#1e1e1e"</span><span class="p">,</span> <span class="n">marker_end</span><span class="o">=</span><span class="s2">"arrow"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"yes"</span><span class="p">)</span>
 
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"flow.excalidraw"</span><span class="p">)</span>       <span class="c1"># drag a box in Excalidraw: the arrow stays bound</span>
-<span class="n">again</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"flow.excalidraw"</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">again</span><span class="p">)</span>
+<span class="n">again</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"flow.excalidraw"</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">again</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -686,20 +686,20 @@ arrows stay bound to them.</p>
 <li><p>Rectangles (corners up to a quarter of the shorter side rounded), ellipses and diamonds stay Excalidraw
 shapes; other outlines become <code class="docutils literal notranslate"><span class="pre">line</span></code> elements, pictures image elements.</p></li>
 <li><p>A connector whose ends are drawn becomes an arrow bound to both shapes; elbow connectors keep their
-bends and curved ones curve. Markers become arrowheads (<code class="docutils literal notranslate"><span class="pre">svg.markers.arrow</span></code> a triangle, <code class="docutils literal notranslate"><span class="pre">open_arrow</span></code> an
+bends and curved ones curve. Markers become arrowheads (<code class="docutils literal notranslate"><span class="pre">vs.markers.arrow</span></code> a triangle, <code class="docutils literal notranslate"><span class="pre">open_arrow</span></code> an
 arrow, <code class="docutils literal notranslate"><span class="pre">dot</span></code>, <code class="docutils literal notranslate"><span class="pre">bar</span></code>, <code class="docutils literal notranslate"><span class="pre">diamond</span></code>, the hollow ones and <code class="docutils literal notranslate"><span class="pre">crow_foot</span></code> their Excalidraw kinds), and the
 connector’s <code class="docutils literal notranslate"><span class="pre">label</span></code> is text bound to the arrow.</p></li>
 <li><p>A text centered on the shape drawn just before it is bound to that shape as its label.</p></li>
 <li><p>Groups of two or more shapes become Excalidraw groups, element ids Excalidraw ids, links links, and a
 locked layer locks its elements. Each element’s layer, a connector’s kind and its arrowhead sizes go in
-the element’s <code class="docutils literal notranslate"><span class="pre">customData</span></code>, under <code class="docutils literal notranslate"><span class="pre">&quot;svgwriter&quot;</span></code>, which Excalidraw keeps.</p></li>
+the element’s <code class="docutils literal notranslate"><span class="pre">customData</span></code>, under <code class="docutils literal notranslate"><span class="pre">&quot;vecscript&quot;</span></code>, which Excalidraw keeps.</p></li>
 <li><p>Gradients are drawn as their average color, holes filled, bold and italic text in its regular face, and
 dash patterns as Excalidraw’s dashed or dotted line; the export’s report says which.</p></li>
 </ul>
 <p>Reading takes scenes from Excalidraw and its clipboard JSON. Shapes, lines (curved where Excalidraw rounds
 them), freedraw, text and images come in as SVG; an arrow bound to two shapes becomes a connector glued
 to them (its bound text its <code class="docutils literal notranslate"><span class="pre">label</span></code>), arrowheads become markers, groups <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code>, frames groups clipped to
-the frame and named after it, and the layers svgwriter wrote <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code>s again. Sloppiness and hatch
+the frame and named after it, and the layers vecscript wrote <code class="docutils literal notranslate"><span class="pre">vs.Layer</span></code>s again. Sloppiness and hatch
 fills are drawn clean and solid; embeds come in as their boxes and the report says so.</p>
 </section>
 </section>
@@ -775,15 +775,15 @@ fills are drawn clean and solid; embeds come in as their boxes and the report sa
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=416ed1e6"></script>
-    <script src="../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../_static/navigation.js?v=6ccee884"></script>
+    <script src="../_static/replay.js?v=6d11a48d"></script>
+    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

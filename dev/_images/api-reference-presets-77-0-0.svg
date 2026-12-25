@@ -1,37 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-8 -8 96 96" version="1.1">
-  <style type="text/css">.s3736e7_filtered-1{filter:url(#s3736e7_filter1)}.s3736e7_filtered-2{filter:url(#s3736e7_filter1)}</style>
-  <style id="s3736e7_svgwriter-theme" type="text/css">.s3736e7_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <style type="text/css">.s1c76f3_filtered-1{filter:url(#s1c76f3_filter1)}.s1c76f3_filtered-2{filter:url(#s1c76f3_filter1)}</style>
+  <style id="s1c76f3_vecscript-theme" type="text/css">.s1c76f3_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
   <g>
-    <filter id="s3736e7_filter1" x="-50%" y="-50%" width="400%" height="400%" color-interpolation-filters="sRGB">
-      <feOffset id="s3736e7_feOffset1" in="SourceAlpha" dx="0.7071" dy="0.7071" result="feOffset1-out"/>
-      <feMerge id="s3736e7_feMerge1" result="feMerge1-out">
+    <filter id="s1c76f3_filter1" x="-50%" y="-50%" width="400%" height="400%" color-interpolation-filters="sRGB">
+      <feOffset id="s1c76f3_feOffset1" in="SourceAlpha" dx="0.7071" dy="0.7071" result="feOffset1-out"/>
+      <feMerge id="s1c76f3_feMerge1" result="feMerge1-out">
         <feMergeNode in="SourceAlpha"/>
         <feMergeNode in="feOffset1-out"/>
       </feMerge>
-      <feOffset id="s3736e7_feOffset2" in="feMerge1-out" dx="1.4142" dy="1.4142" result="feOffset2-out"/>
-      <feMerge id="s3736e7_feMerge2" result="feMerge2-out">
+      <feOffset id="s1c76f3_feOffset2" in="feMerge1-out" dx="1.4142" dy="1.4142" result="feOffset2-out"/>
+      <feMerge id="s1c76f3_feMerge2" result="feMerge2-out">
         <feMergeNode in="feMerge1-out"/>
         <feMergeNode in="feOffset2-out"/>
       </feMerge>
-      <feOffset id="s3736e7_feOffset3" in="feMerge2-out" dx="2.8284" dy="2.8284" result="feOffset3-out"/>
-      <feMerge id="s3736e7_feMerge3" result="feMerge3-out">
+      <feOffset id="s1c76f3_feOffset3" in="feMerge2-out" dx="2.8284" dy="2.8284" result="feOffset3-out"/>
+      <feMerge id="s1c76f3_feMerge3" result="feMerge3-out">
         <feMergeNode in="feMerge2-out"/>
         <feMergeNode in="feOffset3-out"/>
       </feMerge>
-      <feOffset id="s3736e7_feOffset4" in="feMerge3-out" dx="5.6569" dy="5.6569" result="feOffset4-out"/>
-      <feMerge id="s3736e7_feMerge4" result="feMerge4-out">
+      <feOffset id="s1c76f3_feOffset4" in="feMerge3-out" dx="5.6569" dy="5.6569" result="feOffset4-out"/>
+      <feMerge id="s1c76f3_feMerge4" result="feMerge4-out">
         <feMergeNode in="feMerge3-out"/>
         <feMergeNode in="feOffset4-out"/>
       </feMerge>
-      <feFlood id="s3736e7_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s3736e7_role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="s3736e7_feComposite1" in="feFlood1-out" in2="feMerge4-out" operator="in" result="feComposite1-out"/>
+      <feFlood id="s1c76f3_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s1c76f3_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="s1c76f3_feComposite1" in="feFlood1-out" in2="feMerge4-out" operator="in" result="feComposite1-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
     <rect x="0" y="0" width="80" height="80" fill="none"/>
-    <circle cx="40" cy="40" r="20" fill="steelblue" class="s3736e7_filtered-1"/>
-    <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="s3736e7_filtered-2">Aa</text>
+    <circle cx="40" cy="40" r="20" fill="steelblue" class="s1c76f3_filtered-1"/>
+    <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="s1c76f3_filtered-2">Aa</text>
   </g>
 </svg>

@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="128.0494" viewBox="-8.25 -8.25 67.0054 42.9" version="1.1">
-  <style id="sab209d_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sab209d_role-map-park { fill:#cee6c7;stroke:#b0d2a6;stroke-width:0.5px }
-.sab209d_role-map-text { fill:#1f2933;stroke:#ffffff;stroke-opacity:0.85;stroke-width:2px;stroke-linejoin:round;paint-order:stroke;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px }
-.sab209d_role-map-panel { fill:#ffffff;fill-opacity:0.85;stroke:#bcbfc2;stroke-width:0.5px }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="128.0494" viewBox="-8.25 -8.25 67.0054 42.9" version="1.1">
+  <style id="sa4b736_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.sa4b736_role-map-park { fill:#cee6c7;stroke:#b0d2a6;stroke-width:0.5px }
+.sa4b736_role-map-text { fill:#1f2933;stroke:#ffffff;stroke-opacity:0.85;stroke-width:2px;stroke-linejoin:round;paint-order:stroke;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px }
+.sa4b736_role-map-panel { fill:#ffffff;fill-opacity:0.85;stroke:#bcbfc2;stroke-width:0.5px }</style>
   <g>
-    <rect x="0" y="0" width="50.5054" height="26.4" rx="3" fill="#ffffff" fill-opacity="0.85" stroke="#bcbfc2" stroke-width="0.5px" class="sab209d_role-map-panel"/>
+    <rect x="0" y="0" width="50.5054" height="26.4" rx="3" fill="#ffffff" fill-opacity="0.85" stroke="#bcbfc2" stroke-width="0.5px" class="sa4b736_role-map-panel"/>
     <g>
-      <rect x="6" y="8.7" width="14" height="9" fill="#cee6c7" stroke="#b0d2a6" stroke-width="0.5px" class="sab209d_role-map-park"/>
+      <rect x="6" y="8.7" width="14" height="9" fill="#cee6c7" stroke="#b0d2a6" stroke-width="0.5px" class="sa4b736_role-map-park"/>
     </g>
     <g>
-      <text x="26" y="16.35" fill="#1f2933" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2px" stroke-linejoin="round" paint-order="stroke" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" class="sab209d_role-map-text">Park</text>
+      <text x="26" y="16.35" fill="#1f2933" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2px" stroke-linejoin="round" paint-order="stroke" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" class="sa4b736_role-map-text">Park</text>
     </g>
   </g>
 </svg>

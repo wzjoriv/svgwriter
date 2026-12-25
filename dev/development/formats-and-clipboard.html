@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Formats, detection and the clipboard - svgwriter</title>
+        <title>Formats, detection and the clipboard - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
 
 <div class="announcement">
   <aside class="announcement-content">
-     Development docs for the next release. <a href="https://wzjoriv.github.io/svgwriter/stable/">Stable docs</a>. 
+     Development docs for the next release. <a href="https://wzjoriv.github.io/vecscript/stable/">Stable docs</a>. 
   </aside>
 </div>
 
@@ -175,7 +175,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -199,12 +199,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="current">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="current">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -441,7 +441,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -471,12 +471,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/development/formats-and-clipboard.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/development/formats-and-clipboard.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/development/formats-and-clipboard.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/development/formats-and-clipboard.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -495,13 +495,13 @@
         <article role="main" id="furo-main-content">
           <section id="formats-detection-and-the-clipboard">
 <h1>Formats, detection and the clipboard<a class="headerlink" href="#formats-detection-and-the-clipboard" title="Link to this heading">¶</a></h1>
-<p>Files, uploads, drag and drop and the clipboard all move the same thing: bytes in some format. svgwriter
+<p>Files, uploads, drag and drop and the clipboard all move the same thing: bytes in some format. vecscript
 handles them with one pipeline, so a format written once (built in or from a package) is opened, saved,
 recognized, uploaded, copied and pasted the same way.</p>
 <section id="one-format-everywhere">
 <h2>One format, everywhere<a class="headerlink" href="#one-format-everywhere" title="Link to this heading">¶</a></h2>
-<p>A <a class="reference internal" href="../reference/formats.html#svgwriter.formats.Format" title="svgwriter.formats.Format"><code class="xref py py-class docutils literal notranslate"><span class="pre">Format</span></code></a> is the only place that knows a file format. Its class line declares what
-the rest of svgwriter needs to find it:</p>
+<p>A <a class="reference internal" href="../reference/formats.html#vecscript.formats.Format" title="vecscript.formats.Format"><code class="xref py py-class docutils literal notranslate"><span class="pre">Format</span></code></a> is the only place that knows a file format. Its class line declares what
+the rest of vecscript needs to find it:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -511,16 +511,16 @@ the rest of svgwriter needs to find it:</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">name=</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">doc.export(&quot;png&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.formats.get(&quot;png&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">format=</span></code> arguments</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doc.export(&quot;png&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.formats.get(&quot;png&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">format=</span></code> arguments</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">extensions=</span></code>, <code class="docutils literal notranslate"><span class="pre">read_extensions=</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">doc.save(&quot;a.png&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;a.png&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.formats.writer(path)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">doc.save(&quot;a.png&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.Document.open(&quot;a.png&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.formats.writer(path)</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mime=</span></code>, <code class="docutils literal notranslate"><span class="pre">mimes=</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.formats.get(mime=&quot;image/png&quot;)</span></code>, the clipboard, uploads, the preview servers’ <code class="docutils literal notranslate"><span class="pre">Content-Type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vs.formats.get(mime=&quot;image/png&quot;)</span></code>, the clipboard, uploads, the preview servers’ <code class="docutils literal notranslate"><span class="pre">Content-Type</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recognizes(data)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.formats.detect</span></code>, opening a file with no or the wrong extension, pasting shared slots</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vs.formats.detect</span></code>, opening a file with no or the wrong extension, pasting shared slots</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write</span></code>, <code class="docutils literal notranslate"><span class="pre">read</span></code></p></td>
 <td><p>every way out and every way in</p></td>
@@ -530,11 +530,11 @@ the rest of svgwriter needs to find it:</p>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">mime</span></code> is the type the format is known by; <code class="docutils literal notranslate"><span class="pre">mimes</span></code> lists aliases (<code class="docutils literal notranslate"><span class="pre">image/x-icon</span></code> for ICO,
 <code class="docutils literal notranslate"><span class="pre">image/x-inkscape-svg</span></code> for SVG), found the same way.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">png</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mime</span><span class="o">=</span><span class="s2">"image/png"</span><span class="p">)</span>
+<span class="n">png</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mime</span><span class="o">=</span><span class="s2">"image/png"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">png</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">png</span><span class="o">.</span><span class="n">mimes</span><span class="p">)</span>  <span class="c1"># png ('image/png', 'image/apng')</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mime</span><span class="o">=</span><span class="s2">"image/x-icon"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># ico</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mime</span><span class="o">=</span><span class="s2">"image/x-icon"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># ico</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>png ('image/png', 'image/apng')
@@ -544,7 +544,7 @@ ico
 </section>
 <section id="recognition">
 <h2>Recognition<a class="headerlink" href="#recognition" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">svg.formats.detect(data,</span> <span class="pre">*,</span> <span class="pre">name=None,</span> <span class="pre">mime=None)</span></code> answers which format some bytes are, weighing three clues
+<p><code class="docutils literal notranslate"><span class="pre">vs.formats.detect(data,</span> <span class="pre">*,</span> <span class="pre">name=None,</span> <span class="pre">mime=None)</span></code> answers which format some bytes are, weighing three clues
 in order of trust:</p>
 <ol class="arabic simple">
 <li><p><strong>The content.</strong> Every readable format is asked <code class="docutils literal notranslate"><span class="pre">recognizes(data)</span></code>, highest <code class="docutils literal notranslate"><span class="pre">priority</span></code> first, so a binary
@@ -554,13 +554,13 @@ signature (PNG, PDF, ZIP) beats markup, and markup beats the loose heuristics of
 </ol>
 <p>Content wins because it is the hardest to get wrong: a file renamed from <code class="docutils literal notranslate"><span class="pre">.png</span></code> to <code class="docutils literal notranslate"><span class="pre">.jpg</span></code>, an upload labelled
 <code class="docutils literal notranslate"><span class="pre">application/octet-stream</span></code>, or a <code class="docutils literal notranslate"><span class="pre">.json</span></code> that holds an Excalidraw scene rather than GeoJSON all still open as
-what they are. <code class="docutils literal notranslate"><span class="pre">svg.Document.open</span></code> follows the extension when the content agrees or says nothing, and warns
+what they are. <code class="docutils literal notranslate"><span class="pre">vs.Document.open</span></code> follows the extension when the content agrees or says nothing, and warns
 when the content belongs to another format.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
 <span class="n">data</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"png"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"photo.jpg"</span><span class="p">,</span> <span class="n">mime</span><span class="o">=</span><span class="s2">"image/jpeg"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># png</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="sa">b</span><span class="s2">"plain words"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"notes.md"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># markdown</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"photo.jpg"</span><span class="p">,</span> <span class="n">mime</span><span class="o">=</span><span class="s2">"image/jpeg"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># png</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="sa">b</span><span class="s2">"plain words"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"notes.md"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># markdown</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
@@ -572,23 +572,23 @@ markdown
 <a class="reference internal image-reference" href="../_images/development-formats-and-clipboard-1-0.svg"><img alt="What the code above draws" src="../_images/development-formats-and-clipboard-1-0.svg" style="width: 160px;" />
 </a>
 </figure>
-<p>The same call serves <code class="docutils literal notranslate"><span class="pre">svg.Document.open</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_string</span></code>, pasting, files dropped on a preview
+<p>The same call serves <code class="docutils literal notranslate"><span class="pre">vs.Document.open</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.Document.from_string</span></code>, pasting, files dropped on a preview
 and files picked in a browser page.</p>
 </section>
 <section id="the-clipboard-is-transport">
 <h2>The clipboard is transport<a class="headerlink" href="#the-clipboard-is-transport" title="Link to this heading">¶</a></h2>
 <p>A clipboard holds several representations of one copy, each in a <em>slot</em> whose name depends on the system:
 PNG is <code class="docutils literal notranslate"><span class="pre">PNG</span></code> and <code class="docutils literal notranslate"><span class="pre">CF_DIBV5</span></code> on Windows, <code class="docutils literal notranslate"><span class="pre">public.png</span></code> on macOS and <code class="docutils literal notranslate"><span class="pre">image/png</span></code> on Linux and in the browser. A
-<a class="reference internal" href="../reference/clipboard.html#svgwriter.tools.clipboard.ClipboardFormat" title="svgwriter.tools.clipboard.ClipboardFormat"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClipboardFormat</span></code></a> entry records only that transport: the MIME type, the slot
+<a class="reference internal" href="../reference/clipboard.html#vecscript.tools.clipboard.ClipboardFormat" title="vecscript.tools.clipboard.ClipboardFormat"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClipboardFormat</span></code></a> entry records only that transport: the MIME type, the slot
 names per system, a <code class="docutils literal notranslate"><span class="pre">rank</span></code> (richest first) and <code class="docutils literal notranslate"><span class="pre">platforms</span></code>, the systems <code class="docutils literal notranslate"><span class="pre">copy</span></code> writes it on by default.</p>
 <p>Copying runs each entry’s writer and puts the bytes in its slots. Pasting goes the other way: slot, then MIME
 type, then the Format (or the entry’s own reader), then <code class="docutils literal notranslate"><span class="pre">read</span></code>. A slot several entries share, like the
 plain-text slot Excalidraw and draw.io data travel in, is listed under the highest-ranked entry, and its
 bytes are recognized as above, so plain text stays text and a copied diagram comes back as a drawing.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"image/png"</span><span class="p">,</span> <span class="s2">"text/plain"</span><span class="p">])</span>
-<span class="n">clip</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"image/png"</span><span class="p">,</span> <span class="s2">"text/plain"</span><span class="p">])</span>
+<span class="n">clip</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">clip</span><span class="p">))</span>  <span class="c1"># ['image/png', 'text/plain']</span>
-<span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">)</span>
+<span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Image</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['image/png', 'text/plain']
@@ -732,15 +732,15 @@ three on one example format.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=416ed1e6"></script>
-    <script src="../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../_static/navigation.js?v=6ccee884"></script>
+    <script src="../_static/replay.js?v=6d11a48d"></script>
+    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

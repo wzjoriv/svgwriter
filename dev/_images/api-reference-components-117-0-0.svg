@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="100.2985" viewBox="-6.9565 -0.4221 74.4 37.311" version="1.1">
-  <style id="sb7a627_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sb7a627_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="100.2985" viewBox="-6.9565 -0.4221 74.4 37.311" version="1.1">
+  <style id="sd94229_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.sd94229_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
   <g>
-    <text x="0" y="28.595" style="font-size:30.1px;font-weight:bold" class="sb7a627_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="30.099999999999998" font-weight="bold">98%</text>
+    <text x="0" y="28.595" style="font-size:30.1px;font-weight:bold" class="sd94229_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="30.099999999999998" font-weight="bold">98%</text>
   </g>
 </svg>

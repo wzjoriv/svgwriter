@@ -1,13 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="33.3333" viewBox="-8 -8 192 32" version="1.1">
-  <style id="sb0cf07_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sb0cf07_role-ui-track { fill:#dddfe0;stroke:none;color:#dddfe0 }
-.sb0cf07_role-ui-knob { fill:#ffffff;stroke:none }
-.sb0cf07_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="33.3333" viewBox="-8 -8 192 32" version="1.1">
+  <style id="sd356a4_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.sd356a4_role-ui-track { fill:#dddfe0;stroke:none;color:#dddfe0 }
+.sd356a4_role-ui-knob { fill:#ffffff;stroke:none }
+.sd356a4_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }</style>
   <g>
-    <rect x="0" y="6" width="176" height="4" rx="2" class="sb0cf07_role-ui-track" fill="#dddfe0" stroke="none" color="#dddfe0"/>
-    <rect x="0" y="6" width="88" height="4" rx="2" class="sb0cf07_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+    <rect x="0" y="6" width="176" height="4" rx="2" class="sd356a4_role-ui-track" fill="#dddfe0" stroke="none" color="#dddfe0"/>
+    <rect x="0" y="6" width="88" height="4" rx="2" class="sd356a4_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
     <g>
-      <circle cx="88" cy="8" r="8" class="sb0cf07_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
-      <circle cx="88" cy="8" r="6" class="sb0cf07_role-ui-knob" fill="#ffffff" stroke="none"/>
+      <circle cx="88" cy="8" r="8" class="sd356a4_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+      <circle cx="88" cy="8" r="6" class="sd356a4_role-ui-knob" fill="#ffffff" stroke="none"/>
     </g>
   </g>
 </svg>

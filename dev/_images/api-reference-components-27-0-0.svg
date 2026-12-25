@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="149.1396" viewBox="-8.5 -8.5 83.1436 62" version="1.1">
-  <style id="sa762d7_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sa762d7_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.sa762d7_role-code-background { fill:#f4f6f8;stroke:#bcbfc2;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400;stroke-width:1px }
-.sa762d7_role-code-number { fill:#78421a;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.sa762d7_role-code-operator { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }</style>
-  <g svgwriter:component="code_block" svgwriter:params="{&quot;code&quot;:&quot;x = 1&quot;,&quot;language&quot;:&quot;python&quot;,&quot;line_numbers&quot;:false,&quot;start&quot;:1,&quot;prompt&quot;:null,&quot;highlight&quot;:{&quot;$tuple&quot;:[]},&quot;padding&quot;:null,&quot;line_height&quot;:null,&quot;tab_size&quot;:4,&quot;background&quot;:true,&quot;corner_radius&quot;:null,&quot;min_width&quot;:0.0}" svgwriter:hash="e87489abe4c71ddd">
-    <g class="sa762d7_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
-      <rect x="0" y="0" width="66.1436" height="45" rx="6" class="sa762d7_role-code-background" fill="#f4f6f8" stroke="#bcbfc2" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" stroke-width="1px"/>
-      <text x="12" y="27.4" xml:space="preserve">x <tspan class="sa762d7_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">=</tspan> <tspan class="sa762d7_role-code-number" fill="#78421a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">1</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="149.1396" viewBox="-8.5 -8.5 83.1436 62" version="1.1">
+  <style id="s009a43_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s009a43_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s009a43_role-code-background { fill:#f4f6f8;stroke:#bcbfc2;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400;stroke-width:1px }
+.s009a43_role-code-number { fill:#78421a;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s009a43_role-code-operator { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }</style>
+  <g vecscript:component="code_block" vecscript:params="{&quot;code&quot;:&quot;x = 1&quot;,&quot;language&quot;:&quot;python&quot;,&quot;line_numbers&quot;:false,&quot;start&quot;:1,&quot;prompt&quot;:null,&quot;highlight&quot;:{&quot;$tuple&quot;:[]},&quot;padding&quot;:null,&quot;line_height&quot;:null,&quot;tab_size&quot;:4,&quot;background&quot;:true,&quot;corner_radius&quot;:null,&quot;min_width&quot;:0.0}" vecscript:hash="e87489abe4c71ddd">
+    <g class="s009a43_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
+      <rect x="0" y="0" width="66.1436" height="45" rx="6" class="s009a43_role-code-background" fill="#f4f6f8" stroke="#bcbfc2" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" stroke-width="1px"/>
+      <text x="12" y="27.4" xml:space="preserve">x <tspan class="s009a43_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">=</tspan> <tspan class="s009a43_role-code-number" fill="#78421a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">1</tspan></text>
     </g>
   </g>
 </svg>

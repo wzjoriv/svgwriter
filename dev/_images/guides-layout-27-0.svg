@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="535" height="145.085" viewBox="0 0 535 145.085" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="s2defb9_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s2defb9_role-lettering { fill:#1f2933 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="535" height="145.085" viewBox="0 0 535 145.085" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s3b03ff_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s3b03ff_role-lettering { fill:#1f2933 }</style>
   <g>
     <svg x="0" y="0" width="103" height="66.6406" viewBox="-0.5 -0.5 103 66.6406" version="1.1">
-      <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:12,&quot;fill&quot;:&quot;white&quot;,&quot;stroke&quot;:&quot;#d4d4d8&quot;,&quot;gap&quot;:6}" svgwriter:hash="f35bbdfd19ca40ca">
+      <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:12,&quot;fill&quot;:&quot;white&quot;,&quot;stroke&quot;:&quot;#d4d4d8&quot;,&quot;gap&quot;:6}" vecscript:hash="f35bbdfd19ca40ca">
         <rect x="0" y="0" width="102" height="65.6406" fill="white" stroke="#d4d4d8"/>
-        <text font-size="14" transform="translate(12 24.6738)" class="s2defb9_role-lettering" fill="#1f2933">Inbox</text>
-        <g transform="translate(12 33.6406)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:8}" svgwriter:hash="3a26cb517a9aedee">
+        <text font-size="14" transform="translate(12 24.6738)" class="s3b03ff_role-lettering" fill="#1f2933">Inbox</text>
+        <g transform="translate(12 33.6406)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:8}" vecscript:hash="3a26cb517a9aedee">
           <rect x="0" y="0" width="30" height="20"/>
           <rect x="0" y="0" width="40" height="20" transform="translate(38)"/>
         </g>
       </g>
     </svg>
     <svg x="119" y="0" width="200" height="145.085" viewBox="-8.25 -12.0723 118.5 85.9629" version="1.1">
-      <g pointer-events="none" class="svgwriter-debug">
+      <g pointer-events="none" class="vecscript-debug">
         <g>
           <path d="M0 0 H102 V65.6406 H0 Z M12 12 h78 v41.6406 h-78 Z" fill="#4ade80" fill-opacity="0.3" fill-rule="evenodd">
             <title>VStack padding 12 12 12 12</title>
@@ -41,7 +41,7 @@
       </g>
     </svg>
     <svg x="335" y="0" width="200" height="138.634" viewBox="-8.25 -8.25 118.5 82.1406" version="1.1">
-      <g pointer-events="none" class="svgwriter-debug">
+      <g pointer-events="none" class="vecscript-debug">
         <g>
           <path d="M0 0 H102 V65.6406 H0 Z M12 12 h78 v41.6406 h-78 Z" fill="#4ade80" fill-opacity="0.3" fill-rule="evenodd">
             <title>VStack padding 12 12 12 12</title>

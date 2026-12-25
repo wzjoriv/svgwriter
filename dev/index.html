@@ -7,7 +7,7 @@
         <link rel="prefetch" href="_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>svgwriter</title>
+        <title>vecscript</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
 
 <div class="announcement">
   <aside class="announcement-content">
-     Development docs for the next release. <a href="https://wzjoriv.github.io/svgwriter/stable/">Stable docs</a>. 
+     Development docs for the next release. <a href="https://wzjoriv.github.io/vecscript/stable/">Stable docs</a>. 
   </aside>
 </div>
 
@@ -175,7 +175,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="#"><div class="brand">svgwriter</div></a>
+      <a href="#"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -199,12 +199,12 @@
     <img class="sidebar-logo" src="_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="current">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="current">dev</a>
 </div><form class="sidebar-search-container" method="get" action="search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -441,7 +441,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -471,12 +471,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -493,19 +493,19 @@
           </label>
         </div>
         <article role="main" id="furo-main-content">
-          <section id="svgwriter">
-<h1>svgwriter<a class="headerlink" href="#svgwriter" title="Link to this heading">¶</a></h1>
-<p><strong>svgwriter</strong> builds, edits and renders vector graphics in Python with a complete SVG 1.1 object model.
+          <section id="vecscript">
+<h1>vecscript<a class="headerlink" href="#vecscript" title="Link to this heading">¶</a></h1>
+<p><strong>vecscript</strong> builds, edits and renders vector graphics in Python with a complete SVG 1.1 object model.
 Shapes move, rotate and scale through one transform; geometry has boolean operations and measurement;
 text, images and colors are first-class and numpy-backed; documents render with skia and export to PNG,
 PDF, TikZ, DXF, G-code, Excalidraw, icons and more.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">horizontal</span><span class="p">(</span><span class="s2">"gold"</span><span class="p">,</span> <span class="s2">"tomato"</span><span class="p">))</span>
-<span class="n">title</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"svgwriter"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">88</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">36</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">horizontal</span><span class="p">(</span><span class="s2">"gold"</span><span class="p">,</span> <span class="s2">"tomato"</span><span class="p">))</span>
+<span class="n">title</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"vecscript"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">88</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">36</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span>
 <span class="n">title</span><span class="p">[</span><span class="mi">3</span><span class="p">:]</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="s2">"navy"</span>
-<span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">+=</span> <span class="n">vs</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badge.png"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
@@ -523,13 +523,13 @@ The guides are grouped by task: <a class="reference internal" href="sections/dra
 <li><p>seeing a drawing while you work (<code class="docutils literal notranslate"><span class="pre">doc.show()</span></code>): <a class="reference internal" href="guides/show.html"><span class="doc">See your drawing</span></a></p></li>
 <li><p>millimeters, inches, angles and relative lengths such as <code class="docutils literal notranslate"><span class="pre">&quot;50%&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">em</span></code>: <a class="reference internal" href="guides/units.html"><span class="doc">Units and angles</span></a></p></li>
 <li><p>a dark version of a drawing, or one card in another theme (<code class="docutils literal notranslate"><span class="pre">color_scheme=&quot;dark&quot;</span></code>): <a class="reference internal" href="guides/themes.html"><span class="doc">Themes</span></a></p></li>
-<li><p>reusable drawings that save and reopen as themselves: <a class="reference internal" href="guides/components.html"><span class="doc">Reusable components</span></a> (<code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code>)</p></li>
-<li><p>buttons, badges, switches, progress bars, tables and other interface pieces (<code class="docutils literal notranslate"><span class="pre">svg.ui</span></code>): <a class="reference internal" href="guides/ui.html"><span class="doc">Interface components</span></a></p></li>
-<li><p>icons (<code class="docutils literal notranslate"><span class="pre">svg.icon</span></code>), device and window mockups (<code class="docutils literal notranslate"><span class="pre">svg.mockups</span></code>) and 3D (<code class="docutils literal notranslate"><span class="pre">svg.scene3d</span></code>): <a class="reference internal" href="guides/icons.html"><span class="doc">Icons</span></a>,
+<li><p>reusable drawings that save and reopen as themselves: <a class="reference internal" href="guides/components.html"><span class="doc">Reusable components</span></a> (<code class="docutils literal notranslate"><span class="pre">&#64;vs.component</span></code>)</p></li>
+<li><p>buttons, badges, switches, progress bars, tables and other interface pieces (<code class="docutils literal notranslate"><span class="pre">vs.ui</span></code>): <a class="reference internal" href="guides/ui.html"><span class="doc">Interface components</span></a></p></li>
+<li><p>icons (<code class="docutils literal notranslate"><span class="pre">vs.icon</span></code>), device and window mockups (<code class="docutils literal notranslate"><span class="pre">vs.mockups</span></code>) and 3D (<code class="docutils literal notranslate"><span class="pre">vs.scene3d</span></code>): <a class="reference internal" href="guides/icons.html"><span class="doc">Icons</span></a>,
 <a class="reference internal" href="guides/mockups.html"><span class="doc">Device and window mockups</span></a>, <a class="reference internal" href="guides/3d.html"><span class="doc">3D scenes</span></a></p></li>
 <li><p>shapes, icons, mockups, layouts and components side by side:
 <a class="reference internal" href="guides/components.html#shapes-icons-mockups-and-components"><span class="std std-ref">Shapes, icons, mockups and components</span></a></p></li>
-<li><p>bar, line, pie and other charts: <a class="reference internal" href="guides/charts.html"><span class="doc">Charts</span></a> (<code class="docutils literal notranslate"><span class="pre">svg.charts</span></code>); graphs and maps: <a class="reference internal" href="guides/diagrams.html"><span class="doc">Diagrams and graphs</span></a>,
+<li><p>bar, line, pie and other charts: <a class="reference internal" href="guides/charts.html"><span class="doc">Charts</span></a> (<code class="docutils literal notranslate"><span class="pre">vs.charts</span></code>); graphs and maps: <a class="reference internal" href="guides/diagrams.html"><span class="doc">Diagrams and graphs</span></a>,
 <a class="reference internal" href="guides/python-objects.html#maps-and-geometry"><span class="std std-ref">Maps and geometry</span></a></p></li>
 <li><p>PowerPoint slides and Word documents: <a class="reference internal" href="guides/office.html"><span class="doc">PowerPoint, Word and Excel</span></a>; files for a print shop: <a class="reference internal" href="guides/print-and-color.html"><span class="doc">Print at real size and in press colors</span></a></p></li>
 <li><p>every class and function: <a class="reference internal" href="reference/index.html"><span class="doc">API reference</span></a>; the command line: <a class="reference internal" href="development/cli.html"><span class="doc">Command line</span></a>;
@@ -642,15 +642,15 @@ everything you can register: <a class="reference internal" href="development/reg
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="_static/documentation_options.js?v=38b66d78"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="_static/replay.js?v=416ed1e6"></script>
-    <script src="_static/sidebar.js?v=ba92317a"></script>
-    <script src="_static/navigation.js?v=6ccee884"></script>
+    <script src="_static/replay.js?v=6d11a48d"></script>
+    <script src="_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

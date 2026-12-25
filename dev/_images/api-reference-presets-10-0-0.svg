@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="10.44" height="10.44" viewBox="-0.72 -0.72 10.44 10.44" version="1.1">
-  <style id="sfe1d42_svgwriter-theme" type="text/css">.sfe1d42_role-pattern { fill:#0f766e;stroke:none }</style>
+  <style id="s60ed69_vecscript-theme" type="text/css">.s60ed69_role-pattern { fill:#0f766e;stroke:none }</style>
   <g>
-    <pattern id="sfe1d42_pattern1" x="0" y="0" width="9" height="9" patternUnits="userSpaceOnUse">
-      <circle cx="4.5" cy="4.5" r="1.5" fill="#0f766e" class="sfe1d42_role-pattern" stroke="none"/>
-      <circle cx="0" cy="0" r="1.5" fill="#0f766e" class="sfe1d42_role-pattern" stroke="none"/>
-      <circle cx="9" cy="0" r="1.5" fill="#0f766e" class="sfe1d42_role-pattern" stroke="none"/>
-      <circle cx="0" cy="9" r="1.5" fill="#0f766e" class="sfe1d42_role-pattern" stroke="none"/>
-      <circle cx="9" cy="9" r="1.5" fill="#0f766e" class="sfe1d42_role-pattern" stroke="none"/>
+    <pattern id="s60ed69_pattern1" x="0" y="0" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="4.5" cy="4.5" r="1.5" fill="#0f766e" class="s60ed69_role-pattern" stroke="none"/>
+      <circle cx="0" cy="0" r="1.5" fill="#0f766e" class="s60ed69_role-pattern" stroke="none"/>
+      <circle cx="9" cy="0" r="1.5" fill="#0f766e" class="s60ed69_role-pattern" stroke="none"/>
+      <circle cx="0" cy="9" r="1.5" fill="#0f766e" class="s60ed69_role-pattern" stroke="none"/>
+      <circle cx="9" cy="9" r="1.5" fill="#0f766e" class="s60ed69_role-pattern" stroke="none"/>
     </pattern>
-    <rect x="0" y="0" width="120" height="80" fill="url(#sfe1d42_pattern1) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+    <rect x="0" y="0" width="120" height="80" fill="url(#s60ed69_pattern1) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
   </g>
 </svg>

@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="94.5863" viewBox="-7.4814 -5.743 61.7822 29.2188" version="1.1">
-  <style id="s445fdc_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s445fdc_role-chart-title { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:18px;font-weight:700 }</style>
-  <g svgwriter:component="charts.title" svgwriter:params="{&quot;title&quot;:&quot;Sales&quot;,&quot;subtitle&quot;:null,&quot;width&quot;:null,&quot;text_align&quot;:&quot;start&quot;}" svgwriter:hash="1c3271411a5c3c24">
-    <text x="0" y="15.3" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="18px" font-weight="700" class="s445fdc_role-chart-title">Sales</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="94.5863" viewBox="-7.4814 -5.743 61.7822 29.2188" version="1.1">
+  <style id="sccf1bb_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.sccf1bb_role-chart-title { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:18px;font-weight:700 }</style>
+  <g vecscript:component="charts.title" vecscript:params="{&quot;title&quot;:&quot;Sales&quot;,&quot;subtitle&quot;:null,&quot;width&quot;:null,&quot;text_align&quot;:&quot;start&quot;}" vecscript:hash="1c3271411a5c3c24">
+    <text x="0" y="15.3" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="18px" font-weight="700" class="sccf1bb_role-chart-title">Sales</text>
   </g>
 </svg>

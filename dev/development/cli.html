@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Command line - svgwriter</title>
+        <title>Command line - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
 
 <div class="announcement">
   <aside class="announcement-content">
-     Development docs for the next release. <a href="https://wzjoriv.github.io/svgwriter/stable/">Stable docs</a>. 
+     Development docs for the next release. <a href="https://wzjoriv.github.io/vecscript/stable/">Stable docs</a>. 
   </aside>
 </div>
 
@@ -175,7 +175,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -199,12 +199,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="current">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="current">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -441,7 +441,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -471,12 +471,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/development/cli.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/development/cli.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/development/cli.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/development/cli.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -495,8 +495,8 @@
         <article role="main" id="furo-main-content">
           <section id="command-line">
 <h1>Command line<a class="headerlink" href="#command-line" title="Link to this heading">¶</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span></code> (also <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">svgwriter</span></code>) is a <a class="reference external" href="https://click.palletsprojects.com">click</a> group. <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">--help</span></code>
-lists the commands, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">COMMAND</span> <span class="pre">--help</span></code> the options of one, and <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">--version</span></code> prints the
+<p><code class="docutils literal notranslate"><span class="pre">vecscript</span></code> (also <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">vecscript</span></code>) is a <a class="reference external" href="https://click.palletsprojects.com">click</a> group. <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">--help</span></code>
+lists the commands, <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">COMMAND</span> <span class="pre">--help</span></code> the options of one, and <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">--version</span></code> prints the
 version. Errors are one line on stderr; the exit status is 0 on success, 1 when a command fails (no scene,
 no video backend) and 2 for a usage error, an unreadable file or an invalid project. Options that write a file
 take <code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">FILE</span></code>; without it the SVG goes to stdout.</p>
@@ -544,7 +544,7 @@ take <code class="docutils literal notranslate"><span class="pre">-o</span> <spa
 <tr class="row-odd"><td><p><a class="reference internal" href="#shapes-sizes-elements"><code class="docutils literal notranslate"><span class="pre">shapes</span></code>, <code class="docutils literal notranslate"><span class="pre">sizes</span></code>, <code class="docutils literal notranslate"><span class="pre">elements</span></code></a></p></td>
 <td><p>List shapes, page sizes and element classes</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#svgwriter-doctor"><code class="docutils literal notranslate"><span class="pre">doctor</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#vecscript-doctor"><code class="docutils literal notranslate"><span class="pre">doctor</span></code></a></p></td>
 <td><p>Show what works on this machine and how to add what is missing</p></td>
 </tr>
 </tbody>
@@ -555,8 +555,8 @@ take <code class="docutils literal notranslate"><span class="pre">-o</span> <spa
 <p>See <a class="reference internal" href="../guides/projects.html"><span class="doc">Projects: a folder per design</span></a> for what a project holds.</p>
 <section id="new">
 <h3><code class="docutils literal notranslate"><span class="pre">new</span></code><a class="headerlink" href="#new" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">[NAME]</span> <span class="pre">[OPTIONS]</span></code> creates the folder <code class="docutils literal notranslate"><span class="pre">NAME</span></code> from a preset. Without <code class="docutils literal notranslate"><span class="pre">--preset</span></code>, a terminal
-asks for the preset, then the drawing file, theme and size, with arrow keys when <code class="docutils literal notranslate"><span class="pre">pysvgwriter[cli]</span></code> is
+<p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">new</span> <span class="pre">[NAME]</span> <span class="pre">[OPTIONS]</span></code> creates the folder <code class="docutils literal notranslate"><span class="pre">NAME</span></code> from a preset. Without <code class="docutils literal notranslate"><span class="pre">--preset</span></code>, a terminal
+asks for the preset, then the drawing file, theme and size, with arrow keys when <code class="docutils literal notranslate"><span class="pre">vecscript[cli]</span></code> is
 installed and a numbered menu otherwise. With <code class="docutils literal notranslate"><span class="pre">--preset</span></code>, or outside a terminal, every unset choice takes the
 preset’s own.</p>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -568,7 +568,7 @@ preset’s own.</p>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--preset</span> <span class="pre">P</span></code></p></td>
-<td><p>the starter project (<code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">presets</span></code> lists them)</p></td>
+<td><p>the starter project (<code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">presets</span></code> lists them)</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--notebook</span></code> / <code class="docutils literal notranslate"><span class="pre">--script</span></code></p></td>
 <td><p>write <code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code> instead of <code class="docutils literal notranslate"><span class="pre">main.py</span></code>, or the script (default)</p></td>
@@ -577,18 +577,18 @@ preset’s own.</p>
 <td><p>the built-in theme family <code class="docutils literal notranslate"><span class="pre">theme.toml</span></code> extends: <code class="docutils literal notranslate"><span class="pre">default</span></code>, <code class="docutils literal notranslate"><span class="pre">paper</span></code>, <code class="docutils literal notranslate"><span class="pre">print</span></code>, <code class="docutils literal notranslate"><span class="pre">mono</span></code>, <code class="docutils literal notranslate"><span class="pre">brutalist</span></code>, <code class="docutils literal notranslate"><span class="pre">dracula</span></code>, <code class="docutils literal notranslate"><span class="pre">one</span></code> or <code class="docutils literal notranslate"><span class="pre">sketch</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--size</span> <span class="pre">S</span></code></p></td>
-<td><p>a size name or <code class="docutils literal notranslate"><span class="pre">WIDTH,HEIGHT</span></code> written to <code class="docutils literal notranslate"><span class="pre">svgwriter.toml</span></code></p></td>
+<td><p>a size name or <code class="docutils literal notranslate"><span class="pre">WIDTH,HEIGHT</span></code> written to <code class="docutils literal notranslate"><span class="pre">vecscript.toml</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>new<span class="w"> </span>book-club<span class="w"> </span>--preset<span class="w"> </span>social<span class="w"> </span>--theme<span class="w"> </span>paper
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>vecscript<span class="w"> </span>new<span class="w"> </span>book-club<span class="w"> </span>--preset<span class="w"> </span>social<span class="w"> </span>--theme<span class="w"> </span>paper
 </pre></div>
 </div>
 </section>
 <section id="build">
 <h3><code class="docutils literal notranslate"><span class="pre">build</span></code><a class="headerlink" href="#build" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">build</span> <span class="pre">[OPTIONS]</span></code> writes the project’s outputs into its output folder: every format in
+<p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">build</span> <span class="pre">[OPTIONS]</span></code> writes the project’s outputs into its output folder: every format in
 <code class="docutils literal notranslate"><span class="pre">[outputs]</span> <span class="pre">formats</span></code>, or only the ones given.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -607,13 +607,13 @@ preset’s own.</p>
 </tbody>
 </table>
 </div>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>png<span class="w"> </span>-f<span class="w"> </span>pdf<span class="w"> </span>--path<span class="w"> </span>book-club
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>vecscript<span class="w"> </span>build<span class="w"> </span>-f<span class="w"> </span>png<span class="w"> </span>-f<span class="w"> </span>pdf<span class="w"> </span>--path<span class="w"> </span>book-club
 </pre></div>
 </div>
 </section>
 <section id="preview">
 <h3><code class="docutils literal notranslate"><span class="pre">preview</span></code><a class="headerlink" href="#preview" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span> <span class="pre">[OPTIONS]</span></code> serves a local page that redraws as the controls move and the project’s
+<p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">preview</span> <span class="pre">[OPTIONS]</span></code> serves a local page that redraws as the controls move and the project’s
 files change.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -635,14 +635,14 @@ files change.</p>
 </tbody>
 </table>
 </div>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>preview<span class="w"> </span>--port<span class="w"> </span><span class="m">8010</span><span class="w"> </span>--no-open
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>vecscript<span class="w"> </span>preview<span class="w"> </span>--port<span class="w"> </span><span class="m">8010</span><span class="w"> </span>--no-open
 </pre></div>
 </div>
 </section>
 <section id="presets">
 <h3><code class="docutils literal notranslate"><span class="pre">presets</span></code><a class="headerlink" href="#presets" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">presets</span></code> lists the project presets with what each makes (<code class="docutils literal notranslate"><span class="pre">svg.Project.presets.list()</span></code>).</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>presets
+<p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">presets</span></code> lists the project presets with what each makes (<code class="docutils literal notranslate"><span class="pre">vs.Project.presets.list()</span></code>).</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>vecscript<span class="w"> </span>presets
 <span class="go">blank        A canvas with a title component and a project animation; SVG and PNG</span>
 <span class="go">poster       An A4 page in millimeters with a bar chart from a CSV file; PDF, SVG and PNG</span>
 <span class="go">...</span>
@@ -654,7 +654,7 @@ files change.</p>
 <h2>Scripts<a class="headerlink" href="#scripts" title="Link to this heading">¶</a></h2>
 <section id="run">
 <h3><code class="docutils literal notranslate"><span class="pre">run</span></code><a class="headerlink" href="#run" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">run</span> <span class="pre">SCRIPT</span> <span class="pre">[OPTIONS]</span></code> runs a Python script and writes the drawing it made: SVG to stdout, or
+<p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">run</span> <span class="pre">SCRIPT</span> <span class="pre">[OPTIONS]</span></code> runs a Python script and writes the drawing it made: SVG to stdout, or
 the files given with <code class="docutils literal notranslate"><span class="pre">-o</span></code>. <code class="docutils literal notranslate"><span class="pre">SCRIPT</span></code> is a file or <code class="docutils literal notranslate"><span class="pre">-</span></code> for standard input. The drawing is:</p>
 <ol class="arabic simple">
 <li><p>the object named in <code class="docutils literal notranslate"><span class="pre">SCRIPT:NAME</span></code>, called first when it is a function (<code class="docutils literal notranslate"><span class="pre">card.py:main</span></code>, <code class="docutils literal notranslate"><span class="pre">-:main</span></code>);</p></li>
@@ -662,7 +662,7 @@ the files given with <code class="docutils literal notranslate"><span class="pre
 <li><p>otherwise the last picture the script passed to <code class="docutils literal notranslate"><span class="pre">show()</span></code>.</p></li>
 </ol>
 <p>Anything with a picture counts: a <code class="docutils literal notranslate"><span class="pre">Document</span></code>, an element, a component or a chart. The script runs with
-<code class="docutils literal notranslate"><span class="pre">__name__</span></code> set to <code class="docutils literal notranslate"><span class="pre">&quot;__svgwriter_run__&quot;</span></code>, so code under <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">__name__</span> <span class="pre">==</span> <span class="pre">&quot;__main__&quot;:</span></code> (such as a
+<code class="docutils literal notranslate"><span class="pre">__name__</span></code> set to <code class="docutils literal notranslate"><span class="pre">&quot;__vecscript_run__&quot;</span></code>, so code under <code class="docutils literal notranslate"><span class="pre">if</span> <span class="pre">__name__</span> <span class="pre">==</span> <span class="pre">&quot;__main__&quot;:</span></code> (such as a
 <code class="docutils literal notranslate"><span class="pre">doc.save(...)</span></code> for running it by hand) is skipped, and <code class="docutils literal notranslate"><span class="pre">show()</span></code> keeps the picture instead of opening a
 browser tab. Its folder comes first on <code class="docutils literal notranslate"><span class="pre">sys.path</span></code>, the current folder stays as it is, and what it prints
 goes to stderr, so stdout holds only the drawing or the paths written. Warnings are printed as
@@ -693,10 +693,10 @@ goes to stderr, so stdout holds only the drawing or the paths written. Warnings 
 <p>The exit status is 0 when the drawing was written, 1 when the script raised, defined no drawing or
 could not be exported, and 2 for a usage error, a script that cannot be read or an output that cannot be
 written. Every output is exported in memory first, so a failed export writes no file.</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>run<span class="w"> </span>card.py<span class="w"> </span>-o<span class="w"> </span>card.svg<span class="w"> </span>-o<span class="w"> </span>card.png
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>vecscript<span class="w"> </span>run<span class="w"> </span>card.py<span class="w"> </span>-o<span class="w"> </span>card.svg<span class="w"> </span>-o<span class="w"> </span>card.png
 <span class="go">card.svg</span>
 <span class="go">card.png</span>
-<span class="gp">$ </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'import svgwriter as svg; doc = svg.Document(40, 40); doc.circle(20, 20, 10)'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>svgwriter<span class="w"> </span>run<span class="w"> </span>-<span class="w"> </span>&gt;<span class="w"> </span>dot.svg
+<span class="gp">$ </span><span class="nb">echo</span><span class="w"> </span><span class="s1">'import vecscript as vs; doc = vs.Document(40, 40); doc.circle(20, 20, 10)'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>vecscript<span class="w"> </span>run<span class="w"> </span>-<span class="w"> </span>&gt;<span class="w"> </span>dot.svg
 </pre></div>
 </div>
 <section id="the-json-report">
@@ -735,7 +735,7 @@ stable within a <code class="docutils literal notranslate"><span class="pre">sch
 </tbody>
 </table>
 </div>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>run<span class="w"> </span>broken.py<span class="w"> </span>--json
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>vecscript<span class="w"> </span>run<span class="w"> </span>broken.py<span class="w"> </span>--json
 <span class="go">{</span>
 <span class="go">  "schema": 1,</span>
 <span class="go">  "ok": false,</span>
@@ -760,10 +760,10 @@ stable within a <code class="docutils literal notranslate"><span class="pre">sch
 <section id="scenes">
 <h2>Scenes<a class="headerlink" href="#scenes" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">SCENE</span></code> is a scene file (<code class="docutils literal notranslate"><span class="pre">.py</span></code>), <code class="docutils literal notranslate"><span class="pre">file.py:Name</span></code>, <code class="docutils literal notranslate"><span class="pre">package.module:Name</span></code>, or an <code class="docutils literal notranslate"><span class="pre">.svg</span></code> file; <code class="docutils literal notranslate"><span class="pre">NAMES</span></code> picks
-the <code class="docutils literal notranslate"><span class="pre">svg.video.Scene</span></code> subclasses to render (default: all of them). See <a class="reference internal" href="../guides/scenes-and-video.html"><span class="doc">Scenes and video</span></a>.</p>
+the <code class="docutils literal notranslate"><span class="pre">vs.video.Scene</span></code> subclasses to render (default: all of them). See <a class="reference internal" href="../guides/scenes-and-video.html"><span class="doc">Scenes and video</span></a>.</p>
 <section id="animate">
 <h3><code class="docutils literal notranslate"><span class="pre">animate</span></code><a class="headerlink" href="#animate" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">animate</span> <span class="pre">SCENE</span> <span class="pre">[NAMES</span> <span class="pre">...]</span> <span class="pre">[OPTIONS]</span></code> renders each scene frame by frame and encodes it through
+<p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">animate</span> <span class="pre">SCENE</span> <span class="pre">[NAMES</span> <span class="pre">...]</span> <span class="pre">[OPTIONS]</span></code> renders each scene frame by frame and encodes it through
 the first video backend that can write it (see <a class="reference internal" href="../guides/scenes-and-video.html#choosing-a-video-backend"><span class="std std-ref">Choosing a video backend</span></a>) to <code class="docutils literal notranslate"><span class="pre">&lt;Name&gt;.&lt;format&gt;</span></code>.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -792,18 +792,18 @@ the first video backend that can write it (see <a class="reference internal" hre
 <td><p>a registered renderer name (<code class="docutils literal notranslate"><span class="pre">raster</span></code>) or <code class="docutils literal notranslate"><span class="pre">module:function</span></code> (default: the scene’s)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--encoder</span> <span class="pre">B</span></code></p></td>
-<td><p>the video backend: <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code>, <code class="docutils literal notranslate"><span class="pre">pyav</span></code>, <code class="docutils literal notranslate"><span class="pre">webcodecs</span></code>, <code class="docutils literal notranslate"><span class="pre">builtin</span></code> or a registered name (default: the first that can write the format); <code class="docutils literal notranslate"><span class="pre">SVGWRITER_FFMPEG</span></code> names the ffmpeg program. <code class="docutils literal notranslate"><span class="pre">--ffmpeg</span> <span class="pre">PATH</span></code> of earlier versions is an error naming this form</p></td>
+<td><p>the video backend: <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code>, <code class="docutils literal notranslate"><span class="pre">pyav</span></code>, <code class="docutils literal notranslate"><span class="pre">webcodecs</span></code>, <code class="docutils literal notranslate"><span class="pre">builtin</span></code> or a registered name (default: the first that can write the format); <code class="docutils literal notranslate"><span class="pre">VECSCRIPT_FFMPEG</span></code> names the ffmpeg program. <code class="docutils literal notranslate"><span class="pre">--ffmpeg</span> <span class="pre">PATH</span></code> of earlier versions is an error naming this form</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>animate<span class="w"> </span>scenes.py<span class="w"> </span>Orbit<span class="w"> </span>--format<span class="w"> </span>gif<span class="w"> </span>--fps<span class="w"> </span><span class="m">24</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>vecscript<span class="w"> </span>animate<span class="w"> </span>scenes.py<span class="w"> </span>Orbit<span class="w"> </span>--format<span class="w"> </span>gif<span class="w"> </span>--fps<span class="w"> </span><span class="m">24</span>
 </pre></div>
 </div>
 </section>
 <section id="render">
 <h3><code class="docutils literal notranslate"><span class="pre">render</span></code><a class="headerlink" href="#render" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">render</span> <span class="pre">SCENE</span> <span class="pre">[NAMES</span> <span class="pre">...]</span> <span class="pre">[OPTIONS]</span></code> draws one moment of each scene, or an SVG file, as PNG.</p>
+<p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">render</span> <span class="pre">SCENE</span> <span class="pre">[NAMES</span> <span class="pre">...]</span> <span class="pre">[OPTIONS]</span></code> draws one moment of each scene, or an SVG file, as PNG.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -827,7 +827,7 @@ the first video backend that can write it (see <a class="reference internal" hre
 </tbody>
 </table>
 </div>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>render<span class="w"> </span>badge.svg<span class="w"> </span>--scale<span class="w"> </span><span class="m">3</span><span class="w"> </span>--background<span class="w"> </span>white<span class="w"> </span>-o<span class="w"> </span>badge.png
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>vecscript<span class="w"> </span>render<span class="w"> </span>badge.svg<span class="w"> </span>--scale<span class="w"> </span><span class="m">3</span><span class="w"> </span>--background<span class="w"> </span>white<span class="w"> </span>-o<span class="w"> </span>badge.png
 </pre></div>
 </div>
 </section>
@@ -838,7 +838,7 @@ the first video backend that can write it (see <a class="reference internal" hre
 <code class="docutils literal notranslate"><span class="pre">--precision</span> <span class="pre">N</span></code> (significant digits of numbers, default 4).</p>
 <section id="draw">
 <h3><code class="docutils literal notranslate"><span class="pre">draw</span></code><a class="headerlink" href="#draw" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">draw</span> <span class="pre">SHAPE</span> <span class="pre">[OPTIONS]</span></code> writes a registered shape (a name from <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">shapes</span></code>) as SVG.</p>
+<p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">draw</span> <span class="pre">SHAPE</span> <span class="pre">[OPTIONS]</span></code> writes a registered shape (a name from <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">shapes</span></code>) as SVG.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -859,13 +859,13 @@ the first video backend that can write it (see <a class="reference internal" hre
 </tbody>
 </table>
 </div>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>draw<span class="w"> </span>star<span class="w"> </span>--fill<span class="w"> </span>gold<span class="w"> </span>--stroke<span class="w"> </span>black<span class="w"> </span>-o<span class="w"> </span>star.svg
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>vecscript<span class="w"> </span>draw<span class="w"> </span>star<span class="w"> </span>--fill<span class="w"> </span>gold<span class="w"> </span>--stroke<span class="w"> </span>black<span class="w"> </span>-o<span class="w"> </span>star.svg
 </pre></div>
 </div>
 </section>
 <section id="outline">
 <h3><code class="docutils literal notranslate"><span class="pre">outline</span></code><a class="headerlink" href="#outline" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">outline</span> <span class="pre">TEXT</span> <span class="pre">[OPTIONS]</span></code> writes text as glyph outlines, paths that need no font to display.</p>
+<p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">outline</span> <span class="pre">TEXT</span> <span class="pre">[OPTIONS]</span></code> writes text as glyph outlines, paths that need no font to display.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -889,31 +889,31 @@ the first video backend that can write it (see <a class="reference internal" hre
 </tbody>
 </table>
 </div>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>outline<span class="w"> </span><span class="s2">"Hello"</span><span class="w"> </span>--font<span class="w"> </span>serif<span class="w"> </span>--size<span class="w"> </span><span class="m">64</span><span class="w"> </span>-o<span class="w"> </span>hello.svg
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>vecscript<span class="w"> </span>outline<span class="w"> </span><span class="s2">"Hello"</span><span class="w"> </span>--font<span class="w"> </span>serif<span class="w"> </span>--size<span class="w"> </span><span class="m">64</span><span class="w"> </span>-o<span class="w"> </span>hello.svg
 </pre></div>
 </div>
 </section>
 <section id="format">
 <h3><code class="docutils literal notranslate"><span class="pre">format</span></code><a class="headerlink" href="#format" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">format</span> <span class="pre">INPUT</span> <span class="pre">[OPTIONS]</span></code> parses a file and writes it back out, tidied.</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>format<span class="w"> </span>drawing.svg<span class="w"> </span>--compact<span class="w"> </span>--precision<span class="w"> </span><span class="m">3</span><span class="w"> </span>-o<span class="w"> </span>drawing.min.svg
+<p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">format</span> <span class="pre">INPUT</span> <span class="pre">[OPTIONS]</span></code> parses a file and writes it back out, tidied.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>vecscript<span class="w"> </span>format<span class="w"> </span>drawing.svg<span class="w"> </span>--compact<span class="w"> </span>--precision<span class="w"> </span><span class="m">3</span><span class="w"> </span>-o<span class="w"> </span>drawing.min.svg
 </pre></div>
 </div>
 </section>
 <section id="info">
 <h3><code class="docutils literal notranslate"><span class="pre">info</span></code><a class="headerlink" href="#info" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">info</span> <span class="pre">INPUT</span></code> counts the elements of a file, by tag.</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>info<span class="w"> </span>drawing.svg
+<p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">info</span> <span class="pre">INPUT</span></code> counts the elements of a file, by tag.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>vecscript<span class="w"> </span>info<span class="w"> </span>drawing.svg
 </pre></div>
 </div>
 </section>
 <section id="shapes-sizes-elements">
 <h3><code class="docutils literal notranslate"><span class="pre">shapes</span></code>, <code class="docutils literal notranslate"><span class="pre">sizes</span></code>, <code class="docutils literal notranslate"><span class="pre">elements</span></code><a class="headerlink" href="#shapes-sizes-elements" title="Link to this heading">¶</a></h3>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">shapes</span></code> lists the registered shapes (<code class="docutils literal notranslate"><span class="pre">svg.registry.shape.list()</span></code>), <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">sizes</span></code> the named
-page sizes with their dimensions (<code class="docutils literal notranslate"><span class="pre">svg.sizes</span></code>) and <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">elements</span></code> the supported SVG elements by
+<p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">shapes</span></code> lists the registered shapes (<code class="docutils literal notranslate"><span class="pre">vs.registry.shape.list()</span></code>), <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">sizes</span></code> the named
+page sizes with their dimensions (<code class="docutils literal notranslate"><span class="pre">vs.sizes</span></code>) and <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">elements</span></code> the supported SVG elements by
 category. Shapes and sizes you register, or that an installed extension adds, are listed too; see
 <a class="reference internal" href="registries.html"><span class="doc">Registries</span></a>.</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>sizes
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>vecscript<span class="w"> </span>sizes
 <span class="go">a0                   841mm x 1189mm</span>
 <span class="go">a1                   594mm x 841mm</span>
 <span class="go">...</span>
@@ -921,9 +921,9 @@ category. Shapes and sizes you register, or that an installed extension adds, ar
 </div>
 </section>
 </section>
-<section id="svgwriter-doctor">
-<h2><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">doctor</span></code><a class="headerlink" href="#svgwriter-doctor" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">doctor</span></code> checks the libraries svgwriter uses, the core ones (skia, harfbuzz, lcms2) and the
+<section id="vecscript-doctor">
+<h2><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">doctor</span></code><a class="headerlink" href="#vecscript-doctor" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">doctor</span></code> checks the libraries vecscript uses, the core ones (skia, harfbuzz, lcms2) and the
 optional ones (fontTools, ipywidgets, matplotlib, …), and external programs (ffmpeg, LaTeX with dvisvgm, the Mermaid CLI, Graphviz, PlantUML,
 D2, Inkscape, and the Linux clipboard programs <code class="docutils literal notranslate"><span class="pre">wl-clipboard</span></code> and <code class="docutils literal notranslate"><span class="pre">xclip</span></code>), and prints one line for each:
 its version when present, otherwise what it is for and the command that installs it on this OS and Linux
@@ -932,38 +932,38 @@ Mint, Rocky or Manjaro are read from <code class="docutils literal notranslate">
 <code class="docutils literal notranslate"><span class="pre">monospace</span></code> and emoji resolve to; on Linux with few fonts or no emoji font it adds the distribution’s
 font packages. Above that line, one line per capability with interchangeable backends (drawing, video) lists them
 in the order they are tried, marking the one a call would use now and those that cannot run here.</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>doctor
-<span class="go">svgwriter 2.4.0 on Python 3.13.3, Windows 11 (windows, winget)</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>vecscript<span class="w"> </span>doctor
+<span class="go">vecscript 2.4.0 on Python 3.13.3, Windows 11 (windows, winget)</span>
 <span class="go">  ok   skia         144.1</span>
 <span class="go">  ok   harfbuzz     0.57.0</span>
 <span class="go">  ...</span>
 <span class="go">  --   graphviz     missing (Graphviz DOT diagrams): winget install Graphviz.Graphviz</span>
 <span class="go">drawing backends: skia (in use), canvaskit (not here)</span>
-<span class="go">video backends (svg.registry.video_backend): ffmpeg (in use), pyav (not here), webcodecs (not here), builtin</span>
+<span class="go">video backends (vs.registry.video_backend): ffmpeg (in use), pyav (not here), webcodecs (not here), builtin</span>
 <span class="go">fonts: 326 families; sans-serif -&gt; Arial, serif -&gt; Times New Roman, monospace -&gt; Consolas, emoji -&gt; Segoe UI Emoji</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">--json</span></code> prints the same report as JSON (<code class="docutils literal notranslate"><span class="pre">python</span></code>, <code class="docutils literal notranslate"><span class="pre">system</span></code>, <code class="docutils literal notranslate"><span class="pre">system_packages</span></code>, <code class="docutils literal notranslate"><span class="pre">capabilities</span></code>, <code class="docutils literal notranslate"><span class="pre">backends</span></code>,
-<code class="docutils literal notranslate"><span class="pre">fonts</span></code>). From Python, <code class="docutils literal notranslate"><span class="pre">svg.capabilities()</span></code> returns the capability part as a read-only mapping of name
+<code class="docutils literal notranslate"><span class="pre">fonts</span></code>). From Python, <code class="docutils literal notranslate"><span class="pre">vs.capabilities()</span></code> returns the capability part as a read-only mapping of name
 to a record with <code class="docutils literal notranslate"><span class="pre">available</span></code>, <code class="docutils literal notranslate"><span class="pre">version</span></code>, <code class="docutils literal notranslate"><span class="pre">path</span></code>, <code class="docutils literal notranslate"><span class="pre">purpose</span></code> and <code class="docutils literal notranslate"><span class="pre">hint</span></code>; it is checked once and cached
-(<code class="docutils literal notranslate"><span class="pre">svg.capabilities(refresh=True)</span></code> checks again).</p>
-<p>Each program can also be named by an environment variable, <code class="docutils literal notranslate"><span class="pre">SVGWRITER_&lt;NAME&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">SVGWRITER_FFMPEG</span></code>,
-<code class="docutils literal notranslate"><span class="pre">SVGWRITER_DOT</span></code>, <code class="docutils literal notranslate"><span class="pre">SVGWRITER_MMDC</span></code>, <code class="docutils literal notranslate"><span class="pre">SVGWRITER_LATEX</span></code>, <code class="docutils literal notranslate"><span class="pre">SVGWRITER_DVISVGM</span></code>, …), which wins over <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.
-<code class="docutils literal notranslate"><span class="pre">SVGWRITER_TOOL_TIMEOUT</span></code> sets the seconds the diagram and math tools may run (default 60).</p>
+(<code class="docutils literal notranslate"><span class="pre">vs.capabilities(refresh=True)</span></code> checks again).</p>
+<p>Each program can also be named by an environment variable, <code class="docutils literal notranslate"><span class="pre">VECSCRIPT_&lt;NAME&gt;</span></code> (<code class="docutils literal notranslate"><span class="pre">VECSCRIPT_FFMPEG</span></code>,
+<code class="docutils literal notranslate"><span class="pre">VECSCRIPT_DOT</span></code>, <code class="docutils literal notranslate"><span class="pre">VECSCRIPT_MMDC</span></code>, <code class="docutils literal notranslate"><span class="pre">VECSCRIPT_LATEX</span></code>, <code class="docutils literal notranslate"><span class="pre">VECSCRIPT_DVISVGM</span></code>, …), which wins over <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.
+<code class="docutils literal notranslate"><span class="pre">VECSCRIPT_TOOL_TIMEOUT</span></code> sets the seconds the diagram and math tools may run (default 60).</p>
 <dl class="py data">
-<dt class="sig sig-object py" id="svgwriter.tools.cli.app">
-<span class="sig-name descname"><span class="pre">app</span></span><a class="headerlink" href="#svgwriter.tools.cli.app" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="vecscript.tools.cli.app">
+<span class="sig-name descname"><span class="pre">app</span></span><a class="headerlink" href="#vecscript.tools.cli.app" title="Link to this definition">¶</a></dt>
 <dd><p>a <code class="xref py py-class docutils literal notranslate"><span class="pre">click.Group</span></code>; <code class="docutils literal notranslate"><span class="pre">app.add_command(command)</span></code> adds a command.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The <code class="docutils literal notranslate"><span class="pre">svgwriter</span></code> application</p>
+<dd class="field-odd"><p>The <code class="docutils literal notranslate"><span class="pre">vecscript</span></code> application</p>
 </dd>
 </dl>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="svgwriter.tools.cli.main">
-<span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/tools/cli.html#main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.tools.cli.main" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="vecscript.tools.cli.main">
+<span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">argv</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></span><a class="reference internal" href="../_modules/vecscript/tools/cli.html#main"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.tools.cli.main" title="Link to this definition">¶</a></dt>
 <dd><p>Run the command line.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -975,7 +975,7 @@ cannot be read or written; errors are one line on stderr, without a traceback.</
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.tools.cli</span><span class="w"> </span><span class="kn">import</span> <span class="n">main</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">vecscript.tools.cli</span><span class="w"> </span><span class="kn">import</span> <span class="n">main</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">main</span><span class="p">([</span><span class="s2">"draw"</span><span class="p">,</span> <span class="s2">"star"</span><span class="p">,</span> <span class="s2">"--size"</span><span class="p">,</span> <span class="s2">"50"</span><span class="p">,</span> <span class="s2">"--compact"</span><span class="p">])</span>
 <span class="go">&lt;?xml ...?&gt;</span>
 <span class="go">&lt;svg ...&lt;/svg&gt;0</span>
@@ -984,8 +984,8 @@ cannot be read or written; errors are one line on stderr, without a traceback.</
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="svgwriter.capabilities">
-<span class="sig-name descname"><span class="pre">capabilities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">refresh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Capabilities</span></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_platform/_capabilities.html#capabilities"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.capabilities" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="vecscript.capabilities">
+<span class="sig-name descname"><span class="pre">capabilities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">refresh</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Capabilities</span></span></span><a class="reference internal" href="../_modules/vecscript/_internal/_platform/_capabilities.html#capabilities"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.capabilities" title="Link to this definition">¶</a></dt>
 <dd><p>What this machine can do: optional libraries and external programs, with how to add each.</p>
 <p>The checks run on first call and are cached; programs are asked for their version once.</p>
 <dl class="field-list simple">
@@ -1000,13 +1000,13 @@ cannot be read or written; errors are one line on stderr, without a traceback.</
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.tools.cli.app" title="svgwriter.tools.cli.app"><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.tools.cli.app</span></code></a></dt><dd><p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">doctor</span></code> prints the same report.</p>
+<dt><a class="reference internal" href="#vecscript.tools.cli.app" title="vecscript.tools.cli.app"><code class="xref py py-obj docutils literal notranslate"><span class="pre">vecscript.tools.cli.app</span></code></a></dt><dd><p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">doctor</span></code> prints the same report.</p>
 </dd>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">found</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">capabilities</span><span class="p">()</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">found</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">capabilities</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">found</span><span class="p">[</span><span class="s2">"harfbuzz"</span><span class="p">]</span><span class="o">.</span><span class="n">kind</span>
 <span class="go">'python'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="c1"># found["ffmpeg"].hint  -&gt; e.g. 'winget install Gyan.FFmpeg'</span>
@@ -1100,10 +1100,10 @@ cannot be read or written; errors are one line on stderr, without a traceback.</
 <li><a class="reference internal" href="#shapes-sizes-elements"><code class="docutils literal notranslate"><span class="pre">shapes</span></code>, <code class="docutils literal notranslate"><span class="pre">sizes</span></code>, <code class="docutils literal notranslate"><span class="pre">elements</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#svgwriter-doctor"><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">doctor</span></code></a><ul>
-<li><a class="reference internal" href="#svgwriter.tools.cli.app"><code class="docutils literal notranslate"><span class="pre">app</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.tools.cli.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.capabilities"><code class="docutils literal notranslate"><span class="pre">capabilities()</span></code></a></li>
+<li><a class="reference internal" href="#vecscript-doctor"><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">doctor</span></code></a><ul>
+<li><a class="reference internal" href="#vecscript.tools.cli.app"><code class="docutils literal notranslate"><span class="pre">app</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.tools.cli.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.capabilities"><code class="docutils literal notranslate"><span class="pre">capabilities()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1117,15 +1117,15 @@ cannot be read or written; errors are one line on stderr, without a traceback.</
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=416ed1e6"></script>
-    <script src="../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../_static/navigation.js?v=6ccee884"></script>
+    <script src="../_static/replay.js?v=6d11a48d"></script>
+    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

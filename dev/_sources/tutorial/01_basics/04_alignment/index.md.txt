@@ -1,6 +1,6 @@
 # 1.4 Alignment
 
-**Files:** [`alignment.ipynb`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/01_basics/04_alignment/alignment.ipynb) · [`alignment.py`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/01_basics/04_alignment/alignment.py) · [the lesson folder](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/01_basics/04_alignment)
+**Files:** [`alignment.ipynb`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/01_basics/04_alignment/alignment.ipynb) · [`alignment.py`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/01_basics/04_alignment/alignment.py) · [the lesson folder](https://github.com/wzjoriv/vecscript/tree/main/tutorial/01_basics/04_alignment)
 
 You will build: a product card for a desk lamp, placed piece by piece on the card's named points, then a shelf
 of three cards set side by side.
@@ -8,7 +8,7 @@ of three cards set side by side.
 Run it from this folder with ``python alignment.py``, or open ``alignment.ipynb``.
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 ```
 
 Draw the card. Its `bbox` is the box around it: `box.left`, `box.top`, `box.right` and `box.bottom` are the
@@ -16,7 +16,7 @@ edges (plain numbers), while `box.center`, `box.top_left` and friends are (x, y)
 
 ```python
 FONT, INK, MUTED, BLUE, GUIDE = "Arial, Helvetica, sans-serif", "#0f172a", "#64748b", "#0369a1", "#e11d48"
-doc = svg.Document(480, 330)
+doc = vs.Document(480, 330)
 doc.rect(0, 0, 480, 330, fill="#eef2f6")
 card = doc.rect(150, 30, 180, 270, rx=14, fill="white", stroke="#cbd5e1")
 box = card.bbox
@@ -38,7 +38,7 @@ Every box has nine named points: its corners, the middles of its edges and its c
 picture, a dot and the name mark each one. `box.point(name)` looks a point up by its name.
 
 ```python
-points = svg.Document(root=doc.root.clone())
+points = vs.Document(root=doc.root.clone())
 for name in ("top_left", "top_center", "top_right", "center_left", "center", "center_right",
              "bottom_left", "bottom_center", "bottom_right"):
     dot = points.circle(box.point(name), r=4, fill=GUIDE)
@@ -60,9 +60,9 @@ To see which point each piece lands on, `guide` shows a copy of the drawing with
 and its name written beside the card, on the side the point is nearer to.
 
 ```python
-def guide(*marks: tuple[str, svg.Point]) -> svg.Document:
+def guide(*marks: tuple[str, vs.Point]) -> vs.Document:
     """A copy of the drawing with each named point in *marks* marked and labeled."""
-    shown = svg.Document(root=doc.root.clone())
+    shown = vs.Document(root=doc.root.clone())
     for index, (name, spot) in enumerate(marks):
         left = spot[0] < box.center[0] or (spot[0] == box.center[0] and index % 2 == 0)
         edge = box.left - 30 if left else box.right + 30
@@ -157,7 +157,7 @@ right of the one before with `right_of(previous, gap=24)`.
 
 ```python
 product = doc.group(*doc.root.children[1:])
-shelf = svg.Document(700, 320)
+shelf = vs.Document(700, 320)
 shelf.rect(0, 0, 700, 320, fill="#eef2f6")
 previous = shelf.add(product.clone())
 previous.top_left = (24, 24)

@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="138.5496" viewBox="-8 -8 52.4 36.3" version="1.1">
-  <style id="s053a76_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s053a76_role-ui-control { fill:#bcbfc2;stroke:none }
-.s053a76_role-ui-knob { fill:#ffffff;stroke:none }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="138.5496" viewBox="-8 -8 52.4 36.3" version="1.1">
+  <style id="sc0b5c9_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.sc0b5c9_role-ui-control { fill:#bcbfc2;stroke:none }
+.sc0b5c9_role-ui-knob { fill:#ffffff;stroke:none }</style>
   <g>
-    <rect x="0" y="0" width="36.4" height="20.3" rx="10.15" class="s053a76_role-ui-control" fill="#bcbfc2" stroke="none"/>
-    <circle cx="10.15" cy="10.15" r="8.05" class="s053a76_role-ui-knob" fill="#ffffff" stroke="none"/>
+    <rect x="0" y="0" width="36.4" height="20.3" rx="10.15" class="sc0b5c9_role-ui-control" fill="#bcbfc2" stroke="none"/>
+    <circle cx="10.15" cy="10.15" r="8.05" class="sc0b5c9_role-ui-knob" fill="#ffffff" stroke="none"/>
   </g>
 </svg>

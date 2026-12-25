@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="240" height="60" viewBox="0 0 240 60" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style type="text/css">.se0a2a7_filtered-1{filter:url(#se0a2a7_filter1)}.se0a2a7_filtered-2{filter:url(#se0a2a7_filter2)}</style>
-  <style id="se0a2a7_svgwriter-theme" type="text/css">.se0a2a7_role-lettering { fill:#1f2933 }</style>
+  <style type="text/css">.s55e251_filtered-1{filter:url(#s55e251_filter1)}.s55e251_filtered-2{filter:url(#s55e251_filter2)}</style>
+  <style id="s55e251_vecscript-theme" type="text/css">.s55e251_role-lettering { fill:#1f2933 }</style>
   <defs>
-    <linearGradient id="se0a2a7_linearGradient1" x1="0.5" y1="1" x2="0.5" y2="0">
+    <linearGradient id="s55e251_linearGradient1" x1="0.5" y1="1" x2="0.5" y2="0">
       <stop offset="0" stop-color="#fff3b0"/>
       <stop offset="0.05" stop-color="#fde898"/>
       <stop offset="0.1" stop-color="#fddd7f"/>
@@ -25,34 +25,34 @@
       <stop offset="0.95" stop-color="#7b0612"/>
       <stop offset="1" stop-color="#6a040f"/>
     </linearGradient>
-    <filter id="se0a2a7_filter1" x="0.4001" y="-0.9" width="0.7352" height="2.8" color-interpolation-filters="sRGB">
-      <feTurbulence id="se0a2a7_feTurbulence1" baseFrequency="0.0245 0.0613" numOctaves="2" seed="0" type="turbulence" result="feTurbulence1-out">
+    <filter id="s55e251_filter1" x="0.4001" y="-0.9" width="0.7352" height="2.8" color-interpolation-filters="sRGB">
+      <feTurbulence id="s55e251_feTurbulence1" baseFrequency="0.0245 0.0613" numOctaves="2" seed="0" type="turbulence" result="feTurbulence1-out">
         <animate attributeName="baseFrequency" values="0.0245 0.0613;0.0294 0.0797;0.0221 0.0711;0.0245 0.0613" dur="1.2s" repeatCount="indefinite"/>
       </feTurbulence>
-      <feDisplacementMap id="se0a2a7_feDisplacementMap1" in="SourceGraphic" in2="feTurbulence1-out" scale="2.447" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap1-out"/>
-      <feGaussianBlur id="se0a2a7_feGaussianBlur1" in="feDisplacementMap1-out" stdDeviation="3.262" result="feGaussianBlur1-out"/>
-      <feFlood id="se0a2a7_feFlood1" flood-color="#ff7b00" flood-opacity="1" result="feFlood1-out"/>
-      <feComposite id="se0a2a7_feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
+      <feDisplacementMap id="s55e251_feDisplacementMap1" in="SourceGraphic" in2="feTurbulence1-out" scale="2.447" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap1-out"/>
+      <feGaussianBlur id="s55e251_feGaussianBlur1" in="feDisplacementMap1-out" stdDeviation="3.262" result="feGaussianBlur1-out"/>
+      <feFlood id="s55e251_feFlood1" flood-color="#ff7b00" flood-opacity="1" result="feFlood1-out"/>
+      <feComposite id="s55e251_feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="feDisplacementMap1-out"/>
       </feMerge>
     </filter>
-    <filter id="se0a2a7_filter2" x="166.4" y="-3.6" width="67.2" height="67.2" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feTurbulence id="se0a2a7_feTurbulence2" baseFrequency="0.0267 0.0667" numOctaves="2" seed="0" type="turbulence" result="feTurbulence2-out">
+    <filter id="s55e251_filter2" x="166.4" y="-3.6" width="67.2" height="67.2" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feTurbulence id="s55e251_feTurbulence2" baseFrequency="0.0267 0.0667" numOctaves="2" seed="0" type="turbulence" result="feTurbulence2-out">
         <animate attributeName="baseFrequency" values="0.0267 0.0667;0.032 0.0867;0.024 0.0773;0.0267 0.0667" dur="1.2s" repeatCount="indefinite"/>
       </feTurbulence>
-      <feDisplacementMap id="se0a2a7_feDisplacementMap2" in="SourceGraphic" in2="feTurbulence2-out" scale="2.25" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap2-out"/>
-      <feGaussianBlur id="se0a2a7_feGaussianBlur2" in="feDisplacementMap2-out" stdDeviation="3" result="feGaussianBlur2-out"/>
-      <feFlood id="se0a2a7_feFlood2" flood-color="#ff7b00" flood-opacity="1" result="feFlood2-out"/>
-      <feComposite id="se0a2a7_feComposite2" in="feFlood2-out" in2="feGaussianBlur2-out" operator="in" result="feComposite2-out"/>
+      <feDisplacementMap id="s55e251_feDisplacementMap2" in="SourceGraphic" in2="feTurbulence2-out" scale="2.25" xChannelSelector="R" yChannelSelector="G" result="feDisplacementMap2-out"/>
+      <feGaussianBlur id="s55e251_feGaussianBlur2" in="feDisplacementMap2-out" stdDeviation="3" result="feGaussianBlur2-out"/>
+      <feFlood id="s55e251_feFlood2" flood-color="#ff7b00" flood-opacity="1" result="feFlood2-out"/>
+      <feComposite id="s55e251_feComposite2" in="feFlood2-out" in2="feGaussianBlur2-out" operator="in" result="feComposite2-out"/>
       <feMerge>
         <feMergeNode in="feComposite2-out"/>
         <feMergeNode in="feDisplacementMap2-out"/>
       </feMerge>
     </filter>
   </defs>
-  <text x="10" y="40" font-size="28" class="se0a2a7_role-lettering" fill="#1f2933">carried <tspan visibility="hidden">sparks</tspan></text>
-  <text x="10" y="40" font-size="28" fill="url(#se0a2a7_linearGradient1) #dc6826" class="se0a2a7_filtered-1"><tspan visibility="hidden">carried </tspan>sparks</text>
-  <circle cx="200" cy="30" r="12" fill="url(#se0a2a7_linearGradient1) #dc6826" class="se0a2a7_filtered-2"/>
+  <text x="10" y="40" font-size="28" class="s55e251_role-lettering" fill="#1f2933">carried <tspan visibility="hidden">sparks</tspan></text>
+  <text x="10" y="40" font-size="28" fill="url(#s55e251_linearGradient1) #dc6826" class="s55e251_filtered-1"><tspan visibility="hidden">carried </tspan>sparks</text>
+  <circle cx="200" cy="30" r="12" fill="url(#s55e251_linearGradient1) #dc6826" class="s55e251_filtered-2"/>
 </svg>

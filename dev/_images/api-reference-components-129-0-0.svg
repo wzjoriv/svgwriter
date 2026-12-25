@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="109.7199" viewBox="-8 5.3246 71.2275 39.0754" version="1.1">
-  <style id="s03c832_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s03c832_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
-.s03c832_role-ui-line { fill:none;stroke:#bcbfc2;stroke-width:1px }
-.s03c832_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="109.7199" viewBox="-8 5.3246 71.2275 39.0754" version="1.1">
+  <style id="s5453f1_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s5453f1_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s5453f1_role-ui-line { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s5453f1_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }</style>
   <g>
-    <line x1="0" y1="35.9" x2="55.2275" y2="35.9" class="s03c832_role-ui-line" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
-    <rect x="0" y="34.4" width="55.2275" height="2" class="s03c832_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+    <line x1="0" y1="35.9" x2="55.2275" y2="35.9" class="s5453f1_role-ui-line" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
+    <rect x="0" y="34.4" width="55.2275" height="2" class="s5453f1_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
     <g>
-      <text x="27.6138" y="23.1" style="font-size:14px;text-anchor:middle;font-weight:bold" class="s03c832_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle" font-weight="bold">One</text>
+      <text x="27.6138" y="23.1" style="font-size:14px;text-anchor:middle;font-weight:bold" class="s5453f1_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle" font-weight="bold">One</text>
     </g>
   </g>
 </svg>

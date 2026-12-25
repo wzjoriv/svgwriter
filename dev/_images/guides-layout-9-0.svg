@@ -1,15 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="416" height="70.6953" viewBox="-8 -8 416 70.6953" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="s3ac9f8_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s3ac9f8_role-surface { fill:#f4f6f8;stroke:none }
-.s3ac9f8_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
-.s3ac9f8_role-lettering { fill:#1f2933 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="416" height="70.6953" viewBox="-8 -8 416 70.6953" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s2d4169_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s2d4169_role-surface { fill:#f4f6f8;stroke:none }
+.s2d4169_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s2d4169_role-lettering { fill:#1f2933 }</style>
   <g>
     <g transform="translate(0.5 0.5)">
-      <rect x="0" y="0" width="195" height="29.4062" class="s3ac9f8_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-      <text font-size="12" transform="translate(8 18.8633)" class="s3ac9f8_role-lettering" fill="#1f2933">Left</text>
+      <rect x="0" y="0" width="195" height="29.4062" class="s2d4169_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="12" transform="translate(8 18.8633)" class="s2d4169_role-lettering" fill="#1f2933">Left</text>
     </g>
     <g transform="translate(206)">
-      <rect x="0" y="0" width="54.6953" height="54.6953" class="s3ac9f8_role-surface" fill="#f4f6f8" stroke="none"/>
-      <text font-size="12" transform="translate(8 18.8633)" class="s3ac9f8_role-lettering" fill="#1f2933">Square</text>
+      <rect x="0" y="0" width="54.6953" height="54.6953" class="s2d4169_role-surface" fill="#f4f6f8" stroke="none"/>
+      <text font-size="12" transform="translate(8 18.8633)" class="s2d4169_role-lettering" fill="#1f2933">Square</text>
     </g>
   </g>
 </svg>

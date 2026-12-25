@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="27.2727" viewBox="-8 -8 176 24" version="1.1">
-  <style id="sc1df99_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sc1df99_role-ui-track { fill:#dddfe0;stroke:none;color:#dddfe0 }
-.sc1df99_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="27.2727" viewBox="-8 -8 176 24" version="1.1">
+  <style id="s5421e9_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s5421e9_role-ui-track { fill:#dddfe0;stroke:none;color:#dddfe0 }
+.s5421e9_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }</style>
   <g>
-    <rect x="0" y="0" width="160" height="8" rx="4" class="sc1df99_role-ui-track" fill="#dddfe0" stroke="none" color="#dddfe0"/>
-    <rect x="0" y="0" width="64" height="8" rx="4" class="sc1df99_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+    <rect x="0" y="0" width="160" height="8" rx="4" class="s5421e9_role-ui-track" fill="#dddfe0" stroke="none" color="#dddfe0"/>
+    <rect x="0" y="0" width="64" height="8" rx="4" class="s5421e9_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
   </g>
 </svg>

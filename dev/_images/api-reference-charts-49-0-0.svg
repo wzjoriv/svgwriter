@@ -1,14 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="195.8726" viewBox="82.5868 14.25 195.5353 191.5" version="1.1">
-  <style id="saa2a43_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.saa2a43_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
-.saa2a43_role-chart-series-1 { fill:#0f766e;stroke:none }
-.saa2a43_role-chart-series-2 { fill:#4f46e5;stroke:none }
-.saa2a43_role-chart-edge { stroke:#ffffff;stroke-width:1.5px }</style>
-  <g svgwriter:component="charts.pie" svgwriter:params="{&quot;data&quot;:{&quot;a&quot;:1,&quot;b&quot;:2},&quot;labels&quot;:null,&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;hole&quot;:0.0,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;names&quot;:true,&quot;start&quot;:0.0,&quot;format&quot;:null,&quot;caption&quot;:null,&quot;colors&quot;:null}" svgwriter:hash="fb75ca40d011e003">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="195.8726" viewBox="82.5868 14.25 195.5353 191.5" version="1.1">
+  <style id="s598d89_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s598d89_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
+.s598d89_role-chart-series-1 { fill:#0f766e;stroke:none }
+.s598d89_role-chart-series-2 { fill:#4f46e5;stroke:none }
+.s598d89_role-chart-edge { stroke:#ffffff;stroke-width:1.5px }</style>
+  <g vecscript:component="charts.pie" vecscript:params="{&quot;data&quot;:{&quot;a&quot;:1,&quot;b&quot;:2},&quot;labels&quot;:null,&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;hole&quot;:0.0,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;names&quot;:true,&quot;start&quot;:0.0,&quot;format&quot;:null,&quot;caption&quot;:null,&quot;colors&quot;:null}" vecscript:hash="fb75ca40d011e003">
     <g>
-      <path d="M180 23 A87 87 0 0 1 255.34 153.5 L180 110 Z" fill="#0f766e" stroke="#ffffff" class="saa2a43_role-chart-series-1 saa2a43_role-chart-edge" stroke-width="1.5px"/>
-      <path d="M255.34 153.5 A87 87 0 1 1 180 23 L180 110 Z" fill="#4f46e5" stroke="#ffffff" class="saa2a43_role-chart-series-2 saa2a43_role-chart-edge" stroke-width="1.5px"/>
-      <text x="264.0045" y="63.425" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="saa2a43_role-chart-tick">a</text>
-      <text x="95.9955" y="160.425" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="saa2a43_role-chart-tick">b</text>
+      <path d="M180 23 A87 87 0 0 1 255.34 153.5 L180 110 Z" fill="#0f766e" stroke="#ffffff" class="s598d89_role-chart-series-1 s598d89_role-chart-edge" stroke-width="1.5px"/>
+      <path d="M255.34 153.5 A87 87 0 1 1 180 23 L180 110 Z" fill="#4f46e5" stroke="#ffffff" class="s598d89_role-chart-series-2 s598d89_role-chart-edge" stroke-width="1.5px"/>
+      <text x="264.0045" y="63.425" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s598d89_role-chart-tick">a</text>
+      <text x="95.9955" y="160.425" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s598d89_role-chart-tick">b</text>
     </g>
   </g>
 </svg>

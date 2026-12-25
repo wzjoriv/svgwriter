@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="117.2414" viewBox="-18 6 116 68" version="1.1">
-  <style id="s6af84a_svgwriter-theme" type="text/css">.s6af84a_role-arrow-head { fill:#1f2933;stroke:none }</style>
+  <style id="sf1d220_vecscript-theme" type="text/css">.sf1d220_role-arrow-head { fill:#1f2933;stroke:none }</style>
   <g>
-    <marker id="s6af84a_marker1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-      <polygon points="5,0 10,5 5,10 0,5" fill="#1f2933" class="s6af84a_role-arrow-head" stroke="none"/>
+    <marker id="sf1d220_marker1" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <polygon points="5,0 10,5 5,10 0,5" fill="#1f2933" class="sf1d220_role-arrow-head" stroke="none"/>
     </marker>
-    <polyline points="0,56 40,24 80,56" marker-end="url(#s6af84a_marker1)" marker-mid="url(#s6af84a_marker1)" marker-start="url(#s6af84a_marker1)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+    <polyline points="0,56 40,24 80,56" marker-end="url(#sf1d220_marker1)" marker-mid="url(#sf1d220_marker1)" marker-start="url(#sf1d220_marker1)" fill="none" stroke="#1e1e1e" stroke-width="2"/>
   </g>
 </svg>

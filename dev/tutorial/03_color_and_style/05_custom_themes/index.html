@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>3.5 Custom themes - svgwriter</title>
+        <title>3.5 Custom themes - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -163,7 +163,7 @@
 
 <div class="announcement">
   <aside class="announcement-content">
-     Development docs for the next release. <a href="https://wzjoriv.github.io/svgwriter/stable/">Stable docs</a>. 
+     Development docs for the next release. <a href="https://wzjoriv.github.io/vecscript/stable/">Stable docs</a>. 
   </aside>
 </div>
 
@@ -175,7 +175,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../../../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -199,12 +199,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="current">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="current">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -441,7 +441,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -471,12 +471,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/03_color_and_style/05_custom_themes/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/03_color_and_style/05_custom_themes/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/03_color_and_style/05_custom_themes/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/03_color_and_style/05_custom_themes/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -495,20 +495,20 @@
         <article role="main" id="furo-main-content">
           <section id="custom-themes">
 <span id="35-custom-themes"></span><h1>3.5 Custom themes<a class="headerlink" href="#custom-themes" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/03_color_and_style/05_custom_themes/custom_themes.ipynb"><code class="docutils literal notranslate"><span class="pre">custom_themes.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/03_color_and_style/05_custom_themes/custom_themes.py"><code class="docutils literal notranslate"><span class="pre">custom_themes.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/03_color_and_style/05_custom_themes">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/03_color_and_style/05_custom_themes/custom_themes.ipynb"><code class="docutils literal notranslate"><span class="pre">custom_themes.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/03_color_and_style/05_custom_themes/custom_themes.py"><code class="docutils literal notranslate"><span class="pre">custom_themes.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/03_color_and_style/05_custom_themes">the lesson folder</a></p>
 <p>You will build: your own brand theme made from a built-in one, with colors that follow each other, and a
 theme kept in a TOML file.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">custom_themes.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">custom_themes.ipynb</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 </pre></div>
 </div>
 <p>The diagram from the previous lesson, drawn only with roles, here in the dark side of <code class="docutils literal notranslate"><span class="pre">default</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span> <span class="o">=</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">190</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">card</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Theme</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"default"</span><span class="p">,</span> <span class="n">color_scheme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">card</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">Theme</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"default"</span><span class="p">,</span> <span class="n">color_scheme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A small diagram drawn only with roles, in one side of a theme."""</span>
-    <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">theme</span><span class="p">,</span> <span class="n">color_scheme</span><span class="o">=</span><span class="n">color_scheme</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">theme</span><span class="p">,</span> <span class="n">color_scheme</span><span class="o">=</span><span class="n">color_scheme</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">shown</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="k">if</span> <span class="n">color_scheme</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">doc</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">side</span><span class="p">(</span><span class="n">color_scheme</span><span class="p">)</span>
     <span class="n">frame</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">background</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">rx</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span>
     <span class="n">title</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Pipeline"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">38</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span>
@@ -520,19 +520,19 @@ theme kept in a TOML file.</p>
             <span class="n">box</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">caption</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">box</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">previous</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">28</span><span class="p">)</span>
-            <span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">arrow</span><span class="p">(</span><span class="n">previous</span><span class="o">.</span><span class="n">center_right</span> <span class="o">+</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">box</span><span class="o">.</span><span class="n">center_left</span> <span class="o">-</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">head</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
+            <span class="n">doc</span> <span class="o">+=</span> <span class="n">vs</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">arrow</span><span class="p">(</span><span class="n">previous</span><span class="o">.</span><span class="n">center_right</span> <span class="o">+</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">box</span><span class="o">.</span><span class="n">center_left</span> <span class="o">-</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">head</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
         <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">label</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"text"</span><span class="p">)</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">box</span><span class="o">.</span><span class="n">center</span>
         <span class="n">previous</span> <span class="o">=</span> <span class="n">box</span>
     <span class="n">dot</span> <span class="o">=</span> <span class="n">frame</span>
     <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
-        <span class="n">previous</span><span class="p">,</span> <span class="n">dot</span> <span class="o">=</span> <span class="n">dot</span><span class="p">,</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+        <span class="n">previous</span><span class="p">,</span> <span class="n">dot</span> <span class="o">=</span> <span class="n">dot</span><span class="p">,</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">dot</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">index</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">dot</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="s2">"bottom_left"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">21</span><span class="p">,</span> <span class="o">-</span><span class="mi">19</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">dot</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">previous</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
     <span class="n">pill</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">80</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"shape"</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="s2">"bottom_right"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">20</span><span class="p">,</span> <span class="o">-</span><span class="mi">12</span><span class="p">))</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"done"</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"label"</span><span class="p">)</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">pill</span><span class="o">.</span><span class="n">center</span>
-    <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="s2">"top_right"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">16</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">frame</span><span class="p">,</span> <span class="s2">"top_right"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">16</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">doc</span>
 
 
@@ -547,7 +547,7 @@ A value starting with <code class="docutils literal notranslate"><span class="pr
 color that stays readable on the pink. A role can carry an <code class="docutils literal notranslate"><span class="pre">effect</span></code> too: the title gets a short long shadow
 and the cards float higher, with a pink edge. Roles nest: inside <code class="docutils literal notranslate"><span class="pre">&quot;arrow&quot;</span></code>, the mappings <code class="docutils literal notranslate"><span class="pre">&quot;line&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;head&quot;</span></code> are
 the roles <code class="docutils literal notranslate"><span class="pre">arrow.line</span></code> and <code class="docutils literal notranslate"><span class="pre">arrow.head</span></code>, and both inherit the <code class="docutils literal notranslate"><span class="pre">opacity</span></code> set on <code class="docutils literal notranslate"><span class="pre">arrow</span></code> itself.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">brand</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">dark</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">brand</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">dark</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
     <span class="n">name</span><span class="o">=</span><span class="s2">"brand"</span><span class="p">,</span>
     <span class="n">palette</span><span class="o">=</span><span class="p">{</span>
         <span class="s2">"primary"</span><span class="p">:</span> <span class="s2">"#f472b6"</span><span class="p">,</span>
@@ -600,7 +600,7 @@ rewrites the values you changed.</p>
 <span class="s2">[roles.card]</span>
 <span class="s2">effect = "none"       # flat cards: no elevation shadow</span>
 <span class="s2">"""</span>
-<span class="n">night</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Theme</span><span class="o">.</span><span class="n">from_toml</span><span class="p">(</span><span class="n">NIGHT</span><span class="p">)</span>
+<span class="n">night</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Theme</span><span class="o">.</span><span class="n">from_toml</span><span class="p">(</span><span class="n">NIGHT</span><span class="p">)</span>
 <span class="n">dusk</span> <span class="o">=</span> <span class="n">night</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"dusk"</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="p">{</span><span class="s2">"primary"</span><span class="p">:</span> <span class="s2">"#a78bfa"</span><span class="p">})</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">dusk</span><span class="o">.</span><span class="n">to_toml</span><span class="p">())</span>
 <span class="n">card</span><span class="p">(</span><span class="n">dusk</span><span class="p">)</span>
@@ -630,11 +630,11 @@ effect = "none"       # flat cards: no elevation shadow
 <code class="docutils literal notranslate"><span class="pre">padding</span></code>, <code class="docutils literal notranslate"><span class="pre">gap</span></code> and <code class="docutils literal notranslate"><span class="pre">line_height</span></code>, and the sizes of components worked out from them: a code block
 rounds its corners at <code class="docutils literal notranslate"><span class="pre">code.radius</span></code>, written <code class="docutils literal notranslate"><span class="pre">&quot;={dimensions.radius}</span> <span class="pre">-</span> <span class="pre">2&quot;</span></code>. Change the base and every
 size that follows it changes too; <code class="docutils literal notranslate"><span class="pre">explain</span></code> shows the chain, and lengths may be written in <code class="docutils literal notranslate"><span class="pre">mm</span></code> or <code class="docutils literal notranslate"><span class="pre">em</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">soft</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"soft"</span><span class="p">,</span> <span class="n">dimensions</span><span class="o">=</span><span class="p">{</span><span class="s2">"radius"</span><span class="p">:</span> <span class="mi">14</span><span class="p">,</span> <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"1em"</span><span class="p">})</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">soft</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"soft"</span><span class="p">,</span> <span class="n">dimensions</span><span class="o">=</span><span class="p">{</span><span class="s2">"radius"</span><span class="p">:</span> <span class="mi">14</span><span class="p">,</span> <span class="s2">"padding"</span><span class="p">:</span> <span class="s2">"1em"</span><span class="p">})</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">soft</span><span class="o">.</span><span class="n">explain</span><span class="p">(</span><span class="s2">"dimensions.code.radius"</span><span class="p">))</span>
 <span class="k">with</span> <span class="n">soft</span><span class="p">:</span>
-    <span class="n">snippet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
-    <span class="n">snippet</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">CodeBlock</span><span class="p">(</span><span class="s2">"print('rounder')"</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">"python"</span><span class="p">)</span>
+    <span class="n">snippet</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+    <span class="n">snippet</span> <span class="o">+=</span> <span class="n">vs</span><span class="o">.</span><span class="n">CodeBlock</span><span class="p">(</span><span class="s2">"print('rounder')"</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="s2">"python"</span><span class="p">)</span>
 <span class="n">snippet</span>
 </pre></div>
 </div>
@@ -644,12 +644,12 @@ size that follows it changes too; <code class="docutils literal notranslate"><sp
 </div>
 <a class="reference internal image-reference" href="../../../_images/11-110.svg"><img alt="Figure 5 of Custom themes" class="align-center" src="../../../_images/11-110.svg" style="width: 220px;" />
 </a>
-<p>Before using a theme file, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">theme</span> <span class="pre">check</span> <span class="pre">night.toml</span></code> (or <code class="docutils literal notranslate"><span class="pre">svg.Theme.check(path)</span></code>) lists every
+<p>Before using a theme file, <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">theme</span> <span class="pre">check</span> <span class="pre">night.toml</span></code> (or <code class="docutils literal notranslate"><span class="pre">vs.Theme.check(path)</span></code>) lists every
 problem in it at once: unknown keys with the closest names, values out of range, and the keys that use
 a broken one.</p>
 <p><code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">theme:</span></code> makes a theme the default for every document created inside the block.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"paper"</span><span class="p">):</span>
-    <span class="n">default</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">vs</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"paper"</span><span class="p">):</span>
+    <span class="n">default</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
 <span class="n">default</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">name</span>
 </pre></div>
 </div>
@@ -714,15 +714,15 @@ card</span></a> puts this module together in a themed card.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=416ed1e6"></script>
-    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../../../_static/navigation.js?v=6ccee884"></script>
+    <script src="../../../_static/replay.js?v=6d11a48d"></script>
+    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../../../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

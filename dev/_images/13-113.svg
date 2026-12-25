@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="970" height="550" viewBox="0 0 970 550" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="sa12b0f_svgwriter-theme" type="text/css">.sa12b0f_role-background { fill:#282c34;stroke:none }
+  <style id="sa12b0f_vecscript-theme" type="text/css">.sa12b0f_role-background { fill:#282c34;stroke:none }
 .sa12b0f_role-title { fill:#61afef;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }
 .sa12b0f_role-subtitle { fill:#9da5b4;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:18px;font-weight:400 }
 .sa12b0f_role-caption { fill:#9da5b4;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }</style>
   <svg x="0" y="0" width="480" height="270" viewBox="0 0 480 270" version="1.1">
-    <rect x="0" y="0" width="480" height="270" data-svgwriter-background="true" class="sa12b0f_role-background" fill="#282c34" stroke="none"/>
+    <rect x="0" y="0" width="480" height="270" data-vecscript-background="true" class="sa12b0f_role-background" fill="#282c34" stroke="none"/>
     <g opacity="0">
       <text x="240" y="112" style="font-size:30px;text-anchor:middle" class="sa12b0f_role-title" fill="#61afef" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="30px" font-weight="700" text-anchor="middle">Where do sine waves</text>
       <text x="240" y="148" style="font-size:30px;text-anchor:middle" class="sa12b0f_role-title" fill="#61afef" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="30px" font-weight="700" text-anchor="middle">come from?</text>
@@ -77,7 +77,7 @@
     <rect x="0" y="267" width="139.3548" height="3" fill="#61afef"/>
   </svg>
   <svg x="490" y="0" width="480" height="270" viewBox="0 0 480 270" version="1.1">
-    <rect x="0" y="0" width="480" height="270" data-svgwriter-background="true" class="sa12b0f_role-background" fill="#282c34" stroke="none"/>
+    <rect x="0" y="0" width="480" height="270" data-vecscript-background="true" class="sa12b0f_role-background" fill="#282c34" stroke="none"/>
     <g opacity="0">
       <text x="240" y="112" style="font-size:30px;text-anchor:middle" class="sa12b0f_role-title" fill="#61afef" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="30px" font-weight="700" text-anchor="middle">Where do sine waves</text>
       <text x="240" y="148" style="font-size:30px;text-anchor:middle" class="sa12b0f_role-title" fill="#61afef" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="30px" font-weight="700" text-anchor="middle">come from?</text>
@@ -150,7 +150,7 @@
     <rect x="0" y="267" width="201.2903" height="3" fill="#61afef"/>
   </svg>
   <svg x="0" y="280" width="480" height="270" viewBox="0 0 480 270" version="1.1">
-    <rect x="0" y="0" width="480" height="270" data-svgwriter-background="true" class="sa12b0f_role-background" fill="#282c34" stroke="none"/>
+    <rect x="0" y="0" width="480" height="270" data-vecscript-background="true" class="sa12b0f_role-background" fill="#282c34" stroke="none"/>
     <g opacity="0">
       <text x="240" y="112" style="font-size:30px;text-anchor:middle" class="sa12b0f_role-title" fill="#61afef" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="30px" font-weight="700" text-anchor="middle">Where do sine waves</text>
       <text x="240" y="148" style="font-size:30px;text-anchor:middle" class="sa12b0f_role-title" fill="#61afef" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="30px" font-weight="700" text-anchor="middle">come from?</text>
@@ -223,7 +223,7 @@
     <rect x="0" y="267" width="294.1935" height="3" fill="#61afef"/>
   </svg>
   <svg x="490" y="280" width="480" height="270" viewBox="0 0 480 270" version="1.1">
-    <rect x="0" y="0" width="480" height="270" data-svgwriter-background="true" class="sa12b0f_role-background" fill="#282c34" stroke="none"/>
+    <rect x="0" y="0" width="480" height="270" data-vecscript-background="true" class="sa12b0f_role-background" fill="#282c34" stroke="none"/>
     <g opacity="0">
       <text x="240" y="112" style="font-size:30px;text-anchor:middle" class="sa12b0f_role-title" fill="#61afef" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="30px" font-weight="700" text-anchor="middle">Where do sine waves</text>
       <text x="240" y="148" style="font-size:30px;text-anchor:middle" class="sa12b0f_role-title" fill="#61afef" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="30px" font-weight="700" text-anchor="middle">come from?</text>

@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="200" viewBox="-8 -8 56 56" version="1.1">
-  <style id="sea3bfe_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sea3bfe_role-ui-info-soft { fill:#eae9fc;stroke:none;color:#4f46e5 }
-.sea3bfe_role-ui-info-ink { fill:#413db0;stroke:none;color:#413db0;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="200" viewBox="-8 -8 56 56" version="1.1">
+  <style id="s39852b_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s39852b_role-ui-info-soft { fill:#eae9fc;stroke:none;color:#4f46e5 }
+.s39852b_role-ui-info-ink { fill:#413db0;stroke:none;color:#413db0;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
   <g>
-    <circle cx="20" cy="20" r="20" class="sea3bfe_role-ui-info-soft" fill="#eae9fc" stroke="none" color="#4f46e5"/>
-    <text x="20" y="25.6" style="font-size:16px;text-anchor:middle;font-weight:bold" class="sea3bfe_role-ui-info-ink" fill="#413db0" stroke="none" color="#413db0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16.0" text-anchor="middle" font-weight="bold">A</text>
+    <circle cx="20" cy="20" r="20" class="s39852b_role-ui-info-soft" fill="#eae9fc" stroke="none" color="#4f46e5"/>
+    <text x="20" y="25.6" style="font-size:16px;text-anchor:middle;font-weight:bold" class="s39852b_role-ui-info-ink" fill="#413db0" stroke="none" color="#413db0" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16.0" text-anchor="middle" font-weight="bold">A</text>
   </g>
 </svg>

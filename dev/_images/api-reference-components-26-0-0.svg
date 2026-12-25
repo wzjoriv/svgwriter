@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="119.1053" height="200" viewBox="-8.5 -8.5 49.4287 83" version="1.1">
-  <style id="s94f041_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s94f041_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s94f041_role-code-background { fill:#f4f6f8;stroke:#bcbfc2;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400;stroke-width:1px }</style>
-  <g svgwriter:component="code_block" svgwriter:params="{&quot;code&quot;:&quot;a\nb&quot;,&quot;language&quot;:null,&quot;line_numbers&quot;:false,&quot;start&quot;:1,&quot;prompt&quot;:null,&quot;highlight&quot;:{&quot;$tuple&quot;:[]},&quot;padding&quot;:null,&quot;line_height&quot;:null,&quot;tab_size&quot;:4,&quot;background&quot;:true,&quot;corner_radius&quot;:null,&quot;min_width&quot;:0.0}" svgwriter:hash="5cf855ebc4b94313">
-    <g class="s94f041_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
-      <rect x="0" y="0" width="32.4287" height="66" rx="6" class="s94f041_role-code-background" fill="#f4f6f8" stroke="#bcbfc2" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" stroke-width="1px"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="119.1053" height="200" viewBox="-8.5 -8.5 49.4287 83" version="1.1">
+  <style id="s88e117_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s88e117_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s88e117_role-code-background { fill:#f4f6f8;stroke:#bcbfc2;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400;stroke-width:1px }</style>
+  <g vecscript:component="code_block" vecscript:params="{&quot;code&quot;:&quot;a\nb&quot;,&quot;language&quot;:null,&quot;line_numbers&quot;:false,&quot;start&quot;:1,&quot;prompt&quot;:null,&quot;highlight&quot;:{&quot;$tuple&quot;:[]},&quot;padding&quot;:null,&quot;line_height&quot;:null,&quot;tab_size&quot;:4,&quot;background&quot;:true,&quot;corner_radius&quot;:null,&quot;min_width&quot;:0.0}" vecscript:hash="5cf855ebc4b94313">
+    <g class="s88e117_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
+      <rect x="0" y="0" width="32.4287" height="66" rx="6" class="s88e117_role-code-background" fill="#f4f6f8" stroke="#bcbfc2" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" stroke-width="1px"/>
       <text x="12" y="27.4" xml:space="preserve">a</text>
       <text x="12" y="48.4" xml:space="preserve">b</text>
     </g>
