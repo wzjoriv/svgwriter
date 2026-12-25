@@ -522,8 +522,9 @@
 <span class="sd">        stands; None casts nothing. Defaults to ``"planar"``.</span>
 <span class="sd">    opacity : float, optional</span>
 <span class="sd">        Darkness of the shadows, 0 to 1. Defaults to 0.3.</span>
-<span class="sd">    blur : float, optional</span>
-<span class="sd">        Softness: the standard deviation of the blur in user units of the view; 0 for sharp edges.</span>
+<span class="sd">    blur : float or length, optional</span>
+<span class="sd">        Softness: the standard deviation of the blur in user units of the view (or a length such as ``"1mm"``);</span>
+<span class="sd">        0 for sharp edges.</span>
 <span class="sd">        Defaults to 2.</span>
 <span class="sd">    color : color, optional</span>
 <span class="sd">        Shadow color: any color or a palette name. Defaults to ``"shadow"``, the theme's shadow color.</span>
@@ -561,10 +562,10 @@
             <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"shadow"</span><span class="p">,</span> <span class="n">kind</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">opacity</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"opacity is between 0 and 1, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">opacity</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"blur"</span><span class="p">,</span> <span class="n">world_length</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">blur</span><span class="p">,</span> <span class="s2">"shadow blur"</span><span class="p">))</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">blur</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"blur is 0 or more, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">blur</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"opacity"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">opacity</span><span class="p">))</span>
-        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"blur"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">blur</span><span class="p">))</span></div>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"opacity"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">opacity</span><span class="p">))</span></div>
 
 
 

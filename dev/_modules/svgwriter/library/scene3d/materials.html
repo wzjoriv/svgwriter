@@ -504,6 +504,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">MATERIALS</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">....model.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">....model.theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">THEMES</span><span class="p">,</span> <span class="n">active_theme</span><span class="p">,</span> <span class="n">note_theme_read</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._changes</span><span class="w"> </span><span class="kn">import</span> <span class="n">changed</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">AMBIENT</span><span class="p">,</span> <span class="n">DEFAULT_COLOR</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -575,6 +576,10 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">opacity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">opacity</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">double_sided</span> <span class="o">=</span> <span class="n">double_sided</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">render_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">render_order</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+        <span class="n">changed</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""A sphere and a box in this material (``doc.add(material)``, notebook display)."""</span>

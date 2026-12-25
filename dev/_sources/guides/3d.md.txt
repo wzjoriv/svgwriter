@@ -130,7 +130,12 @@ pair
 ```
 
 Sizes take lengths as well as numbers: `scene3d.box("2cm")` and `node.translate("5mm", 0, 0)` read
-them in CSS pixels, the page's user unit, so a view drawn at scale 1 shows them at their real size.
+them in CSS pixels, the page's user unit, so a view drawn at scale 1 shows them at their real size. So do
+every other distance in the world (points and offsets, vertex coordinates, layout gaps, camera distances,
+`near`, `far` and an orthographic `height`, label sizes, the ground's height) and the view's own `width`,
+`height` and `seam`. Relative units (`%`, `em`) raise, since a world has nothing to measure them against,
+and so do lengths given as scale factors: `node.scale(2)` takes a plain number. Angles (`rotate_y`, `orbit`,
+`fov`, `crease`) take numbers of degrees or `svg.Angle` values.
 
 They are also in `svg.registry.shape3d` (`svg.shapes3d.list()` lists them); register your own with
 `@svg.registry.shape3d`, remove it with `svg.registry.shape3d.unregister(name)`. Packages ship these through the `svgwriter.shape3d` entry-point group (see [Write an extension](extending/packages.md)).
@@ -330,9 +335,12 @@ that document's colors. Both take `opacity=`,
 - `camera.fit_to(nodes, aspect=, margin=0.05)` frames nodes: looking the way it already does, the camera
   centers them and comes as close as it can (an orthographic one takes the smallest `height`) while keeping
   `margin` of the view empty on each side. Pick the direction with `orbit`, then let `fit_to` find the
-  distance; `View3D(..., fit=True)` does it for the whole world before drawing (or `fit=node` for some of it).
-- `scene3d.View3D(world, camera, width=, height=)` renders once, when made (`width` and `height` default to
-  400 by 300); `background=` paints behind the world instead of the world's own background. It is a group the
+  distance; `View3D(..., fit=True)` does it once, when the view is made, for the whole world (or `fit=node` for some
+  of it).
+- `scene3d.View3D(world, camera, width=, height=)` draws the world when it is first written, measured or
+  shown, and again after the world, the camera or a material changes, so moving things after making the
+  view shows in it (`width` and `height` default to 400 by 300, numbers in user units or lengths such as
+  `"8cm"`); a copy (`view.clone()`) keeps its own copy of the world as it was; `background=` paints behind the world instead of the world's own background. It is a group the
   size of the view, with the background (if any) as its first child and the faces after it; `view.faces` lists the
   face paths. It places like any element: `view.place(x, y, at="top_left")` and `view.align(...)` move
   what it measures (the whole view with a background, the faces it shows without one), and
@@ -366,6 +374,7 @@ doc
 the outline of its letters, centered on its position and painted with the faces, so what stands in front
 of it hides it. It turns to face the camera (`face_camera=False` lays it in its node's xy plane, like a
 sign); `on_top=True` paints it over everything in the view. Its color follows the theme like a material's.
+Its curves are cut like those of `scene3d.text`: `segments=` pieces each, or `tolerance=` from the curve.
 
 ```python
 world.add(scene3d.Label3D("gold", size=0.3)).place(ball.bbox.top_center + (0, 0.3, 0))
@@ -582,9 +591,9 @@ doc
 
 ## Animation
 
-A view renders once, when made, so a moving 3D picture is a new view for each frame. A
-[scene](scenes-and-video.md#scenes) does that in `step`: move the nodes or the camera, clear the group
-that holds the view and add a fresh one. Start each frame from `node.reset()` so the motion is computed
+A view draws its world as it is when written, so a moving 3D picture is one view whose nodes or camera
+move. A [scene](scenes-and-video.md#scenes) makes the view in `build` and moves things in `step`; each
+frame shows the world as `step` left it. Start each frame from `node.reset()` so the motion is computed
 afresh rather than added up:
 
 ```python
@@ -593,19 +602,16 @@ class Turntable(svg.video.Scene):
     loop = True
 
     def build(self, doc):
-        self.world = scene3d.World(background="#f4f1ea", ground=0)
-        floor = self.world.add(scene3d.plane(4, 4, material="paper"))
-        self.bench = self.world.add(scene3d.box(1.6, 0.5, 0.7, radius=0.08, material="clay"))
-        self.camera = scene3d.PerspectiveCamera(fov=40).orbit(azimuth=30, elevation=25, distance=6,
-                                                             target=(0, 0.4, 0))
+        world = scene3d.World(background="#f4f1ea", ground=0)
+        floor = world.add(scene3d.plane(4, 4, material="paper"))
+        self.bench = world.add(scene3d.box(1.6, 0.5, 0.7, radius=0.08, material="clay"))
+        camera = scene3d.PerspectiveCamera(fov=40).orbit(azimuth=30, elevation=25, distance=6,
+                                                        target=(0, 0.4, 0))
         self.floor_center = floor.bbox.center
-        self.stage = doc.group()
+        doc.add(scene3d.View3D(world, camera, width=self.width, height=self.height))
 
     def step(self, seconds):
         self.bench.reset().rotate_y(90 * seconds).place(self.floor_center, at="bottom")
-        self.stage.clear()
-        self.stage.add(scene3d.View3D(self.world, self.camera,
-                                      width=self.width, height=self.height))
 
 
 turntable = Turntable()
@@ -679,14 +685,14 @@ Packages add renderers through the `svgwriter.renderer3d` entry-point group.
 
 A saved view keeps its world (nodes, names, groups, transforms, meshes and materials), its camera and
 its options (`visibility`, `hidden`, `seam`, `renderer`) next to the face paths, so opening the file gives a `View3D` again. Its `world` and
-`camera` are live: move them and make a new view to see the change.
+`camera` are live: move them and the view draws the change; a copy keeps the view as it was.
 
 ```python
 doc.save("scene.svg")
 view = svg.Document.open("scene.svg")[0]
+before = view.clone()
 view.camera.orbit(azimuth=120)
-turned = scene3d.View3D(view.world, view.camera, width=640, height=420)
-svg.show(view, turned)
+svg.show(before, view)
 ```
 
 The face paths stay ordinary paths, so other programs show the drawing unchanged. Large meshes are
