@@ -172,11 +172,13 @@ again whenever the child changes. The shadow tokens are the theme's `card`, `rai
 offset ones on `brutalist`, none on `print`. The box paints the layout, not the children: color the
 children themselves, and give a `TextBlock` its text color with `text_fill=`.
 
-The named parameters cover the common case; for anything else use `.box`, the rect itself. It is `None`
-until `fill`, `stroke` or `shadow` makes one, it is never a layout slot and is always drawn first, and
-it is a plain `Rect`: what you set on it stays, because arranging only sets its `x`, `y`, `width`,
-`height` and `rx`. It is also the layout's one part, `layout.parts.box`, so those edits save and reopen
-with the layout.
+The named parameters cover the common case; for anything else use `.box`, the rect itself. Every layout
+has one, sized to the layout; `fill`, `stroke` or `shadow` draw it, and so does styling it directly (a fill,
+stroke or filter other than `none`, or a class), while `layout.has_box` says whether it is drawn. Until then
+it is not among the children and not saved, and what is set on it shows once it is drawn. It is never a
+layout slot, is always drawn first, and is a plain `Rect`: what you set on it stays, because arranging only
+sets its `x`, `y`, `width`, `height` and `rx`, and a box parameter only rewrites what it styles. Drawn, it
+is also the layout's one part, `layout.parts.box`, so those edits save and reopen with the layout.
 
 ```python
 import svgwriter as svg
@@ -186,6 +188,18 @@ card.box.stroke_dasharray = "4 2"                       # anything the parameter
 card.box.effect.glass()
 card.add(svg.text("grows, the box follows", font_size=11))
 card
+```
+
+A layout with no box parameters draws its box once you style it:
+
+```python
+import svgwriter as svg
+
+note = svg.VStack(svg.text("Styled by hand", font_size=13), padding=10)
+note.box.fill = "#fef3c7"
+note.box.stroke = "#f59e0b"
+print(note.has_box)
+note
 ```
 
 Other keywords of a layout (`id=`, `opacity=`, `transform=`, ...) go to its `<g>`, never to the box.

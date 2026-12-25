@@ -1,12 +1,6 @@
 {
- "demos/animal-card/components/card/face.py": {
-  "reportOptionalMemberAccess": 1
- },
  "demos/animal-card/components/card/habitats.py": {
   "reportCallIssue": 1
- },
- "demos/keyboard-kit/components/keyboard.py": {
-  "reportOptionalMemberAccess": 1
  },
  "docs/development/formats-and-clipboard.py": {
   "reportOptionalMemberAccess": 2
@@ -44,9 +38,6 @@
  },
  "docs/guides/images.py": {
   "reportAttributeAccessIssue": 2
- },
- "docs/guides/layout.py": {
-  "reportOptionalMemberAccess": 4
  },
  "docs/guides/presets.py": {
   "reportArgumentType": 1

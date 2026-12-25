@@ -109,7 +109,7 @@ def test_box_edits_survive_box_parameters_and_arranging():
     assert card.box is box and box.stroke_dasharray == "4 2" and box.rx == 3 and box.bbox.height == 12
     assert box not in card.slots and card.children[0] is box
     card.fill = card.stroke = None
-    assert card.box is None
+    assert not card.has_box and card.box is box and box.stroke_dasharray == "4 2" and len(card.children) == 2
 
 
 def test_shadow_is_an_elevation_role_and_fill_roles_combine():

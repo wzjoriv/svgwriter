@@ -327,9 +327,9 @@ class TestOtherElementClasses:
 
     def test_a_layout_redraws_inside_its_box(self) -> None:
         pile = Pile(fill="#eee", padding=2, offset=(4, 0))
-        assert len(pile) == 3 and pile.box is not None
+        assert len(pile) == 3 and pile.has_box
         pile.count = 5
-        assert len(pile) == 5 and pile.box is not None and pile.bbox.width == pytest.approx(30)
+        assert len(pile) == 5 and pile.has_box and pile.bbox.width == pytest.approx(30)
         opened, notes = reopen(one(pile))
         assert not notes and type(opened[0]) is Pile and opened[0].count == 5
 

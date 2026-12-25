@@ -581,7 +581,7 @@ class Mockup(Layout):
                      if part is not None}
         finally:
             vars(self).pop("_showing", None)
-        backing = [part for part in (self.box, self._border) if part is not None]
+        backing = [part for part in (self._drawn_box, self._border) if part is not None]
         self.clear()
         for index, part in enumerate(backing):
             self.insert(index, part)
