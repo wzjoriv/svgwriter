@@ -126,7 +126,7 @@ def page_source(text: str) -> str:
 
 def describe(diagnostic: dict) -> str:
     line = diagnostic["range"]["start"]["line"] + 1
-    message = diagnostic["message"].splitlines()[0]
+    message = "; ".join(part.strip() for part in diagnostic["message"].splitlines() if part.strip())
     return f"{diagnostic['file']}:{line}: {message} ({diagnostic['rule']})"
 
 

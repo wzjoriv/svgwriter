@@ -14,12 +14,15 @@ import inspect
 import sys
 import warnings
 from collections.abc import Sequence
-from typing import Any, ClassVar, Protocol, cast
+from typing import TYPE_CHECKING, Any, ClassVar, cast
 
 from ._parts import EDITS, Parts, capture, edited, fill, remember, saved_edits
 from ._theme_frames import in_theme
 
-__all__ = ["GENERATED", "OWNER", "READY", "Drawn", "give_parameters", "has_parameters", "mark_inherited", "parts",
+if TYPE_CHECKING:
+    from ..model.elements.core import Element
+
+__all__ = ["GENERATED", "OWNER", "READY", "give_parameters", "has_parameters", "mark_inherited", "parts",
            "redraw", "to_params", "unwrapped"]
 
 OWNER = "_component_parameters_owner"
@@ -32,18 +35,6 @@ _INHERITED = "_component_inherited"
 _FINISHING = "_component_finishing"
 _DEPTH = "_component_init_depth"
 """Instance field: how many of a component's own constructors are running (it draws when the last returns)."""
-
-
-class Drawn(Protocol):
-    """What the added methods use on an element whose class has component parameters."""
-
-    parameters: ClassVar[tuple[str, ...]]
-    defaults: ClassVar[dict[str, Any]]
-    tag: ClassVar[str]
-
-    def redraw(self) -> None: ...
-    def clear(self) -> None: ...
-    def add(self, child: Any, /) -> Any: ...
 
 
 def unwrapped(function: Any) -> Any:
@@ -90,9 +81,9 @@ def _base_init(owner: type) -> Any:
 
 
 def _constructor(owner: type) -> Any:
-    def __init__(self: Drawn, *args: Any, **kwargs: Any) -> None:
+    def __init__(self: Element, *args: Any, **kwargs: Any) -> None:
         cls = type(self)
-        names: tuple[str, ...] = cls.parameters
+        names = _names(cls)
         if len(args) > len(names):
             raise TypeError(f"{cls.__name__} takes {len(names)} parameters, got {len(args)}")
         values = dict(zip(names, args, strict=False))
@@ -101,7 +92,7 @@ def _constructor(owner: type) -> Any:
                 if name in values:
                     raise TypeError(f"{cls.__name__} got {name!r} twice")
                 values[name] = kwargs.pop(name)
-        defaults = cls.defaults
+        defaults: dict[str, Any] = cls.defaults  # type: ignore[attr-defined]
         missing = [name for name in names if name not in values and name not in defaults]
         if missing:
             raise TypeError(f"{cls.__name__} needs {', '.join(map(repr, missing))}")
@@ -134,7 +125,7 @@ def _finishing(init: Any) -> Any:
         takes_parts = False
 
     @functools.wraps(init)
-    def __init__(self: Drawn, *args: Any, **kwargs: Any) -> None:
+    def __init__(self: Element, *args: Any, **kwargs: Any) -> None:
         fields = self.__dict__
         edits = None if takes_parts else kwargs.pop("parts", None)
         fields[_DEPTH] = fields.get(_DEPTH, 0) + 1
@@ -166,8 +157,8 @@ def _takes(init: Any, names: Sequence[str]) -> bool:
 
 
 def _watcher(owner: type) -> Any:
-    def __setattr__(self: Drawn, name: str, value: Any) -> None:
-        if name in type(self).parameters:
+    def __setattr__(self: Element, name: str, value: Any) -> None:
+        if name in _names(type(self)):
             object.__setattr__(self, name, value)
             if self.__dict__.get(READY):
                 self.redraw()
@@ -177,7 +168,7 @@ def _watcher(owner: type) -> Any:
     return __setattr__
 
 
-def to_params(self: Drawn) -> dict[str, Any]:
+def to_params(self: Element) -> dict[str, Any]:
     """The current parameters (saved in files), after a layout's own options that differ from their defaults.
 
     Returns
@@ -200,14 +191,14 @@ def to_params(self: Drawn) -> dict[str, Any]:
     """
     options = getattr(self, "_component_options", None)
     params: dict[str, Any] = dict(cast("dict[str, Any]", options())) if callable(options) else {}
-    params.update({name: self.__dict__[name] for name in type(self).parameters})
+    params.update({name: self.__dict__[name] for name in _names(type(self))})
     edits = {**params.get("parts", {}), **saved_edits(self)}
     if edits:
         params["parts"] = edits
     return params
 
 
-def redraw(self: Drawn) -> None:
+def redraw(self: Element) -> None:
     """Put what ``draw()`` returns now in place of the content.
 
     A container's children are replaced (a layout keeps its box); on other elements ``draw()`` sets the
@@ -344,3 +335,8 @@ def mark_inherited(function: Any) -> Any:
     """Mark a call-recording wrapper around an inherited constructor (the class has no ``__init__`` of its own)."""
     setattr(function, _INHERITED, True)
     return function
+
+
+def _names(cls: type) -> tuple[str, ...]:
+    """The parameter names ``@svg.component`` gave *cls*."""
+    return cls.parameters  # type: ignore[attr-defined]
