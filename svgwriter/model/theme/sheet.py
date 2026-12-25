@@ -9,13 +9,14 @@ from collections.abc import Generator, Sequence
 from contextlib import contextmanager
 from typing import TYPE_CHECKING, Any, cast
 
-from ..._internal._constants import NOTEBOOK_SCOPE_RE, ROLE_CLASS_PREFIX, SHEET_THEME_KEY
+from ..._internal._constants import FILE_THEME_KEY, NOTEBOOK_SCOPE_RE, ROLE_CLASS_PREFIX, SHEET_THEME_KEY
 from ..._internal._messages import suggest
 from ...errors import ThemeError
 from ..color.color import Color, parse_color
 from ._constants import (
     DARK_HOSTS,
     DARK_MEDIA,
+    DEFAULT_THEME,
     LIGHT_HOSTS,
     PAGE_UNIT_RE,
     PAINT_PROPERTIES,
@@ -28,7 +29,7 @@ from ._constants import (
 from ._expression import is_expression
 from ._resolve import palette_paint, resolve_role
 from ._validate import role_hint
-from .theme import THEMES, Theme, role_state, themes
+from .theme import THEMES, Theme, document_theme, role_state, themes
 
 _URL_RE = re.compile(r"\s*url\(\s*#([^)\s]+)\s*\)\s*")
 
@@ -37,7 +38,7 @@ if TYPE_CHECKING:
     from ..elements.core import Element
     from .scopes import Scope
 
-__all__ = ["STYLE_ID", "applied", "check_color_scheme", "page_lengths", "release_role_filters", "reshaped_classes", "role_css", "role_rules", "sheet_css", "sheet_families", "sheet_theme", "themed_properties",
+__all__ = ["STYLE_ID", "applied", "check_color_scheme", "file_theme_name", "page_lengths", "release_role_filters", "reshaped_classes", "role_css", "role_rules", "sheet_css", "sheet_families", "sheet_theme", "themed_properties",
            "unknown_role_message", "used_roles"]
 
 
@@ -486,7 +487,9 @@ def sheet_theme(root: Element) -> Theme | None:
     first registered theme that does; otherwise the current theme with the sheet's role styles, named as the sheet
     names it (``"document"`` when it does not). A notebook output's sheet counts as well, its ids and classes read
     without the output's prefix. The roles writing gives plain content (``ink``, ``lettering``) count as used when
-    the sheet has them, since a component rebuilt on opening draws its plain text without them.
+    the sheet has them, since a component rebuilt on opening draws its plain text without them. A file with
+    component data and no sheet names its theme when that is not the default one, and the registered theme of
+    that name is found then.
 
     Parameters
     ----------
@@ -496,7 +499,7 @@ def sheet_theme(root: Element) -> Theme | None:
     Returns
     -------
     Theme or None
-        The theme, or None when the tree has no theme sheet.
+        The theme, or None when the tree has no theme sheet and names no registered theme.
 
     Examples
     --------
@@ -520,7 +523,8 @@ def sheet_theme(root: Element) -> Theme | None:
             sheet, scope = element, "" if scoped is None else scoped.group()
             break
     if sheet is None:
-        return None
+        named = root.__dict__.get(FILE_THEME_KEY)
+        return None if named is None else THEMES.find(named)
     css = sheet.css.replace(scope, "") if scope else sheet.css
     named = sheet.attributes.get(SHEET_THEME_KEY)
     plain = {role for role in PLAIN_ROLES if f"{Theme.selector(role)} {{" in css}
@@ -535,6 +539,35 @@ def sheet_theme(root: Element) -> Theme | None:
              {key: value for key, value, _ in rule.declarations}
              for rule in parse_css(css) if rule.selector.startswith(prefix)}
     return Theme.current().replace(name=SHEET_THEME_NAME if named is None else str(named), roles=roles)
+
+
+def file_theme_name(root: Element) -> str | None:
+    """The theme name a file with component data and no theme sheet records, so it reopens in that theme.
+
+    Parameters
+    ----------
+    root : Element
+        The root ``<svg>`` being written.
+
+    Returns
+    -------
+    str or None
+        The document theme's name, or None for the default theme or a tree in no document.
+
+    See Also
+    --------
+    sheet_theme : Finds the recorded theme again when the file is read.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> file_theme_name(svg.Document(theme="sketch").root)
+    'sketch'
+    >>> file_theme_name(svg.Document().root) is None
+    True
+    """
+    theme = document_theme(root)
+    return None if theme is None or theme.name == DEFAULT_THEME else theme.name
 
 
 def reshaped_classes(theme: Theme | None) -> frozenset[str]:
