@@ -35,6 +35,8 @@ if TYPE_CHECKING:
     from ...model.transform import Point
     from ...types import (
         AngleLike,
+        AttrValue,
+        Child,
         ColorLike,
         EdgeLines,
         HiddenEdges,
@@ -229,30 +231,9 @@ class View3D(Group):
             self._options.update(edges=edges, crease=float(crease), hidden_edges=hidden_edges)
         self._drawn_state = None
 
-    if not TYPE_CHECKING:
-        @property
-        def children(self) -> Any:
-            """The drawn paths: reading them draws the view first when its world or camera changed since."""
-            self._refresh()
-            return self.__dict__["children"]
-
-        @children.setter
-        def children(self, value: Any) -> None:
-            self.__dict__["children"] = value
-
-        @property
-        def attributes(self) -> Any:
-            """The group's attributes, with those the renderer sets: reading them draws the view first, as above."""
-            self._refresh()
-            return self.__dict__["attributes"]
-
-        @attributes.setter
-        def attributes(self, value: Any) -> None:
-            self.__dict__["attributes"] = value
-
     def _refresh(self) -> None:
         """Draw the view again if its world, its camera or what they hold changed since it was last drawn."""
-        fields = self.__dict__
+        fields = vars(self)
         if fields.get("_seen") == count() or fields.get("_drawing") or "_drawn_state" not in fields:
             return
         now = _state(self)
@@ -333,7 +314,7 @@ class View3D(Group):
         self._refresh()
         twin = cast("View3D", super()._duplicate())
         world, camera = copy.deepcopy((self._world, self._camera))
-        fields = twin.__dict__
+        fields = vars(twin)
         fields["_world"], fields["_camera"] = world, camera
         fields.pop("_drawn_by", None)
         for name in ("_shadow", "_edges"):
@@ -601,6 +582,30 @@ class View3D(Group):
         from ._web import model_data
 
         return model_data(self) if view3d == "model" else None
+
+
+def _read_children(self: View3D) -> list[Child]:
+    self._refresh()
+    return vars(self)["children"]
+
+
+def _write_children(self: View3D, value: list[Child]) -> None:
+    vars(self)["children"] = value
+
+
+def _read_attributes(self: View3D) -> dict[str, AttrValue]:
+    self._refresh()
+    return vars(self)["attributes"]
+
+
+def _write_attributes(self: View3D, value: dict[str, AttrValue]) -> None:
+    vars(self)["attributes"] = value
+
+
+setattr(View3D, "children", property(_read_children, _write_children,  # noqa: B010
+                                     doc="The drawn children, drawn first when the world or camera changed since."))
+setattr(View3D, "attributes", property(_read_attributes, _write_attributes,  # noqa: B010
+                                       doc="The group's attributes, the renderer's included, drawn first as children are."))
 
 
 def _renderer(name: str | None) -> Callable[[RenderJob], RenderResult]:
