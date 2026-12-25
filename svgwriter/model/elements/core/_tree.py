@@ -161,7 +161,8 @@ def rename_ids(subtree: Element, nodes: Iterable[Element], taken: Container[str]
 
     An id is in use when *taken* holds it, when a node of *subtree* outside *nodes* has it, or when an earlier
     node of *nodes* kept it. References written as text follow: ``url(#a)``, ``#a``, ``begin="a.click"`` and
-    the id lists of ``aria-labelledby`` and its kind; throughout *subtree* for an id *taken* holds, and only
+    the id lists of ``aria-labelledby`` and its kind, and in ``<style>`` sheets ``#a`` selectors and ``url(#a)``
+    (a color such as ``#fff`` stays); throughout *subtree* for an id *taken* holds, and only
     inside the child of *subtree* holding the node for an id used within *subtree*, so references to the
     first holder stay. References held as elements follow by themselves.
 
@@ -261,6 +262,12 @@ def _follow_renames(scope: Element, renamed: Mapping[str, str]) -> None:
     link = re.compile(rf"(url\(\s*#|^#)({names})(?=\s*\)|$)")
     timing = re.compile(rf"(^|[;\s])({names})(?=\.)")
     for node in scope.iter():
+        if node.tag == "style" and renamed:
+            css = node.text_content
+            if isinstance(css, str) and "#" in css:
+                rewritten = _rename_css(css, renamed)
+                if rewritten != css:
+                    node.text_content = rewritten
         for key, value in list(node.attributes.items()):
             if not isinstance(value, str):
                 continue
@@ -272,6 +279,27 @@ def _follow_renames(scope: Element, renamed: Mapping[str, str]) -> None:
                     text = timing.sub(lambda m: m.group(1) + renamed[m.group(2)], text)
             if text != value:
                 node.attributes[key] = text
+
+
+def _rename_css(css: str, renamed: Mapping[str, str]) -> str:
+    """*css* with the ``#id`` selectors and ``url(#id)`` references of *renamed* ids pointed at the new names.
+
+    Only selectors (the text before a ``{``) take ``#id``, so a color such as ``#fff`` is left alone.
+    """
+    import re
+
+    names = "|".join(re.escape(old) for old in sorted(renamed, key=len, reverse=True))
+    selector = re.compile(rf"#({names})(?![\w-])")
+    url = re.compile(rf"(url\(\s*#)({names})(?=\s*\))")
+    parts = re.split(r"([{};])", css)
+    out: list[str] = []
+    for index, part in enumerate(parts):
+        if index + 1 < len(parts) and parts[index + 1] == "{":
+            part = selector.sub(lambda m: "#" + renamed[m.group(1)], part)
+        elif part not in ("{", "}", ";"):
+            part = url.sub(lambda m: m.group(1) + renamed[m.group(2)], part)
+        out.append(part)
+    return "".join(out)
 
 
 def _unnumber(subtree: Element, root: Element) -> None:

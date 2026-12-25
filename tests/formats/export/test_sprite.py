@@ -152,3 +152,12 @@ def test_names_must_match_the_documents_and_be_unique() -> None:
         svg.Document.export_all([_icon(None, "shape")], "sprite", names=["a", "b"])
     with pytest.raises(ValueError, match="two sprite symbols are named 'a'"):
         svg.Document.export_all([_icon(None, "shape"), _icon(None, "shape")], "sprite", names=["a", "a"])
+
+
+def test_style_sheets_inside_symbols_follow_their_renamed_ids() -> None:
+    first, second = svg.Document(10, 10), svg.Document(10, 10)
+    for doc, color in ((first, "red"), (second, "blue")):
+        doc.root.add(svg.StyleTag(f"#a{{fill:{color}}}"))
+        doc.rect(0, 0, 5, 5, id="a")
+    text = svg.Document.export_all([first, second], "sprite", names=["one", "two"])
+    assert isinstance(text, str) and "#a{fill:red}" in text and "#a-2{fill:blue}" in text and 'id="a-2"' in text
