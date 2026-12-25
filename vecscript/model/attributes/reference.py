@@ -7,8 +7,9 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Any
 
-from ..._internal._constants import DEFAULT_PRECISION, SAME_DEFINITION
+from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._pictured import Pictured
+from ..._internal._references import reference_text
 from ._constants import FUNC_IRI_RE
 
 if TYPE_CHECKING:
@@ -24,10 +25,10 @@ class IRI:
     ``element`` is the referenced element when the IRI was made from one; it
     lets documents put unplaced definitions into ``<defs>`` automatically.
 
-    Two references are equal when they point at the same thing: the same element when both know it, else
-    the same :attr:`current` text. A definition counts as the equal one a document put in its place, and a
-    document's copy of a definition shared with another document as that definition. So a reference made
-    before its element was renamed, or merged with an equal one, equals one made after.
+    Two references are equal when they stand for the same reference text: the referenced element's
+    current id, where a definition counts as the equal one a document put in its place, and a document's
+    copy of a definition shared with another document as that definition. So a reference made before its
+    element was renamed, or merged with an equal one, equals one made after.
 
     Parameters
     ----------
@@ -60,9 +61,7 @@ class IRI:
         if type(other) is not type(self):
             return NotImplemented
         assert isinstance(other, IRI)
-        if self.element is not None and other.element is not None:
-            return _meant(self.element) is _meant(other.element)
-        return self.current == other.current
+        return reference_text(self.target, self.element) == reference_text(other.target, other.element)
 
     def __hash__(self) -> int:
         return hash((type(self), self.target.partition("#")[0]))
@@ -218,12 +217,3 @@ def parse_func_iri(text: str) -> FuncIRI | None:
     """
     match = FUNC_IRI_RE.match(text)
     return FuncIRI(match.group(2)) if match else None
-
-
-def _meant(element: Element) -> Element:
-    """The definition *element* is taken as: itself, the equal one standing in for it, or a shared copy's source."""
-    seen = {id(element)}
-    while (taken := element.__dict__.get(SAME_DEFINITION)) is not None and id(taken) not in seen:
-        seen.add(id(taken))
-        element = taken
-    return element

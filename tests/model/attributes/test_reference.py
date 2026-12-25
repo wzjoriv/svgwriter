@@ -19,10 +19,15 @@ def test_a_reference_follows_its_element_through_a_rename():
     assert before != FuncIRI("#glow")
 
 
-def test_references_to_different_elements_with_the_same_id_differ():
-    one, two = vs.LinearGradient(id="same"), vs.LinearGradient(id="same")
-    assert one.url != two.url
-    assert one.url == FuncIRI("#same")
+def test_a_copy_refers_as_its_original_does():
+    doc = vs.Document()
+    dot = doc.circle(0, 0, 3, fill=doc.defs.add(vs.LinearGradient(id="glow")))
+    copy = doc.clone()
+    copied = next(iter(copy.find_all(vs.Circle)))
+    mine, theirs = dot.fill, copied.fill
+    assert isinstance(mine, FuncIRI) and isinstance(theirs, FuncIRI)
+    assert theirs.element is not mine.element
+    assert theirs == mine == FuncIRI("#glow")
 
 
 def test_plain_and_functional_references_stay_distinct():
