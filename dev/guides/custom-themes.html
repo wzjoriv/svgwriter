@@ -588,8 +588,9 @@ lines it changes, while a theme built directly is <a class="reference internal" 
 table under <code class="docutils literal notranslate"><span class="pre">[palette]</span></code> is a group: <code class="docutils literal notranslate"><span class="pre">[palette.tiger]</span></code> with <code class="docutils literal notranslate"><span class="pre">base</span></code>, <code class="docutils literal notranslate"><span class="pre">shade</span></code> and <code class="docutils literal notranslate"><span class="pre">light</span></code> gives the colors
 <code class="docutils literal notranslate"><span class="pre">tiger.base</span></code>, <code class="docutils literal notranslate"><span class="pre">tiger.shade</span></code> and <code class="docutils literal notranslate"><span class="pre">tiger.light</span></code>. Groups nest (<code class="docutils literal notranslate"><span class="pre">[palette.tiger.eye]</span></code> gives <code class="docutils literal notranslate"><span class="pre">tiger.eye.base</span></code>).
 The dotted name works wherever a palette name does: <code class="docutils literal notranslate"><span class="pre">palette[&quot;tiger.shade&quot;]</span></code>, references and expressions
-(<code class="docutils literal notranslate"><span class="pre">{palette.tiger.shade}</span></code>), and paint names such as a layout’s box <code class="docutils literal notranslate"><span class="pre">stroke</span></code> or an interaction’s hover
-<code class="docutils literal notranslate"><span class="pre">fill</span></code>. Attributes walk the groups: <code class="docutils literal notranslate"><span class="pre">palette.tiger</span></code> is a <code class="docutils literal notranslate"><span class="pre">PaletteGroup</span></code>, a mapping of the group’s colors by
+(<code class="docutils literal notranslate"><span class="pre">{palette.tiger.shade}</span></code>), and paint names: a role’s <code class="docutils literal notranslate"><span class="pre">fill</span> <span class="pre">=</span> <span class="pre">&quot;tiger.shade&quot;</span></code>, a layout’s box <code class="docutils literal notranslate"><span class="pre">stroke</span></code> or an
+interaction’s hover <code class="docutils literal notranslate"><span class="pre">fill</span></code>. A CSS color’s own name wins, so a palette color named <code class="docutils literal notranslate"><span class="pre">red</span></code> is reached as
+<code class="docutils literal notranslate"><span class="pre">{palette.red}</span></code>. Attributes walk the groups: <code class="docutils literal notranslate"><span class="pre">palette.tiger</span></code> is a <code class="docutils literal notranslate"><span class="pre">PaletteGroup</span></code>, a mapping of the group’s colors by
 the names inside it, so <code class="docutils literal notranslate"><span class="pre">palette.tiger.shade</span></code> is one color and a function can take the whole family.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
@@ -600,8 +601,8 @@ the names inside it, so <code class="docutils literal notranslate"><span class="
 <span class="s2">light = "#ffd8a8"</span>
 
 <span class="s2">[roles.tiger]</span>
-<span class="s2">fill = "</span><span class="si">{palette.tiger}</span><span class="s2">"</span>
-<span class="s2">stroke = "</span><span class="si">{palette.tiger.shade}</span><span class="s2">"</span>
+<span class="s2">fill = "tiger"</span>
+<span class="s2">stroke = "tiger.shade"</span>
 <span class="s2">stroke-width = 4</span>
 <span class="s2">"""</span><span class="p">)</span>
 <span class="n">tiger</span> <span class="o">=</span> <span class="n">cat</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">tiger</span>

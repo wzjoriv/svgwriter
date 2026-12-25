@@ -511,7 +511,7 @@
     <span class="n">UNIT_DIGITS</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._expression</span><span class="w"> </span><span class="kn">import</span> <span class="n">is_expression</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._resolve</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolve_role</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._resolve</span><span class="w"> </span><span class="kn">import</span> <span class="n">palette_paint</span><span class="p">,</span> <span class="n">resolve_role</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._validate</span><span class="w"> </span><span class="kn">import</span> <span class="n">role_hint</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">THEMES</span><span class="p">,</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">role_state</span><span class="p">,</span> <span class="n">themes</span>
 
@@ -589,14 +589,14 @@
     <span class="n">text</span> <span class="o">=</span> <span class="n">value</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">PAINT_PROPERTIES</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">text</span> <span class="ow">or</span> <span class="n">text</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"url("</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"{"</span> <span class="ow">in</span> <span class="n">text</span> <span class="ow">or</span> <span class="n">is_expression</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">value</span>
+    <span class="k">if</span> <span class="n">palette_paint</span><span class="p">(</span><span class="n">theme</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"{palette."</span> <span class="o">+</span> <span class="n">text</span> <span class="o">+</span> <span class="s2">"}"</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">parse_color</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
         <span class="k">pass</span>
     <span class="k">else</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">value</span>
-    <span class="k">if</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">theme</span><span class="o">.</span><span class="n">palette</span><span class="p">:</span>
-        <span class="k">return</span> <span class="s2">"{palette."</span> <span class="o">+</span> <span class="n">text</span> <span class="o">+</span> <span class="s2">"}"</span>
     <span class="n">paint</span> <span class="o">=</span> <span class="n">theme</span><span class="o">.</span><span class="n">_style_texts</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">value</span> <span class="k">if</span> <span class="n">paint</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">paint</span>
 
