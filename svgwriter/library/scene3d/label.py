@@ -13,7 +13,7 @@ from ._math import world_length
 from .world import Node
 
 if TYPE_CHECKING:
-    from ...types import ColorLike
+    from ...types import ColorLike, LengthLike
     from .camera import Camera
     from .mesh import Mesh
 
@@ -32,7 +32,7 @@ class Label3D(Node):
     ----------
     text : str
         The words, one line.
-    size : float, optional
+    size : float or length, optional
         The font size in world units. Defaults to 0.25.
     color : color, optional
         The text color: any color, or a palette name of the theme (followed like a material's).
@@ -79,7 +79,7 @@ class Label3D(Node):
     True
     """
 
-    def __init__(self, text: str, *, size: float = LABEL_SIZE, color: ColorLike = LABEL_COLOR,
+    def __init__(self, text: str, *, size: LengthLike = LABEL_SIZE, color: ColorLike = LABEL_COLOR,
                  face_camera: bool = True, on_top: bool = False, name: str | None = None, visible: bool = True,
                  **properties: Any) -> None:
         from ...model.elements import Text
@@ -87,10 +87,11 @@ class Label3D(Node):
         from .materials import Flat
         from .mesh import Mesh
 
-        if not size > 0:
+        height = world_length(size, "label size")
+        if not height > 0:
             raise ValueError(f"a label's size is positive, got {size}")
         super().__init__(name=name, visible=visible)
-        pieces = nest(outline_contours(Text(str(text), font_size=world_length(size, "label size"), **properties).outline()))
+        pieces = nest(outline_contours(Text(str(text), font_size=height, **properties).outline()))
         if not pieces:
             raise ValueError(f"the label {text!r} draws nothing")
         flat = np.concatenate([contour for outer, holes in pieces for contour in (outer, *holes)])
@@ -105,7 +106,7 @@ class Label3D(Node):
         middle = (flat.max(axis=0) + flat.min(axis=0)) / 2
         vertices = np.column_stack([flat - middle, np.zeros(len(flat))]) + 0.0
         self._text = str(text)
-        self._size = world_length(size, "label size")
+        self._size = height
         self._font = dict(properties)
         self._mesh: Mesh = Mesh(vertices, faces, material=Flat(color, double_sided=True, render_order=LABEL_ORDER))
         self.face_camera = bool(face_camera)

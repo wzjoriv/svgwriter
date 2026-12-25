@@ -26,7 +26,7 @@ from ._constants import (
     RASTER_DPI,
     SEAM_WIDTH,
 )
-from ._math import as_point_3d, transform_points, world_length
+from ._math import as_degrees, as_point_3d, transform_points, world_length
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
@@ -34,6 +34,7 @@ if TYPE_CHECKING:
     from ...model.elements.core import Element
     from ...model.transform import Point
     from ...types import (
+        AngleLike,
         ColorLike,
         EdgeLines,
         HiddenEdges,
@@ -118,7 +119,7 @@ class View3D(Group):
         ``"all"`` every edge (a wireframe of what shows). Lines hidden by opaque faces are left out, or
         dashed with *hidden_edges*. They paint in the theme's text color; restyle :attr:`edges`.
         Defaults to None, no lines.
-    crease : float, optional
+    crease : float or angle, optional
         The angle in degrees between two faces beyond which their shared edge is a crease. Defaults to 30.
     hidden_edges : {"dashed"}, optional
         Also draw the hidden parts of the edge lines, dashed and faint (a technical drawing's hidden lines).
@@ -184,7 +185,7 @@ class View3D(Group):
                  visibility: Visibility3D = "exact", hidden: HiddenFaces = "drop", seam: LengthLike = SEAM_WIDTH,
                  fit: bool | Node | Iterable[Node] = False, light: Point3DLike | None = None,
                  renderer: str | None = None, max_vector_faces: int = MAX_VECTOR_FACES, dpi: float = RASTER_DPI,
-                 edges: EdgeLines | None = None, crease: float = CREASE_ANGLE, hidden_edges: HiddenEdges | None = None,
+                 edges: EdgeLines | None = None, crease: AngleLike = CREASE_ANGLE, hidden_edges: HiddenEdges | None = None,
                  **kwargs: Any) -> None:
         from .render import check_modes
         from .render.edges import check_edge_modes
@@ -198,6 +199,7 @@ class View3D(Group):
         if not dpi > 0:
             raise ValueError(f"dpi is a positive number, got {dpi}")
         check_modes(visibility, hidden)
+        crease = as_degrees(crease, "crease")
         check_edge_modes(edges, hidden_edges, crease)
         _renderer(renderer)
         direction = None if light is None else [float(value) for value in as_point_3d(light, "light direction")]

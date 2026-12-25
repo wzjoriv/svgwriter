@@ -13,7 +13,15 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 from .._constants import CREASE_ANGLE, NORMAL_TOLERANCE, SHADINGS
-from .._math import as_matrix_3d, face_normals, transform_normals, transform_points, unit
+from .._math import (
+    as_degrees,
+    as_matrix_3d,
+    as_point_3d,
+    face_normals,
+    transform_normals,
+    transform_points,
+    unit,
+)
 from ..materials import Material, as_material
 from ..world import Node
 from ._smooth import smooth_normals
@@ -23,7 +31,7 @@ if TYPE_CHECKING:
 
     from ....model.elements import Path
     from ....model.transform.matrix3d import Matrix3D
-    from ....types import ArrayLike, ColorLike, LengthLike, MeshShading, Point3DLike
+    from ....types import AngleLike, ArrayLike, ColorLike, LengthLike, MeshShading, Point3DLike
     from ..bbox import Point3D
     from ._measures import Topology
 
@@ -40,7 +48,7 @@ class Mesh(Node):
     Parameters
     ----------
     vertices : array_like
-        Corner positions, shape ``(N, 3)``.
+        Corner positions, shape ``(N, 3)``; coordinates may be lengths with a unit (``"1cm"``).
     faces : array_like or sequence of sequence of int
         Vertex indices: an ``(M, K)`` array with ``K >= 3``, or one sequence of at least three indices per
         face, of any lengths.
@@ -66,7 +74,7 @@ class Mesh(Node):
         they make at it, so a rounded surface shades without visible facets while edges sharper than
         *crease* stay sharp. Defaults to None: ``"smooth"`` when *vertex_normals* are given, else ``"flat"``,
         each face one tone.
-    crease : float, optional
+    crease : float or angle, optional
         With smooth shading, the largest angle in degrees between neighbouring faces that still shade as one
         surface. Defaults to 30.
 
@@ -115,10 +123,11 @@ class Mesh(Node):
     def __init__(self, vertices: ArrayLike, faces: ArrayLike, *, material: Material | str | None = None,
                  name: str | None = None, face_colors: Sequence[ColorLike] | ArrayLike | None = None,
                  visible: bool = True, render_order: int = 0, vertex_normals: ArrayLike | None = None,
-                 shading: MeshShading | None = None, crease: float = CREASE_ANGLE) -> None:
+                 shading: MeshShading | None = None, crease: AngleLike = CREASE_ANGLE) -> None:
         super().__init__(name=name, visible=visible)
         self.render_order: int = int(render_order)
-        points = np.array(vertices, dtype=float)
+        points = _as_vertices(vertices)
+        crease = as_degrees(crease, "crease")
         if points.ndim != 2 or points.shape[1] != 3:
             raise ValueError(f"vertices have shape (N, 3), got {points.shape}")
         corners, sizes = _face_table(faces)
@@ -525,6 +534,14 @@ def as_face_colors(values: Sequence[ColorLike] | ArrayLike, count: int, unit: st
         raise ValueError(f"face_colors has one color per {unit}, shape ({count}, 3), got {rgb.shape}")
     rgb.setflags(write=False)
     return rgb
+
+
+def _as_vertices(vertices: ArrayLike) -> np.ndarray:
+    """*vertices* as a float array, coordinates with units (``"1cm"``) converted to world units."""
+    try:
+        return np.array(vertices, dtype=float)
+    except (TypeError, ValueError):
+        return np.array([as_point_3d(corner, "vertex") for corner in vertices])  # type: ignore[union-attr]
 
 
 from ...._internal._namespace import public_dir as _public_dir  # noqa: E402

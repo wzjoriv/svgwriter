@@ -12,9 +12,9 @@ from ...model.transform.matrix3d import Matrix3D
 from ._constants import DEFAULT_UP, EPSILON, VIEW_DIRECTIONS
 
 if TYPE_CHECKING:
-    from ...types import ArrayLike, LengthLike, Point3DLike
+    from ...types import AngleLike, ArrayLike, LengthLike, Point3DLike
 
-__all__ = ["as_matrix_3d", "as_point_3d", "face_normals", "frame_at", "positive_lengths", "transform_normals", "transform_points", "unit",
+__all__ = ["as_degrees", "as_matrix_3d", "as_point_3d", "face_normals", "frame_at", "plain_number", "positive_lengths", "transform_normals", "transform_points", "unit",
            "view_frame", "world_length"]
 
 
@@ -60,6 +60,59 @@ def positive_lengths(*sizes: LengthLike) -> tuple[float, ...]:
         if not size > 0:
             raise ValueError(f"sizes are positive, got {size}")
     return values
+
+
+def as_degrees(value: AngleLike, what: str = "angle") -> float:
+    """*value* in degrees: a number as is, an :class:`~svgwriter.Angle` or an angle string (``"0.25turn"``) converted.
+
+    Raises
+    ------
+    TypeError
+        If *value* is neither a number nor an angle.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.library.scene3d._math import as_degrees
+    >>> as_degrees(30), as_degrees("0.25turn"), as_degrees(svg.Angle(1, "rad")) == 180 / 3.141592653589793
+    (30.0, 90.0, True)
+    """
+    from numbers import Real
+
+    from ...model.units import Angle
+
+    if isinstance(value, Real) and not isinstance(value, bool):
+        return float(value)
+    try:
+        return float(Angle.from_string(value).degrees)
+    except (TypeError, ValueError):
+        raise TypeError(f"{what} is a number of degrees or an angle such as '45deg', got {value!r}") from None
+
+
+def plain_number(value: object, what: str, hint: str) -> float:
+    """*value*, a plain number with no unit (a factor or a count), as a float.
+
+    Raises
+    ------
+    TypeError
+        If *value* is a length or anything else that is not a real number; *hint* says what to use instead.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.library.scene3d._math import plain_number
+    >>> plain_number(2, "a scale factor", "")
+    2.0
+    >>> plain_number(svg.mm(2), "a scale factor", "move by lengths with translate()")
+    Traceback (most recent call last):
+    ...
+    TypeError: a scale factor is a plain number, got Length(value=2.0, unit=<Unit.MM: 'mm'>); move by lengths with translate()
+    """
+    from numbers import Real
+
+    if isinstance(value, Real) and not isinstance(value, bool):
+        return float(value)
+    raise TypeError(f"{what} is a plain number, got {value!r}" + (f"; {hint}" if hint else ""))
 
 
 def as_point_3d(value: Point3DLike, what: str = "point") -> np.ndarray:

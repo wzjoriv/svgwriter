@@ -35,8 +35,9 @@ class Ground:
         stands; None casts nothing. Defaults to ``"planar"``.
     opacity : float, optional
         Darkness of the shadows, 0 to 1. Defaults to 0.3.
-    blur : float, optional
-        Softness: the standard deviation of the blur in user units of the view; 0 for sharp edges.
+    blur : float or length, optional
+        Softness: the standard deviation of the blur in user units of the view (or a length such as ``"1mm"``);
+        0 for sharp edges.
         Defaults to 2.
     color : color, optional
         Shadow color: any color or a palette name. Defaults to ``"shadow"``, the theme's shadow color.
@@ -74,10 +75,10 @@ class Ground:
             object.__setattr__(self, "shadow", kind)
         if not 0 <= self.opacity <= 1:
             raise ValueError(f"opacity is between 0 and 1, got {self.opacity}")
+        object.__setattr__(self, "blur", world_length(self.blur, "shadow blur"))
         if not self.blur >= 0:
             raise ValueError(f"blur is 0 or more, got {self.blur}")
         object.__setattr__(self, "opacity", float(self.opacity))
-        object.__setattr__(self, "blur", float(self.blur))
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
