@@ -186,7 +186,8 @@ def grain(*, amount: float = GRAIN_AMOUNT, seed: int = 0, size: float = TEXTURE_
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.patterns.grain(seed=1)[0].filter.element.children[0].get("baseFrequency")
+    >>> grain = svg.patterns.grain(seed=1)
+    >>> grain[0].filter.element.children[0].get("baseFrequency")
     (0.7109375, 0.7109375)
     """
     mask = _mask(size, 1.4, 2, "fractal", seed, slope=4 * amount, intercept=-1.6 * amount)
@@ -258,7 +259,8 @@ def clouds(color: ColorLike = CLOUDS[0], background: ColorLike = CLOUDS[1], *, s
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.patterns.clouds()[0].get("fill")
+    >>> clouds = svg.patterns.clouds()
+    >>> clouds[0].get("fill")
     '#4a8fd8'
     """
     mask = _mask(size, scale, 5, "fractal", seed, slope=3.2, intercept=-1.35)
@@ -293,7 +295,8 @@ def marble(color: ColorLike = MARBLE[0], background: ColorLike = MARBLE[1], *, s
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.patterns.marble("#3b2f2f", "#f4ede4")[0].get("fill")
+    >>> marble = svg.patterns.marble("#3b2f2f", "#f4ede4")
+    >>> marble[0].get("fill")
     '#f4ede4'
     """
     veins = _mask(size, scale, 4, "turbulence", seed, table=(0, 0.85, 0.1, 0, 0, 0.35, 0, 0, 0, 0))
@@ -333,7 +336,8 @@ def wood(color: ColorLike = WOOD[0], background: ColorLike = WOOD[1], *, scale: 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.patterns.wood(angle=90).get("patternTransform")
+    >>> wood = svg.patterns.wood(angle=90)
+    >>> wood.get("patternTransform")
     'rotate(90)'
     """
     grain_lines = _mask(size, (scale * 10, scale), 3, "fractal", seed, table=WOOD_RINGS)

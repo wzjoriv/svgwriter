@@ -110,7 +110,8 @@ class ProgressBar(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.ProgressBar(0.4).draw())
+        >>> progress_bar = svg.ui.ProgressBar(0.4)
+        >>> list(progress_bar.draw())
         ['track', 'bar']
         """
         width, height = float(self.width), float(self.height)
@@ -194,7 +195,8 @@ class ProgressRing(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.ProgressRing(0.5, text=None).draw())
+        >>> progress_ring = svg.ui.ProgressRing(0.5, text=None)
+        >>> list(progress_ring.draw())
         ['track', 'bar']
         """
         size = float(self.size)
@@ -306,7 +308,8 @@ class Rating(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> len(svg.ui.Rating(0).draw()["filled"])
+        >>> rating = svg.ui.Rating(0)
+        >>> len(rating.draw()["filled"])
         0
         """
         count, size = int(self.out_of), float(self.size)

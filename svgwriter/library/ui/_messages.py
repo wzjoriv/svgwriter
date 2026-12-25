@@ -102,7 +102,8 @@ class Alert(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.Alert("Hi", icon=False).draw())
+        >>> alert = svg.ui.Alert("Hi", icon=False)
+        >>> list(alert.draw())
         ['accent', 'plate', 'text']
         """
         tone = check_tone("alert", self.tone)
@@ -229,7 +230,8 @@ class ChatBubble(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.ChatBubble("Hi", time="9:41").draw())
+        >>> chat_bubble = svg.ui.ChatBubble("Hi", time="9:41")
+        >>> list(chat_bubble.draw())
         ['row', 'bubble', 'content', 'time']
         """
         side = check("chat_bubble", "side", self.side, CHAT_SIDES)
@@ -332,7 +334,8 @@ class Divider(Group):
     >>> import svgwriter as svg
     >>> len(svg.ui.Divider().parts.lines), len(svg.ui.Divider("or").parts.lines)
     (1, 2)
-    >>> svg.ui.Divider("Details", text_align="start").parts.text.get("x")
+    >>> divider = svg.ui.Divider("Details", text_align="start")
+    >>> divider.parts.text.get("x")
     0.0
     """
 
@@ -356,7 +359,8 @@ class Divider(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.Divider("or").draw())
+        >>> divider = svg.ui.Divider("or")
+        >>> list(divider.draw())
         ['lines', 'text']
         """
         align = check("divider", "text_align", self.text_align, ("center", "start", "end"))

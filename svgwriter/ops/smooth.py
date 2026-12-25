@@ -79,7 +79,9 @@ def smooth(item: Geometry, tension: float = SMOOTH_TENSION, *, keep: CornerFilte
     'M0 0 C3.3333 3.3333 6.6667 10 10 10 C13.3333 10 16.6667 3.3333 20 0'
     >>> str(svg.ops.smooth("M0 0 L10 10 L20 0", tension=1))
     'M0 0 C0 0 10 10 10 10 C10 10 20 0 20 0'
-    >>> len(svg.ops.corners(svg.ops.smooth(svg.rect(0, 0, 10, 10), keep=0)))
+    >>> square = svg.rect(0, 0, 10, 10)
+    >>> blob = svg.ops.smooth(square, keep=0)
+    >>> len(svg.ops.corners(blob))
     1
     """
     if not 0.0 <= float(tension) <= 1.0:

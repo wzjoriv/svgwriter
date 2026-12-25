@@ -245,7 +245,8 @@ def scales(*, size: float = 2 * DEFAULT_GAP, stroke_width: float = 1.5 * LINE_WI
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.patterns.scales(size=10).get("height")
+    >>> scales = svg.patterns.scales(size=10)
+    >>> scales.get("height")
     5.0
     """
     radius = size / 2
@@ -328,7 +329,8 @@ def plaid(*, size: float = 4 * DEFAULT_GAP, angle: float = 0.0, color: ColorLike
     Examples
     --------
     >>> import svgwriter as svg
-    >>> len(svg.patterns.plaid().children)
+    >>> plaid = svg.patterns.plaid()
+    >>> len(plaid.children)
     8
     """
     bands: list[Element] = []
@@ -367,7 +369,8 @@ def crosses(*, gap: float = 2 * DEFAULT_GAP, size: float = 4.0, stroke_width: fl
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.patterns.crosses(gap=10).get("width")
+    >>> crosses = svg.patterns.crosses(gap=10)
+    >>> crosses.get("width")
     10
     """
     middle = gap / 2

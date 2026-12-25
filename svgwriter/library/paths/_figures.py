@@ -75,7 +75,8 @@ def cloud(cx: float, cy: float, size: float, *, bumps: int = CLOUD_BUMPS, **kwar
     Examples
     --------
     >>> import svgwriter as svg
-    >>> box = svg.paths.cloud(50, 50, 80).bbox
+    >>> cloud = svg.paths.cloud(50, 50, 80)
+    >>> box = cloud.bbox
     >>> round(box.width), round(box.height)
     (80, 48)
     """
@@ -158,7 +159,8 @@ def seal(cx: float, cy: float, size: float, *, bumps: int = SEAL_BUMPS, **kwargs
     Examples
     --------
     >>> import svgwriter as svg
-    >>> box = svg.paths.seal(40).bbox
+    >>> seal = svg.paths.seal(40)
+    >>> box = seal.bbox
     >>> round(box.width, 1), round(box.center.x, 6)
     (40.0, 0.0)
     """
@@ -200,7 +202,8 @@ def ribbon(x: float, y: float, width: float, height: float, *, notch: float | No
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.paths.ribbon(0, 0, 100, 20).points[:3].tolist()
+    >>> ribbon = svg.paths.ribbon(0, 0, 100, 20)
+    >>> ribbon.points[:3].tolist()
     [[0.0, 0.0], [100.0, 0.0], [92.0, 10.0]]
     """
     cut = height * RIBBON_NOTCH if notch is None else notch
@@ -232,7 +235,8 @@ def page(x: float, y: float, width: float, height: float, *, wave: float | None 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> box = svg.paths.page(0, 0, 80, 50).bbox
+    >>> page = svg.paths.page(0, 0, 80, 50)
+    >>> box = page.bbox
     >>> round(box.width), round(box.height)
     (80, 50)
     """
@@ -266,7 +270,8 @@ def cylinder(x: float, y: float, width: float, height: float, *, cap: float | No
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.paths.cylinder(0, 0, 60, 80).bbox
+    >>> cylinder = svg.paths.cylinder(0, 0, 60, 80)
+    >>> cylinder.bbox
     BBox(x=0.0, y=0.0, width=60.0, height=80.0)
     """
     depth = min(height * CYLINDER_CAP, width / 2) if cap is None else cap
@@ -299,7 +304,8 @@ def decision(x: float, y: float, width: float, height: float, **kwargs: Any) -> 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.paths.decision(0, 0, 80, 40).points.tolist()
+    >>> decision = svg.paths.decision(0, 0, 80, 40)
+    >>> decision.points.tolist()
     [[40.0, 0.0], [80.0, 20.0], [40.0, 40.0], [0.0, 20.0]]
     """
     cx, cy = x + width / 2, y + height / 2
@@ -331,7 +337,8 @@ def parallelogram(x: float, y: float, width: float, height: float, *, slant: flo
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.paths.parallelogram(0, 0, 100, 20).points.tolist()
+    >>> parallelogram = svg.paths.parallelogram(0, 0, 100, 20)
+    >>> parallelogram.points.tolist()
     [[8.0, 0.0], [100.0, 0.0], [92.0, 20.0], [0.0, 20.0]]
     """
     lean = height * PARALLELOGRAM_SLANT if slant is None else slant

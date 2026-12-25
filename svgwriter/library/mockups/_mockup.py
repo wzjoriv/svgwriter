@@ -280,7 +280,8 @@ class Mockup(Layout):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.mockups.Phone().radius_or(40), svg.mockups.Phone(corner_radius=20).radius_or(40)
+        >>> phone = svg.mockups.Phone()
+        >>> phone.radius_or(40), svg.mockups.Phone(corner_radius=20).radius_or(40)
         (40.0, 20.0)
         """
         given: float | None = self.__dict__.get("_option_corner_radius")
@@ -300,7 +301,8 @@ class Mockup(Layout):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.mockups.Phone().insets()
+        >>> phone = svg.mockups.Phone()
+        >>> phone.insets()
         (14.0, 14.0, 14.0, 14.0)
         """
         return (0.0, 0.0, 0.0, 0.0)
@@ -325,7 +327,8 @@ class Mockup(Layout):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.mockups.Mockup(svg.rect(0, 0, 40, 30), (40, 30)).parts)
+        >>> mockup = svg.mockups.Mockup(svg.rect(0, 0, 40, 30), (40, 30))
+        >>> list(mockup.parts)
         ['view', 'screen']
         """
         return {"view": self.view(box)}
@@ -419,7 +422,8 @@ class Mockup(Layout):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.mockups.Phone().screen_size(None)
+        >>> phone = svg.mockups.Phone()
+        >>> phone.screen_size(None)
         (360.0, 760.0)
         """
         size = self.size

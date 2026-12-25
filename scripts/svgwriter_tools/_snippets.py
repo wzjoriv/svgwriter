@@ -383,13 +383,17 @@ def _names(block: str) -> list[str]:
 
 
 def _picture(value: Any) -> str | None:
-    """The SVG a notebook would show for *value* when it is a document or element, else None."""
+    """The SVG a notebook would show for *value* when it is a document, element, path data or library object
+    that pictures itself (a 3D view or mesh), else None."""
     import svgwriter as svg
+    from svgwriter._internal._pictured import Pictured
 
-    if not isinstance(value, (svg.Document, svg.Element)):
+    if not (isinstance(value, (svg.Document, svg.Element, svg.PathData))
+            or isinstance(value, Pictured) and type(value).__module__.startswith("svgwriter.library")):
         return None
+    shown: Any = value
     try:
-        return value._repr_svg_()
+        return shown._repr_svg_()
     except Exception:  # noqa: BLE001 - a snippet object that cannot be drawn just gets no picture
         return None
 
@@ -444,6 +448,8 @@ def _inside_shown(value: Any, drawn: list[tuple[str, Any, str]]) -> bool:
         return False
     root = value.root
     for _, other, _ in drawn:
+        if not isinstance(other, (svg.Document, svg.Element)):
+            continue
         holder = other.root if isinstance(other, svg.Document) else other
         if other is not value and holder is not value and (holder is root or value in holder.iter()):
             return True

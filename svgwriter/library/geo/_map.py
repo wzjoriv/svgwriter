@@ -156,7 +156,8 @@ class Map(PlacesMixin, FurnitureMixin, TerrainMixin, Layer):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.geo.Map(center=(8.69, 49.41), dist=500).crs.split()[0]
+        >>> site = svg.geo.Map(center=(8.69, 49.41), dist=500)
+        >>> site.crs.split()[0]
         '+proj=aeqd'
         """
         return self.projection.crs
@@ -168,7 +169,8 @@ class Map(PlacesMixin, FurnitureMixin, TerrainMixin, Layer):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.geo.Map(center=(0, 0), dist=100, width=150).width
+        >>> site = svg.geo.Map(center=(0, 0), dist=100, width=150)
+        >>> site.width
         150.0
         """
         return self.projection.width
@@ -180,7 +182,8 @@ class Map(PlacesMixin, FurnitureMixin, TerrainMixin, Layer):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.geo.Map(center=(0, 0), dist=100, width=150).height
+        >>> site = svg.geo.Map(center=(0, 0), dist=100, width=150)
+        >>> site.height
         150.0
         """
         return self.projection.height
@@ -192,7 +195,8 @@ class Map(PlacesMixin, FurnitureMixin, TerrainMixin, Layer):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.geo.Map(center=(0, 0), dist=100).layers)
+        >>> site = svg.geo.Map(center=(0, 0), dist=100)
+        >>> list(site.layers)
         ['Background']
         """
         return {str(child.label): child for child in self.children if isinstance(child, Layer)}

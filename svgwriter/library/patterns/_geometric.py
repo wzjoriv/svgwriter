@@ -92,7 +92,8 @@ def hatch(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, stroke_widt
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.patterns.hatch(gap=3).get("width")
+    >>> hatch = svg.patterns.hatch(gap=3)
+    >>> hatch.get("width")
     4.0
     """
     return stripes(angle=angle, gap=gap, stroke_width=stroke_width, color=color, role=role, background=background, **kwargs)
@@ -134,7 +135,8 @@ def crosshatch(*, angle: float = DEFAULT_ANGLE, gap: float = DEFAULT_GAP, stroke
     Examples
     --------
     >>> import svgwriter as svg
-    >>> len(svg.patterns.crosshatch().children)
+    >>> crosshatch = svg.patterns.crosshatch()
+    >>> len(crosshatch.children)
     2
     """
     return _lattice(angle, gap, stroke_width, color, role, background, kwargs)
@@ -165,7 +167,8 @@ def grid(*, gap: float = 2 * DEFAULT_GAP, stroke_width: float = LINE_WIDTH, angl
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.patterns.grid(gap=9).get("height")
+    >>> grid = svg.patterns.grid(gap=9)
+    >>> grid.get("height")
     10.0
     """
     return _lattice(angle, gap, stroke_width, color, role, background, kwargs)
@@ -193,7 +196,8 @@ def checker(*, size: float = 2 * DEFAULT_GAP, angle: float = 0.0, color: ColorLi
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.patterns.checker(size=5, color="black", background="white").get("width")
+    >>> checker = svg.patterns.checker(size=5, color="black", background="white")
+    >>> checker.get("width")
     10
     """
     squares = [ink(Rect(0, 0, size, size), color, role), ink(Rect(size, size, size, size), color, role)]
@@ -227,7 +231,8 @@ def dots(*, gap: float = DEFAULT_GAP, radius: float = DOT_RADIUS, stagger: bool 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> len(svg.patterns.dots().children), len(svg.patterns.dots(stagger=False).children)
+    >>> staggered, aligned = svg.patterns.dots(), svg.patterns.dots(stagger=False)
+    >>> len(staggered.children), len(aligned.children)
     (5, 1)
     """
     period = gap + 2 * radius

@@ -137,7 +137,8 @@ def swept_arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, ro
     Examples
     --------
     >>> import svgwriter as svg
-    >>> len(svg.markers.swept_arrow()[0].points)
+    >>> swept_arrow = svg.markers.swept_arrow()
+    >>> len(swept_arrow[0].points)
     4
     """
     head = Polygon([(0, 0), (BOX, MIDDLE), (0, BOX), (BOX * SWEEP_NOTCH, MIDDLE)])
@@ -162,7 +163,8 @@ def harpoon(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.markers.harpoon()[0].tag
+    >>> harpoon = svg.markers.harpoon()
+    >>> harpoon[0].tag
     'polygon'
     """
     edge = MIDDLE + _line(size) / 2
@@ -195,9 +197,11 @@ def hollow_arrow(size: float = DIAGRAM_SIZE, *, color: ColorLike | None = None, 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> [shape.tag for shape in svg.markers.hollow_arrow()]
+    >>> hollow_arrow = svg.markers.hollow_arrow()
+    >>> [shape.tag for shape in hollow_arrow]
     ['polygon', 'path']
-    >>> len(svg.markers.hollow_arrow(inside="none").children)
+    >>> hollow_arrow = svg.markers.hollow_arrow(inside="none")
+    >>> len(hollow_arrow.children)
     1
     """
     outer = [(0, 0), (BOX, MIDDLE), (0, BOX)]
@@ -222,7 +226,8 @@ def hollow_diamond(size: float = DIAGRAM_SIZE, *, color: ColorLike | None = None
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.markers.hollow_diamond().get("refX")
+    >>> hollow_diamond = svg.markers.hollow_diamond()
+    >>> hollow_diamond.get("refX")
     9.1161
     """
     outer = [(0, MIDDLE), (MIDDLE, 0), (BOX, MIDDLE), (MIDDLE, BOX)]
@@ -249,7 +254,8 @@ def ring(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str
     Examples
     --------
     >>> import svgwriter as svg
-    >>> [shape.tag for shape in svg.markers.ring()]
+    >>> ring = svg.markers.ring()
+    >>> [shape.tag for shape in ring]
     ['circle', 'path']
     """
     kwargs.setdefault("orient", "auto")
@@ -281,7 +287,8 @@ def cross(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: st
     Examples
     --------
     >>> import svgwriter as svg
-    >>> len(svg.markers.cross().children)
+    >>> cross = svg.markers.cross()
+    >>> len(cross.children)
     2
     """
     kwargs.setdefault("orient", "auto")
@@ -322,7 +329,8 @@ def crow_foot(size: float = DIAGRAM_SIZE, *, minimum: Literal[0, 1] | None = Non
     Examples
     --------
     >>> import svgwriter as svg
-    >>> len(svg.markers.crow_foot().children), len(svg.markers.crow_foot(minimum=1).children)
+    >>> many, one_or_many = svg.markers.crow_foot(), svg.markers.crow_foot(minimum=1)
+    >>> len(many.children), len(one_or_many.children)
     (3, 4)
     """
     if minimum not in (None, 0, 1):

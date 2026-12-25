@@ -307,7 +307,8 @@ def swatches(category: str | None = None, *, tag: str | None = None) -> Document
     >>> import svgwriter as svg
     >>> svg.components.swatches().width > 0
     True
-    >>> svg.components.swatches("mockups", tag="device").width > 0
+    >>> swatches = svg.components.swatches("mockups", tag="device")
+    >>> swatches.width > 0
     True
     """
     from .._internal._messages import suggest

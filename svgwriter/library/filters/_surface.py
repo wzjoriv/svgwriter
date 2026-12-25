@@ -73,7 +73,8 @@ def grain(amount: float = GRAIN_AMOUNT, *, frequency: float = GRAIN_FREQUENCY, s
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.grain(seed=4).children[0].get("seed")
+    >>> grain = svg.filters.grain(seed=4)
+    >>> grain.children[0].get("seed")
     4
     """
     noise = FeTurbulence(frequency, 2, seed=seed, type=TurbulenceType.FRACTAL_NOISE)
@@ -114,7 +115,8 @@ def paper(roughness: float = PAPER_ROUGHNESS, *, frequency: float = PAPER_FREQUE
     Examples
     --------
     >>> import svgwriter as svg
-    >>> [child.tag for child in svg.filters.paper()]
+    >>> paper = svg.filters.paper()
+    >>> [child.tag for child in paper]
     ['feTurbulence', 'feDiffuseLighting', 'feComposite', 'feComposite']
     """
     fibers = FeTurbulence(frequency, 3, seed=seed, type=TurbulenceType.FRACTAL_NOISE)
@@ -152,7 +154,8 @@ def duotone(dark: ColorLike | None = None, light: ColorLike | None = None, **kwa
     Examples
     --------
     >>> import svgwriter as svg
-    >>> len(svg.filters.duotone("black", "white").children[0].get("values"))
+    >>> duotone = svg.filters.duotone("black", "white")
+    >>> len(duotone.children[0].get("values"))
     20
     """
     from ...model.theme import Theme
@@ -208,7 +211,8 @@ def bevel(depth: float = SURFACE_SCALE, *, azimuth: float = LIGHT_AZIMUTH, eleva
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.bevel().children[1].tag
+    >>> bevel = svg.filters.bevel()
+    >>> bevel.children[1].tag
     'feSpecularLighting'
     """
     rim = FeGaussianBlur(depth / 2, in_=StandardInput.SOURCE_ALPHA)
@@ -235,7 +239,8 @@ def relief(depth: float = SURFACE_SCALE, *, azimuth: float = LIGHT_AZIMUTH, elev
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.relief().children[1].tag
+    >>> relief = svg.filters.relief()
+    >>> relief.children[1].tag
     'feDiffuseLighting'
     """
     rim = FeGaussianBlur(depth / 2, in_=StandardInput.SOURCE_ALPHA)

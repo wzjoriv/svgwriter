@@ -127,7 +127,8 @@ class ScaleBar(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.geo.ScaleBar().draw())
+        >>> scale_bar = svg.geo.ScaleBar()
+        >>> list(scale_bar.draw())
         ['bar', 'labels']
         """
         count, size = int(self.segments), float(self.size)
@@ -163,7 +164,8 @@ class NorthArrow(Group):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.geo.NorthArrow().parts.letter.text_content
+    >>> north_arrow = svg.geo.NorthArrow()
+    >>> north_arrow.parts.letter.text_content
     'N'
     """
 
@@ -185,7 +187,8 @@ class NorthArrow(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.geo.NorthArrow().draw())
+        >>> north_arrow = svg.geo.NorthArrow()
+        >>> list(north_arrow.draw())
         ['arrow', 'letter']
         """
         size = float(self.size)
@@ -257,7 +260,8 @@ class Legend(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.geo.Legend([("Park", "map.park", "area")]).draw())
+        >>> legend = svg.geo.Legend([("Park", "map.park", "area")])
+        >>> list(legend.draw())
         ['panel', 'swatches', 'names']
         """
         from ...model.theme.theme import Theme, role_font

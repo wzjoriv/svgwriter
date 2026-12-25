@@ -151,7 +151,8 @@ class Bar(Chart):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.charts.Bar({"a": [1, 2], "b": [3, 4]}).series_names()
+        >>> bar = svg.charts.Bar({"a": [1, 2], "b": [3, 4]})
+        >>> bar.series_names()
         ['a', 'b']
         """
         return self._table().names
@@ -348,7 +349,8 @@ class Line(Chart):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.charts.Line([[1, 2], [3, 4]]).series_names()
+        >>> line = svg.charts.Line([[1, 2], [3, 4]])
+        >>> line.series_names()
         ['Series 1', 'Series 2']
         """
         return self._table().names

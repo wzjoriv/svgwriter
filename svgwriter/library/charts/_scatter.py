@@ -104,7 +104,8 @@ class Scatter(Chart):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.charts.Scatter([1, 2], [3, 4], name="trials").series_names()
+        >>> scatter = svg.charts.Scatter([1, 2], [3, 4], name="trials")
+        >>> scatter.series_names()
         ['trials']
         """
         return [self.name or ""]
@@ -263,7 +264,8 @@ class Histogram(Chart):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.charts.Histogram({"before": [1, 2, 2], "after": [2, 3, 3]}).series_names()
+        >>> histogram = svg.charts.Histogram({"before": [1, 2, 2], "after": [2, 3, 3]})
+        >>> histogram.series_names()
         ['before', 'after']
         """
         return list(self._series())

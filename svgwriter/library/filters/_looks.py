@@ -94,7 +94,8 @@ def sharpen(amount: float = SHARPEN_AMOUNT, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.sharpen(2).children[0].get("kernelMatrix")[4]
+    >>> sharpen = svg.filters.sharpen(2)
+    >>> sharpen.children[0].get("kernelMatrix")[4]
     9
     """
     edge = -amount
@@ -128,7 +129,8 @@ def posterize(levels: int = POSTERIZE_LEVELS, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> values = svg.filters.posterize(2).children[0].children[0].get("tableValues")
+    >>> posterize = svg.filters.posterize(2)
+    >>> values = posterize.children[0].children[0].get("tableValues")
     >>> values[0], values[-1]
     (0.0, 1.0)
     """
@@ -154,7 +156,8 @@ def threshold(level: float = THRESHOLD_LEVEL, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.filters.threshold().children[0].get("type"))
+    >>> threshold = svg.filters.threshold()
+    >>> str(threshold.children[0].get("type"))
     'matrix'
     """
     steep = 255.0
@@ -180,7 +183,8 @@ def solarize(**kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> list(svg.filters.solarize().children[0].children[0].get("tableValues"))
+    >>> solarize = svg.filters.solarize()
+    >>> list(solarize.children[0].children[0].get("tableValues"))
     [0, 1, 0]
     """
     return _tables([0, 1, 0], kwargs, margin="0%", extent="100%")
@@ -212,7 +216,8 @@ def mosaic(size: float = MOSAIC_SIZE, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> [child.tag for child in svg.filters.mosaic().children]
+    >>> mosaic = svg.filters.mosaic()
+    >>> [child.tag for child in mosaic.children]
     ['feFlood', 'feComposite', 'feTile', 'feComposite', 'feOffset', 'feMorphology']
     """
     dot = FeFlood("black", width=MOSAIC_DOT, height=MOSAIC_DOT)
@@ -318,7 +323,8 @@ def scanlines(gap: float = SCANLINE_GAP, *, opacity: Opacity = SCANLINE_OPACITY,
     Examples
     --------
     >>> import svgwriter as svg
-    >>> line = svg.filters.scanlines(4).children[0]
+    >>> scanlines = svg.filters.scanlines(4)
+    >>> line = scanlines.children[0]
     >>> line.get("height"), line.get("flood-opacity")
     (2.0, 0.35)
     """
@@ -351,7 +357,8 @@ def vignette(amount: float = VIGNETTE_AMOUNT, *, spread: float = VIGNETTE_SPREAD
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.vignette().get("primitiveUnits")
+    >>> vignette = svg.filters.vignette()
+    >>> vignette.get("primitiveUnits")
     'objectBoundingBox'
     """
     edge = FeGaussianBlur(spread / 2, in_=StandardInput.SOURCE_ALPHA)
@@ -390,7 +397,8 @@ def noise(amount: float = NOISE_AMOUNT, *, frequency: float = NOISE_FREQUENCY, s
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.noise(seed=2).children[0].get("seed")
+    >>> noise = svg.filters.noise(seed=2)
+    >>> noise.children[0].get("seed")
     2
     """
     static = FeTurbulence(frequency, 1, seed=seed, type=TurbulenceType.FRACTAL_NOISE)

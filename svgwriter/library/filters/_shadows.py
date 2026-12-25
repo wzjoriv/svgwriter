@@ -76,7 +76,8 @@ def blur(radius: float | tuple[float, float] = DEFAULT_BLUR, **kwargs: Any) -> F
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.blur((6, 0)).children[0].get("stdDeviation")
+    >>> blur = svg.filters.blur((6, 0))
+    >>> blur.children[0].get("stdDeviation")
     (6, 0)
     """
     return region(FeGaussianBlur(radius), **kwargs)
@@ -110,9 +111,11 @@ def glow(radius: float = DEFAULT_BLUR, *, color: ColorLike | None = None, opacit
     Examples
     --------
     >>> import svgwriter as svg
-    >>> [child.tag for child in svg.filters.glow(3).children]
+    >>> glow = svg.filters.glow(3)
+    >>> [child.tag for child in glow.children]
     ['feGaussianBlur', 'feMerge']
-    >>> [child.tag for child in svg.filters.glow(3, color="gold").children]
+    >>> glow = svg.filters.glow(3, color="gold")
+    >>> [child.tag for child in glow.children]
     ['feGaussianBlur', 'feFlood', 'feComposite', 'feMerge']
     """
     kwargs.setdefault("margin", WIDE_MARGIN)
@@ -155,7 +158,8 @@ def inner_glow(radius: float = INNER_GLOW_RADIUS, *, color: ColorLike | None = N
     Examples
     --------
     >>> import svgwriter as svg
-    >>> [child.tag for child in svg.filters.inner_glow(color="gold")]
+    >>> inner_glow = svg.filters.inner_glow(color="gold")
+    >>> [child.tag for child in inner_glow]
     ['feGaussianBlur', 'feComposite', 'feFlood', 'feComposite', 'feMerge']
     """
     blurred = FeGaussianBlur(radius, in_=StandardInput.SOURCE_ALPHA)
@@ -194,7 +198,8 @@ def bloom(radius: float = BLOOM_RADIUS, *, threshold: float = BLOOM_THRESHOLD, s
     Examples
     --------
     >>> import svgwriter as svg
-    >>> [child.tag for child in svg.filters.bloom()]
+    >>> bloom = svg.filters.bloom()
+    >>> [child.tag for child in bloom]
     ['feComponentTransfer', 'feColorMatrix', 'feGaussianBlur', 'feComposite']
     """
     slope = 1 / max(1 - threshold, 1e-6)
@@ -231,7 +236,8 @@ def soft_focus(radius: float = SOFT_FOCUS_RADIUS, *, amount: float = SOFT_FOCUS_
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.filters.soft_focus().children[-1].get("mode"))
+    >>> soft_focus = svg.filters.soft_focus()
+    >>> str(soft_focus.children[-1].get("mode"))
     'lighten'
     """
     soft = FeGaussianBlur(radius, in_=StandardInput.SOURCE_GRAPHIC)
@@ -361,7 +367,8 @@ def inner_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, *, blur
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.inner_shadow().children[2].get("operator")
+    >>> inner_shadow = svg.filters.inner_shadow()
+    >>> inner_shadow.children[2].get("operator")
     <CompositeOperator.OUT: 'out'>
     """
     blurred = FeGaussianBlur(blur, in_=StandardInput.SOURCE_ALPHA)
@@ -396,7 +403,8 @@ def long_shadow(angle: float = 45.0, length: float = LONG_SHADOW_LENGTH, *, colo
     Examples
     --------
     >>> import svgwriter as svg
-    >>> sum(child.tag == "feOffset" for child in svg.filters.long_shadow(length=15).children)
+    >>> long_shadow = svg.filters.long_shadow(length=15)
+    >>> sum(child.tag == "feOffset" for child in long_shadow.children)
     4
     """
     kwargs.setdefault("margin", WIDE_MARGIN)

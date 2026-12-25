@@ -115,7 +115,8 @@ def grid(
     >>> from svgwriter.library.paths import grid
     >>> str(grid(0, 0, 20, 10, rows=1, columns=2))
     '<path d="M0 0 L20 0 M0 10 L20 10 M0 0 L0 10 M10 0 L10 10 M20 0 L20 10" fill="none" class="role-grid"/>'
-    >>> int(grid(0, 0, 20, 20, spacing=5).bbox.width)
+    >>> shape = grid(0, 0, 20, 20, spacing=5)
+    >>> int(shape.bbox.width)
     20
     """
     by_count = rows is not None or columns is not None
@@ -201,7 +202,8 @@ def spiral(cx: float, cy: float, *, turns: float, start_radius: float, end_radiu
     >>> from svgwriter.library.paths import spiral
     >>> round(spiral(0, 0, turns=2, start_radius=0, end_radius=20).bbox.width)
     35
-    >>> round(spiral(turns=2, start_radius=0, end_radius=20).bbox.width)
+    >>> shape = spiral(turns=2, start_radius=0, end_radius=20)
+    >>> round(shape.bbox.width)
     35
     """
     if turns <= 0:
@@ -381,7 +383,8 @@ def wave(
     >>> box = wave(0, 20, 100, amplitude=10, wavelength=50).bbox
     >>> round(box.height, 1)
     20.0
-    >>> len(wave(0, 0, 40, amplitude=5, wavelength=20, kind="square").d)
+    >>> shape = wave(0, 0, 40, amplitude=5, wavelength=20, kind="square")
+    >>> len(shape.d)
     8
     """
     if kind not in WAVE_CYCLES:

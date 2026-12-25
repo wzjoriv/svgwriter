@@ -422,7 +422,8 @@ class Mesh(Node):
         Examples
         --------
         >>> from svgwriter import scene3d
-        >>> scene3d.box(2, 1, 3).projection("top").bbox
+        >>> shape = scene3d.box(2, 1, 3)
+        >>> shape.projection("top").bbox
         BBox(x=-1.0, y=-1.5, width=2.0, height=3.0)
         """
         from ._slicing import projection

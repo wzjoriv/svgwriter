@@ -397,7 +397,8 @@ class View3D(Group):
         --------
         >>> from svgwriter import scene3d
         >>> ball = scene3d.sphere()
-        >>> scene3d.View3D(ball, scene3d.PerspectiveCamera()).world is ball
+        >>> view3_d = scene3d.View3D(ball, scene3d.PerspectiveCamera())
+        >>> view3_d.world is ball
         True
         """
         return self._world
@@ -410,7 +411,8 @@ class View3D(Group):
         --------
         >>> from svgwriter import scene3d
         >>> camera = scene3d.OrthographicCamera()
-        >>> scene3d.View3D(scene3d.box(), camera).camera is camera
+        >>> view3_d = scene3d.View3D(scene3d.box(), camera)
+        >>> view3_d.camera is camera
         True
         """
         return self._camera
@@ -422,7 +424,8 @@ class View3D(Group):
         Examples
         --------
         >>> from svgwriter import scene3d
-        >>> scene3d.View3D(scene3d.box(), scene3d.PerspectiveCamera()).renderer
+        >>> view3_d = scene3d.View3D(scene3d.box(), scene3d.PerspectiveCamera())
+        >>> view3_d.renderer
         'vector'
         """
         self._refresh()
@@ -435,7 +438,8 @@ class View3D(Group):
         Examples
         --------
         >>> from svgwriter import scene3d
-        >>> len(scene3d.View3D(scene3d.sphere(segments=8, rings=4), scene3d.PerspectiveCamera()).faces) > 0
+        >>> view3_d = scene3d.View3D(scene3d.sphere(segments=8, rings=4), scene3d.PerspectiveCamera())
+        >>> len(view3_d.faces) > 0
         True
         """
         return [child for child in self.children if isinstance(child, Path)]
@@ -452,7 +456,8 @@ class View3D(Group):
         >>> camera = scene3d.PerspectiveCamera().orbit(elevation=35, distance=6)
         >>> scene3d.View3D(world, camera).shadow.opacity
         0.3
-        >>> scene3d.View3D(scene3d.sphere(), camera).shadow is None
+        >>> view3_d = scene3d.View3D(scene3d.sphere(), camera)
+        >>> view3_d.shadow is None
         True
         """
         self._refresh()

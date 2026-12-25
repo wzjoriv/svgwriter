@@ -121,7 +121,8 @@ def dash(item: Geometry, *intervals: LengthLike, offset: LengthLike = 0.0) -> Pa
     Examples
     --------
     >>> import svgwriter as svg
-    >>> [type(c).__name__ for c in svg.ops.dash(svg.line(0, 0, 30, 0), 10, 5)][:4]
+    >>> dashes = svg.ops.dash(svg.line(0, 0, 30, 0), 10, 5)
+    >>> [type(c).__name__ for c in dashes][:4]
     ['MoveTo', 'LineTo', 'MoveTo', 'LineTo']
     """
     if intervals:

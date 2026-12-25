@@ -74,7 +74,8 @@ def heart(cx: float, cy: float, size: float, **kwargs: Any) -> Path:
     >>> box = heart(50, 50, 40).bbox
     >>> round(box.width, 1), round(box.height, 1)
     (40.0, 38.0)
-    >>> heart(10).bbox.center.x == 0
+    >>> shape = heart(10)
+    >>> shape.bbox.center.x == 0
     True
     """
 
@@ -244,7 +245,8 @@ def cross(cx: float, cy: float, size: float, *, thickness: float | None = None, 
     12
     >>> cross(0, 0, 30, thickness=6).bbox.width
     30.0
-    >>> cross(30).bbox.width
+    >>> shape = cross(30)
+    >>> shape.bbox.width
     30.0
     """
     thickness = size * CROSS_THICKNESS_RATIO if thickness is None else thickness

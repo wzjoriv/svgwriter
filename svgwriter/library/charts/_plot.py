@@ -71,7 +71,8 @@ class PlotLayer(Group):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> isinstance(svg.charts.Line([1, 2]), svg.charts.PlotLayer)
+    >>> line = svg.charts.Line([1, 2])
+    >>> isinstance(line, svg.charts.PlotLayer)
     True
     """
 
@@ -187,7 +188,8 @@ class PlotLayer(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.charts.Line({"north": [1, 2], "south": [2, 1]}).series_names()
+        >>> line = svg.charts.Line({"north": [1, 2], "south": [2, 1]})
+        >>> line.series_names()
         ['north', 'south']
         """
         raise NotImplementedError
@@ -207,7 +209,8 @@ class Chart(PlotLayer):
     Examples
     --------
     >>> import svgwriter as svg
-    >>> isinstance(svg.charts.Bar([3, 1, 2]), svg.charts.Chart)
+    >>> bar = svg.charts.Bar([3, 1, 2])
+    >>> isinstance(bar, svg.charts.Chart)
     True
     """
 
@@ -273,7 +276,8 @@ class Chart(PlotLayer):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> len(svg.charts.Line([1, 3, 2]).draw()) > 2
+        >>> line = svg.charts.Line([1, 3, 2])
+        >>> len(line.draw()) > 2
         True
         """
         placed = self._placed()
