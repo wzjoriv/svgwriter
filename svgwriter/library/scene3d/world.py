@@ -507,7 +507,8 @@ class World(Group3D):
     >>> world = scene3d.World(background="white")
     >>> _ = world.add(scene3d.box())
     >>> camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=20, distance=4)
-    >>> len(scene3d.View3D(world, camera, width=120, height=90).faces)
+    >>> view3_d = scene3d.View3D(world, camera, width=120, height=90)
+    >>> len(view3_d.faces)
     3
 
     A ground at ``y = 0`` that catches the box's shadow:

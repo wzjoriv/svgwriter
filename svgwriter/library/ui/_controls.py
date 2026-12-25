@@ -84,7 +84,8 @@ class Toggle(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.Toggle().draw())
+        >>> toggle = svg.ui.Toggle()
+        >>> list(toggle.draw())
         ['track', 'knob']
         """
         tone = check_tone("toggle", self.tone)
@@ -164,7 +165,8 @@ class Checkbox(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.Checkbox(checked=True).draw())
+        >>> checkbox = svg.ui.Checkbox(checked=True)
+        >>> list(checkbox.draw())
         ['box', 'mark']
         """
         tone = check_tone("checkbox", self.tone)
@@ -241,7 +243,8 @@ class Radio(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.Radio().draw())
+        >>> radio = svg.ui.Radio()
+        >>> list(radio.draw())
         ['circle']
         """
         tone = check_tone("radio button", self.tone)
@@ -321,7 +324,8 @@ class Slider(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.Slider().draw())
+        >>> slider = svg.ui.Slider()
+        >>> list(slider.draw())
         ['track', 'bar', 'knob']
         """
         width = float(self.width)

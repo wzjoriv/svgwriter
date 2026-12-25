@@ -129,7 +129,8 @@ class Label3D(Node):
         Examples
         --------
         >>> from svgwriter import scene3d
-        >>> scene3d.Label3D("Mars").text
+        >>> label3_d = scene3d.Label3D("Mars")
+        >>> label3_d.text
         'Mars'
         """
         return self._text
@@ -141,7 +142,8 @@ class Label3D(Node):
         Examples
         --------
         >>> from svgwriter import scene3d
-        >>> scene3d.Label3D("Mars", size=0.5).size
+        >>> label3_d = scene3d.Label3D("Mars", size=0.5)
+        >>> label3_d.size
         0.5
         """
         return self._size
@@ -153,7 +155,8 @@ class Label3D(Node):
         Examples
         --------
         >>> from svgwriter import scene3d
-        >>> scene3d.Label3D("Mars", color="tomato").color
+        >>> label3_d = scene3d.Label3D("Mars", color="tomato")
+        >>> label3_d.color
         'tomato'
         """
         return self._mesh.material.color
@@ -165,7 +168,8 @@ class Label3D(Node):
         Examples
         --------
         >>> from svgwriter import scene3d
-        >>> scene3d.Label3D("Mars", font_weight="bold").font
+        >>> label3_d = scene3d.Label3D("Mars", font_weight="bold")
+        >>> label3_d.font
         {'font_weight': 'bold'}
         """
         return dict(self._font)
@@ -177,7 +181,8 @@ class Label3D(Node):
         Examples
         --------
         >>> from svgwriter import scene3d
-        >>> scene3d.Label3D("Mars", tolerance=0.001).curves, scene3d.Label3D("Mars").curves
+        >>> label3_d = scene3d.Label3D("Mars", tolerance=0.001)
+        >>> label3_d.curves, scene3d.Label3D("Mars").curves
         ({'tolerance': 0.001}, {})
         """
         return dict(self._curves)
@@ -189,7 +194,8 @@ class Label3D(Node):
         Examples
         --------
         >>> from svgwriter import scene3d
-        >>> scene3d.Label3D("I").vertices[:, 2].max().item()
+        >>> label3_d = scene3d.Label3D("I")
+        >>> label3_d.vertices[:, 2].max().item()
         0.0
         """
         return self._mesh.vertices

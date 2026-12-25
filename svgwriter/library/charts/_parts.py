@@ -236,7 +236,8 @@ class Axis(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> len(svg.charts.Axis(["a", "b", "c"]).draw())
+        >>> axis = svg.charts.Axis(["a", "b", "c"])
+        >>> len(axis.draw())
         4
         """
         check_format("Axis", "format", self.format)
@@ -335,7 +336,8 @@ class Legend(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> len(svg.charts.Legend(["a", "b"]).draw())
+        >>> legend = svg.charts.Legend(["a", "b"])
+        >>> len(legend.draw())
         4
         """
         names = [str(name) for name in self.names]
@@ -436,7 +438,8 @@ class ColorBar(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> len(svg.charts.ColorBar("viridis", domain=(0, 1), ticks=2).draw())
+        >>> color_bar = svg.charts.ColorBar("viridis", domain=(0, 1), ticks=2)
+        >>> len(color_bar.draw())
         2
         """
         scale, side = self._scale()
@@ -508,7 +511,8 @@ class Title(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> len(svg.charts.Title("Sales").draw())
+        >>> title = svg.charts.Title("Sales")
+        >>> len(title.draw())
         1
         """
         if self.text_align not in TITLE_ALIGNS:

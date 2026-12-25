@@ -219,7 +219,8 @@ class Plot(Chart):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> len(svg.charts.Plot(svg.charts.Line([1, 3, 2]), svg.charts.Line([2, 2, 1])).draw())   # 3 axes slots, 2 layers
+        >>> plot = svg.charts.Plot(svg.charts.Line([1, 3, 2]), svg.charts.Line([2, 2, 1]))
+        >>> len(plot.draw())   # 3 axes slots, 2 layers
         5
         """
         layers = self._layers()

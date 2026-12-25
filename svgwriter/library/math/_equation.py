@@ -54,7 +54,8 @@ class Equation(BaselinePoints, Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.math.mathml("<math><mi>x</mi></math>").notation
+        >>> mathml = svg.math.mathml("<math><mi>x</mi></math>")
+        >>> mathml.notation
         'mathml'
         """
         for key, name in _KEYS.items():
@@ -69,7 +70,8 @@ class Equation(BaselinePoints, Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.math.asciimath("x^2").source
+        >>> asciimath = svg.math.asciimath("x^2")
+        >>> asciimath.source
         'x^2'
         """
         key = next(key for key, name in _KEYS.items() if name == self.notation)
@@ -94,7 +96,8 @@ class Equation(BaselinePoints, Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.math.asciimath("x^2").to_mathml()
+        >>> asciimath = svg.math.asciimath("x^2")
+        >>> asciimath.to_mathml()
         '<math xmlns="http://www.w3.org/1998/Math/MathML"><msup><mi>x</mi><mn>2</mn></msup></math>'
         """
         notation = self.notation
@@ -124,7 +127,8 @@ class Equation(BaselinePoints, Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> "<m:f>" in svg.math.asciimath("a/b").to_omml()
+        >>> asciimath = svg.math.asciimath("a/b")
+        >>> "<m:f>" in asciimath.to_omml()
         True
         """
         from ..._internal._math._omml import latex_to_omml, mathml_to_omml
@@ -152,7 +156,8 @@ class Equation(BaselinePoints, Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.math.mathml("<math><msqrt><mi>x</mi></msqrt></math>").to_latex()
+        >>> mathml = svg.math.mathml("<math><msqrt><mi>x</mi></msqrt></math>")
+        >>> mathml.to_latex()
         '\\sqrt{x}'
         """
         if self.notation == "latex":

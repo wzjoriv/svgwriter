@@ -383,10 +383,13 @@ def _names(block: str) -> list[str]:
 
 
 def _picture(value: Any) -> str | None:
-    """The SVG a notebook would show for *value* when it is a document, element or path data, else None."""
+    """The SVG a notebook would show for *value* when it is a document, element, path data or library object
+    that pictures itself (a 3D view or mesh), else None."""
     import svgwriter as svg
+    from svgwriter._internal._pictured import Pictured
 
-    if not isinstance(value, (svg.Document, svg.Element, svg.PathData)):
+    if not (isinstance(value, (svg.Document, svg.Element, svg.PathData))
+            or isinstance(value, Pictured) and type(value).__module__.startswith("svgwriter.library")):
         return None
     try:
         return value._repr_svg_()

@@ -161,7 +161,8 @@ class Table(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.Table([[1, 2]], header=["a", "b"], zebra=False).draw())
+        >>> table = svg.ui.Table([[1, 2]], header=["a", "b"], zebra=False)
+        >>> list(table.draw())
         ['stripes', 'header', 'rules', 'cells']
         """
         heading, rows = table_cells(self.rows, self.header)
@@ -270,7 +271,8 @@ class KeyValueList(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.KeyValueList([("a", 1)]).draw())
+        >>> key_value_list = svg.ui.KeyValueList([("a", 1)])
+        >>> list(key_value_list.draw())
         ['keys', 'values', 'dividers']
         """
         pairs = list(self.items.items()) if isinstance(self.items, Mapping) else list(self.items)
@@ -367,7 +369,8 @@ class Stat(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.Stat("98%").draw())
+        >>> stat = svg.ui.Stat("98%")
+        >>> list(stat.draw())
         ['value']
         """
         good = check("stat", "good", self.good, ("up", "down"))
@@ -493,7 +496,8 @@ class Timeline(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.Timeline([("Mon", "Start")]).draw())
+        >>> timeline = svg.ui.Timeline([("Mon", "Start")])
+        >>> list(timeline.draw())
         ['line', 'dots', 'dates', 'titles', 'texts']
         """
         found = timeline_events(self.events)

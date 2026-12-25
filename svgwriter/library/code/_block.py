@@ -138,7 +138,8 @@ class CodeBlock(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.CodeBlock("a\\nb", language=None).lines
+        >>> code = svg.CodeBlock("a\\nb", language=None)
+        >>> code.lines
         [[(None, 'a')], [(None, 'b')]]
         """
         try:
@@ -160,7 +161,8 @@ class CodeBlock(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> [part.tag for part in svg.CodeBlock("x = 1").draw()[0]]
+        >>> code_block = svg.CodeBlock("x = 1")
+        >>> [part.tag for part in code_block.draw()[0]]
         ['rect', 'text']
         """
         given_size, given_family = self.get("font-size"), self.get("font-family")

@@ -145,7 +145,8 @@ class Badge(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.Badge("3", icon="communication.mail").draw())
+        >>> badge = svg.ui.Badge("3", icon="communication.mail")
+        >>> list(badge.draw())
         ['plate', 'icon', 'text']
         """
         size = font_of(self, "badge")
@@ -230,7 +231,8 @@ class Button(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.Button(icon="ui.plus").draw())
+        >>> button = svg.ui.Button(icon="ui.plus")
+        >>> list(button.draw())
         ['plate', 'icon']
         """
         size = font_of(self, "button")
@@ -303,7 +305,8 @@ class Kbd(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> len(svg.ui.Kbd("Esc").draw()["keys"])
+        >>> kbd = svg.ui.Kbd("Esc")
+        >>> len(kbd.draw()["keys"])
         1
         """
         names = key_names(self.keys)
@@ -397,7 +400,8 @@ class Avatar(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.ui.Avatar("grace brewster hopper").initials, svg.ui.Avatar("Linus").initials
+        >>> avatar = svg.ui.Avatar("grace brewster hopper")
+        >>> avatar.initials, svg.ui.Avatar("Linus").initials
         ('GH', 'L')
         """
         words = str(self.name).split()
@@ -421,7 +425,8 @@ class Avatar(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.Avatar("Ada").draw())
+        >>> avatar = svg.ui.Avatar("Ada")
+        >>> list(avatar.draw())
         ['plate', 'initials']
         """
         size = float(self.size)

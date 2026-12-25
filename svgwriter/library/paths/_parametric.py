@@ -229,7 +229,8 @@ class Star(_Shape):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.paths.Star(0, 0, 10, 4, 3).to_params()["tips"]
+        >>> star = svg.paths.Star(0, 0, 10, 4, 3)
+        >>> star.to_params()["tips"]
         3
         """
         return {"cx": self.cx, "cy": self.cy, "outer": self.outer, "inner": self.inner, "tips": self.tips,
@@ -470,7 +471,8 @@ class Arc(_Shape):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.paths.Arc(0, 0, 4, 2, start=0, end=90).to_params()["end"]
+        >>> arc = svg.paths.Arc(0, 0, 4, 2, start=0, end=90)
+        >>> arc.to_params()["end"]
         90.0
         """
         whole = ARC_ATTRIBUTES["start"] not in self.attributes

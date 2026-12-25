@@ -101,7 +101,8 @@ class Tabs(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.Tabs(["One"]).draw())
+        >>> tabs = svg.ui.Tabs(["One"])
+        >>> list(tabs.draw())
         ['rule', 'indicator', 'titles']
         """
         titles = [str(title) for title in self.tabs]
@@ -191,7 +192,8 @@ class Breadcrumbs(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.Breadcrumbs(["Home"]).draw())
+        >>> breadcrumbs = svg.ui.Breadcrumbs(["Home"])
+        >>> list(breadcrumbs.draw())
         ['items', 'separators']
         """
         places = [str(item) for item in self.items]
@@ -289,7 +291,8 @@ class Steps(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> list(svg.ui.Steps(["Start", "End"]).draw())
+        >>> steps = svg.ui.Steps(["Start", "End"])
+        >>> list(steps.draw())
         ['lines', 'markers', 'names']
         """
         names = [str(step) for step in self.steps]

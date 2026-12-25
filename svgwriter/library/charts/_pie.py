@@ -114,7 +114,8 @@ class Pie(Chart):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.charts.Pie({"a": 1, "b": 2}).series_names()
+        >>> pie = svg.charts.Pie({"a": 1, "b": 2})
+        >>> pie.series_names()
         ['a', 'b']
         """
         return self._table().categories
@@ -130,7 +131,8 @@ class Pie(Chart):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> len(svg.charts.Pie([1, 1, 2], names=False).draw())
+        >>> pie = svg.charts.Pie([1, 1, 2], names=False)
+        >>> len(pie.draw())
         3
         """
         table = self._table()

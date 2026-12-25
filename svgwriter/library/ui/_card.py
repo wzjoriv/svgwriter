@@ -98,7 +98,8 @@ class Card(VStack):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.ui.Card("Body", title="Heading").title
+        >>> card = svg.ui.Card("Body", title="Heading")
+        >>> card.title
         'Heading'
         """
         return self._title
@@ -110,7 +111,8 @@ class Card(VStack):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.ui.Card(subtitle="Updated today").subtitle
+        >>> card = svg.ui.Card(subtitle="Updated today")
+        >>> card.subtitle
         'Updated today'
         """
         return self._subtitle
@@ -126,7 +128,8 @@ class Card(VStack):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> params = svg.ui.Card("Body", title="Heading").to_params()
+        >>> card = svg.ui.Card("Body", title="Heading")
+        >>> params = card.to_params()
         >>> params["title"], len(params["children"])
         ('Heading', 1)
         """

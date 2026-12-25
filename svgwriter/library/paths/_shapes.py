@@ -172,7 +172,8 @@ def star(
     'star'
     >>> star(10).bbox.center.x == 0
     True
-    >>> len(star((5, 5), 10, 4).points)
+    >>> shape = star((5, 5), 10, 4)
+    >>> len(shape.points)
     10
     """
     if "points" in kwargs:
@@ -234,7 +235,8 @@ def gear(cx: float, cy: float, radius: float, teeth: int = DEFAULT_TEETH, **kwar
     >>> from svgwriter.library.paths import gear
     >>> len(gear(0, 0, 20, teeth=8).points)
     32
-    >>> len(gear(20, 8).points)
+    >>> shape = gear(20, 8)
+    >>> len(shape.points)
     32
     """
     depth = radius * TOOTH_DEPTH_RATIO
@@ -318,7 +320,8 @@ def arrow(x1: float, y1: float, x2: float, y2: float, head: float = DEFAULT_HEAD
     >>> from svgwriter.library.paths import arrow
     >>> arrow((0, 0), (10, 0)).d == arrow(0, 0, 10, 0).d
     True
-    >>> arrow(0, 0, 10, 0).to_string(xml_declaration=False, pretty=False)
+    >>> shape = arrow(0, 0, 10, 0)
+    >>> shape.to_string(xml_declaration=False, pretty=False)
     '<path d="M0 0 L10 0 M1.3397 5 L10 0 M1.3397 -5 L10 0" fill="none" class="role-arrow-line"/>'
     """
     angle = math.atan2(y2 - y1, x2 - x1)
@@ -454,7 +457,8 @@ def regular_polygon(
     'true'
     >>> len(regular_polygon(10, 6).points)
     6
-    >>> regular_polygon((5, 5), 10, 6).bbox.center.x
+    >>> shape = regular_polygon((5, 5), 10, 6)
+    >>> shape.bbox.center.x
     5.0
     """
     if sides < MIN_SIDES:

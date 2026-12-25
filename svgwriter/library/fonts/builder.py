@@ -409,7 +409,8 @@ class FontBuilder:
         >>> import svgwriter as svg
         >>> fb = svg.FontBuilder()
         >>> _ = fb.icon("star", svg.paths.star(0, 0, 10))
-        >>> "U+E000" in fb.cheatsheet().to_string()
+        >>> cheatsheet = fb.cheatsheet()
+        >>> "U+E000" in cheatsheet.to_string()
         True
         """
         shown = [record for record in self._glyphs.values() if record.outline]

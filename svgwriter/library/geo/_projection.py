@@ -36,7 +36,8 @@ class Projection:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> projection = svg.geo.Map(center=(8.69, 49.41), dist=500, width=200).projection
+    >>> site = svg.geo.Map(center=(8.69, 49.41), dist=500, width=200)
+    >>> projection = site.projection
     >>> projection.scale, round(projection.meters_per_unit, 6)
     (0.2, 5.0)
     """
@@ -65,7 +66,8 @@ class Projection:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> [round(v, 6) for v in svg.geo.Map(center=(8.69, 49.41), dist=500).projection.center]
+        >>> site = svg.geo.Map(center=(8.69, 49.41), dist=500)
+        >>> [round(v, 6) for v in site.projection.center]
         [8.69, 49.41]
         """
         x, y = self.from_page(np.array([self.width / 2]), np.array([self.height / 2]))
@@ -79,7 +81,8 @@ class Projection:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> round(svg.geo.Map(center=(8.69, 49.41), dist=1000, width=400).projection.meters_per_unit, 6)
+        >>> site = svg.geo.Map(center=(8.69, 49.41), dist=1000, width=400)
+        >>> round(site.projection.meters_per_unit, 6)
         5.0
         """
         step = self.width / 20
@@ -95,7 +98,8 @@ class Projection:
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.geo.Map(center=(8.69, 49.41), dist=500).projection.north_angle
+        >>> site = svg.geo.Map(center=(8.69, 49.41), dist=500)
+        >>> site.projection.north_angle
         0.0
         """
         lon, lat = self.center
