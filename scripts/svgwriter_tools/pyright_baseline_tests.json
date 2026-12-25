@@ -199,9 +199,6 @@
   "reportArgumentType": 2,
   "reportOptionalMemberAccess": 4
  },
- "tests/integration/test_path_tools_layout.py": {
-  "reportOptionalMemberAccess": 2
- },
  "tests/integration/test_presets_scene.py": {
   "reportArgumentType": 2,
   "reportOptionalMemberAccess": 1
@@ -214,7 +211,7 @@
  },
  "tests/integration/test_themed_layout.py": {
   "reportArgumentType": 8,
-  "reportOptionalMemberAccess": 6
+  "reportOptionalMemberAccess": 4
  },
  "tests/integration/test_units_layout.py": {
   "reportArgumentType": 2,
@@ -427,8 +424,7 @@
   "reportArgumentType": 1
  },
  "tests/model/layout/test_cascade.py": {
-  "reportArgumentType": 1,
-  "reportOptionalMemberAccess": 1
+  "reportArgumentType": 1
  },
  "tests/model/layout/test_debug.py": {
   "reportArgumentType": 4,
@@ -436,23 +432,19 @@
  },
  "tests/model/layout/test_layout.py": {
   "reportArgumentType": 1,
-  "reportAttributeAccessIssue": 4,
-  "reportOptionalMemberAccess": 9
+  "reportAttributeAccessIssue": 4
  },
  "tests/model/layout/test_layout_base.py": {
-  "reportAbstractUsage": 1,
-  "reportOptionalMemberAccess": 2
+  "reportAbstractUsage": 1
  },
  "tests/model/layout/test_layout_box.py": {
   "reportArgumentType": 1,
-  "reportOperatorIssue": 1,
-  "reportOptionalMemberAccess": 15
+  "reportOperatorIssue": 1
  },
  "tests/model/layout/test_layout_content.py": {
   "reportArgumentType": 3,
   "reportIndexIssue": 1,
   "reportOperatorIssue": 1,
-  "reportOptionalMemberAccess": 19,
   "reportOptionalSubscript": 5
  },
  "tests/model/layout/test_layout_order.py": {
