@@ -54,7 +54,8 @@ class Icon(Group):
         Examples
         --------
         >>> import svgwriter as svg
-        >>> svg.icon("search").name
+        >>> search = svg.icon("search")
+        >>> search.name
         'ui.search'
         """
         return str(self.__dict__.get(NAME, ""))

@@ -164,7 +164,9 @@ def path(a: PathData, b: PathData, t: float) -> PathData:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.library.interpolators import path
-    >>> round(path(svg.rect(0, 0, 10, 10).local_outline(), svg.circle(5, 5, 5).local_outline(), 0.5).bbox.width)
+    >>> square, disc = svg.rect(0, 0, 10, 10), svg.circle(5, 5, 5)
+    >>> middle = path(square.local_outline(), disc.local_outline(), 0.5)
+    >>> round(middle.bbox.width)
     10
     """
     return blend_outlines(a, b, t)
@@ -220,7 +222,9 @@ def batch(a: Batch, b: Batch, t: float) -> Batch:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.library.interpolators import batch
-    >>> batch(svg.batch.circles([0], [0], [2]), svg.batch.circles([0], [0], [4]), 0.5).items[0].r
+    >>> small, large = svg.batch.circles([0], [0], [2]), svg.batch.circles([0], [0], [4])
+    >>> middle = batch(small, large, 0.5)
+    >>> middle.items[0].r
     3.0
     """
     return a._blend(b, t)
@@ -249,7 +253,9 @@ def element(a: Element, b: Element, t: float) -> Element:
     --------
     >>> import svgwriter as svg
     >>> from svgwriter.library.interpolators import element
-    >>> element(svg.circle(0, 0, 2), svg.circle(10, 0, 4), 0.5).r
+    >>> small, large = svg.circle(0, 0, 2), svg.circle(10, 0, 4)
+    >>> middle = element(small, large, 0.5)
+    >>> middle.r
     3.0
     """
     if _same_shape(a, b):
