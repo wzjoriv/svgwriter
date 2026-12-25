@@ -95,9 +95,11 @@ def blend(*colors: ColorLike | Colormap, angle: float = 0.0, **kwargs: Any) -> L
     Examples
     --------
     >>> import svgwriter as svg
-    >>> len(svg.gradients.blend("red", "blue").children)
+    >>> blend = svg.gradients.blend("red", "blue")
+    >>> len(blend.children)
     6
-    >>> len(svg.gradients.blend(svg.colors.colormaps.viridis).children)
+    >>> blend = svg.gradients.blend(svg.colors.colormaps.viridis)
+    >>> len(blend.children)
     10
     """
     from ...model.theme import Theme
@@ -132,7 +134,8 @@ def sunset(*, angle: float = 90.0, **kwargs: Any) -> LinearGradient:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.gradients.sunset().children[0].get("stop-color").hex
+    >>> sunset = svg.gradients.sunset()
+    >>> sunset.children[0].get("stop-color").hex
     '#2b1055'
     """
     return Colormap(SUNSET).gradient(angle=angle, **kwargs)
@@ -157,7 +160,8 @@ def ocean(*, angle: float = 90.0, **kwargs: Any) -> LinearGradient:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> len(svg.gradients.ocean().children)
+    >>> ocean = svg.gradients.ocean()
+    >>> len(ocean.children)
     21
     """
     return Colormap(OCEAN).gradient(angle=angle, **kwargs)
@@ -184,7 +188,8 @@ def metallic(base: ColorLike = "#a8adb5", *, angle: float = 90.0, **kwargs: Any)
     Examples
     --------
     >>> import svgwriter as svg
-    >>> len(svg.gradients.metallic("gold").children)
+    >>> metallic = svg.gradients.metallic("gold")
+    >>> len(metallic.children)
     6
     """
     color = as_color(base)
@@ -215,7 +220,8 @@ def iridescent(hue: float = 200.0, *, sweep: float = 300.0, angle: float = 30.0,
     Examples
     --------
     >>> import svgwriter as svg
-    >>> len(svg.gradients.iridescent().children)
+    >>> iridescent = svg.gradients.iridescent()
+    >>> len(iridescent.children)
     7
     """
     count = IRIDESCENT_STEPS

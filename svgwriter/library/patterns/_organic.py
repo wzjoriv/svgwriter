@@ -73,7 +73,8 @@ def waves(*, wavelength: float = WAVE_LENGTH, amplitude: float = WAVE_AMPLITUDE,
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.patterns.waves(wavelength=20).get("width")
+    >>> waves = svg.patterns.waves(wavelength=20)
+    >>> waves.get("width")
     20
     """
     height = 2 * amplitude + width + gap
@@ -111,7 +112,8 @@ def zigzag(*, wavelength: float = WAVE_LENGTH / 2, amplitude: float = WAVE_AMPLI
     Examples
     --------
     >>> import svgwriter as svg
-    >>> len(svg.patterns.zigzag().children[0].points)
+    >>> zigzag = svg.patterns.zigzag()
+    >>> len(zigzag.children[0].points)
     6
     """
     height = 2 * amplitude + width + gap

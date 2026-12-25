@@ -61,7 +61,8 @@ def sunrise(*, angle: float = 90.0, **kwargs: Any) -> LinearGradient:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.gradients.sunrise().children[0].get("stop-color").hex
+    >>> sunrise = svg.gradients.sunrise()
+    >>> sunrise.children[0].get("stop-color").hex
     '#3a5c9e'
     """
     return Colormap(SUNRISE).gradient(angle=angle, **kwargs)
@@ -86,7 +87,8 @@ def sky(*, angle: float = 90.0, **kwargs: Any) -> LinearGradient:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.gradients.sky().children[-1].get("stop-color").hex
+    >>> sky = svg.gradients.sky()
+    >>> sky.children[-1].get("stop-color").hex
     '#e6f2fb'
     """
     return Colormap(SKY).gradient(angle=angle, **kwargs)
@@ -111,7 +113,8 @@ def aurora(*, angle: float = 90.0, **kwargs: Any) -> LinearGradient:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.gradients.aurora().children[0].get("stop-color").hex
+    >>> aurora = svg.gradients.aurora()
+    >>> aurora.children[0].get("stop-color").hex
     '#120b33'
     """
     return Colormap(AURORA).gradient(angle=angle, **kwargs)
@@ -136,7 +139,8 @@ def fire(*, angle: float = -90.0, **kwargs: Any) -> LinearGradient:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.gradients.fire().get("y1")
+    >>> fire = svg.gradients.fire()
+    >>> fire.get("y1")
     1.0
     """
     return Colormap(FIRE).gradient(angle=angle, **kwargs)
@@ -161,7 +165,8 @@ def forest(*, angle: float = 90.0, **kwargs: Any) -> LinearGradient:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.gradients.forest().children[-1].get("stop-color").hex
+    >>> forest = svg.gradients.forest()
+    >>> forest.children[-1].get("stop-color").hex
     '#1b3d26'
     """
     return Colormap(FOREST).gradient(angle=angle, **kwargs)
@@ -192,7 +197,8 @@ def neon(*colors: ColorLike, angle: float = 0.0, **kwargs: Any) -> LinearGradien
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.gradients.neon().children[0].get("stop-color").hex
+    >>> neon = svg.gradients.neon()
+    >>> neon.children[0].get("stop-color").hex
     '#ff2bd6'
     """
     chosen = colors or NEON
@@ -266,7 +272,8 @@ def glass(tint: ColorLike = "white", *, angle: float = 90.0, **kwargs: Any) -> L
     >>> doc = svg.Document(80, 40)
     >>> button = doc.rect(0, 0, 80, 40, rx=12, fill="teal")
     >>> shine = doc.rect(0, 0, 80, 40, rx=12, fill=svg.gradients.glass())
-    >>> [stop.get("stop-opacity") for stop in svg.gradients.glass().children][:2]
+    >>> glass = svg.gradients.glass()
+    >>> [stop.get("stop-opacity") for stop in glass.children][:2]
     [0.6, 0.25]
     """
     color = as_color(tint)
@@ -304,7 +311,8 @@ def radial(*colors: ColorLike, cx: float = 0.5, cy: float = 0.5, r: float = 0.5,
     >>> paint = svg.gradients.radial("gold")
     >>> paint.tag, [stop.get("stop-opacity") for stop in paint.children]
     ('radialGradient', [None, 0])
-    >>> len(svg.gradients.radial("white", "navy").children)
+    >>> radial = svg.gradients.radial("white", "navy")
+    >>> len(radial.children)
     6
     """
     if len(colors) == 1:
