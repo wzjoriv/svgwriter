@@ -662,8 +662,11 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">clipped</span> <span class="o">=</span> <span class="kc">True</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_box_options</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">box</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">}</span>  <span class="c1"># type: ignore[misc]</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_build_box</span><span class="p">()</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_parts</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">change</span> <span class="ow">in</span> <span class="p">(</span><span class="n">parts</span> <span class="ow">or</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="n">part</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_layout_parts</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="n">part</span> <span class="o">=</span> <span class="n">found</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">part</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"box"</span><span class="p">:</span>
+                <span class="n">part</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shape_box</span><span class="p">()</span>
             <span class="k">if</span> <span class="n">part</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">continue</span>
             <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">change</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -671,6 +674,7 @@
                     <span class="n">part</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
                 <span class="k">else</span><span class="p">:</span>
                     <span class="n">part</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_place_box</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Layout.debug">
 <a class="viewcode-back" href="../../../../reference/layout.html#svgwriter.model.layout.Layout.debug">[docs]</a>
@@ -709,9 +713,9 @@
 
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_layout_parts</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Element</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""The layout's own named parts (see :attr:`parts`): its :attr:`box`."""</span>
+<span class="w">        </span><span class="sd">"""The layout's own named parts (see :attr:`parts`): its :attr:`box` while it is drawn."""</span>
         <span class="n">found</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">part</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"box"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">box</span><span class="p">),</span> <span class="p">(</span><span class="s2">"border"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_border</span><span class="p">)):</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">part</span> <span class="ow">in</span> <span class="p">((</span><span class="s2">"box"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_drawn_box</span><span class="p">),</span> <span class="p">(</span><span class="s2">"border"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_border</span><span class="p">)):</span>
             <span class="k">if</span> <span class="n">part</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">found</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">part</span>
         <span class="k">return</span> <span class="n">found</span>
@@ -793,7 +797,7 @@
             <span class="n">params</span><span class="p">[</span><span class="s2">"parts"</span><span class="p">]</span> <span class="o">=</span> <span class="n">edits</span>
         <span class="k">return</span> <span class="n">params</span>
 
-    <span class="n">parts</span> <span class="o">=</span> <span class="nb">property</span><span class="p">(</span><span class="n">_parts</span><span class="p">,</span> <span class="n">doc</span><span class="o">=</span><span class="s2">"""The layout's named parts: its :attr:`box` (a :class:`Callout` also has ``bubble`` and ``content``).</span>
+    <span class="n">parts</span> <span class="o">=</span> <span class="nb">property</span><span class="p">(</span><span class="n">_parts</span><span class="p">,</span> <span class="n">doc</span><span class="o">=</span><span class="s2">"""The layout's named parts: its :attr:`box` while it is drawn (a :class:`Callout` also has ``bubble`` and ``content``).</span>
 
 <span class="s2">        Edits to a part are saved with the layout and kept when it arranges again.</span>
 

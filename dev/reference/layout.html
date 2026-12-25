@@ -2615,21 +2615,36 @@ start and the end of the outline.</p></li>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.layout.Layout.box">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">box</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Rect" title="svgwriter.model.elements.shapes._rect.Rect"><span class="pre">Rect</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes._path.Path"><span class="pre">Path</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.layout.Layout.box" title="Link to this definition">¶</a></dt>
-<dd><p>The rect behind the children, sized to the layout and drawn first; None until a box parameter makes one.</p>
-<p><cite>fill</cite>, <cite>stroke</cite> or <cite>shadow</cite> make it (<cite>stroke_width</cite> and <cite>corner_radius</cite> only style it). It is a plain
-<code class="xref py py-class docutils literal notranslate"><span class="pre">Rect</span></code> (a <code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code> while <cite>corner_radius</cite> differs between corners)
-and never a layout slot: set anything the box parameters do not cover on it
-(<code class="docutils literal notranslate"><span class="pre">card.box.stroke_dasharray</span> <span class="pre">=</span> <span class="pre">&quot;4</span> <span class="pre">2&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">card.box.effect.glass()</span></code>) and it stays, since
-arranging only sets its <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">width</span></code>, <code class="docutils literal notranslate"><span class="pre">height</span></code> and <code class="docutils literal notranslate"><span class="pre">rx</span></code> (or <code class="docutils literal notranslate"><span class="pre">d</span></code>).</p>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">box</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Rect" title="svgwriter.model.elements.shapes._rect.Rect"><span class="pre">Rect</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes._path.Path"><span class="pre">Path</span></a></span><a class="headerlink" href="#svgwriter.model.layout.Layout.box" title="Link to this definition">¶</a></dt>
+<dd><p>The rect behind the children, sized to the layout and drawn first.</p>
+<p><cite>fill</cite>, <cite>stroke</cite> or <cite>shadow</cite> draw it (<cite>stroke_width</cite> and <cite>corner_radius</cite> only style it), and so does
+styling it directly: a fill or stroke other than <code class="docutils literal notranslate"><span class="pre">none</span></code>, a filter or a class on it
+(<code class="docutils literal notranslate"><span class="pre">card.box.fill</span> <span class="pre">=</span> <span class="pre">&quot;#eef&quot;</span></code>). It is a plain <code class="xref py py-class docutils literal notranslate"><span class="pre">Rect</span></code> (a <code class="xref py py-class docutils literal notranslate"><span class="pre">Path</span></code>
+while <cite>corner_radius</cite> differs between corners) and never a layout slot: set anything the box
+parameters do not cover on it (<code class="docutils literal notranslate"><span class="pre">card.box.stroke_dasharray</span> <span class="pre">=</span> <span class="pre">&quot;4</span> <span class="pre">2&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">card.box.effect.glass()</span></code>)
+and it stays, since arranging only sets its <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">width</span></code>, <code class="docutils literal notranslate"><span class="pre">height</span></code> and <code class="docutils literal notranslate"><span class="pre">rx</span></code> (or <code class="docutils literal notranslate"><span class="pre">d</span></code>),
+and a box parameter only rewrites what it styles.</p>
+<p>The box is there when nothing draws it too, as the layout’s box: it covers the layout, but it is not
+among the children and not saved (<a class="reference internal" href="#svgwriter.model.layout.Layout.has_box" title="svgwriter.model.layout.Layout.has_box"><code class="xref py py-attr docutils literal notranslate"><span class="pre">has_box</span></code></a> is False); what is set on it shows once it is drawn.</p>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.model.layout.Layout.has_box" title="svgwriter.model.layout.Layout.has_box"><code class="xref py py-obj docutils literal notranslate"><span class="pre">has_box</span></code></a></dt><dd><p>Whether the box is drawn.</p>
+</dd>
+</dl>
+</div>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">box</span> <span class="ow">is</span> <span class="kc">None</span>
-<span class="go">True</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="s2">"#eef"</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">bbox</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">fill</span><span class="p">)</span>
-<span class="go">(BBox(x=0.0, y=0.0, width=40.0, height=20.0), '#eeeeff')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">has_box</span><span class="p">,</span> <span class="n">card</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">bbox</span>
+<span class="go">(False, BBox(x=0.0, y=0.0, width=40.0, height=20.0))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="s2">"#eef"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">has_box</span><span class="p">,</span> <span class="n">card</span><span class="o">.</span><span class="n">children</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="n">card</span><span class="o">.</span><span class="n">box</span>
+<span class="go">(True, True)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="s2">"surface"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">box</span><span class="o">.</span><span class="n">classes</span>
+<span class="go">['role-surface']</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -2754,7 +2769,7 @@ arranging only sets its <code class="docutils literal notranslate"><span class="
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"surface"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">card</span><span class="p">),</span> <span class="n">card</span><span class="o">.</span><span class="n">box</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">card</span><span class="p">),</span> <span class="n">card</span><span class="o">.</span><span class="n">has_box</span>
 <span class="go">(0, True)</span>
 </pre></div>
 </div>
@@ -3987,6 +4002,18 @@ the attribute.</p>
 </dd></dl>
 
 <dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.model.layout.Layout.has_box">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">has_box</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><a class="headerlink" href="#svgwriter.model.layout.Layout.has_box" title="Link to this definition">¶</a></dt>
+<dd><p>Whether the layout’s <a class="reference internal" href="#svgwriter.model.layout.Layout.box" title="svgwriter.model.layout.Layout.box"><code class="xref py py-attr docutils literal notranslate"><span class="pre">box</span></code></a> is drawn (and saved).</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Hi"</span><span class="p">))</span><span class="o">.</span><span class="n">has_box</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Hi"</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"surface"</span><span class="p">)</span><span class="o">.</span><span class="n">has_box</span>
+<span class="go">(False, True)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.layout.Layout.height">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">height</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.LayoutLength" title="svgwriter.types.LayoutLength"><span class="pre">LayoutLength</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.model.layout.Layout.height" title="Link to this definition">¶</a></dt>
 <dd><p>Fixed outer height, or None to fit the content.</p>
@@ -3998,7 +4025,7 @@ the attribute.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-119-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-120-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4060,7 +4087,7 @@ computes every frame afresh, so the motion never drifts and frames can be drawn 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-121-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-122-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4078,7 +4105,7 @@ computes every frame afresh, so the motion never drifts and frames can be drawn 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-122-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-122-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-123-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-123-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -4103,7 +4130,7 @@ computes every frame afresh, so the motion never drifts and frames can be drawn 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-123-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-124-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4131,7 +4158,7 @@ computes every frame afresh, so the motion never drifts and frames can be drawn 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-124-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-125-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4233,7 +4260,7 @@ visits the batch only.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-128-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-129-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4253,7 +4280,7 @@ Assigning None removes it.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-129-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-130-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4290,7 +4317,7 @@ own by overriding <code class="docutils literal notranslate"><span class="pre">_
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-130-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-131-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4340,7 +4367,7 @@ adding it, or pass <code class="docutils literal notranslate"><span class="pre">
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-131-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-132-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4376,7 +4403,7 @@ adding it, or pass <code class="docutils literal notranslate"><span class="pre">
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-133-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-133-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-134-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-134-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -4395,7 +4422,7 @@ adding it, or pass <code class="docutils literal notranslate"><span class="pre">
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-134-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-134-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-135-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-135-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -4525,7 +4552,7 @@ it as it was.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-139-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-139-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-140-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-140-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -4544,7 +4571,7 @@ it as it was.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-140-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-140-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-141-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-141-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -4577,7 +4604,7 @@ it as it was.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-142-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-143-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4683,9 +4710,9 @@ are cut away; see <a class="reference internal" href="ops.html#svgwriter.ops.off
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-145-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-145-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-146-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-146-0-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-layout-145-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-145-0-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-146-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-146-0-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -4757,7 +4784,7 @@ attribute reads as None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-148-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-149-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -4794,14 +4821,14 @@ ancestor.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-149-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-150-0-0.svg" />
 </figure>
 </dd></dl>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.model.layout.Layout.parts">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">parts</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Parts</span></span><a class="headerlink" href="#svgwriter.model.layout.Layout.parts" title="Link to this definition">¶</a></dt>
-<dd><p>its <a class="reference internal" href="#svgwriter.model.layout.Layout.box" title="svgwriter.model.layout.Layout.box"><code class="xref py py-attr docutils literal notranslate"><span class="pre">box</span></code></a> (a <a class="reference internal" href="#svgwriter.model.layout.Callout" title="svgwriter.model.layout.Callout"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callout</span></code></a> also has <code class="docutils literal notranslate"><span class="pre">bubble</span></code> and <code class="docutils literal notranslate"><span class="pre">content</span></code>).</p>
+<dd><p>its <a class="reference internal" href="#svgwriter.model.layout.Layout.box" title="svgwriter.model.layout.Layout.box"><code class="xref py py-attr docutils literal notranslate"><span class="pre">box</span></code></a> while it is drawn (a <a class="reference internal" href="#svgwriter.model.layout.Callout" title="svgwriter.model.layout.Callout"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callout</span></code></a> also has <code class="docutils literal notranslate"><span class="pre">bubble</span></code> and <code class="docutils literal notranslate"><span class="pre">content</span></code>).</p>
 <p>Edits to a part are saved with the layout and kept when it arranges again.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
@@ -4812,7 +4839,7 @@ ancestor.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-150-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-151-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -4836,7 +4863,7 @@ ancestor.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-151-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-151-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-152-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-152-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -4866,7 +4893,7 @@ outline to fill, so the stroke paint becomes the fill.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-152-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-153-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4882,7 +4909,7 @@ outline to fill, so the stroke paint becomes the fill.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-153-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-153-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-154-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-154-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 <dl class="field-list simple">
@@ -4906,7 +4933,7 @@ outline to fill, so the stroke paint becomes the fill.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-154-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-154-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-155-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-155-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -4953,7 +4980,7 @@ on the element (<a class="reference internal" href="#svgwriter.model.layout.Layo
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-155-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-156-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -5000,7 +5027,7 @@ on the layout’s top-right corner). Points: <code class="docutils literal notra
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-156-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-157-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -5077,8 +5104,8 @@ adding it, or pass <code class="docutils literal notranslate"><span class="pre">
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-157-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-layout-157-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-158-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-158-0-1.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -5136,11 +5163,11 @@ the same side as <code class="xref py py-meth docutils literal notranslate"><spa
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-158-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-158-0-0.svg" style="width: 70px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-159-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-159-0-0.svg" style="width: 70px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-layout-158-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-158-0-1.svg" style="width: 70px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-159-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-159-0-1.svg" style="width: 70px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-layout-158-0-2.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-158-0-2.svg" style="width: 70px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-159-0-2.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-159-0-2.svg" style="width: 70px;" />
 </a>
 </figcaption>
 </figure>
@@ -5167,7 +5194,7 @@ shape made from another element’s points joins a parent in a different coordin
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-159-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-159-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-160-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-160-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -5186,7 +5213,7 @@ shape made from another element’s points joins a parent in a different coordin
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-160-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-160-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-161-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-161-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -5204,7 +5231,7 @@ shape made from another element’s points joins a parent in a different coordin
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-161-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-162-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -5257,7 +5284,7 @@ layout’s content starts at.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-163-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-164-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -5275,7 +5302,7 @@ layout’s content starts at.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-164-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-164-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-165-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-165-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -5340,7 +5367,7 @@ element’s aspect); the element is fitted and centered, and <em>scale</em> is i
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-166-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-166-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-167-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-167-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -5391,7 +5418,7 @@ element’s aspect); the element is fitted and centered, and <em>scale</em> is i
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-168-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-169-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -5433,9 +5460,9 @@ element’s aspect); the element is fitted and centered, and <em>scale</em> is i
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-169-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-169-0-0.svg" style="width: 84px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-170-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-170-0-0.svg" style="width: 84px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-layout-169-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-169-0-1.svg" style="width: 84px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-170-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-170-0-1.svg" style="width: 84px;" />
 </a>
 </figcaption>
 </figure>
@@ -5510,11 +5537,11 @@ adding it, or pass <code class="docutils literal notranslate"><span class="pre">
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-171-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-171-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-172-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-172-0-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-layout-171-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-171-0-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-172-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-172-0-1.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-layout-171-0-2.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-171-0-2.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-172-0-2.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-172-0-2.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -5538,7 +5565,7 @@ adding it, or pass <code class="docutils literal notranslate"><span class="pre">
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-172-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-173-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -5755,7 +5782,7 @@ or one or more vertex numbers from <a class="reference internal" href="#svgwrite
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-179-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-180-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -5945,7 +5972,7 @@ the start; an open one includes both ends.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-186-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-187-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6000,9 +6027,9 @@ Inkscape writes them) is changed there, where it takes effect.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-187-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-187-0-0.svg" style="width: 7px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-188-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-188-0-0.svg" style="width: 7px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-layout-187-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-187-0-1.svg" style="width: 7px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-188-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-188-0-1.svg" style="width: 7px;" />
 </a>
 </figcaption>
 </figure>
@@ -6033,7 +6060,7 @@ Inkscape writes them) is changed there, where it takes effect.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-188-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-189-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6050,7 +6077,7 @@ Inkscape writes them) is changed there, where it takes effect.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-189-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-190-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -6122,7 +6149,7 @@ side that follows the viewer (<code class="docutils literal notranslate"><span c
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-191-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-192-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6159,9 +6186,9 @@ drawing by <em>d</em>, as a sticker’s cut line does. See <a class="reference i
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-192-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-192-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-193-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-193-0-0.svg" style="width: 160px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-layout-192-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-192-0-1.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-193-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-193-0-1.svg" style="width: 160px;" />
 </a>
 </figcaption>
 </figure>
@@ -6257,7 +6284,7 @@ a swap with another group) takes over its slot.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-196-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-197-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6298,7 +6325,7 @@ between them. Defaults to 0.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-197-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-198-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6341,13 +6368,13 @@ by <code class="xref py py-attr docutils literal notranslate"><span class="pre">
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-198-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-198-0-0.svg" style="width: 42px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-199-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-199-0-0.svg" style="width: 42px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-layout-198-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-198-0-1.svg" style="width: 42px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-199-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-199-0-1.svg" style="width: 42px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-layout-198-0-2.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-198-0-2.svg" style="width: 42px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-199-0-2.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-199-0-2.svg" style="width: 42px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-layout-198-0-3.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-198-0-3.svg" style="width: 42px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-199-0-3.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-199-0-3.svg" style="width: 42px;" />
 </a>
 </figcaption>
 </figure>
@@ -6388,7 +6415,7 @@ by <code class="xref py py-attr docutils literal notranslate"><span class="pre">
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-199-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-200-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6404,7 +6431,7 @@ by <code class="xref py py-attr docutils literal notranslate"><span class="pre">
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-200-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-201-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6425,7 +6452,7 @@ centered on the edge like a stroke (<code class="docutils literal notranslate"><
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-201-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-202-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6456,7 +6483,7 @@ The result is filled with the stroke paint and has no stroke.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-202-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-203-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6512,11 +6539,11 @@ element’s old one.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-204-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-204-0-0.svg" style="width: 14px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-205-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-205-0-0.svg" style="width: 14px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-layout-204-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-204-0-1.svg" style="width: 14px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-205-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-205-0-1.svg" style="width: 14px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-layout-204-0-2.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-204-0-2.svg" style="width: 14px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-205-0-2.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-205-0-2.svg" style="width: 14px;" />
 </a>
 </figcaption>
 </figure>
@@ -6536,7 +6563,7 @@ element’s old one.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-205-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-205-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-206-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-206-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -6555,7 +6582,7 @@ element’s old one.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-206-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-206-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-207-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-207-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -6657,7 +6684,7 @@ given means 1, 6 and 1 CSS pixels.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-210-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-210-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-211-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-211-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -6680,7 +6707,7 @@ given means 1, 6 and 1 CSS pixels.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-211-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-212-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6712,7 +6739,7 @@ images, PDF and office formats, and the file opens with it again.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-212-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-213-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6745,7 +6772,7 @@ images, PDF and office formats, and the file opens with it again.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-213-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-214-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6783,7 +6810,7 @@ layout order is kept apart: only the drawing order changes (<code class="docutil
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-214-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-215-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6808,7 +6835,7 @@ layout order is kept apart: only the drawing order changes (<code class="docutil
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-215-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-216-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6836,7 +6863,7 @@ layout order is kept apart: only the drawing order changes (<code class="docutil
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-216-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-217-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6877,7 +6904,7 @@ placement attribute (<code class="docutils literal notranslate"><span class="pre
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-217-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-218-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -6965,7 +6992,7 @@ placement attribute (<code class="docutils literal notranslate"><span class="pre
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-220-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-221-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -7092,7 +7119,7 @@ of the parent’s. Defaults to False.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-225-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-226-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -7151,7 +7178,7 @@ of the parent’s. Defaults to False.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-227-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-227-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-228-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-228-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -7182,7 +7209,7 @@ of the parent’s. Defaults to False.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-228-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-229-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -7214,7 +7241,7 @@ of the parent’s. Defaults to False.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-229-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-230-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -7253,7 +7280,7 @@ element itself does the same.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-layout-231-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-231-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-layout-232-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-layout-232-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -7294,7 +7321,7 @@ the layout without changing its size, so its parent leaves no room for them.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-233-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-234-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -7311,7 +7338,7 @@ the layout without changing its size, so its parent leaves no room for them.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-234-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-235-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -7383,7 +7410,7 @@ None resets it to 0.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-layout-237-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-layout-238-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -7645,6 +7672,7 @@ None resets it to 0.</p>
 <li><a class="reference internal" href="#svgwriter.model.layout.Layout.get_element_by_id"><code class="docutils literal notranslate"><span class="pre">Layout.get_element_by_id()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Layout.group"><code class="docutils literal notranslate"><span class="pre">Layout.group()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Layout.has"><code class="docutils literal notranslate"><span class="pre">Layout.has()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.model.layout.Layout.has_box"><code class="docutils literal notranslate"><span class="pre">Layout.has_box</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Layout.height"><code class="docutils literal notranslate"><span class="pre">Layout.height</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Layout.home"><code class="docutils literal notranslate"><span class="pre">Layout.home</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.model.layout.Layout.id"><code class="docutils literal notranslate"><span class="pre">Layout.id</span></code></a></li>
