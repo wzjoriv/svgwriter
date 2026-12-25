@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Any, cast
 import numpy as np
 
 from ..._internal._component import component, keeps_constructor
-from ..._internal._parts import edited
+from ..._internal._parts import STYLED, edited
 from ..._internal._parts import remember as remember_drawing
 from ..._internal._registry import chainable
 from ...model.elements import Group, Path, Rect
@@ -34,6 +34,7 @@ from ._view_drawing import (
     redraw_themed,
     renderer_named,
     rerender,
+    restyled_edges,
     settle_camera,
     with_edges,
 )
@@ -284,6 +285,7 @@ class View3D(Group):
                           "changed since, so drawing it again replaces those edits. Color the mesh (face_colors=) "
                           "or its material instead, or keep the drawing as plain SVG with view.plain().",
                           ComponentWarning, stacklevel=outside_stacklevel())
+        restyled = restyled_edges(self)
         self.clear()
         backdrop = None
         if paint is not None or not drawn.children:
@@ -294,9 +296,12 @@ class View3D(Group):
         if lines is not None:
             self.add(lines)
             self._edge_stroke = lines.stroke
+            self._edge_look = dict(lines.attributes)
+            lines.update(**restyled)
         self._shadow = drawn.shadow
         self._edges = lines
         self._renderer = name
+        self.__dict__[STYLED] = () if lines is None else (lines,)
         remember_drawing(self)
         if not remember:
             return
@@ -338,6 +343,8 @@ class View3D(Group):
             if mine is not None:
                 fields[name] = next(copied for original, copied in zip(self.iter(), twin.iter(), strict=True)
                                     if original is mine)
+        lines = fields.get("_edges")
+        fields[STYLED] = () if lines is None else (lines,)
         if "_drawn_state" in fields:
             fields["_drawn_state"] = drawn_state(twin)
             fields["_seen"] = count()

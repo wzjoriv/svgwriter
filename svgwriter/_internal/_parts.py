@@ -23,8 +23,9 @@ if TYPE_CHECKING:
         @property
         def parts(self) -> Parts: ...
 
-__all__ = ["BASE", "DRAWN", "EDITED", "EDITS", "OWN_PARTS", "PARTS", "SAME", "Parts", "adopt", "apply_edits",
-           "assembled", "capture", "edited", "fill", "part_map", "remember", "saved_edits", "unscoped"]
+__all__ = ["BASE", "DRAWN", "EDITED", "EDITS", "OWN_PARTS", "PARTS", "REPAINTED", "SAME", "STYLED", "Parts", "adopt",
+           "apply_edits", "assembled", "capture", "edited", "fill", "part_map", "remember", "remember_repaint",
+           "saved_edits", "unscoped"]
 
 PARTS = "_component_parts"
 """Instance field: the named parts drawn last, by name."""
@@ -34,8 +35,14 @@ BASE = "_component_part_base"
 """Instance field: each named part's attributes as drawn, to tell the edits apart."""
 DRAWN = "_component_drawn"
 """Instance field: the generation and fingerprint of the drawn content, taken after each draw (see :func:`remember`)."""
+REPAINTED = "_component_repainted"
+"""Instance field: the fingerprint of the drawn content repainted under an output's theme, as drawn too (see
+:func:`remember_repaint`)."""
 EDITED = "edited"
 """The :data:`DRAWN` value of a copy of a component whose drawing had been edited."""
+STYLED = "_styled_parts"
+"""Instance field: drawn children meant to be restyled in place (a 3D view's edge lines), whose own attributes
+are not edits; what they hold still is."""
 OWN_PARTS = "_own_parts"
 """Method an element may define to make its parts its own children before they are read or edited (an icon
 turning its linked clone into an unlinked one)."""
@@ -115,11 +122,13 @@ def adopt(element: Any, named: Mapping[str, Any]) -> None:
 def _fingerprint(element: Any) -> list[Any]:
     """Each drawn node of *element* with its attribute stamp, and its text, in a fixed order.
 
-    A named part stands for itself only (its own edits are kept as part edits); a layout's children keep
-    their attributes but the transform the layout places them with, and its box is left out, as are
-    animations (parameter animations add them to drawn parts and keep them across redraws).
+    A named part stands for itself only (its own edits are kept as part edits), as does a part listed in
+    :data:`STYLED`; a layout's children keep their attributes but the transform the layout places them with,
+    and its box is left out, as are animations (parameter animations add them to drawn parts and keep them
+    across redraws).
     """
     named = {id(part) for part in element.__dict__.get(PARTS, {}).values()}
+    named.update(id(part) for part in element.__dict__.get(STYLED, ()))
     found: list[Any] = []
     pending = [element]
     while pending:
@@ -156,6 +165,13 @@ def _same(before: Any, now: Any) -> bool:
 def remember(element: Any) -> None:
     """Take the fingerprint of *element*'s drawn content, so :func:`edited` can tell it was changed since."""
     element.__dict__[DRAWN] = (generation(), _fingerprint(element))
+    element.__dict__.pop(REPAINTED, None)
+
+
+def remember_repaint(element: Any) -> None:
+    """Take the fingerprint of *element*'s drawing repainted in place under an output's theme, which the output
+    undoes afterwards: while it lasts, :func:`edited` takes it as drawn, not as an edit."""
+    element.__dict__[REPAINTED] = _fingerprint(element)
 
 
 def edited(element: Any) -> bool:
@@ -169,6 +185,12 @@ def edited(element: Any) -> bool:
     if marker is generation():
         return False
     now = _fingerprint(element)
+    return _differs(before, now) and _differs(element.__dict__.get(REPAINTED), now)
+
+
+def _differs(before: list[Any] | None, now: list[Any]) -> bool:
+    if before is None:
+        return True
     return len(now) != len(before) or not all(_same(old, new) for old, new in zip(before, now, strict=True))
 
 def apply_edits(element: Any, edits: Mapping[str, Mapping[str, Any]]) -> None:

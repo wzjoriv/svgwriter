@@ -22,8 +22,8 @@ if TYPE_CHECKING:
     from .view import View3D
     from .world import Node
 
-__all__ = ["automatic", "drawn_state", "edge_group", "redraw_themed", "renderer_named", "rerender", "settle_camera",
-           "with_edges"]
+__all__ = ["automatic", "drawn_state", "edge_group", "redraw_themed", "renderer_named", "rerender", "restyled_edges",
+           "settle_camera", "with_edges"]
 
 
 def settle_camera(camera: Camera, world: Node) -> None:
@@ -110,11 +110,16 @@ def drawn_state(view: View3D) -> tuple[Any, ...]:
 
 def redraw_themed(token: object, redraw: Callable[[Element], None], view: Element) -> None:
     """Paint *view* again under the theme in effect: with *redraw* when it is the drawing that made it, else (a copy)
-    by drawing the copy's own world again."""
+    by drawing the copy's own world again. A drawing edited by hand is kept as it is, as components keep theirs."""
+    from ..._internal._parts import edited, remember_repaint
+
+    if edited(view):
+        return
     if view.__dict__.get("_drawn_by") is token:
         redraw(view)
     else:
         cast("View3D", view)._draw(remember=False)
+    remember_repaint(view)
 
 
 def rerender(render: Callable[[RenderJob], RenderResult], job: RenderJob, backdrop: Rect | None, view: Element) -> None:
@@ -132,6 +137,27 @@ def rerender(render: Callable[[RenderJob], RenderResult], job: RenderJob, backdr
     vars(view)["_shadow"] = drawn.shadow
 
 
+def restyled_edges(view: Element) -> dict[str, Any]:
+    """The attributes *view*'s edge lines were given since they were drawn, to give the lines drawn next.
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> world = scene3d.World()
+    >>> crate = world.add(scene3d.box())
+    >>> camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25, distance=4)
+    >>> view = scene3d.View3D(world, camera, edges="crease")
+    >>> view.edges.stroke = "navy"
+    >>> restyled_edges(view)
+    {'stroke': 'navy'}
+    """
+    lines = view.__dict__.get("_edges")
+    if lines is None:
+        return {}
+    drawn = view.__dict__.get("_edge_look", {})
+    return {key: value for key, value in lines.attributes.items() if drawn.get(key) != value}
+
+
 def with_edges(redraw: Callable[[Element], None], view: Element) -> None:
     """Run the renderer's *redraw* of *view*, then repaint its edge lines in the theme's text color and keep them on top.
 
@@ -147,6 +173,7 @@ def with_edges(redraw: Callable[[Element], None], view: Element) -> None:
         return
     if lines.stroke == view.__dict__.get("_edge_stroke"):
         lines.stroke = view.__dict__["_edge_stroke"] = Color(Flat(EDGE_COLOR).rgb).hex
+        view.__dict__.setdefault("_edge_look", {})["stroke"] = lines.attributes.get("stroke")
     if not any(child is lines for child in view.children):
         view.add(lines)
 

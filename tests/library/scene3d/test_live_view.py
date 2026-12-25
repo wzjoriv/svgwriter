@@ -106,6 +106,19 @@ def test_edits_to_the_faces_last_until_the_world_changes() -> None:
         assert "lime" not in doc.to_string()
 
 
+def test_a_view_in_a_dark_document_tells_its_theme_repaint_from_an_edit() -> None:
+    doc = svg.Document(SIZE, SIZE, color_scheme="dark")
+    view = doc.add(scene3d.View3D(scene3d.box(material=scene3d.Flat("background")), _camera(), width=SIZE,
+                                  height=SIZE))
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        doc.to_string()
+        doc.to_string()
+    view.faces[0].fill = "lime"
+    with pytest.warns(svg.errors.ComponentWarning, match="saved as plain SVG"):
+        assert "lime" in doc.to_string()
+
+
 def test_a_redraw_that_drops_edits_warns_once() -> None:
     _, crate, _, view = _scene()
     view.faces[0].fill = "lime"
@@ -137,6 +150,33 @@ def test_a_plain_copy_keeps_its_edits_when_the_world_changes() -> None:
         warnings.simplefilter("ignore", svg.errors.ComponentWarning)
         _ = view.faces
     assert type(frozen) is svg.Group and "lime" in frozen.to_string()
+
+
+def test_restyled_edge_lines_are_no_edit_and_keep_their_style_across_redraws() -> None:
+    world, crate, doc, _ = _scene()
+    view = doc.add(scene3d.View3D(world, _camera(), width=SIZE, height=SIZE, edges="crease"))
+    assert view.edges is not None
+    view.edges.stroke = "navy"
+    view.edges.stroke_width = 3
+    crate.rotate_y(10)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        written = doc.to_string()
+    assert 'stroke="navy"' in written and view.edges.stroke_width == 3
+
+
+def test_a_copy_of_restyled_edge_lines_is_no_edit_either() -> None:
+    world, _, _, _ = _scene()
+    view = scene3d.View3D(world, _camera(), width=SIZE, height=SIZE, edges="crease")
+    assert view.edges is not None
+    view.edges.stroke = "navy"
+    copy = view.clone()
+    assert copy.edges is not None
+    copy.edges.stroke = "teal"
+    world.add(scene3d.sphere()).translate(2, 0, 0)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        _ = view.faces
 
 
 def test_fit_frames_the_world_again_and_keeps_later_camera_moves_until_then() -> None:
