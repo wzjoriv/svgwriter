@@ -46,7 +46,14 @@ from ._files import ThemeFiles
 from ._keys import ThemeKeys
 from ._motion import motion_defaults, motion_of
 from ._palette import dotted_tables, flat_palette, merged_sources
-from ._recipes import note_theme_read, remember_definition, remember_effect, remember_redraw, theme_probe
+from ._recipes import (
+    forget_redraw,
+    note_theme_read,
+    remember_definition,
+    remember_effect,
+    remember_redraw,
+    theme_probe,
+)
 from ._resolve import PAINTS, check_role_name, flatten_roles, resolve_role, role_source
 from ._standard import flat_table, standard
 from ._tables import LazyRoles, LazySpecials, RoleTables
@@ -63,7 +70,7 @@ if TYPE_CHECKING:
     from ._specs import RoleEffect, RolePaint, RolePathEffect
 
 __all__ = ["THEMES", "themes", "ResolvedRole", "Theme", "active_theme", "apply_effect", "block_scopes", "build_for", "check_roles",
-           "document_theme", "drawing", "follow_theme", "motion_defaults", "motion_of", "note_theme_read", "remember_definition", "remember_effect",
+           "document_theme", "drawing", "follow_theme", "forget_redraw", "motion_defaults", "motion_of", "note_theme_read", "remember_definition", "remember_effect",
            "remember_redraw", "role_font", "role_state", "scope_theme", "set_document_scheme", "set_document_theme", "styling", "theme_for",
            "theme_probe"]
 

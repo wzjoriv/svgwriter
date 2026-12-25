@@ -17,7 +17,7 @@ if TYPE_CHECKING:
     from .palette import Palette
     from .theme import Theme
 
-__all__ = ["Held", "apply_held", "defs_of", "hold", "note_theme_read", "quiet", "remember_definition",
+__all__ = ["Held", "apply_held", "defs_of", "forget_redraw", "hold", "note_theme_read", "quiet", "remember_definition",
            "remember_effect", "remember_redraw", "renew", "retheme", "theme_probe"]
 
 RECIPE: Final = "_theme_recipe"
@@ -110,6 +110,12 @@ def remember_redraw(element: Element, redraw: Callable[[Element], None], *, alwa
     """
     if not _QUIET.get():
         element.__dict__[RECIPE] = _Recipe(redraw, ((), {}), None if always else _current_palette(), redraw=True)
+
+
+def forget_redraw(element: Element) -> None:
+    """Undo :func:`remember_redraw`: *element* was drawn again without reading the theme, so it no longer follows one."""
+    if not _QUIET.get():
+        element.__dict__.pop(RECIPE, None)
 
 
 def hold(element: Element, held: Held) -> None:

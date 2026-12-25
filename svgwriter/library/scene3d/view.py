@@ -271,8 +271,7 @@ class View3D(Group):
 
         With *remember*, a drawing that read the theme is marked to be drawn again under a document's theme.
         """
-        from ...model.theme._recipes import RECIPE
-        from ...model.theme.theme import remember_redraw, theme_probe
+        from ...model.theme.theme import forget_redraw, remember_redraw, theme_probe
         from .materials import later_names
         from .renderers import RenderJob
 
@@ -311,7 +310,7 @@ class View3D(Group):
             token = self._drawn_by = object()
             remember_redraw(self, partial(_redraw_themed, token, redraw), always=bool(waiting))
         else:
-            self.__dict__.pop(RECIPE, None)
+            forget_redraw(self)
 
     def _paint_attributes(self, wanted: dict[str, Any]) -> None:
         """Set the renderer's group attributes the view was not given, taking back first the ones a former
