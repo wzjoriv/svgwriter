@@ -169,13 +169,13 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
         """
         message = f"{type(self).__name__!r} object has no attribute {name!r}"
         if name in _RENAMED_METHODS:
-            raise AttributeError(f"{message}; use {_RENAMED_METHODS[name]}", name=name, obj=self)
+            raise AttributeError(f"{message}; use {_RENAMED_METHODS[name]}", name=name)
         if not name.startswith("_"):
             names = [member for member in dir(type(self)) if not member.startswith("_")]
             close = [member for member in names if member.startswith(name)][:SUGGESTIONS] \
                 or difflib.get_close_matches(name, names, n=SUGGESTIONS)
             if close:
-                message += f"; did you mean {' or '.join(map(repr, close))}?"
+                raise AttributeError(f"{message}; did you mean {' or '.join(map(repr, close))}?", name=name)
         raise AttributeError(message, name=name, obj=self)
 
     def clone(self) -> Document:

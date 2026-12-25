@@ -333,7 +333,7 @@ class Node(NodeUnits, NodeMoves, NodePlacement, NodeFiles, Pictured):
 
     def __getattr__(self, name: str) -> Any:
         if name in _RENAMED:
-            raise AttributeError(f"{type(self).__name__}.{name} is gone; use {_RENAMED[name]}", name=name, obj=self)
+            raise AttributeError(f"{type(self).__name__}.{name} is gone; use {_RENAMED[name]}", name=name)
         raise AttributeError(f"{type(self).__name__!r} object has no attribute {name!r}", name=name, obj=self)
 
     def _slots(self) -> list[np.ndarray] | None:

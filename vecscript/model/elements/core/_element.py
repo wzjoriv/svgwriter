@@ -204,7 +204,7 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
         if name.startswith("__") or name.startswith("_") and not name.endswith("_") or name in INSTANCE_FIELDS:
             raise AttributeError(name)
         if name in _RENAMED and not (name == "z" and self._z_attribute):
-            raise AttributeError(f"{type(self).__name__} has no {name!r}; use {_RENAMED[name]}", name=name, obj=self)
+            raise AttributeError(f"{type(self).__name__} has no {name!r}; use {_RENAMED[name]}", name=name)
         key = svg_name(name)
         routed = python_property(type(self), key)
         if routed is not None and routed != name:
@@ -234,10 +234,10 @@ class Element(Construction, AttributeAccess, TreeEditing, DrawingOrder, Queryabl
                 _IDS[0] = None
             return
         if name == "z" and not self._z_attribute:
-            raise AttributeError(f"{type(self).__name__} has no 'z'; use .z_index for the drawing order", name=name, obj=self)
+            raise AttributeError(f"{type(self).__name__} has no 'z'; use .z_index for the drawing order", name=name)
         wrong = _assignment_errors(type(self)).get(name)
         if wrong is not None:
-            raise AttributeError(wrong, name=name, obj=self)
+            raise AttributeError(wrong, name=name)
         key = svg_name(name)
         routed = None if hasattr(type(self), name) else python_property(type(self), key)
         if routed is not None:
