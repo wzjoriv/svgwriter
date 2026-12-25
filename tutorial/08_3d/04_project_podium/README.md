@@ -56,9 +56,8 @@ world
 
 <p align="center"><img src="outputs/05-1.svg" alt="Figure 1 of Project: a podium" width="216"></p>
 
-The scene draws the stage once in `build` and, at each moment, `step` turns the camera a little further
-round and renders a new view in its place. A view renders once, when made, so the old one is cleared
-from its group and a new one added. The names are flat text, moved with `project` to a point over each
+The scene draws the stage once in `build`, with one view of it, and at each moment `step` turns the camera
+a little further round; the view draws the stage again from wherever the camera stands. The names are flat text, moved with `project` to a point over each
 medal, and the place numbers sit on the front of the steps. A step's `world_bbox` is its box in the world,
 wherever the stack it stands in has put it (its `bbox` is in the stack's coordinates), and the box's named
 points (`top_center`, `bottom_center_front`) are where the labels go.
@@ -71,7 +70,7 @@ class Podium(svg.video.Scene):
     def build(self, doc: svg.Document) -> None:
         self.world = stage()
         self.camera = scene3d.PerspectiveCamera(fov=40)
-        self.stage = doc.group()
+        self.view = doc.add(scene3d.View3D(self.world, self.camera, width=WIDTH, height=HEIGHT))
         self.labels = []
         for name, place, _, _ in WINNERS:
             box = self.world[name].world_bbox
@@ -87,10 +86,8 @@ class Podium(svg.video.Scene):
     def step(self, seconds: float) -> None:
         azimuth = 40 * math.sin(2 * math.pi * seconds / self.duration)
         self.camera.orbit(azimuth=azimuth, elevation=22, distance=5.6, target=(0, 0, 0))
-        self.stage.clear()
-        view = self.stage.add(scene3d.View3D(self.world, self.camera, width=WIDTH, height=HEIGHT))
         for text, point in self.labels:
-            spot = view.project(point)
+            spot = self.view.project(point)
             text.x, text.y = spot.x, spot.y
 
 
