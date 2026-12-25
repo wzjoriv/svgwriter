@@ -127,8 +127,8 @@ def test_role_parameters_take_roles() -> None:
     card = svg.VStack(svg.rect(0, 0, 10, 10), fill=roles.surface, stroke=roles.line, shadow=roles.raised)
     assert (card.fill, card.stroke, card.shadow) == ("surface", "line", "raised")
     assert card.box is not None and card.box.classes == ["role-raised", "role-surface"]
-    card.fill = roles.card
-    assert card.fill == "card"
+    card.fill, card.stroke, card.shadow = roles.card, roles.accent, roles.overlay
+    assert (card.fill, card.stroke, card.shadow) == ("card", "accent", "overlay")
     assert svg.Document(40, 20, background=roles.surface).background.classes == ["role-surface"]
     by_name = svg.io.to_string(svg.markers.arrow(role="chart.axis"))
     assert svg.io.to_string(svg.markers.arrow(role=roles.chart.axis)) == by_name

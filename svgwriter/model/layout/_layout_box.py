@@ -279,7 +279,9 @@ class LayoutBox(LayoutSizing):
 
     @shadow.setter
     def shadow(self, value: RoleLike | None) -> None:
-        self._set_box("shadow", check_shadow(value))
+        from ..theme.roles import as_role_name
+
+        self._set_box("shadow", check_shadow(as_role_name(value)))
 
     def _clip_to_box(self) -> None:
         width, height = self._size
