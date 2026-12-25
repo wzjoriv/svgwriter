@@ -4,12 +4,16 @@
 
 from __future__ import annotations
 
+import warnings
 from functools import partial
 from typing import TYPE_CHECKING, Any, cast
 
 import numpy as np
 
 from ..._internal._component import component, keeps_constructor
+from ..._internal._parts import edited
+from ..._internal._parts import remember as remember_drawing
+from ..._internal._registry import chainable
 from ...model.elements import Group, Path, Rect
 from ._changes import count
 from ._constants import (
@@ -272,6 +276,14 @@ class View3D(Group):
         with theme_probe() as themed, later_names() as waiting:
             drawn = render(job)
             lines = None if self._lines is None else edge_group(world, camera, across, down, *self._lines)
+        if edited(self):
+            from ..._internal._errors import ComponentWarning
+            from ..._internal._losses import outside_stacklevel
+
+            warnings.warn("View3D's drawing was edited (a face path changed) and its world, camera or materials "
+                          "changed since, so drawing it again replaces those edits. Color the mesh (face_colors=) "
+                          "or its material instead, or keep the drawing as plain SVG with view.plain().",
+                          ComponentWarning, stacklevel=outside_stacklevel())
         self.clear()
         backdrop = None
         if paint is not None or not drawn.children:
@@ -285,6 +297,7 @@ class View3D(Group):
         self._shadow = drawn.shadow
         self._edges = lines
         self._renderer = name
+        remember_drawing(self)
         if not remember:
             return
         if themed[0]:
@@ -417,6 +430,45 @@ class View3D(Group):
         True
         """
         return self._camera
+
+    @chainable
+    def fit(self, nodes: Node | Iterable[Node] | None = None) -> None:
+        """Move the camera so the world (or *nodes*) fill the view again, looking the same way; return ``self``.
+
+        ``fit=True`` frames the camera once, when the view is made; later moves of the camera (an orbit, a zoom)
+        are kept. Call this after the world grew or moved to frame it anew: it changes the camera, so other
+        views through the same camera follow.
+
+        Parameters
+        ----------
+        nodes : Node or iterable of Node, optional
+            What to frame, as for ``fit=``: some nodes of the world. Defaults to None, the whole world.
+
+        Raises
+        ------
+        ValueError
+            If there is nothing visible to frame.
+
+        See Also
+        --------
+        Camera.fit_to : Frame nodes for a view of any shape.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> world = scene3d.World()
+        >>> crate = world.add(scene3d.box())
+        >>> camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25)
+        >>> view = scene3d.View3D(world, camera, width=200, height=150, fit=True)
+        >>> _ = world.add(scene3d.box()).right_of(crate, gap=1)
+        >>> len(view.faces)   # the new box stands out of the picture
+        3
+        >>> len(view.fit().faces)
+        6
+        """
+        across, down = self._size
+        settle_camera(self._camera, self._world)
+        self._camera.fit_to(self._world if nodes is None else nodes, aspect=across / down)
 
     @property
     def renderer(self) -> str:

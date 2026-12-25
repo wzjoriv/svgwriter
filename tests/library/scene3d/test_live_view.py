@@ -99,9 +99,73 @@ def test_measures_follow_the_world() -> None:
 def test_edits_to_the_faces_last_until_the_world_changes() -> None:
     _, crate, doc, view = _scene()
     view.faces[0].fill = "lime"
-    assert "lime" in doc.to_string()
+    with pytest.warns(svg.errors.ComponentWarning, match="saved as plain SVG"):
+        assert "lime" in doc.to_string()
     crate.rotate_y(10)
-    assert "lime" not in doc.to_string()
+    with pytest.warns(svg.errors.ComponentWarning, match="replaces those edits"):
+        assert "lime" not in doc.to_string()
+
+
+def test_a_redraw_that_drops_edits_warns_once() -> None:
+    _, crate, _, view = _scene()
+    view.faces[0].fill = "lime"
+    crate.rotate_y(10)
+    with pytest.warns(svg.errors.ComponentWarning, match=r"view\.plain\(\)"):
+        _ = view.bbox
+    crate.rotate_y(10)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        _ = view.bbox
+
+
+def test_a_redraw_after_no_edits_does_not_warn() -> None:
+    _, crate, doc, view = _scene()
+    doc.to_string()
+    crate.rotate_y(10)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        doc.to_string()
+        _ = view.faces
+
+
+def test_a_plain_copy_keeps_its_edits_when_the_world_changes() -> None:
+    _, crate, _, view = _scene()
+    view.faces[0].fill = "lime"
+    frozen = view.plain()
+    crate.rotate_y(10)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", svg.errors.ComponentWarning)
+        _ = view.faces
+    assert type(frozen) is svg.Group and "lime" in frozen.to_string()
+
+
+def test_fit_frames_the_world_again_and_keeps_later_camera_moves_until_then() -> None:
+    world, crate, _, _ = _scene()
+    camera = _camera()
+    view = scene3d.View3D(world, camera, width=SIZE, height=SIZE, fit=True)
+    camera.orbit(azimuth=60)
+    turned = camera.position
+    _ = view.faces
+    assert camera.position == turned
+    world.add(scene3d.box()).right_of(crate, gap=3)
+    assert view.fit() is view
+    assert camera.position != turned
+    assert len(view.faces) > 3
+
+
+def test_fit_takes_the_nodes_to_frame() -> None:
+    world, crate, _, _ = _scene()
+    far = world.add(scene3d.sphere()).translate(8, 0, 0)
+    view = scene3d.View3D(world, _camera(), width=SIZE, height=SIZE).fit(far)
+    middle = view.project(far.world_bbox.center)
+    assert abs(middle.x - SIZE / 2) < 1 and abs(middle.y - SIZE / 2) < 1
+    assert view.fit([crate, far]).camera.target != tuple(far.world_bbox.center)
+
+
+def test_fit_refuses_a_world_with_nothing_to_frame() -> None:
+    view = scene3d.View3D(scene3d.World(), _camera())
+    with pytest.raises(ValueError, match="no visible mesh"):
+        view.fit()
 
 
 def test_a_copy_keeps_the_world_as_it_was() -> None:
