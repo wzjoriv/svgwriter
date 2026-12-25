@@ -83,8 +83,8 @@ def control(spec: Any, *, label: str | None = None) -> Control:
     a :class:`Control`                           itself
     ``True`` / ``False``                         :class:`Toggle`
     ``(0, 10)``, ``(0, 1, 0.1)``                 :class:`Slider` (``integer=True`` for ints)
-    ``(vs.mm(0), vs.mm(20))``                  :class:`Slider` in millimeters
-    ``40``, ``0.5``, ``vs.mm(5)``               a slider from 0 to twice the value, at least 100 (1 for a fraction)
+    ``(vs.mm(0), vs.mm(20))``                    :class:`Slider` in millimeters
+    ``40``, ``0.5``, ``vs.mm(5)``                a slider from 0 to twice the value, at least 100 (1 for a fraction)
     ``"#ff6347"``, a :class:`~vecscript.Color`   :class:`ColorPicker`
     any other str                                :class:`Text`
     ``["a", "b"]``, ``{"label": value}``         :class:`Segmented` up to 4 options, else :class:`Dropdown`
