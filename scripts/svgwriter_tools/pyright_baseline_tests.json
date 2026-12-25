@@ -529,7 +529,7 @@
   "reportArgumentType": 1
  },
  "tests/model/units/test_unit_maths.py": {
-  "reportOperatorIssue": 3
+  "reportOperatorIssue": 2
  },
  "tests/model/units/test_units.py": {
   "reportOptionalMemberAccess": 1
