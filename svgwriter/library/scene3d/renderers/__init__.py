@@ -194,6 +194,6 @@ __dir__ = _public_dir(globals())
 
 def _preview(name: str) -> Element:
     """A floor, a box and a ball drawn by the renderer *name*, for the ``svg.registry.renderer3d`` catalog."""
-    from ..view import renderer_preview
+    from .._previews import renderer_preview
 
     return renderer_preview(name)

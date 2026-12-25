@@ -162,7 +162,7 @@ class _Builder:
 
         if not item.visible:
             return None
-        matrix = np.asarray(item.t) if slot is None else slot @ np.asarray(item.t)
+        matrix = item._to_parent() if slot is None else slot @ item._to_parent()
         entry: dict[str, Any] = {}
         if item.name:
             entry["name"] = item.name

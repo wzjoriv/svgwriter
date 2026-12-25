@@ -139,7 +139,7 @@ def test_a_themed_custom_renderer_draws_again_under_the_document_theme() -> None
 
 
 def test_the_catalog_sheet_draws_each_renderer() -> None:
-    from svgwriter.library.scene3d.view import renderer_preview
+    from svgwriter.library.scene3d._previews import renderer_preview
 
     assert [child.tag for child in renderer_preview("raster")] == ["image"]
     assert renderer_preview("vector").faces

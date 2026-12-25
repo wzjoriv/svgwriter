@@ -6,6 +6,15 @@ from __future__ import annotations
 
 from typing import Final
 
+from ..._internal._constants import (
+    CM_PER_INCH,
+    MM_PER_INCH,
+    PC_PER_INCH,
+    PT_PER_INCH,
+    PX_PER_INCH,
+    Q_PER_INCH,
+)
+
 __all__ = [
     "ALIGNMENTS",
     "ALIGN_SHARE",
@@ -26,6 +35,10 @@ __all__ = [
     "HIDDEN_EDGE_OPACITY",
     "VIEW_DIRECTIONS",
     "WELD_TOLERANCE",
+    "WORLD_UNITS",
+    "M_PER_INCH",
+    "PROBE_SCALE",
+    "PROBE_UNIT",
     "AMBIENT",
     "ARC_AXIS",
     "ARC_RADIUS",
@@ -51,6 +64,7 @@ __all__ = [
     "DEFAULT_HEIGHT",
     "DEFAULT_NEAR",
     "DEFAULT_ORTHOGRAPHIC_HEIGHT",
+    "DEFAULT_UNIT",
     "DEFAULT_UP",
     "DEFAULT_WIDTH",
     "END",
@@ -123,6 +137,19 @@ DEFAULT_ORTHOGRAPHIC_HEIGHT: Final = 4.0
 """World units an orthographic camera shows from the bottom to the top of the view."""
 DEFAULT_UP: Final = (0.0, 1.0, 0.0)
 """The world's up direction: y up."""
+
+M_PER_INCH: Final = 0.0254
+"""Metres in an inch: glTF files and architecture measure in metres, which CSS has no unit for."""
+WORLD_UNITS: Final = {"px": PX_PER_INCH, "pt": PT_PER_INCH, "pc": PC_PER_INCH, "mm": MM_PER_INCH, "cm": CM_PER_INCH,
+                      "in": 1.0, "Q": Q_PER_INCH, "m": M_PER_INCH}
+"""The units a world's plain numbers can be in, as how many make an inch (96 user units, CSS pixels)."""
+DEFAULT_UNIT: Final = "px"
+"""A world's unit when none is given, and the one lengths read in outside any world."""
+PROBE_UNIT: Final = "2px"
+"""A second reading a move outside any world is worked out in (lengths count half), to tell its plain numbers
+from its lengths; halving is exact in floating point, so a move made only of lengths keeps every digit."""
+PROBE_SCALE: Final = 2.0
+"""User units (CSS pixels) per unit of :data:`PROBE_UNIT`."""
 
 FIT_MARGIN: Final = 0.05
 """Share of a view's width and height a framing camera keeps empty on each side."""
@@ -288,5 +315,5 @@ HIDDEN_EDGE_DASH: Final = (3.0, 2.0)
 HIDDEN_EDGE_OPACITY: Final = 0.45
 """Opacity of hidden edge lines."""
 
-UNTRACKED_FIELDS: Final = frozenset({"parent", "children", "_source", "_pieces"})
+UNTRACKED_FIELDS: Final = frozenset({"parent", "children", "_source", "_pieces", "t", "_settled_in", "_remade", "_pinned"})
 """Node fields that are links, caches or bookkeeping, not what the node is: writing them is no change."""

@@ -11,7 +11,9 @@ import numpy as np
 
 from ...._internal._presets import SHAPES3D
 from .._constants import PRISM_SIDES, ROUND_SEGMENTS, SPHERE_RINGS, SPHERE_SEGMENTS
-from .._math import face_normals, positive_lengths, world_length
+from .._kept import remade
+from .._math import face_normals
+from .._units import positive_lengths, world_length
 from ..materials import Lambert, Material
 from . import Mesh, as_face_colors
 
@@ -33,6 +35,7 @@ def _outward(vertices: np.ndarray, faces: np.ndarray) -> np.ndarray:
 
 
 @SHAPES3D.register
+@remade
 def box(width: LengthLike = 1.0, height: LengthLike = 1.0, depth: LengthLike = 1.0, *, radius: LengthLike = 0.0,
         segments: int = ROUND_SEGMENTS, material: Material | str | None = None, name: str | None = None) -> Mesh:
     """A box: six square-cornered faces, or with its edges and corners rounded.
@@ -116,6 +119,7 @@ def _rounded_box(width: float, height: float, depth: float, radius: float, segme
 
 
 @SHAPES3D.register
+@remade
 def sphere(radius: LengthLike = 0.5, *, segments: int = SPHERE_SEGMENTS, rings: int = SPHERE_RINGS,
            material: Material | str | None = None, name: str | None = None) -> Mesh:
     """A globe of latitude rings and longitude segments.
@@ -166,6 +170,7 @@ def sphere(radius: LengthLike = 0.5, *, segments: int = SPHERE_SEGMENTS, rings: 
 
 
 @SHAPES3D.register
+@remade
 def plane(width: LengthLike = 1.0, depth: LengthLike = 1.0, *, material: Material | str | None = None,
           name: str | None = None) -> Mesh:
     """A flat rectangle on the ground (the xz plane), facing up; a floor or a card.
@@ -206,6 +211,7 @@ def plane(width: LengthLike = 1.0, depth: LengthLike = 1.0, *, material: Materia
 
 
 @SHAPES3D.register
+@remade
 def surface(heights: ArrayLike, width: LengthLike = 1.0, depth: LengthLike = 1.0, *, material: Material | str | None = None,
             face_colors: Sequence[ColorLike] | ArrayLike | None = None, name: str | None = None) -> Mesh:
     """A height field: a grid of heights over the ground (the xz plane), facing up; terrain, a sea, a plot.
@@ -266,6 +272,7 @@ def surface(heights: ArrayLike, width: LengthLike = 1.0, depth: LengthLike = 1.0
 
 
 @SHAPES3D.register
+@remade
 def prism(sides: int = PRISM_SIDES, radius: LengthLike = 0.5, height: LengthLike = 1.0, *, material: Material | str | None = None,
           name: str | None = None) -> Mesh:
     """A column whose ends are regular polygons, standing along y: a triangular, square or hexagonal prism.
@@ -338,6 +345,7 @@ def _clean(vertices: np.ndarray) -> np.ndarray:
 
 
 @SHAPES3D.register
+@remade
 def cylinder(radius: LengthLike = 0.5, height: LengthLike = 1.0, *, segments: int = SPHERE_SEGMENTS,
              material: Material | str | None = None, name: str | None = None) -> Mesh:
     """An upright round column, standing along y: a can, a pillar, a coin (with a small height).
@@ -402,6 +410,7 @@ def _cone(sides: int, radius: LengthLike, height: LengthLike, material: Material
 
 
 @SHAPES3D.register
+@remade
 def cone(radius: LengthLike = 0.5, height: LengthLike = 1.0, *, segments: int = SPHERE_SEGMENTS,
          material: Material | str | None = None, name: str | None = None) -> Mesh:
     """A round base narrowing to a point straight above it, standing along y.
@@ -449,6 +458,7 @@ def cone(radius: LengthLike = 0.5, height: LengthLike = 1.0, *, segments: int = 
 
 
 @SHAPES3D.register
+@remade
 def pyramid(sides: int = 4, radius: LengthLike = 0.5, height: LengthLike = 1.0, *, material: Material | str | None = None,
             name: str | None = None) -> Mesh:
     """A regular polygon base rising to a point, standing along y: square by default.
@@ -486,6 +496,7 @@ def pyramid(sides: int = 4, radius: LengthLike = 0.5, height: LengthLike = 1.0, 
 
 
 @SHAPES3D.register
+@remade
 def torus(radius: LengthLike = 0.5, tube: LengthLike = 0.2, *, segments: int = SPHERE_SEGMENTS, rings: int = SPHERE_RINGS,
           material: Material | str | None = None, name: str | None = None) -> Mesh:
     """A ring doughnut lying flat on the ground (the xz plane), its hole along y.
@@ -547,6 +558,7 @@ def torus(radius: LengthLike = 0.5, tube: LengthLike = 0.2, *, segments: int = S
 
 
 @SHAPES3D.register
+@remade
 def capsule(radius: LengthLike = 0.25, height: LengthLike = 1.0, *, segments: int = SPHERE_SEGMENTS, rings: int = SPHERE_RINGS,
             material: Material | str | None = None, name: str | None = None) -> Mesh:
     """A column with half a ball at each end, standing along y: a pill, a rounded post.

@@ -465,7 +465,7 @@ def _triple(value: object) -> tuple[float, float, float]:
 
 def _offset(value: object) -> tuple[float, float, float]:
     """A number broadcast to ``(v, v, v)`` or a three-item sequence, as floats; lengths with units convert."""
-    from ._math import world_length
+    from ._units import world_length
 
     if not isinstance(value, (tuple, list)) and not hasattr(value, "__array__"):
         number = world_length(value, "offset")  # type: ignore[arg-type]

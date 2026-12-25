@@ -9,8 +9,9 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from .._math import unit, view_frame, world_length
+from .._math import unit, view_frame
 from .._outlines import flat_path, signed_area
+from .._units import world_length
 
 if TYPE_CHECKING:
     from ....model.elements import Path

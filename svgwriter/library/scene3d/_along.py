@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
-from ._math import world_length
+from ._units import world_length
 
 if TYPE_CHECKING:
     from ...types import ArrayLike, Geometry, LengthLike
