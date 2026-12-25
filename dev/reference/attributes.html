@@ -504,11 +504,15 @@
 <p>A plain IRI, local (<code class="docutils literal notranslate"><span class="pre">#id</span></code>) or external.</p>
 <p><code class="docutils literal notranslate"><span class="pre">element</span></code> is the referenced element when the IRI was made from one; it
 lets documents put unplaced definitions into <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code> automatically.</p>
+<p>Two references are equal when they stand for the same reference text: the referenced element’s
+current id, where a definition counts as the equal one a document put in its place, and a document’s
+copy of a definition shared with another document as that definition. So a reference made before its
+element was renamed, or merged with an equal one, equals one made after.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>target</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The reference text, such as <code class="docutils literal notranslate"><span class="pre">&quot;#grad&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;image.svg#icon&quot;</span></code>.</p></li>
-<li><p><strong>element</strong> (<a class="reference internal" href="elements.html#vecscript.model.elements.Element" title="vecscript.model.elements.Element"><em>Element</em></a><em>, </em><em>optional</em>) – The referenced element, if known; ignored when comparing. Defaults to None.</p></li>
+<li><p><strong>element</strong> (<a class="reference internal" href="elements.html#vecscript.model.elements.Element" title="vecscript.model.elements.Element"><em>Element</em></a><em>, </em><em>optional</em>) – The referenced element, if known. Defaults to None.</p></li>
 </ul>
 </dd>
 </dl>
@@ -520,11 +524,20 @@ lets documents put unplaced definitions into <code class="docutils literal notra
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">vecscript.model.attributes</span><span class="w"> </span><span class="kn">import</span> <span class="n">IRI</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">vecscript.model.attributes</span><span class="w"> </span><span class="kn">import</span> <span class="n">IRI</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">IRI</span><span class="o">.</span><span class="n">local</span><span class="p">(</span><span class="s2">"grad"</span><span class="p">))</span>
 <span class="go">'#grad'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">glow</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">LinearGradient</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"glow"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">before</span> <span class="o">=</span> <span class="n">glow</span><span class="o">.</span><span class="n">iri</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">glow</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="s2">"shine"</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">before</span> <span class="o">==</span> <span class="n">glow</span><span class="o">.</span><span class="n">iri</span><span class="p">,</span> <span class="n">before</span> <span class="o">==</span> <span class="n">IRI</span><span class="o">.</span><span class="n">local</span><span class="p">(</span><span class="s2">"shine"</span><span class="p">)</span>
+<span class="go">(True, True)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-attributes-0-0-0.svg" />
+</figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="vecscript.model.attributes.IRI.target">
 <span class="sig-name descname"><span class="pre">target</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#vecscript.model.attributes.IRI.target" title="Link to this definition">¶</a></dt>

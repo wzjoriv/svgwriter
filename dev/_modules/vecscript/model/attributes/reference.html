@@ -494,6 +494,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_PRECISION</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._pictured</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pictured</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._references</span><span class="w"> </span><span class="kn">import</span> <span class="n">reference_text</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">FUNC_IRI_RE</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -504,19 +505,24 @@
 
 <div class="viewcode-block" id="IRI">
 <a class="viewcode-back" href="../../../../reference/attributes.html#vecscript.model.attributes.IRI">[docs]</a>
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">eq</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">IRI</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A plain IRI, local (``#id``) or external.</span>
 
 <span class="sd">    ``element`` is the referenced element when the IRI was made from one; it</span>
 <span class="sd">    lets documents put unplaced definitions into ``&lt;defs&gt;`` automatically.</span>
 
+<span class="sd">    Two references are equal when they stand for the same reference text: the referenced element's</span>
+<span class="sd">    current id, where a definition counts as the equal one a document put in its place, and a document's</span>
+<span class="sd">    copy of a definition shared with another document as that definition. So a reference made before its</span>
+<span class="sd">    element was renamed, or merged with an equal one, equals one made after.</span>
+
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    target : str</span>
 <span class="sd">        The reference text, such as ``"#grad"`` or ``"image.svg#icon"``.</span>
 <span class="sd">    element : Element, optional</span>
-<span class="sd">        The referenced element, if known; ignored when comparing. Defaults to None.</span>
+<span class="sd">        The referenced element, if known. Defaults to None.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
@@ -524,13 +530,28 @@
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import vecscript as vs</span>
 <span class="sd">    &gt;&gt;&gt; from vecscript.model.attributes import IRI</span>
 <span class="sd">    &gt;&gt;&gt; str(IRI.local("grad"))</span>
 <span class="sd">    '#grad'</span>
+<span class="sd">    &gt;&gt;&gt; glow = vs.LinearGradient(id="glow")</span>
+<span class="sd">    &gt;&gt;&gt; before = glow.iri</span>
+<span class="sd">    &gt;&gt;&gt; glow.id = "shine"</span>
+<span class="sd">    &gt;&gt;&gt; before == glow.iri, before == IRI.local("shine")</span>
+<span class="sd">    (True, True)</span>
 <span class="sd">    """</span>
 
     <span class="n">target</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">element</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">compare</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">element</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__eq__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">other</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">NotImplemented</span>
+        <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">IRI</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">reference_text</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">target</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">element</span><span class="p">)</span> <span class="o">==</span> <span class="n">reference_text</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">target</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">element</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__hash__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="k">return</span> <span class="nb">hash</span><span class="p">((</span><span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">target</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"#"</span><span class="p">)[</span><span class="mi">0</span><span class="p">]))</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__vecscript__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""The referenced element, or a dashed placeholder when it is not known (``doc.add(iri)``, notebook display)."""</span>
@@ -630,7 +651,7 @@
 
 <div class="viewcode-block" id="FuncIRI">
 <a class="viewcode-back" href="../../../../reference/attributes.html#vecscript.model.attributes.FuncIRI">[docs]</a>
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">eq</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">FuncIRI</span><span class="p">(</span><span class="n">IRI</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A functional IRI, ``url(...)``, as used by paint and filter.</span>
 
