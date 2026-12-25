@@ -170,13 +170,13 @@ def test_layout_keywords_that_do_not_apply_are_refused() -> None:
 
 def test_a_box_paints_behind_the_mockup_and_stays_through_a_redraw() -> None:
     phone = svg.mockups.Phone(fill="surface", stroke="red")
-    assert phone.box is not None and phone.children[0] is phone.box
+    assert phone.has_box and phone.children[0] is phone.box
     phone.box.stroke_dasharray = "4 2"
     phone.status = "8:00"
     assert phone.children[0] is phone.box and phone.box.stroke_dasharray == "4 2"
     assert (phone.box.width, phone.box.height) == (388, 788)
     (again,) = reopened(phone)
-    assert again.box is not None and again.box.stroke_dasharray == "4 2" and str(again.box.stroke) == "red"
+    assert again.has_box and again.box.stroke_dasharray == "4 2" and str(again.box.stroke) == "red"
 
 
 def test_svg_frames_is_gone_and_names_svg_mockups() -> None:

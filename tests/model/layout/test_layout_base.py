@@ -92,7 +92,7 @@ def test_pinned_children_are_left_out_of_arrange():
 def test_clear_keeps_the_box():
     card = svg.VStack(square(), fill="surface")
     card.clear()
-    assert len(card) == 0 and card.box is not None
+    assert len(card) == 0 and card.has_box
     card.add(square(20))
     assert card.box.bbox.width == 20
 
