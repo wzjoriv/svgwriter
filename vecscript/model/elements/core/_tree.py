@@ -9,7 +9,7 @@ from collections.abc import Callable, Container, Iterable, Iterator, Mapping
 from copy import deepcopy
 from typing import TYPE_CHECKING, Any, cast, overload
 
-from ...._internal._constants import DEFINITION_KEY, FOLLOWERS, HOVER_STYLE, LINK_WRAPPER
+from ...._internal._constants import DEFINITION_KEY, FOLLOWERS, HOVER_STYLE, LINK_WRAPPER, SAME_DEFINITION
 from ...._internal._frames import PENDING_SPACE, settle_space
 from ...._internal._generation import _CURRENT, _SHAPES
 from ...._internal._theme_frames import THEMED
@@ -93,6 +93,7 @@ def share_definition(target: Element, root: Element) -> Element:
     entry = copies.get(id(target))
     if entry is None:
         entry = copies[id(target)] = (target, deepcopy(target))
+        entry[1].__dict__[SAME_DEFINITION] = target
         root.defs.add(entry[1])  # type: ignore[attr-defined]
     return entry[1]
 
@@ -359,6 +360,7 @@ def _localize(element: Element, root: Element) -> None:
         if target.parent is None and target is not root:
             twin = _equal_definition(target, root)
             if twin is not None and _repoint(element, target, twin):
+                target.__dict__[SAME_DEFINITION] = twin
                 continue
             root.defs.add(target)  # type: ignore[attr-defined]
         elif foreign_definition(target, root):
