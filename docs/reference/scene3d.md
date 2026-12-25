@@ -5,9 +5,11 @@ extra); see [3D](../guides/3d.md). New primitives register in `svg.registry.shap
 `svg.registry.material`, new renderers in `svg.registry.renderer3d` and new model file formats in
 `svg.registry.mesh_format` ({doc}`registry`).
 
-The world is right-handed with y up; the flip to the page's y down happens inside the view. A view draws
-its world when it is first written, measured or shown, and again after the world, camera or a material
-changes. Nothing here is imported until first used.
+The world is right-handed with y up; the flip to the page's y down happens inside the view. Its plain
+numbers are in its `unit` (CSS pixels unless `World(unit="mm")` says otherwise), and lengths with units
+convert into it, also those given to nodes before they join it. A view draws its world when it is first
+written, measured or shown, and again after the world, camera or a material changes; a redraw that replaces
+edits made to the face paths warns. Nothing here is imported until first used.
 
 ```{eval-rst}
 .. autoclass:: svgwriter.library.scene3d.World
