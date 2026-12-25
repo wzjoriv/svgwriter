@@ -70,7 +70,8 @@ def point_light(x: float = 0.25, y: float = 0.25, *, height: float = LIGHT_HEIGH
     Examples
     --------
     >>> import svgwriter as svg
-    >>> light = svg.filters.point_light(0.5, 0.5).children[0].children[0]
+    >>> point_light = svg.filters.point_light(0.5, 0.5)
+    >>> light = point_light.children[0].children[0]
     >>> light.tag, light.get("z")
     ('fePointLight', 0.4)
     """
@@ -109,7 +110,8 @@ def spot_light(x: float = 0.1, y: float = 0.1, *, height: float = LIGHT_HEIGHT, 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.spot_light().children[0].children[0].get("pointsAtX")
+    >>> spot_light = svg.filters.spot_light()
+    >>> spot_light.children[0].children[0].get("pointsAtX")
     0.5
     """
     light = FeSpotLight(x, y, height, points_at_x=0.5, points_at_y=0.5, points_at_z=0, specular_exponent=focus,

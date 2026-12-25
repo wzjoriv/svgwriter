@@ -77,7 +77,8 @@ def wave(amplitude: float = WAVE_AMPLITUDE, *, wavelength: float = WAVE_LENGTH, 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.wave().children[0].get("baseFrequency")
+    >>> wave = svg.filters.wave()
+    >>> wave.children[0].get("baseFrequency")
     (0, 0.025)
     """
     noise = FeTurbulence((0, 1 / wavelength), 1, seed=seed, type=TurbulenceType.FRACTAL_NOISE)
@@ -112,7 +113,8 @@ def ripple(amplitude: float = RIPPLE_AMPLITUDE, *, frequency: float = RIPPLE_FRE
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.filters.ripple().children[0].get("type"))
+    >>> ripple = svg.filters.ripple()
+    >>> str(ripple.children[0].get("type"))
     'turbulence'
     """
     noise = FeTurbulence(frequency, 2, seed=seed, type=TurbulenceType.TURBULENCE)
@@ -145,7 +147,8 @@ def displace(scale: float = DISPLACE_SCALE, *, frequency: float = DISPLACE_FREQU
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.displace(20).children[1].get("scale")
+    >>> displace = svg.filters.displace(20)
+    >>> displace.children[1].get("scale")
     20
     """
     noise = FeTurbulence(frequency, octaves, seed=seed, type=TurbulenceType.FRACTAL_NOISE)
@@ -176,7 +179,8 @@ def dilate(radius: float = MORPHOLOGY_RADIUS, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.filters.dilate(2).children[0].get("operator"))
+    >>> dilate = svg.filters.dilate(2)
+    >>> str(dilate.children[0].get("operator"))
     'dilate'
     """
     return region(FeMorphology(MorphologyOperator.DILATE, radius), **kwargs)
@@ -201,7 +205,8 @@ def erode(radius: float = MORPHOLOGY_RADIUS, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.filters.erode().children[0].get("operator"))
+    >>> erode = svg.filters.erode()
+    >>> str(erode.children[0].get("operator"))
     'erode'
     """
     return region(FeMorphology(MorphologyOperator.ERODE, radius), **kwargs)

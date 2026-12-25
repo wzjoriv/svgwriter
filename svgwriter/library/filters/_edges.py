@@ -74,7 +74,8 @@ def outline(width: float = OUTLINE_WIDTH, *, color: ColorLike | None = None, opa
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.outline(3, color="white").children[0].get("operator")
+    >>> outline = svg.filters.outline(3, color="white")
+    >>> outline.children[0].get("operator")
     <MorphologyOperator.DILATE: 'dilate'>
     """
     grown = FeMorphology(MorphologyOperator.DILATE, width, in_=StandardInput.SOURCE_ALPHA)
@@ -102,7 +103,8 @@ def emboss(amount: float = 1.0, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.emboss().children[0].tag
+    >>> emboss = svg.filters.emboss()
+    >>> emboss.children[0].tag
     'feConvolveMatrix'
     """
     center = len(EMBOSS_KERNEL) // 2
@@ -141,7 +143,8 @@ def engrave(depth: float = ENGRAVE_DEPTH, *, azimuth: float = LIGHT_AZIMUTH, sha
     Examples
     --------
     >>> import svgwriter as svg
-    >>> [child.get("dx") for child in svg.filters.engrave(2, azimuth=180) if child.tag == "feOffset"]
+    >>> engrave = svg.filters.engrave(2, azimuth=180)
+    >>> [child.get("dx") for child in engrave if child.tag == "feOffset"]
     [2.0, -2.0]
     """
     toward = math.radians(azimuth)

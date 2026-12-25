@@ -71,7 +71,8 @@ def grayscale(amount: float = 1, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> list(svg.filters.grayscale().children[0].get("values")[:3])
+    >>> grayscale = svg.filters.grayscale()
+    >>> list(grayscale.children[0].get("values")[:3])
     [0.2126, 0.7152, 0.0722]
     """
     keep = 1 - clamp01(amount)
@@ -99,7 +100,8 @@ def sepia(amount: float = 1, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> list(svg.filters.sepia().children[0].get("values")[:3])
+    >>> sepia = svg.filters.sepia()
+    >>> list(sepia.children[0].get("values")[:3])
     [0.393, 0.769, 0.189]
     """
     keep = 1 - clamp01(amount)
@@ -127,7 +129,8 @@ def saturate(amount: float = SATURATE_AMOUNT, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.saturate(0.5).children[0].get("values")
+    >>> saturate = svg.filters.saturate(0.5)
+    >>> saturate.children[0].get("values")
     0.5
     """
     return region(FeColorMatrix(ColorMatrixType.SATURATE, amount), **kwargs)
@@ -153,7 +156,8 @@ def hue_rotate(degrees: AngleLike = HUE_ANGLE, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.hue_rotate("0.5turn").children[0].get("values")
+    >>> hue_rotate = svg.filters.hue_rotate("0.5turn")
+    >>> hue_rotate.children[0].get("values")
     180.0
     """
     return region(FeColorMatrix(ColorMatrixType.HUE_ROTATE, Angle.from_string(degrees).degrees), **kwargs)
@@ -179,7 +183,8 @@ def brightness(amount: float = BRIGHTNESS_AMOUNT, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.brightness(0.5).children[0].children[0].get("slope")
+    >>> brightness = svg.filters.brightness(0.5)
+    >>> brightness.children[0].children[0].get("slope")
     0.5
     """
     return _channels(kwargs, slope=amount)
@@ -205,7 +210,8 @@ def contrast(amount: float = CONTRAST_AMOUNT, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.contrast(2).children[0].children[0].get("intercept")
+    >>> contrast = svg.filters.contrast(2)
+    >>> contrast.children[0].children[0].get("intercept")
     -0.5
     """
     return _channels(kwargs, slope=amount, intercept=0.5 - amount / 2)
@@ -230,7 +236,8 @@ def invert(amount: float = 1, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.invert().children[0].children[0].get("slope")
+    >>> invert = svg.filters.invert()
+    >>> invert.children[0].children[0].get("slope")
     -1
     """
     amount = clamp01(amount)
@@ -257,7 +264,8 @@ def opacity(amount: float = OPACITY_AMOUNT, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.opacity(0.25).children[0].children[0].get("slope")
+    >>> opacity = svg.filters.opacity(0.25)
+    >>> opacity.children[0].children[0].get("slope")
     0.25
     """
     alpha = FeFuncA(TransferType.LINEAR, slope=clamp01(amount))

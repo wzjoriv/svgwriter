@@ -106,7 +106,8 @@ def faded(amount: float = FADE_AMOUNT, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> [child.tag for child in svg.filters.faded().children]
+    >>> faded = svg.filters.faded()
+    >>> [child.tag for child in faded.children]
     ['feColorMatrix', 'feColorMatrix']
     """
     lift = 0.2 * amount
@@ -139,7 +140,8 @@ def warm(amount: float = TINT_AMOUNT, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.warm(1).children[0].get("values")[0]
+    >>> warm = svg.filters.warm(1)
+    >>> warm.children[0].get("values")[0]
     1.15
     """
     shift = (1 + 0.15 * amount, 1 + 0.03 * amount, 1 - 0.2 * amount)
@@ -165,7 +167,8 @@ def cool(amount: float = TINT_AMOUNT, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.cool(1).children[0].get("values")[12]
+    >>> cool = svg.filters.cool(1)
+    >>> cool.children[0].get("values")[12]
     1.15
     """
     shift = (1 - 0.2 * amount, 1 + 0.02 * amount, 1 + 0.15 * amount)
@@ -191,7 +194,8 @@ def noir(amount: float = 1.6, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> [child.tag for child in svg.filters.noir().children]
+    >>> noir = svg.filters.noir()
+    >>> [child.tag for child in noir.children]
     ['feColorMatrix']
     """
     row = [round(amount * weight, 6) for weight in REC709_LUMA] + [0.0, round(0.5 - amount / 2, 6)]
@@ -218,7 +222,8 @@ def chromatic_aberration(shift: float = ABERRATION_SHIFT, **kwargs: Any) -> Filt
     Examples
     --------
     >>> import svgwriter as svg
-    >>> str(svg.filters.chromatic_aberration().children[-1].get("mode"))
+    >>> chromatic_aberration = svg.filters.chromatic_aberration()
+    >>> str(chromatic_aberration.children[-1].get("mode"))
     'screen'
     """
     def channel(index: int, dx: float) -> tuple[FilterPrimitive, ...]:
@@ -256,7 +261,8 @@ def sketch(amount: float = SKETCH_STRENGTH, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> [child.tag for child in svg.filters.sketch().children]
+    >>> sketch = svg.filters.sketch()
+    >>> [child.tag for child in sketch.children]
     ['feColorMatrix', 'feConvolveMatrix', 'feColorMatrix']
     """
     gray = FeColorMatrix(ColorMatrixType.MATRIX, list(REC709_LUMA) + [0, 0] + list(REC709_LUMA) + [0, 0] + list(REC709_LUMA) + [0, 0]
@@ -290,7 +296,8 @@ def frosted(amount: float = FROST_AMOUNT, *, seed: int = 0, **kwargs: Any) -> Fi
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.frosted().children[1].tag
+    >>> frosted = svg.filters.frosted()
+    >>> frosted.children[1].tag
     'feDisplacementMap'
     """
     speckle = FeTurbulence(0.9, 1, seed=seed, type=TurbulenceType.FRACTAL_NOISE)
@@ -321,7 +328,8 @@ def neon(color: ColorLike | None = None, *, blur: float = NEON_BLUR, **kwargs: A
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.neon("magenta").children[-1].tag
+    >>> neon = svg.filters.neon("magenta")
+    >>> neon.children[-1].tag
     'feMerge'
     """
     if color is None:
@@ -360,7 +368,8 @@ def watercolor(scale: float = WATERCOLOR_SCALE, *, seed: int = 0, **kwargs: Any)
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.watercolor().children[0].get("numOctaves")
+    >>> watercolor = svg.filters.watercolor()
+    >>> watercolor.children[0].get("numOctaves")
     4
     """
     paper = FeTurbulence(0.04, 4, seed=seed, type=TurbulenceType.FRACTAL_NOISE)
@@ -395,7 +404,8 @@ def vintage(amount: float = VINTAGE_AMOUNT, **kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> [child.tag for child in svg.filters.vintage().children]
+    >>> vintage = svg.filters.vintage()
+    >>> [child.tag for child in vintage.children]
     ['feColorMatrix', 'feGaussianBlur', 'feColorMatrix', 'feComposite']
     """
     amount = clamp01(amount)
@@ -441,7 +451,8 @@ def cartoon(levels: int = CARTOON_LEVELS, *, edges: float = CARTOON_EDGES, **kwa
     Examples
     --------
     >>> import svgwriter as svg
-    >>> [child.tag for child in svg.filters.cartoon()]
+    >>> cartoon = svg.filters.cartoon()
+    >>> [child.tag for child in cartoon]
     ['feComponentTransfer', 'feColorMatrix', 'feConvolveMatrix', 'feColorMatrix', 'feComposite']
     """
     table = [round(value, 6) for value in staircase(levels)]
@@ -523,7 +534,8 @@ def night_vision(noise: float = NIGHT_VISION_NOISE, *, seed: int = 0, **kwargs: 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> [child.tag for child in svg.filters.night_vision()][:3]
+    >>> night_vision = svg.filters.night_vision()
+    >>> [child.tag for child in night_vision][:3]
     ['feColorMatrix', 'feTurbulence', 'feColorMatrix']
     """
     lift = NIGHT_VISION_LIFT
@@ -603,7 +615,8 @@ def xray(**kwargs: Any) -> Filter:
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.filters.xray().children[0].get("values")[4]
+    >>> xray = svg.filters.xray()
+    >>> xray.children[0].get("values")[4]
     0.78
     """
     rows = _brightness_rows(XRAY_TINT, invert=True)

@@ -106,7 +106,8 @@ def open_arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, rol
     Examples
     --------
     >>> import svgwriter as svg
-    >>> len(svg.markers.open_arrow()[0].points)
+    >>> open_arrow = svg.markers.open_arrow()
+    >>> len(open_arrow[0].points)
     6
     """
     chevron = Polygon([(0, 0), (BOX, MIDDLE), (0, BOX), (0, BOX - CHEVRON_WIDTH),
@@ -133,7 +134,8 @@ def dot(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.markers.dot(3)[0].tag
+    >>> dot = svg.markers.dot(3)
+    >>> dot[0].tag
     'circle'
     """
     return _marker(Circle(MIDDLE, MIDDLE, MIDDLE), size, color, role, MIDDLE, kwargs)
@@ -157,7 +159,8 @@ def bar(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.markers.bar()[0].get("height")
+    >>> bar = svg.markers.bar()
+    >>> bar[0].get("height")
     10.0
     """
     return _marker(Rect(MIDDLE - BAR_WIDTH / 2, 0, BAR_WIDTH, BOX), size, color, role, MIDDLE, kwargs)
@@ -181,7 +184,8 @@ def diamond(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: 
     Examples
     --------
     >>> import svgwriter as svg
-    >>> len(svg.markers.diamond()[0].points)
+    >>> diamond = svg.markers.diamond()
+    >>> len(diamond[0].points)
     4
     """
     return _marker(Polygon([(MIDDLE, 0), (BOX, MIDDLE), (MIDDLE, BOX), (0, MIDDLE)]), size, color, role, MIDDLE,
@@ -206,7 +210,8 @@ def square(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: s
     Examples
     --------
     >>> import svgwriter as svg
-    >>> svg.markers.square()[0].tag
+    >>> square = svg.markers.square()
+    >>> square[0].tag
     'rect'
     """
     return _marker(Rect(0, 0, BOX, BOX), size, color, role, MIDDLE, kwargs)
