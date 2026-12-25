@@ -85,7 +85,7 @@ def _contact(root: Node, ground: Ground, epsilon: float) -> list[tuple[np.ndarra
     parent = root.parent
     outer = np.eye(4) if parent is None else np.asarray(parent.world_matrix)
     if root.children:
-        inner = outer @ np.asarray(root.t)
+        inner = outer @ root._to_parent()
         placed = [(child, inner if (slot := root._slot(child)) is None else inner @ slot) for child in root.children]
     else:
         slot = None if parent is None else parent._slot(root)

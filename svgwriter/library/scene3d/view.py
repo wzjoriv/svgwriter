@@ -4,13 +4,16 @@
 
 from __future__ import annotations
 
-import math
+import warnings
 from functools import partial
 from typing import TYPE_CHECKING, Any, cast
 
 import numpy as np
 
 from ..._internal._component import component, keeps_constructor
+from ..._internal._parts import STYLED, edited
+from ..._internal._parts import remember as remember_drawing
+from ..._internal._registry import chainable
 from ...model.elements import Group, Path, Rect
 from ._changes import count
 from ._constants import (
@@ -18,15 +21,23 @@ from ._constants import (
     DEFAULT_HEIGHT,
     DEFAULT_WIDTH,
     MAX_VECTOR_FACES,
-    PREVIEW_AZIMUTH,
-    PREVIEW_ELEVATION,
-    PREVIEW_FOV,
-    PREVIEW_MARGIN,
-    PREVIEW_SIZE,
     RASTER_DPI,
     SEAM_WIDTH,
 )
-from ._math import as_degrees, as_point_3d, transform_points, world_length
+from ._math import as_degrees, as_point_3d, transform_points
+from ._previews import swatch
+from ._units import inside, page_length
+from ._view_drawing import (
+    automatic,
+    drawn_state,
+    edge_group,
+    redraw_themed,
+    renderer_named,
+    rerender,
+    restyled_edges,
+    settle_camera,
+    with_edges,
+)
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterable
@@ -48,17 +59,12 @@ if TYPE_CHECKING:
     )
     from .camera import Camera
     from .materials import Material
-    from .renderers import RenderJob, RenderResult
     from .world import Node
 
 __all__ = ["View3D"]
 
 
-def _swatch() -> View3D:
-    return _framing(_sample_world())
-
-
-@component("scene3d.view", category="3d", preview=_swatch)
+@component("scene3d.view", category="3d", preview=swatch)
 class View3D(Group):
     """A 3D world rendered from a camera into a ``width`` by ``height`` box at the origin.
 
@@ -192,10 +198,10 @@ class View3D(Group):
         from .render import check_modes
         from .render.edges import check_edge_modes
 
-        across, down = world_length(width, "view width"), world_length(height, "view height")
+        across, down = page_length(width, "view width"), page_length(height, "view height")
         if not (across > 0 and down > 0):
             raise ValueError(f"a view needs a positive size, got {width} by {height}")
-        stroke = world_length(seam, "seam")
+        stroke = page_length(seam, "seam")
         if not stroke >= 0:
             raise ValueError(f"seam is a width of 0 or more, got {seam}")
         if not dpi > 0:
@@ -203,8 +209,9 @@ class View3D(Group):
         check_modes(visibility, hidden)
         crease = as_degrees(crease, "crease")
         check_edge_modes(edges, hidden_edges, crease)
-        _renderer(renderer)
+        renderer_named(renderer)
         direction = None if light is None else [float(value) for value in as_point_3d(light, "light direction")]
+        settle_camera(camera, world)
         if fit is not False:
             camera.fit_to(world if fit is True else fit, aspect=across / down)  # type: ignore[arg-type]
         super().__init__(**kwargs)
@@ -217,7 +224,7 @@ class View3D(Group):
         self._dpi = float(dpi)
         self._lines = None if edges is None else (edges, float(crease), hidden_edges)
         self._light = light
-        self._renderer = renderer if renderer is not None else _automatic(world, self._max_vector_faces)
+        self._renderer = renderer if renderer is not None else automatic(world, self._max_vector_faces)
         self._options = {"visibility": visibility, "hidden": hidden, "seam": stroke}
         if direction is not None:
             self._options["light"] = direction
@@ -236,14 +243,15 @@ class View3D(Group):
         fields = vars(self)
         if fields.get("_seen") == count() or fields.get("_drawing") or "_drawn_state" not in fields:
             return
-        now = _state(self)
+        settle_camera(self._camera, self._world)
+        now = drawn_state(self)
         if now != fields["_drawn_state"]:
             fields["_drawing"] = True
             try:
                 self._draw()
             finally:
                 fields["_drawing"] = False
-            now = _state(self)
+            now = drawn_state(self)
         fields["_drawn_state"] = now
         fields["_seen"] = count()
 
@@ -260,15 +268,24 @@ class View3D(Group):
         across, down = self._size
         name = self._renderer
         if self._asked is None and self.__dict__.get("_drawn_state") is not None:
-            name = _automatic(world, self._max_vector_faces, warn=name != "raster")
-        render = _renderer(name)
+            name = automatic(world, self._max_vector_faces, warn=name != "raster")
+        render = renderer_named(name)
         paint = self._background if self._background is not None else getattr(world, "background", None)
         job = RenderJob(world, camera, across, down, visibility=self._options["visibility"],
                         hidden=self._options["hidden"], seam=self._options["seam"], light=self._light,
                         ground=getattr(world, "ground", None), dpi=self._dpi)
         with theme_probe() as themed, later_names() as waiting:
             drawn = render(job)
-            lines = None if self._lines is None else _edge_group(world, camera, across, down, *self._lines)
+            lines = None if self._lines is None else edge_group(world, camera, across, down, *self._lines)
+        if edited(self):
+            from ..._internal._errors import ComponentWarning
+            from ..._internal._losses import outside_stacklevel
+
+            warnings.warn("View3D's drawing was edited (a face path changed) and its world, camera or materials "
+                          "changed since, so drawing it again replaces those edits. Color the mesh (face_colors=) "
+                          "or its material instead, or keep the drawing as plain SVG with view.plain().",
+                          ComponentWarning, stacklevel=outside_stacklevel())
+        restyled = restyled_edges(self)
         self.clear()
         backdrop = None
         if paint is not None or not drawn.children:
@@ -279,17 +296,21 @@ class View3D(Group):
         if lines is not None:
             self.add(lines)
             self._edge_stroke = lines.stroke
+            self._edge_look = dict(lines.attributes)
+            lines.update(**restyled)
         self._shadow = drawn.shadow
         self._edges = lines
         self._renderer = name
+        vars(self)[STYLED] = () if lines is None else (lines,)
+        remember_drawing(self)
         if not remember:
             return
         if themed[0]:
-            redraw = cast("Callable[[Element], None]", drawn.repaint or partial(_rerender, render, job, backdrop))
+            redraw = cast("Callable[[Element], None]", drawn.repaint or partial(rerender, render, job, backdrop))
             if lines is not None:
-                redraw = partial(_with_edges, redraw)
+                redraw = partial(with_edges, redraw)
             token = self._drawn_by = object()
-            remember_redraw(self, partial(_redraw_themed, token, redraw), always=bool(waiting))
+            remember_redraw(self, partial(redraw_themed, token, redraw), always=bool(waiting))
         else:
             forget_redraw(self)
 
@@ -322,8 +343,10 @@ class View3D(Group):
             if mine is not None:
                 fields[name] = next(copied for original, copied in zip(self.iter(), twin.iter(), strict=True)
                                     if original is mine)
+        lines = fields.get("_edges")
+        fields[STYLED] = () if lines is None else (lines,)
         if "_drawn_state" in fields:
-            fields["_drawn_state"] = _state(twin)
+            fields["_drawn_state"] = drawn_state(twin)
             fields["_seen"] = count()
         return twin
 
@@ -416,6 +439,45 @@ class View3D(Group):
         True
         """
         return self._camera
+
+    @chainable
+    def fit(self, nodes: Node | Iterable[Node] | None = None) -> None:
+        """Move the camera so the world (or *nodes*) fill the view again, looking the same way; return ``self``.
+
+        ``fit=True`` frames the camera once, when the view is made; later moves of the camera (an orbit, a zoom)
+        are kept. Call this after the world grew or moved to frame it anew: it changes the camera, so other
+        views through the same camera follow.
+
+        Parameters
+        ----------
+        nodes : Node or iterable of Node, optional
+            What to frame, as for ``fit=``: some nodes of the world. Defaults to None, the whole world.
+
+        Raises
+        ------
+        ValueError
+            If there is nothing visible to frame.
+
+        See Also
+        --------
+        Camera.fit_to : Frame nodes for a view of any shape.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> world = scene3d.World()
+        >>> crate = world.add(scene3d.box())
+        >>> camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25)
+        >>> view = scene3d.View3D(world, camera, width=200, height=150, fit=True)
+        >>> _ = world.add(scene3d.box()).right_of(crate, gap=1)
+        >>> len(view.faces)   # the new box stands out of the picture
+        3
+        >>> len(view.fit().faces)
+        6
+        """
+        across, down = self._size
+        settle_camera(self._camera, self._world)
+        self._camera.fit_to(self._world if nodes is None else nodes, aspect=across / down)
 
     @property
     def renderer(self) -> str:
@@ -520,6 +582,7 @@ class View3D(Group):
         from ._silhouette import view_silhouette
 
         world = self._world
+        settle_camera(self._camera, world)
         if node is not None and not any(each is node for each in world.walk()):
             raise ValueError("the node to outline is not in the view's world; outline nodes of the world the view shows")
         return view_silhouette(self, world if node is None else node)
@@ -533,7 +596,7 @@ class View3D(Group):
         Parameters
         ----------
         point : (float, float, float)
-            A point in world coordinates.
+            A point in world coordinates: numbers in the world's unit, or lengths.
 
         Returns
         -------
@@ -557,8 +620,11 @@ class View3D(Group):
         """
         from .render import to_viewport
 
+        settle_camera(self._camera, self._world)
         across, down = self._size
-        eye = transform_points(np.linalg.inv(np.asarray(self._camera.world_matrix)), as_point_3d(point)[None])
+        with inside(self._world):
+            spot = as_point_3d(point)
+        eye = transform_points(np.linalg.inv(np.asarray(self._camera.world_matrix)), spot[None])
         x, y = to_viewport(eye, self._camera, across / down, across, down)[0]
         return self.matrix.map(float(x), float(y))
 
@@ -611,207 +677,6 @@ setattr(View3D, "children", property(_read_children, _write_children,  # noqa: B
                                      doc="The drawn children, drawn first when the world or camera changed since."))
 setattr(View3D, "attributes", property(_read_attributes, _write_attributes,  # noqa: B010
                                        doc="The group's attributes, the renderer's included, drawn first as children are."))
-
-
-def _renderer(name: str | None) -> Callable[[RenderJob], RenderResult]:
-    """The registered 3D renderer called *name* (the vector one for None); unknown names raise with the closest ones."""
-    from ..._internal._presets import RENDERERS3D
-
-    if name is not None and not isinstance(name, str):
-        raise TypeError(f"renderer is a registered renderer name, got {name!r}")
-    return RENDERERS3D.get("vector" if name is None else name)
-
-
-def _automatic(world: Node, limit: int, *, warn: bool = True) -> str:
-    """``"vector"`` for a world of at most *limit* faces, else ``"raster"``, warning (with *warn*) that the view switched."""
-    import warnings
-
-    from ..._internal._errors import ExportLossWarning
-    from ..._internal._losses import outside_stacklevel
-    from .render.project import face_count
-
-    faces = face_count(world)
-    if faces <= limit:
-        return "vector"
-    if not warn:
-        return "raster"
-    warnings.warn(f"View3D: {faces:,} faces, drawn as raster; pass renderer=\"vector\" to keep paths",
-                  ExportLossWarning, stacklevel=outside_stacklevel())
-    return "raster"
-
-
-def _state(view: View3D) -> tuple[Any, ...]:
-    """What *view* draws from now: its world, and its camera with the nodes the camera hangs from."""
-    from ._changes import state, version
-
-    camera = view.camera
-    holders = []
-    node = camera.parent
-    while node is not None:
-        holders.append(node)
-        node = node.parent
-    return (state(view.world, camera), tuple((id(holder), version(holder)) for holder in holders))
-
-
-def _redraw_themed(token: object, redraw: Callable[[Element], None], view: Element) -> None:
-    """Paint *view* again under the theme in effect: with *redraw* when it is the drawing that made it, else (a copy)
-    by drawing the copy's own world again."""
-    if view.__dict__.get("_drawn_by") is token:
-        redraw(view)
-    else:
-        cast("View3D", view)._draw(remember=False)
-
-
-def _rerender(render: Callable[[RenderJob], RenderResult], job: RenderJob, backdrop: Rect | None, view: Element) -> None:
-    """Draw *view* again with *render* under the theme in effect, over its *backdrop* (the background rectangle)."""
-    from ...model.elements.core import Element
-
-    drawn = render(job)
-    kept = [backdrop] if backdrop is not None else []
-    for child in view.children:
-        if isinstance(child, Element):
-            child.parent = None
-    view.children = []
-    for child in [*kept, *drawn.children]:
-        view.add(child)
-    vars(view)["_shadow"] = drawn.shadow
-
-
-def _framing(root: Node, size: float = PREVIEW_SIZE, renderer: str | None = None) -> View3D:
-    """*root* from the preview angle, close enough that its meshes fill the view."""
-    from .camera import PerspectiveCamera
-    from .render.project import collect
-
-    points = [transform_points(matrix, mesh.vertices) for mesh, matrix in collect(root)]
-    cloud = np.concatenate(points) if points else np.zeros((1, 3))
-    center = (cloud.max(axis=0) + cloud.min(axis=0)) / 2
-    radius = max(float(np.linalg.norm(cloud - center, axis=1).max()), 1.0 if not points else 1e-6)
-    distance = radius * PREVIEW_MARGIN / math.sin(math.radians(PREVIEW_FOV) / 2)
-    camera = PerspectiveCamera(fov=PREVIEW_FOV).orbit(azimuth=PREVIEW_AZIMUTH, elevation=PREVIEW_ELEVATION,
-                                                      distance=distance, target=center)
-    return View3D(root, camera, width=size, height=size, renderer=renderer)
-
-
-def preview(node: Node) -> View3D:
-    """The picture of a node: it and its children, framed from above and to the right.
-
-    Examples
-    --------
-    >>> from svgwriter import scene3d
-    >>> from svgwriter.library.scene3d.view import preview
-    >>> len(preview(scene3d.box()).faces)
-    3
-    """
-    return _framing(node)
-
-
-def _sample_world() -> Node:
-    from .mesh.primitives import box, plane, sphere
-    from .world import World
-
-    world = World()
-    world.add(plane(4, 4, name="floor"))
-    world.add(box(name="box")).translate(-0.7, 0.5, 0)
-    world.add(sphere(name="ball")).translate(0.8, 0.5, 0.3)
-    return world
-
-
-def camera_preview(camera: Camera) -> View3D:
-    """A floor, a box and a ball near the origin, seen through *camera*.
-
-    Examples
-    --------
-    >>> from svgwriter import scene3d
-    >>> from svgwriter.library.scene3d.view import camera_preview
-    >>> len(camera_preview(scene3d.PerspectiveCamera(position=(3, 3, 5))).faces) > 3
-    True
-    """
-    return View3D(_sample_world(), camera, width=PREVIEW_SIZE, height=PREVIEW_SIZE)
-
-
-def renderer_preview(name: str) -> View3D:
-    """A floor, a box and a ball drawn by the renderer called *name*.
-
-    Examples
-    --------
-    >>> from svgwriter.library.scene3d.view import renderer_preview
-    >>> renderer_preview("vector").renderer
-    'vector'
-    """
-    return _framing(_sample_world(), renderer=name)
-
-
-def material_preview(material: Material) -> View3D:
-    """A box and a ball painted with *material*.
-
-    Examples
-    --------
-    >>> from svgwriter import scene3d
-    >>> from svgwriter.library.scene3d.view import material_preview
-    >>> len(material_preview(scene3d.Flat("gold")).faces) > 3
-    True
-    """
-    from .mesh.primitives import box, sphere
-    from .world import Group3D
-
-    pair = Group3D()
-    pair.add(box(material=material)).translate(-0.7, 0, 0)
-    pair.add(sphere(material=material)).translate(0.7, 0, 0)
-    return _framing(pair)
-
-def _with_edges(redraw: Callable[[Element], None], view: Element) -> None:
-    """Run the renderer's *redraw* of *view*, then repaint its edge lines in the theme's text color and keep them on top.
-
-    Edge lines given another stroke keep theirs.
-    """
-    from ...model.color import Color
-    from ._constants import EDGE_COLOR
-    from .materials import Flat
-
-    redraw(view)
-    lines = view.__dict__.get("_edges")
-    if lines is None:
-        return
-    if lines.stroke == view.__dict__.get("_edge_stroke"):
-        lines.stroke = view.__dict__["_edge_stroke"] = Color(Flat(EDGE_COLOR).rgb).hex
-    if not any(child is lines for child in view.children):
-        view.add(lines)
-
-
-def _edge_group(world: Node, camera: Camera, width: float, height: float, edges: EdgeLines, crease: float,
-                hidden: HiddenEdges | None) -> Group | None:
-    """The edge lines as a group: the hidden parts (dashed, faint) under the visible ones, in the theme's text color."""
-    from ...model.color import Color
-    from ._constants import EDGE_COLOR, EDGE_WIDTH, HIDDEN_EDGE_DASH, HIDDEN_EDGE_OPACITY
-    from .materials import Flat
-    from .render.edges import edge_parts
-
-    parts = edge_parts(world, camera, width, height, edges=edges, crease=crease, hidden=hidden)
-    if not len(parts.visible) and not len(parts.hidden):
-        return None
-    group = Group(fill="none", stroke=Color(Flat(EDGE_COLOR).rgb).hex, stroke_width=EDGE_WIDTH,
-                  stroke_linecap="round", stroke_linejoin="round")
-    if len(parts.hidden):
-        group.add(Path(d=_segments_data(parts.hidden), stroke_dasharray=" ".join(f"{v:g}" for v in HIDDEN_EDGE_DASH),
-                       opacity=HIDDEN_EDGE_OPACITY))
-    if len(parts.visible):
-        group.add(Path(d=_segments_data(parts.visible)))
-    return group
-
-
-def _segments_data(segments: np.ndarray) -> str:
-    """Path data for viewport segments ``(N, 2, 2)``, joined into polylines where one ends where the next starts."""
-    from ..._internal._numbers import format_number
-
-    words: list[str] = []
-    rounded = np.round(segments, 3) + 0.0
-    last = None
-    for (x0, y0), (x1, y1) in rounded.tolist():
-        if last != (x0, y0):
-            words.append(f"M{format_number(x0, 3)} {format_number(y0, 3)}")
-        words.append(f"L{format_number(x1, 3)} {format_number(y1, 3)}")
-        last = (x1, y1)
-    return "".join(words)
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

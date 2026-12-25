@@ -9,7 +9,8 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 
 from ...._internal._presets import SHAPES3D
-from .._math import positive_lengths, world_length
+from .._kept import remade
+from .._units import positive_lengths, world_length
 from . import Mesh
 
 if TYPE_CHECKING:
@@ -20,6 +21,7 @@ __all__ = ["extrude", "text"]
 
 
 @SHAPES3D.register
+@remade
 def extrude(outline: Geometry | ArrayLike, depth: LengthLike = 1.0, *, center: bool = False,
             segments: int | None = None, tolerance: LengthLike | None = None, material: Material | str | None = None,
             name: str | None = None) -> Mesh:
@@ -107,6 +109,7 @@ def extrude(outline: Geometry | ArrayLike, depth: LengthLike = 1.0, *, center: b
 
 
 @SHAPES3D.register
+@remade
 def text(content: str, depth: LengthLike = 0.2, *, size: LengthLike = 1.0, center: bool = True,
          segments: int | None = None, tolerance: LengthLike | None = None, material: Material | str | None = None,
          name: str | None = None, **properties: Any) -> Mesh:

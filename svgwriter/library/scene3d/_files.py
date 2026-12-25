@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from ..._internal._presets import MESH_FORMATS
 from ._constants import UNTRACKED_FIELDS
@@ -17,7 +17,101 @@ if TYPE_CHECKING:
     from .formats import MeshFormat, MeshSource
     from .world import Node
 
-__all__ = ["by_suffix", "detect", "export_node", "fingerprint", "inside", "made", "save_node", "source_of"]
+__all__ = ["NodeFiles", "by_suffix", "detect", "export_node", "fingerprint", "inside", "made", "save_node", "source_of"]
+
+
+class NodeFiles:
+    """Model files of a 3D node: the file it was read from, and saving it and what is below it as one.
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> scene3d.box().export("obj")[:2]
+    b'# '
+    """
+
+    @property
+    def source(self) -> MeshSource | None:
+        """The model file this node was read from, while it and everything below it are as read; else None.
+
+        Saving or exporting the node unchanged in the file's own format, with no options, writes the file's
+        own bytes (and the files it named beside it), so nothing is lost on the way back out.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> part = scene3d.load(scene3d.box().export("ply"))
+        >>> part.source.format
+        'ply'
+        >>> part.translate(1, 0, 0).source is None
+        True
+        """
+        return source_of(cast("Node", self))
+
+    def save(self, path: PathLike, format: str | None = None, **options: Any) -> Path:
+        """Write this node and everything below it to a 3D model file, as seen from its parent.
+
+        Parameters
+        ----------
+        path : path
+            The file; its extension picks the format unless *format* is given. Files the format keeps
+            beside it (an OBJ's ``.mtl``) are written into the same folder.
+        format : str, optional
+            A name of ``svg.registry.mesh_format`` (``"glb"``, ``"gltf"``, ``"obj"``, ``"stl"``, ``"ply"``).
+            Defaults to None, from the extension.
+        **options
+            The format's options: ``ascii=True`` for text STL and PLY files.
+
+        Returns
+        -------
+        pathlib.Path
+            The file written.
+
+        Raises
+        ------
+        ValueError
+            If the format can't be told from the extension or only reads files.
+
+        See Also
+        --------
+        export : The file contents as bytes.
+        svgwriter.scene3d.load : Read a model file.
+
+        Examples
+        --------
+        >>> import os, tempfile
+        >>> from svgwriter import scene3d
+        >>> folder = tempfile.mkdtemp()
+        >>> scene3d.sphere(name="ball").save(os.path.join(folder, "ball.glb")).name
+        'ball.glb'
+        >>> scene3d.load(os.path.join(folder, "ball.glb")).name
+        'ball'
+        """
+        return save_node(cast("Node", self), path, format, **options)
+
+    def export(self, format: str, **options: Any) -> bytes:
+        """This node and everything below it as the contents of a 3D model file, as seen from its parent.
+
+        Parameters
+        ----------
+        format : str
+            A name of ``svg.registry.mesh_format`` (``"glb"``, ``"gltf"``, ``"obj"``, ``"stl"``, ``"ply"``).
+        **options
+            The format's options: ``ascii=True`` for text STL and PLY files.
+
+        Returns
+        -------
+        bytes
+            The file contents. Formats that keep parts in files beside the main one (an OBJ's colors in a
+            ``.mtl``) leave them out; :meth:`save` writes them.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.box().export("glb")[:4]
+        b'glTF'
+        """
+        return export_node(cast("Node", self), format, **options)
 
 
 def save_node(node: Node, path: PathLike, format: str | None = None, **options: Any) -> Path:

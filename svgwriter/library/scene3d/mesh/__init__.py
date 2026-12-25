@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 
 from .._constants import CREASE_ANGLE, NORMAL_TOLERANCE, SHADINGS
+from .._kept import remade
 from .._math import (
     as_degrees,
     as_matrix_3d,
@@ -120,6 +121,9 @@ class Mesh(Node):
     8
     """
 
+    _REMADE = ("_vertices", "_faces", "_sizes", "_face_colors", "_vertex_normals", "_pieces", "_crease", "_derived")
+
+    @remade
     def __init__(self, vertices: ArrayLike, faces: ArrayLike, *, material: Material | str | None = None,
                  name: str | None = None, face_colors: Sequence[ColorLike] | ArrayLike | None = None,
                  visible: bool = True, render_order: int = 0, vertex_normals: ArrayLike | None = None,
@@ -158,7 +162,7 @@ class Mesh(Node):
 
     def __repr__(self) -> str:
         label = f" {self.name!r}" if self.name else ""
-        return f"<Mesh{label} with {len(self._vertices)} vertices and {len(self._faces)} faces>"
+        return f"<Mesh{label} with {len(self.vertices)} vertices and {len(self.faces)} faces>"
 
     @property
     def vertices(self) -> np.ndarray:
@@ -170,7 +174,7 @@ class Mesh(Node):
         >>> scene3d.box().vertices.shape
         (8, 3)
         """
-        return self._vertices
+        return self._current()._vertices
 
     @property
     def faces(self) -> np.ndarray:
@@ -187,7 +191,7 @@ class Mesh(Node):
         >>> scene3d.Mesh([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], [[0, 1, 2, 3], [0, 2, 3]]).faces.tolist()
         [[0, 1, 2, 3], [0, 2, 3, 3]]
         """
-        return self._faces
+        return self._current()._faces
 
     @property
     def face_sizes(self) -> np.ndarray:
@@ -199,11 +203,12 @@ class Mesh(Node):
         >>> scene3d.box().face_sizes.tolist()
         [4, 4, 4, 4, 4, 4]
         """
-        if self._sizes is None:
-            sizes = np.full(len(self._faces), self._faces.shape[1], dtype=np.intp)
+        mesh = self._current()
+        if mesh._sizes is None:
+            sizes = np.full(len(mesh._faces), mesh._faces.shape[1], dtype=np.intp)
             sizes.setflags(write=False)
             return sizes
-        return self._sizes
+        return mesh._sizes
 
     def face_list(self) -> list[list[int]]:
         """The vertex indices of each face, each as long as the face's corners.
@@ -219,7 +224,7 @@ class Mesh(Node):
         >>> scene3d.Mesh([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], [[0, 1, 2, 3], [0, 2, 3]]).face_list()
         [[0, 1, 2, 3], [0, 2, 3]]
         """
-        return [row[:size].tolist() for row, size in zip(self._faces, self.face_sizes, strict=True)]
+        return [row[:size].tolist() for row, size in zip(self.faces, self.face_sizes, strict=True)]
 
     @property
     def face_colors(self) -> np.ndarray | None:
@@ -231,7 +236,7 @@ class Mesh(Node):
         >>> scene3d.box().face_colors is None
         True
         """
-        return self._face_colors
+        return self._current()._face_colors
 
     @property
     def vertex_normals(self) -> np.ndarray | None:
@@ -250,7 +255,7 @@ class Mesh(Node):
         >>> bool(outward.min() > 0.97), scene3d.box().vertex_normals is None
         (True, True)
         """
-        return self._vertex_normals
+        return self._current()._vertex_normals
 
     @property
     def shading(self) -> MeshShading:
@@ -262,7 +267,7 @@ class Mesh(Node):
         >>> scene3d.sphere().shading, scene3d.box().shading
         ('smooth', 'flat')
         """
-        return "flat" if self._vertex_normals is None else "smooth"
+        return "flat" if self.vertex_normals is None else "smooth"
 
     @property
     def crease(self) -> float:
@@ -286,13 +291,15 @@ class Mesh(Node):
         >>> scene3d.plane().face_normals.tolist()
         [[0.0, 1.0, 0.0]]
         """
-        return unit(face_normals(self._vertices[self._faces]))
+        mesh = self._current()
+        return unit(face_normals(mesh._vertices[mesh._faces]))
 
     @cached_property
     def _topology(self) -> Topology:
         from ._measures import topology
 
-        return topology(self._vertices, self._faces, self.face_sizes)
+        sizes = self._sizes if self._sizes is not None else np.full(len(self._faces), self._faces.shape[1], dtype=np.intp)
+        return topology(self._vertices, self._faces, sizes)
 
     @property
     def closed(self) -> bool:
@@ -306,7 +313,7 @@ class Mesh(Node):
         >>> scene3d.box().closed, scene3d.sphere().closed, scene3d.plane().closed
         (True, True, False)
         """
-        return self._topology.closed
+        return self._current()._topology.closed
 
     @property
     def area(self) -> float:
@@ -320,8 +327,9 @@ class Mesh(Node):
         """
         from ._measures import area
 
-        found = self._topology
-        return area(self._vertices, found.triangles, self.face_normals[found.owners])
+        mesh = self._current()
+        found = mesh._topology
+        return area(mesh._vertices, found.triangles, mesh.face_normals[found.owners])
 
     @property
     def volume(self) -> float:
@@ -342,10 +350,11 @@ class Mesh(Node):
         """
         from ._measures import volume_and_centroid
 
-        found = self._topology
+        mesh = self._current()
+        found = mesh._topology
         if not found.closed:
             raise ValueError(f"{self!r} is not closed, so it holds no volume; see Mesh.closed")
-        return abs(volume_and_centroid(self._vertices, found.triangles)[0])
+        return abs(volume_and_centroid(mesh._vertices, found.triangles)[0])
 
     @property
     def centroid(self) -> Point3D:
@@ -360,11 +369,12 @@ class Mesh(Node):
         from ..bbox import Point3D
         from ._measures import surface_centroid, volume_and_centroid
 
-        found = self._topology
+        mesh = self._current()
+        found = mesh._topology
         if found.closed:
-            point = volume_and_centroid(self._vertices, found.triangles)[1]
+            point = volume_and_centroid(mesh._vertices, found.triangles)[1]
         else:
-            point = surface_centroid(self._vertices, found.triangles, self.face_normals[found.owners])
+            point = surface_centroid(mesh._vertices, found.triangles, mesh.face_normals[found.owners])
         return Point3D(*(float(value) + 0.0 for value in point))
 
     def section(self, normal: str | Point3DLike = "y", at: LengthLike = 0.0) -> Path:
@@ -433,6 +443,9 @@ class Mesh(Node):
     def _convex_split(self) -> tuple[list[np.ndarray], np.ndarray] | None:
         """Faces that are not convex cut into convex pieces: their vertex indices and the face each piece is
         part of, every convex face as itself; None when all faces are convex (worked out once)."""
+        mesh = self._current()
+        if mesh is not self:
+            return mesh._convex_split()
         if self._pieces is not False:
             return self._pieces  # type: ignore[return-value]
         from ._convex import convex_pieces
@@ -461,6 +474,7 @@ class Mesh(Node):
         self._pieces = result
         return result
 
+    @remade
     def transformed(self, matrix: Matrix3D | ArrayLike) -> Mesh:
         """A new mesh with *matrix* baked into its vertices (same faces, material and name, no transform).
 
@@ -482,14 +496,15 @@ class Mesh(Node):
         1.0
         """
         grid = np.asarray(as_matrix_3d(matrix))
-        points = transform_points(grid, self._vertices)
-        normals = None if self._vertex_normals is None or self._derived else transform_normals(grid, self._vertex_normals)
-        faces: np.ndarray | list[list[int]] = self._faces
+        mesh = self._current()
+        points = transform_points(grid, mesh._vertices)
+        normals = None if mesh._vertex_normals is None or mesh._derived else transform_normals(grid, mesh._vertex_normals)
+        faces: np.ndarray | list[list[int]] = mesh._faces
         if np.linalg.det(grid[:3, :3]) < 0:
-            faces = [face[::-1] for face in self.face_list()] if self._sizes is not None else self._faces[:, ::-1]
-        return Mesh(points, faces, material=self.material, name=self.name, face_colors=self._face_colors,
+            faces = [face[::-1] for face in mesh.face_list()] if mesh._sizes is not None else mesh._faces[:, ::-1]
+        return Mesh(points, faces, material=self.material, name=self.name, face_colors=mesh._face_colors,
                     visible=self.visible, render_order=self.render_order, vertex_normals=normals,
-                    shading="smooth" if self._derived else None, crease=self._crease)
+                    shading="smooth" if mesh._derived else None, crease=mesh._crease)
 
 
 def _as_normals(values: ArrayLike, count: int) -> np.ndarray:

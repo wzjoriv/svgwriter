@@ -26,7 +26,7 @@ from ._constants import (
     LAYOUT_ALIGN,
     STACK_AXIS,
 )
-from ._math import world_length
+from ._kept import LengthField
 from .world import Group3D, Node, mesh_points
 
 if TYPE_CHECKING:
@@ -209,12 +209,14 @@ class Stack3D(Layout3D):
     0.0
     """
 
+    gap: LengthField[float, LengthLike] = LengthField("gap")
+    """The space between neighboring children, in the layout's unit; set a number or a length."""
     _settings = ("align", "axis", "gap")
 
     def __init__(self, *children: Node, axis: Axis = STACK_AXIS, gap: LengthLike = 0.0, align: Align = LAYOUT_ALIGN,
                  name: str | None = None, visible: bool = True) -> None:
         self.axis = axis
-        self.gap = world_length(gap, "gap")
+        self.gap = gap
         super().__init__(*children, align=align, name=name, visible=visible)
 
     @property
@@ -312,13 +314,15 @@ class Grid3D(Layout3D):
     [1.0, 0.4, 0.5]
     """
 
+    gap: LengthField[float | tuple[float, float], LengthLike | tuple[LengthLike, LengthLike]] = LengthField("gap")
+    """The space between columns and rows (one number, or a pair: across, then down), in the layout's unit."""
     _settings = ("align", "columns", "gap", "plane")
 
     def __init__(self, *children: Node, columns: int, gap: LengthLike | tuple[LengthLike, LengthLike] = 0.0,
                  plane: Literal["xz", "xy"] = GRID_PLANE, align: Align = LAYOUT_ALIGN, name: str | None = None,
                  visible: bool = True) -> None:
         self.columns = columns
-        self.gap = tuple(world_length(value, "gap") for value in gap) if isinstance(gap, tuple) else world_length(gap, "gap")  # type: ignore[assignment]
+        self.gap = gap
         self.plane = plane
         super().__init__(*children, align=align, name=name, visible=visible)
 
@@ -464,6 +468,10 @@ class Arc3D(Layout3D):
     0.26
     """
 
+    gap: LengthField[float, LengthLike] = LengthField("gap")
+    """The space along the arc between neighboring children, in the layout's unit."""
+    radius: LengthField[float, LengthLike] = LengthField("radius")
+    """The distance from the arc's center to each child's middle, in the layout's unit."""
     _settings = ("align", "axis", "face", "gap", "radius", "span", "step")
     _frames: ClassVar[dict[str, tuple[int, int, float]]] = {"y": (2, 0, 1.0), "z": (1, 0, -1.0), "x": (1, 2, 1.0)}
     """For each axis: the radial axis, the tangent axis and the turn direction that moves along +tangent."""
@@ -473,11 +481,11 @@ class Arc3D(Layout3D):
                  align: Align = LAYOUT_ALIGN, name: str | None = None, visible: bool = True) -> None:
         if span is not None and step is not None:
             raise ValueError("give an arc a span or a step, not both")
-        self.radius = world_length(radius, "radius")
+        self.radius = radius
         if self.radius <= 0:
             raise ValueError(f"an arc's radius must be above 0, got {radius!r}")
         self.axis = axis
-        self.gap = world_length(gap, "gap")
+        self.gap = gap
         self.span = span
         self.step = step
         self.face = face

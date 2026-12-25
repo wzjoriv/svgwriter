@@ -12,7 +12,6 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from ..._internal._registry import chainable
 from ...model.transform.matrix3d import Matrix3D
 from ._constants import (
     DEFAULT_DISTANCE,
@@ -26,7 +25,9 @@ from ._constants import (
     FIT_MARGIN,
     FIT_STEPS,
 )
-from ._math import as_degrees, as_point_3d, frame_at, world_length
+from ._kept import LengthField, moves
+from ._math import as_degrees, as_point_3d, frame_at
+from ._units import kept, world_length
 from .world import Node, mesh_points
 
 if TYPE_CHECKING:
@@ -62,22 +63,28 @@ class Camera(Node):
     (0.0, 0.0, 0.0)
     """
 
+    near: LengthField[float, LengthLike] = LengthField("near distance")
+    """The nearest distance drawn, in the camera's unit (faces nearer are cut off); set a number or a length."""
+    far: LengthField[float, LengthLike] = LengthField("far distance")
+    """The farthest distance drawn, in the camera's unit; set a number or a length."""
+    _KEPT = (("_t", "_t_split"), ("_target", "_target_split"))
+    _MOVED = ("up", "_height")
+
     def __init__(self, *, position: Point3DLike = _FRONT, target: Point3DLike = (0.0, 0.0, 0.0),
                  up: Point3DLike = DEFAULT_UP, near: LengthLike = DEFAULT_NEAR, far: LengthLike = DEFAULT_FAR,
                  name: str | None = None) -> None:
         super().__init__(name=name)
-        closest, farthest = world_length(near, "near distance"), world_length(far, "far distance")
-        if not 0 < closest < farthest:
+        self.near = near
+        self.far = far
+        if not 0 < self.near < self.far:
             raise ValueError(f"a camera needs 0 < near < far, got near={near}, far={far}")
-        self.near: float = closest
-        self.far: float = farthest
         self.up: tuple[float, ...] = tuple(float(v) for v in as_point_3d(up, "up direction"))
         self.translate(*(float(v) for v in as_point_3d(position, "position")))
         self.look_at(target, up=self.up)
 
     def __svgwriter__(self) -> Any:
         """A small sample scene seen through this camera (``doc.add(camera)``, notebook display)."""
-        from .view import camera_preview
+        from ._previews import camera_preview
 
         return camera_preview(self)
 
@@ -91,9 +98,12 @@ class Camera(Node):
         >>> scene3d.PerspectiveCamera().look_at((1, 0, 0)).target
         (1.0, 0.0, 0.0)
         """
-        return self._target
+        split = vars(self).get("_target_split")
+        if split is None:
+            return self._target
+        return kept(self._target, split)
 
-    @chainable
+    @moves
     def look_at(self, target: Point3DLike, *, up: Point3DLike | None = None) -> None:
         """Aim the camera at *target* from where it stands and return ``self``.
 
@@ -120,8 +130,9 @@ class Camera(Node):
             self.up = tuple(float(v) for v in as_point_3d(up, "up direction"))
         self.t = Matrix3D.from_array(frame_at(np.asarray(self.position), point, np.asarray(self.up)))
         self._target = (float(point[0]) + 0.0, float(point[1]) + 0.0, float(point[2]) + 0.0)
+        vars(self).pop("_target_split", None)
 
-    @chainable
+    @moves
     def orbit(self, *, azimuth: AngleLike = 0.0, elevation: AngleLike = 0.0, distance: LengthLike | None = None,
               target: Point3DLike | None = None) -> None:
         """Stand on a sphere around the target and look at it; return ``self``.
@@ -159,7 +170,7 @@ class Camera(Node):
         self.t = Matrix3D.translate(*(float(v) for v in eye))
         self.look_at(center)
 
-    @chainable
+    @moves
     def fit_to(self, nodes: Node | Iterable[Node], *, aspect: float = 1.0, margin: float = FIT_MARGIN) -> None:
         """Frame *nodes*: keep the direction the camera looks and move it so they fill the view; return ``self``.
 
@@ -203,7 +214,7 @@ class Camera(Node):
         into = np.eye(4) if self.parent is None else np.linalg.inv(np.asarray(self.parent.world_matrix))
         clouds = []
         for node in listed:
-            above = into @ np.asarray(node.world_matrix) @ np.linalg.inv(np.asarray(node.t))
+            above = into @ np.asarray(node.world_matrix) @ np.linalg.inv(node._to_parent())
             cloud = mesh_points(node, above)
             if cloud is not None:
                 clouds.append(cloud)
@@ -351,13 +362,15 @@ class OrthographicCamera(Camera):
     10.0
     """
 
+    height: LengthField[float, LengthLike] = LengthField("camera height")
+    """The world units shown from the bottom to the top of the view; set a number or a length."""
+
     def __init__(self, *, height: LengthLike = DEFAULT_ORTHOGRAPHIC_HEIGHT, position: Point3DLike = _FRONT,
                  target: Point3DLike = (0.0, 0.0, 0.0), up: Point3DLike = DEFAULT_UP, near: LengthLike = DEFAULT_NEAR,
                  far: LengthLike = DEFAULT_FAR, name: str | None = None) -> None:
-        shown = world_length(height, "camera height")
-        if not shown > 0:
+        self.height = height
+        if not self.height > 0:
             raise ValueError(f"an orthographic camera needs a positive height, got {height}")
-        self.height: float = shown
         super().__init__(position=position, target=target, up=up, near=near, far=far, name=name)
 
     def _fit_distance(self, across: np.ndarray, rise: np.ndarray, ahead: np.ndarray, aspect: float,

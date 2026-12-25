@@ -12,6 +12,7 @@ from types import MappingProxyType
 from typing import TYPE_CHECKING, Any, ClassVar
 
 from .._files import by_suffix, detect, fingerprint, inside, made
+from .._units import unit_name
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping
@@ -186,7 +187,8 @@ class MeshSource:
     name: str | None = None
 
 
-def load(source: PathLike | bytes, format: str | None = None, *, material: Material | str | None = None) -> Node:
+def load(source: PathLike | bytes, format: str | None = None, *, material: Material | str | None = None,
+         unit: str | None = None) -> Node:
     """Read a 3D model file: a :class:`~svgwriter.scene3d.Mesh` when it holds one, else a
     :class:`~svgwriter.scene3d.Group3D` of its parts with their names and transforms.
 
@@ -199,6 +201,11 @@ def load(source: PathLike | bytes, format: str | None = None, *, material: Mater
         ``"off"``). Defaults to None: the file extension, else the content, picks it.
     material : Material or str, optional
         Paint every mesh with this material instead of the file's colors. Defaults to None, the file's.
+    unit : str, optional
+        The unit of the file's numbers, made the model's own :attr:`~svgwriter.scene3d.Node.unit` so it keeps
+        its real size in a world of any unit: ``"m"`` for glTF files (the format's unit), most often ``"mm"``
+        for STL, OBJ, PLY and OFF files, which say none. Defaults to None: the numbers are plain numbers in the
+        unit of the world the model joins.
 
     Returns
     -------
@@ -209,7 +216,8 @@ def load(source: PathLike | bytes, format: str | None = None, *, material: Mater
     Raises
     ------
     ValueError
-        If the format can't be told from the extension or the content, or the file is damaged.
+        If the format can't be told from the extension or the content, the file is damaged, or *unit* names no
+        world unit.
     UnknownNameError
         If *format* is not a registered name.
     FileNotFoundError
@@ -227,7 +235,15 @@ def load(source: PathLike | bytes, format: str | None = None, *, material: Mater
     ('Mesh', (8, 3), 12)
     >>> part.export("glb") == part.source.data
     True
+
+    A glTF model in metres, placed in a world in millimetres at its real size:
+
+    >>> part = scene3d.load(scene3d.box(0.2, 0.1, 0.1).export("glb"), unit="m")
+    >>> round(scene3d.World(unit="mm").add(part).bbox.width, 3)   # glTF keeps 32-bit numbers
+    200.0
     """
+    if unit is not None:
+        unit = unit_name(unit)
     from ..materials import as_material
     from ..mesh import Mesh
 
@@ -254,6 +270,8 @@ def load(source: PathLike | bytes, format: str | None = None, *, material: Mater
         return found
 
     node = reader.read(data, files=files)
+    if unit is not None:
+        node._unit = unit
     if material is not None:
         paint = as_material(material)
         for item in node.walk():

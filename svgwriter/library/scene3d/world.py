@@ -10,24 +10,26 @@ from __future__ import annotations
 
 import copy
 from collections.abc import Iterator
-from typing import TYPE_CHECKING, Any, Final, TypeVar, overload
+from typing import TYPE_CHECKING, Any, Final, TypeVar, cast, overload
 
 import numpy as np
 
 from ..._internal._pictured import Pictured
 from ...model.transform.matrix3d import Matrix3D
 from ._changes import changed
-from ._constants import UNTRACKED_FIELDS
+from ._constants import DEFAULT_UNIT, UNTRACKED_FIELDS
+from ._files import NodeFiles
 from ._math import transform_points
 from ._moves import NodeMoves
+from ._node_units import NodeUnits
 from ._placement import NodePlacement
+from ._units import unit_name
 from .bbox import BBox3D, Point3D
 from .ground import Ground
 
 if TYPE_CHECKING:
-    from pathlib import Path
 
-    from ...types import ColorLike, PathLike
+    from ...types import ColorLike, LengthLike
     from .formats import MeshSource
 
 __all__ = ["Group3D", "Node", "World", "mesh_points", "placed"]
@@ -35,7 +37,7 @@ __all__ = ["Group3D", "Node", "World", "mesh_points", "placed"]
 N = TypeVar("N", bound="Node")
 
 
-class Node(NodeMoves, NodePlacement, Pictured):
+class Node(NodeUnits, NodeMoves, NodePlacement, NodeFiles, Pictured):
     """Anything placed in a 3D world: a transform :attr:`t` relative to its parent, and children.
 
     The transform and placement methods change the node in place and return it, like those of 2D elements:
@@ -63,7 +65,7 @@ class Node(NodeMoves, NodePlacement, Pictured):
     def __init__(self, *, name: str | None = None, visible: bool = True) -> None:
         self.name = name
         self.visible = visible
-        self.t: Matrix3D = Matrix3D()
+        self.t = Matrix3D()
         self.parent: Node | None = None
         self.children: list[Node] = []
         self._source: tuple[MeshSource, tuple[Any, ...]] | None = None
@@ -75,7 +77,7 @@ class Node(NodeMoves, NodePlacement, Pictured):
 
     def __svgwriter__(self) -> Any:
         """The node and its children from a camera that frames them (``doc.add(node)``, notebook display)."""
-        from .view import preview
+        from ._previews import preview
 
         return preview(self)
 
@@ -160,6 +162,7 @@ class Node(NodeMoves, NodePlacement, Pictured):
         node.parent = self
         self.children.append(node)
         changed(self)
+        node._joined(self._space())
         return node
 
     def remove(self, node: Node) -> Node:
@@ -201,95 +204,6 @@ class Node(NodeMoves, NodePlacement, Pictured):
             yield from child.walk()
 
     @property
-    def source(self) -> MeshSource | None:
-        """The model file this node was read from, while it and everything below it are as read; else None.
-
-        Saving or exporting the node unchanged in the file's own format, with no options, writes the file's
-        own bytes (and the files it named beside it), so nothing is lost on the way back out.
-
-        Examples
-        --------
-        >>> from svgwriter import scene3d
-        >>> part = scene3d.load(scene3d.box().export("ply"))
-        >>> part.source.format
-        'ply'
-        >>> part.translate(1, 0, 0).source is None
-        True
-        """
-        from ._files import source_of
-
-        return source_of(self)
-
-    def save(self, path: PathLike, format: str | None = None, **options: Any) -> Path:
-        """Write this node and everything below it to a 3D model file, as seen from its parent.
-
-        Parameters
-        ----------
-        path : path
-            The file; its extension picks the format unless *format* is given. Files the format keeps
-            beside it (an OBJ's ``.mtl``) are written into the same folder.
-        format : str, optional
-            A name of ``svg.registry.mesh_format`` (``"glb"``, ``"gltf"``, ``"obj"``, ``"stl"``, ``"ply"``).
-            Defaults to None, from the extension.
-        **options
-            The format's options: ``ascii=True`` for text STL and PLY files.
-
-        Returns
-        -------
-        pathlib.Path
-            The file written.
-
-        Raises
-        ------
-        ValueError
-            If the format can't be told from the extension or only reads files.
-
-        See Also
-        --------
-        export : The file contents as bytes.
-        svgwriter.scene3d.load : Read a model file.
-
-        Examples
-        --------
-        >>> import os, tempfile
-        >>> from svgwriter import scene3d
-        >>> folder = tempfile.mkdtemp()
-        >>> scene3d.sphere(name="ball").save(os.path.join(folder, "ball.glb")).name
-        'ball.glb'
-        >>> scene3d.load(os.path.join(folder, "ball.glb")).name
-        'ball'
-        """
-        from ._files import save_node
-
-        return save_node(self, path, format, **options)
-
-    def export(self, format: str, **options: Any) -> bytes:
-        """This node and everything below it as the contents of a 3D model file, as seen from its parent.
-
-        Parameters
-        ----------
-        format : str
-            A name of ``svg.registry.mesh_format`` (``"glb"``, ``"gltf"``, ``"obj"``, ``"stl"``, ``"ply"``).
-        **options
-            The format's options: ``ascii=True`` for text STL and PLY files.
-
-        Returns
-        -------
-        bytes
-            The file contents. Formats that keep parts in files beside the main one (an OBJ's colors in a
-            ``.mtl``) leave them out; :meth:`save` writes them.
-
-        Examples
-        --------
-        >>> from svgwriter import scene3d
-        >>> scene3d.box().export("glb")[:4]
-        b'glTF'
-        """
-        from ._files import export_node
-
-        return export_node(self, format, **options)
-
-    @property
     def world_matrix(self) -> Matrix3D:
         """The map from this node's coordinates to the world's: its own :attr:`t` after every ancestor's.
 
@@ -301,11 +215,11 @@ class Node(NodeMoves, NodePlacement, Pictured):
         >>> inner.world_matrix.values[3], inner.world_matrix.values[7]
         (1.0, 2.0)
         """
-        matrix = self.t
+        matrix = self._map()
         child, node = self, self.parent
         while node is not None:
             slot = node._slot(child)
-            matrix = node.t @ (matrix if slot is None else Matrix3D.from_array(slot) @ matrix)
+            matrix = node._map() @ (matrix if slot is None else Matrix3D.from_array(slot) @ matrix)
             child, node = node, node.parent
         return matrix
 
@@ -339,7 +253,7 @@ class Node(NodeMoves, NodePlacement, Pictured):
         """
         slot = None if self.parent is None else self.parent._slot(self)
         placed = np.eye(4) if slot is None else slot
-        return _box(mesh_points(self, placed), placed @ np.asarray(self.t))
+        return _box(mesh_points(self, placed), placed @ self._to_parent())
 
     @property
     def world_bbox(self) -> BBox3D:
@@ -369,11 +283,11 @@ class Node(NodeMoves, NodePlacement, Pictured):
         slot = parent._slot(self)
         base = np.asarray(parent.world_matrix)
         placed = base if slot is None else base @ slot
-        return _box(mesh_points(self, placed), placed @ np.asarray(self.t))
+        return _box(mesh_points(self, placed), placed @ self._to_parent())
 
     def _local_bbox(self) -> BBox3D:
         """The box in the node's own coordinates, before its transform."""
-        return _box(mesh_points(self, np.linalg.inv(np.asarray(self.t))), np.eye(4))
+        return _box(mesh_points(self, np.linalg.inv(self._to_parent())), np.eye(4))
 
     def clone(self: N) -> N:
         """A copy of the node and everything below it, with no parent.
@@ -407,9 +321,10 @@ class Node(NodeMoves, NodePlacement, Pictured):
         material = vars(self).get("material")
         if material is not None:
             memo.setdefault(id(material), material)
-        source = vars(self).get("_source")
-        if source is not None:
-            memo.setdefault(id(source), source)
+        for name in ("_source", "_remake", "_remade"):
+            kept = vars(self).get(name)
+            if kept is not None:
+                memo.setdefault(id(kept), kept)
         twin = type(self).__new__(type(self))
         memo[id(self)] = twin
         for key, value in vars(self).items():
@@ -473,6 +388,15 @@ class Group3D(Node):
         A name to find the group by. Defaults to None.
     visible : bool, optional
         Whether the group's nodes are drawn. Defaults to True.
+    unit : str, optional
+        The unit of the plain numbers inside the group (``"mm"``, one of the units :class:`World` takes),
+        whatever the unit of the world it is in: a view scales the group into the world's. Defaults to None,
+        the unit of the world the group is in.
+
+    Raises
+    ------
+    ValueError
+        If *unit* names no world unit.
 
     Examples
     --------
@@ -481,7 +405,20 @@ class Group3D(Node):
     >>> _ = pair.add(scene3d.box()), pair.add(scene3d.sphere(radius=0.4)).translate(0, 1, 0)
     >>> len(pair), pair.rotate_y(30).name
     (2, 'pair')
+
+    A part drawn in millimetres, placed in a world in centimetres:
+
+    >>> world = scene3d.World(unit="cm")
+    >>> part = world.add(scene3d.Group3D(unit="mm"))
+    >>> bolt = part.add(scene3d.cylinder(radius=4, height=30))
+    >>> round(bolt.world_bbox.height, 6)
+    3.0
     """
+
+    def __init__(self, *, name: str | None = None, visible: bool = True, unit: str | None = None) -> None:
+        super().__init__(name=name, visible=visible)
+        if unit is not None:
+            self._unit = unit_name(unit)
 
 
 class World(Group3D):
@@ -491,14 +428,23 @@ class World(Group3D):
 
     Parameters
     ----------
+    unit : str, optional
+        What the world's plain numbers mean: ``"px"`` (CSS pixels, user units of the page), ``"pt"``, ``"pc"``,
+        ``"mm"``, ``"cm"``, ``"in"``, ``"Q"`` or ``"m"``. Lengths with a unit (``"2cm"``, ``svg.mm(5)``) convert
+        into it, including those given to nodes made before they join the world. Defaults to ``"px"``.
     background : color, optional
         Paint behind everything in a view of this world. Defaults to None (transparent).
-    ground : Ground or float, optional
+    ground : Ground, float or length, optional
         The level things stand on, which catches their shadows: a :class:`Ground`, or its height ``y``
         for one with planar shadows. Kept as :attr:`ground`; set it again at any time. Defaults to None,
         no shadows.
     name : str, optional
         A name for the world. Defaults to None.
+
+    Raises
+    ------
+    ValueError
+        If *unit* names no world unit.
 
     Examples
     --------
@@ -516,13 +462,34 @@ class World(Group3D):
     >>> world.ground = 0
     >>> world.ground
     Ground(y=0.0, shadow='planar', opacity=0.3, blur=2.0, color='shadow')
+
+    A world in millimetres: plain numbers are millimetres, and lengths convert, made before or after:
+
+    >>> desk = scene3d.World(unit="mm")
+    >>> plate = scene3d.box(120, 4, "8cm")
+    >>> desk.add(plate).bbox.size
+    (120.0, 4.0, 80.0)
+    >>> desk.add(scene3d.sphere(10)).above(plate, gap="1cm").bbox.bottom
+    12.0
     """
 
-    def __init__(self, *, background: ColorLike | None = None, ground: Ground | float | None = None,
-                 name: str | None = None) -> None:
-        super().__init__(name=name)
+    def __init__(self, *, unit: str = DEFAULT_UNIT, background: ColorLike | None = None,
+                 ground: Ground | LengthLike | None = None, name: str | None = None) -> None:
+        super().__init__(name=name, unit=unit)
         self.background = background
         self.ground = ground  # type: ignore[assignment]
+
+    @property
+    def unit(self) -> str:
+        """The unit of the world's plain numbers (``"px"``, ``"mm"``...), set when it is made.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.World().unit, scene3d.World(unit="mm").unit
+        ('px', 'mm')
+        """
+        return cast("str", self._unit)
 
     @property
     def ground(self) -> Ground | None:
@@ -538,8 +505,9 @@ class World(Group3D):
         return self._ground
 
     @ground.setter
-    def ground(self, value: Ground | float | None) -> None:
-        self._ground = value if value is None or isinstance(value, Ground) else Ground(value)
+    def ground(self, value: Ground | LengthLike | None) -> None:
+        level = value if value is None or isinstance(value, Ground) else Ground(value)
+        self._ground = None if level is None else level._settled(self.unit)
 
 
 def placed(node: Node, matrix: np.ndarray) -> Iterator[tuple[Node, np.ndarray]]:
@@ -559,7 +527,7 @@ def placed(node: Node, matrix: np.ndarray) -> Iterator[tuple[Node, np.ndarray]]:
     """
     if not node.visible:
         return
-    matrix = matrix @ np.asarray(node.t)
+    matrix = matrix @ node._to_parent()
     yield node, matrix
     slots = node._slots()
     for number, child in enumerate(node.children):

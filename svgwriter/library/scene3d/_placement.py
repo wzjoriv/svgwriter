@@ -6,13 +6,15 @@ Placing 3D nodes relative to points, paths and each other: ``place``, ``align``,
 from __future__ import annotations
 
 from collections.abc import Sequence
+from functools import partial
 from typing import TYPE_CHECKING, Any, Literal, TypeVar
 
 import numpy as np
 
-from ..._internal._registry import chainable
 from ._constants import AXES
-from ._math import as_point_3d, transform_points, world_length
+from ._kept import move, moves
+from ._math import as_point_3d, transform_points
+from ._units import tracking, world_length
 
 if TYPE_CHECKING:
     from ...model.transform.matrix3d import Matrix3D
@@ -50,7 +52,7 @@ class NodePlacement:
         def translate(self, dx: LengthLike, dy: LengthLike = 0.0, dz: LengthLike = 0.0, *,
                       local: bool = False) -> Any: ...
 
-    @chainable
+    @moves
     def place(self, point: Point3DLike, /, *, at: str | None = None) -> None:
         """Move the node so its origin, or the named point *at* of its box, lands on *point*; return ``self``.
 
@@ -75,7 +77,7 @@ class NodePlacement:
         here = np.asarray(self.position if at is None else self._point(at))
         self.translate(*(goal - here).tolist())
 
-    @chainable
+    @moves
     def align(self, target: Node | BBox3D | Point3DLike, at: str = "center", *, to: str | None = None,
               offset: Point3DLike = (0.0, 0.0, 0.0)) -> None:
         """Move the node so its point *at* meets the point *to* of *target*, plus *offset*; return ``self``.
@@ -128,7 +130,7 @@ class NodePlacement:
         shift = goal + as_point_3d(offset, "offset") - np.asarray(self._point(at))
         self.translate(*shift.tolist())
 
-    @chainable
+    @moves
     def right_of(self, target: Node | BBox3D, *, gap: LengthLike = 0.0, align: str = "center") -> None:
         """Sit the node *gap* to the right of *target* (along +x) and return ``self``.
 
@@ -153,7 +155,7 @@ class NodePlacement:
         """
         self._beside(target, align, "left", "right", (world_length(gap, "gap"), 0.0, 0.0))
 
-    @chainable
+    @moves
     def left_of(self, target: Node | BBox3D, *, gap: LengthLike = 0.0, align: str = "center") -> None:
         """Sit the node *gap* to the left of *target* (along -x) and return ``self``; see :meth:`right_of`.
 
@@ -165,7 +167,7 @@ class NodePlacement:
         """
         self._beside(target, align, "right", "left", (-world_length(gap, "gap"), 0.0, 0.0))
 
-    @chainable
+    @moves
     def above(self, target: Node | BBox3D, *, gap: LengthLike = 0.0, align: str = "center") -> None:
         """Stand the node *gap* above *target* (along +y) and return ``self``; see :meth:`right_of`.
 
@@ -180,7 +182,7 @@ class NodePlacement:
         """
         self._beside(target, align, "bottom", "top", (0.0, world_length(gap, "gap"), 0.0))
 
-    @chainable
+    @moves
     def below(self, target: Node | BBox3D, *, gap: LengthLike = 0.0, align: str = "center") -> None:
         """Hang the node *gap* below *target* (along -y) and return ``self``; see :meth:`above`.
 
@@ -192,7 +194,7 @@ class NodePlacement:
         """
         self._beside(target, align, "top", "bottom", (0.0, -world_length(gap, "gap"), 0.0))
 
-    @chainable
+    @moves
     def in_front_of(self, target: Node | BBox3D, *, gap: LengthLike = 0.0, align: str = "center") -> None:
         """Put the node *gap* in front of *target* (along +z, towards the viewer) and return ``self``.
 
@@ -207,7 +209,7 @@ class NodePlacement:
         """
         self._beside(target, align, "back", "front", (0.0, 0.0, world_length(gap, "gap")))
 
-    @chainable
+    @moves
     def behind(self, target: Node | BBox3D, *, gap: LengthLike = 0.0, align: str = "center") -> None:
         """Put the node *gap* behind *target* (along -z) and return ``self``; see :meth:`in_front_of`.
 
@@ -219,7 +221,7 @@ class NodePlacement:
         """
         self._beside(target, align, "front", "back", (0.0, 0.0, -world_length(gap, "gap")))
 
-    @chainable
+    @moves
     def place_along(self, path: Geometry | ArrayLike, position: LengthLike = 0.0, *,
                     by: Literal["fraction", "length"] = "fraction", at: str | None = None,
                     orient: bool = True) -> None:
@@ -361,6 +363,21 @@ def distribute(nodes: Sequence[N], axis: str = "x", *, gap: LengthLike | None = 
     if axis not in AXES:
         raise ValueError(f"axis is one of {', '.join(map(repr, AXES))}, got {axis!r}")
     index = AXES.index(axis)
+    listed = list(nodes)
+    with tracking() as seen:
+        shifts = _spread(listed, index, gap)
+    if len(listed) < 2:
+        return listed
+    for number, node in enumerate(listed):
+        if seen[0]:
+            move(node, partial(_spread_one, listed, number, index, gap))
+        else:
+            node.translate(*shifts[number])
+    return listed
+
+
+def _spread(nodes: Sequence[Node], index: int, gap: LengthLike | None) -> list[list[float]]:
+    """The moves along axis *index* that space *nodes* out, one ``[dx, dy, dz]`` per node."""
     boxes = []
     for node in nodes:
         box = node.bbox
@@ -368,7 +385,7 @@ def distribute(nodes: Sequence[N], axis: str = "x", *, gap: LengthLike | None = 
             raise TypeError(f"distribute() needs nodes that show something, {node!r} has nothing to measure")
         boxes.append(box)
     if len(boxes) < 2:
-        return list(nodes)
+        return [[0.0, 0.0, 0.0] for _ in boxes]
     sizes = [box.size[index] for box in boxes]
     start = boxes[0].low[index]
     if gap is None:
@@ -377,12 +394,18 @@ def distribute(nodes: Sequence[N], axis: str = "x", *, gap: LengthLike | None = 
     else:
         space = world_length(gap, "gap")
     edge = start
-    for node, box, size in zip(nodes, boxes, sizes, strict=True):
+    shifts = []
+    for box, size in zip(boxes, sizes, strict=True):
         shift = [0.0, 0.0, 0.0]
         shift[index] = edge - box.low[index]
-        node.translate(*shift)
+        shifts.append(shift)
         edge += size + space
-    return list(nodes)
+    return shifts
+
+
+def _spread_one(nodes: Sequence[Node], number: int, index: int, gap: LengthLike | None) -> None:
+    """Move node *number* of *nodes* to its place in :func:`distribute`, the others standing where they are."""
+    nodes[number].translate(*_spread(nodes, index, gap)[number])
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

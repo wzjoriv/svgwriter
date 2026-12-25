@@ -96,7 +96,7 @@ class Material(Pictured):
 
     def __svgwriter__(self) -> Any:
         """A sphere and a box in this material (``doc.add(material)``, notebook display)."""
-        from ..view import material_preview
+        from .._previews import material_preview
 
         return material_preview(self)
 

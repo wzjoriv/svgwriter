@@ -9,7 +9,8 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 
 from ._constants import LABEL_COLOR, LABEL_ORDER, LABEL_SIZE
-from ._math import world_length
+from ._kept import remade
+from ._units import world_length
 from .world import Node
 
 if TYPE_CHECKING:
@@ -33,7 +34,7 @@ class Label3D(Node):
     text : str
         The words, one line.
     size : float or length, optional
-        The font size in world units. Defaults to 0.25.
+        The font size in world units, or a length (``"4mm"``) in any unit. Defaults to 0.25.
     color : color, optional
         The text color: any color, or a palette name of the theme (followed like a material's).
         Defaults to ``"foreground"``, the theme's text color.
@@ -82,6 +83,9 @@ class Label3D(Node):
     True
     """
 
+    _REMADE = ("_mesh", "_size", "_curves")
+
+    @remade
     def __init__(self, text: str, *, size: LengthLike = LABEL_SIZE, color: ColorLike = LABEL_COLOR,
                  face_camera: bool = True, on_top: bool = False, segments: int | None = None,
                  tolerance: LengthLike | None = None, name: str | None = None, visible: bool = True,
@@ -146,7 +150,7 @@ class Label3D(Node):
         >>> label3_d.size
         0.5
         """
-        return self._size
+        return self._current()._size
 
     @property
     def color(self) -> ColorLike:
@@ -185,7 +189,7 @@ class Label3D(Node):
         >>> label3_d.curves, scene3d.Label3D("Mars").curves
         ({'tolerance': 0.001}, {})
         """
-        return dict(self._curves)
+        return dict(self._current()._curves)
 
     @property
     def vertices(self) -> np.ndarray:
@@ -198,18 +202,19 @@ class Label3D(Node):
         >>> label3_d.vertices[:, 2].max().item()
         0.0
         """
-        return self._mesh.vertices
+        return self._current()._mesh.vertices
 
     def _drawn(self, matrix: np.ndarray, camera: Camera | None) -> tuple[Mesh, np.ndarray]:
         """The letters and their ``(4, 4)`` world matrix: *matrix*, turned to face *camera* when the label does."""
+        letters = self._current()._mesh
         if not self.face_camera or camera is None:
-            return self._mesh, matrix
+            return letters, matrix
         turn = np.asarray(camera.world_matrix)[:3, :3]
         turn = turn / np.linalg.norm(turn, axis=0)
         facing = np.eye(4)
         facing[:3, :3] = turn * np.linalg.norm(matrix[:3, :3], axis=0)
         facing[:3, 3] = matrix[:3, 3]
-        return self._mesh, facing
+        return letters, facing
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

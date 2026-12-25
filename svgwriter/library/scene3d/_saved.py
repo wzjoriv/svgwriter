@@ -17,7 +17,8 @@ import numpy as np
 
 from ...model.color import Color
 from ...model.transform.matrix3d import Matrix3D
-from ._constants import CREASE_ANGLE, SAVED_COMPRESSION_LEVEL, SAVED_INLINE_VALUES
+from ._constants import CREASE_ANGLE, DEFAULT_UNIT, SAVED_COMPRESSION_LEVEL, SAVED_INLINE_VALUES
+from ._units import unit_name
 
 if TYPE_CHECKING:
     from .camera import Camera
@@ -183,8 +184,9 @@ def node_data(node: Node, materials: list[Material]) -> dict[str, Any]:
     Returns
     -------
     dict
-        The node's kind, name, visibility, transform (left out when it is the identity), its own
-        settings (a camera's lens, a layout's options) and its children.
+        The node's kind, name, visibility, transform (left out when it is the identity), its unit (when it sets
+        one other than a world's default, pixels), its own settings (a camera's lens, a layout's options) and its
+        children.
 
     Raises
     ------
@@ -211,6 +213,8 @@ def node_data(node: Node, materials: list[Material]) -> dict[str, Any]:
         data["visible"] = False
     if node.t.values != _IDENTITY:
         data["t"] = list(node.t.values)
+    if node.unit is not None and not (kind == "world" and node.unit == DEFAULT_UNIT):
+        data["unit"] = node.unit
     if kind == "world" and node.background is not None:  # type: ignore[attr-defined]
         data["background"] = value_data(node.background)  # type: ignore[attr-defined]
     if kind == "world" and node.ground is not None:  # type: ignore[attr-defined]
@@ -292,7 +296,7 @@ def read_node(data: dict[str, Any], materials: list[Material]) -> Node:
         from .ground import Ground
 
         ground = data.get("ground")
-        node = cls(background=read_value(data.get("background")), name=name,
+        node = cls(unit=str(data.get("unit", DEFAULT_UNIT)), background=read_value(data.get("background")), name=name,
                    ground=None if ground is None else Ground(**{key: read_value(value) for key, value in ground.items()}))
     elif "label" in data:
         settings = dict(data["label"])
@@ -325,6 +329,8 @@ def read_node(data: dict[str, Any], materials: list[Material]) -> Node:
         node = cls(name=name, visible=visible)
     node.visible = visible
     node.t = Matrix3D(tuple(data.get("t", _IDENTITY)))
+    if "unit" in data and cls.__name__ != "World":
+        node._unit = unit_name(data["unit"])
     for child in data.get("children", ()):
         node.add(read_node(child, materials))
     return node

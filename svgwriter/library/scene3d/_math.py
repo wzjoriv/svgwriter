@@ -10,56 +10,13 @@ import numpy as np
 
 from ...model.transform.matrix3d import Matrix3D
 from ._constants import DEFAULT_UP, EPSILON, VIEW_DIRECTIONS
+from ._units import world_length
 
 if TYPE_CHECKING:
-    from ...types import AngleLike, ArrayLike, LengthLike, Point3DLike
+    from ...types import AngleLike, ArrayLike, Point3DLike
 
-__all__ = ["as_degrees", "as_matrix_3d", "as_point_3d", "face_normals", "frame_at", "plain_number", "positive_lengths", "transform_normals", "transform_points", "unit",
-           "view_frame", "world_length"]
-
-
-def world_length(value: LengthLike, what: str = "length") -> float:
-    """*value* in world units: a number as is, a length with a unit (``"2cm"``, ``svg.mm(5)``) in CSS pixels.
-
-    Raises
-    ------
-    ValueError
-        If the length is relative (``%``, ``em``, ``ex``): a world has nothing to measure it against.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> from svgwriter.library.scene3d._math import world_length
-    >>> world_length(2), world_length("1in"), round(world_length(svg.mm(10)), 4)
-    (2.0, 96.0, 37.7953)
-    """
-    if isinstance(value, (int, float, np.number)) and not isinstance(value, bool):
-        return float(value)
-    from ...model.units.lengths import Length
-
-    try:
-        length = Length.from_string(value)
-    except (TypeError, ValueError) as error:
-        raise type(error)(f"a 3D {what} is a number or a length such as '2cm', got {value!r}") from None
-    if not length.absolute:
-        raise ValueError(f"a 3D {what} needs an absolute unit (px, mm, cm, in, pt...), got {value!r}")
-    return length.to_user_units()
-
-
-def positive_lengths(*sizes: LengthLike) -> tuple[float, ...]:
-    """*sizes* in world units (see :func:`world_length`), each checked to be positive.
-
-    Examples
-    --------
-    >>> from svgwriter.library.scene3d._math import positive_lengths
-    >>> positive_lengths(1, "1in")
-    (1.0, 96.0)
-    """
-    values = tuple(world_length(size, "size") for size in sizes)
-    for size in values:
-        if not size > 0:
-            raise ValueError(f"sizes are positive, got {size}")
-    return values
+__all__ = ["as_degrees", "as_matrix_3d", "as_point_3d", "face_normals", "frame_at", "plain_number", "transform_normals",
+           "transform_points", "unit", "view_frame"]
 
 
 def as_degrees(value: AngleLike, what: str = "angle") -> float:
@@ -116,7 +73,8 @@ def plain_number(value: object, what: str, hint: str) -> float:
 
 
 def as_point_3d(value: Point3DLike, what: str = "point") -> np.ndarray:
-    """*value* as a float array ``(3,)``; coordinates may be lengths with units (see :func:`world_length`).
+    """*value* as a float array ``(3,)``; coordinates may be lengths with units (see
+    :func:`~svgwriter.library.scene3d._units.world_length`).
 
     Examples
     --------

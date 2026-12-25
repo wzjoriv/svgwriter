@@ -11,7 +11,9 @@ import numpy as np
 
 from ...._internal._presets import SHAPES3D
 from .._constants import ARROW_HEAD_RADIUS, ARROW_HEAD_SHARE, ARROW_RADIUS, ARROW_SEGMENTS
-from .._math import as_point_3d, unit, world_length
+from .._kept import remade
+from .._math import as_point_3d, unit
+from .._units import world_length
 from . import Mesh
 
 if TYPE_CHECKING:
@@ -22,6 +24,7 @@ __all__ = ["arrow"]
 
 
 @SHAPES3D.register
+@remade
 def arrow(start: Point3DLike = (0.0, 0.0, 0.0), end: Point3DLike = (0.0, 1.0, 0.0), *,
           radius: LengthLike = ARROW_RADIUS, head_radius: LengthLike | None = None,
           head_length: LengthLike | None = None, segments: int = ARROW_SEGMENTS,
