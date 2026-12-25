@@ -1,30 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="1598" height="929" viewBox="-20 -20 1598 929" version="1.1">
-  <style id="sa8e89c_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sa8e89c_role-mockup-bezel { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
-.sa8e89c_role-mockup-screen { fill:#ffffff;stroke:none }
-.sa8e89c_role-mockup-status { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:700 }
-.sa8e89c_role-mockup-control { fill:#bcbfc2;stroke:none }
-.sa8e89c_role-mockup-camera { fill:#0b0c0f;stroke:none }
+  <style id="s5005b4_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s5005b4_role-mockup-bezel { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s5005b4_role-mockup-screen { fill:#ffffff;stroke:none }
+.s5005b4_role-mockup-status { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:700 }
+.s5005b4_role-mockup-control { fill:#bcbfc2;stroke:none }
+.s5005b4_role-mockup-camera { fill:#0b0c0f;stroke:none }
 /* theme scopes */
-.sa8e89c_theme-default-dark.sa8e89c_theme-default-dark.sa8e89c_role-scope { fill:#e5e7eb;color:#e5e7eb }
-.sa8e89c_theme-default-dark.sa8e89c_theme-default-dark.sa8e89c_role-mockup-bezel { fill:#1f2937;stroke:#515662;stroke-width:1px }
-.sa8e89c_theme-default-dark.sa8e89c_theme-default-dark.sa8e89c_role-mockup-screen { fill:#111827;stroke:none }
-.sa8e89c_theme-default-dark.sa8e89c_theme-default-dark.sa8e89c_role-mockup-status { fill:#e5e7eb;color:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:700 }
-.sa8e89c_theme-default-dark.sa8e89c_theme-default-dark.sa8e89c_role-mockup-control { fill:#515662;stroke:none }
-.sa8e89c_theme-default-dark.sa8e89c_theme-default-dark.sa8e89c_role-mockup-camera { fill:#0b0c0f;stroke:none }</style>
+.s5005b4_theme-default-dark.s5005b4_theme-default-dark.s5005b4_role-scope { fill:#e5e7eb;color:#e5e7eb }
+.s5005b4_theme-default-dark.s5005b4_theme-default-dark.s5005b4_role-mockup-bezel { fill:#1f2937;stroke:#515662;stroke-width:1px }
+.s5005b4_theme-default-dark.s5005b4_theme-default-dark.s5005b4_role-mockup-screen { fill:#111827;stroke:none }
+.s5005b4_theme-default-dark.s5005b4_theme-default-dark.s5005b4_role-mockup-status { fill:#e5e7eb;color:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:700 }
+.s5005b4_theme-default-dark.s5005b4_theme-default-dark.s5005b4_role-mockup-control { fill:#515662;stroke:none }
+.s5005b4_theme-default-dark.s5005b4_theme-default-dark.s5005b4_role-mockup-camera { fill:#0b0c0f;stroke:none }</style>
   <defs>
-    <clipPath id="sa8e89c_clipPath7">
+    <clipPath id="s5005b4_clipPath7">
       <rect x="14" y="14" width="300" height="600" rx="39"/>
     </clipPath>
-    <clipPath id="sa8e89c_clipPath6">
+    <clipPath id="s5005b4_clipPath6">
       <rect x="14" y="14" width="300" height="600" rx="39"/>
     </clipPath>
-    <clipPath id="sa8e89c_clipPath5">
+    <clipPath id="s5005b4_clipPath5">
       <rect x="14" y="14" width="300" height="600" rx="33"/>
     </clipPath>
-    <clipPath id="sa8e89c_clipPath4">
+    <clipPath id="s5005b4_clipPath4">
       <rect x="14" y="14" width="360" height="860" rx="39.6"/>
     </clipPath>
-    <linearGradient id="sa8e89c_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+    <linearGradient id="s5005b4_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
       <stop offset="0" stop-color="#1e3a8a"/>
       <stop offset="0.2" stop-color="#2053a1"/>
       <stop offset="0.4" stop-color="#226db8"/>
@@ -32,162 +32,162 @@
       <stop offset="0.8" stop-color="#2da2e4"/>
       <stop offset="1" stop-color="#38bdf8"/>
     </linearGradient>
-    <symbol id="sa8e89c_icon-devices-signal" viewBox="0 0 24 24">
+    <symbol id="s5005b4_icon-devices-signal" viewBox="0 0 24 24">
       <path d="M4.5 19.5 V16 M9.5 19.5 V12.5 M14.5 19.5 V9 M19.5 19.5 V5.5"/>
     </symbol>
-    <symbol id="sa8e89c_icon-devices-wifi" viewBox="0 0 24 24">
+    <symbol id="s5005b4_icon-devices-wifi" viewBox="0 0 24 24">
       <path d="M8.82 16.32 A4.5 4.5 0 0 1 15.18 16.32 M5.64 13.14 A9 9 0 0 1 18.36 13.14 M2.45 9.95 A13.5 13.5 0 0 1 21.55 9.95"/>
       <g>
         <circle cx="12" cy="19.5" r="1.5" fill="currentColor" stroke="none"/>
       </g>
     </symbol>
-    <symbol id="sa8e89c_icon-devices-battery-filled" viewBox="0 0 24 24">
+    <symbol id="s5005b4_icon-devices-battery-filled" viewBox="0 0 24 24">
       <path d="M5 7 H17 a2.5 2.5 0 0 1 2.5 2.5 V14.5 a2.5 2.5 0 0 1 -2.5 2.5 H5 a2.5 2.5 0 0 1 -2.5 -2.5 V9.5 A2.5 2.5 0 0 1 5 7 Z"/>
       <path d="M22 10.5 V13.5"/>
       <rect x="5.5" y="10" width="11" height="4" rx="0.75" fill="currentColor" stroke="none"/>
     </symbol>
   </defs>
-  <g svgwriter:color-scheme="dark" class="sa8e89c_role-scope sa8e89c_theme-default-dark" fill="#e5e7eb" color="#e5e7eb">
+  <g svgwriter:color-scheme="dark" class="s5005b4_role-scope s5005b4_theme-default-dark" fill="#e5e7eb" color="#e5e7eb">
     <g transform="translate(4 260.5)">
       <g>
-        <rect x="-3.5" y="110" width="7" height="21" rx="2.1" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-        <rect x="-3.5" y="152" width="7" height="45" rx="2.1" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-        <rect x="-3.5" y="209" width="7" height="45" rx="2.1" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-        <rect x="324.5" y="176" width="7" height="66" rx="2.1" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="-3.5" y="110" width="7" height="21" rx="2.1" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="-3.5" y="152" width="7" height="45" rx="2.1" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="-3.5" y="209" width="7" height="45" rx="2.1" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="324.5" y="176" width="7" height="66" rx="2.1" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
       </g>
-      <rect x="0" y="0" width="328" height="628" rx="53" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-      <rect x="3.5" y="3.5" width="321" height="621" rx="49.5" class="sa8e89c_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
-      <g clip-path="url(#sa8e89c_clipPath7)">
-        <rect x="14" y="14" width="300" height="600" rx="39" class="sa8e89c_role-mockup-screen" fill="#ffffff" stroke="none"/>
+      <rect x="0" y="0" width="328" height="628" rx="53" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <rect x="3.5" y="3.5" width="321" height="621" rx="49.5" class="s5005b4_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
+      <g clip-path="url(#s5005b4_clipPath7)">
+        <rect x="14" y="14" width="300" height="600" rx="39" class="s5005b4_role-mockup-screen" fill="#ffffff" stroke="none"/>
         <g transform="translate(14 14)">
-          <rect x="0" y="0" width="300" height="600" fill="url(#sa8e89c_linearGradient1) #267ac2"/>
+          <rect x="0" y="0" width="300" height="600" fill="url(#s5005b4_linearGradient1) #267ac2"/>
         </g>
         <g>
-          <rect x="122" y="24" width="84" height="30" rx="15" class="sa8e89c_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
+          <rect x="122" y="24" width="84" height="30" rx="15" class="s5005b4_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
           <circle cx="191" cy="39" r="5.5" fill="#1c2230"/>
           <circle cx="191" cy="39" r="2.475" fill="#34486b"/>
         </g>
-        <g class="sa8e89c_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700">
+        <g class="s5005b4_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700">
           <text x="80" y="50.25" font-size="15" text-anchor="middle">7:30</text>
-          <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(213 36)">
-            <use width="18" height="18" xlink:href="#sa8e89c_icon-devices-signal"/>
+          <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(213 36)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;devices.signal&quot;,&quot;size&quot;:18.0,&quot;stroke_width&quot;:2.1333333333333337}" svgwriter:hash="3184cffb8fa472a6">
+            <use width="18" height="18" xlink:href="#s5005b4_icon-devices-signal"/>
           </g>
-          <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(235 35.5)">
-            <use width="18" height="18" xlink:href="#sa8e89c_icon-devices-wifi"/>
+          <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(235 35.5)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;devices.wifi&quot;,&quot;size&quot;:18.0,&quot;stroke_width&quot;:2.1333333333333337}" svgwriter:hash="3184cffb8fa472a6">
+            <use width="18" height="18" xlink:href="#s5005b4_icon-devices-wifi"/>
           </g>
-          <g fill="none" stroke="currentColor" stroke-width="1.4769" stroke-linecap="round" stroke-linejoin="round" transform="translate(257 32)">
-            <use width="26" height="26" xlink:href="#sa8e89c_icon-devices-battery-filled"/>
+          <g fill="none" stroke="currentColor" stroke-width="1.4769" stroke-linecap="round" stroke-linejoin="round" transform="translate(257 32)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;devices.battery&quot;,&quot;size&quot;:26.0,&quot;filled&quot;:true,&quot;stroke_width&quot;:1.4769230769230772}" svgwriter:hash="980280e9577c99ed">
+            <use width="26" height="26" xlink:href="#s5005b4_icon-devices-battery-filled"/>
           </g>
         </g>
-        <rect x="110" y="600" width="108" height="5" rx="2.5" class="sa8e89c_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700"/>
+        <rect x="110" y="600" width="108" height="5" rx="2.5" class="s5005b4_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700"/>
       </g>
     </g>
     <g transform="translate(380 260.5)">
       <g>
-        <rect x="-3.5" y="110" width="7" height="21" rx="2.1" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-        <rect x="-3.5" y="152" width="7" height="45" rx="2.1" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-        <rect x="-3.5" y="209" width="7" height="45" rx="2.1" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-        <rect x="324.5" y="176" width="7" height="66" rx="2.1" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="-3.5" y="110" width="7" height="21" rx="2.1" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="-3.5" y="152" width="7" height="45" rx="2.1" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="-3.5" y="209" width="7" height="45" rx="2.1" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="324.5" y="176" width="7" height="66" rx="2.1" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
       </g>
-      <rect x="0" y="0" width="328" height="628" rx="53" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-      <rect x="3.5" y="3.5" width="321" height="621" rx="49.5" class="sa8e89c_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
-      <g clip-path="url(#sa8e89c_clipPath6)">
-        <rect x="14" y="14" width="300" height="600" rx="39" class="sa8e89c_role-mockup-screen" fill="#ffffff" stroke="none"/>
+      <rect x="0" y="0" width="328" height="628" rx="53" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <rect x="3.5" y="3.5" width="321" height="621" rx="49.5" class="s5005b4_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
+      <g clip-path="url(#s5005b4_clipPath6)">
+        <rect x="14" y="14" width="300" height="600" rx="39" class="s5005b4_role-mockup-screen" fill="#ffffff" stroke="none"/>
         <g transform="translate(14 14)">
-          <rect x="0" y="0" width="300" height="600" fill="url(#sa8e89c_linearGradient1) #267ac2"/>
+          <rect x="0" y="0" width="300" height="600" fill="url(#s5005b4_linearGradient1) #267ac2"/>
         </g>
         <g>
-          <path d="M89 14 Q95 14 95 20 V28 Q95 44 111 44 H217 Q233 44 233 28 V20 Q233 14 239 14 Z" class="sa8e89c_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
+          <path d="M89 14 Q95 14 95 20 V28 Q95 44 111 44 H217 Q233 44 233 28 V20 Q233 14 239 14 Z" class="s5005b4_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
           <rect x="148.82" y="24.5" width="30.36" height="5" rx="2.5" fill="#1c2230"/>
           <g>
             <circle cx="195.18" cy="27" r="5" fill="#1c2230"/>
             <circle cx="195.18" cy="27" r="2.25" fill="#34486b"/>
           </g>
         </g>
-        <g class="sa8e89c_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700">
+        <g class="s5005b4_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700">
           <text x="63.5" y="35.25" font-size="15" text-anchor="middle">7:30</text>
-          <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(229.5 21)">
-            <use width="18" height="18" xlink:href="#sa8e89c_icon-devices-signal"/>
+          <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(229.5 21)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;devices.signal&quot;,&quot;size&quot;:18.0,&quot;stroke_width&quot;:2.1333333333333337}" svgwriter:hash="3184cffb8fa472a6">
+            <use width="18" height="18" xlink:href="#s5005b4_icon-devices-signal"/>
           </g>
-          <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(251.5 20.5)">
-            <use width="18" height="18" xlink:href="#sa8e89c_icon-devices-wifi"/>
+          <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(251.5 20.5)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;devices.wifi&quot;,&quot;size&quot;:18.0,&quot;stroke_width&quot;:2.1333333333333337}" svgwriter:hash="3184cffb8fa472a6">
+            <use width="18" height="18" xlink:href="#s5005b4_icon-devices-wifi"/>
           </g>
-          <g fill="none" stroke="currentColor" stroke-width="1.4769" stroke-linecap="round" stroke-linejoin="round" transform="translate(273.5 17)">
-            <use width="26" height="26" xlink:href="#sa8e89c_icon-devices-battery-filled"/>
+          <g fill="none" stroke="currentColor" stroke-width="1.4769" stroke-linecap="round" stroke-linejoin="round" transform="translate(273.5 17)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;devices.battery&quot;,&quot;size&quot;:26.0,&quot;filled&quot;:true,&quot;stroke_width&quot;:1.4769230769230772}" svgwriter:hash="980280e9577c99ed">
+            <use width="26" height="26" xlink:href="#s5005b4_icon-devices-battery-filled"/>
           </g>
         </g>
-        <rect x="110" y="600" width="108" height="5" rx="2.5" class="sa8e89c_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700"/>
+        <rect x="110" y="600" width="108" height="5" rx="2.5" class="s5005b4_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700"/>
       </g>
     </g>
     <g transform="translate(756 260.5)">
       <g>
-        <rect x="-3.5" y="110" width="7" height="21" rx="2.1" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-        <rect x="-3.5" y="152" width="7" height="45" rx="2.1" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-        <rect x="-3.5" y="209" width="7" height="45" rx="2.1" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-        <rect x="324.5" y="176" width="7" height="66" rx="2.1" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="-3.5" y="110" width="7" height="21" rx="2.1" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="-3.5" y="152" width="7" height="45" rx="2.1" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="-3.5" y="209" width="7" height="45" rx="2.1" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="324.5" y="176" width="7" height="66" rx="2.1" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
       </g>
-      <rect x="0" y="0" width="328" height="628" rx="47" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-      <rect x="3.5" y="3.5" width="321" height="621" rx="43.5" class="sa8e89c_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
-      <g clip-path="url(#sa8e89c_clipPath5)">
-        <rect x="14" y="14" width="300" height="600" rx="33" class="sa8e89c_role-mockup-screen" fill="#ffffff" stroke="none"/>
+      <rect x="0" y="0" width="328" height="628" rx="47" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <rect x="3.5" y="3.5" width="321" height="621" rx="43.5" class="s5005b4_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
+      <g clip-path="url(#s5005b4_clipPath5)">
+        <rect x="14" y="14" width="300" height="600" rx="33" class="s5005b4_role-mockup-screen" fill="#ffffff" stroke="none"/>
         <g transform="translate(14 14)">
-          <rect x="0" y="0" width="300" height="600" fill="url(#sa8e89c_linearGradient1) #267ac2"/>
+          <rect x="0" y="0" width="300" height="600" fill="url(#s5005b4_linearGradient1) #267ac2"/>
         </g>
         <g>
-          <circle cx="164" cy="31" r="6.5" class="sa8e89c_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
+          <circle cx="164" cy="31" r="6.5" class="s5005b4_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
           <circle cx="164" cy="31" r="2.925" fill="#34486b"/>
         </g>
-        <g class="sa8e89c_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700">
+        <g class="s5005b4_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700">
           <text x="38" y="36.25" font-size="15" text-anchor="start">7:30</text>
-          <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(220 22)">
-            <use width="18" height="18" xlink:href="#sa8e89c_icon-devices-signal"/>
+          <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(220 22)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;devices.signal&quot;,&quot;size&quot;:18.0,&quot;stroke_width&quot;:2.1333333333333337}" svgwriter:hash="3184cffb8fa472a6">
+            <use width="18" height="18" xlink:href="#s5005b4_icon-devices-signal"/>
           </g>
-          <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(242 21.5)">
-            <use width="18" height="18" xlink:href="#sa8e89c_icon-devices-wifi"/>
+          <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(242 21.5)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;devices.wifi&quot;,&quot;size&quot;:18.0,&quot;stroke_width&quot;:2.1333333333333337}" svgwriter:hash="3184cffb8fa472a6">
+            <use width="18" height="18" xlink:href="#s5005b4_icon-devices-wifi"/>
           </g>
-          <g fill="none" stroke="currentColor" stroke-width="1.4769" stroke-linecap="round" stroke-linejoin="round" transform="translate(264 18)">
-            <use width="26" height="26" xlink:href="#sa8e89c_icon-devices-battery-filled"/>
+          <g fill="none" stroke="currentColor" stroke-width="1.4769" stroke-linecap="round" stroke-linejoin="round" transform="translate(264 18)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;devices.battery&quot;,&quot;size&quot;:26.0,&quot;filled&quot;:true,&quot;stroke_width&quot;:1.4769230769230772}" svgwriter:hash="980280e9577c99ed">
+            <use width="26" height="26" xlink:href="#s5005b4_icon-devices-battery-filled"/>
           </g>
         </g>
-        <rect x="110" y="600" width="108" height="5" rx="2.5" class="sa8e89c_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700"/>
+        <rect x="110" y="600" width="108" height="5" rx="2.5" class="s5005b4_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700"/>
       </g>
     </g>
     <g transform="translate(1149 0.5)">
       <g>
-        <rect x="-3.5" y="151.6" width="7" height="30.1" rx="2.1" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-        <rect x="-3.5" y="211.8" width="7" height="64.5" rx="2.1" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-        <rect x="-3.5" y="293.5" width="7" height="64.5" rx="2.1" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-        <rect x="384.5" y="246.2" width="7" height="94.6" rx="2.1" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="-3.5" y="151.6" width="7" height="30.1" rx="2.1" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="-3.5" y="211.8" width="7" height="64.5" rx="2.1" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="-3.5" y="293.5" width="7" height="64.5" rx="2.1" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="384.5" y="246.2" width="7" height="94.6" rx="2.1" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
       </g>
       <g>
-        <rect x="-3.5" y="418.2" width="7" height="51.6" rx="2.1" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-        <rect x="384.5" y="418.2" width="7" height="51.6" rx="2.1" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="-3.5" y="418.2" width="7" height="51.6" rx="2.1" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <rect x="384.5" y="418.2" width="7" height="51.6" rx="2.1" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
       </g>
-      <rect x="0" y="0" width="388" height="888" rx="53.6" class="sa8e89c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-      <rect x="3.5" y="3.5" width="381" height="881" rx="50.1" class="sa8e89c_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
-      <g clip-path="url(#sa8e89c_clipPath4)">
-        <rect x="14" y="14" width="360" height="860" rx="39.6" class="sa8e89c_role-mockup-screen" fill="#ffffff" stroke="none"/>
+      <rect x="0" y="0" width="388" height="888" rx="53.6" class="s5005b4_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <rect x="3.5" y="3.5" width="381" height="881" rx="50.1" class="s5005b4_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
+      <g clip-path="url(#s5005b4_clipPath4)">
+        <rect x="14" y="14" width="360" height="860" rx="39.6" class="s5005b4_role-mockup-screen" fill="#ffffff" stroke="none"/>
         <g transform="translate(-21 14) scale(1.4333)">
-          <rect x="0" y="0" width="300" height="600" fill="url(#sa8e89c_linearGradient1) #267ac2"/>
+          <rect x="0" y="0" width="300" height="600" fill="url(#s5005b4_linearGradient1) #267ac2"/>
         </g>
-        <rect x="14" y="443.25" width="360" height="1.5" class="sa8e89c_role-mockup-control" style="opacity:0.55" fill="#bcbfc2" stroke="none" opacity="0.55"/>
+        <rect x="14" y="443.25" width="360" height="1.5" class="s5005b4_role-mockup-control" style="opacity:0.55" fill="#bcbfc2" stroke="none" opacity="0.55"/>
         <g>
-          <circle cx="194" cy="31" r="6.5" class="sa8e89c_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
+          <circle cx="194" cy="31" r="6.5" class="s5005b4_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
           <circle cx="194" cy="31" r="2.925" fill="#34486b"/>
         </g>
-        <g class="sa8e89c_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700">
+        <g class="s5005b4_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700">
           <text x="38" y="36.25" font-size="15" text-anchor="start">9:41</text>
-          <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(280 22)">
-            <use width="18" height="18" xlink:href="#sa8e89c_icon-devices-signal"/>
+          <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(280 22)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;devices.signal&quot;,&quot;size&quot;:18.0,&quot;stroke_width&quot;:2.1333333333333337}" svgwriter:hash="3184cffb8fa472a6">
+            <use width="18" height="18" xlink:href="#s5005b4_icon-devices-signal"/>
           </g>
-          <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(302 21.5)">
-            <use width="18" height="18" xlink:href="#sa8e89c_icon-devices-wifi"/>
+          <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(302 21.5)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;devices.wifi&quot;,&quot;size&quot;:18.0,&quot;stroke_width&quot;:2.1333333333333337}" svgwriter:hash="3184cffb8fa472a6">
+            <use width="18" height="18" xlink:href="#s5005b4_icon-devices-wifi"/>
           </g>
-          <g fill="none" stroke="currentColor" stroke-width="1.4769" stroke-linecap="round" stroke-linejoin="round" transform="translate(324 18)">
-            <use width="26" height="26" xlink:href="#sa8e89c_icon-devices-battery-filled"/>
+          <g fill="none" stroke="currentColor" stroke-width="1.4769" stroke-linecap="round" stroke-linejoin="round" transform="translate(324 18)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;devices.battery&quot;,&quot;size&quot;:26.0,&quot;filled&quot;:true,&quot;stroke_width&quot;:1.4769230769230772}" svgwriter:hash="980280e9577c99ed">
+            <use width="26" height="26" xlink:href="#s5005b4_icon-devices-battery-filled"/>
           </g>
         </g>
-        <rect x="129.2" y="860" width="129.6" height="5" rx="2.5" class="sa8e89c_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700"/>
+        <rect x="129.2" y="860" width="129.6" height="5" rx="2.5" class="s5005b4_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700"/>
       </g>
     </g>
   </g>
