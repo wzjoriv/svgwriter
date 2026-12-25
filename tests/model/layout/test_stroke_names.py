@@ -12,19 +12,19 @@ from svgwriter.errors import ThemeError
 
 def test_stroke_takes_a_palette_name() -> None:
     card = svg.VStack(svg.rect(0, 0, 5, 5), stroke="border")
-    assert card.box is not None
+    assert card.has_box
     assert card.box.stroke == svg.themes.get("default").palette.border
 
 
 def test_stroke_takes_a_role_name() -> None:
     card = svg.VStack(svg.rect(0, 0, 5, 5), stroke="outline")
-    assert card.box is not None
+    assert card.has_box
     assert str(card.box.stroke) == "#bcbfc2"
 
 
 def test_stroke_beside_a_role_fill_keeps_both() -> None:
     card = svg.VStack(svg.rect(0, 0, 5, 5), fill="surface", stroke="border")
-    assert card.box is not None
+    assert card.has_box
     assert card.box.classes == ["role-surface"]
     assert card.box.stroke is not None
 
@@ -42,7 +42,7 @@ def stripes() -> Iterator[svg.Theme]:
 
 def test_a_custom_palette_stroke_waits_for_the_document(stripes: svg.Theme) -> None:
     card = svg.VStack(svg.rect(0, 0, 5, 5), stroke="tiger.shade", padding=2)
-    assert card.box is not None and card.box.stroke is None
+    assert card.has_box and card.box.stroke is None
     svg.Document(40, 40, theme="stripes").add(card)
     assert card.box.stroke == stripes.palette["tiger.shade"]
 

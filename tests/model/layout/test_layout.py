@@ -91,7 +91,7 @@ def test_box_takes_a_fill_role_and_goes_with_it():
     card = svg.VStack(a, padding=5, fill="surface")
     assert card.box.classes == ["role-surface"] and card.box.bbox == card.bbox
     card.fill = None
-    assert card.box is None and len(card) == 1
+    assert not card.has_box and len(card) == 1
 
 
 def test_box_fill_role_wins_over_a_system_color_of_the_same_name():

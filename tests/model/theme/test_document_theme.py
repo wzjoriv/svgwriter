@@ -323,7 +323,7 @@ class TestBoxPaints:
         tab = svg.VStack(svg.rect(0, 0, 10, 10), stroke="primary", stroke_width=(0, 0, 2, 0))
         bubble = svg.Callout(svg.text("hi"), stroke="primary")
         svg.Document(theme=other(name)).add(card, tab, bubble)
-        assert card.box is not None and bubble.box is not None
+        assert card.has_box and bubble.has_box
         assert str(card.box.stroke) == str(bubble.box.stroke) == primary(other(name))
         assert str(tab.parts.border.fill) == primary(other(name))
 
@@ -331,16 +331,16 @@ class TestBoxPaints:
         doc = svg.Document(theme=name)
         with other(name):
             card = doc.add(svg.VStack(svg.rect(0, 0, 10, 10), stroke="primary"))
-        assert card.box is not None and str(card.box.stroke) == primary(other(name))
+        assert card.has_box and str(card.box.stroke) == primary(other(name))
 
     def test_changing_the_document_theme_repaints_unless_edited(self, name: str) -> None:
         doc = svg.Document(theme=name)
         card = doc.add(svg.VStack(svg.rect(0, 0, 10, 10), stroke="primary"))
         edited = doc.add(svg.VStack(svg.rect(0, 0, 10, 10), stroke="primary"))
-        assert edited.box is not None
+        assert edited.has_box
         edited.box.stroke = "red"
         doc.theme = other(name)
-        assert card.box is not None and str(card.box.stroke) == primary(other(name))
+        assert card.has_box and str(card.box.stroke) == primary(other(name))
         assert str(edited.box.stroke) == str(svg.Color("red"))
 
     def test_an_effect_takes_the_element_theme(self, name: str) -> None:

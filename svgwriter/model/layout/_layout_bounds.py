@@ -61,7 +61,7 @@ class LayoutBounds(LayoutArranging):
     def _held_axes(self) -> tuple[bool, bool]:
         """Axes on which the layout's own box (with its :attr:`box`'s painting) bounds it in a parent layout:
         both with a box, else the fixed sides."""
-        if self.box is not None:
+        if self._drawn_box is not None:
             return True, True
         return self._width is not None, self._height is not None
 
@@ -103,7 +103,7 @@ class LayoutBounds(LayoutArranging):
     def _box_paint(self) -> BBox | None:
         """What the layout's :attr:`box` paints in its coordinates, stroke and effects included; a parent
         layout gives the layout room for it."""
-        box = self.box
+        box = self._drawn_box
         return measured_box(box.visual_bbox) if box is not None else None
 
     def _local_bbox(self) -> BBox:
@@ -171,10 +171,12 @@ class LayoutBounds(LayoutArranging):
         """
         duplicate = super()._duplicate()
         if isinstance(duplicate, LayoutState):
-            for name, part in (("_box_child", self.box), ("_border_child", self._border)):
-                if part is not None:
-                    index = next(i for i, child in enumerate(self.children) if child is part)
-                    setattr(duplicate, name, duplicate.children[index])
+            for name in ("_box_child", "_border_child"):
+                part = vars(self).get(name)
+                if part is None:
+                    continue
+                index = next((i for i, child in enumerate(self.children) if child is part), None)
+                setattr(duplicate, name, part._duplicate() if index is None else duplicate.children[index])
         if isinstance(duplicate, LayoutState):
             positions = {id(child): i for i, child in enumerate(self.children)}
             duplicate._slot_list()[:] = [duplicate.children[positions[id(child)]]  # type: ignore[misc]

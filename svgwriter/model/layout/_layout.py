@@ -175,8 +175,11 @@ class Layout(LayoutBounds):
             self.clipped = True
         self._box_options = {name: value for name, value in box.items() if value is not None}  # type: ignore[misc]
         self._build_box()
+        found = self._layout_parts()
         for name, change in (parts or {}).items():
-            part = self._layout_parts().get(name)
+            part = found.get(name)
+            if part is None and name == "box":
+                part = self._shape_box()
             if part is None:
                 continue
             for key, value in change.items():
@@ -184,6 +187,7 @@ class Layout(LayoutBounds):
                     part.attributes.pop(key, None)
                 else:
                     part.set(key, value)
+        self._place_box()
 
     def debug(self, *, labels: bool = True) -> Group:
         """A new overlay showing the layout's boxes: content, padding, gaps and sizes, for every layout inside.
@@ -219,9 +223,9 @@ class Layout(LayoutBounds):
         return overlay(self, labels)
 
     def _layout_parts(self) -> dict[str, Element]:
-        """The layout's own named parts (see :attr:`parts`): its :attr:`box`."""
+        """The layout's own named parts (see :attr:`parts`): its :attr:`box` while it is drawn."""
         found: dict[str, Element] = {}
-        for name, part in (("box", self.box), ("border", self._border)):
+        for name, part in (("box", self._drawn_box), ("border", self._border)):
             if part is not None:
                 found[name] = part
         return found
@@ -300,7 +304,7 @@ class Layout(LayoutBounds):
             params["parts"] = edits
         return params
 
-    parts = property(_parts, doc="""The layout's named parts: its :attr:`box` (a :class:`Callout` also has ``bubble`` and ``content``).
+    parts = property(_parts, doc="""The layout's named parts: its :attr:`box` while it is drawn (a :class:`Callout` also has ``bubble`` and ``content``).
 
         Edits to a part are saved with the layout and kept when it arranges again.
 

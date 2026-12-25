@@ -33,6 +33,8 @@ class LayoutState(Group):
     _stamp: tuple[object, tuple[object, ...]] | None = None
     """The generation and context of the last clean arrangement; it holds while both are unchanged."""
     _box_child: Rect | Path | None = None
+    _box_styled: dict[str, Any] | None = None
+    """The box attributes as the box parameters last styled them, to tell what was set on the box since."""
     _border_child: Path | None = None
     """The border path of a stroke whose width differs between sides."""
     _box_options: ClassVar[dict[str, Any]] = {}

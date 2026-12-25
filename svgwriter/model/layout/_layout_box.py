@@ -1,5 +1,5 @@
 """
-A layout's box: the rect behind its children, drawn from `fill`, `stroke`, `corner_radius` and `shadow`.
+A layout's box: the rect behind its children, drawn from `fill`, `stroke` and `shadow` or by styling it directly.
 """
 
 from __future__ import annotations
@@ -22,32 +22,70 @@ if TYPE_CHECKING:
     from ..theme.theme import Theme
 from ._layout_size import LayoutSizing
 
-__all__ = ['BOX_MAKERS', 'LayoutBox', 'check_radius', 'check_shadow', 'check_widths', 'single_length', 'style_border', 'style_box']
+__all__ = ['BOX_MAKERS', 'BOX_PAINTS', 'LayoutBox', 'check_radius', 'check_shadow', 'check_widths', 'paints', 'single_length',
+           'style_border', 'style_box']
 
 
 class LayoutBox(LayoutSizing):
     """The box of :class:`Layout` and its parameters."""
 
     @property
-    def box(self) -> Rect | Path | None:
-        """The rect behind the children, sized to the layout and drawn first; None until a box parameter makes one.
+    def box(self) -> Rect | Path:
+        """The rect behind the children, sized to the layout and drawn first.
 
-        `fill`, `stroke` or `shadow` make it (`stroke_width` and `corner_radius` only style it). It is a plain
-        :class:`~svgwriter.Rect` (a :class:`~svgwriter.Path` while `corner_radius` differs between corners)
-        and never a layout slot: set anything the box parameters do not cover on it
-        (``card.box.stroke_dasharray = "4 2"``, ``card.box.effect.glass()``) and it stays, since
-        arranging only sets its ``x``, ``y``, ``width``, ``height`` and ``rx`` (or ``d``).
+        `fill`, `stroke` or `shadow` draw it (`stroke_width` and `corner_radius` only style it), and so does
+        styling it directly: a fill or stroke other than ``none``, a filter or a class on it
+        (``card.box.fill = "#eef"``). It is a plain :class:`~svgwriter.Rect` (a :class:`~svgwriter.Path`
+        while `corner_radius` differs between corners) and never a layout slot: set anything the box
+        parameters do not cover on it (``card.box.stroke_dasharray = "4 2"``, ``card.box.effect.glass()``)
+        and it stays, since arranging only sets its ``x``, ``y``, ``width``, ``height`` and ``rx`` (or ``d``),
+        and a box parameter only rewrites what it styles.
+
+        The box is there when nothing draws it too, as the layout's box: it covers the layout, but it is not
+        among the children and not saved (:attr:`has_box` is False); what is set on it shows once it is drawn.
+
+        See Also
+        --------
+        has_box : Whether the box is drawn.
 
         Examples
         --------
         >>> import svgwriter as svg
         >>> card = svg.VStack(svg.rect(0, 0, 30, 10), padding=5)
-        >>> card.box is None
-        True
-        >>> card.fill = "#eef"
-        >>> card.box.bbox, str(card.box.fill)
-        (BBox(x=0.0, y=0.0, width=40.0, height=20.0), '#eeeeff')
+        >>> card.has_box, card.box.bbox
+        (False, BBox(x=0.0, y=0.0, width=40.0, height=20.0))
+        >>> card.box.fill = "#eef"
+        >>> card.has_box, card.children[0] is card.box
+        (True, True)
+        >>> card.box.fill = None
+        >>> card.fill = "surface"
+        >>> card.box.classes
+        ['role-surface']
         """
+        shape = self._box_child
+        if shape is None:
+            shape = self._shape_box()
+        self._place_box()
+        if shape.parent is not self:
+            self.settle()  # type: ignore[attr-defined]
+        return shape
+
+    @property
+    def has_box(self) -> bool:
+        """Whether the layout's :attr:`box` is drawn (and saved).
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> svg.VStack(svg.text("Hi")).has_box, svg.VStack(svg.text("Hi"), fill="surface").has_box
+        (False, True)
+        """
+        self._place_box()
+        return self._drawn_box is not None
+
+    @property
+    def _drawn_box(self) -> Rect | Path | None:
+        """The :attr:`box` when it is drawn (one of the children); None otherwise."""
         child = self._box_child
         return child if child is not None and child.parent is self else None
 
@@ -65,26 +103,60 @@ class LayoutBox(LayoutSizing):
         """Whether *child* is laid out: content other than an animation of the layout."""
         return isinstance(child, Element) and not self._is_frame(child) and child.tag not in ANIMATION_TAGS
 
-    def _build_box(self) -> None:
-        """Make, restyle or remove the :attr:`box` for the box parameters; a kept box keeps its other attributes."""
-        options = self._box_options
-        shape = self.box
-        if not any(name in options for name in BOX_MAKERS):
-            for part in (shape, self._border):
-                if part is not None:
-                    self.remove(part)
-            self._box_child = self._border_child = None
+    def _wants_box(self, shape: Element) -> bool:
+        """Whether the box *shape* is drawn: a box parameter makes it, or it paints of its own."""
+        return any(name in self._box_options for name in BOX_MAKERS) or paints(shape)
+
+    def _place_box(self) -> None:
+        """Put the :attr:`box` among the children when it is drawn, and take it out when it is not."""
+        shape = self._box_child
+        if shape is None:
             return
+        drawn = shape.parent is self
+        if self._wants_box(shape) == drawn:
+            return
+        if drawn:
+            self.remove(shape)
+        else:
+            self.insert(0, shape)
+
+    def _build_box(self) -> None:
+        """Restyle the :attr:`box` for the box parameters, made now when one draws it (else on first use)."""
+        if self._box_child is not None or any(name in self._box_options for name in BOX_MAKERS):
+            self._shape_box()
+
+    def _shape_box(self) -> Rect | Path:
+        """Make or restyle the :attr:`box` for the box parameters and draw it or not, keeping its other attributes."""
+        options = self._box_options
+        shape = self._box_child
         kind = Path if is_per_corner(options.get("corner_radius")) else Rect
         if shape is None:
             shape = Rect(0, 0, 1, 1) if kind is Rect else Path("M0 0Z")
             self._box_child = shape
-            self.insert(0, shape)
         elif type(shape) is not kind:
             shape = self._reshape_box(shape, kind)
         theme = self._paint_theme()
-        style_box(shape, options, theme)
+        self._style_box(shape, theme)
+        self._place_box()
         self._build_border(theme)
+        return shape
+
+    def _style_box(self, shape: Rect | Path, theme: Theme) -> None:
+        """Give *shape* the look of the box parameters, keeping what was set on it that this restyling leaves as it was."""
+        before = self._box_styled
+        edited = _look(shape)
+        style_box(shape, self._box_options, theme)
+        styled = _look(shape)
+        self._box_styled = styled
+        if before is None:
+            return
+        for key in edited.keys() | before.keys():
+            value = edited.get(key, _UNSET)
+            if value != before.get(key, _UNSET) and styled.get(key, _UNSET) == before.get(key, _UNSET):
+                if value is _UNSET:
+                    shape.attributes.pop(key, None)
+                else:
+                    shape.attributes[key] = value
 
     def _paint_theme(self) -> Theme:
         """The theme the box paints come from (:func:`~svgwriter.model.theme.theme.theme_for` the layout).
@@ -115,7 +187,7 @@ class LayoutBox(LayoutSizing):
         if painted is None or painted is theme or painted == theme:
             return
         border = self._border
-        shape = border if border is not None else self.box
+        shape = border if border is not None else self._drawn_box
         if shape is not None:
             probe = Path("M0 0Z")
             if border is not None:
@@ -134,10 +206,12 @@ class LayoutBox(LayoutSizing):
         for key, value in shape.attributes.items():
             if key not in BOX_GEOMETRY:
                 fresh.attributes[key] = value
-        index = next(i for i, child in enumerate(self.children) if child is shape)
-        self.remove(shape)
+        index = next((i for i, child in enumerate(self.children) if child is shape), None)
+        if index is not None:
+            self.remove(shape)
         self._box_child = fresh
-        self.insert(index, fresh)
+        if index is not None:
+            self.insert(index, fresh)
         return fresh
 
     def _build_border(self, theme: Theme) -> None:
@@ -311,9 +385,11 @@ class LayoutBox(LayoutSizing):
 
 
 BOX_MAKERS = ("fill", "stroke", "shadow")
+"""The box parameters that draw a :attr:`Layout.box` (`stroke_width` and `corner_radius` only style it)."""
 BOX_GEOMETRY = frozenset({"x", "y", "width", "height", "rx", "ry", "d"})
-"""The attributes arranging sets on the box, dropped when it turns from a rect into a path or back."""
-"""The box parameters that make a :attr:`Layout.box` (`stroke_width` and `corner_radius` only style one)."""
+"""The attributes giving the box its shape, dropped when it turns from a rect into a path or back."""
+BOX_PAINTS = ("fill", "stroke", "filter")
+"""The attributes that draw a :attr:`Layout.box` set on it directly, when they are not ``none``; so does a class."""
 
 
 def _is_color(value: str, theme: Theme) -> bool:
@@ -354,6 +430,36 @@ def check_widths(value: PaddingLike | None) -> PaddingLike | None:
         return None
     edges(value)
     return tuple(value) if _is_sequence(value) else value  # type: ignore[arg-type]
+
+
+def paints(shape: Element) -> bool:
+    """Whether *shape* paints of its own: a fill, stroke or filter other than ``none``, or a class.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.layout._layout_box import paints
+    >>> paints(svg.rect(0, 0, 4, 4, fill="none", stroke_dasharray="2 1")), paints(svg.rect(0, 0, 4, 4, fill="red"))
+    (False, True)
+    """
+    if shape.attributes.get("class"):
+        return True
+    style = shape.style
+    for key in BOX_PAINTS:
+        value = style.get(key, shape.attributes.get(key))
+        if value is not None and str(value).strip() != "none":
+            return True
+    return False
+
+
+_ARRANGED = frozenset({"x", "y", "width", "height", "d"})
+"""The box attributes arranging sets, left out of what styling compares."""
+_UNSET = object()
+
+
+def _look(shape: Element) -> dict[str, Any]:
+    """The attributes of a box *shape* that styling sets or keeps: all but those arranging sets."""
+    return {key: value for key, value in shape.attributes.items() if key not in _ARRANGED}
 
 
 def _set_d(path: Element, d: str) -> None:

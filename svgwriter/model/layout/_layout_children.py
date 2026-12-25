@@ -129,7 +129,7 @@ class LayoutChildren(LayoutBox):
         return (child for child in self.children if isinstance(child, Element) and not self._is_frame(child))
 
     def __len__(self) -> int:
-        return len(self.children) - (self.box is not None) - (self._border is not None)
+        return len(self.children) - (self._drawn_box is not None) - (self._border is not None)
 
     def _slot_list(self) -> SlotList:
         slots: SlotList = vars(self).setdefault("_slots", SlotList())
@@ -370,10 +370,10 @@ class LayoutChildren(LayoutBox):
         >>> import svgwriter as svg
         >>> card = svg.VStack(svg.rect(0, 0, 10, 10), padding=2, fill="surface")
         >>> card.clear()
-        >>> len(card), card.box is not None
+        >>> len(card), card.has_box
         (0, True)
         """
-        box, border = self.box, self._border
+        box, border = self._drawn_box, self._border
         super().clear()
         for part in (box, border):
             if part is not None:

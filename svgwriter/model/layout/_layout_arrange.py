@@ -156,7 +156,8 @@ class LayoutArranging(LayoutChildren):
         constrained = bounds != [None, None] or self._aspect_ratio is not None
         if constrained:
             outer = self._constrain_outer(outer, bounds)
-        box = self.box
+        self._place_box()
+        box = self._box_child
         items = self.slots
         flowing = [child for child in items if pin_points(child) is None]
         content = self._lay_out(flowing, outer, pad, scale)

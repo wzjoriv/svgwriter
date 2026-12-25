@@ -23,7 +23,7 @@ def test_reopened_svg_keeps_roles_positions_fonts_and_theme(tmp_path, typeface, 
     doc.save(tmp_path / "card.svg")
     back = svg.Document.open(tmp_path / "card.svg")
     group = back.root.find(svg.Group)
-    assert isinstance(group, svg.VStack) and group.box is not None
+    assert isinstance(group, svg.VStack) and group.has_box
     assert [child.get("class") for child in group.children] == ["role-surface", "role-title", "role-accent"]
     for child, box in zip(group.children, placed, strict=True):
         assert tuple(child.bbox) == pytest.approx(tuple(box), abs=0.01)
