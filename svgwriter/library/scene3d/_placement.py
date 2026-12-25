@@ -376,7 +376,7 @@ def distribute(nodes: Sequence[N], axis: str = "x", *, gap: LengthLike | None = 
     return listed
 
 
-def _spread(nodes: list[Node], index: int, gap: LengthLike | None) -> list[list[float]]:
+def _spread(nodes: Sequence[Node], index: int, gap: LengthLike | None) -> list[list[float]]:
     """The moves along axis *index* that space *nodes* out, one ``[dx, dy, dz]`` per node."""
     boxes = []
     for node in nodes:
@@ -403,7 +403,7 @@ def _spread(nodes: list[Node], index: int, gap: LengthLike | None) -> list[list[
     return shifts
 
 
-def _spread_one(nodes: list[Node], number: int, index: int, gap: LengthLike | None) -> None:
+def _spread_one(nodes: Sequence[Node], number: int, index: int, gap: LengthLike | None) -> None:
     """Move node *number* of *nodes* to its place in :func:`distribute`, the others standing where they are."""
     nodes[number].translate(*_spread(nodes, index, gap)[number])
 

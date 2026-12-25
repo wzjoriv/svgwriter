@@ -223,8 +223,8 @@ def _converted(value: Any, what: str) -> Any:
     return world_length(value, what)
 
 
-def _construct(init: Callable[..., None], cls: type, args: tuple[Any, ...], kwargs: dict[str, Any]) -> Any:
-    twin = cls.__new__(cls)
+def _construct(init: Callable[..., None], cls: type[Any], args: tuple[Any, ...], kwargs: dict[str, Any]) -> Any:
+    twin = object.__new__(cls)
     init(twin, *args, **kwargs)
     return twin
 

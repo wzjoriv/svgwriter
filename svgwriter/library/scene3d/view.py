@@ -301,7 +301,7 @@ class View3D(Group):
         self._shadow = drawn.shadow
         self._edges = lines
         self._renderer = name
-        self.__dict__[STYLED] = () if lines is None else (lines,)
+        vars(self)[STYLED] = () if lines is None else (lines,)
         remember_drawing(self)
         if not remember:
             return
