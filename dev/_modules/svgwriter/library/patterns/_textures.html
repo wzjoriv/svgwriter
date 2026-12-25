@@ -676,7 +676,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.patterns.grain(seed=1)[0].filter.element.children[0].get("baseFrequency")</span>
+<span class="sd">    &gt;&gt;&gt; grain = svg.patterns.grain(seed=1)</span>
+<span class="sd">    &gt;&gt;&gt; grain[0].filter.element.children[0].get("baseFrequency")</span>
 <span class="sd">    (0.7109375, 0.7109375)</span>
 <span class="sd">    """</span>
     <span class="n">mask</span> <span class="o">=</span> <span class="n">_mask</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="mf">1.4</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"fractal"</span><span class="p">,</span> <span class="n">seed</span><span class="p">,</span> <span class="n">slope</span><span class="o">=</span><span class="mi">4</span> <span class="o">*</span> <span class="n">amount</span><span class="p">,</span> <span class="n">intercept</span><span class="o">=-</span><span class="mf">1.6</span> <span class="o">*</span> <span class="n">amount</span><span class="p">)</span>
@@ -754,7 +755,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.patterns.clouds()[0].get("fill")</span>
+<span class="sd">    &gt;&gt;&gt; clouds = svg.patterns.clouds()</span>
+<span class="sd">    &gt;&gt;&gt; clouds[0].get("fill")</span>
 <span class="sd">    '#4a8fd8'</span>
 <span class="sd">    """</span>
     <span class="n">mask</span> <span class="o">=</span> <span class="n">_mask</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="s2">"fractal"</span><span class="p">,</span> <span class="n">seed</span><span class="p">,</span> <span class="n">slope</span><span class="o">=</span><span class="mf">3.2</span><span class="p">,</span> <span class="n">intercept</span><span class="o">=-</span><span class="mf">1.35</span><span class="p">)</span>
@@ -792,7 +794,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.patterns.marble("#3b2f2f", "#f4ede4")[0].get("fill")</span>
+<span class="sd">    &gt;&gt;&gt; marble = svg.patterns.marble("#3b2f2f", "#f4ede4")</span>
+<span class="sd">    &gt;&gt;&gt; marble[0].get("fill")</span>
 <span class="sd">    '#f4ede4'</span>
 <span class="sd">    """</span>
     <span class="n">veins</span> <span class="o">=</span> <span class="n">_mask</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">scale</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"turbulence"</span><span class="p">,</span> <span class="n">seed</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.85</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.35</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
@@ -835,7 +838,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.patterns.wood(angle=90).get("patternTransform")</span>
+<span class="sd">    &gt;&gt;&gt; wood = svg.patterns.wood(angle=90)</span>
+<span class="sd">    &gt;&gt;&gt; wood.get("patternTransform")</span>
 <span class="sd">    'rotate(90)'</span>
 <span class="sd">    """</span>
     <span class="n">grain_lines</span> <span class="o">=</span> <span class="n">_mask</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="p">(</span><span class="n">scale</span> <span class="o">*</span> <span class="mi">10</span><span class="p">,</span> <span class="n">scale</span><span class="p">),</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"fractal"</span><span class="p">,</span> <span class="n">seed</span><span class="p">,</span> <span class="n">table</span><span class="o">=</span><span class="n">WOOD_RINGS</span><span class="p">)</span>

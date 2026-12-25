@@ -1,6 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="114.2857" viewBox="-8 -8 56 32" version="1.1" font-family="sans-serif">
-  <g svgwriter:component="__docs__.Tag" svgwriter:params="{&quot;text&quot;:&quot;Sale&quot;,&quot;parts&quot;:{&quot;plate&quot;:{&quot;fill&quot;:&quot;tomato&quot;}}}" svgwriter:hash="b27edebc06927f81">
-    <rect x="0" y="0" width="40" height="16" rx="8" fill="tomato"/>
-    <text fill="white" transform="translate(3.9805 13.7188)">Sale</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="200" viewBox="-8 -8 32.1 32.1" version="1.1">
+  <style id="s077e01_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s077e01_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }
+.s077e01_role-ui-primary-on { fill:#ffffff;stroke:none;color:#ffffff;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
+  <g>
+    <rect x="0" y="0" width="16.1" height="16.1" rx="3.5" class="s077e01_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+    <path d="M3.542 8.533 L6.762 11.592 L12.558 4.83" style="fill:none;stroke:currentColor;stroke-width:2.24;stroke-linecap:round;stroke-linejoin:round" class="s077e01_role-ui-primary-on" fill="none" stroke="currentColor" color="#ffffff" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" stroke-width="2.24" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
 </svg>

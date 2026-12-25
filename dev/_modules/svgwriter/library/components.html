@@ -800,7 +800,8 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; svg.components.swatches().width &gt; 0</span>
 <span class="sd">    True</span>
-<span class="sd">    &gt;&gt;&gt; svg.components.swatches("mockups", tag="device").width &gt; 0</span>
+<span class="sd">    &gt;&gt;&gt; swatches = svg.components.swatches("mockups", tag="device")</span>
+<span class="sd">    &gt;&gt;&gt; swatches.width &gt; 0</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.._internal._messages</span><span class="w"> </span><span class="kn">import</span> <span class="n">suggest</span>

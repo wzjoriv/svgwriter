@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="365.7476" height="229.8179" viewBox="-7.7476 -4.0179 365.7476 229.8179" version="1.1">
+  <style id="s409191_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s409191_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
+.s409191_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s409191_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
+.s409191_role-chart-series-1 { fill:#0f766e;stroke:none }
+.s409191_role-chart-series-2 { fill:#4f46e5;stroke:none }</style>
+  <g svgwriter:component="charts.bar" svgwriter:params="{&quot;data&quot;:{&quot;a&quot;:[1,2],&quot;b&quot;:[3,4]},&quot;labels&quot;:null,&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;direction&quot;:&quot;vertical&quot;,&quot;stacked&quot;:false,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;value_scale&quot;:&quot;linear&quot;,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;label_every&quot;:null,&quot;colors&quot;:null}" svgwriter:hash="16c4c4fffaf729e1">
+    <g transform="translate(12.1177 203)">
+      <text x="84.4706" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s409191_role-chart-tick">1</text>
+      <text x="253.4117" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s409191_role-chart-tick">2</text>
+    </g>
+    <g transform="translate(12.1177 7.7)">
+      <line x1="0" y1="195.3" x2="337.8823" y2="195.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s409191_role-chart-grid"/>
+      <line x1="0" y1="146.475" x2="337.8823" y2="146.475" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s409191_role-chart-grid"/>
+      <line x1="0" y1="97.65" x2="337.8823" y2="97.65" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s409191_role-chart-grid"/>
+      <line x1="0" y1="48.825" x2="337.8823" y2="48.825" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s409191_role-chart-grid"/>
+      <line x1="0" y1="0" x2="337.8823" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s409191_role-chart-grid"/>
+      <text x="-6" y="199.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s409191_role-chart-tick">0</text>
+      <text x="-6" y="150.325" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s409191_role-chart-tick">1</text>
+      <text x="-6" y="101.5" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s409191_role-chart-tick">2</text>
+      <text x="-6" y="52.675" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s409191_role-chart-tick">3</text>
+      <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s409191_role-chart-tick">4</text>
+    </g>
+    <g>
+      <rect x="35.1359" y="154.175" width="59.5518" height="48.825" rx="2" fill="#0f766e" stroke="none" class="s409191_role-chart-series-1"/>
+      <rect x="204.0771" y="105.35" width="59.5518" height="97.65" rx="2" fill="#0f766e" stroke="none" class="s409191_role-chart-series-1"/>
+      <rect x="98.4888" y="56.525" width="59.5518" height="146.475" rx="2" fill="#4f46e5" stroke="none" class="s409191_role-chart-series-2"/>
+      <rect x="267.43" y="7.7" width="59.5518" height="195.3" rx="2" fill="#4f46e5" stroke="none" class="s409191_role-chart-series-2"/>
+      <line x1="12.1177" y1="203" x2="350" y2="203" fill="none" stroke="#575e66" stroke-width="1px" class="s409191_role-chart-axis"/>
+    </g>
+  </g>
+</svg>

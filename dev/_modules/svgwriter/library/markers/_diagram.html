@@ -624,7 +624,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; len(svg.markers.swept_arrow()[0].points)</span>
+<span class="sd">    &gt;&gt;&gt; swept_arrow = svg.markers.swept_arrow()</span>
+<span class="sd">    &gt;&gt;&gt; len(swept_arrow[0].points)</span>
 <span class="sd">    4</span>
 <span class="sd">    """</span>
     <span class="n">head</span> <span class="o">=</span> <span class="n">Polygon</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="n">BOX</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">BOX</span><span class="p">),</span> <span class="p">(</span><span class="n">BOX</span> <span class="o">*</span> <span class="n">SWEEP_NOTCH</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">)])</span>
@@ -652,7 +653,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.markers.harpoon()[0].tag</span>
+<span class="sd">    &gt;&gt;&gt; harpoon = svg.markers.harpoon()</span>
+<span class="sd">    &gt;&gt;&gt; harpoon[0].tag</span>
 <span class="sd">    'polygon'</span>
 <span class="sd">    """</span>
     <span class="n">edge</span> <span class="o">=</span> <span class="n">MIDDLE</span> <span class="o">+</span> <span class="n">_line</span><span class="p">(</span><span class="n">size</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
@@ -688,9 +690,11 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; [shape.tag for shape in svg.markers.hollow_arrow()]</span>
+<span class="sd">    &gt;&gt;&gt; hollow_arrow = svg.markers.hollow_arrow()</span>
+<span class="sd">    &gt;&gt;&gt; [shape.tag for shape in hollow_arrow]</span>
 <span class="sd">    ['polygon', 'path']</span>
-<span class="sd">    &gt;&gt;&gt; len(svg.markers.hollow_arrow(inside="none").children)</span>
+<span class="sd">    &gt;&gt;&gt; hollow_arrow = svg.markers.hollow_arrow(inside="none")</span>
+<span class="sd">    &gt;&gt;&gt; len(hollow_arrow.children)</span>
 <span class="sd">    1</span>
 <span class="sd">    """</span>
     <span class="n">outer</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="n">BOX</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">BOX</span><span class="p">)]</span>
@@ -718,7 +722,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.markers.hollow_diamond().get("refX")</span>
+<span class="sd">    &gt;&gt;&gt; hollow_diamond = svg.markers.hollow_diamond()</span>
+<span class="sd">    &gt;&gt;&gt; hollow_diamond.get("refX")</span>
 <span class="sd">    9.1161</span>
 <span class="sd">    """</span>
     <span class="n">outer</span> <span class="o">=</span> <span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">),</span> <span class="p">(</span><span class="n">MIDDLE</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="n">BOX</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">),</span> <span class="p">(</span><span class="n">MIDDLE</span><span class="p">,</span> <span class="n">BOX</span><span class="p">)]</span>
@@ -748,7 +753,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; [shape.tag for shape in svg.markers.ring()]</span>
+<span class="sd">    &gt;&gt;&gt; ring = svg.markers.ring()</span>
+<span class="sd">    &gt;&gt;&gt; [shape.tag for shape in ring]</span>
 <span class="sd">    ['circle', 'path']</span>
 <span class="sd">    """</span>
     <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"orient"</span><span class="p">,</span> <span class="s2">"auto"</span><span class="p">)</span>
@@ -783,7 +789,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; len(svg.markers.cross().children)</span>
+<span class="sd">    &gt;&gt;&gt; cross = svg.markers.cross()</span>
+<span class="sd">    &gt;&gt;&gt; len(cross.children)</span>
 <span class="sd">    2</span>
 <span class="sd">    """</span>
     <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"orient"</span><span class="p">,</span> <span class="s2">"auto"</span><span class="p">)</span>
@@ -827,7 +834,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; len(svg.markers.crow_foot().children), len(svg.markers.crow_foot(minimum=1).children)</span>
+<span class="sd">    &gt;&gt;&gt; many, one_or_many = svg.markers.crow_foot(), svg.markers.crow_foot(minimum=1)</span>
+<span class="sd">    &gt;&gt;&gt; len(many.children), len(one_or_many.children)</span>
 <span class="sd">    (3, 4)</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">minimum</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>

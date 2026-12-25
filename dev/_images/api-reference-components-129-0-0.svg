@@ -1,6 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="114.2857" viewBox="-8 -8 56 32" version="1.1" font-family="sans-serif">
-  <g svgwriter:component="__docs__.Tag" svgwriter:params="{&quot;text&quot;:&quot;Sale&quot;,&quot;parts&quot;:{&quot;plate&quot;:{&quot;fill&quot;:&quot;tomato&quot;}}}" svgwriter:hash="b27edebc06927f81">
-    <rect x="0" y="0" width="40" height="16" rx="8" fill="tomato"/>
-    <text fill="white" transform="translate(3.9805 13.7188)">Sale</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="109.7199" viewBox="-8 5.3246 71.2275 39.0754" version="1.1">
+  <style id="s03c832_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s03c832_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s03c832_role-ui-line { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s03c832_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }</style>
+  <g>
+    <line x1="0" y1="35.9" x2="55.2275" y2="35.9" class="s03c832_role-ui-line" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
+    <rect x="0" y="34.4" width="55.2275" height="2" class="s03c832_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+    <g>
+      <text x="27.6138" y="23.1" style="font-size:14px;text-anchor:middle;font-weight:bold" class="s03c832_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle" font-weight="bold">One</text>
+    </g>
   </g>
 </svg>

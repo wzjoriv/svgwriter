@@ -558,7 +558,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; list(svg.filters.grayscale().children[0].get("values")[:3])</span>
+<span class="sd">    &gt;&gt;&gt; grayscale = svg.filters.grayscale()</span>
+<span class="sd">    &gt;&gt;&gt; list(grayscale.children[0].get("values")[:3])</span>
 <span class="sd">    [0.2126, 0.7152, 0.0722]</span>
 <span class="sd">    """</span>
     <span class="n">keep</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">clamp01</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span>
@@ -589,7 +590,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; list(svg.filters.sepia().children[0].get("values")[:3])</span>
+<span class="sd">    &gt;&gt;&gt; sepia = svg.filters.sepia()</span>
+<span class="sd">    &gt;&gt;&gt; list(sepia.children[0].get("values")[:3])</span>
 <span class="sd">    [0.393, 0.769, 0.189]</span>
 <span class="sd">    """</span>
     <span class="n">keep</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">clamp01</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span>
@@ -620,7 +622,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.saturate(0.5).children[0].get("values")</span>
+<span class="sd">    &gt;&gt;&gt; saturate = svg.filters.saturate(0.5)</span>
+<span class="sd">    &gt;&gt;&gt; saturate.children[0].get("values")</span>
 <span class="sd">    0.5</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">FeColorMatrix</span><span class="p">(</span><span class="n">ColorMatrixType</span><span class="o">.</span><span class="n">SATURATE</span><span class="p">,</span> <span class="n">amount</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
@@ -649,7 +652,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.hue_rotate("0.5turn").children[0].get("values")</span>
+<span class="sd">    &gt;&gt;&gt; hue_rotate = svg.filters.hue_rotate("0.5turn")</span>
+<span class="sd">    &gt;&gt;&gt; hue_rotate.children[0].get("values")</span>
 <span class="sd">    180.0</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">FeColorMatrix</span><span class="p">(</span><span class="n">ColorMatrixType</span><span class="o">.</span><span class="n">HUE_ROTATE</span><span class="p">,</span> <span class="n">Angle</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">degrees</span><span class="p">)</span><span class="o">.</span><span class="n">degrees</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
@@ -678,7 +682,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.brightness(0.5).children[0].children[0].get("slope")</span>
+<span class="sd">    &gt;&gt;&gt; brightness = svg.filters.brightness(0.5)</span>
+<span class="sd">    &gt;&gt;&gt; brightness.children[0].children[0].get("slope")</span>
 <span class="sd">    0.5</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_channels</span><span class="p">(</span><span class="n">kwargs</span><span class="p">,</span> <span class="n">slope</span><span class="o">=</span><span class="n">amount</span><span class="p">)</span></div>
@@ -707,7 +712,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.contrast(2).children[0].children[0].get("intercept")</span>
+<span class="sd">    &gt;&gt;&gt; contrast = svg.filters.contrast(2)</span>
+<span class="sd">    &gt;&gt;&gt; contrast.children[0].children[0].get("intercept")</span>
 <span class="sd">    -0.5</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_channels</span><span class="p">(</span><span class="n">kwargs</span><span class="p">,</span> <span class="n">slope</span><span class="o">=</span><span class="n">amount</span><span class="p">,</span> <span class="n">intercept</span><span class="o">=</span><span class="mf">0.5</span> <span class="o">-</span> <span class="n">amount</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span></div>
@@ -735,7 +741,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.invert().children[0].children[0].get("slope")</span>
+<span class="sd">    &gt;&gt;&gt; invert = svg.filters.invert()</span>
+<span class="sd">    &gt;&gt;&gt; invert.children[0].children[0].get("slope")</span>
 <span class="sd">    -1</span>
 <span class="sd">    """</span>
     <span class="n">amount</span> <span class="o">=</span> <span class="n">clamp01</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span>
@@ -765,7 +772,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.opacity(0.25).children[0].children[0].get("slope")</span>
+<span class="sd">    &gt;&gt;&gt; opacity = svg.filters.opacity(0.25)</span>
+<span class="sd">    &gt;&gt;&gt; opacity.children[0].children[0].get("slope")</span>
 <span class="sd">    0.25</span>
 <span class="sd">    """</span>
     <span class="n">alpha</span> <span class="o">=</span> <span class="n">FeFuncA</span><span class="p">(</span><span class="n">TransferType</span><span class="o">.</span><span class="n">LINEAR</span><span class="p">,</span> <span class="n">slope</span><span class="o">=</span><span class="n">clamp01</span><span class="p">(</span><span class="n">amount</span><span class="p">))</span>

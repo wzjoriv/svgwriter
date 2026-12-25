@@ -686,10 +686,14 @@ The arguments are saved as data (see the Components guide). Inside a package, na
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">swatches</span><span class="p">()</span><span class="o">.</span><span class="n">width</span> <span class="o">&gt;</span> <span class="mi">0</span>
 <span class="go">True</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">swatches</span><span class="p">(</span><span class="s2">"mockups"</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="s2">"device"</span><span class="p">)</span><span class="o">.</span><span class="n">width</span> <span class="o">&gt;</span> <span class="mi">0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">swatches</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">components</span><span class="o">.</span><span class="n">swatches</span><span class="p">(</span><span class="s2">"mockups"</span><span class="p">,</span> <span class="n">tag</span><span class="o">=</span><span class="s2">"device"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">swatches</span><span class="o">.</span><span class="n">width</span> <span class="o">&gt;</span> <span class="mi">0</span>
 <span class="go">True</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-5-0-0.svg" />
+</figure>
 </dd></dl>
 
 <section id="mockups">
@@ -1162,10 +1166,14 @@ parameters and part edits and opens as the class.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">mockups</span><span class="o">.</span><span class="n">Phone</span><span class="p">()</span><span class="o">.</span><span class="n">radius_or</span><span class="p">(</span><span class="mi">40</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">mockups</span><span class="o">.</span><span class="n">Phone</span><span class="p">(</span><span class="n">corner_radius</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">radius_or</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">phone</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">mockups</span><span class="o">.</span><span class="n">Phone</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">phone</span><span class="o">.</span><span class="n">radius_or</span><span class="p">(</span><span class="mi">40</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">mockups</span><span class="o">.</span><span class="n">Phone</span><span class="p">(</span><span class="n">corner_radius</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">radius_or</span><span class="p">(</span><span class="mi">40</span><span class="p">)</span>
 <span class="go">(40.0, 20.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-10-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -1181,10 +1189,14 @@ four. A subclass returns its own; the base has none.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">mockups</span><span class="o">.</span><span class="n">Phone</span><span class="p">()</span><span class="o">.</span><span class="n">insets</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">phone</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">mockups</span><span class="o">.</span><span class="n">Phone</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">phone</span><span class="o">.</span><span class="n">insets</span><span class="p">()</span>
 <span class="go">(14.0, 14.0, 14.0, 14.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-11-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -1204,10 +1216,14 @@ content shows in; its face is the <code class="docutils literal notranslate"><sp
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">mockups</span><span class="o">.</span><span class="n">Mockup</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">30</span><span class="p">))</span><span class="o">.</span><span class="n">parts</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">mockup</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">mockups</span><span class="o">.</span><span class="n">Mockup</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">30</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">mockup</span><span class="o">.</span><span class="n">parts</span><span class="p">)</span>
 <span class="go">['view', 'screen']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-12-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -1278,10 +1294,14 @@ a level or no shadow.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">mockups</span><span class="o">.</span><span class="n">Phone</span><span class="p">()</span><span class="o">.</span><span class="n">screen_size</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">phone</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">mockups</span><span class="o">.</span><span class="n">Phone</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">phone</span><span class="o">.</span><span class="n">screen_size</span><span class="p">(</span><span class="kc">None</span><span class="p">)</span>
 <span class="go">(360.0, 760.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-15-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -1946,10 +1966,14 @@ numbers are <code class="docutils literal notranslate"><span class="pre">code.gu
 <dd><p>The code as lines of <code class="docutils literal notranslate"><span class="pre">(role,</span> <span class="pre">text)</span></code> runs, the role None for the text’s own color.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">CodeBlock</span><span class="p">(</span><span class="s2">"a</span><span class="se">\n</span><span class="s2">b"</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span><span class="o">.</span><span class="n">lines</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">code</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">CodeBlock</span><span class="p">(</span><span class="s2">"a</span><span class="se">\n</span><span class="s2">b"</span><span class="p">,</span> <span class="n">language</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">code</span><span class="o">.</span><span class="n">lines</span>
 <span class="go">[[(None, 'a')], [(None, 'b')]]</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-26-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -1963,10 +1987,14 @@ numbers are <code class="docutils literal notranslate"><span class="pre">code.gu
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">part</span><span class="o">.</span><span class="n">tag</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">CodeBlock</span><span class="p">(</span><span class="s2">"x = 1"</span><span class="p">)</span><span class="o">.</span><span class="n">draw</span><span class="p">()[</span><span class="mi">0</span><span class="p">]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">code_block</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">CodeBlock</span><span class="p">(</span><span class="s2">"x = 1"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="n">part</span><span class="o">.</span><span class="n">tag</span> <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">code_block</span><span class="o">.</span><span class="n">draw</span><span class="p">()[</span><span class="mi">0</span><span class="p">]]</span>
 <span class="go">['rect', 'text']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-27-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py attribute">
@@ -2223,10 +2251,14 @@ icon and title <code class="docutils literal notranslate"><span class="pre">ui.&
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Alert</span><span class="p">(</span><span class="s2">"Hi"</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">alert</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Alert</span><span class="p">(</span><span class="s2">"Hi"</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">alert</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['accent', 'plate', 'text']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-34-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py attribute">
@@ -2511,10 +2543,14 @@ replaced.</p>
 <dd><p>the first letters of the name’s first and last words.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Avatar</span><span class="p">(</span><span class="s2">"grace brewster hopper"</span><span class="p">)</span><span class="o">.</span><span class="n">initials</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Avatar</span><span class="p">(</span><span class="s2">"Linus"</span><span class="p">)</span><span class="o">.</span><span class="n">initials</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">avatar</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Avatar</span><span class="p">(</span><span class="s2">"grace brewster hopper"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">avatar</span><span class="o">.</span><span class="n">initials</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Avatar</span><span class="p">(</span><span class="s2">"Linus"</span><span class="p">)</span><span class="o">.</span><span class="n">initials</span>
 <span class="go">('GH', 'L')</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-42-0-0.svg" />
+</figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The initials shown without a picture</p>
@@ -2533,10 +2569,14 @@ replaced.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Avatar</span><span class="p">(</span><span class="s2">"Ada"</span><span class="p">)</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">avatar</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Avatar</span><span class="p">(</span><span class="s2">"Ada"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">avatar</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['plate', 'initials']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-43-0-0.svg" />
+</figure>
 </dd></dl>
 
 </dd></dl>
@@ -2615,10 +2655,14 @@ roles of its tone: <code class="docutils literal notranslate"><span class="pre">
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Badge</span><span class="p">(</span><span class="s2">"3"</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="s2">"communication.mail"</span><span class="p">)</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">badge</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Badge</span><span class="p">(</span><span class="s2">"3"</span><span class="p">,</span> <span class="n">icon</span><span class="o">=</span><span class="s2">"communication.mail"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">badge</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['plate', 'icon', 'text']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-45-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py attribute">
@@ -2782,10 +2826,14 @@ take <code class="docutils literal notranslate"><span class="pre">ui.muted</span
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Breadcrumbs</span><span class="p">([</span><span class="s2">"Home"</span><span class="p">])</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">breadcrumbs</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Breadcrumbs</span><span class="p">([</span><span class="s2">"Home"</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">breadcrumbs</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['items', 'separators']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-50-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py attribute">
@@ -2978,10 +3026,14 @@ it a link in a browser.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="n">icon</span><span class="o">=</span><span class="s2">"ui.plus"</span><span class="p">)</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">button</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Button</span><span class="p">(</span><span class="n">icon</span><span class="o">=</span><span class="s2">"ui.plus"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">button</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['plate', 'icon']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-55-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py attribute">
@@ -3141,10 +3193,14 @@ title takes the <code class="docutils literal notranslate"><span class="pre">ui.
 <dd><p>The title at the top, or None; set when the card is made.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Card</span><span class="p">(</span><span class="s2">"Body"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Heading"</span><span class="p">)</span><span class="o">.</span><span class="n">title</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Card</span><span class="p">(</span><span class="s2">"Body"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Heading"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">title</span>
 <span class="go">'Heading'</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-60-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -3153,10 +3209,14 @@ title takes the <code class="docutils literal notranslate"><span class="pre">ui.
 <dd><p>The muted line under the title, or None; set when the card is made.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Card</span><span class="p">(</span><span class="n">subtitle</span><span class="o">=</span><span class="s2">"Updated today"</span><span class="p">)</span><span class="o">.</span><span class="n">subtitle</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Card</span><span class="p">(</span><span class="n">subtitle</span><span class="o">=</span><span class="s2">"Updated today"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span><span class="o">.</span><span class="n">subtitle</span>
 <span class="go">'Updated today'</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-61-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -3170,11 +3230,15 @@ title takes the <code class="docutils literal notranslate"><span class="pre">ui.
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">params</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Card</span><span class="p">(</span><span class="s2">"Body"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Heading"</span><span class="p">)</span><span class="o">.</span><span class="n">to_params</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Card</span><span class="p">(</span><span class="s2">"Body"</span><span class="p">,</span> <span class="n">title</span><span class="o">=</span><span class="s2">"Heading"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">params</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">to_params</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">params</span><span class="p">[</span><span class="s2">"title"</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">params</span><span class="p">[</span><span class="s2">"children"</span><span class="p">])</span>
 <span class="go">('Heading', 1)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-62-0-0.svg" />
+</figure>
 </dd></dl>
 
 </dd></dl>
@@ -3390,10 +3454,14 @@ replaced.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">ChatBubble</span><span class="p">(</span><span class="s2">"Hi"</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="s2">"9:41"</span><span class="p">)</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">chat_bubble</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">ChatBubble</span><span class="p">(</span><span class="s2">"Hi"</span><span class="p">,</span> <span class="n">time</span><span class="o">=</span><span class="s2">"9:41"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">chat_bubble</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['row', 'bubble', 'content', 'time']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-67-0-0.svg" />
+</figure>
 </dd></dl>
 
 </dd></dl>
@@ -3466,10 +3534,14 @@ text size by default): the box is 1.15 times the font size across.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Checkbox</span><span class="p">(</span><span class="n">checked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">checkbox</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Checkbox</span><span class="p">(</span><span class="n">checked</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">checkbox</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['box', 'mark']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-69-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py attribute">
@@ -3604,10 +3676,14 @@ is at the origin. <code class="docutils literal notranslate"><span class="pre">f
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Divider</span><span class="p">()</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">lines</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Divider</span><span class="p">(</span><span class="s2">"or"</span><span class="p">)</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">lines</span><span class="p">)</span>
 <span class="go">(1, 2)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Divider</span><span class="p">(</span><span class="s2">"Details"</span><span class="p">,</span> <span class="n">text_align</span><span class="o">=</span><span class="s2">"start"</span><span class="p">)</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">divider</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Divider</span><span class="p">(</span><span class="s2">"Details"</span><span class="p">,</span> <span class="n">text_align</span><span class="o">=</span><span class="s2">"start"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">divider</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">text</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
 <span class="go">0.0</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-73-0-0.svg" />
+</figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.ui.Divider.defaults">
 <span class="sig-name descname"><span class="pre">defaults</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{}</span></span><a class="headerlink" href="#svgwriter.library.ui.Divider.defaults" title="Link to this definition">¶</a></dt>
@@ -3732,10 +3808,14 @@ replaced.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Divider</span><span class="p">(</span><span class="s2">"or"</span><span class="p">)</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">divider</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Divider</span><span class="p">(</span><span class="s2">"or"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">divider</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['lines', 'text']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-77-0-0.svg" />
+</figure>
 </dd></dl>
 
 </dd></dl>
@@ -3791,10 +3871,14 @@ signs). The caps take the <code class="docutils literal notranslate"><span class
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Kbd</span><span class="p">(</span><span class="s2">"Esc"</span><span class="p">)</span><span class="o">.</span><span class="n">draw</span><span class="p">()[</span><span class="s2">"keys"</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">kbd</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Kbd</span><span class="p">(</span><span class="s2">"Esc"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">kbd</span><span class="o">.</span><span class="n">draw</span><span class="p">()[</span><span class="s2">"keys"</span><span class="p">])</span>
 <span class="go">1</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-79-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py attribute">
@@ -3970,10 +4054,14 @@ The top left corner is at the origin. <code class="docutils literal notranslate"
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">KeyValueList</span><span class="p">([(</span><span class="s2">"a"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)])</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">key_value_list</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">KeyValueList</span><span class="p">([(</span><span class="s2">"a"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">key_value_list</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['keys', 'values', 'dividers']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-84-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py attribute">
@@ -4163,10 +4251,14 @@ as is. Defaults to None, no label.</p></li>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">ProgressBar</span><span class="p">(</span><span class="mf">0.4</span><span class="p">)</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">progress_bar</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">ProgressBar</span><span class="p">(</span><span class="mf">0.4</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">progress_bar</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['track', 'bar']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-89-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py attribute">
@@ -4449,10 +4541,14 @@ replaced.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">ProgressRing</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">progress_ring</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">ProgressRing</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">None</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">progress_ring</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['track', 'bar']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-97-0-0.svg" />
+</figure>
 </dd></dl>
 
 </dd></dl>
@@ -4614,10 +4710,14 @@ replaced.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Radio</span><span class="p">()</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">radio</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Radio</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">radio</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['circle']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-102-0-0.svg" />
+</figure>
 </dd></dl>
 
 </dd></dl>
@@ -4789,10 +4889,14 @@ replaced.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Rating</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">draw</span><span class="p">()[</span><span class="s2">"filled"</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">rating</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Rating</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">rating</span><span class="o">.</span><span class="n">draw</span><span class="p">()[</span><span class="s2">"filled"</span><span class="p">])</span>
 <span class="go">0</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-107-0-0.svg" />
+</figure>
 </dd></dl>
 
 </dd></dl>
@@ -4971,10 +5075,14 @@ replaced.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Slider</span><span class="p">()</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">slider</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Slider</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">slider</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['track', 'bar', 'knob']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-112-0-0.svg" />
+</figure>
 </dd></dl>
 
 </dd></dl>
@@ -5157,10 +5265,14 @@ replaced.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Stat</span><span class="p">(</span><span class="s2">"98%"</span><span class="p">)</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">stat</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Stat</span><span class="p">(</span><span class="s2">"98%"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">stat</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['value']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-117-0-0.svg" />
+</figure>
 </dd></dl>
 
 </dd></dl>
@@ -5348,10 +5460,14 @@ replaced.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Steps</span><span class="p">([</span><span class="s2">"Start"</span><span class="p">,</span> <span class="s2">"End"</span><span class="p">])</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">steps</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Steps</span><span class="p">([</span><span class="s2">"Start"</span><span class="p">,</span> <span class="s2">"End"</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">steps</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['lines', 'markers', 'names']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-122-0-0.svg" />
+</figure>
 </dd></dl>
 
 </dd></dl>
@@ -5450,10 +5566,14 @@ as Python writes them.</p></li>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Table</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]],</span> <span class="n">header</span><span class="o">=</span><span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">],</span> <span class="n">zebra</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">table</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Table</span><span class="p">([[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]],</span> <span class="n">header</span><span class="o">=</span><span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">],</span> <span class="n">zebra</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">table</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['stripes', 'header', 'rules', 'cells']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-124-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py attribute">
@@ -5631,10 +5751,14 @@ The rule takes <code class="docutils literal notranslate"><span class="pre">ui.l
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Tabs</span><span class="p">([</span><span class="s2">"One"</span><span class="p">])</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">tabs</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Tabs</span><span class="p">([</span><span class="s2">"One"</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">tabs</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['rule', 'indicator', 'titles']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-129-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py attribute">
@@ -5935,10 +6059,14 @@ replaced.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Timeline</span><span class="p">([(</span><span class="s2">"Mon"</span><span class="p">,</span> <span class="s2">"Start"</span><span class="p">)])</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">timeline</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Timeline</span><span class="p">([(</span><span class="s2">"Mon"</span><span class="p">,</span> <span class="s2">"Start"</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">timeline</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['line', 'dots', 'dates', 'titles', 'texts']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-137-0-0.svg" />
+</figure>
 </dd></dl>
 
 </dd></dl>
@@ -6008,10 +6136,14 @@ text size by default): the track is 1.45 times the font size tall and 2.6 times 
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Toggle</span><span class="p">()</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">toggle</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ui</span><span class="o">.</span><span class="n">Toggle</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">toggle</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['track', 'knob']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-components-139-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py attribute">

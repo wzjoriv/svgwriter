@@ -561,7 +561,8 @@
 <span class="sd">    &gt;&gt;&gt; box = heart(50, 50, 40).bbox</span>
 <span class="sd">    &gt;&gt;&gt; round(box.width, 1), round(box.height, 1)</span>
 <span class="sd">    (40.0, 38.0)</span>
-<span class="sd">    &gt;&gt;&gt; heart(10).bbox.center.x == 0</span>
+<span class="sd">    &gt;&gt;&gt; shape = heart(10)</span>
+<span class="sd">    &gt;&gt;&gt; shape.bbox.center.x == 0</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
 
@@ -737,7 +738,8 @@
 <span class="sd">    12</span>
 <span class="sd">    &gt;&gt;&gt; cross(0, 0, 30, thickness=6).bbox.width</span>
 <span class="sd">    30.0</span>
-<span class="sd">    &gt;&gt;&gt; cross(30).bbox.width</span>
+<span class="sd">    &gt;&gt;&gt; shape = cross(30)</span>
+<span class="sd">    &gt;&gt;&gt; shape.bbox.width</span>
 <span class="sd">    30.0</span>
 <span class="sd">    """</span>
     <span class="n">thickness</span> <span class="o">=</span> <span class="n">size</span> <span class="o">*</span> <span class="n">CROSS_THICKNESS_RATIO</span> <span class="k">if</span> <span class="n">thickness</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">thickness</span>

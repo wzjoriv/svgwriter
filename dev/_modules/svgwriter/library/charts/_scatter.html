@@ -593,7 +593,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.charts.Scatter([1, 2], [3, 4], name="trials").series_names()</span>
+<span class="sd">        &gt;&gt;&gt; scatter = svg.charts.Scatter([1, 2], [3, 4], name="trials")</span>
+<span class="sd">        &gt;&gt;&gt; scatter.series_names()</span>
 <span class="sd">        ['trials']</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">]</span></div>
@@ -761,7 +762,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.charts.Histogram({"before": [1, 2, 2], "after": [2, 3, 3]}).series_names()</span>
+<span class="sd">        &gt;&gt;&gt; histogram = svg.charts.Histogram({"before": [1, 2, 2], "after": [2, 3, 3]})</span>
+<span class="sd">        &gt;&gt;&gt; histogram.series_names()</span>
 <span class="sd">        ['before', 'after']</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_series</span><span class="p">())</span></div>

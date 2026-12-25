@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="127.0994" height="200" viewBox="-15.44 -18.1919 30.88 48.5919" version="1.1">
+  <style id="sc70df8_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sc70df8_role-map-text { fill:#1f2933;stroke:#ffffff;stroke-opacity:0.85;stroke-width:2px;stroke-linejoin:round;paint-order:stroke;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px }
+.sc70df8_role-map-furniture { fill:#1f2933;stroke:#1f2933;stroke-width:1px }
+.sc70df8_role-map-furniture-light { fill:#ffffff;stroke:#1f2933;stroke-width:1px }</style>
+  <g>
+    <g>
+      <path d="M0 0 L-7.04 22 L0 15.84 Z" style="stroke-width:0.8" fill="#1f2933" stroke="#1f2933" class="sc70df8_role-map-furniture" stroke-width="0.8"/>
+      <path d="M0 0 L7.04 22 L0 15.84 Z" style="stroke-width:0.8" fill="#ffffff" stroke="#1f2933" class="sc70df8_role-map-furniture-light" stroke-width="0.8"/>
+    </g>
+    <text x="0" y="-3" text-anchor="middle" fill="#1f2933" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2px" stroke-linejoin="round" paint-order="stroke" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" class="sc70df8_role-map-text">N</text>
+  </g>
+</svg>

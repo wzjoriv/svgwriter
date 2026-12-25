@@ -563,7 +563,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.blur((6, 0)).children[0].get("stdDeviation")</span>
+<span class="sd">    &gt;&gt;&gt; blur = svg.filters.blur((6, 0))</span>
+<span class="sd">    &gt;&gt;&gt; blur.children[0].get("stdDeviation")</span>
 <span class="sd">    (6, 0)</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">FeGaussianBlur</span><span class="p">(</span><span class="n">radius</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
@@ -600,9 +601,11 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; [child.tag for child in svg.filters.glow(3).children]</span>
+<span class="sd">    &gt;&gt;&gt; glow = svg.filters.glow(3)</span>
+<span class="sd">    &gt;&gt;&gt; [child.tag for child in glow.children]</span>
 <span class="sd">    ['feGaussianBlur', 'feMerge']</span>
-<span class="sd">    &gt;&gt;&gt; [child.tag for child in svg.filters.glow(3, color="gold").children]</span>
+<span class="sd">    &gt;&gt;&gt; glow = svg.filters.glow(3, color="gold")</span>
+<span class="sd">    &gt;&gt;&gt; [child.tag for child in glow.children]</span>
 <span class="sd">    ['feGaussianBlur', 'feFlood', 'feComposite', 'feMerge']</span>
 <span class="sd">    """</span>
     <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"margin"</span><span class="p">,</span> <span class="n">WIDE_MARGIN</span><span class="p">)</span>
@@ -648,7 +651,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; [child.tag for child in svg.filters.inner_glow(color="gold")]</span>
+<span class="sd">    &gt;&gt;&gt; inner_glow = svg.filters.inner_glow(color="gold")</span>
+<span class="sd">    &gt;&gt;&gt; [child.tag for child in inner_glow]</span>
 <span class="sd">    ['feGaussianBlur', 'feComposite', 'feFlood', 'feComposite', 'feMerge']</span>
 <span class="sd">    """</span>
     <span class="n">blurred</span> <span class="o">=</span> <span class="n">FeGaussianBlur</span><span class="p">(</span><span class="n">radius</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">)</span>
@@ -690,7 +694,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; [child.tag for child in svg.filters.bloom()]</span>
+<span class="sd">    &gt;&gt;&gt; bloom = svg.filters.bloom()</span>
+<span class="sd">    &gt;&gt;&gt; [child.tag for child in bloom]</span>
 <span class="sd">    ['feComponentTransfer', 'feColorMatrix', 'feGaussianBlur', 'feComposite']</span>
 <span class="sd">    """</span>
     <span class="n">slope</span> <span class="o">=</span> <span class="mi">1</span> <span class="o">/</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">threshold</span><span class="p">,</span> <span class="mf">1e-6</span><span class="p">)</span>
@@ -730,7 +735,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; str(svg.filters.soft_focus().children[-1].get("mode"))</span>
+<span class="sd">    &gt;&gt;&gt; soft_focus = svg.filters.soft_focus()</span>
+<span class="sd">    &gt;&gt;&gt; str(soft_focus.children[-1].get("mode"))</span>
 <span class="sd">    'lighten'</span>
 <span class="sd">    """</span>
     <span class="n">soft</span> <span class="o">=</span> <span class="n">FeGaussianBlur</span><span class="p">(</span><span class="n">radius</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_GRAPHIC</span><span class="p">)</span>
@@ -869,7 +875,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.inner_shadow().children[2].get("operator")</span>
+<span class="sd">    &gt;&gt;&gt; inner_shadow = svg.filters.inner_shadow()</span>
+<span class="sd">    &gt;&gt;&gt; inner_shadow.children[2].get("operator")</span>
 <span class="sd">    &lt;CompositeOperator.OUT: 'out'&gt;</span>
 <span class="sd">    """</span>
     <span class="n">blurred</span> <span class="o">=</span> <span class="n">FeGaussianBlur</span><span class="p">(</span><span class="n">blur</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">)</span>
@@ -907,7 +914,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; sum(child.tag == "feOffset" for child in svg.filters.long_shadow(length=15).children)</span>
+<span class="sd">    &gt;&gt;&gt; long_shadow = svg.filters.long_shadow(length=15)</span>
+<span class="sd">    &gt;&gt;&gt; sum(child.tag == "feOffset" for child in long_shadow.children)</span>
 <span class="sd">    4</span>
 <span class="sd">    """</span>
     <span class="n">kwargs</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"margin"</span><span class="p">,</span> <span class="n">WIDE_MARGIN</span><span class="p">)</span>

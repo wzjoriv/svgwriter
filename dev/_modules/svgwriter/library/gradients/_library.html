@@ -585,9 +585,11 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; len(svg.gradients.blend("red", "blue").children)</span>
+<span class="sd">    &gt;&gt;&gt; blend = svg.gradients.blend("red", "blue")</span>
+<span class="sd">    &gt;&gt;&gt; len(blend.children)</span>
 <span class="sd">    6</span>
-<span class="sd">    &gt;&gt;&gt; len(svg.gradients.blend(svg.colors.colormaps.viridis).children)</span>
+<span class="sd">    &gt;&gt;&gt; blend = svg.gradients.blend(svg.colors.colormaps.viridis)</span>
+<span class="sd">    &gt;&gt;&gt; len(blend.children)</span>
 <span class="sd">    10</span>
 <span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
@@ -625,7 +627,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.gradients.sunset().children[0].get("stop-color").hex</span>
+<span class="sd">    &gt;&gt;&gt; sunset = svg.gradients.sunset()</span>
+<span class="sd">    &gt;&gt;&gt; sunset.children[0].get("stop-color").hex</span>
 <span class="sd">    '#2b1055'</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">Colormap</span><span class="p">(</span><span class="n">SUNSET</span><span class="p">)</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
@@ -653,7 +656,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; len(svg.gradients.ocean().children)</span>
+<span class="sd">    &gt;&gt;&gt; ocean = svg.gradients.ocean()</span>
+<span class="sd">    &gt;&gt;&gt; len(ocean.children)</span>
 <span class="sd">    21</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">Colormap</span><span class="p">(</span><span class="n">OCEAN</span><span class="p">)</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
@@ -683,7 +687,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; len(svg.gradients.metallic("gold").children)</span>
+<span class="sd">    &gt;&gt;&gt; metallic = svg.gradients.metallic("gold")</span>
+<span class="sd">    &gt;&gt;&gt; len(metallic.children)</span>
 <span class="sd">    6</span>
 <span class="sd">    """</span>
     <span class="n">color</span> <span class="o">=</span> <span class="n">as_color</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>
@@ -717,7 +722,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; len(svg.gradients.iridescent().children)</span>
+<span class="sd">    &gt;&gt;&gt; iridescent = svg.gradients.iridescent()</span>
+<span class="sd">    &gt;&gt;&gt; len(iridescent.children)</span>
 <span class="sd">    7</span>
 <span class="sd">    """</span>
     <span class="n">count</span> <span class="o">=</span> <span class="n">IRIDESCENT_STEPS</span>

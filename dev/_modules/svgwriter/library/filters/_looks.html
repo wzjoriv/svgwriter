@@ -581,7 +581,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.sharpen(2).children[0].get("kernelMatrix")[4]</span>
+<span class="sd">    &gt;&gt;&gt; sharpen = svg.filters.sharpen(2)</span>
+<span class="sd">    &gt;&gt;&gt; sharpen.children[0].get("kernelMatrix")[4]</span>
 <span class="sd">    9</span>
 <span class="sd">    """</span>
     <span class="n">edge</span> <span class="o">=</span> <span class="o">-</span><span class="n">amount</span>
@@ -618,7 +619,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; values = svg.filters.posterize(2).children[0].children[0].get("tableValues")</span>
+<span class="sd">    &gt;&gt;&gt; posterize = svg.filters.posterize(2)</span>
+<span class="sd">    &gt;&gt;&gt; values = posterize.children[0].children[0].get("tableValues")</span>
 <span class="sd">    &gt;&gt;&gt; values[0], values[-1]</span>
 <span class="sd">    (0.0, 1.0)</span>
 <span class="sd">    """</span>
@@ -647,7 +649,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; str(svg.filters.threshold().children[0].get("type"))</span>
+<span class="sd">    &gt;&gt;&gt; threshold = svg.filters.threshold()</span>
+<span class="sd">    &gt;&gt;&gt; str(threshold.children[0].get("type"))</span>
 <span class="sd">    'matrix'</span>
 <span class="sd">    """</span>
     <span class="n">steep</span> <span class="o">=</span> <span class="mf">255.0</span>
@@ -676,7 +679,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; list(svg.filters.solarize().children[0].children[0].get("tableValues"))</span>
+<span class="sd">    &gt;&gt;&gt; solarize = svg.filters.solarize()</span>
+<span class="sd">    &gt;&gt;&gt; list(solarize.children[0].children[0].get("tableValues"))</span>
 <span class="sd">    [0, 1, 0]</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_tables</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">kwargs</span><span class="p">,</span> <span class="n">margin</span><span class="o">=</span><span class="s2">"0%"</span><span class="p">,</span> <span class="n">extent</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">)</span></div>
@@ -711,7 +715,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; [child.tag for child in svg.filters.mosaic().children]</span>
+<span class="sd">    &gt;&gt;&gt; mosaic = svg.filters.mosaic()</span>
+<span class="sd">    &gt;&gt;&gt; [child.tag for child in mosaic.children]</span>
 <span class="sd">    ['feFlood', 'feComposite', 'feTile', 'feComposite', 'feOffset', 'feMorphology']</span>
 <span class="sd">    """</span>
     <span class="n">dot</span> <span class="o">=</span> <span class="n">FeFlood</span><span class="p">(</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">MOSAIC_DOT</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">MOSAIC_DOT</span><span class="p">)</span>
@@ -823,7 +828,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; line = svg.filters.scanlines(4).children[0]</span>
+<span class="sd">    &gt;&gt;&gt; scanlines = svg.filters.scanlines(4)</span>
+<span class="sd">    &gt;&gt;&gt; line = scanlines.children[0]</span>
 <span class="sd">    &gt;&gt;&gt; line.get("height"), line.get("flood-opacity")</span>
 <span class="sd">    (2.0, 0.35)</span>
 <span class="sd">    """</span>
@@ -859,7 +865,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.vignette().get("primitiveUnits")</span>
+<span class="sd">    &gt;&gt;&gt; vignette = svg.filters.vignette()</span>
+<span class="sd">    &gt;&gt;&gt; vignette.get("primitiveUnits")</span>
 <span class="sd">    'objectBoundingBox'</span>
 <span class="sd">    """</span>
     <span class="n">edge</span> <span class="o">=</span> <span class="n">FeGaussianBlur</span><span class="p">(</span><span class="n">spread</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">)</span>
@@ -901,7 +908,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.noise(seed=2).children[0].get("seed")</span>
+<span class="sd">    &gt;&gt;&gt; noise = svg.filters.noise(seed=2)</span>
+<span class="sd">    &gt;&gt;&gt; noise.children[0].get("seed")</span>
 <span class="sd">    2</span>
 <span class="sd">    """</span>
     <span class="n">static</span> <span class="o">=</span> <span class="n">FeTurbulence</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">TurbulenceType</span><span class="o">.</span><span class="n">FRACTAL_NOISE</span><span class="p">)</span>

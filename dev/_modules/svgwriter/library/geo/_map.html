@@ -643,7 +643,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.geo.Map(center=(8.69, 49.41), dist=500).crs.split()[0]</span>
+<span class="sd">        &gt;&gt;&gt; site = svg.geo.Map(center=(8.69, 49.41), dist=500)</span>
+<span class="sd">        &gt;&gt;&gt; site.crs.split()[0]</span>
 <span class="sd">        '+proj=aeqd'</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">projection</span><span class="o">.</span><span class="n">crs</span>
@@ -655,7 +656,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.geo.Map(center=(0, 0), dist=100, width=150).width</span>
+<span class="sd">        &gt;&gt;&gt; site = svg.geo.Map(center=(0, 0), dist=100, width=150)</span>
+<span class="sd">        &gt;&gt;&gt; site.width</span>
 <span class="sd">        150.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">projection</span><span class="o">.</span><span class="n">width</span>
@@ -667,7 +669,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.geo.Map(center=(0, 0), dist=100, width=150).height</span>
+<span class="sd">        &gt;&gt;&gt; site = svg.geo.Map(center=(0, 0), dist=100, width=150)</span>
+<span class="sd">        &gt;&gt;&gt; site.height</span>
 <span class="sd">        150.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">projection</span><span class="o">.</span><span class="n">height</span>
@@ -679,7 +682,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.geo.Map(center=(0, 0), dist=100).layers)</span>
+<span class="sd">        &gt;&gt;&gt; site = svg.geo.Map(center=(0, 0), dist=100)</span>
+<span class="sd">        &gt;&gt;&gt; list(site.layers)</span>
 <span class="sd">        ['Background']</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="p">{</span><span class="nb">str</span><span class="p">(</span><span class="n">child</span><span class="o">.</span><span class="n">label</span><span class="p">):</span> <span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Layer</span><span class="p">)}</span>

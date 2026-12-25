@@ -675,10 +675,14 @@ replaced.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Legend</span><span class="p">([(</span><span class="s2">"Park"</span><span class="p">,</span> <span class="s2">"map.park"</span><span class="p">,</span> <span class="s2">"area"</span><span class="p">)])</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">legend</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Legend</span><span class="p">([(</span><span class="s2">"Park"</span><span class="p">,</span> <span class="s2">"map.park"</span><span class="p">,</span> <span class="s2">"area"</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">legend</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['panel', 'swatches', 'names']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-geo-5-0-0.svg" />
+</figure>
 </dd></dl>
 
 </dd></dl>
@@ -773,10 +777,14 @@ the local projection needs pyproj (<code class="docutils literal notranslate"><s
 <dd><p>The map’s CRS as text, ready for <code class="docutils literal notranslate"><span class="pre">gdf.to_crs(m.crs)</span></code>.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mf">8.69</span><span class="p">,</span> <span class="mf">49.41</span><span class="p">),</span> <span class="n">dist</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span><span class="o">.</span><span class="n">crs</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">site</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mf">8.69</span><span class="p">,</span> <span class="mf">49.41</span><span class="p">),</span> <span class="n">dist</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">site</span><span class="o">.</span><span class="n">crs</span><span class="o">.</span><span class="n">split</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
 <span class="go">'+proj=aeqd'</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-geo-8-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -785,10 +793,14 @@ the local projection needs pyproj (<code class="docutils literal notranslate"><s
 <dd><p>The page width of the map in user units.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">dist</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span><span class="o">.</span><span class="n">width</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">site</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">dist</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">site</span><span class="o">.</span><span class="n">width</span>
 <span class="go">150.0</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-geo-9-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -797,10 +809,14 @@ the local projection needs pyproj (<code class="docutils literal notranslate"><s
 <dd><p>The page height of the map in user units.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">dist</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span><span class="o">.</span><span class="n">height</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">site</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">dist</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">site</span><span class="o">.</span><span class="n">height</span>
 <span class="go">150.0</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-geo-10-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -809,10 +825,14 @@ the local projection needs pyproj (<code class="docutils literal notranslate"><s
 <dd><p>The map’s layers by name, bottom first.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">dist</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span><span class="o">.</span><span class="n">layers</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">site</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">dist</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">site</span><span class="o">.</span><span class="n">layers</span><span class="p">)</span>
 <span class="go">['Background']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-geo-11-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -875,10 +895,14 @@ or none (False). Defaults to <code class="docutils literal notranslate"><span cl
 and <code class="docutils literal notranslate"><span class="pre">letter</span></code> (<code class="docutils literal notranslate"><span class="pre">map.text</span></code>).</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">NorthArrow</span><span class="p">()</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">letter</span><span class="o">.</span><span class="n">text_content</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">north_arrow</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">NorthArrow</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">north_arrow</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">letter</span><span class="o">.</span><span class="n">text_content</span>
 <span class="go">'N'</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-geo-13-0-0.svg" />
+</figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.geo.NorthArrow.size">
 <span class="sig-name descname"><span class="pre">size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.library.geo.NorthArrow.size" title="Link to this definition">¶</a></dt>
@@ -900,10 +924,14 @@ and <code class="docutils literal notranslate"><span class="pre">letter</span></
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">NorthArrow</span><span class="p">()</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">north_arrow</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">NorthArrow</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">north_arrow</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['arrow', 'letter']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-geo-14-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1030,11 +1058,15 @@ land, never a stretched one. <code class="docutils literal notranslate"><span cl
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">projection</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mf">8.69</span><span class="p">,</span> <span class="mf">49.41</span><span class="p">),</span> <span class="n">dist</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span><span class="o">.</span><span class="n">projection</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">site</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mf">8.69</span><span class="p">,</span> <span class="mf">49.41</span><span class="p">),</span> <span class="n">dist</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">projection</span> <span class="o">=</span> <span class="n">site</span><span class="o">.</span><span class="n">projection</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">projection</span><span class="o">.</span><span class="n">scale</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">projection</span><span class="o">.</span><span class="n">meters_per_unit</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
 <span class="go">(0.2, 5.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-geo-18-0-0.svg" />
+</figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.geo.Projection.crs">
 <span class="sig-name descname"><span class="pre">crs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#svgwriter.library.geo.Projection.crs" title="Link to this definition">¶</a></dt>
@@ -1073,10 +1105,14 @@ land, never a stretched one. <code class="docutils literal notranslate"><span cl
 <dd><p>Longitude and latitude of the middle of the page.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mf">8.69</span><span class="p">,</span> <span class="mf">49.41</span><span class="p">),</span> <span class="n">dist</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span><span class="o">.</span><span class="n">projection</span><span class="o">.</span><span class="n">center</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">site</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mf">8.69</span><span class="p">,</span> <span class="mf">49.41</span><span class="p">),</span> <span class="n">dist</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">site</span><span class="o">.</span><span class="n">projection</span><span class="o">.</span><span class="n">center</span><span class="p">]</span>
 <span class="go">[8.69, 49.41]</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-geo-20-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -1085,10 +1121,14 @@ land, never a stretched one. <code class="docutils literal notranslate"><span cl
 <dd><p>Ground meters per user unit, measured east-west through the middle of the page (great-circle distance).</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mf">8.69</span><span class="p">,</span> <span class="mf">49.41</span><span class="p">),</span> <span class="n">dist</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span><span class="o">.</span><span class="n">projection</span><span class="o">.</span><span class="n">meters_per_unit</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">site</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mf">8.69</span><span class="p">,</span> <span class="mf">49.41</span><span class="p">),</span> <span class="n">dist</span><span class="o">=</span><span class="mi">1000</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">site</span><span class="o">.</span><span class="n">projection</span><span class="o">.</span><span class="n">meters_per_unit</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
 <span class="go">5.0</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-geo-21-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -1097,10 +1137,14 @@ land, never a stretched one. <code class="docutils literal notranslate"><span cl
 <dd><p>Degrees clockwise from page up to north, in the middle of the page (0 when north is straight up).</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mf">8.69</span><span class="p">,</span> <span class="mf">49.41</span><span class="p">),</span> <span class="n">dist</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span><span class="o">.</span><span class="n">projection</span><span class="o">.</span><span class="n">north_angle</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">site</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">Map</span><span class="p">(</span><span class="n">center</span><span class="o">=</span><span class="p">(</span><span class="mf">8.69</span><span class="p">,</span> <span class="mf">49.41</span><span class="p">),</span> <span class="n">dist</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">site</span><span class="o">.</span><span class="n">projection</span><span class="o">.</span><span class="n">north_angle</span>
 <span class="go">0.0</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-geo-22-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -1218,10 +1262,14 @@ yourself.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">ScaleBar</span><span class="p">()</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scale_bar</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">ScaleBar</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">scale_bar</span><span class="o">.</span><span class="n">draw</span><span class="p">())</span>
 <span class="go">['bar', 'labels']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-geo-26-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py attribute">

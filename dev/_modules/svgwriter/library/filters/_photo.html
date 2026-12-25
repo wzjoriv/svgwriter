@@ -593,7 +593,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; [child.tag for child in svg.filters.faded().children]</span>
+<span class="sd">    &gt;&gt;&gt; faded = svg.filters.faded()</span>
+<span class="sd">    &gt;&gt;&gt; [child.tag for child in faded.children]</span>
 <span class="sd">    ['feColorMatrix', 'feColorMatrix']</span>
 <span class="sd">    """</span>
     <span class="n">lift</span> <span class="o">=</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">amount</span>
@@ -629,7 +630,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.warm(1).children[0].get("values")[0]</span>
+<span class="sd">    &gt;&gt;&gt; warm = svg.filters.warm(1)</span>
+<span class="sd">    &gt;&gt;&gt; warm.children[0].get("values")[0]</span>
 <span class="sd">    1.15</span>
 <span class="sd">    """</span>
     <span class="n">shift</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mf">0.15</span> <span class="o">*</span> <span class="n">amount</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="mf">0.03</span> <span class="o">*</span> <span class="n">amount</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">amount</span><span class="p">)</span>
@@ -658,7 +660,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.cool(1).children[0].get("values")[12]</span>
+<span class="sd">    &gt;&gt;&gt; cool = svg.filters.cool(1)</span>
+<span class="sd">    &gt;&gt;&gt; cool.children[0].get("values")[12]</span>
 <span class="sd">    1.15</span>
 <span class="sd">    """</span>
     <span class="n">shift</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="mf">0.2</span> <span class="o">*</span> <span class="n">amount</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="mf">0.02</span> <span class="o">*</span> <span class="n">amount</span><span class="p">,</span> <span class="mi">1</span> <span class="o">+</span> <span class="mf">0.15</span> <span class="o">*</span> <span class="n">amount</span><span class="p">)</span>
@@ -687,7 +690,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; [child.tag for child in svg.filters.noir().children]</span>
+<span class="sd">    &gt;&gt;&gt; noir = svg.filters.noir()</span>
+<span class="sd">    &gt;&gt;&gt; [child.tag for child in noir.children]</span>
 <span class="sd">    ['feColorMatrix']</span>
 <span class="sd">    """</span>
     <span class="n">row</span> <span class="o">=</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">amount</span> <span class="o">*</span> <span class="n">weight</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span> <span class="k">for</span> <span class="n">weight</span> <span class="ow">in</span> <span class="n">REC709_LUMA</span><span class="p">]</span> <span class="o">+</span> <span class="p">[</span><span class="mf">0.0</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">-</span> <span class="n">amount</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">6</span><span class="p">)]</span>
@@ -717,7 +721,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; str(svg.filters.chromatic_aberration().children[-1].get("mode"))</span>
+<span class="sd">    &gt;&gt;&gt; chromatic_aberration = svg.filters.chromatic_aberration()</span>
+<span class="sd">    &gt;&gt;&gt; str(chromatic_aberration.children[-1].get("mode"))</span>
 <span class="sd">    'screen'</span>
 <span class="sd">    """</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">channel</span><span class="p">(</span><span class="n">index</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">dx</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">FilterPrimitive</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
@@ -758,7 +763,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; [child.tag for child in svg.filters.sketch().children]</span>
+<span class="sd">    &gt;&gt;&gt; sketch = svg.filters.sketch()</span>
+<span class="sd">    &gt;&gt;&gt; [child.tag for child in sketch.children]</span>
 <span class="sd">    ['feColorMatrix', 'feConvolveMatrix', 'feColorMatrix']</span>
 <span class="sd">    """</span>
     <span class="n">gray</span> <span class="o">=</span> <span class="n">FeColorMatrix</span><span class="p">(</span><span class="n">ColorMatrixType</span><span class="o">.</span><span class="n">MATRIX</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">REC709_LUMA</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">REC709_LUMA</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="nb">list</span><span class="p">(</span><span class="n">REC709_LUMA</span><span class="p">)</span> <span class="o">+</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
@@ -795,7 +801,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.frosted().children[1].tag</span>
+<span class="sd">    &gt;&gt;&gt; frosted = svg.filters.frosted()</span>
+<span class="sd">    &gt;&gt;&gt; frosted.children[1].tag</span>
 <span class="sd">    'feDisplacementMap'</span>
 <span class="sd">    """</span>
     <span class="n">speckle</span> <span class="o">=</span> <span class="n">FeTurbulence</span><span class="p">(</span><span class="mf">0.9</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">TurbulenceType</span><span class="o">.</span><span class="n">FRACTAL_NOISE</span><span class="p">)</span>
@@ -829,7 +836,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.neon("magenta").children[-1].tag</span>
+<span class="sd">    &gt;&gt;&gt; neon = svg.filters.neon("magenta")</span>
+<span class="sd">    &gt;&gt;&gt; neon.children[-1].tag</span>
 <span class="sd">    'feMerge'</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">color</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -871,7 +879,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.watercolor().children[0].get("numOctaves")</span>
+<span class="sd">    &gt;&gt;&gt; watercolor = svg.filters.watercolor()</span>
+<span class="sd">    &gt;&gt;&gt; watercolor.children[0].get("numOctaves")</span>
 <span class="sd">    4</span>
 <span class="sd">    """</span>
     <span class="n">paper</span> <span class="o">=</span> <span class="n">FeTurbulence</span><span class="p">(</span><span class="mf">0.04</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">TurbulenceType</span><span class="o">.</span><span class="n">FRACTAL_NOISE</span><span class="p">)</span>
@@ -909,7 +918,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; [child.tag for child in svg.filters.vintage().children]</span>
+<span class="sd">    &gt;&gt;&gt; vintage = svg.filters.vintage()</span>
+<span class="sd">    &gt;&gt;&gt; [child.tag for child in vintage.children]</span>
 <span class="sd">    ['feColorMatrix', 'feGaussianBlur', 'feColorMatrix', 'feComposite']</span>
 <span class="sd">    """</span>
     <span class="n">amount</span> <span class="o">=</span> <span class="n">clamp01</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span>
@@ -958,7 +968,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; [child.tag for child in svg.filters.cartoon()]</span>
+<span class="sd">    &gt;&gt;&gt; cartoon = svg.filters.cartoon()</span>
+<span class="sd">    &gt;&gt;&gt; [child.tag for child in cartoon]</span>
 <span class="sd">    ['feComponentTransfer', 'feColorMatrix', 'feConvolveMatrix', 'feColorMatrix', 'feComposite']</span>
 <span class="sd">    """</span>
     <span class="n">table</span> <span class="o">=</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">staircase</span><span class="p">(</span><span class="n">levels</span><span class="p">)]</span>
@@ -1046,7 +1057,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; [child.tag for child in svg.filters.night_vision()][:3]</span>
+<span class="sd">    &gt;&gt;&gt; night_vision = svg.filters.night_vision()</span>
+<span class="sd">    &gt;&gt;&gt; [child.tag for child in night_vision][:3]</span>
 <span class="sd">    ['feColorMatrix', 'feTurbulence', 'feColorMatrix']</span>
 <span class="sd">    """</span>
     <span class="n">lift</span> <span class="o">=</span> <span class="n">NIGHT_VISION_LIFT</span>
@@ -1132,7 +1144,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.xray().children[0].get("values")[4]</span>
+<span class="sd">    &gt;&gt;&gt; xray = svg.filters.xray()</span>
+<span class="sd">    &gt;&gt;&gt; xray.children[0].get("values")[4]</span>
 <span class="sd">    0.78</span>
 <span class="sd">    """</span>
     <span class="n">rows</span> <span class="o">=</span> <span class="n">_brightness_rows</span><span class="p">(</span><span class="n">XRAY_TINT</span><span class="p">,</span> <span class="n">invert</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>

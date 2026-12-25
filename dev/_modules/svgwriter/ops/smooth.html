@@ -566,7 +566,9 @@
 <span class="sd">    'M0 0 C3.3333 3.3333 6.6667 10 10 10 C13.3333 10 16.6667 3.3333 20 0'</span>
 <span class="sd">    &gt;&gt;&gt; str(svg.ops.smooth("M0 0 L10 10 L20 0", tension=1))</span>
 <span class="sd">    'M0 0 C0 0 10 10 10 10 C10 10 20 0 20 0'</span>
-<span class="sd">    &gt;&gt;&gt; len(svg.ops.corners(svg.ops.smooth(svg.rect(0, 0, 10, 10), keep=0)))</span>
+<span class="sd">    &gt;&gt;&gt; square = svg.rect(0, 0, 10, 10)</span>
+<span class="sd">    &gt;&gt;&gt; blob = svg.ops.smooth(square, keep=0)</span>
+<span class="sd">    &gt;&gt;&gt; len(svg.ops.corners(blob))</span>
 <span class="sd">    1</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="mf">0.0</span> <span class="o">&lt;=</span> <span class="nb">float</span><span class="p">(</span><span class="n">tension</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">1.0</span><span class="p">:</span>

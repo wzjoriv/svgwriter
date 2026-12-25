@@ -1,23 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="69.2272" viewBox="-1.5391 7.3604 72.0312 24.9326" version="1.1">
-  <style type="text/css">.s5c19c8-filtered-1{filter:url(#s5c19c8-filter1)}</style>
-  <defs>
-    <filter id="s5c19c8-filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feFlood id="s5c19c8-feFlood1" flood-color="#ff004d" result="feFlood1-out"/>
-      <feComposite id="s5c19c8-feComposite1" in="feFlood1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
-      <feOffset id="s5c19c8-feOffset1" in="feComposite1-out" dx="2" dy="0" result="feOffset1-out">
-        <animate attributeName="dx" values="2;-3;4;0;-2;3;1" calcMode="discrete" dur="1.4s" repeatCount="indefinite"/>
-      </feOffset>
-      <feFlood id="s5c19c8-feFlood2" flood-color="#00e5ff" result="feFlood2-out"/>
-      <feComposite id="s5c19c8-feComposite2" in="feFlood2-out" in2="SourceAlpha" operator="in" result="feComposite2-out"/>
-      <feOffset id="s5c19c8-feOffset2" in="feComposite2-out" dx="-2" dy="0" result="feOffset2-out">
-        <animate attributeName="dx" values="-2;3;-4;0;2;-3;-1" calcMode="discrete" dur="1.4s" repeatCount="indefinite"/>
-      </feOffset>
-      <feMerge>
-        <feMergeNode in="feOffset1-out"/>
-        <feMergeNode in="feOffset2-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-  <text x="0" y="30" font-size="30" class="s5c19c8-filtered-1">Error</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="141.6058" viewBox="-8.5 -8.5 137 97" version="1.1">
+  <g>
+    <linearGradient id="s6f8bd9_linearGradient1" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0" stop-color="#440154"/>
+      <stop offset="0.1111" stop-color="#482878"/>
+      <stop offset="0.2222" stop-color="#3e4989"/>
+      <stop offset="0.3333" stop-color="#31688e"/>
+      <stop offset="0.4444" stop-color="#26828e"/>
+      <stop offset="0.5556" stop-color="#1f9e89"/>
+      <stop offset="0.6667" stop-color="#35b779"/>
+      <stop offset="0.7778" stop-color="#6ece58"/>
+      <stop offset="0.8889" stop-color="#b5de2b"/>
+      <stop offset="1" stop-color="#fde725"/>
+    </linearGradient>
+    <rect x="0" y="0" width="120" height="80" fill="url(#s6f8bd9_linearGradient1) #54896e" stroke="#bbbbbb" stroke-width="1"/>
+  </g>
 </svg>

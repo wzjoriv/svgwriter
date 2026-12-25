@@ -585,7 +585,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.ui.Card("Body", title="Heading").title</span>
+<span class="sd">        &gt;&gt;&gt; card = svg.ui.Card("Body", title="Heading")</span>
+<span class="sd">        &gt;&gt;&gt; card.title</span>
 <span class="sd">        'Heading'</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_title</span>
@@ -597,7 +598,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.ui.Card(subtitle="Updated today").subtitle</span>
+<span class="sd">        &gt;&gt;&gt; card = svg.ui.Card(subtitle="Updated today")</span>
+<span class="sd">        &gt;&gt;&gt; card.subtitle</span>
 <span class="sd">        'Updated today'</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_subtitle</span>
@@ -615,7 +617,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; params = svg.ui.Card("Body", title="Heading").to_params()</span>
+<span class="sd">        &gt;&gt;&gt; card = svg.ui.Card("Body", title="Heading")</span>
+<span class="sd">        &gt;&gt;&gt; params = card.to_params()</span>
 <span class="sd">        &gt;&gt;&gt; params["title"], len(params["children"])</span>
 <span class="sd">        ('Heading', 1)</span>
 <span class="sd">        """</span>

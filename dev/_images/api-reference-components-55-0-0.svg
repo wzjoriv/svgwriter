@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="155.2511" viewBox="-8 -8 65.7 51" version="1.1">
+  <style id="s2f0905_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s2f0905_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }
+.s2f0905_role-ui-primary-on { fill:#ffffff;stroke:none;color:#ffffff;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
+  <defs>
+    <symbol id="s2f0905_icon-ui-plus" viewBox="0 0 24 24">
+      <path d="M12 5 V19 M5 12 H19"/>
+    </symbol>
+  </defs>
+  <g>
+    <rect x="0" y="0" width="49.7" height="35" rx="6.3" class="s2f0905_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+    <g class="s2f0905_role-ui-primary-on" fill="#ffffff" stroke="none" color="#ffffff" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(16.1 8.75)">
+        <use width="17.5" height="17.5" xlink:href="#s2f0905_icon-ui-plus"/>
+      </g>
+    </g>
+  </g>
+</svg>

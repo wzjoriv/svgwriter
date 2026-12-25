@@ -744,7 +744,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.patterns.scales(size=10).get("height")</span>
+<span class="sd">    &gt;&gt;&gt; scales = svg.patterns.scales(size=10)</span>
+<span class="sd">    &gt;&gt;&gt; scales.get("height")</span>
 <span class="sd">    5.0</span>
 <span class="sd">    """</span>
     <span class="n">radius</span> <span class="o">=</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">2</span>
@@ -833,7 +834,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; len(svg.patterns.plaid().children)</span>
+<span class="sd">    &gt;&gt;&gt; plaid = svg.patterns.plaid()</span>
+<span class="sd">    &gt;&gt;&gt; len(plaid.children)</span>
 <span class="sd">    8</span>
 <span class="sd">    """</span>
     <span class="n">bands</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
@@ -875,7 +877,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.patterns.crosses(gap=10).get("width")</span>
+<span class="sd">    &gt;&gt;&gt; crosses = svg.patterns.crosses(gap=10)</span>
+<span class="sd">    &gt;&gt;&gt; crosses.get("width")</span>
 <span class="sd">    10</span>
 <span class="sd">    """</span>
     <span class="n">middle</span> <span class="o">=</span> <span class="n">gap</span> <span class="o">/</span> <span class="mi">2</span>

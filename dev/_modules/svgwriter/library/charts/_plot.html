@@ -558,7 +558,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; isinstance(svg.charts.Line([1, 2]), svg.charts.PlotLayer)</span>
+<span class="sd">    &gt;&gt;&gt; line = svg.charts.Line([1, 2])</span>
+<span class="sd">    &gt;&gt;&gt; isinstance(line, svg.charts.PlotLayer)</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
 
@@ -679,7 +680,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.charts.Line({"north": [1, 2], "south": [2, 1]}).series_names()</span>
+<span class="sd">        &gt;&gt;&gt; line = svg.charts.Line({"north": [1, 2], "south": [2, 1]})</span>
+<span class="sd">        &gt;&gt;&gt; line.series_names()</span>
 <span class="sd">        ['north', 'south']</span>
 <span class="sd">        """</span>
         <span class="k">raise</span> <span class="ne">NotImplementedError</span></div>
@@ -703,7 +705,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; isinstance(svg.charts.Bar([3, 1, 2]), svg.charts.Chart)</span>
+<span class="sd">    &gt;&gt;&gt; bar = svg.charts.Bar([3, 1, 2])</span>
+<span class="sd">    &gt;&gt;&gt; isinstance(bar, svg.charts.Chart)</span>
 <span class="sd">    True</span>
 <span class="sd">    """</span>
 
@@ -774,7 +777,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; len(svg.charts.Line([1, 3, 2]).draw()) &gt; 2</span>
+<span class="sd">        &gt;&gt;&gt; line = svg.charts.Line([1, 3, 2])</span>
+<span class="sd">        &gt;&gt;&gt; len(line.draw()) &gt; 2</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="n">placed</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_placed</span><span class="p">()</span>

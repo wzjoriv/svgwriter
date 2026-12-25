@@ -562,7 +562,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; box = svg.paths.cloud(50, 50, 80).bbox</span>
+<span class="sd">    &gt;&gt;&gt; cloud = svg.paths.cloud(50, 50, 80)</span>
+<span class="sd">    &gt;&gt;&gt; box = cloud.bbox</span>
 <span class="sd">    &gt;&gt;&gt; round(box.width), round(box.height)</span>
 <span class="sd">    (80, 48)</span>
 <span class="sd">    """</span>
@@ -648,7 +649,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; box = svg.paths.seal(40).bbox</span>
+<span class="sd">    &gt;&gt;&gt; seal = svg.paths.seal(40)</span>
+<span class="sd">    &gt;&gt;&gt; box = seal.bbox</span>
 <span class="sd">    &gt;&gt;&gt; round(box.width, 1), round(box.center.x, 6)</span>
 <span class="sd">    (40.0, 0.0)</span>
 <span class="sd">    """</span>
@@ -693,7 +695,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.paths.ribbon(0, 0, 100, 20).points[:3].tolist()</span>
+<span class="sd">    &gt;&gt;&gt; ribbon = svg.paths.ribbon(0, 0, 100, 20)</span>
+<span class="sd">    &gt;&gt;&gt; ribbon.points[:3].tolist()</span>
 <span class="sd">    [[0.0, 0.0], [100.0, 0.0], [92.0, 10.0]]</span>
 <span class="sd">    """</span>
     <span class="n">cut</span> <span class="o">=</span> <span class="n">height</span> <span class="o">*</span> <span class="n">RIBBON_NOTCH</span> <span class="k">if</span> <span class="n">notch</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">notch</span>
@@ -728,7 +731,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; box = svg.paths.page(0, 0, 80, 50).bbox</span>
+<span class="sd">    &gt;&gt;&gt; page = svg.paths.page(0, 0, 80, 50)</span>
+<span class="sd">    &gt;&gt;&gt; box = page.bbox</span>
 <span class="sd">    &gt;&gt;&gt; round(box.width), round(box.height)</span>
 <span class="sd">    (80, 50)</span>
 <span class="sd">    """</span>
@@ -765,7 +769,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.paths.cylinder(0, 0, 60, 80).bbox</span>
+<span class="sd">    &gt;&gt;&gt; cylinder = svg.paths.cylinder(0, 0, 60, 80)</span>
+<span class="sd">    &gt;&gt;&gt; cylinder.bbox</span>
 <span class="sd">    BBox(x=0.0, y=0.0, width=60.0, height=80.0)</span>
 <span class="sd">    """</span>
     <span class="n">depth</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">height</span> <span class="o">*</span> <span class="n">CYLINDER_CAP</span><span class="p">,</span> <span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span> <span class="k">if</span> <span class="n">cap</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">cap</span>
@@ -801,7 +806,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.paths.decision(0, 0, 80, 40).points.tolist()</span>
+<span class="sd">    &gt;&gt;&gt; decision = svg.paths.decision(0, 0, 80, 40)</span>
+<span class="sd">    &gt;&gt;&gt; decision.points.tolist()</span>
 <span class="sd">    [[40.0, 0.0], [80.0, 20.0], [40.0, 40.0], [0.0, 20.0]]</span>
 <span class="sd">    """</span>
     <span class="n">cx</span><span class="p">,</span> <span class="n">cy</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">y</span> <span class="o">+</span> <span class="n">height</span> <span class="o">/</span> <span class="mi">2</span>
@@ -836,7 +842,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.paths.parallelogram(0, 0, 100, 20).points.tolist()</span>
+<span class="sd">    &gt;&gt;&gt; parallelogram = svg.paths.parallelogram(0, 0, 100, 20)</span>
+<span class="sd">    &gt;&gt;&gt; parallelogram.points.tolist()</span>
 <span class="sd">    [[8.0, 0.0], [100.0, 0.0], [92.0, 20.0], [0.0, 20.0]]</span>
 <span class="sd">    """</span>
     <span class="n">lean</span> <span class="o">=</span> <span class="n">height</span> <span class="o">*</span> <span class="n">PARALLELOGRAM_SLANT</span> <span class="k">if</span> <span class="n">slant</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">slant</span>

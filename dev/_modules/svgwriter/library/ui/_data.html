@@ -650,7 +650,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.ui.Table([[1, 2]], header=["a", "b"], zebra=False).draw())</span>
+<span class="sd">        &gt;&gt;&gt; table = svg.ui.Table([[1, 2]], header=["a", "b"], zebra=False)</span>
+<span class="sd">        &gt;&gt;&gt; list(table.draw())</span>
 <span class="sd">        ['stripes', 'header', 'rules', 'cells']</span>
 <span class="sd">        """</span>
         <span class="n">heading</span><span class="p">,</span> <span class="n">rows</span> <span class="o">=</span> <span class="n">table_cells</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">rows</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">header</span><span class="p">)</span>
@@ -765,7 +766,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.ui.KeyValueList([("a", 1)]).draw())</span>
+<span class="sd">        &gt;&gt;&gt; key_value_list = svg.ui.KeyValueList([("a", 1)])</span>
+<span class="sd">        &gt;&gt;&gt; list(key_value_list.draw())</span>
 <span class="sd">        ['keys', 'values', 'dividers']</span>
 <span class="sd">        """</span>
         <span class="n">pairs</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">items</span><span class="o">.</span><span class="n">items</span><span class="p">())</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">items</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">)</span> <span class="k">else</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">items</span><span class="p">)</span>
@@ -868,7 +870,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.ui.Stat("98%").draw())</span>
+<span class="sd">        &gt;&gt;&gt; stat = svg.ui.Stat("98%")</span>
+<span class="sd">        &gt;&gt;&gt; list(stat.draw())</span>
 <span class="sd">        ['value']</span>
 <span class="sd">        """</span>
         <span class="n">good</span> <span class="o">=</span> <span class="n">check</span><span class="p">(</span><span class="s2">"stat"</span><span class="p">,</span> <span class="s2">"good"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">good</span><span class="p">,</span> <span class="p">(</span><span class="s2">"up"</span><span class="p">,</span> <span class="s2">"down"</span><span class="p">))</span>
@@ -1000,7 +1003,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.ui.Timeline([("Mon", "Start")]).draw())</span>
+<span class="sd">        &gt;&gt;&gt; timeline = svg.ui.Timeline([("Mon", "Start")])</span>
+<span class="sd">        &gt;&gt;&gt; list(timeline.draw())</span>
 <span class="sd">        ['line', 'dots', 'dates', 'titles', 'texts']</span>
 <span class="sd">        """</span>
         <span class="n">found</span> <span class="o">=</span> <span class="n">timeline_events</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">events</span><span class="p">)</span>

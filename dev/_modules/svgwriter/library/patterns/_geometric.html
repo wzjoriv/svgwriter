@@ -582,7 +582,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.patterns.hatch(gap=3).get("width")</span>
+<span class="sd">    &gt;&gt;&gt; hatch = svg.patterns.hatch(gap=3)</span>
+<span class="sd">    &gt;&gt;&gt; hatch.get("width")</span>
 <span class="sd">    4.0</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">stripes</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="n">gap</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="n">stroke_width</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="o">=</span><span class="n">role</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="n">background</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
@@ -627,7 +628,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; len(svg.patterns.crosshatch().children)</span>
+<span class="sd">    &gt;&gt;&gt; crosshatch = svg.patterns.crosshatch()</span>
+<span class="sd">    &gt;&gt;&gt; len(crosshatch.children)</span>
 <span class="sd">    2</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_lattice</span><span class="p">(</span><span class="n">angle</span><span class="p">,</span> <span class="n">gap</span><span class="p">,</span> <span class="n">stroke_width</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">background</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span></div>
@@ -661,7 +663,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.patterns.grid(gap=9).get("height")</span>
+<span class="sd">    &gt;&gt;&gt; grid = svg.patterns.grid(gap=9)</span>
+<span class="sd">    &gt;&gt;&gt; grid.get("height")</span>
 <span class="sd">    10.0</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_lattice</span><span class="p">(</span><span class="n">angle</span><span class="p">,</span> <span class="n">gap</span><span class="p">,</span> <span class="n">stroke_width</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">background</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span></div>
@@ -692,7 +695,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.patterns.checker(size=5, color="black", background="white").get("width")</span>
+<span class="sd">    &gt;&gt;&gt; checker = svg.patterns.checker(size=5, color="black", background="white")</span>
+<span class="sd">    &gt;&gt;&gt; checker.get("width")</span>
 <span class="sd">    10</span>
 <span class="sd">    """</span>
     <span class="n">squares</span> <span class="o">=</span> <span class="p">[</span><span class="n">ink</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">),</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">),</span> <span class="n">ink</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">),</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">)]</span>
@@ -729,7 +733,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; len(svg.patterns.dots().children), len(svg.patterns.dots(stagger=False).children)</span>
+<span class="sd">    &gt;&gt;&gt; staggered, aligned = svg.patterns.dots(), svg.patterns.dots(stagger=False)</span>
+<span class="sd">    &gt;&gt;&gt; len(staggered.children), len(aligned.children)</span>
 <span class="sd">    (5, 1)</span>
 <span class="sd">    """</span>
     <span class="n">period</span> <span class="o">=</span> <span class="n">gap</span> <span class="o">+</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">radius</span>

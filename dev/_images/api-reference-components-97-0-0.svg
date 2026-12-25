@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="200" viewBox="-8 -8 64 64" version="1.1">
+  <style id="s51ccb6_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s51ccb6_role-ui-track { fill:#dddfe0;stroke:none;color:#dddfe0 }
+.s51ccb6_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }</style>
+  <g>
+    <circle cx="24" cy="24" r="21.12" style="fill:none;stroke:currentColor;stroke-width:5.76;stroke-linecap:round" class="s51ccb6_role-ui-track" fill="none" stroke="currentColor" color="#dddfe0" stroke-width="5.76" stroke-linecap="round"/>
+    <path d="M24 2.88 A21.12 21.12 0 0 1 24 45.12" style="fill:none;stroke:currentColor;stroke-width:5.76;stroke-linecap:round" class="s51ccb6_role-ui-primary" fill="none" stroke="currentColor" color="#0f766e" stroke-width="5.76" stroke-linecap="round"/>
+  </g>
+</svg>

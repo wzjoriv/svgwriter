@@ -1,17 +1,3 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40" viewBox="0 0 80 40" version="1.1" font-family="sans-serif">
-  <style id="s1102d7_svgwriter-theme" type="text/css">.s1102d7_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
-  <defs>
-    <filter id="s1102d7_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s1102d7_feGaussianBlur1" in="SourceAlpha" stdDeviation="2" result="feGaussianBlur1-out"/>
-      <feOffset id="s1102d7_feOffset1" in="feGaussianBlur1-out" dx="2" dy="2" result="feOffset1-out"/>
-      <feFlood id="s1102d7_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s1102d7_role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="s1102d7_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
-      <feMerge>
-        <feMergeNode in="feComposite1-out"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-  <rect x="5" y="5" width="30" height="30" fill="none" style="fill:none;stroke:#0ea5e9;stroke-width:0.133333px" stroke="#0ea5e9" stroke-width="0.133333px"/>
-  <text x="45" y="28" font-size="20" style="fill:none;stroke:#0ea5e9;stroke-width:0.133333px" fill="none" stroke="#0ea5e9" stroke-width="0.133333px">Hi</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="168.75" viewBox="-8.5 -8.5 32 27" version="1.1">
+  <path d="M5 0 L0 0 L0 10 L15 10 L15 0 L5 0 Z" fill="none" stroke="#1e1e1e" stroke-width="1"/>
 </svg>

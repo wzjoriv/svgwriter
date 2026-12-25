@@ -640,7 +640,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.charts.Bar({"a": [1, 2], "b": [3, 4]}).series_names()</span>
+<span class="sd">        &gt;&gt;&gt; bar = svg.charts.Bar({"a": [1, 2], "b": [3, 4]})</span>
+<span class="sd">        &gt;&gt;&gt; bar.series_names()</span>
 <span class="sd">        ['a', 'b']</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_table</span><span class="p">()</span><span class="o">.</span><span class="n">names</span></div>
@@ -843,7 +844,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.charts.Line([[1, 2], [3, 4]]).series_names()</span>
+<span class="sd">        &gt;&gt;&gt; line = svg.charts.Line([[1, 2], [3, 4]])</span>
+<span class="sd">        &gt;&gt;&gt; line.series_names()</span>
 <span class="sd">        ['Series 1', 'Series 2']</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_table</span><span class="p">()</span><span class="o">.</span><span class="n">names</span></div>

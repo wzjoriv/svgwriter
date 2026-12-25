@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="141.6058" viewBox="-8.5 -8.5 137 97" version="1.1">
+  <style id="sfbad9b_svgwriter-theme" type="text/css">.sfbad9b_role-pattern { fill:#0f766e;stroke:none }</style>
+  <g>
+    <pattern id="sfbad9b_pattern1" x="0" y="0" width="10" height="5" patternUnits="userSpaceOnUse">
+      <polygon points="10.75,0 10.6395,1.1218 10.3123,2.2004 9.781,3.1945 9.0659,4.0659 8.1945,4.781 7.2004,5.3123 6.1218,5.6395 5,5.75 3.8782,5.6395 2.7996,5.3123 1.8055,4.781 0.9341,4.0659 0.219,3.1945 -0.3123,2.2004 -0.6395,1.1218 -0.75,0 0.75,0 0.8317,0.8291 1.0735,1.6264 1.4663,2.3612 1.9948,3.0052 2.6388,3.5337 3.3736,3.9265 4.1709,4.1683 5,4.25 5.8291,4.1683 6.6264,3.9265 7.3612,3.5337 8.0052,3.0052 8.5337,2.3612 8.9265,1.6264 9.1683,0.8291 9.25,0" fill="#0f766e" class="sfbad9b_role-pattern" stroke="none"/>
+    </pattern>
+    <rect x="0" y="0" width="120" height="80" fill="url(#sfbad9b_pattern1) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+  </g>
+</svg>

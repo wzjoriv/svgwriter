@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="416" height="416" viewBox="-8 -8 416 416" version="1.1">
+  <style id="sdc3af0_svgwriter-theme" type="text/css">.sdc3af0_role-map-background { fill:#f6f3eb;stroke:none }</style>
+  <defs>
+    <clipPath id="sdc3af0_clipPath1">
+      <rect x="0" y="0" width="400" height="400"/>
+    </clipPath>
+  </defs>
+  <g inkscape:groupmode="layer" inkscape:label="Map" clip-path="url(#sdc3af0_clipPath1)">
+    <g inkscape:groupmode="layer" inkscape:label="Background" data-rank="0">
+      <rect x="0" y="0" width="400" height="400" fill="#f6f3eb" stroke="none" class="sdc3af0_role-map-background"/>
+    </g>
+  </g>
+</svg>

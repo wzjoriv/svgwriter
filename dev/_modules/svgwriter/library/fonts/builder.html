@@ -925,7 +925,8 @@
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">        &gt;&gt;&gt; fb = svg.FontBuilder()</span>
 <span class="sd">        &gt;&gt;&gt; _ = fb.icon("star", svg.paths.star(0, 0, 10))</span>
-<span class="sd">        &gt;&gt;&gt; "U+E000" in fb.cheatsheet().to_string()</span>
+<span class="sd">        &gt;&gt;&gt; cheatsheet = fb.cheatsheet()</span>
+<span class="sd">        &gt;&gt;&gt; "U+E000" in cheatsheet.to_string()</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="n">shown</span> <span class="o">=</span> <span class="p">[</span><span class="n">record</span> <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_glyphs</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">outline</span><span class="p">]</span>

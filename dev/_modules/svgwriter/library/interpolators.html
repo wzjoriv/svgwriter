@@ -657,7 +657,9 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.library.interpolators import path</span>
-<span class="sd">    &gt;&gt;&gt; round(path(svg.rect(0, 0, 10, 10).local_outline(), svg.circle(5, 5, 5).local_outline(), 0.5).bbox.width)</span>
+<span class="sd">    &gt;&gt;&gt; square, disc = svg.rect(0, 0, 10, 10), svg.circle(5, 5, 5)</span>
+<span class="sd">    &gt;&gt;&gt; middle = path(square.local_outline(), disc.local_outline(), 0.5)</span>
+<span class="sd">    &gt;&gt;&gt; round(middle.bbox.width)</span>
 <span class="sd">    10</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">blend_outlines</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span></div>
@@ -719,7 +721,9 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.library.interpolators import batch</span>
-<span class="sd">    &gt;&gt;&gt; batch(svg.batch.circles([0], [0], [2]), svg.batch.circles([0], [0], [4]), 0.5).items[0].r</span>
+<span class="sd">    &gt;&gt;&gt; small, large = svg.batch.circles([0], [0], [2]), svg.batch.circles([0], [0], [4])</span>
+<span class="sd">    &gt;&gt;&gt; middle = batch(small, large, 0.5)</span>
+<span class="sd">    &gt;&gt;&gt; middle.items[0].r</span>
 <span class="sd">    3.0</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">a</span><span class="o">.</span><span class="n">_blend</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">t</span><span class="p">)</span></div>
@@ -751,7 +755,9 @@
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; from svgwriter.library.interpolators import element</span>
-<span class="sd">    &gt;&gt;&gt; element(svg.circle(0, 0, 2), svg.circle(10, 0, 4), 0.5).r</span>
+<span class="sd">    &gt;&gt;&gt; small, large = svg.circle(0, 0, 2), svg.circle(10, 0, 4)</span>
+<span class="sd">    &gt;&gt;&gt; middle = element(small, large, 0.5)</span>
+<span class="sd">    &gt;&gt;&gt; middle.r</span>
 <span class="sd">    3.0</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">_same_shape</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>

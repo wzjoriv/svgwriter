@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="161.4264" viewBox="-8.5 -8.5 46.3369 37.4" version="1.1">
+  <style id="s3bc238_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s3bc238_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s3bc238_role-ui-key { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s3bc238_role-ui-key-edge { fill:#bcbfc2;stroke:none;stroke-width:1px }</style>
+  <g svgwriter:component="ui.kbd" svgwriter:params="{&quot;keys&quot;:&quot;Esc&quot;}" svgwriter:hash="2d4021ead0c1ef92">
+    <g>
+      <g>
+        <rect x="0" y="0" width="29.3369" height="20.9" rx="3.3" class="s3bc238_role-ui-key-edge" fill="#bcbfc2" stroke="none" stroke-width="1px"/>
+        <rect x="0" y="0" width="29.3369" height="19.36" rx="3.3" class="s3bc238_role-ui-key" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <text x="14.6685" y="13.53" style="font-size:11px;text-anchor:middle" class="s3bc238_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.0" text-anchor="middle">Esc</text>
+      </g>
+    </g>
+    <g/>
+  </g>
+</svg>

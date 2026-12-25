@@ -890,7 +890,8 @@
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
 <span class="sd">        &gt;&gt;&gt; ball = scene3d.sphere()</span>
-<span class="sd">        &gt;&gt;&gt; scene3d.View3D(ball, scene3d.PerspectiveCamera()).world is ball</span>
+<span class="sd">        &gt;&gt;&gt; view3_d = scene3d.View3D(ball, scene3d.PerspectiveCamera())</span>
+<span class="sd">        &gt;&gt;&gt; view3_d.world is ball</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_world</span>
@@ -903,7 +904,8 @@
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
 <span class="sd">        &gt;&gt;&gt; camera = scene3d.OrthographicCamera()</span>
-<span class="sd">        &gt;&gt;&gt; scene3d.View3D(scene3d.box(), camera).camera is camera</span>
+<span class="sd">        &gt;&gt;&gt; view3_d = scene3d.View3D(scene3d.box(), camera)</span>
+<span class="sd">        &gt;&gt;&gt; view3_d.camera is camera</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_camera</span>
@@ -915,7 +917,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; scene3d.View3D(scene3d.box(), scene3d.PerspectiveCamera()).renderer</span>
+<span class="sd">        &gt;&gt;&gt; view3_d = scene3d.View3D(scene3d.box(), scene3d.PerspectiveCamera())</span>
+<span class="sd">        &gt;&gt;&gt; view3_d.renderer</span>
 <span class="sd">        'vector'</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_refresh</span><span class="p">()</span>
@@ -928,7 +931,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; len(scene3d.View3D(scene3d.sphere(segments=8, rings=4), scene3d.PerspectiveCamera()).faces) &gt; 0</span>
+<span class="sd">        &gt;&gt;&gt; view3_d = scene3d.View3D(scene3d.sphere(segments=8, rings=4), scene3d.PerspectiveCamera())</span>
+<span class="sd">        &gt;&gt;&gt; len(view3_d.faces) &gt; 0</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">child</span> <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">children</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">child</span><span class="p">,</span> <span class="n">Path</span><span class="p">)]</span>
@@ -945,7 +949,8 @@
 <span class="sd">        &gt;&gt;&gt; camera = scene3d.PerspectiveCamera().orbit(elevation=35, distance=6)</span>
 <span class="sd">        &gt;&gt;&gt; scene3d.View3D(world, camera).shadow.opacity</span>
 <span class="sd">        0.3</span>
-<span class="sd">        &gt;&gt;&gt; scene3d.View3D(scene3d.sphere(), camera).shadow is None</span>
+<span class="sd">        &gt;&gt;&gt; view3_d = scene3d.View3D(scene3d.sphere(), camera)</span>
+<span class="sd">        &gt;&gt;&gt; view3_d.shadow is None</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_refresh</span><span class="p">()</span>

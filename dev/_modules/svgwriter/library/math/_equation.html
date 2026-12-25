@@ -541,7 +541,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.math.mathml("&lt;math&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/math&gt;").notation</span>
+<span class="sd">        &gt;&gt;&gt; mathml = svg.math.mathml("&lt;math&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/math&gt;")</span>
+<span class="sd">        &gt;&gt;&gt; mathml.notation</span>
 <span class="sd">        'mathml'</span>
 <span class="sd">        """</span>
         <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_KEYS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -556,7 +557,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.math.asciimath("x^2").source</span>
+<span class="sd">        &gt;&gt;&gt; asciimath = svg.math.asciimath("x^2")</span>
+<span class="sd">        &gt;&gt;&gt; asciimath.source</span>
 <span class="sd">        'x^2'</span>
 <span class="sd">        """</span>
         <span class="n">key</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">key</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_KEYS</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="bp">self</span><span class="o">.</span><span class="n">notation</span><span class="p">)</span>
@@ -583,7 +585,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.math.asciimath("x^2").to_mathml()</span>
+<span class="sd">        &gt;&gt;&gt; asciimath = svg.math.asciimath("x^2")</span>
+<span class="sd">        &gt;&gt;&gt; asciimath.to_mathml()</span>
 <span class="sd">        '&lt;math xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;msup&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;/math&gt;'</span>
 <span class="sd">        """</span>
         <span class="n">notation</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">notation</span>
@@ -616,7 +619,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; "&lt;m:f&gt;" in svg.math.asciimath("a/b").to_omml()</span>
+<span class="sd">        &gt;&gt;&gt; asciimath = svg.math.asciimath("a/b")</span>
+<span class="sd">        &gt;&gt;&gt; "&lt;m:f&gt;" in asciimath.to_omml()</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._math._omml</span><span class="w"> </span><span class="kn">import</span> <span class="n">latex_to_omml</span><span class="p">,</span> <span class="n">mathml_to_omml</span>
@@ -647,7 +651,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.math.mathml("&lt;math&gt;&lt;msqrt&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/msqrt&gt;&lt;/math&gt;").to_latex()</span>
+<span class="sd">        &gt;&gt;&gt; mathml = svg.math.mathml("&lt;math&gt;&lt;msqrt&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/msqrt&gt;&lt;/math&gt;")</span>
+<span class="sd">        &gt;&gt;&gt; mathml.to_latex()</span>
 <span class="sd">        '\\sqrt{x}'</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">notation</span> <span class="o">==</span> <span class="s2">"latex"</span><span class="p">:</span>

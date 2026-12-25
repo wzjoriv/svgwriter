@@ -611,7 +611,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; [type(c).__name__ for c in svg.ops.dash(svg.line(0, 0, 30, 0), 10, 5)][:4]</span>
+<span class="sd">    &gt;&gt;&gt; dashes = svg.ops.dash(svg.line(0, 0, 30, 0), 10, 5)</span>
+<span class="sd">    &gt;&gt;&gt; [type(c).__name__ for c in dashes][:4]</span>
 <span class="sd">    ['MoveTo', 'LineTo', 'MoveTo', 'LineTo']</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">intervals</span><span class="p">:</span>

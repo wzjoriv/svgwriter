@@ -596,7 +596,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; len(svg.markers.open_arrow()[0].points)</span>
+<span class="sd">    &gt;&gt;&gt; open_arrow = svg.markers.open_arrow()</span>
+<span class="sd">    &gt;&gt;&gt; len(open_arrow[0].points)</span>
 <span class="sd">    6</span>
 <span class="sd">    """</span>
     <span class="n">chevron</span> <span class="o">=</span> <span class="n">Polygon</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="n">BOX</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">BOX</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">BOX</span> <span class="o">-</span> <span class="n">CHEVRON_WIDTH</span><span class="p">),</span>
@@ -626,7 +627,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.markers.dot(3)[0].tag</span>
+<span class="sd">    &gt;&gt;&gt; dot = svg.markers.dot(3)</span>
+<span class="sd">    &gt;&gt;&gt; dot[0].tag</span>
 <span class="sd">    'circle'</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_marker</span><span class="p">(</span><span class="n">Circle</span><span class="p">(</span><span class="n">MIDDLE</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">),</span> <span class="n">size</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span></div>
@@ -653,7 +655,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.markers.bar()[0].get("height")</span>
+<span class="sd">    &gt;&gt;&gt; bar = svg.markers.bar()</span>
+<span class="sd">    &gt;&gt;&gt; bar[0].get("height")</span>
 <span class="sd">    10.0</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_marker</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="n">MIDDLE</span> <span class="o">-</span> <span class="n">BAR_WIDTH</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">BAR_WIDTH</span><span class="p">,</span> <span class="n">BOX</span><span class="p">),</span> <span class="n">size</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span></div>
@@ -680,7 +683,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; len(svg.markers.diamond()[0].points)</span>
+<span class="sd">    &gt;&gt;&gt; diamond = svg.markers.diamond()</span>
+<span class="sd">    &gt;&gt;&gt; len(diamond[0].points)</span>
 <span class="sd">    4</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_marker</span><span class="p">(</span><span class="n">Polygon</span><span class="p">([(</span><span class="n">MIDDLE</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="n">BOX</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">),</span> <span class="p">(</span><span class="n">MIDDLE</span><span class="p">,</span> <span class="n">BOX</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">)]),</span> <span class="n">size</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">,</span>
@@ -708,7 +712,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.markers.square()[0].tag</span>
+<span class="sd">    &gt;&gt;&gt; square = svg.markers.square()</span>
+<span class="sd">    &gt;&gt;&gt; square[0].tag</span>
 <span class="sd">    'rect'</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">_marker</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">BOX</span><span class="p">,</span> <span class="n">BOX</span><span class="p">),</span> <span class="n">size</span><span class="p">,</span> <span class="n">color</span><span class="p">,</span> <span class="n">role</span><span class="p">,</span> <span class="n">MIDDLE</span><span class="p">,</span> <span class="n">kwargs</span><span class="p">)</span></div>

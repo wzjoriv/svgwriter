@@ -625,7 +625,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.CodeBlock("a\\nb", language=None).lines</span>
+<span class="sd">        &gt;&gt;&gt; code = svg.CodeBlock("a\\nb", language=None)</span>
+<span class="sd">        &gt;&gt;&gt; code.lines</span>
 <span class="sd">        [[(None, 'a')], [(None, 'b')]]</span>
 <span class="sd">        """</span>
         <span class="k">try</span><span class="p">:</span>
@@ -649,7 +650,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; [part.tag for part in svg.CodeBlock("x = 1").draw()[0]]</span>
+<span class="sd">        &gt;&gt;&gt; code_block = svg.CodeBlock("x = 1")</span>
+<span class="sd">        &gt;&gt;&gt; [part.tag for part in code_block.draw()[0]]</span>
 <span class="sd">        ['rect', 'text']</span>
 <span class="sd">        """</span>
         <span class="n">given_size</span><span class="p">,</span> <span class="n">given_family</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"font-size"</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"font-family"</span><span class="p">)</span>

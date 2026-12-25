@@ -769,7 +769,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.mockups.Phone().radius_or(40), svg.mockups.Phone(corner_radius=20).radius_or(40)</span>
+<span class="sd">        &gt;&gt;&gt; phone = svg.mockups.Phone()</span>
+<span class="sd">        &gt;&gt;&gt; phone.radius_or(40), svg.mockups.Phone(corner_radius=20).radius_or(40)</span>
 <span class="sd">        (40.0, 20.0)</span>
 <span class="sd">        """</span>
         <span class="n">given</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_option_corner_radius"</span><span class="p">)</span>
@@ -792,7 +793,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.mockups.Phone().insets()</span>
+<span class="sd">        &gt;&gt;&gt; phone = svg.mockups.Phone()</span>
+<span class="sd">        &gt;&gt;&gt; phone.insets()</span>
 <span class="sd">        (14.0, 14.0, 14.0, 14.0)</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">)</span></div>
@@ -820,7 +822,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.mockups.Mockup(svg.rect(0, 0, 40, 30), (40, 30)).parts)</span>
+<span class="sd">        &gt;&gt;&gt; mockup = svg.mockups.Mockup(svg.rect(0, 0, 40, 30), (40, 30))</span>
+<span class="sd">        &gt;&gt;&gt; list(mockup.parts)</span>
 <span class="sd">        ['view', 'screen']</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="p">{</span><span class="s2">"view"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">box</span><span class="p">)}</span></div>
@@ -923,7 +926,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.mockups.Phone().screen_size(None)</span>
+<span class="sd">        &gt;&gt;&gt; phone = svg.mockups.Phone()</span>
+<span class="sd">        &gt;&gt;&gt; phone.screen_size(None)</span>
 <span class="sd">        (360.0, 760.0)</span>
 <span class="sd">        """</span>
         <span class="n">size</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span>

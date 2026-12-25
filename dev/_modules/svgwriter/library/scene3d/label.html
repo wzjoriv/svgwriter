@@ -616,7 +616,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; scene3d.Label3D("Mars").text</span>
+<span class="sd">        &gt;&gt;&gt; label3_d = scene3d.Label3D("Mars")</span>
+<span class="sd">        &gt;&gt;&gt; label3_d.text</span>
 <span class="sd">        'Mars'</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_text</span>
@@ -628,7 +629,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; scene3d.Label3D("Mars", size=0.5).size</span>
+<span class="sd">        &gt;&gt;&gt; label3_d = scene3d.Label3D("Mars", size=0.5)</span>
+<span class="sd">        &gt;&gt;&gt; label3_d.size</span>
 <span class="sd">        0.5</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size</span>
@@ -640,7 +642,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; scene3d.Label3D("Mars", color="tomato").color</span>
+<span class="sd">        &gt;&gt;&gt; label3_d = scene3d.Label3D("Mars", color="tomato")</span>
+<span class="sd">        &gt;&gt;&gt; label3_d.color</span>
 <span class="sd">        'tomato'</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mesh</span><span class="o">.</span><span class="n">material</span><span class="o">.</span><span class="n">color</span>
@@ -652,7 +655,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; scene3d.Label3D("Mars", font_weight="bold").font</span>
+<span class="sd">        &gt;&gt;&gt; label3_d = scene3d.Label3D("Mars", font_weight="bold")</span>
+<span class="sd">        &gt;&gt;&gt; label3_d.font</span>
 <span class="sd">        {'font_weight': 'bold'}</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_font</span><span class="p">)</span>
@@ -664,7 +668,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; scene3d.Label3D("Mars", tolerance=0.001).curves, scene3d.Label3D("Mars").curves</span>
+<span class="sd">        &gt;&gt;&gt; label3_d = scene3d.Label3D("Mars", tolerance=0.001)</span>
+<span class="sd">        &gt;&gt;&gt; label3_d.curves, scene3d.Label3D("Mars").curves</span>
 <span class="sd">        ({'tolerance': 0.001}, {})</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_curves</span><span class="p">)</span>
@@ -676,7 +681,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; from svgwriter import scene3d</span>
-<span class="sd">        &gt;&gt;&gt; scene3d.Label3D("I").vertices[:, 2].max().item()</span>
+<span class="sd">        &gt;&gt;&gt; label3_d = scene3d.Label3D("I")</span>
+<span class="sd">        &gt;&gt;&gt; label3_d.vertices[:, 2].max().item()</span>
 <span class="sd">        0.0</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_mesh</span><span class="o">.</span><span class="n">vertices</span>

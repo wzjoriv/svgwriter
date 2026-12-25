@@ -1,14 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="117.6471" viewBox="0 0 34 20" version="1.1">
-  <style type="text/css">.s940756-filtered-1{filter:url(#s940756-filter1)}</style>
-  <defs>
-    <filter id="s940756-filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s940756-feGaussianBlur1" in="SourceGraphic" stdDeviation="6" result="feGaussianBlur1-out"/>
-      <feColorMatrix id="s940756-feColorMatrix1" in="feGaussianBlur1-out" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -7" result="feColorMatrix1-out"/>
-      <feComposite in="SourceGraphic" in2="feColorMatrix1-out" operator="atop"/>
-    </filter>
-  </defs>
-  <g class="s940756-filtered-1">
-    <circle cx="10" cy="10" r="8"/>
-    <circle cx="24" cy="10" r="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="141.6058" viewBox="-8.5 -8.5 137 97" version="1.1">
+  <g>
+    <linearGradient id="sf58bfd_linearGradient1" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0" stop-color="#fff3b0"/>
+      <stop offset="0.05" stop-color="#feea9c"/>
+      <stop offset="0.1" stop-color="#fde187"/>
+      <stop offset="0.15" stop-color="#fdd771"/>
+      <stop offset="0.2" stop-color="#fecd59"/>
+      <stop offset="0.25" stop-color="#ffc23d"/>
+      <stop offset="0.3" stop-color="#ffb22b"/>
+      <stop offset="0.35" stop-color="#ffa21b"/>
+      <stop offset="0.4" stop-color="#fd9212"/>
+      <stop offset="0.45" stop-color="#fa8215"/>
+      <stop offset="0.5" stop-color="#f6711f"/>
+      <stop offset="0.55" stop-color="#ed6319"/>
+      <stop offset="0.6" stop-color="#e45513"/>
+      <stop offset="0.65" stop-color="#db4710"/>
+      <stop offset="0.7" stop-color="#d2370e"/>
+      <stop offset="0.75" stop-color="#c8250e"/>
+      <stop offset="0.8" stop-color="#b11f10"/>
+      <stop offset="0.85" stop-color="#9a1910"/>
+      <stop offset="0.9" stop-color="#84140f"/>
+      <stop offset="0.95" stop-color="#6f0f0d"/>
+      <stop offset="1" stop-color="#5a0a0a"/>
+    </linearGradient>
+    <rect x="0" y="0" width="120" height="80" fill="url(#sf58bfd_linearGradient1) #da762f" stroke="#bbbbbb" stroke-width="1"/>
   </g>
 </svg>

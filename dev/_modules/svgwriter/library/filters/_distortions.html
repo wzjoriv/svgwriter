@@ -564,7 +564,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.wave().children[0].get("baseFrequency")</span>
+<span class="sd">    &gt;&gt;&gt; wave = svg.filters.wave()</span>
+<span class="sd">    &gt;&gt;&gt; wave.children[0].get("baseFrequency")</span>
 <span class="sd">    (0, 0.025)</span>
 <span class="sd">    """</span>
     <span class="n">noise</span> <span class="o">=</span> <span class="n">FeTurbulence</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span> <span class="o">/</span> <span class="n">wavelength</span><span class="p">),</span> <span class="mi">1</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">TurbulenceType</span><span class="o">.</span><span class="n">FRACTAL_NOISE</span><span class="p">)</span>
@@ -602,7 +603,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; str(svg.filters.ripple().children[0].get("type"))</span>
+<span class="sd">    &gt;&gt;&gt; ripple = svg.filters.ripple()</span>
+<span class="sd">    &gt;&gt;&gt; str(ripple.children[0].get("type"))</span>
 <span class="sd">    'turbulence'</span>
 <span class="sd">    """</span>
     <span class="n">noise</span> <span class="o">=</span> <span class="n">FeTurbulence</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">TurbulenceType</span><span class="o">.</span><span class="n">TURBULENCE</span><span class="p">)</span>
@@ -638,7 +640,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.displace(20).children[1].get("scale")</span>
+<span class="sd">    &gt;&gt;&gt; displace = svg.filters.displace(20)</span>
+<span class="sd">    &gt;&gt;&gt; displace.children[1].get("scale")</span>
 <span class="sd">    20</span>
 <span class="sd">    """</span>
     <span class="n">noise</span> <span class="o">=</span> <span class="n">FeTurbulence</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="n">octaves</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">TurbulenceType</span><span class="o">.</span><span class="n">FRACTAL_NOISE</span><span class="p">)</span>
@@ -672,7 +675,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; str(svg.filters.dilate(2).children[0].get("operator"))</span>
+<span class="sd">    &gt;&gt;&gt; dilate = svg.filters.dilate(2)</span>
+<span class="sd">    &gt;&gt;&gt; str(dilate.children[0].get("operator"))</span>
 <span class="sd">    'dilate'</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">FeMorphology</span><span class="p">(</span><span class="n">MorphologyOperator</span><span class="o">.</span><span class="n">DILATE</span><span class="p">,</span> <span class="n">radius</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
@@ -700,7 +704,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; str(svg.filters.erode().children[0].get("operator"))</span>
+<span class="sd">    &gt;&gt;&gt; erode = svg.filters.erode()</span>
+<span class="sd">    &gt;&gt;&gt; str(erode.children[0].get("operator"))</span>
 <span class="sd">    'erode'</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">region</span><span class="p">(</span><span class="n">FeMorphology</span><span class="p">(</span><span class="n">MorphologyOperator</span><span class="o">.</span><span class="n">ERODE</span><span class="p">,</span> <span class="n">radius</span><span class="p">),</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>

@@ -634,7 +634,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.ui.Badge("3", icon="communication.mail").draw())</span>
+<span class="sd">        &gt;&gt;&gt; badge = svg.ui.Badge("3", icon="communication.mail")</span>
+<span class="sd">        &gt;&gt;&gt; list(badge.draw())</span>
 <span class="sd">        ['plate', 'icon', 'text']</span>
 <span class="sd">        """</span>
         <span class="n">size</span> <span class="o">=</span> <span class="n">font_of</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"badge"</span><span class="p">)</span>
@@ -725,7 +726,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.ui.Button(icon="ui.plus").draw())</span>
+<span class="sd">        &gt;&gt;&gt; button = svg.ui.Button(icon="ui.plus")</span>
+<span class="sd">        &gt;&gt;&gt; list(button.draw())</span>
 <span class="sd">        ['plate', 'icon']</span>
 <span class="sd">        """</span>
         <span class="n">size</span> <span class="o">=</span> <span class="n">font_of</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"button"</span><span class="p">)</span>
@@ -804,7 +806,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; len(svg.ui.Kbd("Esc").draw()["keys"])</span>
+<span class="sd">        &gt;&gt;&gt; kbd = svg.ui.Kbd("Esc")</span>
+<span class="sd">        &gt;&gt;&gt; len(kbd.draw()["keys"])</span>
 <span class="sd">        1</span>
 <span class="sd">        """</span>
         <span class="n">names</span> <span class="o">=</span> <span class="n">key_names</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">keys</span><span class="p">)</span>
@@ -902,7 +905,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.ui.Avatar("grace brewster hopper").initials, svg.ui.Avatar("Linus").initials</span>
+<span class="sd">        &gt;&gt;&gt; avatar = svg.ui.Avatar("grace brewster hopper")</span>
+<span class="sd">        &gt;&gt;&gt; avatar.initials, svg.ui.Avatar("Linus").initials</span>
 <span class="sd">        ('GH', 'L')</span>
 <span class="sd">        """</span>
         <span class="n">words</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">()</span>
@@ -928,7 +932,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.ui.Avatar("Ada").draw())</span>
+<span class="sd">        &gt;&gt;&gt; avatar = svg.ui.Avatar("Ada")</span>
+<span class="sd">        &gt;&gt;&gt; list(avatar.draw())</span>
 <span class="sd">        ['plate', 'initials']</span>
 <span class="sd">        """</span>
         <span class="n">size</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>

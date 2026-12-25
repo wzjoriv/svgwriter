@@ -1297,10 +1297,14 @@ means 6 and 4 CSS pixels.</p></li>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">type</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">dash</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">)][:</span><span class="mi">4</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">dashes</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">dash</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">type</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">dashes</span><span class="p">][:</span><span class="mi">4</span><span class="p">]</span>
 <span class="go">['MoveTo', 'LineTo', 'MoveTo', 'LineTo']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-ops-24-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -1333,6 +1337,9 @@ means 6 and 4 CSS pixels.</p></li>
 <span class="go">5.0</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-ops-25-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -1399,6 +1406,9 @@ places are spaced as in <cite>sample</cite>. The shapes are moved in place, each
 <span class="go">4</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-ops-27-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -1647,6 +1657,9 @@ interpolator; add or replace them with <code class="docutils literal notranslate
 <span class="go">5.0</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-ops-34-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -1914,6 +1927,9 @@ line), so an icon keeps its shape where a card wobbles.</p>
 <span class="go">True</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-ops-41-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -2050,6 +2066,9 @@ or to the right with <code class="docutils literal notranslate"><span class="pre
 <span class="go">(16, 50)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-ops-45-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -2116,6 +2135,9 @@ or to the right with <code class="docutils literal notranslate"><span class="pre
 <span class="go">3</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-ops-47-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -2158,10 +2180,17 @@ neighbor. Defaults to None.</p></li>
 <span class="go">'M0 0 C3.3333 3.3333 6.6667 10 10 10 C13.3333 10 16.6667 3.3333 20 0'</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">str</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="s2">"M0 0 L10 10 L20 0"</span><span class="p">,</span> <span class="n">tension</span><span class="o">=</span><span class="mi">1</span><span class="p">))</span>
 <span class="go">'M0 0 C0 0 10 10 10 10 C10 10 20 0 20 0'</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">corners</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">keep</span><span class="o">=</span><span class="mi">0</span><span class="p">)))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">square</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">blob</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">smooth</span><span class="p">(</span><span class="n">square</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">corners</span><span class="p">(</span><span class="n">blob</span><span class="p">))</span>
 <span class="go">1</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-ops-48-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-ops-48-0-1.svg" />
+</figcaption>
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -2192,6 +2221,9 @@ neighbor. Defaults to None.</p></li>
 <span class="go">10</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-ops-49-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -2323,6 +2355,9 @@ in user units. None given means 1, 6 and 1 CSS pixels.</p></li>
 <span class="go">(100, 10)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-ops-53-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -2633,6 +2668,9 @@ so the cost grows close to linearly with their number.</p>
 <span class="go">(15.0, 10.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-ops-60-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -2712,6 +2750,9 @@ page size.</p></li>
 <span class="go">(60, 6)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-ops-62-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -2744,6 +2785,9 @@ page size.</p></li>
 <span class="go">(True, False)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-ops-63-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -2779,6 +2823,9 @@ page size.</p></li>
 <span class="go">(10, 4)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-ops-64-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py class">

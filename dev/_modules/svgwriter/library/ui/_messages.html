@@ -591,7 +591,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.ui.Alert("Hi", icon=False).draw())</span>
+<span class="sd">        &gt;&gt;&gt; alert = svg.ui.Alert("Hi", icon=False)</span>
+<span class="sd">        &gt;&gt;&gt; list(alert.draw())</span>
 <span class="sd">        ['accent', 'plate', 'text']</span>
 <span class="sd">        """</span>
         <span class="n">tone</span> <span class="o">=</span> <span class="n">check_tone</span><span class="p">(</span><span class="s2">"alert"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tone</span><span class="p">)</span>
@@ -724,7 +725,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.ui.ChatBubble("Hi", time="9:41").draw())</span>
+<span class="sd">        &gt;&gt;&gt; chat_bubble = svg.ui.ChatBubble("Hi", time="9:41")</span>
+<span class="sd">        &gt;&gt;&gt; list(chat_bubble.draw())</span>
 <span class="sd">        ['row', 'bubble', 'content', 'time']</span>
 <span class="sd">        """</span>
         <span class="n">side</span> <span class="o">=</span> <span class="n">check</span><span class="p">(</span><span class="s2">"chat_bubble"</span><span class="p">,</span> <span class="s2">"side"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">side</span><span class="p">,</span> <span class="n">CHAT_SIDES</span><span class="p">)</span>
@@ -831,7 +833,8 @@
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
 <span class="sd">    &gt;&gt;&gt; len(svg.ui.Divider().parts.lines), len(svg.ui.Divider("or").parts.lines)</span>
 <span class="sd">    (1, 2)</span>
-<span class="sd">    &gt;&gt;&gt; svg.ui.Divider("Details", text_align="start").parts.text.get("x")</span>
+<span class="sd">    &gt;&gt;&gt; divider = svg.ui.Divider("Details", text_align="start")</span>
+<span class="sd">    &gt;&gt;&gt; divider.parts.text.get("x")</span>
 <span class="sd">    0.0</span>
 <span class="sd">    """</span>
 
@@ -857,7 +860,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.ui.Divider("or").draw())</span>
+<span class="sd">        &gt;&gt;&gt; divider = svg.ui.Divider("or")</span>
+<span class="sd">        &gt;&gt;&gt; list(divider.draw())</span>
 <span class="sd">        ['lines', 'text']</span>
 <span class="sd">        """</span>
         <span class="n">align</span> <span class="o">=</span> <span class="n">check</span><span class="p">(</span><span class="s2">"divider"</span><span class="p">,</span> <span class="s2">"text_align"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">text_align</span><span class="p">,</span> <span class="p">(</span><span class="s2">"center"</span><span class="p">,</span> <span class="s2">"start"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">))</span>

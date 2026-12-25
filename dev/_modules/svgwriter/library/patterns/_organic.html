@@ -560,7 +560,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.patterns.waves(wavelength=20).get("width")</span>
+<span class="sd">    &gt;&gt;&gt; waves = svg.patterns.waves(wavelength=20)</span>
+<span class="sd">    &gt;&gt;&gt; waves.get("width")</span>
 <span class="sd">    20</span>
 <span class="sd">    """</span>
     <span class="n">height</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">amplitude</span> <span class="o">+</span> <span class="n">width</span> <span class="o">+</span> <span class="n">gap</span>
@@ -601,7 +602,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; len(svg.patterns.zigzag().children[0].points)</span>
+<span class="sd">    &gt;&gt;&gt; zigzag = svg.patterns.zigzag()</span>
+<span class="sd">    &gt;&gt;&gt; len(zigzag.children[0].points)</span>
 <span class="sd">    6</span>
 <span class="sd">    """</span>
     <span class="n">height</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">amplitude</span> <span class="o">+</span> <span class="n">width</span> <span class="o">+</span> <span class="n">gap</span>

@@ -560,7 +560,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.grain(seed=4).children[0].get("seed")</span>
+<span class="sd">    &gt;&gt;&gt; grain = svg.filters.grain(seed=4)</span>
+<span class="sd">    &gt;&gt;&gt; grain.children[0].get("seed")</span>
 <span class="sd">    4</span>
 <span class="sd">    """</span>
     <span class="n">noise</span> <span class="o">=</span> <span class="n">FeTurbulence</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">TurbulenceType</span><span class="o">.</span><span class="n">FRACTAL_NOISE</span><span class="p">)</span>
@@ -604,7 +605,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; [child.tag for child in svg.filters.paper()]</span>
+<span class="sd">    &gt;&gt;&gt; paper = svg.filters.paper()</span>
+<span class="sd">    &gt;&gt;&gt; [child.tag for child in paper]</span>
 <span class="sd">    ['feTurbulence', 'feDiffuseLighting', 'feComposite', 'feComposite']</span>
 <span class="sd">    """</span>
     <span class="n">fibers</span> <span class="o">=</span> <span class="n">FeTurbulence</span><span class="p">(</span><span class="n">frequency</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="n">seed</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">TurbulenceType</span><span class="o">.</span><span class="n">FRACTAL_NOISE</span><span class="p">)</span>
@@ -645,7 +647,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; len(svg.filters.duotone("black", "white").children[0].get("values"))</span>
+<span class="sd">    &gt;&gt;&gt; duotone = svg.filters.duotone("black", "white")</span>
+<span class="sd">    &gt;&gt;&gt; len(duotone.children[0].get("values"))</span>
 <span class="sd">    20</span>
 <span class="sd">    """</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
@@ -704,7 +707,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.bevel().children[1].tag</span>
+<span class="sd">    &gt;&gt;&gt; bevel = svg.filters.bevel()</span>
+<span class="sd">    &gt;&gt;&gt; bevel.children[1].tag</span>
 <span class="sd">    'feSpecularLighting'</span>
 <span class="sd">    """</span>
     <span class="n">rim</span> <span class="o">=</span> <span class="n">FeGaussianBlur</span><span class="p">(</span><span class="n">depth</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">)</span>
@@ -734,7 +738,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.relief().children[1].tag</span>
+<span class="sd">    &gt;&gt;&gt; relief = svg.filters.relief()</span>
+<span class="sd">    &gt;&gt;&gt; relief.children[1].tag</span>
 <span class="sd">    'feDiffuseLighting'</span>
 <span class="sd">    """</span>
     <span class="n">rim</span> <span class="o">=</span> <span class="n">FeGaussianBlur</span><span class="p">(</span><span class="n">depth</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">)</span>

@@ -570,10 +570,14 @@ itself. Everything a <code class="xref py py-class docutils literal notranslate"
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">mathml</span><span class="p">(</span><span class="s2">"&lt;math&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/math&gt;"</span><span class="p">)</span><span class="o">.</span><span class="n">notation</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">mathml</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">mathml</span><span class="p">(</span><span class="s2">"&lt;math&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/math&gt;"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">mathml</span><span class="o">.</span><span class="n">notation</span>
 <span class="go">'mathml'</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-math-2-0-0.svg" />
+</figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The language of <a class="reference internal" href="#svgwriter.library.math.Equation.source" title="svgwriter.library.math.Equation.source"><code class="xref py py-attr docutils literal notranslate"><span class="pre">source</span></code></a></p>
@@ -587,10 +591,14 @@ itself. Everything a <code class="xref py py-class docutils literal notranslate"
 <dd><p>The formula as written, in <a class="reference internal" href="#svgwriter.library.math.Equation.notation" title="svgwriter.library.math.Equation.notation"><code class="xref py py-attr docutils literal notranslate"><span class="pre">notation</span></code></a>.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">asciimath</span><span class="p">(</span><span class="s2">"x^2"</span><span class="p">)</span><span class="o">.</span><span class="n">source</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">asciimath</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">asciimath</span><span class="p">(</span><span class="s2">"x^2"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">asciimath</span><span class="o">.</span><span class="n">source</span>
 <span class="go">'x^2'</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-math-3-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -609,10 +617,14 @@ installs it too), AsciiMath through svgwriter’s own reader.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">asciimath</span><span class="p">(</span><span class="s2">"x^2"</span><span class="p">)</span><span class="o">.</span><span class="n">to_mathml</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">asciimath</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">asciimath</span><span class="p">(</span><span class="s2">"x^2"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">asciimath</span><span class="o">.</span><span class="n">to_mathml</span><span class="p">()</span>
 <span class="go">'&lt;math xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;msup&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;/math&gt;'</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-math-4-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -629,10 +641,14 @@ installs it too), AsciiMath through svgwriter’s own reader.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="s2">"&lt;m:f&gt;"</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">asciimath</span><span class="p">(</span><span class="s2">"a/b"</span><span class="p">)</span><span class="o">.</span><span class="n">to_omml</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">asciimath</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">asciimath</span><span class="p">(</span><span class="s2">"a/b"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="s2">"&lt;m:f&gt;"</span> <span class="ow">in</span> <span class="n">asciimath</span><span class="o">.</span><span class="n">to_omml</span><span class="p">()</span>
 <span class="go">True</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-math-5-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -651,10 +667,14 @@ has no equivalent for raises.</p>
 </dl>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">mathml</span><span class="p">(</span><span class="s2">"&lt;math&gt;&lt;msqrt&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/msqrt&gt;&lt;/math&gt;"</span><span class="p">)</span><span class="o">.</span><span class="n">to_latex</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">mathml</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">mathml</span><span class="p">(</span><span class="s2">"&lt;math&gt;&lt;msqrt&gt;&lt;mi&gt;x&lt;/mi&gt;&lt;/msqrt&gt;&lt;/math&gt;"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">mathml</span><span class="o">.</span><span class="n">to_latex</span><span class="p">()</span>
 <span class="go">'\\sqrt{x}'</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-math-6-0-0.svg" />
+</figure>
 </dd></dl>
 
 </dd></dl>

@@ -525,16 +525,27 @@ no shadows.</p></li>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">world</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">World</span><span class="p">(</span><span class="n">background</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">())</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">camera</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">PerspectiveCamera</span><span class="p">()</span><span class="o">.</span><span class="n">orbit</span><span class="p">(</span><span class="n">azimuth</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">elevation</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span><span class="o">.</span><span class="n">faces</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">view3_d</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">view3_d</span><span class="o">.</span><span class="n">faces</span><span class="p">)</span>
 <span class="go">3</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-0-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-0-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-0-0-2.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-0-0-3.svg" />
+</figcaption>
+</figure>
 <p>A ground at <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">=</span> <span class="pre">0</span></code> that catches the box’s shadow:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">world</span><span class="o">.</span><span class="n">ground</span> <span class="o">=</span> <span class="mi">0</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">world</span><span class="o">.</span><span class="n">ground</span>
 <span class="go">Ground(y=0.0, shadow='planar', opacity=0.3, blur=2.0, color='shadow')</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-0-1-0.svg" />
+</figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.World.ground">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ground</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.library.scene3d.Ground" title="svgwriter.library.scene3d.ground.Ground"><span class="pre">Ground</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.library.scene3d.World.ground" title="Link to this definition">¶</a></dt>
@@ -546,6 +557,9 @@ no shadows.</p></li>
 <span class="go">(-1.0, 'contact')</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-1-0-0.svg" />
+</figure>
 </dd></dl>
 
 </dd></dl>
@@ -591,6 +605,10 @@ Defaults to 2.</p></li>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/api-reference-scene3d-2-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-2-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-2-0-2.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-2-0-3.svg" />
+</figcaption>
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Ground.y">
@@ -640,6 +658,9 @@ Defaults to 2.</p></li>
 <span class="go">(2, 'pair')</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-3-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py class">
@@ -668,6 +689,9 @@ Defaults to 2.</p></li>
 <span class="go">Point3D(x=1.0, y=2.0, z=3.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-4-0-0.svg" />
+</figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Node.t">
 <span class="sig-name descname"><span class="pre">t</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#svgwriter.model.transform.Matrix3D" title="svgwriter.model.transform.Matrix3D"><span class="pre">Matrix3D</span></a></span><a class="headerlink" href="#svgwriter.library.scene3d.Node.t" title="Link to this definition">¶</a></dt>
@@ -702,6 +726,9 @@ Defaults to 2.</p></li>
 <span class="go">2</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-5-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -721,6 +748,11 @@ Defaults to 2.</p></li>
 <span class="go">(True, 0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-6-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-6-0-1.svg" />
+</figcaption>
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -735,6 +767,11 @@ Defaults to 2.</p></li>
 <span class="go">['World', 'Group3D', 'Mesh']</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-7-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-7-0-1.svg" />
+</figcaption>
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -752,6 +789,9 @@ own bytes (and the files it named beside it), so nothing is lost on the way back
 <span class="go">True</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-8-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -832,6 +872,11 @@ Defaults to None, from the extension.</p></li>
 <span class="go">(1.0, 2.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-11-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-11-0-1.svg" />
+</figcaption>
+</figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The map from this node’s coordinates to the world’s</p>
@@ -869,6 +914,9 @@ to put things relative to the node.</p>
 <span class="go">BBox3D.empty_at(1.0, 0.0, 0.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-12-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -892,6 +940,11 @@ layout too, so its points go straight to <code class="xref py py-meth docutils l
 <span class="go">Point3D(x=0.0, y=1.1, z=0.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-13-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-13-0-1.svg" />
+</figcaption>
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -915,6 +968,11 @@ does the same.</p>
 <span class="go">(4, True, True)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-14-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-14-0-1.svg" />
+</figcaption>
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -949,6 +1007,9 @@ does the same.</p>
 <span class="go">Point3D(x=1.0, y=2.0, z=0.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-16-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -997,6 +1058,12 @@ one level and <code class="docutils literal notranslate"><span class="pre">a.ali
 <span class="go">Point3D(x=3.0, y=1.25, z=0.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-18-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-18-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-18-0-2.svg" />
+</figcaption>
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -1159,6 +1226,9 @@ any scale.</p>
 <span class="go">(Point3D(x=0.0, y=0.0, z=5.0), 1.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-27-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -1183,6 +1253,12 @@ any scale.</p>
 <span class="go">(1.0, 1.6)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-28-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-28-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-28-0-2.svg" />
+</figcaption>
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -1225,6 +1301,9 @@ origin.</p></li>
 <span class="go">[4.0, 0.0, -2.0]</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-29-0-0.svg" />
+</figure>
 <p>A fence of posts along a path drawn in 2D, laid on the floor:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">world</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">World</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">post</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">0.1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span>
@@ -1233,6 +1312,11 @@ origin.</p></li>
 <span class="go">[0.0, 1.0, 2.0]</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-29-1-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-29-1-1.svg" />
+</figcaption>
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -1270,6 +1354,12 @@ origin.</p></li>
 <span class="go">(1.0, 0.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-31-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-31-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-31-0-2.svg" />
+</figcaption>
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -1321,6 +1411,9 @@ or a point in the parent’s coordinates (the node’s own with <em>local</em>).
 <span class="go">([1, 0, 0], [0, 1, 0])</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-33-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -1349,6 +1442,9 @@ or a point in the parent’s coordinates (the node’s own with <em>local</em>).
 <span class="go">[-0.5, 0.0, 0.5]</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-34-1-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -1965,6 +2061,11 @@ the first and last stay and the others move so the gaps between all of them are 
 <span class="go">[-0.5, 1.0, 2.0]</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-49-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-49-0-1.svg" />
+</figcaption>
+</figure>
 </dd></dl>
 
 <dl class="py class">
@@ -2019,18 +2120,27 @@ the result changes nothing, so a saved view keeps the rule, not the normals.</p>
 <span class="go">[[1.0, 0.0, 0.0]]</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-50-0-0.svg" />
+</figure>
 <p>A house front: a square wall under a triangular gable, one quad and one triangle:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">house</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Mesh</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">house</span><span class="o">.</span><span class="n">face_sizes</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 <span class="go">[4, 3]</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-50-1-0.svg" />
+</figure>
 <p>A triangle that bulges towards its first corner:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bent</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Mesh</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]],</span> <span class="n">vertex_normals</span><span class="o">=</span><span class="p">[[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">bent</span><span class="o">.</span><span class="n">vertex_normals</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
 <span class="go">[-0.577, -0.577, 0.577]</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-50-2-0.svg" />
+</figure>
 <p>A box with smooth shading keeps its edges (they turn by 90 degrees), a looser crease rounds them:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">Mesh</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">()</span><span class="o">.</span><span class="n">vertices</span><span class="p">,</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">()</span><span class="o">.</span><span class="n">faces</span><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s2">"smooth"</span><span class="p">)</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
 <span class="go">24</span>
@@ -2123,6 +2233,9 @@ right angles to the surface under uneven scales.</p>
 <span class="go">(True, True)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-56-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -2262,6 +2375,8 @@ with y down; empty when the plane misses the mesh.</p>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/api-reference-scene3d-64-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-64-0-1.svg" />
+</figcaption>
 </figure>
 </dd></dl>
 
@@ -2287,10 +2402,14 @@ with y down; empty when the plane misses the mesh.</p>
 </div>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">projection</span><span class="p">(</span><span class="s2">"top"</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">shape</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">shape</span><span class="o">.</span><span class="n">projection</span><span class="p">(</span><span class="s2">"top"</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span>
 <span class="go">BBox(x=-1.0, y=-1.5, width=2.0, height=3.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-65-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -2360,6 +2479,11 @@ bottoms and backs), <code class="docutils literal notranslate"><span class="pre"
 <span class="go">0.0</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-67-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-67-0-1.svg" />
+</figcaption>
+</figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Stack3D.axis">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">axis</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'x'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'y'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'z'</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.library.scene3d.Stack3D.axis" title="Link to this definition">¶</a></dt>
@@ -2441,6 +2565,9 @@ front with rows from top to bottom, like a page. Defaults to <code class="docuti
 <span class="go">[1.0, 0.4, 0.5]</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-70-0-0.svg" />
+</figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Grid3D.columns">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">columns</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#svgwriter.library.scene3d.Grid3D.columns" title="Link to this definition">¶</a></dt>
@@ -2542,6 +2669,11 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;c
 <span class="go">0.26</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-74-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-74-0-1.svg" />
+</figcaption>
+</figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Arc3D.axis">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">axis</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'x'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'y'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'z'</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.library.scene3d.Arc3D.axis" title="Link to this definition">¶</a></dt>
@@ -2633,6 +2765,9 @@ up along. Defaults to <code class="docutils literal notranslate"><span class="pr
 <span class="go">(True, 2)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-78-0-0.svg" />
+</figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Layout3D.align_items">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">align_items</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'start'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'center'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'end'</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.library.scene3d.Layout3D.align_items" title="Link to this definition">¶</a></dt>
@@ -2726,6 +2861,9 @@ up along. Defaults to <code class="docutils literal notranslate"><span class="pr
 <span class="go">([1.0, 0.5, 0.5], 114)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-82-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -2756,6 +2894,9 @@ up along. Defaults to <code class="docutils literal notranslate"><span class="pr
 <span class="go">((32, 4), 2.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-83-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -2787,6 +2928,9 @@ up along. Defaults to <code class="docutils literal notranslate"><span class="pr
 <span class="go">([10.0, 0.0, 6.0], True)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-84-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -2826,6 +2970,9 @@ of a cell take its color. Defaults to None, the material’s color.</p></li>
 <span class="go">(2, 3)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-85-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -2866,6 +3013,9 @@ faces the front (+z).</p>
 <span class="go">([-1.0, -1.0], 1.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-86-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -2922,18 +3072,29 @@ it has.</p>
 <span class="go">(-1.0, 0.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-87-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-87-0-1.svg" />
+</figcaption>
+</figure>
 <p>A frame: a square with a square hole has a front, a back and eight walls:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">frame</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="s2">"M0 0 H4 V4 H0 Z M1 1 H3 V3 H1 Z"</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">frame</span><span class="o">.</span><span class="n">faces</span><span class="p">)</span>
 <span class="go">10</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-87-1-0.svg" />
+</figure>
 <p>A big disc made smooth by a tolerance, centered on the origin:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">disc</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="mf">0.2</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="mf">0.2</span><span class="p">)</span><span class="o">.</span><span class="n">faces</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">disc</span><span class="o">.</span><span class="n">faces</span><span class="p">),</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">v</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">disc</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">center</span><span class="p">]</span>
 <span class="go">(18, 48, [0.0, 0.0, 0.0])</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-87-2-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -2981,6 +3142,9 @@ baseline on the origin, as for <code class="xref py py-class docutils literal no
 <span class="go">[0.0, 0.0, 0.0]</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-88-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -3020,6 +3184,9 @@ baseline on the origin, as for <code class="xref py py-class docutils literal no
 <span class="go">([12, 12, 4], 14)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-89-0-0.svg" />
+</figure>
 <p>The side shades round and the ends stay flat: smooth shading splits the corners where they meet.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">can</span><span class="o">.</span><span class="n">shading</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">can</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
 <span class="go">('smooth', 48)</span>
@@ -3062,6 +3229,9 @@ baseline on the origin, as for <code class="xref py py-class docutils literal no
 <span class="go">([8, 3], 1.0)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-90-0-0.svg" />
+</figure>
 <p>The side shades round, the base flat:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">tip</span><span class="o">.</span><span class="n">shading</span>
 <span class="go">'smooth'</span>
@@ -3128,6 +3298,9 @@ baseline on the origin, as for <code class="xref py py-class docutils literal no
 <span class="go">((64, 4), [2.5, 0.5, 2.5])</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-92-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -3167,6 +3340,9 @@ baseline on the origin, as for <code class="xref py py-class docutils literal no
 <span class="go">((40, 4), [1.0, 3.0, 1.0])</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-93-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py function">
@@ -3204,6 +3380,9 @@ arrowhead marker does on a page.</p>
 <span class="go">([2.0, 0.125, 0.125], True)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-94-0-0.svg" />
+</figure>
 <p>Joining two boxes, from the right of one to the left of the other:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">world</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">World</span><span class="p">()</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">source</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">())</span>
@@ -3213,6 +3392,13 @@ arrowhead marker does on a page.</p>
 <span class="go">(0.5, 2.5)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-94-1-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-94-1-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-94-1-2.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-94-1-3.svg" />
+</figcaption>
+</figure>
 </dd></dl>
 
 <dl class="py class">
@@ -3271,6 +3457,10 @@ straight pieces per curve (8 by default), or as many as keep within <em>toleranc
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/api-reference-scene3d-95-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-95-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-95-0-2.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-95-0-3.svg" />
+</figcaption>
 </figure>
 <p>A label always in view, even behind the box:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">hidden</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Label3D</span><span class="p">(</span><span class="s2">"back"</span><span class="p">,</span> <span class="n">on_top</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -3278,16 +3468,23 @@ straight pieces per curve (8 by default), or as many as keep within <em>toleranc
 <span class="go">True</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-95-1-0.svg" />
+</figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Label3D.text">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">text</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#svgwriter.library.scene3d.Label3D.text" title="Link to this definition">¶</a></dt>
 <dd><p>The words.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">Label3D</span><span class="p">(</span><span class="s2">"Mars"</span><span class="p">)</span><span class="o">.</span><span class="n">text</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">label3_d</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Label3D</span><span class="p">(</span><span class="s2">"Mars"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">label3_d</span><span class="o">.</span><span class="n">text</span>
 <span class="go">'Mars'</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-96-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -3296,10 +3493,14 @@ straight pieces per curve (8 by default), or as many as keep within <em>toleranc
 <dd><p>The font size in world units.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">Label3D</span><span class="p">(</span><span class="s2">"Mars"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">size</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">label3_d</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Label3D</span><span class="p">(</span><span class="s2">"Mars"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">label3_d</span><span class="o">.</span><span class="n">size</span>
 <span class="go">0.5</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-97-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -3308,10 +3509,14 @@ straight pieces per curve (8 by default), or as many as keep within <em>toleranc
 <dd><p>The text color, as given.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">Label3D</span><span class="p">(</span><span class="s2">"Mars"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">color</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">label3_d</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Label3D</span><span class="p">(</span><span class="s2">"Mars"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">label3_d</span><span class="o">.</span><span class="n">color</span>
 <span class="go">'tomato'</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-98-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -3320,10 +3525,14 @@ straight pieces per curve (8 by default), or as many as keep within <em>toleranc
 <dd><p>The font attributes, as given.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">Label3D</span><span class="p">(</span><span class="s2">"Mars"</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span><span class="o">.</span><span class="n">font</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">label3_d</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Label3D</span><span class="p">(</span><span class="s2">"Mars"</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">label3_d</span><span class="o">.</span><span class="n">font</span>
 <span class="go">{'font_weight': 'bold'}</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-99-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -3332,10 +3541,14 @@ straight pieces per curve (8 by default), or as many as keep within <em>toleranc
 <dd><p><code class="docutils literal notranslate"><span class="pre">segments</span></code> or <code class="docutils literal notranslate"><span class="pre">tolerance</span></code> as given, empty for the default.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">Label3D</span><span class="p">(</span><span class="s2">"Mars"</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mf">0.001</span><span class="p">)</span><span class="o">.</span><span class="n">curves</span><span class="p">,</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Label3D</span><span class="p">(</span><span class="s2">"Mars"</span><span class="p">)</span><span class="o">.</span><span class="n">curves</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">label3_d</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Label3D</span><span class="p">(</span><span class="s2">"Mars"</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mf">0.001</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">label3_d</span><span class="o">.</span><span class="n">curves</span><span class="p">,</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Label3D</span><span class="p">(</span><span class="s2">"Mars"</span><span class="p">)</span><span class="o">.</span><span class="n">curves</span>
 <span class="go">({'tolerance': 0.001}, {})</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-100-0-0.svg" />
+</figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>How finely the letters’ curves were cut</p>
@@ -3349,10 +3562,14 @@ straight pieces per curve (8 by default), or as many as keep within <em>toleranc
 <dd><p>Corners of the letters <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">3)</span></code> in the label’s own xy plane (read-only).</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">Label3D</span><span class="p">(</span><span class="s2">"I"</span><span class="p">)</span><span class="o">.</span><span class="n">vertices</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">label3_d</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Label3D</span><span class="p">(</span><span class="s2">"I"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">label3_d</span><span class="o">.</span><span class="n">vertices</span><span class="p">[:,</span> <span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
 <span class="go">0.0</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-101-0-0.svg" />
+</figure>
 </dd></dl>
 
 </dd></dl>
@@ -3478,6 +3695,9 @@ Defaults to 0.05.</p></li>
 <span class="go">2.0</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-106-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py method">
@@ -3535,6 +3755,9 @@ Defaults to 0.05.</p></li>
 <span class="go">[[1.0, 0.0], [0.5, 0.0]]</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-108-0-0.svg" />
+</figure>
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.PerspectiveCamera.project">
 <span class="sig-name descname"><span class="pre">project</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">points</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">aspect</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/scene3d/camera.html#PerspectiveCamera.project"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.scene3d.PerspectiveCamera.project" title="Link to this definition">¶</a></dt>
@@ -3742,6 +3965,9 @@ color (a mesh’s <code class="xref py py-attr docutils literal notranslate"><sp
 <span class="go">[[1.0, 1.0, 1.0], [0.5, 0.5, 0.5]]</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-116-0-0.svg" />
+</figure>
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Lambert.shade">
 <span class="sig-name descname"><span class="pre">shade</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">normals</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">light</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">colors</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/scene3d/materials.html#Lambert.shade"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.scene3d.Lambert.shade" title="Link to this definition">¶</a></dt>
@@ -3855,6 +4081,10 @@ Defaults to None.</p></li>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/api-reference-scene3d-118-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-118-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-118-0-2.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-118-0-3.svg" />
+</figcaption>
 </figure>
 <p>Moving things after the view is made shows in it:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">narrow</span> <span class="o">=</span> <span class="n">view</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span>
@@ -3865,6 +4095,9 @@ Defaults to None.</p></li>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/api-reference-scene3d-118-1-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-118-1-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-118-1-2.svg" />
+</figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">fit=True</span></code> frames the world from the camera’s direction, however far away it stood:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">far</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">PerspectiveCamera</span><span class="p">()</span><span class="o">.</span><span class="n">orbit</span><span class="p">(</span><span class="n">azimuth</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">elevation</span><span class="o">=</span><span class="mi">25</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
@@ -3875,6 +4108,8 @@ Defaults to None.</p></li>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/api-reference-scene3d-118-2-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-118-2-1.svg" />
+</figcaption>
 </figure>
 <p class="rubric">Notes</p>
 <p>A saved file keeps the world, the camera and the options next to the face paths, so opening it gives
@@ -3936,10 +4171,16 @@ plain group of the paths it shows.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ball</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">sphere</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">ball</span><span class="p">,</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">PerspectiveCamera</span><span class="p">())</span><span class="o">.</span><span class="n">world</span> <span class="ow">is</span> <span class="n">ball</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">view3_d</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">ball</span><span class="p">,</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">PerspectiveCamera</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">view3_d</span><span class="o">.</span><span class="n">world</span> <span class="ow">is</span> <span class="n">ball</span>
 <span class="go">True</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-121-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-121-0-1.svg" />
+</figcaption>
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -3949,10 +4190,16 @@ plain group of the paths it shows.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">camera</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">OrthographicCamera</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(),</span> <span class="n">camera</span><span class="p">)</span><span class="o">.</span><span class="n">camera</span> <span class="ow">is</span> <span class="n">camera</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">view3_d</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(),</span> <span class="n">camera</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">view3_d</span><span class="o">.</span><span class="n">camera</span> <span class="ow">is</span> <span class="n">camera</span>
 <span class="go">True</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-122-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-122-0-1.svg" />
+</figcaption>
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -3961,10 +4208,14 @@ plain group of the paths it shows.</p>
 <dd><p>the one asked for, or the one <code class="docutils literal notranslate"><span class="pre">renderer=None</span></code> picked.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(),</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">PerspectiveCamera</span><span class="p">())</span><span class="o">.</span><span class="n">renderer</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">view3_d</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(),</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">PerspectiveCamera</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">view3_d</span><span class="o">.</span><span class="n">renderer</span>
 <span class="go">'vector'</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-123-0-0.svg" />
+</figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p>The name of the renderer that drew the view</p>
@@ -3978,10 +4229,14 @@ plain group of the paths it shows.</p>
 <dd><p>The face paths, in painting order (farthest first).</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">sphere</span><span class="p">(</span><span class="n">segments</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">rings</span><span class="o">=</span><span class="mi">4</span><span class="p">),</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">PerspectiveCamera</span><span class="p">())</span><span class="o">.</span><span class="n">faces</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">view3_d</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">sphere</span><span class="p">(</span><span class="n">segments</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">rings</span><span class="o">=</span><span class="mi">4</span><span class="p">),</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">PerspectiveCamera</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">view3_d</span><span class="o">.</span><span class="n">faces</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">0</span>
 <span class="go">True</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-124-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -3995,10 +4250,18 @@ plain group of the paths it shows.</p>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">camera</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">PerspectiveCamera</span><span class="p">()</span><span class="o">.</span><span class="n">orbit</span><span class="p">(</span><span class="n">elevation</span><span class="o">=</span><span class="mi">35</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="mi">6</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">)</span><span class="o">.</span><span class="n">shadow</span><span class="o">.</span><span class="n">opacity</span>
 <span class="go">0.3</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">sphere</span><span class="p">(),</span> <span class="n">camera</span><span class="p">)</span><span class="o">.</span><span class="n">shadow</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">view3_d</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">sphere</span><span class="p">(),</span> <span class="n">camera</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">view3_d</span><span class="o">.</span><span class="n">shadow</span> <span class="ow">is</span> <span class="kc">None</span>
 <span class="go">True</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-125-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-125-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-125-0-2.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-125-0-3.svg" />
+</figcaption>
+</figure>
 </dd></dl>
 
 <dl class="py property">
@@ -4019,6 +4282,8 @@ hidden parts below it; restyle it like any group (<code class="docutils literal 
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/api-reference-scene3d-126-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-126-0-1.svg" />
+</figcaption>
 </figure>
 </dd></dl>
 
@@ -4053,10 +4318,10 @@ view’s box.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-scene3d-127-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-scene3d-127-0-0.svg" style="width: 160px;" />
-</a>
-<a class="reference internal image-reference" href="../_images/api-reference-scene3d-127-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-scene3d-127-0-1.svg" style="width: 160px;" />
-</a>
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-127-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-127-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-127-0-2.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-127-0-3.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -4090,6 +4355,8 @@ follows the camera and the view’s own transform, as the faces do.</p>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/api-reference-scene3d-128-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-128-0-1.svg" />
+</figcaption>
 </figure>
 </dd></dl>
 
@@ -4277,6 +4544,9 @@ the same format writes the same bytes.</p>
 <span class="go">True</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-132-0-0.svg" />
+</figure>
 </dd></dl>
 
 <dl class="py class">
@@ -4449,6 +4719,9 @@ file on its own.</p></li>
 <span class="go">('stl', 684)</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-136-0-0.svg" />
+</figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.MeshSource.data">
 <span class="sig-name descname"><span class="pre">data</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a></span><a class="headerlink" href="#svgwriter.library.scene3d.MeshSource.data" title="Link to this definition">¶</a></dt>
@@ -4684,6 +4957,9 @@ which <code class="docutils literal notranslate"><span class="pre">node.save</sp
 <span class="go">('crate', [4, 4, 4, 4, 4, 4])</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-141-0-0.svg" />
+</figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.formats.Obj.extensions">
 <span class="sig-name descname"><span class="pre">extensions</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.ClassVar" title="(in Python v3.15)"><span class="pre">ClassVar</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('.obj',)</span></span><a class="headerlink" href="#svgwriter.library.scene3d.formats.Obj.extensions" title="Link to this definition">¶</a></dt>
@@ -4968,6 +5244,9 @@ colors (each face the mean of its corners).</p>
 <span class="go">[[1.0, 0.0, 0.0]]</span>
 </pre></div>
 </div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-148-0-0.svg" />
+</figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.formats.Off.extensions">
 <span class="sig-name descname"><span class="pre">extensions</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.ClassVar" title="(in Python v3.15)"><span class="pre">ClassVar</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('.off',)</span></span><a class="headerlink" href="#svgwriter.library.scene3d.formats.Off.extensions" title="Link to this definition">¶</a></dt>

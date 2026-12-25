@@ -659,7 +659,8 @@
 <span class="sd">    'star'</span>
 <span class="sd">    &gt;&gt;&gt; star(10).bbox.center.x == 0</span>
 <span class="sd">    True</span>
-<span class="sd">    &gt;&gt;&gt; len(star((5, 5), 10, 4).points)</span>
+<span class="sd">    &gt;&gt;&gt; shape = star((5, 5), 10, 4)</span>
+<span class="sd">    &gt;&gt;&gt; len(shape.points)</span>
 <span class="sd">    10</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="s2">"points"</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
@@ -724,7 +725,8 @@
 <span class="sd">    &gt;&gt;&gt; from svgwriter.library.paths import gear</span>
 <span class="sd">    &gt;&gt;&gt; len(gear(0, 0, 20, teeth=8).points)</span>
 <span class="sd">    32</span>
-<span class="sd">    &gt;&gt;&gt; len(gear(20, 8).points)</span>
+<span class="sd">    &gt;&gt;&gt; shape = gear(20, 8)</span>
+<span class="sd">    &gt;&gt;&gt; len(shape.points)</span>
 <span class="sd">    32</span>
 <span class="sd">    """</span>
     <span class="n">depth</span> <span class="o">=</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">TOOTH_DEPTH_RATIO</span>
@@ -811,7 +813,8 @@
 <span class="sd">    &gt;&gt;&gt; from svgwriter.library.paths import arrow</span>
 <span class="sd">    &gt;&gt;&gt; arrow((0, 0), (10, 0)).d == arrow(0, 0, 10, 0).d</span>
 <span class="sd">    True</span>
-<span class="sd">    &gt;&gt;&gt; arrow(0, 0, 10, 0).to_string(xml_declaration=False, pretty=False)</span>
+<span class="sd">    &gt;&gt;&gt; shape = arrow(0, 0, 10, 0)</span>
+<span class="sd">    &gt;&gt;&gt; shape.to_string(xml_declaration=False, pretty=False)</span>
 <span class="sd">    '&lt;path d="M0 0 L10 0 M1.3397 5 L10 0 M1.3397 -5 L10 0" fill="none" class="role-arrow-line"/&gt;'</span>
 <span class="sd">    """</span>
     <span class="n">angle</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">atan2</span><span class="p">(</span><span class="n">y2</span> <span class="o">-</span> <span class="n">y1</span><span class="p">,</span> <span class="n">x2</span> <span class="o">-</span> <span class="n">x1</span><span class="p">)</span>
@@ -950,7 +953,8 @@
 <span class="sd">    'true'</span>
 <span class="sd">    &gt;&gt;&gt; len(regular_polygon(10, 6).points)</span>
 <span class="sd">    6</span>
-<span class="sd">    &gt;&gt;&gt; regular_polygon((5, 5), 10, 6).bbox.center.x</span>
+<span class="sd">    &gt;&gt;&gt; shape = regular_polygon((5, 5), 10, 6)</span>
+<span class="sd">    &gt;&gt;&gt; shape.bbox.center.x</span>
 <span class="sd">    5.0</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">sides</span> <span class="o">&lt;</span> <span class="n">MIN_SIDES</span><span class="p">:</span>

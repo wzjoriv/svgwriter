@@ -603,7 +603,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.charts.Pie({"a": 1, "b": 2}).series_names()</span>
+<span class="sd">        &gt;&gt;&gt; pie = svg.charts.Pie({"a": 1, "b": 2})</span>
+<span class="sd">        &gt;&gt;&gt; pie.series_names()</span>
 <span class="sd">        ['a', 'b']</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_table</span><span class="p">()</span><span class="o">.</span><span class="n">categories</span></div>
@@ -622,7 +623,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; len(svg.charts.Pie([1, 1, 2], names=False).draw())</span>
+<span class="sd">        &gt;&gt;&gt; pie = svg.charts.Pie([1, 1, 2], names=False)</span>
+<span class="sd">        &gt;&gt;&gt; len(pie.draw())</span>
 <span class="sd">        3</span>
 <span class="sd">        """</span>
         <span class="n">table</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_table</span><span class="p">()</span>

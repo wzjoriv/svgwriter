@@ -557,7 +557,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; light = svg.filters.point_light(0.5, 0.5).children[0].children[0]</span>
+<span class="sd">    &gt;&gt;&gt; point_light = svg.filters.point_light(0.5, 0.5)</span>
+<span class="sd">    &gt;&gt;&gt; light = point_light.children[0].children[0]</span>
 <span class="sd">    &gt;&gt;&gt; light.tag, light.get("z")</span>
 <span class="sd">    ('fePointLight', 0.4)</span>
 <span class="sd">    """</span>
@@ -599,7 +600,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.spot_light().children[0].children[0].get("pointsAtX")</span>
+<span class="sd">    &gt;&gt;&gt; spot_light = svg.filters.spot_light()</span>
+<span class="sd">    &gt;&gt;&gt; spot_light.children[0].children[0].get("pointsAtX")</span>
 <span class="sd">    0.5</span>
 <span class="sd">    """</span>
     <span class="n">light</span> <span class="o">=</span> <span class="n">FeSpotLight</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">points_at_x</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">points_at_y</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">points_at_z</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">specular_exponent</span><span class="o">=</span><span class="n">focus</span><span class="p">,</span>

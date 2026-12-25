@@ -718,7 +718,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.paths.Star(0, 0, 10, 4, 3).to_params()["tips"]</span>
+<span class="sd">        &gt;&gt;&gt; star = svg.paths.Star(0, 0, 10, 4, 3)</span>
+<span class="sd">        &gt;&gt;&gt; star.to_params()["tips"]</span>
 <span class="sd">        3</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="p">{</span><span class="s2">"cx"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">cx</span><span class="p">,</span> <span class="s2">"cy"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">cy</span><span class="p">,</span> <span class="s2">"outer"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">outer</span><span class="p">,</span> <span class="s2">"inner"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">inner</span><span class="p">,</span> <span class="s2">"tips"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">tips</span><span class="p">,</span>
@@ -968,7 +969,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.paths.Arc(0, 0, 4, 2, start=0, end=90).to_params()["end"]</span>
+<span class="sd">        &gt;&gt;&gt; arc = svg.paths.Arc(0, 0, 4, 2, start=0, end=90)</span>
+<span class="sd">        &gt;&gt;&gt; arc.to_params()["end"]</span>
 <span class="sd">        90.0</span>
 <span class="sd">        """</span>
         <span class="n">whole</span> <span class="o">=</span> <span class="n">ARC_ATTRIBUTES</span><span class="p">[</span><span class="s2">"start"</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span>

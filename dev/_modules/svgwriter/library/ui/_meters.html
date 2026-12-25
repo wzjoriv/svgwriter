@@ -599,7 +599,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.ui.ProgressBar(0.4).draw())</span>
+<span class="sd">        &gt;&gt;&gt; progress_bar = svg.ui.ProgressBar(0.4)</span>
+<span class="sd">        &gt;&gt;&gt; list(progress_bar.draw())</span>
 <span class="sd">        ['track', 'bar']</span>
 <span class="sd">        """</span>
         <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>
@@ -689,7 +690,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.ui.ProgressRing(0.5, text=None).draw())</span>
+<span class="sd">        &gt;&gt;&gt; progress_ring = svg.ui.ProgressRing(0.5, text=None)</span>
+<span class="sd">        &gt;&gt;&gt; list(progress_ring.draw())</span>
 <span class="sd">        ['track', 'bar']</span>
 <span class="sd">        """</span>
         <span class="n">size</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
@@ -807,7 +809,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; len(svg.ui.Rating(0).draw()["filled"])</span>
+<span class="sd">        &gt;&gt;&gt; rating = svg.ui.Rating(0)</span>
+<span class="sd">        &gt;&gt;&gt; len(rating.draw()["filled"])</span>
 <span class="sd">        0</span>
 <span class="sd">        """</span>
         <span class="n">count</span><span class="p">,</span> <span class="n">size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">out_of</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>

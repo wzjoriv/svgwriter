@@ -523,7 +523,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; projection = svg.geo.Map(center=(8.69, 49.41), dist=500, width=200).projection</span>
+<span class="sd">    &gt;&gt;&gt; site = svg.geo.Map(center=(8.69, 49.41), dist=500, width=200)</span>
+<span class="sd">    &gt;&gt;&gt; projection = site.projection</span>
 <span class="sd">    &gt;&gt;&gt; projection.scale, round(projection.meters_per_unit, 6)</span>
 <span class="sd">    (0.2, 5.0)</span>
 <span class="sd">    """</span>
@@ -552,7 +553,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; [round(v, 6) for v in svg.geo.Map(center=(8.69, 49.41), dist=500).projection.center]</span>
+<span class="sd">        &gt;&gt;&gt; site = svg.geo.Map(center=(8.69, 49.41), dist=500)</span>
+<span class="sd">        &gt;&gt;&gt; [round(v, 6) for v in site.projection.center]</span>
 <span class="sd">        [8.69, 49.41]</span>
 <span class="sd">        """</span>
         <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">from_page</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">]),</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span> <span class="o">/</span> <span class="mi">2</span><span class="p">]))</span>
@@ -566,7 +568,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; round(svg.geo.Map(center=(8.69, 49.41), dist=1000, width=400).projection.meters_per_unit, 6)</span>
+<span class="sd">        &gt;&gt;&gt; site = svg.geo.Map(center=(8.69, 49.41), dist=1000, width=400)</span>
+<span class="sd">        &gt;&gt;&gt; round(site.projection.meters_per_unit, 6)</span>
 <span class="sd">        5.0</span>
 <span class="sd">        """</span>
         <span class="n">step</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="mi">20</span>
@@ -582,7 +585,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; svg.geo.Map(center=(8.69, 49.41), dist=500).projection.north_angle</span>
+<span class="sd">        &gt;&gt;&gt; site = svg.geo.Map(center=(8.69, 49.41), dist=500)</span>
+<span class="sd">        &gt;&gt;&gt; site.projection.north_angle</span>
 <span class="sd">        0.0</span>
 <span class="sd">        """</span>
         <span class="n">lon</span><span class="p">,</span> <span class="n">lat</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">center</span>

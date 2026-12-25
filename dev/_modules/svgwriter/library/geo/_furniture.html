@@ -619,7 +619,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.geo.ScaleBar().draw())</span>
+<span class="sd">        &gt;&gt;&gt; scale_bar = svg.geo.ScaleBar()</span>
+<span class="sd">        &gt;&gt;&gt; list(scale_bar.draw())</span>
 <span class="sd">        ['bar', 'labels']</span>
 <span class="sd">        """</span>
         <span class="n">count</span><span class="p">,</span> <span class="n">size</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">segments</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
@@ -659,7 +660,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.geo.NorthArrow().parts.letter.text_content</span>
+<span class="sd">    &gt;&gt;&gt; north_arrow = svg.geo.NorthArrow()</span>
+<span class="sd">    &gt;&gt;&gt; north_arrow.parts.letter.text_content</span>
 <span class="sd">    'N'</span>
 <span class="sd">    """</span>
 
@@ -683,7 +685,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.geo.NorthArrow().draw())</span>
+<span class="sd">        &gt;&gt;&gt; north_arrow = svg.geo.NorthArrow()</span>
+<span class="sd">        &gt;&gt;&gt; list(north_arrow.draw())</span>
 <span class="sd">        ['arrow', 'letter']</span>
 <span class="sd">        """</span>
         <span class="n">size</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
@@ -761,7 +764,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.geo.Legend([("Park", "map.park", "area")]).draw())</span>
+<span class="sd">        &gt;&gt;&gt; legend = svg.geo.Legend([("Park", "map.park", "area")])</span>
+<span class="sd">        &gt;&gt;&gt; list(legend.draw())</span>
 <span class="sd">        ['panel', 'swatches', 'names']</span>
 <span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">role_font</span>

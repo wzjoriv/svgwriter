@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="141.6058" viewBox="-8.5 -8.5 137 97" version="1.1">
+  <style id="s2ee2ab_svgwriter-theme" type="text/css">.s2ee2ab_role-pattern { fill:#0f766e;stroke:none }</style>
+  <g>
+    <pattern id="s2ee2ab_pattern1" x="0" y="0" width="8" height="14" patternUnits="userSpaceOnUse">
+      <polygon points="0,3 4,9 8,3 8,5 4,11 0,5" fill="#0f766e" class="s2ee2ab_role-pattern" stroke="none"/>
+    </pattern>
+    <rect x="0" y="0" width="120" height="80" fill="url(#s2ee2ab_pattern1) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+  </g>
+</svg>

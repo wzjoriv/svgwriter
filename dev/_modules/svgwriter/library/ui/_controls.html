@@ -573,7 +573,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.ui.Toggle().draw())</span>
+<span class="sd">        &gt;&gt;&gt; toggle = svg.ui.Toggle()</span>
+<span class="sd">        &gt;&gt;&gt; list(toggle.draw())</span>
 <span class="sd">        ['track', 'knob']</span>
 <span class="sd">        """</span>
         <span class="n">tone</span> <span class="o">=</span> <span class="n">check_tone</span><span class="p">(</span><span class="s2">"toggle"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tone</span><span class="p">)</span>
@@ -659,7 +660,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.ui.Checkbox(checked=True).draw())</span>
+<span class="sd">        &gt;&gt;&gt; checkbox = svg.ui.Checkbox(checked=True)</span>
+<span class="sd">        &gt;&gt;&gt; list(checkbox.draw())</span>
 <span class="sd">        ['box', 'mark']</span>
 <span class="sd">        """</span>
         <span class="n">tone</span> <span class="o">=</span> <span class="n">check_tone</span><span class="p">(</span><span class="s2">"checkbox"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tone</span><span class="p">)</span>
@@ -742,7 +744,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.ui.Radio().draw())</span>
+<span class="sd">        &gt;&gt;&gt; radio = svg.ui.Radio()</span>
+<span class="sd">        &gt;&gt;&gt; list(radio.draw())</span>
 <span class="sd">        ['circle']</span>
 <span class="sd">        """</span>
         <span class="n">tone</span> <span class="o">=</span> <span class="n">check_tone</span><span class="p">(</span><span class="s2">"radio button"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">tone</span><span class="p">)</span>
@@ -828,7 +831,8 @@
 <span class="sd">        Examples</span>
 <span class="sd">        --------</span>
 <span class="sd">        &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">        &gt;&gt;&gt; list(svg.ui.Slider().draw())</span>
+<span class="sd">        &gt;&gt;&gt; slider = svg.ui.Slider()</span>
+<span class="sd">        &gt;&gt;&gt; list(slider.draw())</span>
 <span class="sd">        ['track', 'bar', 'knob']</span>
 <span class="sd">        """</span>
         <span class="n">width</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>

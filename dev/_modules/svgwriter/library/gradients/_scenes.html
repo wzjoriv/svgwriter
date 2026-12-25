@@ -548,7 +548,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.gradients.sunrise().children[0].get("stop-color").hex</span>
+<span class="sd">    &gt;&gt;&gt; sunrise = svg.gradients.sunrise()</span>
+<span class="sd">    &gt;&gt;&gt; sunrise.children[0].get("stop-color").hex</span>
 <span class="sd">    '#3a5c9e'</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">Colormap</span><span class="p">(</span><span class="n">SUNRISE</span><span class="p">)</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
@@ -576,7 +577,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.gradients.sky().children[-1].get("stop-color").hex</span>
+<span class="sd">    &gt;&gt;&gt; sky = svg.gradients.sky()</span>
+<span class="sd">    &gt;&gt;&gt; sky.children[-1].get("stop-color").hex</span>
 <span class="sd">    '#e6f2fb'</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">Colormap</span><span class="p">(</span><span class="n">SKY</span><span class="p">)</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
@@ -604,7 +606,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.gradients.aurora().children[0].get("stop-color").hex</span>
+<span class="sd">    &gt;&gt;&gt; aurora = svg.gradients.aurora()</span>
+<span class="sd">    &gt;&gt;&gt; aurora.children[0].get("stop-color").hex</span>
 <span class="sd">    '#120b33'</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">Colormap</span><span class="p">(</span><span class="n">AURORA</span><span class="p">)</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
@@ -632,7 +635,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.gradients.fire().get("y1")</span>
+<span class="sd">    &gt;&gt;&gt; fire = svg.gradients.fire()</span>
+<span class="sd">    &gt;&gt;&gt; fire.get("y1")</span>
 <span class="sd">    1.0</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">Colormap</span><span class="p">(</span><span class="n">FIRE</span><span class="p">)</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
@@ -660,7 +664,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.gradients.forest().children[-1].get("stop-color").hex</span>
+<span class="sd">    &gt;&gt;&gt; forest = svg.gradients.forest()</span>
+<span class="sd">    &gt;&gt;&gt; forest.children[-1].get("stop-color").hex</span>
 <span class="sd">    '#1b3d26'</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">Colormap</span><span class="p">(</span><span class="n">FOREST</span><span class="p">)</span><span class="o">.</span><span class="n">gradient</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="n">angle</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span></div>
@@ -694,7 +699,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.gradients.neon().children[0].get("stop-color").hex</span>
+<span class="sd">    &gt;&gt;&gt; neon = svg.gradients.neon()</span>
+<span class="sd">    &gt;&gt;&gt; neon.children[0].get("stop-color").hex</span>
 <span class="sd">    '#ff2bd6'</span>
 <span class="sd">    """</span>
     <span class="n">chosen</span> <span class="o">=</span> <span class="n">colors</span> <span class="ow">or</span> <span class="n">NEON</span>
@@ -774,7 +780,8 @@
 <span class="sd">    &gt;&gt;&gt; doc = svg.Document(80, 40)</span>
 <span class="sd">    &gt;&gt;&gt; button = doc.rect(0, 0, 80, 40, rx=12, fill="teal")</span>
 <span class="sd">    &gt;&gt;&gt; shine = doc.rect(0, 0, 80, 40, rx=12, fill=svg.gradients.glass())</span>
-<span class="sd">    &gt;&gt;&gt; [stop.get("stop-opacity") for stop in svg.gradients.glass().children][:2]</span>
+<span class="sd">    &gt;&gt;&gt; glass = svg.gradients.glass()</span>
+<span class="sd">    &gt;&gt;&gt; [stop.get("stop-opacity") for stop in glass.children][:2]</span>
 <span class="sd">    [0.6, 0.25]</span>
 <span class="sd">    """</span>
     <span class="n">color</span> <span class="o">=</span> <span class="n">as_color</span><span class="p">(</span><span class="n">tint</span><span class="p">)</span>
@@ -815,7 +822,8 @@
 <span class="sd">    &gt;&gt;&gt; paint = svg.gradients.radial("gold")</span>
 <span class="sd">    &gt;&gt;&gt; paint.tag, [stop.get("stop-opacity") for stop in paint.children]</span>
 <span class="sd">    ('radialGradient', [None, 0])</span>
-<span class="sd">    &gt;&gt;&gt; len(svg.gradients.radial("white", "navy").children)</span>
+<span class="sd">    &gt;&gt;&gt; radial = svg.gradients.radial("white", "navy")</span>
+<span class="sd">    &gt;&gt;&gt; len(radial.children)</span>
 <span class="sd">    6</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">colors</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>

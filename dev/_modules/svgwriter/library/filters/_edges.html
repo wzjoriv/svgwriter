@@ -561,7 +561,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.outline(3, color="white").children[0].get("operator")</span>
+<span class="sd">    &gt;&gt;&gt; outline = svg.filters.outline(3, color="white")</span>
+<span class="sd">    &gt;&gt;&gt; outline.children[0].get("operator")</span>
 <span class="sd">    &lt;MorphologyOperator.DILATE: 'dilate'&gt;</span>
 <span class="sd">    """</span>
     <span class="n">grown</span> <span class="o">=</span> <span class="n">FeMorphology</span><span class="p">(</span><span class="n">MorphologyOperator</span><span class="o">.</span><span class="n">DILATE</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">)</span>
@@ -592,7 +593,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; svg.filters.emboss().children[0].tag</span>
+<span class="sd">    &gt;&gt;&gt; emboss = svg.filters.emboss()</span>
+<span class="sd">    &gt;&gt;&gt; emboss.children[0].tag</span>
 <span class="sd">    'feConvolveMatrix'</span>
 <span class="sd">    """</span>
     <span class="n">center</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">EMBOSS_KERNEL</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
@@ -634,7 +636,8 @@
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
-<span class="sd">    &gt;&gt;&gt; [child.get("dx") for child in svg.filters.engrave(2, azimuth=180) if child.tag == "feOffset"]</span>
+<span class="sd">    &gt;&gt;&gt; engrave = svg.filters.engrave(2, azimuth=180)</span>
+<span class="sd">    &gt;&gt;&gt; [child.get("dx") for child in engrave if child.tag == "feOffset"]</span>
 <span class="sd">    [2.0, -2.0]</span>
 <span class="sd">    """</span>
     <span class="n">toward</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">azimuth</span><span class="p">)</span>
