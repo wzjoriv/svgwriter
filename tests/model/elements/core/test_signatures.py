@@ -5,13 +5,13 @@ import inspect
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter.model.attributes.names import CSS_PROPERTIES, PRESENTATION_ATTRIBUTES, SVG2_ATTRIBUTES, py_name
-from svgwriter.model.elements import Element, PresentationAttributes
-from svgwriter.model.elements._behavior._presentation import PresentationKeywords
+import vecscript as vs
+from vecscript.model.attributes.names import CSS_PROPERTIES, PRESENTATION_ATTRIBUTES, SVG2_ATTRIBUTES, py_name
+from vecscript.model.elements import Element, PresentationAttributes
+from vecscript.model.elements._behavior._presentation import PresentationKeywords
 
 ELEMENTS = sorted(
-    [*(cls for cls in Element._registry.values() if cls.__module__.startswith("svgwriter.model.elements.")), svg.Video],
+    [*(cls for cls in Element._registry.values() if cls.__module__.startswith("vecscript.model.elements.")), vs.Video],
     key=lambda cls: cls.__name__,
 )
 FRAMES_ONLY = {"Video": {"alpha", "space", "profile"}}
@@ -27,7 +27,7 @@ def _expected(cls: type) -> set[str]:
     """Every keyword the attribute groups (the ``__init__`` of each base) accept, plus `PresentationKeywords`."""
     names: set[str] = set()
     for base in cls.__mro__[1:]:
-        if "__init__" in base.__dict__ and base.__module__.startswith("svgwriter."):
+        if "__init__" in base.__dict__ and base.__module__.startswith("vecscript."):
             names |= _keywords(base.__dict__["__init__"])
     if issubclass(cls, PresentationAttributes):
         names |= set(PresentationKeywords.__annotations__)
@@ -52,9 +52,9 @@ def test_presentation_keywords_complete_the_presentation_attributes() -> None:
 
 
 def test_lowercase_aliases_share_the_signature() -> None:
-    assert svg.text is svg.Text and inspect.signature(svg.text) == inspect.signature(svg.Text)
-    assert {"x", "y", "font_size", "fill", "font_style", "class_", "transform"} <= set(inspect.signature(svg.text).parameters)
-    assert list(inspect.signature(svg.rect).parameters)[:4] == ["x", "y", "width", "height"]
+    assert vs.text is vs.Text and inspect.signature(vs.text) == inspect.signature(vs.Text)
+    assert {"x", "y", "font_size", "fill", "font_style", "class_", "transform"} <= set(inspect.signature(vs.text).parameters)
+    assert list(inspect.signature(vs.rect).parameters)[:4] == ["x", "y", "width", "height"]
 
 
 @pytest.mark.parametrize(
@@ -62,16 +62,16 @@ def test_lowercase_aliases_share_the_signature() -> None:
 )
 def test_listed_keywords_reach_the_attributes(cls: type) -> None:
     sizes = {"Rect": (0, 0, 1, 1), "Circle": (0, 0, 1), "Ellipse": (0, 0, 1, 1),
-             "Video": (svg.video.Footage.from_array(np.zeros((1, 2, 2)), fps=1),)}.get(cls.__name__, ())
+             "Video": (vs.video.Footage.from_array(np.zeros((1, 2, 2)), fps=1),)}.get(cls.__name__, ())
     element = cls(*sizes, font_style="italic", fill="red", id="e", data_note="kept")
     assert element.get("font-style") == "italic" and element.get("fill") == "red"
     assert element.id == "e" and element.get("data-note") == "kept"
 
 
 def test_listed_keywords_keep_their_conversions() -> None:
-    text = svg.Text("Hi", x=[1, 2], decoration="underline", class_=["a", "b"], letter_spacing=2)
+    text = vs.Text("Hi", x=[1, 2], decoration="underline", class_=["a", "b"], letter_spacing=2)
     assert str(text) == '<text x="1 2" letter-spacing="2" text-decoration="underline" class="a b">Hi</text>'
-    use = svg.Use("#a", 1, 2, fill="red")
+    use = vs.Use("#a", 1, 2, fill="red")
     assert list(use.attributes.items()) == [("x", 1), ("y", 2), ("xlink:href", "#a"), ("fill", "red")]
 
 
@@ -91,9 +91,9 @@ def _typed_stand_ins(cls: type) -> dict[str, str]:
 
 
 @pytest.mark.parametrize(("kind", "owner"), [
-    ("effect", "svgwriter.model.elements._accessors:_EffectNames"),
-    ("interaction", "svgwriter.model.elements._accessors:Interactions"),
-    ("animation", "svgwriter.model.elements._motion:Motion"),
+    ("effect", "vecscript.model.elements._accessors:_EffectNames"),
+    ("interaction", "vecscript.model.elements._accessors:Interactions"),
+    ("animation", "vecscript.model.elements._motion:Motion"),
 ])
 def test_every_built_in_preset_is_typed_for_editors(kind: str, owner: str) -> None:
     import importlib
@@ -102,7 +102,7 @@ def test_every_built_in_preset_is_typed_for_editors(kind: str, owner: str) -> No
     cls = getattr(importlib.import_module(module), name)
     typed = _typed_stand_ins(cls)
     assert all(alias == wrapped for alias, wrapped in typed.items())
-    untyped = [preset for preset in getattr(svg.registry, kind).list()
+    untyped = [preset for preset in getattr(vs.registry, kind).list()
                if preset not in typed and not callable(cls.__dict__.get(preset)) and not any(
                    preset in vars(base) for base in cls.__mro__[1:] if base is not object)]
     assert untyped == []

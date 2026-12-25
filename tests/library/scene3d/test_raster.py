@@ -6,8 +6,8 @@ from typing import Any
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 
 WIDTH, HEIGHT = 160, 120
 
@@ -171,11 +171,11 @@ def test_the_picture_follows_dpi() -> None:
 def test_nothing_to_draw_keeps_the_view_size() -> None:
     view = scene3d.View3D(scene3d.World(), _orbit(), width=80, height=60, renderer="raster")
     assert [child.tag for child in view] == ["rect"]
-    assert view.bbox == svg.BBox(0, 0, 80, 60)
+    assert view.bbox == vs.BBox(0, 0, 80, 60)
 
 
 def test_exports_like_any_image() -> None:
-    doc = svg.Document(WIDTH, HEIGHT)
+    doc = vs.Document(WIDTH, HEIGHT)
     doc.add(scene3d.View3D(_ground_world(), _orbit(), width=WIDTH, height=HEIGHT, renderer="raster"))
     assert doc.export("pdf")[:4] == b"%PDF"
     assert "data:image/png;base64," in doc.to_string()

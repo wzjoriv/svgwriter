@@ -1,0 +1,51 @@
+"""A line chart drawn from primitives: grid lines with value labels, an area, the line and its points."""
+
+import math
+from typing import NamedTuple
+
+import vecscript as vs
+from data import Point
+
+LABEL_GAP = 12    # from the plot's edge to the axis labels
+
+
+class LineChart(NamedTuple):
+    """The chart and its parts, so a page can animate the line or mark a point."""
+
+    group: vs.Group
+    line: vs.Polyline
+    dots: list[vs.Circle]
+
+
+def nice_ticks(top: float, count: int = 5) -> list[float]:
+    """Round tick values from 0 up past *top*, about *count* of them (steps of 1, 2 or 5 times a power of ten)."""
+    raw = top / count
+    power = 10 ** math.floor(math.log10(raw))
+    step = next(power * factor for factor in (1, 2, 5, 10) if power * factor >= raw)
+    return [step * index for index in range(math.ceil(top / step) + 1)]
+
+
+def line_chart(points: list[Point], *, width: float, height: float) -> LineChart:
+    """*points* in a plot *width* by *height*, the value axis from 0 to the tick above the largest value.
+
+    The plot is a box, and everything else is placed from it: each grid line's label sits beside its left
+    end, each month under its point's column. Place the returned group where the chart goes.
+    """
+    group = vs.Group()
+    plot = group.rect(0, 0, width, height).as_role("plot")
+    ticks = nice_ticks(max(point.value for point in points))
+    step = width / (len(points) - 1)
+
+    def spot(index: int, value: float) -> tuple[float, float]:
+        return plot.left + index * step, plot.bottom - height * value / ticks[-1]
+
+    for tick in ticks:
+        level = group.line(plot.left, spot(0, tick)[1], plot.right, spot(0, tick)[1]).as_role("grid")
+        group.text(f"{tick:,.0f}").as_role("caption").place(level.center_left - (LABEL_GAP, 0), at="center_right")
+    corners = [spot(index, point.value) for index, point in enumerate(points)]
+    group.polygon([plot.bottom_left, *corners, plot.bottom_right]).as_role("area")
+    line = group.polyline(corners).as_role("line")
+    dots = [group.circle(cx, cy, 4).as_role("dot") for cx, cy in corners]
+    for index, point in enumerate(points):
+        group.text(point.label).as_role("caption").place((spot(index, 0)[0], plot.bottom + LABEL_GAP), at="top_center")
+    return LineChart(group, line, dots)

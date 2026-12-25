@@ -6,14 +6,14 @@ from pathlib import Path
 
 import pytest
 
-from svgwriter._internal._backend import NAMES
-from svgwriter._internal._backend._canvaskit._namespace import PROVIDED_NAMES
+from vecscript._internal._backend import NAMES
+from vecscript._internal._backend._canvaskit._namespace import PROVIDED_NAMES
 
-PACKAGE = Path(__file__).resolve().parents[3] / "svgwriter"
+PACKAGE = Path(__file__).resolve().parents[3] / "vecscript"
 
 
 def _read_names() -> set[str]:
-    """Every ``X`` read as ``sk.X`` in svgwriter's sources."""
+    """Every ``X`` read as ``sk.X`` in vecscript's sources."""
     found: set[str] = set()
     for path in PACKAGE.rglob("*.py"):
         tokens = list(tokenize.generate_tokens(io.StringIO(path.read_text(encoding="utf-8")).readline))
@@ -42,7 +42,7 @@ def test_each_backend_provides_each_name_canvaskit_stands_in_for(namespace: obje
 
 @pytest.mark.parametrize("name", sorted(NAMES - PROVIDED_NAMES))
 def test_canvaskit_names_the_action_for_the_rest(canvaskit: object, name: str) -> None:
-    from svgwriter._internal._backend import lazy_backend
+    from vecscript._internal._backend import lazy_backend
 
     space: dict[str, object] = {}
     space["sk"] = lazy_backend(space, "raster output")

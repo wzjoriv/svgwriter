@@ -1,6 +1,6 @@
 import pytest
 
-from svgwriter._internal._generation import Attributes, attributes_stamp, generation
+from vecscript._internal._generation import Attributes, attributes_stamp, generation
 
 pytestmark = pytest.mark.pure
 

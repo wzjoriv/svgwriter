@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="465.9891" height="162" viewBox="0 0 465.9891 162" version="1.1">
-  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:20,&quot;gap&quot;:24,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8328181e4b1b6529">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="465.9891" height="162" viewBox="0 0 465.9891 162" version="1.1">
+  <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:20,&quot;gap&quot;:24,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="8328181e4b1b6529">
     <g transform="translate(21 21)">
       <rect x="0" y="0" width="90" height="120" rx="10" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
       <text x="45" y="66" fill="#312e81" font-family="Arial, Helvetica, sans-serif" font-size="16" text-anchor="middle">flat</text>

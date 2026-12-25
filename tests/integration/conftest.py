@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 from tests.ops.test_typeface import _font
 
 GLYPH = 400
@@ -14,11 +14,11 @@ GLYPH = 400
 BOLD_GLYPH = 600
 
 
-def card(theme: str | svg.Theme = "default") -> tuple[svg.Document, svg.VStack]:
+def card(theme: str | vs.Theme = "default") -> tuple[vs.Document, vs.VStack]:
     """A document holding a card: a title, body text and a bar stacked on a ``surface`` background."""
-    doc = svg.Document(240, 160, theme=theme)
-    stack = svg.VStack(svg.text("Heading").as_role("title"), svg.text("Body copy").as_role("text"),
-                       svg.rect(0, 0, 60, 8).as_role("accent"), gap=6, padding=10, fill="surface")
+    doc = vs.Document(240, 160, theme=theme)
+    stack = vs.VStack(vs.text("Heading").as_role("title"), vs.text("Body copy").as_role("text"),
+                       vs.rect(0, 0, 60, 8).as_role("accent"), gap=6, padding=10, fill="surface")
     stack.translate(12, 16)
     doc += stack
     return doc, stack
@@ -36,5 +36,5 @@ def font_files(tmp_path: Path) -> list[Path]:
 
 
 @pytest.fixture
-def typeface(font_files: list[Path]) -> svg.Typeface:
-    return svg.Typeface.from_files(*font_files)
+def typeface(font_files: list[Path]) -> vs.Typeface:
+    return vs.Typeface.from_files(*font_files)

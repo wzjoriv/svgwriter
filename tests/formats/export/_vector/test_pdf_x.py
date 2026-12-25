@@ -4,15 +4,15 @@ import re
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.formats.export._vector._pdf_objects import Stream, _objects
+import vecscript as vs
+from vecscript.formats.export._vector._pdf_objects import Stream, _objects
 
 
-def card() -> svg.Document:
-    doc = svg.Document("85mm", "55mm")
+def card() -> vs.Document:
+    doc = vs.Document("85mm", "55mm")
     doc.rect(0, 0, 40, 40, fill="#0b3d91", opacity=0.6)
-    mask = svg.Mask()
-    mask.add(svg.Rect(0, 0, 50, 100, fill=svg.LinearGradient(svg.Stop(0, "white"), svg.Stop(1, "red"))))
+    mask = vs.Mask()
+    mask.add(vs.Rect(0, 0, 50, 100, fill=vs.LinearGradient(vs.Stop(0, "white"), vs.Stop(1, "red"))))
     doc.rect(50, 0, 100, 100, fill="gold", mask=mask)
     doc.text("Ada", x=10, y=150, font_size=20)
     return doc
@@ -56,15 +56,15 @@ def test_pdf_x4_has_what_the_standard_requires(cmyk_press):
 
 
 def test_every_page_gets_its_boxes(cmyk_press):
-    pages = [svg.Document(40, 20), svg.Document("30mm", "10mm")]
-    data = svg.Document.export_all(pages, "pdf", icc=cmyk_press, standard="pdf/x-4")
+    pages = [vs.Document(40, 20), vs.Document("30mm", "10mm")]
+    data = vs.Document.export_all(pages, "pdf", icc=cmyk_press, standard="pdf/x-4")
     assert len(re.findall(rb"/TrimBox", data)) == 2 and len(re.findall(rb"/BleedBox", data)) == 2
 
 
 def test_untitled_and_unicode_titles(cmyk_press):
-    plain = svg.Document(10, 10).export("pdf", icc=cmyk_press, standard="PDF/X-4")
+    plain = vs.Document(10, 10).export("pdf", icc=cmyk_press, standard="PDF/X-4")
     assert b"/Title (Untitled)" in plain
-    named = svg.Document(10, 10).export("pdf", icc=cmyk_press, standard="pdf/x-4", title="Café ☕")
+    named = vs.Document(10, 10).export("pdf", icc=cmyk_press, standard="pdf/x-4", title="Café ☕")
     assert b"/Title <FEFF" in named and "Café ☕".encode() in named
 
 
@@ -83,7 +83,7 @@ def test_pdf_x4_is_reproducible(cmyk_press, monkeypatch):
 ])
 def test_standard_is_checked(cmyk_press, icc, standard, message):
     with pytest.raises(ValueError, match=message):
-        svg.Document(10, 10).export("pdf", icc=cmyk_press if icc == "cmyk" else icc, standard=standard)
+        vs.Document(10, 10).export("pdf", icc=cmyk_press if icc == "cmyk" else icc, standard=standard)
 
 
 def test_viewer_reads_the_boxes(cmyk_press):

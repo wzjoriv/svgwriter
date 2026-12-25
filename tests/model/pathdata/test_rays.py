@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import pytest
 
-from svgwriter import Point
-from svgwriter.model.pathdata import PathData
-from svgwriter.model.pathdata._rays import farthest_hit, ray_direction
+from vecscript import Point
+from vecscript.model.pathdata import PathData
+from vecscript.model.pathdata._rays import farthest_hit, ray_direction
 
 RING = "M0 -10 A10 10 0 1 1 0 10 A10 10 0 1 1 0 -10 Z M0 -5 A5 5 0 1 0 0 5 A5 5 0 1 0 0 -5 Z"
 

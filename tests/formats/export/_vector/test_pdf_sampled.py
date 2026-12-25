@@ -4,9 +4,9 @@ import zlib
 
 import numpy as np
 
-from svgwriter.formats.export._vector._constants import SAMPLED_GRID
-from svgwriter.formats.export._vector._pdf_objects import Stream, _objects
-from svgwriter.formats.export._vector._pdf_sampled import sampled_function
+from vecscript.formats.export._vector._constants import SAMPLED_GRID
+from vecscript.formats.export._vector._pdf_objects import Stream, _objects
+from vecscript.formats.export._vector._pdf_sampled import sampled_function
 
 
 def parsed(body: bytes) -> tuple[dict, np.ndarray]:

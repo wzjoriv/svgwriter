@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 pytest.importorskip("docutils")
 
@@ -22,9 +22,9 @@ def _load():
 
 def test_every_registry_has_a_row_naming_real_files_where_its_built_ins_are_written() -> None:
     rows = _load().rows()
-    assert sorted(kind for _, kind, _, _ in rows) == svg.registry.list()
+    assert sorted(kind for _, kind, _, _ in rows) == vs.registry.list()
     for _, kind, count, files in rows:
         assert count == sum(shown for _, shown in files), kind
         for path, _ in files:
             assert (ROOT / path).is_file(), (kind, path)
-            assert not path.startswith("svgwriter/_internal/_registry"), (kind, path)
+            assert not path.startswith("vecscript/_internal/_registry"), (kind, path)

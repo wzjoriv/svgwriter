@@ -3,7 +3,7 @@ pack's drawing wherever the font is installed or embedded."""
 
 from collections.abc import Iterable, Mapping
 
-import svgwriter as svg
+import vecscript as vs
 
 from .characters import character
 from .faces import Palette
@@ -12,10 +12,10 @@ FAMILY = "Pocket Pals"
 """The font's family name."""
 
 
-def sticker_font(stickers: Iterable[Mapping[str, str]], palette: Palette) -> svg.FontBuilder:
+def sticker_font(stickers: Iterable[Mapping[str, str]], palette: Palette) -> vs.FontBuilder:
     """A color font with one glyph per sticker row: the row's ``character`` drawn on its ``emoji``, named after
     the row's ``name``."""
-    font = svg.FontBuilder(FAMILY)
+    font = vs.FontBuilder(FAMILY)
     for row in stickers:
         font.icon(row["name"], character(row["character"], palette), char=row["emoji"])
     return font

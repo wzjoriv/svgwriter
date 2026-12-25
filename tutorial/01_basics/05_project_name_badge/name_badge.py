@@ -9,7 +9,7 @@ Skills from this module: shapes and text (lesson 1), `rotate`, `place` and linke
 `center`, `top` and friends (lesson 3).
 """
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # Choose the words and colors first, so the rest of the code never needs to change.
@@ -26,7 +26,7 @@ WIDTH, HEIGHT = 240, 330
 # from the one before it: the slot 20 units into the card, the event name under the slot.
 
 # %%
-doc = svg.Document(WIDTH, HEIGHT)
+doc = vs.Document(WIDTH, HEIGHT)
 card = doc.rect(4, 4, WIDTH - 8, HEIGHT - 8, rx=16, fill="white", stroke="#cbd5e1", stroke_width=2)
 header = doc.rect(4, 4, WIDTH - 8, 130, rx=16, fill=MAIN)
 band = doc.rect(width=header.bbox.width, height=40, fill=MAIN)
@@ -62,7 +62,7 @@ doc
 
 # %%
 STARS = 12
-star = svg.paths.star(0, 0, 6, 2.6, fill="#f59e0b")
+star = vs.paths.star(0, 0, 6, 2.6, fill="#f59e0b")
 for index in range(STARS):
     doc += star.clone(linked=True).place(photo.center - (0, 60)).rotate(index * 360 / STARS, about=photo.center)
 doc

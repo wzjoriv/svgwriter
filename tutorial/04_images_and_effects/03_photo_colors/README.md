@@ -9,13 +9,13 @@ portrait of astronaut Eileen Collins and is in the public domain; see ``assets/C
 ```python
 import numpy as np
 
-import svgwriter as svg
+import vecscript as vs
 ```
 
 Open the photo. Like every picture, it is a grid of red, green and blue values.
 
 ```python
-astronaut = svg.Image.open("assets/astronaut.jpg")
+astronaut = vs.Image.open("assets/astronaut.jpg")
 ROWS, COLUMNS = astronaut.shape
 print(astronaut.shape, astronaut.channels, "channels")
 astronaut
@@ -48,15 +48,15 @@ most colorful pixel: 0.193
 gray = astronaut.grayscale()
 ```
 
-Multiply the chroma to make the colors bolder or softer, then `svg.Image(array, space="oklch")` turns the
+Multiply the chroma to make the colors bolder or softer, then `vs.Image(array, space="oklch")` turns the
 numbers back into a picture. Lightness is untouched, so nothing gets darker or brighter.
 
 ```python
-def with_chroma(factor: float) -> svg.Image:
+def with_chroma(factor: float) -> vs.Image:
     """The portrait with its chroma times *factor*."""
     changed = lch.copy()
     changed[..., 1] *= factor
-    return svg.Image(changed, space="oklch")
+    return vs.Image(changed, space="oklch")
 
 
 bold, soft = with_chroma(1.8), with_chroma(0.4)
@@ -67,7 +67,7 @@ Adding to the hue turns every color round the wheel: the orange suit becomes gre
 ```python
 turned = lch.copy()
 turned[..., 2] = (turned[..., 2] + 150) % 360
-turned = svg.Image(turned, space="oklch")
+turned = vs.Image(turned, space="oklch")
 ```
 
 Keep one color: pixels whose hue is near orange keep their chroma, all others lose it.
@@ -76,7 +76,7 @@ Keep one color: pixels whose hue is near orange keep their chroma, all others lo
 orange = lch.copy()
 distance = np.abs((orange[..., 2] - 55 + 180) % 360 - 180)
 orange[..., 1] *= np.clip(1 - (distance - 15) / 20, 0, 1)
-only_orange = svg.Image(orange, space="oklch")
+only_orange = vs.Image(orange, space="oklch")
 ```
 
 All five side by side, 192 units wide each, with its name 5 units under it. A `VStack` (module 6) puts a
@@ -86,10 +86,10 @@ picture above its name, and an `HStack` lines the five up on a light strip, 10 u
 LABEL = {"font_size": 12, "fill": "#334155", "font_family": "Arial, Helvetica, sans-serif"}
 
 
-def strip_of(pictures: dict[str, svg.Image], width: float, gap: float = 10) -> svg.Document:
+def strip_of(pictures: dict[str, vs.Image], width: float, gap: float = 10) -> vs.Document:
     """The pictures in a row, each scaled to *width* and named underneath, *gap* apart."""
-    doc = svg.Document()
-    doc += svg.HStack(*(svg.VStack(picture.clone().scale(width / picture.shape[1]), svg.text(name, **LABEL), gap=5,
+    doc = vs.Document()
+    doc += vs.HStack(*(vs.VStack(picture.clone().scale(width / picture.shape[1]), vs.text(name, **LABEL), gap=5,
                                    align="center") for name, picture in pictures.items()),
                       gap=gap, padding=gap, fill="#f8fafc")
     return doc

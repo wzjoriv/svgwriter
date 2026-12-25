@@ -6,7 +6,7 @@ import re
 import pytest
 import skia
 
-import svgwriter as svg
+import vecscript as vs
 
 from .conftest import BOLD_GLYPH, GLYPH
 
@@ -25,9 +25,9 @@ def advance(glyph: int) -> float:
 
 
 def test_vstack_measures_with_the_face_metrics(typeface):
-    regular = svg.text("AA", font_family=typeface, font_size=SIZE)
-    bold = svg.text("AA", font=typeface, font_size=SIZE, font_weight="bold")
-    stack = svg.VStack(regular, bold, gap=GAP)
+    regular = vs.text("AA", font_family=typeface, font_size=SIZE)
+    bold = vs.text("AA", font=typeface, font_size=SIZE, font_weight="bold")
+    stack = vs.VStack(regular, bold, gap=GAP)
     line = (ASCENT + DESCENT) * SIZE
     stack_box, bold_box, regular_box = stack.bbox, bold.bbox, regular.bbox
     assert not stack_box.empty and not bold_box.empty and not regular_box.empty
@@ -38,10 +38,10 @@ def test_vstack_measures_with_the_face_metrics(typeface):
 
 
 def test_embed_fonts_after_layout_writes_each_used_face_once(typeface, font_files):
-    doc = svg.Document(100, 60)
-    doc += svg.VStack(svg.text("AA", font_family=typeface, font_size=SIZE),
-                      svg.text("A", font_family=typeface, font_size=SIZE, font_weight=700),
-                      svg.text("A", font_family=typeface, font_size=SIZE), gap=GAP)
+    doc = vs.Document(100, 60)
+    doc += vs.VStack(vs.text("AA", font_family=typeface, font_size=SIZE),
+                      vs.text("A", font_family=typeface, font_size=SIZE, font_weight=700),
+                      vs.text("A", font_family=typeface, font_size=SIZE), gap=GAP)
     sheet = doc.embed_fonts(typeface)
     assert sheet is not None
     text = doc.to_string()
@@ -57,15 +57,15 @@ def test_embed_fonts_after_layout_writes_each_used_face_once(typeface, font_file
 
 
 def test_theme_font_family_picks_the_face_for_the_role_weight(typeface):
-    theme = svg.themes.get("default").replace(fonts={"family": typeface.name})
-    doc = svg.Document(100, 60, theme=theme)
-    doc += svg.VStack(svg.text("AA").as_role("title"), svg.text("AA").as_role("text"))
+    theme = vs.themes.get("default").replace(fonts={"family": typeface.name})
+    doc = vs.Document(100, 60, theme=theme)
+    doc += vs.VStack(vs.text("AA").as_role("title"), vs.text("AA").as_role("text"))
     assert [face.weight for face in doc.used_faces(typeface)] == [(700, 700), (400, 400)]
 
 
 def test_to_path_of_laid_out_text_keeps_the_placed_outline(typeface):
-    text = svg.text("AA", font_family=typeface, font_size=SIZE)
-    stack = svg.VStack(svg.rect(0, 0, 30, 12), text, gap=GAP).translate(5, 5)
+    text = vs.text("AA", font_family=typeface, font_size=SIZE)
+    stack = vs.VStack(vs.rect(0, 0, 30, 12), text, gap=GAP).translate(5, 5)
     outline = text.to_path()
     assert outline.bbox == text.bbox
     assert not outline.bbox.empty

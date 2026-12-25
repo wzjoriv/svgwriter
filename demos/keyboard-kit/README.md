@@ -26,21 +26,21 @@ What it shows:
   `PerspectiveCamera`. The legends are the flat keyboard's own `legends` stacks, mapped onto each cap's top
   face with `View3D.project`, which also places the badge text and the blurred contact shadow. The three
   status lights are a `Stack3D` row.
-- `@svg.widgets.controls` with `ThemePicker`, `Segmented`, `Dropdown`, `SwatchPicker`, `Slider`, `Toggle`,
+- `@vs.widgets.controls` with `ThemePicker`, `Segmented`, `Dropdown`, `SwatchPicker`, `Slider`, `Toggle`,
   `ColorPicker` and `TextInput`; the function's keyword defaults are the starting values, so no control repeats one.
-- Theme files listed under `[themes]` in `svgwriter.toml` (`theme.toml`, `theme-dark.toml`, and
+- Theme files listed under `[themes]` in `vecscript.toml` (`theme.toml`, `theme-dark.toml`, and
   `theme-retro.toml`, which extends `theme.toml`) for the case and keycap colors, a glow
   filter for the backlight, and the built-in `press` animation preset, which presses the keys
   of the typed word one after another in the SVG (the PNG and PDF show the keyboard at rest).
 
 The badge name lives in one place, `BRAND` in `main.py`. Every parameter of `keyboard_kit` is a control,
-so `svgwriter preview` and `project.explore` offer them all; the notebook also shows stills of other themes
+so `vecscript preview` and `project.explore` offer them all; the notebook also shows stills of other themes
 and layouts.
 
 Open the notebook, [keyboard-kit.ipynb](keyboard-kit.ipynb), to see the demo step by step with its
 pictures; run it to get a panel for the controls.
 
 ```console
-$ svgwriter preview    # the keyboard with its controls, live
-$ svgwriter build      # output/keyboard-kit.{svg,png}
+$ vecscript preview    # the keyboard with its controls, live
+$ vecscript build      # output/keyboard-kit.{svg,png}
 ```

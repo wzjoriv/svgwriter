@@ -1,13 +1,13 @@
-"""Count-based short forms of the centered ``svg.paths`` shapes: the position is left out and sits at the origin."""
+"""Count-based short forms of the centered ``vs.paths`` shapes: the position is left out and sits at the origin."""
 
 import pytest
 
-import svgwriter as svg
-from svgwriter import paths
-from svgwriter._internal._points import center_call
+import vecscript as vs
+from vecscript import paths
+from vecscript._internal._points import center_call
 
 
-def same(a: svg.Element, b: svg.Element) -> None:
+def same(a: vs.Element, b: vs.Element) -> None:
     assert str(a) == str(b)
 
 
@@ -20,7 +20,7 @@ class TestCenterCall:
 
     def test_points_stand_for_the_center(self):
         assert center_call(((1, 2), 10), {}, ("outer",)) == (1, 2, 10)
-        assert center_call((svg.Point(1, 2), 10, 4), {}, ("outer",)) == (1, 2, 10, 4)
+        assert center_call((vs.Point(1, 2), 10, 4), {}, ("outer",)) == (1, 2, 10, 4)
 
     def test_a_two_item_list_stays_an_array_in_a_full_call(self):
         assert center_call(([0, 50], 0, 20), {}, ("radius",)) == ([0, 50], 0, 20)
@@ -42,7 +42,7 @@ class TestShapes:
     def test_gear(self):
         same(paths.gear(20), paths.gear(0, 0, 20))
         same(paths.gear(20, 8), paths.gear(0, 0, 20, 8))
-        same(paths.gear(svg.Point(3, 4), 20), paths.gear(3, 4, 20))
+        same(paths.gear(vs.Point(3, 4), 20), paths.gear(3, 4, 20))
 
     def test_regular_polygon(self):
         same(paths.regular_polygon(10, 6), paths.regular_polygon(0, 0, 10, 6))
@@ -101,8 +101,8 @@ class TestParametricClasses:
                                       lambda: paths.Arc(5, 3, start=10, end=100)])
     def test_short_form_objects_reopen_as_components(self, make):
         original = make()
-        doc = svg.Document(100, 100)
+        doc = vs.Document(100, 100)
         doc.add(original)
-        back = svg.Document.from_string(doc.to_string())[0]
+        back = vs.Document.from_string(doc.to_string())[0]
         assert type(back) is type(original)
         assert back.to_params() == original.to_params()

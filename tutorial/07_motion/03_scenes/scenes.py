@@ -6,14 +6,14 @@ bar chart kept as named scenes in one file and rendered to video from the comman
 Run it from this folder with ``python scenes.py`` (writes SVG stills), or render the scenes:
 
 ```console
-$ python -m svgwriter animate scenes.py --list
-$ python -m svgwriter animate scenes.py Orbit --format gif
+$ python -m vecscript animate scenes.py --list
+$ python -m vecscript animate scenes.py Orbit --format gif
 ```
 """
 
 import math
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # A scene is a class: its settings give the size, frame rate and length, and `build` draws the first frame.
@@ -22,14 +22,14 @@ import svgwriter as svg
 ORBIT = 50
 
 
-class Orbit(svg.video.Scene):
+class Orbit(vs.video.Scene):
     width = height = 160
     fps = 24
     duration = 2.0
 
-    def build(self, doc: svg.Document) -> None:
+    def build(self, doc: vs.Document) -> None:
         center = self.width / 2
-        glow = doc.radial_gradient(svg.Stop(0, "gold"), svg.Stop(1, "orangered"))
+        glow = doc.radial_gradient(vs.Stop(0, "gold"), vs.Stop(1, "orangered"))
         doc.rect(0, 0, self.width, self.height, fill="midnightblue")
         doc.circle(center, center, ORBIT, fill="none", stroke="slategray", stroke_dasharray=(3, 3))
         doc.circle(center, center, 18, fill=glow)
@@ -64,11 +64,11 @@ PAPER = "#f8fafc"
 ACCENT = "#0ea5e9"
 
 
-class _Card(svg.video.Scene):
+class _Card(vs.video.Scene):
     width, height = 320, 180
     fps = 24
 
-    def build(self, doc: svg.Document) -> None:
+    def build(self, doc: vs.Document) -> None:
         doc.rect(0, 0, self.width, self.height, fill=PAPER)
 
 
@@ -77,18 +77,18 @@ class _Card(svg.video.Scene):
 
 # %%
 class Title(_Card):
-    def build(self, doc: svg.Document) -> None:
+    def build(self, doc: vs.Document) -> None:
         super().build(doc)
-        title = doc.text("svgwriter", x=self.width / 2, y=90, font_size=40, fill=INK, text_anchor="middle")
+        title = doc.text("vecscript", x=self.width / 2, y=90, font_size=40, fill=INK, text_anchor="middle")
         title.animate.fade_in(1)
-        rule = doc.add(svg.line(length=200, stroke=ACCENT, stroke_width=4)).below(title, gap=14)
+        rule = doc.add(vs.line(length=200, stroke=ACCENT, stroke_width=4)).below(title, gap=14)
         rule.animate.draw(1.5)
 
 
 Title()
 
 # %% [markdown]
-# `Bars` draws a ready-made chart, `svg.charts.Bar`, set in from the card's edges so its labels have room, and
+# `Bars` draws a ready-made chart, `vs.charts.Bar`, set in from the card's edges so its labels have room, and
 # animates its bars: they sit in the chart's `series` part, and each wipes up from the baseline a little after
 # the one before. Animating single bars edits the chart's drawing, so the scene then adds a plain copy
 # (`.plain()`, ordinary shapes that no longer redraw). These are the same ready-made animations, so a saved
@@ -101,9 +101,9 @@ SALES = {"Q1": 40, "Q2": 90, "Q3": 60, "Q4": 75}
 class Bars(_Card):
     duration = 1.5
 
-    def build(self, doc: svg.Document) -> None:
+    def build(self, doc: vs.Document) -> None:
         super().build(doc)
-        chart = svg.charts.Bar(SALES, width=self.width - 48, height=self.height - 40, colors=[ACCENT])
+        chart = vs.charts.Bar(SALES, width=self.width - 48, height=self.height - 40, colors=[ACCENT])
         for step, bar in enumerate(chart.parts.series.find_all("rect")):
             bar.animate.wipe_in("bottom", 0.6, begin=0.25 * step)
         doc.add(chart.plain()).top_left = (24, 20)
@@ -113,7 +113,7 @@ bars = Bars()
 bars
 
 # %% [markdown]
-# `scene.save("orbit.mp4")` makes a video (`.gif` and `.webm` too); `python -m svgwriter animate` does
+# `scene.save("orbit.mp4")` makes a video (`.gif` and `.webm` too); `python -m vecscript animate` does
 # the same for every scene in the file. Here each scene is saved as an SVG still.
 # Next: [7.4 Make a short explainer video](../04_explainer_video/explainer_video.py) renders a scene to video and
 # cuts it.

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from svgwriter._internal._typography import _fonts
+from vecscript._internal._typography import _fonts
 
 
 def test_hint_names_the_closest_registered_font(monkeypatch: pytest.MonkeyPatch) -> None:

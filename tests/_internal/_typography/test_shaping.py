@@ -1,7 +1,7 @@
 """Pair kerning read through HarfBuzz."""
 
-from svgwriter._internal._typography._fonts import font_for
-from svgwriter._internal._typography._shaping import pair_kerning
+from vecscript._internal._typography._fonts import font_for
+from vecscript._internal._typography._shaping import pair_kerning
 
 
 def test_kerned_pairs_close_up_and_plain_pairs_stay():

@@ -9,13 +9,13 @@ when networkx is not installed.
 ```python
 import importlib.util
 
-import svgwriter as svg
+import vecscript as vs
 ```
 
 `Document.open` reads a Mermaid flowchart, such as `assets/pipeline.mmd`, with no extra tools.
 
 ```python
-flow = svg.Document.open("assets/pipeline.mmd")
+flow = vs.Document.open("assets/pipeline.mmd")
 flow
 ```
 
@@ -25,7 +25,7 @@ It also reads Excalidraw whiteboard sketches. Like the flowchart, it arrives as 
 restyle and save in any format.
 
 ```python
-sketch = svg.Document.open("assets/sketch.excalidraw")
+sketch = vs.Document.open("assets/sketch.excalidraw")
 sketch
 ```
 
@@ -35,7 +35,7 @@ A networkx graph is drawn as circles, lines and labels; a node's `fill` attribut
 see [5.5 Math](../../05_text/05_math/).
 
 ```python
-graph_doc = svg.Document(260, 190)
+graph_doc = vs.Document(260, 190)
 if importlib.util.find_spec("networkx") is not None:
     import networkx as nx
 

@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.errors import ThemeError
-from svgwriter.model.theme._expression import evaluate
-from svgwriter.model.theme._lexer import tokenize
+import vecscript as vs
+from vecscript.errors import ThemeError
+from vecscript.model.theme._expression import evaluate
+from vecscript.model.theme._lexer import tokenize
 
 pytestmark = pytest.mark.pure
 
@@ -14,7 +14,7 @@ VALUES = {"dimensions.gap": 8, "dimensions.x": 128, "fonts.sizes.text": 14.0, "f
 
 def value(expression: str) -> object:
     result = evaluate("=" + expression, VALUES.__getitem__, "test")
-    return result.hex if isinstance(result, svg.Color) else result
+    return result.hex if isinstance(result, vs.Color) else result
 
 
 @pytest.mark.parametrize(("expression", "expected"), [
@@ -91,10 +91,10 @@ def test_computed_colors_are_calls(text: str) -> None:
 
 
 def test_computed_color_in_a_theme() -> None:
-    theme = svg.themes.get("default").replace(palette={"primary": "=hsl(200, 0.5, 0.4)"})
-    assert theme.palette.primary.hex == svg.Color.from_hsl(200, 0.5, 0.4).hex
+    theme = vs.themes.get("default").replace(palette={"primary": "=hsl(200, 0.5, 0.4)"})
+    assert theme.palette.primary.hex == vs.Color.from_hsl(200, 0.5, 0.4).hex
 
 
 def test_with_lightness_range() -> None:
     with pytest.raises(ValueError, match="between 0 and 1"):
-        svg.Color.from_string("red").with_lightness(2)
+        vs.Color.from_string("red").with_lightness(2)

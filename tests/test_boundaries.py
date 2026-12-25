@@ -8,13 +8,13 @@ from types import ModuleType
 
 import pytest
 
-PACKAGE = Path(__file__).resolve().parent.parent / "svgwriter"
-SHARED = "svgwriter._internal"
-SHARED_PLUMBING = ("svgwriter.ops._render", "svgwriter.ops._text_ops", "svgwriter.motion.video._animation",
-                   "svgwriter.motion.video._backends",
-                   "svgwriter.motion.video._rendering", "svgwriter.formats.export._exchange",
-                   "svgwriter.formats.export._units", "svgwriter.tools.widgets._infer",
-                   "svgwriter.tools.widgets._element")
+PACKAGE = Path(__file__).resolve().parent.parent / "vecscript"
+SHARED = "vecscript._internal"
+SHARED_PLUMBING = ("vecscript.ops._render", "vecscript.ops._text_ops", "vecscript.motion.video._animation",
+                   "vecscript.motion.video._backends",
+                   "vecscript.motion.video._rendering", "vecscript.formats.export._exchange",
+                   "vecscript.formats.export._units", "vecscript.tools.widgets._infer",
+                   "vecscript.tools.widgets._element")
 """Private modules whose rendering, text and video helpers every package may import."""
 
 
@@ -39,7 +39,7 @@ def _private(part: str) -> bool:
 
 def _violates(importer: str, target: str) -> bool:
     parts = target.split(".")
-    if parts[0] != "svgwriter":
+    if parts[0] != "vecscript":
         return False
     for index in range(1, len(parts)):
         if not _private(parts[index]):
@@ -93,18 +93,18 @@ def test_internal_imports_no_public_package_at_load() -> None:
         tree = ast.parse(path.read_text(encoding="utf-8"))
         body = ast.Module(body=[node for node in tree.body if isinstance(node, (ast.Import, ast.ImportFrom))], type_ignores=[])
         for line, target in _targets(importer, body):
-            if target.startswith("svgwriter.") and not target.startswith(SHARED + "."):
+            if target.startswith("vecscript.") and not target.startswith(SHARED + "."):
                 report.append(f"{path.relative_to(PACKAGE.parent).as_posix()}:{line} -> {target}")
-    assert not report, "svgwriter._internal imports public packages at load time:\n" + "\n".join(report)
+    assert not report, "vecscript._internal imports public packages at load time:\n" + "\n".join(report)
 
 
 def test_rule_examples() -> None:
-    assert _violates("svgwriter.formats.export._flatten", "svgwriter.ops._renderable.Renderable")
-    assert not _violates("svgwriter.formats.export._flatten", "svgwriter._internal._pictured.Pictured")
-    assert not _violates("svgwriter.ops._render", "svgwriter.ops._fonts.load")
-    assert not _violates("svgwriter.formats.export._flatten", "svgwriter.ops._render.page_size")
-    assert _violates("svgwriter.formats.export._flatten", "svgwriter.ops._raster.paint_tree")
-    assert not _violates("svgwriter.ops._text_ops", "svgwriter.ops._render._view")
+    assert _violates("vecscript.formats.export._flatten", "vecscript.ops._renderable.Renderable")
+    assert not _violates("vecscript.formats.export._flatten", "vecscript._internal._pictured.Pictured")
+    assert not _violates("vecscript.ops._render", "vecscript.ops._fonts.load")
+    assert not _violates("vecscript.formats.export._flatten", "vecscript.ops._render.page_size")
+    assert _violates("vecscript.formats.export._flatten", "vecscript.ops._raster.paint_tree")
+    assert not _violates("vecscript.ops._text_ops", "vecscript.ops._render._view")
 
 
 PUBLIC_MODULES = sorted(name for name in MODULES if not any(_private(part) for part in name.split(".")))
@@ -122,16 +122,16 @@ def test_all_names_exist(name: str) -> None:
 
 
 def _namespaces() -> list[str]:
-    """The modules reachable as ``svg.<name>`` (the ones users inspect and complete), plus ``svg.ops``."""
-    import svgwriter as svg
+    """The modules reachable as ``svg.<name>`` (the ones users inspect and complete), plus ``vs.ops``."""
+    import vecscript as vs
 
-    names = {value.__name__ for value in (getattr(svg, name) for name in dir(svg)) if isinstance(value, ModuleType)}
-    return sorted(names | {"svgwriter", "svgwriter.ops"})
+    names = {value.__name__ for value in (getattr(vs, name) for name in dir(vs)) if isinstance(value, ModuleType)}
+    return sorted(names | {"vecscript", "vecscript.ops"})
 
 
 @pytest.mark.parametrize("name", _namespaces())
 def test_public_namespaces_hide_implementation_imports(name: str) -> None:
-    from svgwriter._internal._namespace import stray
+    from vecscript._internal._namespace import stray
 
     module = importlib.import_module(name)
     exported = set(getattr(module, "__all__", ()))
@@ -146,9 +146,9 @@ def test_internal_never_imports_tools() -> None:
         if not importer.startswith(SHARED):
             continue
         for line, target in _targets(importer, ast.parse(path.read_text(encoding="utf-8"))):
-            if target.startswith("svgwriter.tools"):
+            if target.startswith("vecscript.tools"):
                 report.append(f"{path.relative_to(PACKAGE.parent).as_posix()}:{line} -> {target}")
-    assert not report, "svgwriter._internal imports svgwriter.tools:\n" + "\n".join(report)
+    assert not report, "vecscript._internal imports vecscript.tools:\n" + "\n".join(report)
 
 
 _HELPER_MIN_NODES = 8
@@ -165,7 +165,7 @@ def _helper_body(node: ast.FunctionDef) -> ast.Module | None:
 
 def test_private_helpers_are_not_copied_between_modules() -> None:
     """A module-level private function with the same parameters and body as one in another module is a copy:
-    keep one, in ``svgwriter._internal`` or the owning package, and import it."""
+    keep one, in ``vecscript._internal`` or the owning package, and import it."""
     seen: dict[str, list[str]] = {}
     for name, path in MODULES.items():
         for node in ast.parse(path.read_text(encoding="utf-8")).body:

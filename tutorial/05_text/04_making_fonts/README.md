@@ -4,10 +4,10 @@ You will build: a handwritten font you draw with a pen and type with at once, an
 stylesheet and cheatsheet.
 
 Run it from this folder with ``python fonts.py``, or open ``fonts.ipynb``. Saving fonts needs the fonts
-extra: ``pip install "pysvgwriter[fonts]"``.
+extra: ``pip install "vecscript[fonts]"``.
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 ```
 
 Each letter is a pen stroke sitting on the line `y=0`: small letters reach up to `y=-40`, tall ones to
@@ -26,9 +26,9 @@ LETTERS = {
     "d": f"M34 -70 V0 M34 -20 {BOWL}",
 }
 
-hand = svg.FontBuilder(family="Example Hand", scale=10, cap_height=700, x_height=400)
+hand = vs.FontBuilder(family="Example Hand", scale=10, cap_height=700, x_height=400)
 for char, d in LETTERS.items():
-    hand.glyph(char, svg.path(d, **PEN), left=60, right=60)
+    hand.glyph(char, vs.path(d, **PEN), left=60, right=60)
 hand.glyph(" ", advance=300)
 hand.kern("w", "o", -60)
 hand.kern("r", "l", -40)
@@ -39,7 +39,7 @@ hand.save("04_hand.ttf")
 `typeface()` lets text use the new font right away, no install needed; `embed_fonts()` packs it into the SVG.
 
 ```python
-written = svg.Document(520, 110)
+written = vs.Document(520, 110)
 written.rect(0, 0, 520, 110, fill="#f8fafc")
 written.text("hello world", x=24, y=78, font_family=hand.typeface(), font_size=72, fill="#1e3a8a")
 written.embed_fonts()
@@ -54,19 +54,19 @@ bottom corners and `|` joins them into one outline, so they stay attached at any
 `save_css` writes a stylesheet so a web page can show each icon by name.
 
 ```python
-body = svg.path("M12 2 C16 5 17 10 16 16 H8 C7 10 8 5 12 2 Z")
+body = vs.path("M12 2 C16 5 17 10 16 16 H8 C7 10 8 5 12 2 Z")
 left, right, bottom = body.bbox.left, body.bbox.right, body.bbox.bottom
-fins = svg.polygon([(left + 1.5, bottom - 6), (left - 3.5, bottom + 1), (left + 1.5, bottom)])
-fins |= svg.polygon([(right - 1.5, bottom - 6), (right + 3.5, bottom + 1), (right - 1.5, bottom)])
-flame = svg.polygon([(10, bottom - 0.5), (14, bottom - 0.5), (12, bottom + 6)])
-window = svg.circle(12, 9, 2.2)
-icons = svg.FontBuilder(family="Example Icons")
+fins = vs.polygon([(left + 1.5, bottom - 6), (left - 3.5, bottom + 1), (left + 1.5, bottom)])
+fins |= vs.polygon([(right - 1.5, bottom - 6), (right + 3.5, bottom + 1), (right - 1.5, bottom)])
+flame = vs.polygon([(10, bottom - 0.5), (14, bottom - 0.5), (12, bottom + 6)])
+window = vs.circle(12, 9, 2.2)
+icons = vs.FontBuilder(family="Example Icons")
 icons.icon("rocket", (body | fins | flame) - window)
-icons.icon("star", svg.paths.star(12, 12, 10))
-icons.icon("home", svg.path("M2 11 L12 2 L22 11 V22 H15 V15 H9 V22 H2 Z"))
-icons.icon("bell", svg.group(
-    svg.path("M6 17 V11 C6 7 8.5 4.5 12 4.5 C15.5 4.5 18 7 18 11 V17 L20 19 H4 Z"),
-    svg.circle(12, 21, 2),
+icons.icon("star", vs.paths.star(12, 12, 10))
+icons.icon("home", vs.path("M2 11 L12 2 L22 11 V22 H15 V15 H9 V22 H2 Z"))
+icons.icon("bell", vs.group(
+    vs.path("M6 17 V11 C6 7 8.5 4.5 12 4.5 C15.5 4.5 18 7 18 11 V17 L20 19 H4 Z"),
+    vs.circle(12, 21, 2),
 ))
 icons.save("04_icons.woff")
 icons.save_css("04_icons.css", font="04_icons.woff")
@@ -79,7 +79,7 @@ print(icons.to_css("04_icons.woff").splitlines()[-1])
 
 ```python
 icon_face = icons.typeface()
-row = svg.Document(360, 90)
+row = vs.Document(360, 90)
 row.rect(0, 0, 360, 90, fill="#0f172a")
 for index, char in enumerate(icons.icons.values()):
     row.text(char, x=24 + index * 84, y=66, font_family=icon_face, font_size=56, fill="#fbbf24")
@@ -102,8 +102,8 @@ sheet
 <p align="center"><img src="outputs/10-1.svg" alt="Figure 3 of Making fonts" width="480"></p>
 
 ```python
-both = svg.Document()
-both += svg.VStack(written, sheet, gap=8, align="center")
+both = vs.Document()
+both += vs.VStack(written, sheet, gap=8, align="center")
 both.save("04_fonts.svg")
 both
 ```

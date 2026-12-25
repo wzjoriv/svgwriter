@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-from svgwriter.tools.project._constants import BUILTIN_PRESETS, TEMPLATES
+from vecscript.tools.project._constants import BUILTIN_PRESETS, TEMPLATES
 
 COLOR_LITERAL = re.compile(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b")
 CODE = [path for path in TEMPLATES.rglob("*") if path.is_file() and path.name.endswith((".py-tpl", ".py"))]
@@ -41,7 +41,7 @@ def test_every_preset_has_its_own_readme_or_inherits_one(name: str) -> None:
 
 def test_multi_scene_presets_share_a_base_scene() -> None:
     base = (TEMPLATES / "slides" / "scenes" / "base.py-tpl").read_text(encoding="utf-8")
-    assert "class Slide(svg.video.Scene)" in base
+    assert "class Slide(vs.video.Scene)" in base
     for scene in (TEMPLATES / "slides" / "scenes").glob("*.py-tpl"):
         if scene.stem.removesuffix(".py") not in ("base", "__init__"):
             assert "(Slide)" in scene.read_text(encoding="utf-8"), scene.name

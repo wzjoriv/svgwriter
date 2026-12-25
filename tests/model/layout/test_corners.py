@@ -2,8 +2,8 @@
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.model.layout._corners import (
+import vecscript as vs
+from vecscript.model.layout._corners import (
     border_outline,
     box_outline,
     corner_radii,
@@ -11,7 +11,7 @@ from svgwriter.model.layout._corners import (
     is_per_side,
     radii,
 )
-from svgwriter.model.layout._lengths import Edges
+from vecscript.model.layout._lengths import Edges
 
 pytestmark = pytest.mark.pure
 
@@ -44,13 +44,13 @@ def test_negative_radii_clamp_to_zero():
 
 @pytest.mark.parametrize("corners", [(0, 0, 0, 0), (4, 4, 0, 0), (2, 3, 4, 5)])
 def test_box_outline_fills_the_box(corners):
-    shape = svg.path(box_outline(40, 20, corners))
-    assert shape.bbox == svg.BBox(0, 0, 40, 20)
+    shape = vs.path(box_outline(40, 20, corners))
+    assert shape.bbox == vs.BBox(0, 0, 40, 20)
 
 
 def test_oversized_radii_shrink_together():
-    shape = svg.path(box_outline(10, 10, (10, 10, 0, 0)))
-    assert shape.bbox == svg.BBox(0, 0, 10, 10)
+    shape = vs.path(box_outline(10, 10, (10, 10, 0, 0)))
+    assert shape.bbox == vs.BBox(0, 0, 10, 10)
     assert "A5 5" in box_outline(10, 10, (10, 10, 0, 0))
 
 
@@ -59,12 +59,12 @@ def test_empty_box_has_no_outline():
 
 
 def test_border_is_centerd_on_the_edge():
-    ring = svg.path(border_outline(20, 10, (0, 0, 0, 0), Edges(2, 4, 6, 8)))
-    assert ring.bbox == svg.BBox(-4, -1, 26, 14)
+    ring = vs.path(border_outline(20, 10, (0, 0, 0, 0), Edges(2, 4, 6, 8)))
+    assert ring.bbox == vs.BBox(-4, -1, 26, 14)
 
 
 def test_border_area_is_the_sides_only():
     data = border_outline(20, 10, (0, 0, 0, 0), Edges(0, 0, 2, 0))
-    ring = svg.path(data)
-    assert ring.bbox == svg.BBox(0, 0, 20, 11)
+    ring = vs.path(data)
+    assert ring.bbox == vs.BBox(0, 0, 20, 11)
     assert data == "M0 0H20V11H0V0ZM0 0V9H20V0Z"

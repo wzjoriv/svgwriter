@@ -1,13 +1,13 @@
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 HEAD = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10">'
 FEATURE = "http://www.w3.org/TR/SVG11/feature#Shape"
 
 
 def _color(body: str) -> list[float]:
-    return svg.ops.rasterize(svg.Document.from_string(HEAD + body + "</svg>"))[5, 5].round(2).tolist()
+    return vs.ops.rasterize(vs.Document.from_string(HEAD + body + "</svg>"))[5, 5].round(2).tolist()
 
 
 @pytest.mark.parametrize(("condition", "drawn"), [

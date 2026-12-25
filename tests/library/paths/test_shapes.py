@@ -4,14 +4,14 @@ import math
 
 import pytest
 
-import svgwriter as svg
-from svgwriter import paths as builder
+import vecscript as vs
+from vecscript import paths as builder
 from tests.conftest import wellformed
 
 
-def valid(element: svg.Path) -> None:
+def valid(element: vs.Path) -> None:
     wellformed(str(element))
-    assert str(svg.Path(str(element.d)).d) == str(element.d)
+    assert str(vs.Path(str(element.d)).d) == str(element.d)
     assert len(element.d) > 1
 
 
@@ -115,9 +115,9 @@ class TestCallout:
 
     def test_booleans(self) -> None:
         bubble = builder.callout(0, 0, 100, 40, tail=(20, 70))
-        cut = bubble - svg.Rect(0, 0, 100, 40)
+        cut = bubble - vs.Rect(0, 0, 100, 40)
         assert cut.bbox.y == pytest.approx(40)
-        assert (bubble | svg.Circle(90, 10, 20)).bbox.width > 100
+        assert (bubble | vs.Circle(90, 10, 20)).bbox.width > 100
 
 
 class TestCross:
@@ -131,8 +131,8 @@ class TestCross:
         thin = builder.cross(0, 0, 40, thickness=4)
         assert thin.bbox.width == 40
         assert (builder.cross(0, 0, 40, thickness=40).bbox.width) == 40
-        assert (thin & svg.Rect(-20, -2, 40, 4)).bbox.width == pytest.approx(40)
-        assert (thin - svg.Rect(-2, -20, 4, 40)).bbox.width == pytest.approx(40)
+        assert (thin & vs.Rect(-20, -2, 40, 4)).bbox.width == pytest.approx(40)
+        assert (thin - vs.Rect(-2, -20, 4, 40)).bbox.width == pytest.approx(40)
 
     @pytest.mark.parametrize("thickness", [0, -1, 50])
     def test_rejects_bad_thickness(self, thickness: float) -> None:
@@ -239,17 +239,17 @@ class TestWave:
 
 class TestRegistration:
     def test_new_presets_are_registered(self) -> None:
-        names = set(svg.registry.shape.list())
+        names = set(vs.registry.shape.list())
         assert {"regular_polygon", "heart", "callout", "cross", "grid", "spiral", "wave"} <= names
-        assert svg.registry.shape.get("heart") is builder.heart
+        assert vs.registry.shape.get("heart") is builder.heart
 
     def test_every_preset_is_exported(self) -> None:
         for name in ("regular_polygon", "heart", "callout", "cross", "grid", "spiral", "wave"):
             assert name in builder.__all__
 
     def test_group_composition(self) -> None:
-        doc = svg.Document(100, 100)
-        doc += svg.Group(builder.heart(0, 0, 20), builder.cross(0, 0, 10)).place(50, 50).rotate(10)
+        doc = vs.Document(100, 100)
+        doc += vs.Group(builder.heart(0, 0, 20), builder.cross(0, 0, 10)).place(50, 50).rotate(10)
         wellformed(str(doc))
 
 
@@ -258,14 +258,14 @@ class TestRoundedRect:
         card = builder.rounded_rect(0, 0, 80, 40, corner_radius=8)
         valid(card)
         assert str(card.d).count("A") == 4
-        assert card.bbox == svg.BBox(0, 0, 80, 40)
+        assert card.bbox == vs.BBox(0, 0, 80, 40)
 
     def test_corners_take_their_own_radius(self) -> None:
         tab = builder.rounded_rect(0, 0, 80, 40, corner_radius=(8, 4, 0, 0))
         assert str(tab.d) == "M8 0 L76 0 A4 4 0 0 1 80 4 L80 40 L0 40 L0 8 A8 8 0 0 1 8 0 Z"
 
     def test_radii_take_length_strings_and_lengths(self) -> None:
-        tab = builder.rounded_rect(0, 0, 200, 200, corner_radius=("1in", svg.Length(8), 0, "0.5in"))
+        tab = builder.rounded_rect(0, 0, 200, 200, corner_radius=("1in", vs.Length(8), 0, "0.5in"))
         assert str(tab.d).count("A") == 3
         assert str(builder.rounded_rect(0, 0, 200, 200, corner_radius="1in").d) == str(builder.rounded_rect(0, 0, 200, 200, corner_radius=96).d)
 
@@ -283,7 +283,7 @@ class TestRoundedRect:
         assert str(builder.rounded_rect(0, 0, 80, 40).d) == "M0 0 L80 0 L80 40 L0 40 Z"
 
     def test_radii_that_overflow_shrink_together_like_css(self) -> None:
-        from svgwriter.library.paths._symbols import corner_radii
+        from vecscript.library.paths._symbols import corner_radii
 
         assert corner_radii(100, 40, 30) == (20.0, 20.0, 20.0, 20.0)
         assert corner_radii(40, 100, (30, 10, 0, 0)) == (30.0, 10.0, 0.0, 0.0)
@@ -300,13 +300,13 @@ class TestRoundedRect:
         assert str(builder.rounded_rect([0, 100], 0, 80, 40, corner_radius=5).d).count("Z") == 2
 
     def test_the_class_redraws_and_reopens(self) -> None:
-        card = svg.paths.RoundedRect(0, 0, 80, 40, corner_radius=8)
+        card = vs.paths.RoundedRect(0, 0, 80, 40, corner_radius=8)
         card.corner_radius = (12, 12, 0, 0)
         card.width = 100
         assert card.bbox.width == 100
         assert str(card.d) == str(builder.rounded_rect(0, 0, 100, 40, corner_radius=(12, 12, 0, 0)).d)
-        doc = svg.Document(120, 60)
+        doc = vs.Document(120, 60)
         doc.add(card)
-        again = svg.Document.from_string(doc.to_string()).root[-1]
-        assert type(again) is svg.paths.RoundedRect
+        again = vs.Document.from_string(doc.to_string()).root[-1]
+        assert type(again) is vs.paths.RoundedRect
         assert list(again.corner_radius) == [12, 12, 0, 0]

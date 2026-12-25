@@ -10,12 +10,12 @@ from typing import Any
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._constants import EMOJI_PROBE
-from svgwriter._internal._render._rendering import renderable_copy
-from svgwriter._internal._typography import _color_tables, _emoji
-from svgwriter._internal._typography._fonts import color_font, font_for
-from svgwriter.formats.export._exchange import export
+import vecscript as vs
+from vecscript._internal._constants import EMOJI_PROBE
+from vecscript._internal._render._rendering import renderable_copy
+from vecscript._internal._typography import _color_tables, _emoji
+from vecscript._internal._typography._fonts import color_font, font_for
+from vecscript.formats.export._exchange import export
 
 ZWJ, VS16 = chr(0x200D), chr(0xFE0F)
 SKIN = "\U0001f44d\U0001f3fd"
@@ -50,8 +50,8 @@ def _text(data: bytes | str) -> str:
     return data
 
 
-def _doc(text: str = LINE, **attributes: Any) -> svg.Document:
-    doc = svg.Document(400, 60)
+def _doc(text: str = LINE, **attributes: Any) -> vs.Document:
+    doc = vs.Document(400, 60)
     doc.text(text, x=10, y=40, font_size=28, **attributes)
     return doc
 
@@ -63,7 +63,7 @@ def _chroma(pixels: np.ndarray) -> float:
 
 
 def _color_boxes(text: str) -> list[object]:
-    return [box for box in svg.Text(text, x=0, y=20, font_size=20).glyph_boxes() if box.color is not None]
+    return [box for box in vs.Text(text, x=0, y=20, font_size=20).glyph_boxes() if box.color is not None]
 
 
 def test_each_emoji_is_one_cluster() -> None:
@@ -74,7 +74,7 @@ def test_each_emoji_is_one_cluster() -> None:
 
 
 def test_emoji_have_no_outline_and_plain_text_no_color() -> None:
-    assert not any(len(box.outline) for box in svg.Text(SKIN, x=0, y=20).glyph_boxes())
+    assert not any(len(box.outline) for box in vs.Text(SKIN, x=0, y=20).glyph_boxes())
     assert _color_boxes(PLAIN) == []
 
 
@@ -84,22 +84,22 @@ def test_png_draws_emoji_in_color() -> None:
 
 
 def test_png_keeps_transform_opacity_and_clip() -> None:
-    doc = svg.Document(200, 100)
+    doc = vs.Document(200, 100)
     text = doc.text(SMILE, x=100, y=60, font_size=40, opacity=0.5)
-    text.matrix = svg.Matrix.translate(-80, 0)
+    text.matrix = vs.Matrix.translate(-80, 0)
     alpha = doc.rasterize()[..., 3]
     assert alpha[:, :60].max() == pytest.approx(0.5, abs=0.02)
     assert alpha[:, 80:].max() == 0
-    doc.add(svg.Defs(svg.ClipPath(svg.Rect(150, 0, 50, 100), id="right")))
+    doc.add(vs.Defs(vs.ClipPath(vs.Rect(150, 0, 50, 100), id="right")))
     text.attributes["clip-path"] = "url(#right)"
     assert doc.rasterize()[..., 3].max() == 0
 
 
 def test_plain_text_pixels_unchanged_by_emoji_beside_it() -> None:
-    both = svg.Document(400, 100)
+    both = vs.Document(400, 100)
     both.text(PLAIN, x=10, y=30, font_size=20)
     both.text(SMILE, x=10, y=80, font_size=20)
-    alone = svg.Document(400, 100)
+    alone = vs.Document(400, 100)
     alone.text(PLAIN, x=10, y=30, font_size=20)
     assert np.array_equal(both.rasterize()[:50], alone.rasterize()[:50])
 
@@ -137,7 +137,7 @@ def _bitmap_kind(typeface: object, glyph: int) -> str:
     return "bitmap"
 
 
-@pytest.mark.filterwarnings("ignore::svgwriter.errors.ExportLossWarning")
+@pytest.mark.filterwarnings("ignore::vecscript.errors.ExportLossWarning")
 def test_tikz_draws_every_emoji_and_keeps_text() -> None:
     tikz = _text(export(_doc(), "tikz"))
     plain = _text(export(_doc("hi"), "tikz"))
@@ -145,14 +145,14 @@ def test_tikz_draws_every_emoji_and_keeps_text() -> None:
     assert "{hi}" in tikz and SMILE not in tikz
 
 
-@pytest.mark.filterwarnings("ignore::svgwriter.errors.ExportLossWarning")
+@pytest.mark.filterwarnings("ignore::vecscript.errors.ExportLossWarning")
 def test_tikz_outlines_text_beside_emoji_that_latex_cannot_set() -> None:
     tikz = _text(export(_doc("日本 " + SMILE), "tikz"))
     assert "\\node" not in tikz and tikz.count("\\path[") > len(EMOJI)
 
 
 @vector_emoji
-@pytest.mark.filterwarnings("ignore::svgwriter.errors.ExportLossWarning")
+@pytest.mark.filterwarnings("ignore::vecscript.errors.ExportLossWarning")
 def test_tikz_shades_the_gradient_layers_of_vector_emoji() -> None:
     assert "shading" in _text(export(_doc(), "tikz"))
 

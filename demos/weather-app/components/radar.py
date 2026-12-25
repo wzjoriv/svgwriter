@@ -2,7 +2,7 @@
 
 import math
 
-import svgwriter as svg
+import vecscript as vs
 
 from .phone import SCREEN
 
@@ -24,52 +24,52 @@ def to_screen(x: float, z: float) -> tuple[float, float]:
     return width / 2 + x * width * 0.44, height * 0.47 + z * height * 0.36
 
 
-def coast(shore: float) -> svg.elements.Shape:
+def coast(shore: float) -> vs.elements.Shape:
     """The land: everything above a wavy coastline, a smooth curve through points along the shore.
 
     *shore* is how far down the map the coast runs (-1 to 1); from 1 on the land fills the map.
     """
     width, height = SCREEN
     if shore >= 1:
-        return svg.rect(0, 0, width, height).as_role("radar.land")
+        return vs.rect(0, 0, width, height).as_role("radar.land")
     shore = to_screen(0, shore)[1]
     points = [(width * step / 12, shore + 16 * math.sin(step * 1.3) + 6 * math.sin(step * 2.9 + 1)) for step in range(13)]
-    land = svg.polygon([(0, 0), (width, 0), *reversed(points)])
+    land = vs.polygon([(0, 0), (width, 0), *reversed(points)])
     return land.smooth(keep=[0, 1, 2, len(points) + 1]).as_role("radar.land")
 
 
-def cell(x: float, z: float, radius: float, strength: float) -> svg.Group:
+def cell(x: float, z: float, radius: float, strength: float) -> vs.Group:
     """One rain cell: soft rings from light at the edge to heavy in the core."""
     cx, cy = to_screen(x, z)
-    rings = [svg.ellipse(cx, cy, radius * share * 1.25, radius * share).as_role(role)
+    rings = [vs.ellipse(cx, cy, radius * share * 1.25, radius * share).as_role(role)
              for role, share in BANDS if share >= 1 - strength]
-    return svg.Group(*rings)
+    return vs.Group(*rings)
 
 
-def timeline(width: float) -> svg.VStack:
+def timeline(width: float) -> vs.VStack:
     """A play button and a time line over the next two hours, with the hour marks under it.
 
     The bar (``radar-track``) fills (``radar-progress``) up to the knob (``radar-knob``); :func:`scrubber` sets
     them going once the sheet is laid out.
     """
-    button = svg.circle(0, 0, 18).as_role("screen.accent")
-    glyph = svg.icon("play", button.r * 1.1, filled=True).as_role("screen.on_accent")
-    play = svg.Group(button, glyph.place(button.center + (button.r * 0.06, 0), at="center"))
+    button = vs.circle(0, 0, 18).as_role("screen.accent")
+    glyph = vs.icon("play", button.r * 1.1, filled=True).as_role("screen.on_accent")
+    play = vs.Group(button, glyph.place(button.center + (button.r * 0.06, 0), at="center"))
     track = width - 86
-    scrub = svg.Group(svg.rect(0, 0, track, 6, rx=3, id="radar-track").as_role("card"),
-                      svg.rect(0, 0, 0, 6, rx=3, id="radar-progress").as_role("screen.accent"),
-                      svg.circle(0, 3, 8, id="radar-knob").as_role("screen.knob"))
-    marks = svg.HStack(*(svg.text(label, font_size=12).as_role("screen.muted") for label in ("Now", "1 PM", "2 PM")),
+    scrub = vs.Group(vs.rect(0, 0, track, 6, rx=3, id="radar-track").as_role("card"),
+                      vs.rect(0, 0, 0, 6, rx=3, id="radar-progress").as_role("screen.accent"),
+                      vs.circle(0, 3, 8, id="radar-knob").as_role("screen.knob"))
+    marks = vs.HStack(*(vs.text(label, font_size=12).as_role("screen.muted") for label in ("Now", "1 PM", "2 PM")),
                        width=track, justify="space_between")
-    legend = svg.HStack(svg.text("Light", font_size=12).as_role("screen.muted"),
-                        *(svg.rect(0, 0, 40, 8, rx=4).as_role(role) for role, _ in BANDS),
-                        svg.text("Heavy", font_size=12).as_role("screen.muted"), gap=8, align="center")
-    return svg.VStack(svg.HStack(play, svg.VStack(scrub, marks, gap=8), gap=18, align="center"), legend, gap=16,
+    legend = vs.HStack(vs.text("Light", font_size=12).as_role("screen.muted"),
+                        *(vs.rect(0, 0, 40, 8, rx=4).as_role(role) for role, _ in BANDS),
+                        vs.text("Heavy", font_size=12).as_role("screen.muted"), gap=8, align="center")
+    return vs.VStack(vs.HStack(play, vs.VStack(scrub, marks, gap=8), gap=18, align="center"), legend, gap=16,
                       width=width, padding=18, corner_radius=22, fill="glass", align="center")
 
 
 def radar(info: dict[str, str], towns: list[dict[str, str]], roads: list[dict[str, str]],
-          storms: list[dict[str, str]]) -> tuple[svg.Group, list[svg.Group]]:
+          storms: list[dict[str, str]]) -> tuple[vs.Group, list[vs.Group]]:
     """The screen's content and the rain cells, which the scene drifts across the map.
 
     *info* is the place's row of ``places.csv``; *towns*, *roads* and *storms* are its data files: where the towns sit,
@@ -77,31 +77,31 @@ def radar(info: dict[str, str], towns: list[dict[str, str]], roads: list[dict[st
     """
     width, height = SCREEN
     where = {row["town"]: to_screen(float(row["x"]), float(row["z"])) for row in towns}
-    lines = [svg.line(*where[road["start"]], *where[road["end"]]).as_role("radar.road") for road in roads]
+    lines = [vs.line(*where[road["start"]], *where[road["end"]]).as_role("radar.road") for road in roads]
     cells = [cell(float(row["x"]), float(row["z"]), float(row["radius"]), float(row["strength"])) for row in storms]
-    weather = svg.Group(*cells, opacity=0.78)
-    weather.filter = svg.filters.blur(5)
+    weather = vs.Group(*cells, opacity=0.78)
+    weather.filter = vs.filters.blur(5)
     labels = []
     for name, (x, y) in where.items():
-        dot = svg.circle(x, y, 4.5).as_role("radar.town")
-        tag = svg.Overlay(svg.text(name, font_size=11, font_weight="bold").as_role("radar.label"), padding=(3, 7),
+        dot = vs.circle(x, y, 4.5).as_role("radar.town")
+        tag = vs.Overlay(vs.text(name, font_size=11, font_weight="bold").as_role("radar.label"), padding=(3, 7),
                           corner_radius=7, fill="radar.tag")
         tag.place(dot.top_center + (0, -dot.r), at="bottom_center")
         tag.translate(max(MARGIN - tag.bbox.left, 0) + min(width - MARGIN - tag.bbox.right, 0), 0)
         labels += [dot, tag]
-    search = svg.HStack(svg.text(f"{info['city']} & region", font_size=15, font_weight="bold").as_role("screen.text"),
-                        svg.Spacer(), svg.text("Rain radar", font_size=13).as_role("screen.muted"),
+    search = vs.HStack(vs.text(f"{info['city']} & region", font_size=15, font_weight="bold").as_role("screen.text"),
+                        vs.Spacer(), vs.text("Rain radar", font_size=13).as_role("screen.muted"),
                         width=width - 2 * INSET, padding=(14, 18), corner_radius=20, fill="glass", align="center")
-    screen = svg.rect(0, 0, width, height).as_role("radar.sea")
-    top = svg.rect(0, 0, width, STATUS_BAR).as_role("glass")
+    screen = vs.rect(0, 0, width, height).as_role("radar.sea")
+    top = vs.rect(0, 0, width, STATUS_BAR).as_role("glass")
     search.place(top.bottom_center + (0, INSET * 0.6), at="top_center")
     panel = timeline(width - 2 * INSET)
     panel.place(screen.bottom_center + (0, -INSET * 3.4), at="bottom_center")
-    content = svg.Group(screen, coast(float(info["shore"])), *lines, weather, *labels, top, search, panel)
+    content = vs.Group(screen, coast(float(info["shore"])), *lines, weather, *labels, top, search, panel)
     return content, cells
 
 
-def scrubber(doc: svg.Document, duration: float) -> None:
+def scrubber(doc: vs.Document, duration: float) -> None:
     """Make the radar's time line a scrub over the *duration* the rain loops in: drag the knob to move the rain.
 
     The bar fills as the knob travels; in a web page the knob drags and snaps to the quarter hours, in the SVG a

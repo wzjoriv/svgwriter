@@ -1,6 +1,6 @@
 from types import SimpleNamespace
 
-from svgwriter.formats.export._vector import _pdf_content
+from vecscript.formats.export._vector import _pdf_content
 
 
 def _painter():

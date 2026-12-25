@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from svgwriter._internal._color._icc import channel_index, channel_names, colorant_names, normalized_domain
+from vecscript._internal._color._icc import channel_index, channel_names, colorant_names, normalized_domain
 
 lcms2 = pytest.importorskip("lcms2")
 

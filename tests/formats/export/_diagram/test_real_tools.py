@@ -7,8 +7,8 @@ import warnings
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter.formats.export._diagram import read_d2, read_dot, read_mermaid, read_plantuml
+import vecscript as vs
+from vecscript.formats.export._diagram import read_d2, read_dot, read_mermaid, read_plantuml
 
 SHAPES = frozenset({"rect", "polygon", "ellipse", "circle", "path"})
 INK_ALPHA = 0
@@ -16,12 +16,12 @@ MIN_NODE_INK = 0.02
 """The least share of the picture that drawn boxes and lines cover; text alone stays far below it."""
 
 
-def _words(doc: svg.Document) -> list[str]:
+def _words(doc: vs.Document) -> list[str]:
     """The text of every ``<text>``, whitespace collapsed, in document order."""
     return [" ".join(text.text_content.split()) for text in doc.root.iter("text")]
 
 
-def _center(doc: svg.Document, word: str) -> svg.Point:
+def _center(doc: vs.Document, word: str) -> vs.Point:
     """The page position of the middle of the first text reading *word*."""
     text = next(text for text in doc.root.iter("text") if " ".join(text.text_content.split()) == word)
     box = text.local_bbox
@@ -29,18 +29,18 @@ def _center(doc: svg.Document, word: str) -> svg.Point:
     return text.to_page((box.x + box.width / 2, box.y + box.height / 2))
 
 
-def _shapes(doc: svg.Document) -> int:
+def _shapes(doc: vs.Document) -> int:
     return sum(1 for element in doc.root.iter() if element.tag in SHAPES)
 
 
-def _ink(doc: svg.Document) -> float:
+def _ink(doc: vs.Document) -> float:
     """The share of the rendered picture that is not transparent or white."""
     pixels = doc.rasterize()
     drawn = (pixels[..., 3] > INK_ALPHA) & (pixels[..., :3].min(axis=-1) < 1)
     return float(np.mean(drawn))
 
 
-def _quiet(read: object, source: bytes) -> svg.Document:
+def _quiet(read: object, source: bytes) -> vs.Document:
     """Import *source*, failing on any warning (a missing font, an unread style)."""
     with warnings.catch_warnings():
         warnings.simplefilter("error")
@@ -104,18 +104,18 @@ def test_plantuml_sequence_diagram() -> None:
 def test_open_routes_a_dot_file(tmp_path) -> None:
     path = tmp_path / "graph.gv"
     path.write_text("digraph { Here -> There }", encoding="utf-8")
-    assert {"Here", "There"} <= set(_words(svg.Document.open(path)))
+    assert {"Here", "There"} <= set(_words(vs.Document.open(path)))
 
 
 @pytest.mark.tool("dot")
 def test_graphviz_syntax_error_is_reported() -> None:
-    with pytest.raises(svg.errors.DiagramToolError, match="dot"):
+    with pytest.raises(vs.errors.DiagramToolError, match="dot"):
         read_dot(b"digraph { a -> }")
 
 
 @pytest.mark.tool("latex", "dvisvgm")
 def test_latex_formula_becomes_outlines() -> None:
-    formula = svg.latex(r"\frac{a}{b}", display=True, engine="tex")
+    formula = vs.latex(r"\frac{a}{b}", display=True, engine="tex")
     box = formula.bbox
     assert formula.tag == "g" and not box.empty and box.height > box.width * 0.5
     assert not any(element.tag == "text" for element in formula.iter())

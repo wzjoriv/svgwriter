@@ -3,10 +3,10 @@
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter import scene3d
-from svgwriter._internal._typography._bundled import BUNDLED_FAMILY as FONT
-from svgwriter.library.scene3d.render.project import collect
+import vecscript as vs
+from vecscript import scene3d
+from vecscript._internal._typography._bundled import BUNDLED_FAMILY as FONT
+from vecscript.library.scene3d.render.project import collect
 
 SIZE = 200
 
@@ -60,10 +60,10 @@ def test_a_label_in_front_paints_over_and_follows_the_theme() -> None:
     world = scene3d.World()
     world.add(scene3d.box(material=scene3d.Flat("#0000ff")))
     world.add(scene3d.Label3D("x", size=0.4)).translate(0, 0, 1)
-    doc = svg.Document(SIZE, SIZE, color_scheme="dark")
+    doc = vs.Document(SIZE, SIZE, color_scheme="dark")
     view = doc.add(scene3d.View3D(world, _camera(0), width=SIZE, height=SIZE))
-    light = svg.themes.default.palette["foreground"].hex.lower()
-    dark = svg.themes.default.dark.palette["foreground"].hex.lower()
+    light = vs.themes.default.palette["foreground"].hex.lower()
+    dark = vs.themes.default.dark.palette["foreground"].hex.lower()
     assert str(view.faces[-1].fill).lower() == light
     written = doc.to_string().lower()
     assert dark in written and f'fill="{light}"' not in written

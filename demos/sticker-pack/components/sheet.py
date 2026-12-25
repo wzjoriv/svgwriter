@@ -3,26 +3,26 @@ own for the cutter."""
 
 from collections.abc import Sequence
 
-import svgwriter as svg
+import vecscript as vs
 
 from .sticker import Sticker
 
-CUT_INK = svg.Color([0, 1, 0, 0], space="cmyk")
+CUT_INK = vs.Color([0, 1, 0, 0], space="cmyk")
 """The cut line's ink on the print sheet: pure magenta, the color cutters look for, on no other plate."""
 CUT_WIDTH = 0.25
 """Width of the printed cut line, in millimeters."""
 
 
 def grid(stickers: Sequence[Sticker], *, columns: int, size: float, gap: float, shadow: bool = True,
-         cut_lines: bool = False) -> svg.Grid:
+         cut_lines: bool = False) -> vs.Grid:
     """*stickers* in rows of *columns*, each drawn to fit a *size* square, with their shadows and dashed cut
     lines if asked."""
-    cells = [svg.Group(sticker.drawing(shadow=shadow, cut_line=cut_lines)).fit((size, size)) for sticker in stickers]
-    return svg.Grid(*cells, columns=columns, gap=gap, align="center", justify="center")
+    cells = [vs.Group(sticker.drawing(shadow=shadow, cut_line=cut_lines)).fit((size, size)) for sticker in stickers]
+    return vs.Grid(*cells, columns=columns, gap=gap, align="center", justify="center")
 
 
-def print_sheet(doc: svg.Document, stickers: Sequence[Sticker], *, title: str, note: str, margin: float,
-                gap: float) -> svg.Document:
+def print_sheet(doc: vs.Document, stickers: Sequence[Sticker], *, title: str, note: str, margin: float,
+                gap: float) -> vs.Document:
     """*doc*, a page in millimeters, filled with *stickers* under *title* and *note*: the art on an ``Art``
     layer and each sticker's cut line, in magenta ink, on a ``CutContour`` layer above it, marked as the layer a
     cutting machine cuts along (``operation="cut"``).
@@ -31,8 +31,8 @@ def print_sheet(doc: svg.Document, stickers: Sequence[Sticker], *, title: str, n
     share one height so the row spans the page. Of every way to split them into rows, in order, the one whose
     smallest row is tallest wins, so they all print large and alike; the larger printed area breaks ties.
     """
-    heading = svg.VStack(svg.text(title, font_size=7, font_weight="bold").as_role("sheet.title"),
-                         svg.text(note, font_size=3.2).as_role("sheet.note"), gap=1.5)
+    heading = vs.VStack(vs.text(title, font_size=7, font_weight="bold").as_role("sheet.title"),
+                         vs.text(note, font_size=3.2).as_role("sheet.note"), gap=1.5)
     box = doc.view_box
     room = (box.width - 2 * margin, box.height - 2 * margin - heading.bbox.height - gap)
     drawings = [sticker.drawing(shadow=False) for sticker in stickers]
@@ -41,16 +41,16 @@ def print_sheet(doc: svg.Document, stickers: Sequence[Sticker], *, title: str, n
     _, heights = _printed(aspects, split, room, gap)
     rows, start = [], 0
     for count, height in zip(split, heights, strict=True):
-        rows.append(svg.HStack(*(svg.Group(drawing).fit((height * aspect, height)) for drawing, aspect in
+        rows.append(vs.HStack(*(vs.Group(drawing).fit((height * aspect, height)) for drawing, aspect in
                                  zip(drawings[start:start + count], aspects[start:start + count], strict=True)),
                                gap=gap, align="center"))
         start += count
-    sheet = svg.VStack(*rows, gap=gap, align="center", width=room[0])
-    page = svg.VStack(heading, sheet, gap=gap, padding=margin)
-    doc.add(svg.Layer(page, label="Art"))
-    cuts = doc.add(svg.Layer(label="CutContour", operation="cut"))
+    sheet = vs.VStack(*rows, gap=gap, align="center", width=room[0])
+    page = vs.VStack(heading, sheet, gap=gap, padding=margin)
+    doc.add(vs.Layer(page, label="Art"))
+    cuts = doc.add(vs.Layer(label="CutContour", operation="cut"))
     for sticker, drawing in zip(stickers, drawings, strict=True):
-        cuts.add(svg.path(sticker.cut.transformed(drawing.page_matrix), fill="none", stroke=CUT_INK,
+        cuts.add(vs.path(sticker.cut.transformed(drawing.page_matrix), fill="none", stroke=CUT_INK,
                           stroke_width=CUT_WIDTH, stroke_linejoin="round"))
     return doc
 

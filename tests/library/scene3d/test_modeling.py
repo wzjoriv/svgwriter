@@ -8,8 +8,8 @@ import math
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 
 
 def test_bbox_has_27_named_points_and_2d_style_edges() -> None:
@@ -144,7 +144,7 @@ def test_clone_copies_the_subtree_detached_and_shares_geometry() -> None:
 
 def test_lengths_with_units_convert_and_relative_ones_raise() -> None:
     assert scene3d.box("1in", 1, 1).bbox.width == pytest.approx(96)  # type: ignore[union-attr]
-    assert scene3d.Node().translate("1in", svg.mm(25.4), 0).position == pytest.approx((96, 96, 0))
+    assert scene3d.Node().translate("1in", vs.mm(25.4), 0).position == pytest.approx((96, 96, 0))
     assert scene3d.Stack3D(gap="1in").gap == pytest.approx(96)
     assert scene3d.Arc3D(radius="1in").radius == pytest.approx(96)
     assert scene3d.Ground("1in").y == pytest.approx(96)  # type: ignore[arg-type]
@@ -191,13 +191,13 @@ def test_sections_and_projections_are_flat_paths() -> None:
 
 
 def test_extrude_and_text_curves_follow_segments_or_tolerance_and_center() -> None:
-    disc = svg.circle(0, 0, 10)
+    disc = vs.circle(0, 0, 10)
     coarse, fine = scene3d.extrude(disc, 1, segments=2), scene3d.extrude(disc, 1, tolerance=0.001)
     assert len(coarse.faces) == 2 + 2 * 2 and len(fine.faces) > 2 + 4 * 30
-    assert len(scene3d.extrude(svg.circle(0, 0, 0.1), 1, tolerance=0.001).faces) < len(fine.faces)
-    placed = scene3d.extrude(svg.rect(10, 10, 2, 2), 1)
+    assert len(scene3d.extrude(vs.circle(0, 0, 0.1), 1, tolerance=0.001).faces) < len(fine.faces)
+    placed = scene3d.extrude(vs.rect(10, 10, 2, 2), 1)
     assert placed.bbox.center == pytest.approx((11, -11, 0))  # type: ignore[union-attr]
-    assert scene3d.extrude(svg.rect(10, 10, 2, 2), 1, center=True).bbox.center == pytest.approx((0, 0, 0))  # type: ignore[union-attr]
+    assert scene3d.extrude(vs.rect(10, 10, 2, 2), 1, center=True).bbox.center == pytest.approx((0, 0, 0))  # type: ignore[union-attr]
     with pytest.raises(ValueError, match="not both"):
         scene3d.extrude(disc, 1, segments=4, tolerance=0.1)
     with pytest.raises(ValueError, match="segments is at least 1"):
@@ -229,7 +229,7 @@ def test_arrow_runs_between_points() -> None:
     assert pointer.bbox.center[0] == pytest.approx(1)  # type: ignore[union-attr]
     slanted = scene3d.arrow((0, 0, 0), (1, 1, 1))
     assert slanted.closed and slanted.volume > 0
-    assert svg.registry.shape3d.get("arrow") is scene3d.arrow
+    assert vs.registry.shape3d.get("arrow") is scene3d.arrow
     with pytest.raises(ValueError, match="two different points"):
         scene3d.arrow((1, 1, 1), (1, 1, 1))
     with pytest.raises(ValueError, match="at least as wide"):

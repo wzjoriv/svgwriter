@@ -7,7 +7,7 @@ Run it from this folder with ``python events.py``, or open ``events.ipynb``. Ope
 in a browser and click the buttons.
 """
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # The panel: two buttons on the left and a lamp on the right, all drawn as usual. The lamp starts dim. Each
@@ -15,7 +15,7 @@ import svgwriter as svg
 
 # %%
 FONT = "Arial, Helvetica, sans-serif"
-doc = svg.Document(260, 130)
+doc = vs.Document(260, 130)
 panel = doc.rect(0, 0, 260, 130, rx=14, fill="#f8fafc", stroke="#cbd5e1")
 on = doc.rect(24, 22, 96, 36, rx=10, fill="#2563eb", id="on")
 off = doc.rect(24, 72, 96, 36, rx=10, fill="#64748b", id="off")
@@ -37,13 +37,13 @@ print(len(lamp.children), "animations wait for clicks")
 
 # %% [markdown]
 # `interact.hover` gives a style that holds only while the pointer is over a shape. `interact.button()` is a
-# ready-made bundle that dims a shape under the pointer and flashes it when pressed; `@svg.registry.interaction`
+# ready-made bundle that dims a shape under the pointer and flashes it when pressed; `@vs.registry.interaction`
 # adds bundles of your own.
 
 # %%
 on.interact.hover(fill="#1d4ed8", stroke="#93c5fd", stroke_width=3)
 off.interact.button()
-print(svg.registry.interaction.list())
+print(vs.registry.interaction.list())
 
 # %% [markdown]
 # A picture cannot be clicked, so to check the panel in Python, tell `doc.at` what the viewer did.
@@ -57,7 +57,7 @@ frames = [doc.snapshot(0.5),
           doc.snapshot(2, events=[(on, "click", 1)]),
           doc.snapshot(3, events=[(on, "click", 1), (off, "click", 2)])]
 print([frame["lamp"].opacity for frame in frames])
-svg.show(*frames)
+vs.show(*frames)
 
 # %% [markdown]
 # Save the panel and open it in a browser to click it. Next: [9.3 Widgets](../03_widgets/widgets.py) puts

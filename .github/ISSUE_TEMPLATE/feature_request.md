@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an idea for svgwriter
+about: Suggest an idea for vecscript
 title: ''
 labels: enhancement
 assignees: wzjoriv

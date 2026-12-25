@@ -5,14 +5,14 @@ You will build: an A6 postcard measured in millimeters, ready to print at 300 dp
 Run it from this folder with ``python print_sizes.py``, or open ``print_sizes.ipynb``.
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 ```
 
 `size="a6-landscape"` makes a 148 x 105 mm page, and plain numbers on it count in millimeters.
 
 ```python
-card = svg.Document(size="a6-landscape")
-page = svg.sizes.get("a6-landscape")
+card = vs.Document(size="a6-landscape")
+page = vs.sizes.get("a6-landscape")
 width, height = page.width, page.height
 card.rect(0, 0, width, height, fill="#f8fafc")
 print("viewBox:", card.root.get("viewBox"), "| width:", card.root.get("width"))
@@ -29,9 +29,9 @@ Lengths in other units convert to the page's millimeters when you pass them, lik
 To do sums with one, convert it first: `.to("mm").value` gives the quarter-inch margin as a plain number.
 
 ```python
-margin = svg.inch(0.25).to("mm").value
+margin = vs.inch(0.25).to("mm").value
 card.rect(margin, margin, width - 2 * margin, height - 2 * margin, fill="none", stroke="#a16207",
-          stroke_width=svg.pt(1))
+          stroke_width=vs.pt(1))
 card
 ```
 
@@ -40,33 +40,33 @@ card
 Font sizes work the same way: an 18-point title.
 
 ```python
-card.text("Greetings from 148 x 105 mm", x=width / 2, y=30, font_size=svg.pt(18),
+card.text("Greetings from 148 x 105 mm", x=width / 2, y=30, font_size=vs.pt(18),
           font_family="Georgia, serif", text_anchor="middle", fill="#713f12")
 card
 ```
 
 <p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Print sizes and units" width="480"></p>
 
-Angles take degrees (`svg.deg`) or turns (`svg.turn`): eight rays, each an eighth of a turn apart.
+Angles take degrees (`vs.deg`) or turns (`vs.turn`): eight rays, each an eighth of a turn apart.
 
 ```python
 for index in range(8):
-    ray = svg.rect(width / 2 - 0.6, 48, 1.2, 22, fill="#f59e0b")
-    card += ray.rotate(svg.turn(index / 8), about=(width / 2, 70))
+    ray = vs.rect(width / 2 - 0.6, 48, 1.2, 22, fill="#f59e0b")
+    card += ray.rotate(vs.turn(index / 8), about=(width / 2, 70))
 card.circle(width / 2, 70, 9, fill="#f59e0b")
-card += svg.Polygon.regular(width - 22, height - 22, 6, 3, fill="#0ea5e9").rotate(svg.deg(30))
+card += vs.Polygon.regular(width - 22, height - 22, 6, 3, fill="#0ea5e9").rotate(vs.deg(30))
 card
 ```
 
 <p align="center"><img src="outputs/09-1.svg" alt="Figure 4 of Print sizes and units" width="480"></p>
 
-`dpi=300` saves the real size at print quality. Rarer units live in `svg.units` (such as `svg.units.km`).
+`dpi=300` saves the real size at print quality. Rarer units live in `vs.units` (such as `vs.units.km`).
 Next: [10.3 PowerPoint](../03_powerpoint/) makes PowerPoint decks.
 
 ```python
 card.save("02_postcard.svg")
 card.save("02_postcard.png", dpi=300)
-print("02_postcard.png is", svg.Document.open("02_postcard.png").root.get("width"), "px wide")
+print("02_postcard.png is", vs.Document.open("02_postcard.png").root.get("width"), "px wide")
 ```
 
 ```text

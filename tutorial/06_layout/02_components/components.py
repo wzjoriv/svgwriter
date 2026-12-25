@@ -9,10 +9,10 @@ Run it from this folder with ``python components.py``, or open ``components.ipyn
 
 import numpy as np
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
-# Make your own shape with `@svg.component` on a `svg.Group` subclass. The annotated class attributes are
+# Make your own shape with `@vs.component` on a `vs.Group` subclass. The annotated class attributes are
 # its parameters, and `draw()` returns the pieces, here by name: `ring`, `arc` and `label`. The colored
 # arc is a dashed ring: one dash as long as *value* of the ring's length, then a gap for the rest.
 
@@ -21,18 +21,18 @@ FONT = "Arial, Helvetica, sans-serif"
 RING = 2 * np.pi * 42  # the length of a ring of radius 42
 
 
-@svg.component("tutorial.dial", preview={"value": 0.72})
-class Dial(svg.Group):
+@vs.component("tutorial.dial", preview={"value": 0.72})
+class Dial(vs.Group):
     """A round dial showing *value* from 0 to 1."""
 
     value: float = 0.5
     color: str = "#0ea5e9"
 
-    def draw(self) -> dict[str, svg.Element]:
-        ring = svg.circle(50, 50, 42, fill="none", stroke="#e2e8f0", stroke_width=10)
-        arc = svg.circle(50, 50, 42, fill="none", stroke=self.color, stroke_width=10,
+    def draw(self) -> dict[str, vs.Element]:
+        ring = vs.circle(50, 50, 42, fill="none", stroke="#e2e8f0", stroke_width=10)
+        arc = vs.circle(50, 50, 42, fill="none", stroke=self.color, stroke_width=10,
                          stroke_dasharray=(RING * self.value, RING), transform="rotate(-90 50 50)")
-        label = svg.text(f"{self.value:.0%}", font_size=22, fill="#0f172a", font_family=FONT)
+        label = vs.text(f"{self.value:.0%}", font_size=22, fill="#0f172a", font_family=FONT)
         label.center = ring.center
         return {"ring": ring, "arc": arc, "label": label}
 
@@ -53,8 +53,8 @@ dial
 # Use it like any shape: put a few in a row, add the row to a document and save the file.
 
 # %%
-doc = svg.Document(theme="default")
-row = svg.HStack(*(Dial(value, color=color) for value, color in ((0.25, "#f43f5e"), (0.6, "#f59e0b"),
+doc = vs.Document(theme="default")
+row = vs.HStack(*(Dial(value, color=color) for value, color in ((0.25, "#f43f5e"), (0.6, "#f59e0b"),
                                                                  (0.9, "#10b981"))),
                  gap=10, padding=10, fill="#f8fafc")
 doc.add(row)
@@ -66,7 +66,7 @@ doc
 # Every other program sees an ordinary SVG group.
 
 # %%
-opened = svg.Document.open("02_dials.svg")
+opened = vs.Document.open("02_dials.svg")
 dials = list(opened[0].slots)
 print([type(element).__name__ for element in dials], dials[0].value)
 
@@ -79,33 +79,33 @@ print([type(element).__name__ for element in dials], dials[0].value)
 flat = dials[0].plain()
 del flat[0]            # drop the gray ring, for good
 print(type(flat).__name__, len(flat))
-print([type(element).__name__ for element in svg.Document.open("02_dials.svg", plain=True)])
+print([type(element).__name__ for element in vs.Document.open("02_dials.svg", plain=True)])
 
 # %% [markdown]
-# A function can be a component too. `@svg.component` records each call, so the file keeps the arguments
+# A function can be a component too. `@vs.component` records each call, so the file keeps the arguments
 # and opening it calls the function again. The name in quotes is what the file saves. Returning a mapping
 # names the pieces, so the label gets `parts` like the dial.
 
 # %%
-@svg.component("tutorial.tag", preview={"text": "Draft"})
-def tag(text: str, color: str = "#6366f1") -> dict[str, svg.Element]:
+@vs.component("tutorial.tag", preview={"text": "Draft"})
+def tag(text: str, color: str = "#6366f1") -> dict[str, vs.Element]:
     """A rounded label."""
-    pill = svg.rect(0, 0, 90, 28, rx=14, fill=color)
-    words = svg.text(text, font_size=14, fill="white", font_family=FONT)
+    pill = vs.rect(0, 0, 90, 28, rx=14, fill=color)
+    words = vs.text(text, font_size=14, fill="white", font_family=FONT)
     words.center = pill.center
     return {"pill": pill, "words": words}
 
 
 shipped = tag("Shipped", color="#10b981")
 shipped.parts.pill.stroke = "#065f46"
-tags = svg.Document(theme="default")
-tags.add(svg.HStack(tag("Draft"), shipped, gap=20, padding=6))
+tags = vs.Document(theme="default")
+tags.add(vs.HStack(tag("Draft"), shipped, gap=20, padding=6))
 tags.save("02_tags.svg")
 print(open("02_tags.svg", encoding="utf-8").read().count('"tutorial.tag"'), "tags saved with their arguments")
 tags
 
 # %% [markdown]
-# Your own classes can also draw themselves without subclassing: a `__svgwriter__` method returns what to
+# Your own classes can also draw themselves without subclassing: a `__vecscript__` method returns what to
 # draw, and `add` accepts the object.
 
 # %%
@@ -115,11 +115,11 @@ class Thermometer:
     def __init__(self, degrees: float) -> None:
         self.degrees = degrees
 
-    def __svgwriter__(self) -> svg.Group:
+    def __vecscript__(self) -> vs.Group:
         level = 80 * self.degrees / 40
-        return svg.group(svg.rect(14, 0, 12, 90, rx=6, fill="#e2e8f0"),
-                         svg.rect(14, 90 - level, 12, level, rx=6, fill="#ef4444"),
-                         svg.circle(20, 96, 12, fill="#ef4444"))
+        return vs.group(vs.rect(14, 0, 12, 90, rx=6, fill="#e2e8f0"),
+                         vs.rect(14, 90 - level, 12, level, rx=6, fill="#ef4444"),
+                         vs.circle(20, 96, 12, fill="#ef4444"))
 
 
 # %% [markdown]
@@ -139,10 +139,10 @@ class Swatch:
 u, v = np.mgrid[0:64, 0:64] / 63
 heat = np.dstack([u, v, 1 - u * v])
 
-board = svg.Document(theme="default")
+board = vs.Document(theme="default")
 picture = board.add(heat)
 picture.scale(1.5)
-board.add(svg.HStack(Thermometer(28), Swatch(), picture, dials[2].clone(), gap=20, padding=12,
+board.add(vs.HStack(Thermometer(28), Swatch(), picture, dials[2].clone(), gap=20, padding=12,
                      align="center", fill="#f8fafc"))
 board
 

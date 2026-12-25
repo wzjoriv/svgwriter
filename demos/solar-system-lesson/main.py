@@ -11,7 +11,7 @@ triggers; the video and the animated SVGs show the same slides.
 # %%
 from scenes import Betelgeuse, Orbits3D, Planets, Quiz, TitleSlide
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # Each slide lives in `scenes/`: `LessonSlide` (`scenes/base.py`) holds what they share (the 720p size, the
@@ -21,21 +21,21 @@ import svgwriter as svg
 # Suns on `components.Counter`.
 #
 # `scenes` is the project's entry: one slide (and clip) each. Two controls, a time scale and which clip, drive the same
-# scenes through a function that bakes the chosen one, which `svg.explore` shows in a notebook.
+# scenes through a function that bakes the chosen one, which `vs.explore` shows in a notebook.
 
 # %%
 scenes = [TitleSlide, Planets, Orbits3D, Betelgeuse, Quiz]
 CLIPS = {"Title": TitleSlide, "Eight planets": Planets, "In 3D": Orbits3D, "700× wider": Betelgeuse, "Quiz": Quiz}
 
 
-@svg.widgets.controls(
-    scene=svg.widgets.Segmented(list(CLIPS)),
-    speed=svg.widgets.Slider(0.25, 4, step=0.25, label="time scale"),
+@vs.widgets.controls(
+    scene=vs.widgets.Segmented(list(CLIPS)),
+    speed=vs.widgets.Slider(0.25, 4, step=0.25, label="time scale"),
 )
-def lesson(doc: svg.Document, *, scene: str = "Eight planets", speed: float = 1.0) -> svg.Document:
+def lesson(doc: vs.Document, *, scene: str = "Eight planets", speed: float = 1.0) -> vs.Document:
     """The chosen clip with its clock running *speed* times as fast, baked into an animated document."""
     return CLIPS[scene](speed).bake()
 
 # %%
 if __name__ == "__main__":
-    print(*svg.Project.current().build(), sep="\n")
+    print(*vs.Project.current().build(), sep="\n")

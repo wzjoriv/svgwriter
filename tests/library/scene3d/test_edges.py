@@ -5,9 +5,9 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter import scene3d
-from svgwriter.library.scene3d.render.edges import edge_parts
+import vecscript as vs
+from vecscript import scene3d
+from vecscript.library.scene3d.render.edges import edge_parts
 
 
 def _camera() -> scene3d.Camera:
@@ -95,15 +95,15 @@ def test_silhouette_is_the_outline_the_view_shows() -> None:
         view.silhouette(scene3d.box())
     wall = world.add(scene3d.plane(100, 100)).rotate_x(90).translate(0, 0, -3)
     assert view.silhouette(wall).bbox == pytest.approx((10, 20, 100, 100))
-    sticker = svg.Document(100, 100)
+    sticker = vs.Document(100, 100)
     sticker.add(view)
     sticker.add(view.silhouette(crate).update(fill="none", stroke="red"))
     assert "stroke=\"red\"" in sticker.to_string()
 
 
 def test_edge_lines_follow_the_document_theme_unless_restyled() -> None:
-    dark, light = svg.themes.default.dark.palette["foreground"].hex.lower(), svg.themes.default.palette["foreground"].hex.lower()
-    doc = svg.Document(100, 100, color_scheme="dark")
+    dark, light = vs.themes.default.dark.palette["foreground"].hex.lower(), vs.themes.default.palette["foreground"].hex.lower()
+    doc = vs.Document(100, 100, color_scheme="dark")
     view = doc.add(scene3d.View3D(scene3d.box(material=scene3d.Flat("background")), _camera(), width=100, height=100,
                                   edges="crease"))
     written = doc.to_string().lower()
@@ -114,12 +114,12 @@ def test_edge_lines_follow_the_document_theme_unless_restyled() -> None:
 
 
 def test_edge_lines_draw_as_paths_over_a_raster_view_and_survive_its_redraw() -> None:
-    dark = svg.themes.default.dark.palette["foreground"].hex.lower()
-    doc = svg.Document(100, 100, color_scheme="dark")
+    dark = vs.themes.default.dark.palette["foreground"].hex.lower()
+    doc = vs.Document(100, 100, color_scheme="dark")
     view = doc.add(scene3d.View3D(scene3d.box(material=scene3d.Lambert("accent")), _camera(), width=100, height=100,
                                   renderer="raster", dpi=48, edges="crease", hidden_edges="dashed"))
     assert view.edges is not None and view.children[-1] is view.edges
-    assert any(isinstance(child, svg.Image) for child in view.children)
+    assert any(isinstance(child, vs.Image) for child in view.children)
     written = doc.to_string().lower()
     assert f'stroke="{dark}"' in written and 'stroke-dasharray="3 2"' in written
     assert view.children[-1] is view.edges and written.rindex("<image") < written.rindex("stroke-dasharray")

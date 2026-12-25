@@ -2,19 +2,19 @@ from __future__ import annotations
 
 import pytest
 
-import svgwriter as svg
-from svgwriter import Point
+import vecscript as vs
+from vecscript import Point
 
 SHAPES = {
-    "circle": lambda: svg.circle(40, 30, 20),
-    "ellipse": lambda: svg.ellipse(40, 30, 35, 12),
-    "rect": lambda: svg.rect(0, 0, 80, 30),
-    "rounded": lambda: svg.rect(0, 0, 80, 30, rx=10),
-    "polygon": lambda: svg.polygon([(0, 0), (60, 10), (50, 50), (5, 40)]),
-    "star": lambda: svg.paths.star(5, 40, 18).translate(50, 50),
-    "cubic": lambda: svg.path("M0 0 C40 -30 80 30 100 0 C80 60 20 60 0 0 Z"),
-    "quadratic": lambda: svg.path("M0 0 Q50 -40 100 0 Q50 40 0 0 Z"),
-    "arcs": lambda: svg.path("M0 0 A30 20 0 0 1 60 0 A30 20 0 0 1 0 0 Z"),
+    "circle": lambda: vs.circle(40, 30, 20),
+    "ellipse": lambda: vs.ellipse(40, 30, 35, 12),
+    "rect": lambda: vs.rect(0, 0, 80, 30),
+    "rounded": lambda: vs.rect(0, 0, 80, 30, rx=10),
+    "polygon": lambda: vs.polygon([(0, 0), (60, 10), (50, 50), (5, 40)]),
+    "star": lambda: vs.paths.star(5, 40, 18).translate(50, 50),
+    "cubic": lambda: vs.path("M0 0 C40 -30 80 30 100 0 C80 60 20 60 0 0 Z"),
+    "quadratic": lambda: vs.path("M0 0 Q50 -40 100 0 Q50 40 0 0 Z"),
+    "arcs": lambda: vs.path("M0 0 A30 20 0 0 1 60 0 A30 20 0 0 1 0 0 Z"),
 }
 MOVES = {"none": lambda e: e, "turned": lambda e: e.rotate(35), "stretched": lambda e: e.scale(2, 0.5),
          "skewed": lambda e: e.skew(25, 0), "mirrored": lambda e: e.flip_x()}
@@ -47,19 +47,19 @@ def test_circles_and_ellipses_are_exact_under_any_transform(kind, move, degrees)
 
 
 def test_the_compass_points_of_a_circle_are_clean() -> None:
-    dial = svg.circle(50, 50, 20)
+    dial = vs.circle(50, 50, 20)
     assert [dial.at_angle(a) for a in (0, 90, 180, 270)] == [(70, 50), (50, 70), (30, 50), (50, 30)]
 
 
 def test_angles_take_units_and_angle_objects() -> None:
-    dial = svg.circle(0, 0, 10)
-    assert dial.at_angle("0.25turn") == dial.at_angle(90) == dial.at_angle(svg.units.Angle(90))
+    dial = vs.circle(0, 0, 10)
+    assert dial.at_angle("0.25turn") == dial.at_angle(90) == dial.at_angle(vs.units.Angle(90))
 
 
 def test_about_aims_from_another_point_and_converts_spaces() -> None:
-    doc = svg.Document(200, 200)
-    group = doc.add(svg.Group()).translate(100, 0)
-    box = group.add(svg.rect(0, 0, 50, 50))
+    doc = vs.Document(200, 200)
+    group = doc.add(vs.Group()).translate(100, 0)
+    box = group.add(vs.rect(0, 0, 50, 50))
     corner = doc.circle(100, 0, 1)
     assert box.at_angle(45, about=corner.center) == pytest.approx((50, 50))
     assert box.at_angle(0, about=(10, 25)) == (50, 25)
@@ -67,12 +67,12 @@ def test_about_aims_from_another_point_and_converts_spaces() -> None:
 
 def test_a_ray_that_misses_says_so() -> None:
     with pytest.raises(ValueError, match="misses the outline"):
-        svg.line(0, 0, 10, 0).at_angle(90, about=(5, 5))
+        vs.line(0, 0, 10, 0).at_angle(90, about=(5, 5))
     with pytest.raises(ValueError, match="misses the outline"):
-        svg.rect(0, 0, 10, 10).at_angle(0, about=(20, 5))
+        vs.rect(0, 0, 10, 10).at_angle(0, about=(20, 5))
 
 
 def test_text_has_an_outline_to_aim_at() -> None:
-    label = svg.text("O", font_size=40)
+    label = vs.text("O", font_size=40)
     hit = label.at_angle(0)
     assert label.bbox.left < hit.x <= label.bbox.right + 1e-6  # type: ignore[union-attr]

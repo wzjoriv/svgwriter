@@ -6,8 +6,8 @@ import zlib
 
 import pytest
 
-import svgwriter as svg
-from svgwriter import formats
+import vecscript as vs
+from vecscript import formats
 
 SPOT_INKS = ("Cyan", "Magenta", "PANTONE 185 C", "Black")
 
@@ -30,7 +30,7 @@ def _fills(pdf: bytes) -> list[object]:
 def test_separation_reads_through_its_tint_transform() -> None:
     tint = b"<< /FunctionType 2 /Domain [0 1] /C0 [0 0 0 0] /C1 [0 1 1 0] /N 1 >>"
     pdf = _pdf(b"/Spot cs 0.5 scn 0 0 10 10 re f", b"/Spot [/Separation /Red /DeviceCMYK 5 0 R]", [tint])
-    assert _fills(pdf)[0] == svg.Color([0, 0.5, 0.5, 0], space="cmyk")
+    assert _fills(pdf)[0] == vs.Color([0, 0.5, 0.5, 0], space="cmyk")
 
 
 def test_devicen_reads_through_a_calculator_into_rgb() -> None:
@@ -38,7 +38,7 @@ def test_devicen_reads_through_a_calculator_into_rgb() -> None:
     tint = b"<< /FunctionType 4 /Domain [0 1 0 1] /Range [0 1 0 1 0 1] /Length %d >>\nstream\n" % len(code)
     pdf = _pdf(b"/Inks cs 0.2 0.9 scn 0 0 10 10 re f",
                b"/Inks [/DeviceN [/Orange /Green] /DeviceRGB 5 0 R]", [tint + code + b"\nendstream"])
-    assert str(_fills(pdf)[0]) == svg.Color(0.2, 0.9, 0.0).hex
+    assert str(_fills(pdf)[0]) == vs.Color(0.2, 0.9, 0.0).hex
 
 
 def test_separation_starts_at_full_tint_and_strokes_too() -> None:
@@ -52,7 +52,7 @@ def test_device_operators_leave_the_spot_space() -> None:
     tint = b"<< /FunctionType 2 /Domain [0 1] /C0 [0 0 0 0] /C1 [0 1 1 0] /N 1 >>"
     pdf = _pdf(b"/Spot cs 1 scn 0 0 10 10 re f 0 0 1 rg 1 sc 20 0 10 10 re f",
                b"/Spot [/Separation /Red /DeviceCMYK 5 0 R]", [tint])
-    assert _fills(pdf) == [svg.Color([0, 1, 1, 0], space="cmyk"), "#ffffff"]
+    assert _fills(pdf) == [vs.Color([0, 1, 1, 0], space="cmyk"), "#ffffff"]
 
 
 @pytest.fixture(scope="module")
@@ -71,11 +71,11 @@ def spot_press() -> bytes:
 
 @pytest.mark.parametrize("press", [False, True])
 def test_spot_ink_round_trips_exactly(spot_press: bytes, press: bool) -> None:
-    ink = svg.Color({"PANTONE 185 C": 0.4}, profile=spot_press)
-    doc = svg.Document(10, 10)
+    ink = vs.Color({"PANTONE 185 C": 0.4}, profile=spot_press)
+    doc = vs.Document(10, 10)
     doc.rect(0, 0, 10, 10, fill=ink, stroke=ink)
-    stop = svg.Color({"PANTONE 185 C": 1.0}, profile=spot_press)
-    gradient = doc.add(svg.LinearGradient(svg.Stop(0, ink), svg.Stop(1, stop)))
+    stop = vs.Color({"PANTONE 185 C": 1.0}, profile=spot_press)
+    gradient = doc.add(vs.LinearGradient(vs.Stop(0, ink), vs.Stop(1, stop)))
     doc.rect(0, 0, 10, 5, fill=gradient)
     pdf = doc.export("pdf", **({"icc": spot_press} if press else {}))
     back = formats.reader("pdf").read(pdf)

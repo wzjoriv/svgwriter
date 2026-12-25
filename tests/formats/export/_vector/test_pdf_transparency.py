@@ -4,11 +4,11 @@ from typing import Any
 
 import pytest
 
-import svgwriter as svg
-from svgwriter import formats
+import vecscript as vs
+from vecscript import formats
 
 
-def exported(doc: svg.Document, fmt: str) -> Any:
+def exported(doc: vs.Document, fmt: str) -> Any:
     return doc.export(fmt)
 
 
@@ -77,17 +77,17 @@ def test_soft_mask_none_ends_the_mask() -> None:
 
 
 def test_masked_drawing_round_trips() -> None:
-    doc = svg.Document(100, 60)
-    fade = svg.LinearGradient(svg.Stop(0, "white"), svg.Stop(1, "black"))
-    doc.rect(10, 10, 80, 40, fill="orange", mask=svg.Mask(svg.Rect(10, 10, 80, 40, fill=fade)))
+    doc = vs.Document(100, 60)
+    fade = vs.LinearGradient(vs.Stop(0, "white"), vs.Stop(1, "black"))
+    doc.rect(10, 10, 80, 40, fill="orange", mask=vs.Mask(vs.Rect(10, 10, 80, 40, fill=fade)))
     back = read(exported(doc, "pdf"))
     assert any(e.tag == "mask" for e in back.root.iter())
-    assert svg.Document.from_string(back.to_string()) is not None
+    assert vs.Document.from_string(back.to_string()) is not None
 
 
 def test_translucent_gradient_stops_come_back() -> None:
-    doc = svg.Document(100, 60)
-    fade = svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue", stop_opacity=0.5))
+    doc = vs.Document(100, 60)
+    fade = vs.LinearGradient(vs.Stop(0, "red"), vs.Stop(1, "blue", stop_opacity=0.5))
     doc.rect(10, 10, 80, 40, fill=fade)
     gradient = next(e for e in read(exported(doc, "pdf")).root.iter() if e.tag == "linearGradient")
     assert [stop.get("stop-opacity") for stop in gradient] == [None, pytest.approx(0.5, abs=0.01)]
@@ -102,7 +102,7 @@ def test_embedded_fonts_give_family_and_weight() -> None:
     import skia
 
     family = skia.Typeface("serif").getFamilyName()
-    doc = svg.Document(200, 40)
+    doc = vs.Document(200, 40)
     doc.text("Plain", x=10, y=20, font_family=family, font_size=12)
     doc.text("Heavy", x=10, y=35, font_family=family, font_size=12, font_weight="bold")
     plain, heavy = texts(read(exported(doc, "pdf")))
@@ -111,7 +111,7 @@ def test_embedded_fonts_give_family_and_weight() -> None:
 
 
 def test_base_names_map_to_installed_families(monkeypatch) -> None:
-    from svgwriter.formats.export._vector import _pdf_content
+    from vecscript.formats.export._vector import _pdf_content
 
     monkeypatch.setattr(_pdf_content, "_installed_families", lambda: {"dejavuserif": "DejaVu Serif"})
     assert _pdf_content._family("DejaVuSerif") == "DejaVu Serif"
@@ -119,7 +119,7 @@ def test_base_names_map_to_installed_families(monkeypatch) -> None:
 
 
 def test_runs_on_one_baseline_become_one_text_with_spans() -> None:
-    doc = svg.Document(300, 40)
+    doc = vs.Document(300, 40)
     line = doc.text("Hello ", x=10, y=25, font_size=16)
     line.span("Bold", font_weight="bold", fill="red")
     line.add(" again")
@@ -131,7 +131,7 @@ def test_runs_on_one_baseline_become_one_text_with_spans() -> None:
 
 
 def test_separate_lines_stay_separate_texts() -> None:
-    doc = svg.Document(200, 60)
+    doc = vs.Document(200, 60)
     doc.text("First", x=10, y=20, font_size=12)
     doc.text("Second", x=10, y=45, font_size=12)
     doc.text("Far", x=150, y=45, font_size=12)

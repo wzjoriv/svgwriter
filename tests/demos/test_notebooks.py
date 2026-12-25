@@ -27,7 +27,7 @@ def tool():
     pytest.importorskip("typer")
     sys.path.insert(0, str(SCRIPTS))
     try:
-        from svgwriter_tools import _demo_notebooks
+        from vecscript_tools import _demo_notebooks
     finally:
         sys.path.remove(str(SCRIPTS))
     return _demo_notebooks

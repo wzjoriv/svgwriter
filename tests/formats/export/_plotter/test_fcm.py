@@ -6,10 +6,10 @@ import warnings
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.errors import ExportLossWarning
-from svgwriter.formats.export._plotter._fcm import encode
-from svgwriter.formats.export._plotter._fcm_read import parse_fcm
+import vecscript as vs
+from vecscript.errors import ExportLossWarning
+from vecscript.formats.export._plotter._fcm import encode
+from vecscript.formats.export._plotter._fcm_read import parse_fcm
 
 MACHINE_TESTED = "ffa0e48d8d82f4a1e93df681e433adafa22f57b9b1e7ba8f46b56bbb16463840"
 """SHA-256 of ``samples/vectorcraft-test-sheet.fcm`` in github.com/plasticbugs/vectorcraft-scanncut (commit
@@ -47,8 +47,8 @@ def machine_sheet():
             [((115, 100), [((150, 100), (110, 60), (140, 60))], False)]]
 
 
-def cut_sheet() -> svg.Document:
-    doc = svg.Document(120 * svg.mm, 80 * svg.mm)
+def cut_sheet() -> vs.Document:
+    doc = vs.Document(120 * vs.mm, 80 * vs.mm)
     doc.rect(0, 0, 120, 80, fill="lavender")
     with doc.layer("Cut", operation="cut"):
         doc.rect(10, 10, 40, 30)
@@ -60,13 +60,13 @@ def cut_sheet() -> svg.Document:
     return doc
 
 
-def fcm(doc: svg.Document, **options) -> bytes:
+def fcm(doc: vs.Document, **options) -> bytes:
     data = doc.export("fcm", **options)
     assert isinstance(data, bytes)
     return data
 
 
-def quiet_export(doc: svg.Document, **options) -> bytes:
+def quiet_export(doc: vs.Document, **options) -> bytes:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", ExportLossWarning)
         return fcm(doc, **options)
@@ -125,7 +125,7 @@ def test_a_piece_is_centered_on_its_true_bounding_box():
 def test_tools_say_cut_draw_or_either_and_open_or_closed():
     _, paths = parse_fcm(quiet_export(cut_sheet()))
     assert [path.tool for path in paths] == [0x2, 0x2, 0x2, 0x3, 0x5]
-    plain = svg.Document(50 * svg.mm, 50 * svg.mm)
+    plain = vs.Document(50 * vs.mm, 50 * vs.mm)
     plain.rect(5, 5, 10, 10)
     plain.line(20, 20, 40, 40, stroke="black")
     assert [path.tool for path in parse_fcm(fcm(plain))[1]] == [0x6, 0x7]
@@ -142,7 +142,7 @@ def test_closed_paths_end_on_their_start_and_runs_alternate():
 
 
 def test_a_round_trip_keeps_the_cut_and_draw_lines_in_place():
-    back = svg.Document.from_string(quiet_export(cut_sheet()), "fcm", unit_mm=1)
+    back = vs.Document.from_string(quiet_export(cut_sheet()), "fcm", unit_mm=1)
     assert (str(back.width), str(back.height)) == ("120mm", "80mm")
     cut, pen = back.layers["Cut"], back.layers["Draw"]
     assert (cut.operation, pen.operation) == ("cut", "draw")
@@ -154,16 +154,16 @@ def test_a_round_trip_keeps_the_cut_and_draw_lines_in_place():
 
 
 def test_a_read_file_is_in_css_pixels_unless_asked_for_millimeters():
-    back = svg.Document.from_string(quiet_export(cut_sheet()), "fcm")
+    back = vs.Document.from_string(quiet_export(cut_sheet()), "fcm")
     assert (back.width, back.height) == pytest.approx((120 * 96 / 25.4, 80 * 96 / 25.4), abs=0.01)
     assert back.layers["Cut"][0].bbox.width == pytest.approx(40 * 96 / 25.4, abs=0.05)
     with pytest.raises(ValueError, match="unit_mm must be positive"):
-        svg.Document.from_string(quiet_export(cut_sheet()), "fcm", unit_mm=0)
+        vs.Document.from_string(quiet_export(cut_sheet()), "fcm", unit_mm=0)
 
 
 def test_written_again_a_read_file_gives_the_same_paths():
     first = parse_fcm(quiet_export(cut_sheet()))
-    second = parse_fcm(fcm(svg.Document.from_string(quiet_export(cut_sheet()), "fcm")))
+    second = parse_fcm(fcm(vs.Document.from_string(quiet_export(cut_sheet()), "fcm")))
     assert first[0] == second[0]
     assert [(p.tool, p.segments) for p in first[1]] == [(p.tool, p.segments) for p in second[1]]
 
@@ -174,36 +174,36 @@ def test_art_outside_the_operation_layers_is_left_out_and_reported():
 
 
 def test_the_mat_follows_the_page_or_the_option():
-    tall = svg.Document(200 * svg.mm, 400 * svg.mm)
+    tall = vs.Document(200 * vs.mm, 400 * vs.mm)
     tall.rect(10, 10, 20, 20)
     data = fcm(tall)
     cut = 16 + u32(data, 12)
     assert u32(data, cut + 4) == 1
-    small = svg.Document(100 * svg.mm, 100 * svg.mm)
+    small = vs.Document(100 * vs.mm, 100 * vs.mm)
     small.rect(10, 10, 20, 20)
     assert u32(fcm(small, mat="12x24"), cut + 4) == 1
     with pytest.raises(ValueError, match="larger than the 12x12 in mat"):
         tall.export("fcm", mat="12x12")
     with pytest.raises(ValueError, match="larger than the 12x24 in mat"):
-        svg.Document(200 * svg.mm, 700 * svg.mm).export("fcm")
+        vs.Document(200 * vs.mm, 700 * vs.mm).export("fcm")
     with pytest.raises(ValueError, match="mat"):
         small.export("fcm", mat="A4")
 
 
 def test_fcm_files_are_found_by_extension_and_content(tmp_path):
-    doc = svg.Document(50 * svg.mm, 50 * svg.mm)
+    doc = vs.Document(50 * vs.mm, 50 * vs.mm)
     doc.circle(25, 25, 10)
     path = doc.save(tmp_path / "disc.fcm")
-    found = svg.formats.detect(path.read_bytes())
+    found = vs.formats.detect(path.read_bytes())
     assert found is not None and found.name == "fcm"
-    assert svg.Document.open(path, unit_mm=1).root[0].bbox.width == pytest.approx(20, abs=0.01)
+    assert vs.Document.open(path, unit_mm=1).root[0].bbox.width == pytest.approx(20, abs=0.01)
 
 
 def test_damaged_files_raise():
-    data = fcm(svg.Document(50 * svg.mm, 50 * svg.mm))
+    data = fcm(vs.Document(50 * vs.mm, 50 * vs.mm))
     with pytest.raises(ValueError, match="not an FCM file"):
         parse_fcm(b"#XYZ" + data[4:])
-    doc = svg.Document(50 * svg.mm, 50 * svg.mm)
+    doc = vs.Document(50 * vs.mm, 50 * vs.mm)
     doc.circle(25, 25, 10)
     with pytest.raises(ValueError, match="ends early"):
         parse_fcm(fcm(doc)[:-10])

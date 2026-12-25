@@ -3,7 +3,7 @@ game's emblem in the middle, all drawn flat and projected onto the mat."""
 
 import numpy as np
 
-import svgwriter as svg
+import vecscript as vs
 
 from ..card.back import GILT, emblem
 from .stage import CARD, MAT, MAT_TOP, Placement, Stage, flat, vec
@@ -32,30 +32,30 @@ def _rounded(where: Placement, radius: float) -> list[np.ndarray]:
     that each corner keeps its curve."""
     width, depth = where.size
     corner = where.center - where.across * width / 2 - where.down * depth / 2
-    rounded = svg.rect(0, 0, width, depth, rx=radius)
+    rounded = vs.rect(0, 0, width, depth, rx=radius)
     outline = rounded.sample(int(rounded.length / (radius * 0.25)))
     return [corner + where.across * x + where.down * z for x, z in outline]
 
 
-def _label(stage: Stage, text: str, where: Placement) -> svg.Element:
+def _label(stage: Stage, text: str, where: Placement) -> vs.Element:
     """*text* printed on the mat just below the zone *where*, reading from that side."""
     width, height = 1.2, 0.2
     spot = Placement(where.center + where.down * (where.size[1] / 2 + 0.17), where.across, where.down, (width, height))
-    word = svg.text(text, x=width * PX / 2, y=height * PX * 0.78, text_anchor="middle", fill=INK, font_weight=700,
+    word = vs.text(text, x=width * PX / 2, y=height * PX * 0.78, text_anchor="middle", fill=INK, font_weight=700,
                     font_size=height * PX * 0.62, letter_spacing=height * PX * 0.12, opacity=0.85)
-    return stage.decal(svg.Group(word), width * PX, height * PX, spot)
+    return stage.decal(vs.Group(word), width * PX, height * PX, spot)
 
 
-def markings(stage: Stage) -> svg.Group:
+def markings(stage: Stage) -> vs.Group:
     """Every zone outline and label on both halves, the border, the halfway line and the emblem."""
-    printed = svg.Group()
+    printed = vs.Group()
     border = flat(0, 0, size=(MAT[0] - 0.24, MAT[1] - 0.24))
     printed.polygon(stage.outline(_rounded(border, 0.18)), fill="none", stroke=GILT, stroke_width=1.6, opacity=0.8)
     printed.polyline(stage.outline([vec(-MAT[0] / 2 + 0.12, MAT_TOP, 0), vec(MAT[0] / 2 - 0.12, MAT_TOP, 0)]),
                      stroke=INK, stroke_width=1.2, opacity=0.45)
     emblem_size = 0.9
     middle = flat(0, 0, size=(emblem_size, emblem_size))
-    mark = svg.Group(svg.rect(0, 0, emblem_size * PX, emblem_size * PX, fill="none"),
+    mark = vs.Group(vs.rect(0, 0, emblem_size * PX, emblem_size * PX, fill="none"),
                      emblem(emblem_size * PX * 0.92).translate(emblem_size * PX / 2, emblem_size * PX / 2))
     mark.opacity = 0.35
     printed.add(stage.decal(mark, emblem_size * PX, emblem_size * PX, middle))

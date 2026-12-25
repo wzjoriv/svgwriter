@@ -1,5 +1,5 @@
-import svgwriter as svg
-from svgwriter.formats.export._text import read_markdown, read_text
+import vecscript as vs
+from vecscript.formats.export._text import read_markdown, read_text
 
 
 def test_plain_text_keeps_lines_and_spaces():
@@ -31,19 +31,19 @@ def test_markdown_lines_take_text_roles():
 
 def test_markdown_import_restyles_with_the_theme():
     doc = read_markdown(b"# Big\n\ntext")
-    doc.theme = svg.themes.get("default").replace(fonts={"scale": {"base": 10, "ratio": 2}})
+    doc.theme = vs.themes.get("default").replace(fonts={"scale": {"base": 10, "ratio": 2}})
     assert "font-size:160px" in doc.to_string()
 
 
 def test_extensions_route(tmp_path):
     target = tmp_path / "notes.md"
     target.write_text("# Hi", encoding="utf-8")
-    assert svg.Document.open(target)[0][0].text_content == "Hi"
-    assert svg.formats.reader("x.txt").name == "text"
+    assert vs.Document.open(target)[0][0].text_content == "Hi"
+    assert vs.formats.reader("x.txt").name == "text"
 
 
 def test_generic_families_resolve_to_real_fonts():
-    from svgwriter._internal._typography._fonts import resolve_font
+    from vecscript._internal._typography._fonts import resolve_font
 
     mono = resolve_font("monospace", 12, "normal", False)
     assert mono.measureText("iiii") == mono.measureText("WWWW")

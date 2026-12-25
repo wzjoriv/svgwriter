@@ -4,14 +4,14 @@ You will build: a little still life of a table with a ball and a block on it, se
 framed on a card with a caption, all as vector SVG.
 
 Run it from this folder with ``python first_scene.py``, or open ``first_scene.ipynb``. 3D needs the extra:
-``pip install "pysvgwriter[3d]"``.
+``pip install "vecscript[3d]"``.
 """
 
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 
 # %% [markdown]
-# Everything 3D lives in `svg.scene3d`. A shape on its own already shows a picture: here a sphere, seen
+# Everything 3D lives in `vs.scene3d`. A shape on its own already shows a picture: here a sphere, seen
 # from the front.
 
 # %%
@@ -75,7 +75,7 @@ camera = scene3d.PerspectiveCamera(fov=40).orbit(azimuth=30, elevation=22, dista
 # sits on a card under a caption.
 
 # %%
-card = svg.Document(480, 360)
+card = vs.Document(480, 360)
 card.rect(0, 0, 480, 360, fill="#fafaf9")
 view = card.add(scene3d.View3D(world, camera, width=440, height=280)).translate(20, 20)
 card.text("Still life with a table", x=240, y=330, font_size=20, fill="#292524", text_anchor="middle")

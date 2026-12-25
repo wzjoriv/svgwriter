@@ -6,29 +6,29 @@ labels that pick readable ink on their own.
 Run it from this folder with ``python colors.py``, or open ``colors.ipynb``.
 """
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
-# `svg.colors` holds every CSS color name, so your editor can complete them: `svg.colors.tomato`,
-# `svg.colors.teal`. Each is a `Color` you can print, compare and change.
+# `vs.colors` holds every CSS color name, so your editor can complete them: `vs.colors.tomato`,
+# `vs.colors.teal`. Each is a `Color` you can print, compare and change.
 
 # %%
 FONT = "Arial, Helvetica, sans-serif"
 NAMES = ["tomato", "gold", "seagreen", "royalblue", "orchid"]
-row = svg.Document(5 * 64, 64)
+row = vs.Document(5 * 64, 64)
 for index, name in enumerate(NAMES):
-    color = svg.colors.get(name)
+    color = vs.colors.get(name)
     row.rect(index * 64, 0, 64, 64, fill=color)
-print(svg.colors.tomato.hex, svg.colors.tomato.rgba)
+print(vs.colors.tomato.hex, vs.colors.tomato.rgba)
 row
 
 # %% [markdown]
-# `svg.Color.from_string` reads any color text: hex, `rgb(...)`, `hsl(...)` or `oklch(...)`. OKLCH is lightness,
+# `vs.Color.from_string` reads any color text: hex, `rgb(...)`, `hsl(...)` or `oklch(...)`. OKLCH is lightness,
 # chroma (how colorful) and hue (the angle round the color wheel), so it is easy to reason about.
 
 # %%
-teal = svg.Color.from_string("#0f766e")
-sky = svg.Color.from_string("oklch(75% 0.12 230)")
+teal = vs.Color.from_string("#0f766e")
+sky = vs.Color.from_string("oklch(75% 0.12 230)")
 print(teal.to_css("oklch", precision=3), sky.hex)
 
 # %% [markdown]
@@ -36,7 +36,7 @@ print(teal.to_css("oklch", precision=3), sky.hex)
 # same hue, so the steps look like one family.
 
 # %%
-steps = svg.Document(7 * 48, 48)
+steps = vs.Document(7 * 48, 48)
 for index, amount in enumerate((0.75, 0.5, 0.25, 0, 0.25, 0.5, 0.75)):
     step = teal.tint(amount) if index < 3 else teal.shade(amount)
     steps.rect(index * 48, 0, 48, 48, fill=step)
@@ -47,11 +47,11 @@ steps
 # purple; mixing in `oklch` keeps the colors bright all the way.
 
 # %%
-blend = svg.Document(11 * 30, 70)
+blend = vs.Document(11 * 30, 70)
 for column in range(11):
     t = column / 10
-    blend.rect(column * 30, 0, 30, 34, fill=svg.colors.tomato.mix(svg.colors.royalblue, t))
-    blend.rect(column * 30, 36, 30, 34, fill=svg.colors.tomato.mix(svg.colors.royalblue, t, space="oklch"))
+    blend.rect(column * 30, 0, 30, 34, fill=vs.colors.tomato.mix(vs.colors.royalblue, t))
+    blend.rect(column * 30, 36, 30, 34, fill=vs.colors.tomato.mix(vs.colors.royalblue, t, space="oklch"))
 blend
 
 # %% [markdown]
@@ -59,12 +59,12 @@ blend
 # and `contrast` gives the ratio (4.5 or more is good for small text).
 
 # %%
-chips = svg.Document(5 * 64, 40)
+chips = vs.Document(5 * 64, 40)
 for index, name in enumerate(NAMES):
-    color = svg.colors.get(name)
+    color = vs.colors.get(name)
     chip = chips.rect(index * 64, 0, 64, 40, fill=color)
     chips.text(name, font_size=11, font_family=FONT, fill=color.readable()).center = chip.center
-print({name: round(svg.colors.get(name).contrast("white"), 1) for name in NAMES})
+print({name: round(vs.colors.get(name).contrast("white"), 1) for name in NAMES})
 chips
 
 # %% [markdown]
@@ -72,7 +72,7 @@ chips
 # `on_primary` for ink on the primary color), so drawings can use the theme's colors by role.
 
 # %%
-palette = svg.themes.get("default").palette
+palette = vs.themes.get("default").palette
 print(palette.primary, palette.on_primary, palette.background)
 
 # %% [markdown]
@@ -82,7 +82,7 @@ print(palette.primary, palette.on_primary, palette.background)
 # 16 units under the chips.
 
 # %%
-card = svg.Document(360, 200)
+card = vs.Document(360, 200)
 frame = card.rect(0, 0, 360, 200, rx=16, fill=palette.background, stroke=palette.primary.tint(0.6))
 header = card.rect(width=328, height=56, rx=10, fill=palette.primary).align(frame, "top_left", offset=(16, 16))
 title = card.text("Palette", font_size=22, font_weight="bold", fill=palette.on_primary, font_family=FONT)
@@ -99,7 +99,7 @@ for index in range(6):
     card.text(tone.hex, font_size=9, fill=tone.readable(), font_family=FONT).center = chip.center
 blend = card.group()
 for column in range(41):
-    blend.rect(column * 8, 0, 8, 40, fill=palette.primary.mix(svg.colors.gold, column / 40, space="oklch"))
+    blend.rect(column * 8, 0, 8, 40, fill=palette.primary.mix(vs.colors.gold, column / 40, space="oklch"))
 blend.below(tones[0], gap=16, align="left")
 card
 

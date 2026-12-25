@@ -7,8 +7,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 
 from .models import bbox, colors, kept, mesh, normals, parts
 
@@ -19,8 +19,8 @@ POLYGONS = ["obj", "ply"]
 
 def _area(node: scene3d.Node) -> float:
     """The surface area of every visible mesh at or below *node*, as placed under its parent."""
-    from svgwriter.library.scene3d._math import face_normals, transform_points
-    from svgwriter.library.scene3d.formats._shared import placed_meshes
+    from vecscript.library.scene3d._math import face_normals, transform_points
+    from vecscript.library.scene3d.formats._shared import placed_meshes
 
     total = 0.0
     for piece, matrix in placed_meshes(node):
@@ -71,7 +71,7 @@ def test_gltf_keeps_the_node_tree_with_names_and_transforms() -> None:
         assert np.allclose(mine.vertices, theirs.vertices, atol=1e-6)
 
 
-def test_gltf_keeps_the_svgwriter_materials() -> None:
+def test_gltf_keeps_the_vecscript_materials() -> None:
     back = scene3d.load(_scene().export("gltf"), format="gltf")
     crate, ball, roof = parts(back)
     assert type(crate.material) is scene3d.Lambert and crate.material.ambient == 0.5
@@ -81,14 +81,14 @@ def test_gltf_keeps_the_svgwriter_materials() -> None:
 
 
 def test_gltf_base_colors_are_written_in_linear_light() -> None:
-    from svgwriter.library.scene3d.formats._gltf_read import split_glb
+    from vecscript.library.scene3d.formats._gltf_read import split_glb
 
     document, _ = split_glb(scene3d.box(material=scene3d.Lambert("#808080")).export("glb"))
     factor = document["materials"][0]["pbrMetallicRoughness"]["baseColorFactor"]
     assert factor == pytest.approx([0.2158605, 0.2158605, 0.2158605, 1.0])
 
 
-def test_a_gltf_material_without_svgwriter_extras_maps_its_base_color() -> None:
+def test_a_gltf_material_without_vecscript_extras_maps_its_base_color() -> None:
     import json
 
     document = json.loads(scene3d.box(material=scene3d.Lambert("#808080")).export("gltf"))
@@ -241,13 +241,13 @@ def test_saving_needs_a_known_writable_format(tmp_path: Path) -> None:
 
 
 def test_formats_are_a_registry_with_a_catalog() -> None:
-    assert scene3d.formats.list() == sorted(svg.registry.mesh_format.list())
+    assert scene3d.formats.list() == sorted(vs.registry.mesh_format.list())
     assert scene3d.formats.get("glb") is scene3d.formats.Glb
-    assert "mesh_format" in svg.registry.list("platform")
+    assert "mesh_format" in vs.registry.list("platform")
 
 
 def test_a_registered_format_is_found_by_extension_and_content(tmp_path: Path) -> None:
-    @svg.registry.mesh_format(name="zz-points")
+    @vs.registry.mesh_format(name="zz-points")
     class Points(scene3d.MeshFormat):
         extensions = (".zzp",)
         binary = False
@@ -268,4 +268,4 @@ def test_a_registered_format_is_found_by_extension_and_content(tmp_path: Path) -
         assert kept(scene3d.load(written.read_bytes())).format == "zz-points"
         assert "zz-points" in scene3d.formats.list()
     finally:
-        svg.registry.mesh_format.unregister("zz-points")
+        vs.registry.mesh_format.unregister("zz-points")

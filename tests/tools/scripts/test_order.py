@@ -7,14 +7,14 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[3]
 SCRIPTS = ROOT / "scripts"
-SAMPLES = [ROOT / "svgwriter" / "formats" / "export", ROOT / "svgwriter" / "model" / "color"]
+SAMPLES = [ROOT / "vecscript" / "formats" / "export", ROOT / "vecscript" / "model" / "color"]
 FUTURE = "from __future__ import annotations\n\n"
 
 
 @pytest.fixture
 def order(monkeypatch):
     monkeypatch.syspath_prepend(str(SCRIPTS))
-    return pytest.importorskip("svgwriter_tools._order")
+    return pytest.importorskip("vecscript_tools._order")
 
 
 def module(text: str) -> str:
@@ -382,4 +382,4 @@ def test_reorder_is_idempotent(order) -> None:
 @pytest.mark.skip(reason="enabled after the repo-wide reorder")
 def test_package_modules_are_in_order(order) -> None:
     found = order.check()
-    assert not found, "run: python scripts/dev.py svgwriter order write\n" + "\n".join(map(str, found))
+    assert not found, "run: python scripts/dev.py vecscript order write\n" + "\n".join(map(str, found))

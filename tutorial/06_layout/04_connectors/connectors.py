@@ -6,7 +6,7 @@ arrows with labels, that stays joined when a box moves.
 Run it from this folder with ``python connectors.py``, or open ``connectors.ipynb``.
 """
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # In [6.3 Shared definitions](../03_shared_definitions/shared_definitions.py) the arrows ran between points read
@@ -16,7 +16,7 @@ import svgwriter as svg
 # %%
 INK = "#334155"
 ARROW = {"stroke": INK, "stroke_width": 2, "fill": "none", "marker_end": "arrow"}
-doc = svg.Document(320, 120)
+doc = vs.Document(320, 120)
 doc.rect(0, 0, 320, 120, fill="#f8fafc")
 a = doc.rect(20, 40, 70, 40, rx=8, fill="#bae6fd")
 b = doc.circle(250, 60, 24, fill="#fde68a")
@@ -38,7 +38,7 @@ doc
 # `"right"`, `"bottom_left"`, ...
 
 # %%
-kinds = svg.Document(320, 150)
+kinds = vs.Document(320, 150)
 kinds.rect(0, 0, 320, 150, fill="#f8fafc")
 left = kinds.rect(20, 20, 70, 36, rx=8, fill="#bae6fd")
 right = kinds.rect(230, 94, 70, 36, rx=8, fill="#bae6fd")
@@ -55,22 +55,22 @@ kinds
 FONT = "Arial, Helvetica, sans-serif"
 
 
-def step(words: str, *, fill: str = "#e0f2fe", round_ends: bool = False) -> svg.VStack:
+def step(words: str, *, fill: str = "#e0f2fe", round_ends: bool = False) -> vs.VStack:
     """A box that sizes itself to its words; with round ends for start and finish."""
-    return svg.VStack(svg.text(words, font_size=14, fill="#0c4a6e", font_family=FONT), padding=(10, 16),
+    return vs.VStack(vs.text(words, font_size=14, fill="#0c4a6e", font_family=FONT), padding=(10, 16),
                       fill=fill, stroke="#0369a1", stroke_width=1.5, corner_radius=20 if round_ends else 6)
 
 
-def decision(words: str) -> svg.Group:
+def decision(words: str) -> vs.Group:
     """A diamond with its question in the middle."""
-    shape = svg.polygon([(70, 0), (140, 40), (70, 80), (0, 40)], fill="#fef3c7", stroke="#b45309",
+    shape = vs.polygon([(70, 0), (140, 40), (70, 80), (0, 40)], fill="#fef3c7", stroke="#b45309",
                         stroke_width=1.5)
-    question = svg.text(words, font_size=14, fill="#78350f", font_family=FONT)
+    question = vs.text(words, font_size=14, fill="#78350f", font_family=FONT)
     question.center = shape.center
-    return svg.group(shape, question)
+    return vs.group(shape, question)
 
 
-chart = svg.Document(520, 420)
+chart = vs.Document(520, 420)
 chart.rect(0, 0, 520, 420, fill="#f8fafc")
 begin = chart.add(step("Start", fill="#dcfce7", round_ends=True)).place(150, 24, at="top_center")
 form = chart.add(step("Fill in the form")).below(begin, gap=36)
@@ -108,7 +108,7 @@ chart
 # A callout's tail can point at an element the same way, with `target=`, and stays pointed when either moves.
 
 # %%
-note = chart.add(svg.Callout("Checked by hand", font_size=12, font_family=FONT, stroke=INK, target=fix))
+note = chart.add(vs.Callout("Checked by hand", font_size=12, font_family=FONT, stroke=INK, target=fix))
 note.place(240, fix.bbox.bottom + 16, at="top_left")
 chart
 

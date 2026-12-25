@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import numpy as np
 
-from svgwriter import scene3d
-from svgwriter.library.scene3d.formats import MeshSource
+from vecscript import scene3d
+from vecscript.library.scene3d.formats import MeshSource
 
 
 def mesh(node: scene3d.Node) -> scene3d.Mesh:

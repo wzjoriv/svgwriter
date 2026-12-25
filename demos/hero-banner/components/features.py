@@ -1,6 +1,6 @@
 """Three feature cards in a row: an icon from the catalog, a title and two lines of words."""
 
-import svgwriter as svg
+import vecscript as vs
 
 CARDS = (
     ("Sketch", "Describe a picture in plain Python and see it appear as you type.", "edit"),
@@ -9,20 +9,20 @@ CARDS = (
 )
 
 
-def card(title: str, words: str, symbol: str, *, href: str, width: float) -> svg.VStack:
+def card(title: str, words: str, symbol: str, *, href: str, width: float) -> vs.VStack:
     """One card *width* wide: its icon in a soft circle, the *title* and the *words*, linking to *href*."""
-    icon = svg.Overlay(svg.icon(symbol, 28).as_role("icon"), width=52, height=52, corner_radius=26, fill="badge")
-    body = svg.VStack(icon, svg.text(title, font_size=24, font_weight="bold").as_role("heading"),
-                      svg.TextBlock(words, font_size=17, line_height=1.5).as_role("text"),
+    icon = vs.Overlay(vs.icon(symbol, 28).as_role("icon"), width=52, height=52, corner_radius=26, fill="badge")
+    body = vs.VStack(icon, vs.text(title, font_size=24, font_weight="bold").as_role("heading"),
+                      vs.TextBlock(words, font_size=17, line_height=1.5).as_role("text"),
                       gap=14, width=width, height=232, padding=28, corner_radius=20, fill="card")
     body.link(href, target="_top")
     body.interact.hover(opacity=0.85)
     return body
 
 
-def features(heading: str, *, href: str, width: float) -> svg.VStack:
+def features(heading: str, *, href: str, width: float) -> vs.VStack:
     """The *heading* above three cards that share *width* between them."""
     each = (width - 2 * 24) / 3
-    row = svg.HStack(*(card(*entry, href=f"{href}/{entry[0].lower()}", width=each) for entry in CARDS), gap=24, align="stretch")
-    return svg.VStack(svg.text(heading, font_size=36, font_weight="bold").as_role("heading"), row, gap=36,
+    row = vs.HStack(*(card(*entry, href=f"{href}/{entry[0].lower()}", width=each) for entry in CARDS), gap=24, align="stretch")
+    return vs.VStack(vs.text(heading, font_size=36, font_weight="bold").as_role("heading"), row, gap=36,
                       align="center")

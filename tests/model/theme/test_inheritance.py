@@ -9,10 +9,10 @@ from pathlib import Path
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.errors import ThemeError
+import vecscript as vs
+from vecscript.errors import ThemeError
 
-LIGHT = svg.themes.get("default")
+LIGHT = vs.themes.get("default")
 MAN = {"man": {"stroke": "#000000", "stroke-width": 2,
                "head": {"fill": "#d2b48c", "smile": {"stroke": "#ff0000"}}}}
 
@@ -25,8 +25,8 @@ def test_nested_dicts_become_dotted_roles() -> None:
 
 
 def test_nested_and_dotted_spellings_agree() -> None:
-    nested = svg.Theme("a", LIGHT.palette, roles=MAN)
-    dotted = svg.Theme("a", LIGHT.palette, roles={
+    nested = vs.Theme("a", LIGHT.palette, roles=MAN)
+    dotted = vs.Theme("a", LIGHT.palette, roles={
         "man": {"stroke": "#000000", "stroke-width": 2}, "man.head": {"fill": "#d2b48c"},
         "man.head.smile": {"stroke": "#ff0000"}})
     assert nested == dotted
@@ -105,13 +105,13 @@ def test_theme_file_round_trip_keeps_own_values(tmp_path: Path) -> None:
     theme = LIGHT.replace(name="people", roles=MAN)
     path = tmp_path / "people.toml"
     theme.save(path)
-    again = svg.Theme.open(path)
+    again = vs.Theme.open(path)
     assert dict(again.roles.sources["man.head"]) == {"fill": "#d2b48c"}
     assert again.style("man.head.smile") == theme.style("man.head.smile")
 
 
-def _doc() -> svg.Document:
-    doc = svg.Document(40, 20, theme=LIGHT.replace(roles={"sign": {"fill": "#ff0000", "inner": {"stroke": "#0000ff"}}}))
+def _doc() -> vs.Document:
+    doc = vs.Document(40, 20, theme=LIGHT.replace(roles={"sign": {"fill": "#ff0000", "inner": {"stroke": "#0000ff"}}}))
     doc.rect(0, 0, 20, 20).as_role("sign.inner")
     return doc
 

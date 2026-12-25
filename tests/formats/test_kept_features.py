@@ -9,9 +9,9 @@ import zlib
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._codecs._tiff import decode_tiff, encode_tiff
-from svgwriter._internal._constants import PX_PER_INCH
+import vecscript as vs
+from vecscript._internal._codecs._tiff import decode_tiff, encode_tiff
+from vecscript._internal._constants import PX_PER_INCH
 from tests.formats.export.formats_drawing import score
 
 from . import _roundtrip as rt
@@ -44,8 +44,8 @@ KEEPS = {
     "text": rt.VECTOR,
 }
 FEATURE_OF = {"a": "links", "animate": "animation", "linearGradient": "gradients", "image": "images", "text": "text"}
-LINKS = tuple(name for name in FORMATS if svg.formats.writer(name).links)
-ANIMATED = tuple(name for name in FORMATS if svg.formats.writer(name).animated)
+LINKS = tuple(name for name in FORMATS if vs.formats.writer(name).links)
+ANIMATED = tuple(name for name in FORMATS if vs.formats.writer(name).animated)
 
 
 def _need(fmt: str) -> None:
@@ -53,7 +53,7 @@ def _need(fmt: str) -> None:
         pytest.importorskip(rt.NEEDS[fmt])
 
 
-def _single(back: svg.Document | list[svg.Document]) -> svg.Document:
+def _single(back: vs.Document | list[vs.Document]) -> vs.Document:
     return back[0] if isinstance(back, list) else back
 
 
@@ -193,13 +193,13 @@ def test_every_page_comes_back_in_order(fmt: str) -> None:
     _need(fmt)
     pages = [rt.shapes(), rt.text(), rt.gradients()]
     data, losses = rt.export(pages, fmt)
-    back = rt.read(data, fmt, **{svg.formats.reader(fmt).page_option: None})
+    back = rt.read(data, fmt, **{vs.formats.reader(fmt).page_option: None})
     assert losses == [] and len(back) == len(pages)
     like = None if fmt == "pptx" else pages[0]
     for page, read in zip(pages, back, strict=True):
         assert rt.difference(rt.render(page), rt.render(read, like)) <= LOOSER.get((fmt, "text"), TOLERANCE[fmt])
     assert fmt in rt.RASTER or all(word in rt.texts(back[1]) for word in rt.TEXTS["text"])
-    second = rt.read(data, fmt, **{svg.formats.reader(fmt).page_option: 2})
+    second = rt.read(data, fmt, **{vs.formats.reader(fmt).page_option: 2})
     assert rt.difference(rt.render(second, like), rt.render(back[2], like)) == 0
 
 

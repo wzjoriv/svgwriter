@@ -6,20 +6,20 @@ import warnings
 
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._component import COMPONENTS, maker_of
-from svgwriter._internal._presets import SHAPES
-from svgwriter._internal._previews import shape_sample
+import vecscript as vs
+from vecscript._internal._component import COMPONENTS, maker_of
+from vecscript._internal._presets import SHAPES
+from vecscript._internal._previews import shape_sample
 
 
-def reopened(element: svg.Element) -> tuple[str, svg.Document]:
-    doc = svg.Document(200, 200)
+def reopened(element: vs.Element) -> tuple[str, vs.Document]:
+    doc = vs.Document(200, 200)
     doc.add(element)
     element.set("id", "it")
     text = doc.to_string()
     with warnings.catch_warnings():
         warnings.simplefilter("error")
-        return text, svg.Document.from_string(text)
+        return text, vs.Document.from_string(text)
 
 
 @pytest.mark.parametrize("name", SHAPES.list())
@@ -38,7 +38,7 @@ def test_rounded_rect_with_per_corner_radii_round_trips() -> None:
 
 
 BUILT_IN_COMPONENTS = [name for name in COMPONENTS.list() if not name.startswith("test.")]
-"""Components svgwriter ships; ``test.*`` ones that other test modules register at import are left out."""
+"""Components vecscript ships; ``test.*`` ones that other test modules register at import are left out."""
 
 
 @pytest.mark.parametrize("name", BUILT_IN_COMPONENTS)
@@ -52,17 +52,17 @@ def test_every_component_round_trips(name: str) -> None:
     assert back.to_string() == text
 
 
-def test_plain_copies_keep_inkscape_data_and_drop_svgwriters() -> None:
-    doc = svg.Document(100, 100)
+def test_plain_copies_keep_inkscape_data_and_drop_vecscripts() -> None:
+    doc = vs.Document(100, 100)
     layer = doc.layer("Background")
-    star = layer.add(svg.paths.Star(20, 20, 10, id="star", inkscape_label="Logo"))
-    end = layer.add(svg.paths.RoundedRect(60, 60, 20, 20, corner_radius=4, id="end"))
-    layer.add(svg.Connector(star, end, id="wire"))
+    star = layer.add(vs.paths.Star(20, 20, 10, id="star", inkscape_label="Logo"))
+    end = layer.add(vs.paths.RoundedRect(60, 60, 20, 20, corner_radius=4, id="end"))
+    layer.add(vs.Connector(star, end, id="wire"))
     text = doc.plain().to_string()
-    assert "svgwriter:" not in text
+    assert "vecscript:" not in text
     for kept in ('inkscape:groupmode="layer"', 'inkscape:label="Background"', 'inkscape:label="Logo"',
                  "inkscape:connector-type", 'sodipodi:type="star"'):
         assert kept in text
-    back = svg.Document.from_string(text)
-    assert type(back["star"]) is svg.paths.Star and type(back["wire"]) is svg.Connector
-    assert type(back["end"]) is svg.Path
+    back = vs.Document.from_string(text)
+    assert type(back["star"]) is vs.paths.Star and type(back["wire"]) is vs.Connector
+    assert type(back["end"]) is vs.Path

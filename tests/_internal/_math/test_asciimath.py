@@ -1,6 +1,6 @@
 import pytest
 
-from svgwriter._internal._math._asciimath import asciimath_to_mathml
+from vecscript._internal._math._asciimath import asciimath_to_mathml
 
 HEAD = '<math xmlns="http://www.w3.org/1998/Math/MathML">'
 

@@ -6,8 +6,8 @@ isometric camera, and a labeled map of a tiny town whose labels sit on the house
 Run it from this folder with ``python cameras_and_labels.py``, or open ``cameras_and_labels.ipynb``.
 
 ```python
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 ```
 
 ## Light and materials
@@ -76,7 +76,7 @@ wide = scene3d.PerspectiveCamera(fov=75).orbit(azimuth=20, elevation=25, distanc
 long = scene3d.PerspectiveCamera(fov=18).orbit(azimuth=20, elevation=25, distance=18, target=(0, 0.5, 0))
 iso = scene3d.OrthographicCamera(height=6.5).orbit(azimuth=45, elevation=35.264, distance=20, target=(0, 0.5, 0))
 
-lenses = svg.Document(720, 200)
+lenses = vs.Document(720, 200)
 for index, camera in enumerate((wide, long, iso)):
     lenses.add(scene3d.View3D(town, camera, width=230, height=200)).translate(index * 245, 0)
 lenses
@@ -92,7 +92,7 @@ point just over its roof, joined to it by a short line. `town[name]` finds a nod
 `node.world_bbox` is its box in the world and `top_center` the middle of that box's top.
 
 ```python
-map_card = svg.Document(560, 400)
+map_card = vs.Document(560, 400)
 view = map_card.add(scene3d.View3D(town, iso, width=560, height=400))
 for name in ("Library", "Café", "School"):
     tip = view.project(town[name].world_bbox.top_center + (0, 0.1, 0))

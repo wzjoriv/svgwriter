@@ -9,7 +9,7 @@ Skills from this module: gradients (lesson 1), color steps and readable ink (les
 themes (lesson 3) and a theme of your own (lesson 4).
 """
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # The card asks the theme for its colors instead of naming them. Shapes that only need a look take a role;
@@ -24,13 +24,13 @@ WIDTH, HEIGHT = 260, 320
 STEPS = [("Chop", "2 tomatoes, 1 onion"), ("Fry", "5 minutes in olive oil"), ("Simmer", "20 minutes, then salt")]
 
 
-def recipe(theme: svg.Theme | str = "default") -> svg.Document:
+def recipe(theme: vs.Theme | str = "default") -> vs.Document:
     """A recipe card colored only by *theme*."""
-    doc = svg.Document(WIDTH, HEIGHT, theme=theme, background=True)
+    doc = vs.Document(WIDTH, HEIGHT, theme=theme, background=True)
     palette = doc.theme.palette
     doc.background.rx = 18
-    header = svg.LinearGradient.vertical(palette.primary, palette.primary.shade(0.35))
-    corners = doc.define(svg.ClipPath(svg.rect(0, 0, WIDTH, HEIGHT, rx=18)))
+    header = vs.LinearGradient.vertical(palette.primary, palette.primary.shade(0.35))
+    corners = doc.define(vs.ClipPath(vs.rect(0, 0, WIDTH, HEIGHT, rx=18)))
     band = doc.rect(0, 0, WIDTH, 110, fill=header, clip_path=corners)
     name = doc.text("Tomato soup", x=20, y=60, font_size=26, font_weight="bold", fill=palette.on_primary,
                     font_family=doc.theme.fonts.family)
@@ -59,17 +59,17 @@ recipe()
 # `recipe` reads from `doc.theme.palette` are the dark ones. Nothing in `recipe` changed.
 
 # %%
-recipe(svg.themes.get("default").dark)
+recipe(vs.themes.get("default").dark)
 
 # %% [markdown]
 # A theme of your own: `default` with a deep tomato red (dark enough for white ink), an accent mixed in
 # OKLCH and a serif font.
 
 # %%
-tomato = svg.themes.get("default").replace(
+tomato = vs.themes.get("default").replace(
     name="tomato",
     palette={
-        "primary": svg.colors.tomato.shade(0.25).hex,
+        "primary": vs.colors.tomato.shade(0.25).hex,
         "on_primary": "=readable({palette.primary})",
         "background": "#f5f5f4",
         "accent": "=mix({palette.primary}, gold, 0.5, 'oklch')",
@@ -85,9 +85,9 @@ recipe(tomato)
 
 # %%
 GAP = 16
-sheet = svg.Document()
-THEMES = [svg.themes.get("default"), svg.themes.get("default").dark, tomato]
-sheet += svg.HStack(*(recipe(theme) for theme in THEMES), gap=GAP, padding=GAP, fill="#e2e8f0")
+sheet = vs.Document()
+THEMES = [vs.themes.get("default"), vs.themes.get("default").dark, tomato]
+sheet += vs.HStack(*(recipe(theme) for theme in THEMES), gap=GAP, padding=GAP, fill="#e2e8f0")
 sheet
 
 # %% [markdown]

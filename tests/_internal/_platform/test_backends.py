@@ -8,8 +8,8 @@ from dataclasses import dataclass
 
 import pytest
 
-from svgwriter._internal._platform._backends import BACKEND_KINDS, BackendCatalog, Backends, backend_kinds
-from svgwriter.errors import UnknownNameError
+from vecscript._internal._platform._backends import BACKEND_KINDS, BackendCatalog, Backends, backend_kinds
+from vecscript.errors import UnknownNameError
 
 
 @dataclass(frozen=True)
@@ -125,7 +125,7 @@ class TestReports:
     def test_report(self) -> None:
         voices = _voices(LOUD, SOFT)
         assert voices.report() == {
-            "capability": "speech", "registry": "svg.registry.voice", "chosen": None, "active": "soft",
+            "capability": "speech", "registry": "vs.registry.voice", "chosen": None, "active": "soft",
             "backends": [{"name": "loud", "title": "Loud", "ready": False},
                          {"name": "soft", "title": "Soft", "ready": True}]}
         internal: Backends[Voice] = Backends("voice", capability="speech", order=(), adds="the voice list",

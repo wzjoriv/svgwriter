@@ -4,15 +4,15 @@ from pathlib import Path
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.errors import SceneError
-from svgwriter.motion.video import Scene, load_scenes
+import vecscript as vs
+from vecscript.errors import SceneError
+from vecscript.motion.video import Scene, load_scenes
 
 SCRIPT = '''
-import svgwriter as svg
-from svgwriter.motion.video import Scene as Imported
+import vecscript as vs
+from vecscript.motion.video import Scene as Imported
 
-class _Base(svg.video.Scene):
+class _Base(vs.video.Scene):
     width = height = 8
 
 class Intro(_Base):
@@ -21,7 +21,7 @@ class Intro(_Base):
 class Outro(_Base):
     duration = 2.0
 
-drawing = svg.Document(4, 4)
+drawing = vs.Document(4, 4)
 ready = Intro(name="ready")
 '''
 
@@ -56,11 +56,11 @@ def test_module_reference() -> None:
 
 def test_svg_file(tmp_path: Path) -> None:
     target = tmp_path / "pic.svg"
-    doc = svg.Document(6, 6)
+    doc = vs.Document(6, 6)
     doc.circle(3, 3, 1)
     doc.save(target)
     (scene,) = load_scenes(target)
-    assert scene.name == "pic" and scene.document.root.find(svg.Circle) is not None
+    assert scene.name == "pic" and scene.document.root.find(vs.Circle) is not None
 
 
 def test_errors(script: Path, tmp_path: Path) -> None:

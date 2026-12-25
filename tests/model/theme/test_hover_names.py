@@ -1,16 +1,16 @@
 """Hover styles written with palette and role names resolve to the theme's colors."""
 
-import svgwriter as svg
+import vecscript as vs
 
 
 def _hover_css(fill: str | None = None, stroke: str | None = None) -> str:
-    doc = svg.Document(width=20, height=20, theme="default")
+    doc = vs.Document(width=20, height=20, theme="default")
     doc.rect(0, 0, 10, 10, id="a", fill="teal").interact.hover(fill=fill, stroke=stroke)
     return doc.to_string()
 
 
 def test_palette_name_resolves_to_its_color() -> None:
-    palette = svg.themes.get("default").palette
+    palette = vs.themes.get("default").palette
     assert f"#a:hover {{ fill:{palette.foreground.svg_value()} !important }}" in _hover_css(fill="foreground")
 
 

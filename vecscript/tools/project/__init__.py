@@ -1,0 +1,35 @@
+"""Design projects: a folder with ``vecscript.toml``, its drawing code, theme, assets and outputs.
+
+``vecscript new NAME --preset poster`` starts one from a preset, ``vecscript build`` writes its outputs and
+``vecscript preview`` shows them on a live page that redraws as controls move and files change. In Python,
+:class:`Project` does the same: ``vs.Project.load().build()``. Presets are a catalog (:data:`presets`);
+``vs.registry.project_preset`` adds one.
+
+Example
+-------
+>>> import vecscript as vs, tempfile
+>>> with tempfile.TemporaryDirectory() as folder:
+...     project = vs.Project.new(f"{folder}/poster", preset="poster")
+...     print(project.config.size, [path.suffix for path in project.build(["svg", "png"])])
+a4 ['.svg', '.png']
+"""
+
+from __future__ import annotations
+
+from ._config import ProjectConfig
+from ._gallery import Preview
+from ._presets import Preset, presets
+from ._project import Project
+
+__all__ = [
+    "presets",
+    "Preset",
+    "Preview",
+    "Project",
+    "ProjectConfig",
+]
+
+
+from ..._internal._namespace import public_dir as _public_dir  # noqa: E402
+
+__dir__ = _public_dir(globals())

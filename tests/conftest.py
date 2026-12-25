@@ -18,26 +18,26 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-import svgwriter as svg  # noqa: E402
-from svgwriter.model.elements import Element  # noqa: E402
+import vecscript as vs  # noqa: E402
+from vecscript.model.elements import Element  # noqa: E402
 
 SVG_NS = "{http://www.w3.org/2000/svg}"
 FONT_EM = 1000
 
 REQUIRED_ARGS: dict[str, Callable[[], Element]] = {
-    "hkern": lambda: svg.elements.HKern(-10, u1="A", u2="V"),
-    "vkern": lambda: svg.elements.VKern(5, g1="a", g2="b"),
-    "color-profile": lambda: svg.elements.ColorProfile("sRGB", href="srgb.icc"),
-    "rect": lambda: svg.Rect(0, 0, 1, 1),
-    "circle": lambda: svg.Circle(0, 0, 1),
-    "ellipse": lambda: svg.Ellipse(0, 0, 1, 1),
+    "hkern": lambda: vs.elements.HKern(-10, u1="A", u2="V"),
+    "vkern": lambda: vs.elements.VKern(5, g1="a", g2="b"),
+    "color-profile": lambda: vs.elements.ColorProfile("sRGB", href="srgb.icc"),
+    "rect": lambda: vs.Rect(0, 0, 1, 1),
+    "circle": lambda: vs.Circle(0, 0, 1),
+    "ellipse": lambda: vs.Ellipse(0, 0, 1, 1),
 }
 
 
 def make(tag: str) -> Element:
     """Default instance of the element registered for *tag*."""
     factory = REQUIRED_ARGS.get(tag)
-    return factory() if factory else svg.Element.lookup(tag)()  # type: ignore[misc]
+    return factory() if factory else vs.Element.lookup(tag)()  # type: ignore[misc]
 
 
 def wellformed(text: str) -> ET.Element:
@@ -47,7 +47,7 @@ def wellformed(text: str) -> ET.Element:
 
 def roundtrip(element: Element, **options: object) -> tuple[str, str]:
     first = element.to_string(**options)
-    second = svg.io.parse(first).to_string(**options)
+    second = vs.io.parse(first).to_string(**options)
     return first, second
 
 
@@ -75,7 +75,7 @@ def box_font(family: str) -> bytes:
     return buffer.getvalue()
 
 
-ALL_TAGS = sorted(svg.Element.registered())
+ALL_TAGS = sorted(vs.Element.registered())
 
 
 @pytest.fixture
@@ -88,7 +88,7 @@ def entry_point(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Callable[...
     """
 
     def install(registry: Any, name: str, entry: object = None, *, source: str | None = None, attr: str = "entry") -> None:
-        module_name = "svgwriter_zz_" + "".join(char if char.isalnum() else "_" for char in name)
+        module_name = "vecscript_zz_" + "".join(char if char.isalnum() else "_" for char in name)
         if source is None:
             module = types.ModuleType(module_name)
             setattr(module, attr, entry)
@@ -122,7 +122,7 @@ def cmyk_press() -> bytes:
     saturation = 0.6
 
     class Press(CMYKSpace):
-        name = "svgwriter-test-press"
+        name = "vecscript-test-press"
 
         def to_xyz(self, cmyk: np.ndarray) -> np.ndarray:
             ink = np.asarray(cmyk, dtype=np.float64) / 100.0
@@ -141,15 +141,15 @@ def cmyk_press() -> bytes:
 @pytest.fixture(autouse=True, scope="session")
 def _private_video_cache(tmp_path_factory: pytest.TempPathFactory) -> object:
     """Keep the videos tests render out of the user's video cache."""
-    os.environ["SVGWRITER_VIDEO_CACHE"] = str(tmp_path_factory.mktemp("video-cache"))
+    os.environ["VECSCRIPT_VIDEO_CACHE"] = str(tmp_path_factory.mktemp("video-cache"))
     yield
-    os.environ.pop("SVGWRITER_VIDEO_CACHE", None)
+    os.environ.pop("VECSCRIPT_VIDEO_CACHE", None)
 
 
 @pytest.fixture(autouse=True)
 def _restore_registries() -> object:
     """Undo registrations a test or a docs example makes, so names never leak into later tests."""
-    from svgwriter._internal._registry import REGISTRIES
+    from vecscript._internal._registry import REGISTRIES
 
     saved = [(registry, registry.state()) for registry in list(REGISTRIES)]
     yield
@@ -159,8 +159,8 @@ def _restore_registries() -> object:
 
 @pytest.fixture
 def pyodide(monkeypatch: pytest.MonkeyPatch) -> object:
-    """Pyodide as svgwriter sees it, on CPython: fake ``js`` and ``pyodide.ffi`` (``tests/_internal/_platform/browser.py``)."""
-    from svgwriter._internal._platform import _system
+    """Pyodide as vecscript sees it, on CPython: fake ``js`` and ``pyodide.ffi`` (``tests/_internal/_platform/browser.py``)."""
+    from vecscript._internal._platform import _system
 
     from ._internal._platform.browser import enter
 
@@ -173,10 +173,10 @@ def _no_browser(monkeypatch: pytest.MonkeyPatch) -> object:
     """Keep ``show()`` and ``explore`` from opening a real browser or window: the live tab is a quiet one."""
     import webbrowser
 
-    from svgwriter.tools.show import _show, _tab
+    from vecscript.tools.show import _show, _tab
 
     opened: list[str] = []
-    monkeypatch.setenv("SVGWRITER_HEADLESS", "1")
+    monkeypatch.setenv("VECSCRIPT_HEADLESS", "1")
     quiet = _tab.LiveTab(port=0, opener=lambda url: opened.append(url) or True, announce=lambda text: None,
                          reconnect=0, at_exit=False)
     monkeypatch.setattr(_tab, "_TAB", quiet)
@@ -187,14 +187,14 @@ def _no_browser(monkeypatch: pytest.MonkeyPatch) -> object:
 
 
 def missing_tools(names: tuple[str, ...]) -> str | None:
-    """Why a test needing the programs *names* cannot run here, or None when svgwriter finds them all."""
-    from svgwriter._internal._platform import capability_of, find_executable, install_hint
+    """Why a test needing the programs *names* cannot run here, or None when vecscript finds them all."""
+    from vecscript._internal._platform import capability_of, find_executable, install_hint
 
     absent = [name for name in names if not find_executable(name)]
     if not absent:
         return None
     hints = dict.fromkeys(install_hint(capability_of(name)) for name in absent)
-    return f"needs {', '.join(absent)} (on PATH or SVGWRITER_<NAME>): {'; '.join(hints)}"
+    return f"needs {', '.join(absent)} (on PATH or VECSCRIPT_<NAME>): {'; '.join(hints)}"
 
 
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:

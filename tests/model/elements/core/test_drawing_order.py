@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 
 def tags(parent):
@@ -12,8 +12,8 @@ def tags(parent):
 
 @pytest.fixture
 def trio():
-    a, b, c = svg.rect(0, 0, 1, 1), svg.circle(0, 0, 1), svg.line(0, 0, 1, 1)
-    return svg.group(a, b, c), a, b, c
+    a, b, c = vs.rect(0, 0, 1, 1), vs.circle(0, 0, 1), vs.line(0, 0, 1, 1)
+    return vs.group(a, b, c), a, b, c
 
 
 def test_to_front_and_back(trio):
@@ -42,11 +42,11 @@ def test_send_backward_clamps(trio, n, expected):
 @pytest.mark.parametrize("move", ["to_front", "to_back", "bring_forward", "send_backward"])
 def test_moving_without_parent_raises(move):
     with pytest.raises(ValueError, match="no parent"):
-        getattr(svg.rect(0, 0, 1, 1), move)()
+        getattr(vs.rect(0, 0, 1, 1), move)()
 
 
 def test_non_content_keeps_its_place():
-    doc = svg.Document(10, 10)
+    doc = vs.Document(10, 10)
     gradient = doc.linear_gradient()
     first, second = doc.rect(0, 0, 1, 1, fill=gradient), doc.circle(1, 1, 1)
     second.to_back()
@@ -57,16 +57,16 @@ def test_non_content_keeps_its_place():
 
 
 def test_text_nodes_keep_their_places():
-    text = svg.text("a", svg.tspan("b"), "c", svg.tspan("d"))
+    text = vs.text("a", vs.tspan("b"), "c", vs.tspan("d"))
     tspan = text.children[1]
-    assert isinstance(tspan, svg.Element)
+    assert isinstance(tspan, vs.Element)
     tspan.to_front()
     assert text.text_content == "adcb"
 
 
 def test_drawing_order_keeps_layout_slots():
-    a, b = svg.rect(0, 0, 10, 4), svg.rect(0, 0, 10, 4)
-    row = svg.HStack(a, b, gap=2, fill="panel")
+    a, b = vs.rect(0, 0, 10, 4), vs.rect(0, 0, 10, 4)
+    row = vs.HStack(a, b, gap=2, fill="panel")
     a.to_front()
     row.settle()
     assert a.matrix.map(0, 0).x < b.matrix.map(0, 0).x
@@ -82,19 +82,19 @@ def test_swap_siblings(trio):
 
 
 def test_swap_across_parents():
-    a, b = svg.rect(0, 0, 1, 1), svg.circle(0, 0, 1)
-    left, right = svg.group(svg.line(0, 0, 1, 1), a), svg.group(b)
+    a, b = vs.rect(0, 0, 1, 1), vs.circle(0, 0, 1)
+    left, right = vs.group(vs.line(0, 0, 1, 1), a), vs.group(b)
     a.swap(b)
     assert tags(left) == ["line", "circle"] and tags(right) == ["rect"]
     assert a.parent is right and b.parent is left
 
 
 def test_swap_errors():
-    inner = svg.rect(0, 0, 1, 1)
-    outer = svg.group(inner)
-    svg.group(outer)
+    inner = vs.rect(0, 0, 1, 1)
+    outer = vs.group(inner)
+    vs.group(outer)
     with pytest.raises(ValueError, match="no parent"):
-        inner.swap(svg.circle(0, 0, 1))
+        inner.swap(vs.circle(0, 0, 1))
     with pytest.raises(ValueError, match="contains"):
         inner.swap(outer)
     with pytest.raises(ValueError, match="contains"):
@@ -102,7 +102,7 @@ def test_swap_errors():
 
 
 def test_sort_by_key_and_name():
-    g = svg.group(*(svg.circle(0, 0, r) for r in (3, 1, 2)))
+    g = vs.group(*(vs.circle(0, 0, r) for r in (3, 1, 2)))
     assert g.sort(key="r") is g
     assert [c.r for c in g] == [1, 2, 3]
     g.sort(key=lambda c: -c.r)
@@ -112,7 +112,7 @@ def test_sort_by_key_and_name():
 
 
 def test_z_is_python_side():
-    dot = svg.circle(0, 0, 1)
+    dot = vs.circle(0, 0, 1)
     assert dot.z_index == 0
     dot.z_index = 2.5
     assert dot.z_index == 2.5 and "z=" not in str(dot)
@@ -122,22 +122,22 @@ def test_z_is_python_side():
 
 
 def test_light_z_stays_an_attribute():
-    light = svg.elements.FePointLight(1, 2, 3)
+    light = vs.elements.FePointLight(1, 2, 3)
     assert light.z == 3
     light.z = 5
     assert 'z="5"' in str(light)
 
 
 def test_sort_by_z_is_stable():
-    items = [svg.circle(0, 0, r) for r in range(5)]
+    items = [vs.circle(0, 0, r) for r in range(5)]
     for item, depth in zip(items, (1, None, -1, 1, None), strict=True):
         item.z_index = depth
-    g = svg.group(*items).sort(key="z_index")
+    g = vs.group(*items).sort(key="z_index")
     assert [c.r for c in g] == [2, 1, 4, 0, 3]
 
 
 def test_document_sort():
-    doc = svg.Document(10, 10)
+    doc = vs.Document(10, 10)
     top, base = doc.circle(5, 5, 2), doc.circle(5, 5, 4)
     top.z_index = 1
     assert doc.sort(key="z_index") is doc
@@ -146,7 +146,7 @@ def test_document_sort():
 
 
 def test_batch_z_compact():
-    dots = svg.batch.circles([0, 10, 20, 30], 0, [1, 2, 3, 4], fill=["red", "blue", "green", "black"])
+    dots = vs.batch.circles([0, 10, 20, 30], 0, [1, 2, 3, 4], fill=["red", "blue", "green", "black"])
     before = dots.to_string()
     dots.item_z = [3, 1, 2, 1]
     assert dots.to_string() == before
@@ -159,7 +159,7 @@ def test_batch_z_compact():
 
 
 def test_batch_z_reverse_and_scalar():
-    dots = svg.batch.circles([0, 10, 20], 0, 1)
+    dots = vs.batch.circles([0, 10, 20], 0, 1)
     dots.item_z = [1, 3, 2]
     assert dots.sort(key="z_index", reverse=True).column("cx").tolist() == [10, 20, 0]
     dots.item_z = 7
@@ -169,7 +169,7 @@ def test_batch_z_reverse_and_scalar():
 
 
 def test_batch_z_polylines_and_transforms():
-    lines = svg.batch.polylines([np.zeros((2, 2)), np.ones((3, 2)), np.full((1, 2), 2.0)])
+    lines = vs.batch.polylines([np.zeros((2, 2)), np.ones((3, 2)), np.full((1, 2), 2.0)])
     lines.translate([0, 5, 9])
     expected = [lines.item_markup()[i] for i in (2, 0, 1)]
     lines.item_z = [1, 2, 0]
@@ -177,7 +177,7 @@ def test_batch_z_polylines_and_transforms():
 
 
 def test_batch_z_expanded():
-    dots = svg.batch.circles([0, 10, 20], 0, 1).expand()
+    dots = vs.batch.circles([0, 10, 20], 0, 1).expand()
     dots.item_z = [2, 0, 1]
     assert [item.z_index for item in dots] == [2, 0, 1]
     dots.sort(key="z_index")
@@ -185,26 +185,26 @@ def test_batch_z_expanded():
 
 
 def test_batch_sort_other_key_expands():
-    dots = svg.batch.instances(svg.rect(0, 0, 1, 1), [0, 10], 0)
+    dots = vs.batch.instances(vs.rect(0, 0, 1, 1), [0, 10], 0)
     dots.sort(key=lambda item: -item.matrix.e)
     assert not dots.compact and dots.shape is not None
 
 
 def test_z_keyword_sets_the_depth_except_on_lights():
-    rect = svg.rect(width=1, height=1, z_index=3)
+    rect = vs.rect(width=1, height=1, z_index=3)
     assert rect.z_index == 3 and "z=" not in str(rect)
-    assert svg.group(z_index=-1).z_index == -1 and svg.circle(0, 0, 1, z_index=2).z_index == 2
-    assert 'z="3"' in str(svg.elements.FePointLight(1, 2, 3)) and 'z="4"' in str(svg.elements.FeSpotLight(z=4))
+    assert vs.group(z_index=-1).z_index == -1 and vs.circle(0, 0, 1, z_index=2).z_index == 2
+    assert 'z="3"' in str(vs.elements.FePointLight(1, 2, 3)) and 'z="4"' in str(vs.elements.FeSpotLight(z=4))
 
 
 def test_z_names_z_index() -> None:
     with pytest.raises(AttributeError, match="z_index"):
-        _ = svg.rect(0, 0, 1, 1).z
+        _ = vs.rect(0, 0, 1, 1).z
     with pytest.raises(TypeError, match="z_index"):
-        svg.rect(0, 0, 1, 1, z=2)
+        vs.rect(0, 0, 1, 1, z=2)
     with pytest.raises(AttributeError, match="add"):
-        svg.group().append(svg.rect(0, 0, 1, 1))
+        vs.group().append(vs.rect(0, 0, 1, 1))
     with pytest.raises(TypeError, match="attributes="):
-        svg.rect(0, 0, 1, 1, attrs={"data-a": 1})
+        vs.rect(0, 0, 1, 1, attrs={"data-a": 1})
     with pytest.raises(TypeError, match="tips"):
-        svg.paths.star(0, 0, 10, points=5)
+        vs.paths.star(0, 0, 10, points=5)

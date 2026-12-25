@@ -1,11 +1,11 @@
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 
 @pytest.fixture
 def scene():
-    doc = svg.Document(width=200, height=100)
+    doc = vs.Document(width=200, height=100)
     return doc, doc.rect(20, 20, 100, 50)
 
 
@@ -35,9 +35,9 @@ def test_assigning_an_edge_moves_one_axis(scene):
 
 
 def test_edges_take_lengths_in_page_units():
-    doc = svg.Document(size="a4")
+    doc = vs.Document(size="a4")
     tile = doc.rect(0, 0, 10, 10)
-    tile.left = 2 * svg.cm
+    tile.left = 2 * vs.cm
     assert tile.left == pytest.approx(20)
 
 

@@ -6,13 +6,13 @@ import numpy as np
 import pytest
 from lcms2 import Profile
 
-import svgwriter as svg
+import vecscript as vs
 
-BLACK = svg.Color([0, 0, 0, 0.8], space="cmyk")
-ORANGE = svg.Color([0, 0.6, 0.9, 0], space="cmyk")
+BLACK = vs.Color([0, 0, 0, 0.8], space="cmyk")
+ORANGE = vs.Color([0, 0.6, 0.9, 0], space="cmyk")
 
 
-def _black_only(color: svg.Color, black: int = 3) -> bool:
+def _black_only(color: vs.Color, black: int = 3) -> bool:
     return bool(np.allclose(np.delete(color.channels, black, axis=-1), 0.0, atol=1e-6))
 
 
@@ -39,7 +39,7 @@ def test_black_only_on_a_named_ink_profile():
     codes = np.rint(encode_lab_pcs(labs) * 65535.0).astype(int)
     names = ("Cyan", "Magenta", "Yellow", "Black")
     profile.write_tag_raw("clrt", encode_colorant_table(zip(names, codes.tolist(), strict=True)))
-    black = svg.Color({"Black": 0.6}, profile=profile.to_bytes())
+    black = vs.Color({"Black": 0.6}, profile=profile.to_bytes())
     assert _black_only(black.lighten(0.2)) and _black_only(black.tint(0.5))
 
 
@@ -52,24 +52,24 @@ def test_colors_stay_in_their_space_and_change_lightness():
 
 
 def test_mix_converts_the_other_color_into_this_space():
-    assert svg.Color.from_string("white").mix(BLACK).space == "srgb"
-    assert BLACK.mix(svg.Color.from_string("white")).space == "cmyk"
+    assert vs.Color.from_string("white").mix(BLACK).space == "srgb"
+    assert BLACK.mix(vs.Color.from_string("white")).space == "cmyk"
 
 
 def test_arrays_match_single_colors():
-    inks = svg.Color(np.array([[0, 0, 0, 0.8], [0, 0.6, 0.9, 0]]), space="cmyk")
+    inks = vs.Color(np.array([[0, 0, 0, 0.8], [0, 0.6, 0.9, 0]]), space="cmyk")
     np.testing.assert_allclose(inks.lighten(0.1).channels[0], BLACK.lighten(0.1).channels, atol=1e-6)
     np.testing.assert_allclose(inks.lighten(0.1).channels[1], ORANGE.lighten(0.1).channels, atol=1e-6)
     np.testing.assert_allclose(inks.mix("white", 0.25).channels[0], BLACK.mix("white", 0.25).channels, atol=1e-6)
 
 
 def test_gray_mix_in_oklab_stays_neutral():
-    gray = svg.Color.from_string("#808080").mix("white", 0.5, space="oklab").to("oklab").channels
+    gray = vs.Color.from_string("#808080").mix("white", 0.5, space="oklab").to("oklab").channels
     assert gray[1:] == pytest.approx([0, 0], abs=1e-6)
 
 
 def test_gradient_of_inks_interpolates_ink():
-    ramp = svg.LinearGradient.from_colors(svg.Color([[0, 0, 0, 0], [0, 0, 0, 1]], space="cmyk"))
+    ramp = vs.LinearGradient.from_colors(vs.Color([[0, 0, 0, 0], [0, 0, 0, 1]], space="cmyk"))
     middle = ramp.at(0.5)
     assert middle.space == "cmyk"
     assert middle.channels.tolist() == pytest.approx([0, 0, 0, 0.5])
@@ -79,6 +79,6 @@ def test_cmyk_profile_to_cmyk_keeps_black_ink_alone():
     from lcms2 import Profile
 
     press = Profile("Coated CMYK")
-    tint = svg.Color([0, 0, 0, 0.4], profile=press).to("cmyk")
+    tint = vs.Color([0, 0, 0, 0.4], profile=press).to("cmyk")
     assert tint.space == "cmyk" and tint.channels.tolist() == [0.0, 0.0, 0.0, 0.4]
-    assert svg.Color([0.1, 0.5, 0.9, 0], profile=press).to("cmyk").channels[2] > 0.5
+    assert vs.Color([0.1, 0.5, 0.9, 0], profile=press).to("cmyk").channels[2] > 0.5

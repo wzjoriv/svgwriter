@@ -2,7 +2,7 @@
 
 import numpy as np
 
-import svgwriter as svg
+import vecscript as vs
 
 STEP = 6                     # height of one tier of needles
 PERIOD = 240                 # the row repeats every PERIOD units, the distance it scrolls each loop
@@ -22,10 +22,10 @@ def pine(x: float, height: float, base: float) -> list[tuple[float, float]]:
     return [*left, *trunk, *reversed(right)]
 
 
-def pines(width: float, *, base: float, loop: float) -> svg.Group:
+def pines(width: float, *, base: float, loop: float) -> vs.Group:
     """Trees on *base* across *width* plus one period, scrolling one period every *loop* seconds without a seam."""
     repeats = int(np.ceil(width / PERIOD)) + 1
     outlines = [pine(x + k * PERIOD, h, base) for k in range(repeats) for x, h in TREES]
-    row = svg.Group(svg.batch.polygons([np.array(o) for o in outlines], shape_rendering="crispEdges").as_role("pines"))
+    row = vs.Group(vs.batch.polygons([np.array(o) for o in outlines], shape_rendering="crispEdges").as_role("pines"))
     row.animate.scroll(distance=PERIOD, duration=loop)
     return row

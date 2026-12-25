@@ -1,0 +1,20 @@
+"""A title with a subtitle under it."""
+
+from typing import NamedTuple
+
+import vecscript as vs
+
+
+class TitleBlock(NamedTuple):
+    """The block and its two lines, so a caller animates or restyles one line without searching the group."""
+
+    group: vs.VStack
+    title: vs.Text
+    subtitle: vs.Text
+
+
+def title_block(title: str, subtitle: str, *, gap: float = 12) -> TitleBlock:
+    """The title over the subtitle, left-aligned, colored by the theme's roles; place the block where it goes."""
+    heading = vs.text(title).as_role("title")
+    caption = vs.text(subtitle).as_role("subtitle")
+    return TitleBlock(vs.VStack(heading, caption, gap=gap, align="start"), heading, caption)

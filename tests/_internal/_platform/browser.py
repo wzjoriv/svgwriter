@@ -15,7 +15,7 @@ from typing import Any
 
 import pytest
 
-from svgwriter._internal._platform import System, _capabilities, _hints, _system
+from vecscript._internal._platform import System, _capabilities, _hints, _system
 
 NO_PYODIDE_BUILD = ("av",)
 """Native packages installed here that Pyodide has no build of, hidden so the backends choose as in the browser."""
@@ -43,7 +43,7 @@ def _to_js(value: Any, dict_converter: Any = None, **_: Any) -> Any:
 
 
 def enter(monkeypatch: pytest.MonkeyPatch) -> Browser:
-    """Pyodide as far as svgwriter can tell, with JavaScript Promise Integration off until the test turns it on.
+    """Pyodide as far as vecscript can tell, with JavaScript Promise Integration off until the test turns it on.
 
     PyAV, which has no Pyodide build, cannot be imported.
 

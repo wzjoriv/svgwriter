@@ -11,7 +11,7 @@ from __future__ import annotations
 import numpy as np
 import skia
 
-from svgwriter._internal._backend._canvaskit._adapter import (
+from vecscript._internal._backend._canvaskit._adapter import (
     CLOSE,
     CONIC,
     CUBIC,
@@ -86,13 +86,13 @@ class SkiaContour(Contour):
 
 
 def _blend(mode):
-    from svgwriter._internal._backend._canvaskit._paint import BlendMode
+    from vecscript._internal._backend._canvaskit._paint import BlendMode
 
     return getattr(skia.BlendMode, BlendMode(mode).name)
 
 
 def _tile(mode):
-    from svgwriter._internal._backend._canvaskit._paint import TileMode
+    from vecscript._internal._backend._canvaskit._paint import TileMode
 
     return getattr(skia.TileMode, TileMode(mode).name)
 
@@ -317,7 +317,7 @@ class SkiaAdapter(Adapter):
         return [value for rect in self._font(font).getBounds(glyphs) for value in rect]
 
     def font_metrics(self, font):
-        from svgwriter._internal._backend._canvaskit._adapter import Metrics
+        from vecscript._internal._backend._canvaskit._adapter import Metrics
 
         found = self._font(font).getMetrics()
         return Metrics(found.fAscent, found.fDescent, found.fLeading, (found.fXMin, found.fTop, found.fXMax, found.fBottom),

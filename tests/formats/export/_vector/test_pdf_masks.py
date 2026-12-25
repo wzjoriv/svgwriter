@@ -4,8 +4,8 @@ import zlib
 
 import pytest
 
-from svgwriter.formats.export._vector._pdf_masks import gray_masks
-from svgwriter.formats.export._vector._pdf_objects import Name, Ref, Stream
+from vecscript.formats.export._vector._pdf_masks import gray_masks
+from vecscript.formats.export._vector._pdf_objects import Name, Ref, Stream
 
 
 def body_of(data: bytes) -> bytes:

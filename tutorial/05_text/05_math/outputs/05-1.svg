@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="420" height="234.688" viewBox="0 0 420 234.688" version="1.1">
-  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:{&quot;$tuple&quot;:[24,40]},&quot;width&quot;:420,&quot;fill&quot;:&quot;#f8fafc&quot;,&quot;corner_radius&quot;:14,&quot;gap&quot;:30,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="98f63c5a31a896d7">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="420" height="234.688" viewBox="0 0 420 234.688" version="1.1">
+  <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:{&quot;$tuple&quot;:[24,40]},&quot;width&quot;:420,&quot;fill&quot;:&quot;#f8fafc&quot;,&quot;corner_radius&quot;:14,&quot;gap&quot;:30,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="98f63c5a31a896d7">
     <rect x="0" y="0" width="420" height="234.688" rx="14" fill="#f8fafc"/>
     <g data-latex="e^{i\pi} + 1 = 0" data-math-size="10" role="img" aria-label="e^{i\pi} + 1 = 0" fill="#be123c" transform="matrix(2.1 0 0 2.1 159.2355 42.348)">
       <title>e^{i\pi} + 1 = 0</title>

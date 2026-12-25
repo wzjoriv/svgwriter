@@ -5,11 +5,11 @@ import io
 import numpy as np
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 
-def logo() -> svg.Document:
-    doc = svg.Document()
+def logo() -> vs.Document:
+    doc = vs.Document()
     doc.circle(0, 0, 10, fill="teal")
     doc.rect(-4, -4, 8, 8, fill="white")
     return doc
@@ -17,7 +17,7 @@ def logo() -> svg.Document:
 
 class TestExactSize:
     def test_square_fit_and_padding(self) -> None:
-        wide = svg.Document(40, 10)
+        wide = vs.Document(40, 10)
         wide.rect(0, 0, 40, 10, fill="red")
         pixels = wide.rasterize(pixels=(64, 64))
         assert pixels.shape == (64, 64, 4) and pixels[0, 32, 3] == 0 and pixels[32, 32, 3] == 1
@@ -41,7 +41,7 @@ class TestIcons:
         icon = image_module.open(io.BytesIO(data))
         assert icon.format == "ICO" and sorted(icon.info["sizes"]) == [(16, 16), (32, 32), (256, 256)]
         (tmp_path / "a.ico").write_bytes(data)
-        back = svg.Document.open(tmp_path / "a.ico")
+        back = vs.Document.open(tmp_path / "a.ico")
         assert back[0].shape == (256, 256)
 
     def test_icns_reads_back(self, tmp_path) -> None:
@@ -50,7 +50,7 @@ class TestIcons:
         icon = image_module.open(io.BytesIO(data))
         assert icon.format == "ICNS" and data[:4] == b"icns" and int.from_bytes(data[4:8], "big") == len(data)
         (tmp_path / "a.icns").write_bytes(data)
-        back = svg.Document.open(tmp_path / "a.icns")
+        back = vs.Document.open(tmp_path / "a.icns")
         assert back[0].shape == (512, 512) and np.allclose(back[0].to_array()[256, 256], (1, 1, 1), atol=0.02)
 
     def test_invalid_sizes(self) -> None:
@@ -62,6 +62,6 @@ class TestIcons:
 
 @pytest.mark.parametrize("size", [(480, 360), (481, 359), (17, 1000), (1000, 3)])
 def test_exact_size_has_no_round_off(size: tuple[int, int]) -> None:
-    doc = svg.Document(root=svg.Svg(view_box=(0, 0, 480, 360), width="100%", height="100%"))
+    doc = vs.Document(root=vs.Svg(view_box=(0, 0, 480, 360), width="100%", height="100%"))
     doc.rect(0, 0, 480, 360)
     assert doc.rasterize(pixels=size).shape[:2] == (size[1], size[0])

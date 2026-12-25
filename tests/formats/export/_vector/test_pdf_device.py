@@ -8,12 +8,12 @@ from typing import Any
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 lcms2 = pytest.importorskip("lcms2")
 
-INK = svg.Color([0, 0.6, 0.9, 0], space="cmyk")
-BLACK = svg.Color([0, 0, 0, 1], space="cmyk")
+INK = vs.Color([0, 0.6, 0.9, 0], space="cmyk")
+BLACK = vs.Color([0, 0, 0, 1], space="cmyk")
 
 
 def _streams(pdf: bytes) -> bytes:
@@ -26,10 +26,10 @@ def _streams(pdf: bytes) -> bytes:
     return b"\n".join(found)
 
 
-def _document() -> svg.Document:
-    doc = svg.Document(20, 20)
+def _document() -> vs.Document:
+    doc = vs.Document(20, 20)
     doc.rect(0, 0, 10, 10, fill=INK, stroke=BLACK)
-    gradient = doc.add(svg.LinearGradient(svg.Stop(0, INK), svg.Stop(1, BLACK)))
+    gradient = doc.add(vs.LinearGradient(vs.Stop(0, INK), vs.Stop(1, BLACK)))
     doc.rect(0, 10, 20, 10, fill=gradient)
     return doc
 
@@ -46,8 +46,8 @@ def test_screen_pdf_writes_ink_as_device_cmyk() -> None:
 
 
 def test_profile_color_is_iccbased_on_screen() -> None:
-    doc = svg.Document(10, 10)
-    doc.rect(0, 0, 10, 10, fill=svg.Color([1, 0, 0], profile=lcms2.Profile.srgb()))
+    doc = vs.Document(10, 10)
+    doc.rect(0, 0, 10, 10, fill=vs.Color([1, 0, 0], profile=lcms2.Profile.srgb()))
     pdf = doc.export("pdf")
     assert b"/ICCBased" in pdf
     assert b"/SWICC0 cs 1 0 0 scn" in _streams(pdf)
@@ -62,15 +62,15 @@ def test_press_pdf_keeps_ink_and_black_plate() -> None:
 
 
 def test_srgb_only_pdf_is_unchanged() -> None:
-    doc = svg.Document(10, 10)
+    doc = vs.Document(10, 10)
     doc.rect(0, 0, 10, 10, fill="#e57e22")
     content = _streams(doc.export("pdf"))
     assert b".898 .4941 .1333 rg" in content and b" k\n" not in content
 
 
 def test_filtered_ink_keeps_its_srgb_view() -> None:
-    doc = svg.Document(10, 10)
-    blur = doc.add(svg.Filter(svg.elements.FeGaussianBlur(std_deviation=1)))
+    doc = vs.Document(10, 10)
+    blur = doc.add(vs.Filter(vs.elements.FeGaussianBlur(std_deviation=1)))
     doc.rect(0, 0, 10, 10, fill=INK, filter=blur)
     assert b"0 0.6 0.9 0 k" not in _streams(doc.export("pdf"))
 
@@ -98,9 +98,9 @@ def spot_press() -> bytes:
     return profile.to_bytes()
 
 
-def _spot_document(press: bytes) -> svg.Document:
-    doc = svg.Document(10, 10)
-    doc.rect(0, 0, 10, 10, fill=svg.Color({"PANTONE 185 C": 0.4}, profile=press))
+def _spot_document(press: bytes) -> vs.Document:
+    doc = vs.Document(10, 10)
+    doc.rect(0, 0, 10, 10, fill=vs.Color({"PANTONE 185 C": 0.4}, profile=press))
     return doc
 
 
@@ -112,8 +112,8 @@ def test_spot_ink_is_a_devicen_space(spot_press: bytes, icc: str | None) -> None
 
 
 def test_process_only_profile_has_no_spot_space() -> None:
-    doc = svg.Document(10, 10)
-    doc.rect(0, 0, 10, 10, fill=svg.Color([0, 0, 0, 1], profile=lcms2.Profile("Coated CMYK")))
+    doc = vs.Document(10, 10)
+    doc.rect(0, 0, 10, 10, fill=vs.Color([0, 0, 0, 1], profile=lcms2.Profile("Coated CMYK")))
     assert b"/DeviceN" not in doc.export("pdf")
 
 
@@ -123,8 +123,8 @@ def test_cmyk_image_keeps_its_ink_in_a_press_pdf() -> None:
     values = np.zeros((2, 2, 4))
     values[..., 3] = 1.0
     values[0, 0] = [0.0, 0.6, 0.9, 0.0]
-    doc = svg.Document(2, 2)
-    doc.add(svg.Image(values, space="cmyk"))
+    doc = vs.Document(2, 2)
+    doc.add(vs.Image(values, space="cmyk"))
     pdf = doc.export("pdf", icc=_press())
     match = re.search(rb"/ColorSpace /DeviceCMYK[^>]*?/Subtype /Image|/Subtype /Image[^>]*?/ColorSpace /DeviceCMYK", pdf)
     assert match is not None
@@ -139,10 +139,10 @@ def test_tikz_defines_ink_colors_in_cmyk() -> None:
 
 
 def test_cmyk_tiff_holds_exact_plates_for_ink_fills() -> None:
-    from svgwriter._internal._codecs._tiff import decode_tiff
+    from vecscript._internal._codecs._tiff import decode_tiff
 
-    doc = svg.Document(20, 10)
-    doc.rect(0, 0, 10, 10, fill=svg.Color([0, 0, 0, 0.4], space="cmyk"))
+    doc = vs.Document(20, 10)
+    doc.rect(0, 0, 10, 10, fill=vs.Color([0, 0, 0, 0.4], space="cmyk"))
     doc.rect(10, 0, 10, 10, fill="#e57e22")
     pixels, space, _ = decode_tiff(doc.export("tiff", icc=_press()))
     assert space == "CMYK"
@@ -150,15 +150,15 @@ def test_cmyk_tiff_holds_exact_plates_for_ink_fills() -> None:
     assert pixels[5, 15, :3].any()
 
 
-def _ink_image(**profile: bytes) -> tuple[svg.Document, bytes]:
+def _ink_image(**profile: bytes) -> tuple[vs.Document, bytes]:
     import numpy as np
 
     values = np.zeros((2, 2, 4))
     values[..., 3] = 1.0
     values[0, 0] = [0.0, 0.6, 0.9, 0.0]
-    doc = svg.Document(2, 2)
+    doc = vs.Document(2, 2)
     extra: dict[str, Any] = {"profile": profile["profile"]} if profile else {"space": "cmyk"}
-    doc.add(svg.Image(values, **extra))
+    doc.add(vs.Image(values, **extra))
     return doc, np.clip(np.rint(values * 255), 0, 255).astype(np.uint8).tobytes()
 
 
@@ -181,8 +181,8 @@ def test_profiled_cmyk_image_is_iccbased_in_a_screen_pdf() -> None:
 def test_rgb_image_stays_rgb_in_a_screen_pdf() -> None:
     import numpy as np
 
-    doc = svg.Document(2, 2)
-    doc.add(svg.Image(np.full((2, 2, 3), 0.5)))
+    doc = vs.Document(2, 2)
+    doc.add(vs.Image(np.full((2, 2, 3), 0.5)))
     assert b"/DeviceCMYK" not in doc.export("pdf")
 
 
@@ -191,12 +191,12 @@ def test_rgb_image_stays_rgb_in_a_screen_pdf() -> None:
 def test_cmyk_image_reopens_as_its_ink(profiled: bool, icc: str | None) -> None:
     import numpy as np
 
-    from svgwriter import formats
+    from vecscript import formats
 
     press = _press()
     doc, expected = _ink_image(**({"profile": press} if profiled else {}))
     pdf = doc.export("pdf", **({"icc": press} if icc else {}))
-    image = next(e for e in formats.reader("pdf").read(pdf).root.iter() if isinstance(e, svg.Image))
+    image = next(e for e in formats.reader("pdf").read(pdf).root.iter() if isinstance(e, vs.Image))
     assert image.pixels.color.space.size == 4
     ink = np.clip(np.rint(image.to_array() * 255), 0, 255).astype(np.uint8)
     assert ink[..., :4].tobytes() == expected

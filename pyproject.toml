@@ -3,13 +3,13 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pysvgwriter"
+name = "vecscript"
 dynamic = ["version"]
 description = "SVG 1.1 as Python objects: draw, transform, combine, render and convert vector graphics."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"
-license-files = ["LICENSE", "svgwriter/_internal/_typography/fonts/LICENSE_DEJAVU"]
+license-files = ["LICENSE", "vecscript/_internal/_typography/fonts/LICENSE_DEJAVU"]
 authors = [{ name = "Josue N Rivera" }]
 dependencies = [
     "skia-python>=87; sys_platform != 'emscripten'",
@@ -43,10 +43,10 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage      = "https://github.com/wzjoriv/svgwriter"
-Repository    = "https://github.com/wzjoriv/svgwriter"
-Documentation = "https://wzjoriv.github.io/svgwriter"
-"Bug Tracker" = "https://github.com/wzjoriv/svgwriter/issues"
+Homepage      = "https://github.com/wzjoriv/vecscript"
+Repository    = "https://github.com/wzjoriv/vecscript"
+Documentation = "https://wzjoriv.github.io/vecscript"
+"Bug Tracker" = "https://github.com/wzjoriv/vecscript/issues"
 
 [project.optional-dependencies]
 office = [
@@ -106,10 +106,10 @@ notebook = [
     "ipykernel>=6",
 ]
 full = [
-    "pysvgwriter[3d,cli,clipboard,code,fonts,geo,graph,math,notebook,office,plot,video,widget]",
+    "vecscript[3d,cli,clipboard,code,fonts,geo,graph,math,notebook,office,plot,video,widget]",
 ]
 test = [
-    "pysvgwriter[office,plot,graph,geo,math,fonts,widget,cli,code,video]",
+    "vecscript[office,plot,graph,geo,math,fonts,widget,cli,code,video]",
     "numpy>=1.24",
     "pytest>=7",
     "ezdxf>=1.0",
@@ -124,7 +124,7 @@ docs = [
     "sphinx-design>=0.5",
 ]
 dev = [
-    "pysvgwriter[test,docs,notebook]",
+    "vecscript[test,docs,notebook]",
     "stubpy>=1.43.0",
     "typer>=0.12",
     "pytest-cov",
@@ -136,16 +136,16 @@ dev = [
 ]
 
 [project.scripts]
-svgwriter = "svgwriter.__main__:main"
+vecscript = "vecscript.__main__:main"
 
 [tool.setuptools.dynamic]
-version = { attr = "svgwriter.__version__" }
+version = { attr = "vecscript.__version__" }
 
 [tool.setuptools.packages.find]
-include = ["svgwriter*"]
+include = ["vecscript*"]
 
 [tool.setuptools.package-data]
-svgwriter = [
+vecscript = [
     "py.typed",
     "*.pyi",
     "**/*.pyi",
@@ -169,7 +169,7 @@ markers = [
 ]
 
 [tool.pyright]
-# Checked by `python scripts/dev.py svgwriter typing sources|stubs` on a copy holding only the .py or only the .pyi files.
+# Checked by `python scripts/dev.py vecscript typing sources|stubs` on a copy holding only the .py or only the .pyi files.
 typeCheckingMode = "basic"
 pythonVersion = "3.10"
 reportMissingModuleSource = false
@@ -178,7 +178,7 @@ reportMissingModuleSource = false
 line-length = 110
 target-version = "py310"
 include = [
-    "svgwriter/**/*.py",
+    "vecscript/**/*.py",
     "tests/**/*.py",
     "scripts/**/*.py",
     "tutorial/**/*.py",
@@ -227,10 +227,10 @@ ignore = ["E501"]
 ]
 
 [tool.devkit]
-tools = ["svgwriter_tools:app"]
+tools = ["vecscript_tools:app"]
 
 [tool.devkit.stub]
-targets = ["svgwriter"]
+targets = ["vecscript"]
 output = "."
 
 [tool.stubpy]
@@ -238,7 +238,7 @@ cache = true
 prune = true
 
 [tool.devkit.version]
-file = "svgwriter/__init__.py"
+file = "vecscript/__init__.py"
 tag = "{version}"
 
 [tool.devkit.docs]
@@ -247,7 +247,7 @@ out = "docs/_build/html"
 
 [tool.devkit.check]
 lint = [
-    "svgwriter",
+    "vecscript",
     "scripts",
     "tests",
     "tutorial",
@@ -296,7 +296,7 @@ args = [
     "auto",
     "--dist",
     "loadfile",
-    "--cov=svgwriter",
+    "--cov=vecscript",
     "--cov-report=term-missing",
 ]
 
@@ -306,7 +306,7 @@ pattern = "*/*/*.py"
 readme = true
 readme_index = true
 drop = ["image/png", "text/html"]
-outputs = "svgwriter_tools._notebook_outputs:github_view"
+outputs = "vecscript_tools._notebook_outputs:github_view"
 
 [tool.devkit.logo]
 source = "tutorial.12_capstone.02_logo.logo:logo"

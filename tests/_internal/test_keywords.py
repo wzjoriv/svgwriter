@@ -7,8 +7,8 @@ import inspect
 
 import pytest
 
-from svgwriter._internal import _component_state
-from svgwriter._internal._keywords import FFMPEG_DECODER, FFMPEG_ENCODER, renamed_keyword, renamed_keywords
+from vecscript._internal import _component_state
+from vecscript._internal._keywords import FFMPEG_DECODER, FFMPEG_ENCODER, renamed_keyword, renamed_keywords
 
 
 @renamed_keywords("make", FFMPEG_ENCODER)
@@ -51,7 +51,7 @@ def test_coroutine_functions_stay_coroutine_functions() -> None:
 
 def test_the_decoder_spelling() -> None:
     error = renamed_keyword("Footage", FFMPEG_DECODER, {"ffmpeg": "x"})
-    assert str(error) == "Footage(ffmpeg='x') is now decoder=svg.video.backends.ffmpeg.configure(executable='x')"
+    assert str(error) == "Footage(ffmpeg='x') is now decoder=vs.video.backends.ffmpeg.configure(executable='x')"
 
 
 def test_components_share_the_mechanism() -> None:

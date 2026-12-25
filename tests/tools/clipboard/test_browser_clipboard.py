@@ -6,10 +6,10 @@ from typing import Any
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.errors import ClipboardError
-from svgwriter.tools.clipboard._backends import current
-from svgwriter.tools.clipboard._backends._browser import BrowserBackend
+import vecscript as vs
+from vecscript.errors import ClipboardError
+from vecscript.tools.clipboard._backends import current
+from vecscript.tools.clipboard._backends._browser import BrowserBackend
 
 
 class Promise:
@@ -87,8 +87,8 @@ def page(pyodide: Any) -> Clipboard:
     return board
 
 
-def _drawing() -> svg.Document:
-    doc = svg.Document(20, 10)
+def _drawing() -> vs.Document:
+    doc = vs.Document(20, 10)
     doc.rect(0, 0, 20, 10, fill="teal")
     return doc
 
@@ -104,7 +104,7 @@ def test_a_worker_has_no_clipboard(pyodide: Any) -> None:
 
 
 def test_copy_writes_every_type_the_page_supports_in_one_item(page: Clipboard) -> None:
-    written = svg.clipboard.copy(_drawing())
+    written = vs.clipboard.copy(_drawing())
     assert written == ["image/svg+xml", "image/png", "text/html", "text/plain"]
     assert len(page.items) == 1 and page.items[0].types == written
     assert page.items[0].blobs["image/png"].data[:4] == b"\x89PNG"
@@ -112,69 +112,69 @@ def test_copy_writes_every_type_the_page_supports_in_one_item(page: Clipboard) -
 
 def test_unsupported_types_are_left_out_or_refused_when_named(page: Clipboard, monkeypatch) -> None:
     monkeypatch.setattr(ClipboardItem, "supported", ("text/plain", "image/png"))
-    assert svg.clipboard.copy(_drawing()) == ["image/png", "text/plain"]
+    assert vs.clipboard.copy(_drawing()) == ["image/png", "text/plain"]
     with pytest.raises(ClipboardError, match="image/svg\\+xml can't be written on browser"):
-        svg.clipboard.copy(_drawing(), formats=["image/svg+xml"])
+        vs.clipboard.copy(_drawing(), formats=["image/svg+xml"])
     monkeypatch.delattr(ClipboardItem, "supports")
-    assert svg.clipboard.copy(_drawing()) == ["image/png", "text/html", "text/plain"]
+    assert vs.clipboard.copy(_drawing()) == ["image/png", "text/html", "text/plain"]
 
 
 def test_without_clipboard_item_only_text_goes_on(page: Clipboard, pyodide: Any) -> None:
     del pyodide.js.ClipboardItem
-    assert svg.clipboard.copy("hello") == ["text/plain"]
+    assert vs.clipboard.copy("hello") == ["text/plain"]
     assert page.items[0].blobs["text/plain"].data == b"hello"
 
 
 def test_a_refusal_is_raised_only_where_pyodide_can_wait(page: Clipboard, pyodide: Any) -> None:
     page.refuse = RuntimeError("NotAllowedError: no user gesture")
-    assert svg.clipboard.copy("hello") == ["text/plain"]
+    assert vs.clipboard.copy("hello") == ["text/plain"]
     pyodide.promise_integration = True
     with pytest.raises(ClipboardError, match="refused copying: NotAllowedError"):
-        svg.clipboard.copy("hello")
+        vs.clipboard.copy("hello")
 
 
 def test_paste_waits_on_the_page(page: Clipboard, pyodide: Any) -> None:
-    svg.clipboard.copy(_drawing(), formats=["image/svg+xml", "text/plain"])
+    vs.clipboard.copy(_drawing(), formats=["image/svg+xml", "text/plain"])
     with pytest.raises(ClipboardError, match="pasting in the browser waits on the browser.*"
-                                             "use await svg.clipboard.paste_async\\(\\)"):
-        svg.clipboard.paste()
+                                             "use await vs.clipboard.paste_async\\(\\)"):
+        vs.clipboard.paste()
     assert page.reads == 0
     pyodide.promise_integration = True
-    clip = svg.clipboard.paste()
-    assert clip["text/plain"].startswith(b"<?xml") and clip.to(svg.Document).root.width == 20
+    clip = vs.clipboard.paste()
+    assert clip["text/plain"].startswith(b"<?xml") and clip.to(vs.Document).root.width == 20
     assert page.reads == 1 and len(pyodide.waited) == 1
 
 
 def test_paste_async_needs_no_promise_integration(page: Clipboard, pyodide: Any) -> None:
-    svg.clipboard.copy(_drawing(), formats=["image/svg+xml", "image/png", "text/plain"])
-    clip = asyncio.run(svg.clipboard.paste_async())
+    vs.clipboard.copy(_drawing(), formats=["image/svg+xml", "image/png", "text/plain"])
+    clip = asyncio.run(vs.clipboard.paste_async())
     assert list(clip) == ["image/svg+xml", "image/png", "text/plain"] and not pyodide.waited
-    assert clip.to(svg.Document).root.width == 20 and clip.to(svg.Image).shape == (10, 20)
+    assert clip.to(vs.Document).root.width == 20 and clip.to(vs.Image).shape == (10, 20)
     assert clip.as_dict()["image/png"] == len(page.items[0].blobs["image/png"].data) and page.reads == 1
 
 
 def test_paste_async_of_an_empty_clipboard(page: Clipboard, pyodide: Any) -> None:
-    assert len(asyncio.run(svg.clipboard.paste_async())) == 0
+    assert len(asyncio.run(vs.clipboard.paste_async())) == 0
 
 
 def test_paste_async_reports_a_refusal(page: Clipboard, pyodide: Any) -> None:
     page.refuse = RuntimeError("NotAllowedError: Read permission denied.")
     with pytest.raises(ClipboardError, match="refused pasting: NotAllowedError"):
-        asyncio.run(svg.clipboard.paste_async())
+        asyncio.run(vs.clipboard.paste_async())
     pyodide.promise_integration = True
     with pytest.raises(ClipboardError, match="refused pasting: NotAllowedError"):
-        svg.clipboard.paste()
+        vs.clipboard.paste()
 
 
 def test_clear(page: Clipboard, pyodide: Any) -> None:
-    svg.clipboard.copy("hello")
-    svg.clipboard.clear()
+    vs.clipboard.copy("hello")
+    vs.clipboard.clear()
     pyodide.promise_integration = True
-    assert len(svg.clipboard.paste()) == 0
+    assert len(vs.clipboard.paste()) == 0
 
 
 def test_browser_names_are_mime_types() -> None:
-    png = svg.clipboard.known.get("image/png")
+    png = vs.clipboard.known.get("image/png")
     assert png.names("browser") == ("image/png",) and png.offered_on("browser")
-    assert not svg.clipboard.known.get("application/pdf").offered_on("browser")
-    assert not svg.clipboard.known.get("application/x-office-drawing").offered_on("browser")
+    assert not vs.clipboard.known.get("application/pdf").offered_on("browser")
+    assert not vs.clipboard.known.get("application/x-office-drawing").offered_on("browser")

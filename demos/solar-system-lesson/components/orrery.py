@@ -4,8 +4,8 @@ import math
 
 import numpy as np
 
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 
 TILT = 30
 """Camera elevation in degrees: how far the orbit plane is tipped towards the viewer."""
@@ -30,13 +30,13 @@ def distance(au: float) -> float:
 class Orrery:
     """The Sun and *planets* on their rings, *width* px across, centered at (x, y) on *doc*.
 
-    The Sun is a :class:`~svgwriter.scene3d.View3D`; each planet is a small view of its own sphere, lit from
+    The Sun is a :class:`~vecscript.scene3d.View3D`; each planet is a small view of its own sphere, lit from
     the Sun's side with ``light=`` (a direction fixed in the world), so moving it is a translation, and a turn
     that keeps its lit side towards the Sun, that bake into SMIL. :meth:`show` turns the planets to a moment; labels and the
-    hiding of planets behind the Sun follow from :meth:`~svgwriter.scene3d.View3D.project`.
+    hiding of planets behind the Sun follow from :meth:`~vecscript.scene3d.View3D.project`.
     """
 
-    def __init__(self, doc: svg.Document, planets: list, *, x: float, y: float, width: float,
+    def __init__(self, doc: vs.Document, planets: list, *, x: float, y: float, width: float,
                  labeled: frozenset[str] = frozenset()) -> None:
         self.planets = planets
         outer = distance(max(planet.au for planet in planets))
@@ -49,12 +49,12 @@ class Orrery:
         sun.add(scene3d.sphere(SUN, segments=28, rings=14, material=scene3d.Flat(doc.theme.palette["primary"])))
         self.sun = scene3d.View3D(sun, self.camera, width=width, height=height * self.scale)
         self.sun.translate(x - width / 2, y - height * self.scale / 2)
-        self.sun.filter = svg.filters.glow(10, color=doc.theme.palette["primary"])
+        self.sun.filter = vs.filters.glow(10, color=doc.theme.palette["primary"])
         for planet in planets:
             radius = distance(planet.au)
             points = [self.sun.project((radius * math.cos(a), 0, radius * math.sin(a)))
                       for a in np.linspace(0, 2 * math.pi, RING_POINTS, endpoint=False)]
-            rings += svg.polygon([(p.x, p.y) for p in points]).as_role("orbit")
+            rings += vs.polygon([(p.x, p.y) for p in points]).as_role("orbit")
         doc += self.sun
         self.center = self.sun.project((0, 0, 0))
         lit = self.sun.project(SUNWARD)
@@ -86,8 +86,8 @@ class Orrery:
             point = self.sun.project(tuple(where))
             frame = planet.radius * SIZE * 2.4 * self.scale
             sunward = math.degrees(math.atan2(self.center.y - point.y, self.center.x - point.x) - self.lit_angle)
-            ball.matrix = svg.Matrix.translate(point.x, point.y) @ svg.Matrix.rotate(sunward) \
-                @ svg.Matrix.translate(-frame / 2, -frame / 2)
+            ball.matrix = vs.Matrix.translate(point.x, point.y) @ vs.Matrix.rotate(sunward) \
+                @ vs.Matrix.translate(-frame / 2, -frame / 2)
             behind = float(where @ toward) < 0
             covered = math.hypot(point.x - self.center.x, point.y - self.center.y) < SUN * self.scale
             ball.opacity = 0 if behind and covered else 1

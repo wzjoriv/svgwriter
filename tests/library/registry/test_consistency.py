@@ -11,44 +11,44 @@ from typing import Any
 
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._previews import _registry_sample
-from svgwriter._internal._registry import Registry
+import vecscript as vs
+from vecscript._internal._previews import _registry_sample
+from vecscript._internal._registry import Registry
 
 DOCS = Path(__file__).resolve().parents[3] / "docs"
-KINDS = svg.registry.list()
+KINDS = vs.registry.list()
 
 CATALOGS: dict[str, Callable[[], Any]] = {
-    "animation": lambda: svg.animations,
-    "callout": lambda: svg.callouts,
-    "converter": lambda: svg.converters,
-    "event": lambda: svg.events,
-    "font": lambda: svg.fonts,
-    "interpolator": lambda: svg.interpolators,
-    "material": lambda: svg.scene3d.materials,
-    "mesh_format": lambda: svg.scene3d.formats,
-    "shape3d": lambda: svg.shapes3d,
-    "clipboard_format": lambda: svg.clipboard.known,
-    "color_space": lambda: svg.colors.spaces,
-    "component": lambda: svg.components,
-    "effect": lambda: svg.effects,
-    "filter": lambda: svg.filters,
-    "format": lambda: svg.formats,
-    "gradient": lambda: svg.gradients,
-    "icon": lambda: svg.icons,
-    "interaction": lambda: svg.interactions,
-    "marker": lambda: svg.markers,
-    "path_effect": lambda: svg.path_effects,
-    "pattern": lambda: svg.patterns,
-    "profile": lambda: svg.colors.profiles,
-    "project_preset": lambda: svg.Project.presets,
-    "colormap": lambda: svg.colors.colormaps,
-    "renderer": lambda: svg.renderers,
-    "renderer3d": lambda: svg.scene3d.renderers,
-    "shape": lambda: svg.paths,
-    "size": lambda: svg.sizes,
-    "theme": lambda: svg.themes,
-    "video_backend": lambda: svg.video.backends,
+    "animation": lambda: vs.animations,
+    "callout": lambda: vs.callouts,
+    "converter": lambda: vs.converters,
+    "event": lambda: vs.events,
+    "font": lambda: vs.fonts,
+    "interpolator": lambda: vs.interpolators,
+    "material": lambda: vs.scene3d.materials,
+    "mesh_format": lambda: vs.scene3d.formats,
+    "shape3d": lambda: vs.shapes3d,
+    "clipboard_format": lambda: vs.clipboard.known,
+    "color_space": lambda: vs.colors.spaces,
+    "component": lambda: vs.components,
+    "effect": lambda: vs.effects,
+    "filter": lambda: vs.filters,
+    "format": lambda: vs.formats,
+    "gradient": lambda: vs.gradients,
+    "icon": lambda: vs.icons,
+    "interaction": lambda: vs.interactions,
+    "marker": lambda: vs.markers,
+    "path_effect": lambda: vs.path_effects,
+    "pattern": lambda: vs.patterns,
+    "profile": lambda: vs.colors.profiles,
+    "project_preset": lambda: vs.Project.presets,
+    "colormap": lambda: vs.colors.colormaps,
+    "renderer": lambda: vs.renderers,
+    "renderer3d": lambda: vs.scene3d.renderers,
+    "shape": lambda: vs.paths,
+    "size": lambda: vs.sizes,
+    "theme": lambda: vs.themes,
+    "video_backend": lambda: vs.video.backends,
 }
 """Where each kind is browsed: an object whose ``list()`` names the registry's entries."""
 
@@ -65,21 +65,21 @@ def test_the_tables_cover_every_kind() -> None:
 
 @pytest.mark.parametrize("kind", KINDS)
 def test_registry_entry_point_group_and_hint(kind: str) -> None:
-    registry = getattr(svg.registry, kind)
+    registry = getattr(vs.registry, kind)
     assert isinstance(registry, Registry)
-    assert registry.group == f"svgwriter.{kind}"
-    assert registry.adds == f"svg.registry.{kind}"
+    assert registry.group == f"vecscript.{kind}"
+    assert registry.adds == f"vs.registry.{kind}"
 
 
 @pytest.mark.parametrize("kind", sorted(CATALOGS))
 def test_catalog_lists_the_registry(kind: str) -> None:
-    registry = getattr(svg.registry, kind)
+    registry = getattr(vs.registry, kind)
     assert set(CATALOGS[kind]().list()) == set(registry.list())
 
 
 @pytest.mark.parametrize("kind", KINDS)
 def test_preview(kind: str) -> None:
-    registry = getattr(svg.registry, kind)
+    registry = getattr(vs.registry, kind)
     samples = []
     for name in registry.list():
         try:
@@ -96,4 +96,4 @@ def test_preview(kind: str) -> None:
 @pytest.mark.parametrize("kind", KINDS)
 def test_docs_row(kind: str) -> None:
     page = (DOCS / "development" / "registries.md").read_text(encoding="utf-8")
-    assert f"| `svg.registry.{kind}` |" in page
+    assert f"| `vs.registry.{kind}` |" in page

@@ -2,9 +2,9 @@ import re
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.model.elements._motion_accents import AccentPresets
-from svgwriter.model.elements.animation import AnimationElement
+import vecscript as vs
+from vecscript.model.elements._motion_accents import AccentPresets
+from vecscript.model.elements.animation import AnimationElement
 
 REST = (40.0, 50.0, 40.0, 20.0)
 
@@ -32,13 +32,13 @@ EMPHASIS = {
 }
 
 
-def _doc(name: str, **options: object) -> svg.Document:
-    doc = svg.Document(width=200, height=200)
+def _doc(name: str, **options: object) -> vs.Document:
+    doc = vs.Document(width=200, height=200)
     getattr(doc.rect(*REST, id="a", fill="teal").animate, name)(duration=1, **options)
     return doc
 
 
-def _state(doc: svg.Document, seconds: float) -> tuple[tuple[float, ...], float]:
+def _state(doc: vs.Document, seconds: float) -> tuple[tuple[float, ...], float]:
     shown = doc.snapshot(seconds)["a"]
     box = shown.bbox
     return tuple(round(v, 3) for v in box), float(shown.get("opacity", 1))
@@ -47,7 +47,7 @@ def _state(doc: svg.Document, seconds: float) -> tuple[tuple[float, ...], float]
 def test_every_accent_preset_is_registered_and_tested():
     own = {name for name in vars(AccentPresets) if not name.startswith("_")}
     assert own == set(ENTRANCES) | set(EXITS) | set(EMPHASIS)
-    assert own <= set(svg.registry.animation.list()) and own <= set(dir(svg.rect(0, 0, 1, 1).animate))
+    assert own <= set(vs.registry.animation.list()) and own <= set(dir(vs.rect(0, 0, 1, 1).animate))
 
 
 @pytest.mark.parametrize("name", sorted(ENTRANCES))
@@ -72,7 +72,7 @@ def test_emphasis_moves_and_comes_back_to_rest(name):
 
 @pytest.mark.parametrize("name", sorted({**ENTRANCES, **EXITS, **EMPHASIS}))
 def test_every_preset_starts_on_an_event(name):
-    doc = svg.Document(width=200, height=200)
+    doc = vs.Document(width=200, height=200)
     target = doc.rect(*REST, id="a")
     getattr(target.animate.on("click"), name)(duration=0.5)
     begins = {str(node.get("begin")) for node in target.find_all(AnimationElement)}
@@ -83,26 +83,26 @@ def test_every_preset_starts_on_an_event(name):
 @pytest.mark.parametrize(("name", "default"), [("pop_in", 0.5), ("flip_out", 0.5), ("nod", 0.5), ("levitate", 3.0),
                                                ("zoom_in", 1.0), ("heartbeat", 1.0)])
 def test_default_durations_follow_the_theme(name, default):
-    target = svg.rect(0, 0, 10, 10)
+    target = vs.rect(0, 0, 10, 10)
     getattr(target.animate, name)()
     assert {child.get("dur") for child in target.find_all(AnimationElement)} == {f"{default:g}s"}
 
 
 def test_swing_hangs_from_the_top_and_takes_another_hook():
-    sign = svg.rect(0, 0, 40, 20)
+    sign = vs.rect(0, 0, 40, 20)
     assert sign.animate.swing().element.find_all(AnimationElement)[0].get("values") == "20 0;20 0"
-    corner = svg.rect(0, 0, 40, 20)
+    corner = vs.rect(0, 0, 40, 20)
     assert corner.animate.swing(about="top_left").element.find_all(AnimationElement)[0].get("values") == "0 0;0 0"
 
 
 def test_flips_take_an_axis():
     with pytest.raises(ValueError, match="flip axis is 'y'"):
-        svg.rect(0, 0, 1, 1).animate.flip_in(axis="z")
+        vs.rect(0, 0, 1, 1).animate.flip_in(axis="z")
 
 
 def test_drift_and_zoom_hide_the_element_until_they_begin():
     for name in ("drift_in", "zoom_in"):
-        doc = svg.Document(width=200, height=200)
+        doc = vs.Document(width=200, height=200)
         getattr(doc.rect(*REST, id="a").animate, name)(duration=1, begin=1)
         assert _state(doc, 0.5)[1] == 0 and _state(doc, 3) == (REST, 1.0)
 
@@ -117,12 +117,12 @@ def test_drift_and_zoom_hide_the_element_until_they_begin():
 ])
 def test_lengths_in_accent_presets_count_in_page_units(preset, before):
     def drawn(unit, page):
-        doc = svg.Document(100 * page, 50 * page)
-        element = svg.rect(0, 0, 4, 2).translate(3 * unit)
+        doc = vs.Document(100 * page, 50 * page)
+        element = vs.rect(0, 0, 4, 2).translate(3 * unit)
         if not before:
             doc.add(element)
         preset(element.animate, unit)
         doc.add(element)
         return re.sub(r"(?<![\d.])-0(?![\d.])", "0", doc.to_string())
 
-    assert drawn(svg.mm, svg.mm) == drawn(1.0, svg.mm)
+    assert drawn(vs.mm, vs.mm) == drawn(1.0, vs.mm)

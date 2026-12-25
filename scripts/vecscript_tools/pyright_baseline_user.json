@@ -1,0 +1,109 @@
+{
+ "demos/animal-card/components/card/habitats.py": {
+  "reportCallIssue": 1
+ },
+ "docs/development/formats-and-clipboard.py": {
+  "reportOptionalMemberAccess": 2
+ },
+ "docs/guides/3d.py": {
+  "reportOptionalMemberAccess": 1
+ },
+ "docs/guides/animation.py": {
+  "reportAttributeAccessIssue": 1,
+  "reportOptionalMemberAccess": 1
+ },
+ "docs/guides/components.py": {
+  "reportCallIssue": 1,
+  "reportGeneralTypeIssues": 1,
+  "reportIndexIssue": 2
+ },
+ "docs/guides/custom-themes.py": {
+  "reportAttributeAccessIssue": 2
+ },
+ "docs/guides/documents.py": {
+  "reportOptionalMemberAccess": 1
+ },
+ "docs/guides/export.py": {
+  "reportOptionalMemberAccess": 1
+ },
+ "docs/guides/extending/formats.py": {
+  "reportCallIssue": 1,
+  "reportOptionalMemberAccess": 4
+ },
+ "docs/guides/extending/motion.py": {
+  "reportOptionalMemberAccess": 2
+ },
+ "docs/guides/filters.py": {
+  "reportOptionalMemberAccess": 1
+ },
+ "docs/guides/images.py": {
+  "reportAttributeAccessIssue": 2
+ },
+ "docs/guides/presets.py": {
+  "reportArgumentType": 1
+ },
+ "docs/guides/show.py": {
+  "reportArgumentType": 1
+ },
+ "docs/start/installation.py": {
+  "reportMissingImports": 1
+ },
+ "scripts/canvaskit_parity/cases.py": {
+  "reportArgumentType": 3,
+  "reportMissingImports": 2
+ },
+ "scripts/canvaskit_parity/compare.py": {
+  "reportOptionalMemberAccess": 1
+ },
+ "scripts/canvaskit_parity/outputs.py": {
+  "reportMissingImports": 2
+ },
+ "scripts/devkit/config.py": {
+  "reportMissingImports": 1
+ },
+ "scripts/devkit/docs_i18n/exchange.py": {
+  "reportArgumentType": 11,
+  "reportAttributeAccessIssue": 3,
+  "reportReturnType": 1,
+  "reportUnhashable": 1
+ },
+ "scripts/devkit/notebooks/running.py": {
+  "reportArgumentType": 1
+ },
+ "scripts/vecscript_tools/_bundled_font.py": {
+  "reportAttributeAccessIssue": 3
+ },
+ "scripts/vecscript_tools/_component_names.py": {
+  "reportArgumentType": 1,
+  "reportCallIssue": 1
+ },
+ "scripts/vecscript_tools/_conformance.py": {
+  "reportAttributeAccessIssue": 7,
+  "reportReturnType": 1
+ },
+ "scripts/vecscript_tools/_formats.py": {
+  "reportAttributeAccessIssue": 2,
+  "reportMissingImports": 1
+ },
+ "scripts/vecscript_tools/_gallery.py": {
+  "reportArgumentType": 11,
+  "reportCallIssue": 1
+ },
+ "scripts/vecscript_tools/_order.py": {
+  "reportAttributeAccessIssue": 5
+ },
+ "scripts/vecscript_tools/_signatures.py": {
+  "reportAttributeAccessIssue": 1
+ },
+ "scripts/vecscript_tools/_snippets.py": {
+  "reportAttributeAccessIssue": 1,
+  "reportOptionalMemberAccess": 7,
+  "reportOptionalOperand": 1
+ },
+ "scripts/vecscript_tools/_typing.py": {
+  "reportMissingImports": 1
+ },
+ "tutorial/11_data_graphics/03_maps/maps.py": {
+  "reportArgumentType": 1
+ }
+}

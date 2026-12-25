@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from svgwriter.model.color._space_info import SPACE_INFO, space_info
+from vecscript.model.color._space_info import SPACE_INFO, space_info
 
 pytestmark = pytest.mark.pure
 

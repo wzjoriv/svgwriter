@@ -9,13 +9,13 @@ when networkx is not installed.
 
 import importlib.util
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # `Document.open` reads a Mermaid flowchart, such as `assets/pipeline.mmd`, with no extra tools.
 
 # %%
-flow = svg.Document.open("assets/pipeline.mmd")
+flow = vs.Document.open("assets/pipeline.mmd")
 flow
 
 # %% [markdown]
@@ -23,7 +23,7 @@ flow
 # restyle and save in any format.
 
 # %%
-sketch = svg.Document.open("assets/sketch.excalidraw")
+sketch = vs.Document.open("assets/sketch.excalidraw")
 sketch
 
 # %% [markdown]
@@ -31,7 +31,7 @@ sketch
 # see [5.5 Math](../../05_text/05_math/math_text.py).
 
 # %%
-graph_doc = svg.Document(260, 190)
+graph_doc = vs.Document(260, 190)
 if importlib.util.find_spec("networkx") is not None:
     import networkx as nx
 

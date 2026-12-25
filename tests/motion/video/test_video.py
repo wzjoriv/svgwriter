@@ -7,13 +7,13 @@ from pathlib import Path
 
 import pytest
 
-import svgwriter as svg
-from svgwriter import video
-from svgwriter.motion.video import _ffmpeg
-from svgwriter.motion.video._animation import _resolve_renderer
-from svgwriter.motion.video._cache import cache_folder
-from svgwriter.motion.video._frames import same_size, to_frame
-from svgwriter.tools.cli import main
+import vecscript as vs
+from vecscript import video
+from vecscript.motion.video import _ffmpeg
+from vecscript.motion.video._animation import _resolve_renderer
+from vecscript.motion.video._cache import cache_folder
+from vecscript.motion.video._frames import same_size, to_frame
+from vecscript.tools.cli import main
 
 FFMPEG = shutil.which("ffmpeg")
 needs_ffmpeg = pytest.mark.ffmpeg
@@ -43,17 +43,17 @@ class FakeArray:
         return self._data
 
 
-def solid_png(document: svg.Document, seconds: float) -> bytes:
+def solid_png(document: vs.Document, seconds: float) -> bytes:
     """Renderer used by the CLI test through ``module:function``."""
     return png(WIDTH, HEIGHT, (int(255 * min(seconds, 1.0)), 0, 0, 255))
 
 
-def gray_array(document: svg.Document, seconds: float) -> FakeArray:
+def gray_array(document: vs.Document, seconds: float) -> FakeArray:
     return FakeArray(WIDTH, HEIGHT, int(200 * min(seconds, 1.0)))
 
 
-def _doc() -> svg.Document:
-    doc = svg.Document(WIDTH, HEIGHT)
+def _doc() -> vs.Document:
+    doc = vs.Document(WIDTH, HEIGHT)
     doc.circle(8, 6, 3, fill="red")
     return doc
 
@@ -116,13 +116,13 @@ class TestRenderers:
             _resolve_renderer("tests.motion.video.test_video:WIDTH")
 
     def test_register(self) -> None:
-        @svg.registry.renderer.register(name="test-solid")
-        def render(document: svg.Document, seconds: float) -> bytes:
+        @vs.registry.renderer.register(name="test-solid")
+        def render(document: vs.Document, seconds: float) -> bytes:
             return solid_png(document, seconds)
 
         assert _resolve_renderer("test-solid") is render
-        assert svg.renderers is video.renderers
-        assert svg.registry.renderer.unregister("test-solid") is render
+        assert vs.renderers is video.renderers
+        assert vs.registry.renderer.unregister("test-solid") is render
 
     def test_iter_frames_and_update(self) -> None:
         seen: list[float] = []
@@ -134,11 +134,11 @@ class TestRenderers:
         assert video.animation_duration(doc) is None
         with pytest.raises(ValueError, match="duration"):
             list(video.frames(doc, fps=4, renderer=solid_png))
-        circle = doc.root.find(svg.Circle)
+        circle = doc.root.find(vs.Circle)
         assert circle is not None
-        circle.add(svg.Animate(attribute_name="r", from_=3, to=5, dur=1.5, begin=0.5))
-        circle.add(svg.Animate(attribute_name="cx", dur="500ms"))
-        circle.add(svg.Animate(attribute_name="cy", dur="indefinite"))
+        circle.add(vs.Animate(attribute_name="r", from_=3, to=5, dur=1.5, begin=0.5))
+        circle.add(vs.Animate(attribute_name="cx", dur="500ms"))
+        circle.add(vs.Animate(attribute_name="cy", dur="indefinite"))
         assert video.animation_duration(doc) == 2.0
         assert len(list(video.frames(doc, fps=2, renderer=solid_png))) == 4
 
@@ -147,13 +147,13 @@ class TestFFmpegMissing:
     def test_no_op_error_before_rendering(self, tmp_path: Path) -> None:
         calls: list[float] = []
 
-        def renderer(document: svg.Document, seconds: float) -> bytes:
+        def renderer(document: vs.Document, seconds: float) -> bytes:
             calls.append(seconds)
             return solid_png(document, seconds)
 
-        with pytest.raises(svg.errors.FFmpegNotFoundError, match="Nothing was rendered"):
+        with pytest.raises(vs.errors.FFmpegNotFoundError, match="Nothing was rendered"):
             _doc().to_video(fps=10, duration=1, renderer=renderer,
-                            encoder=svg.video.backends.ffmpeg.configure(executable="definitely-not-ffmpeg-xyz"))
+                            encoder=vs.video.backends.ffmpeg.configure(executable="definitely-not-ffmpeg-xyz"))
         assert calls == []
 
     def test_output_arguments(self) -> None:
@@ -182,7 +182,7 @@ class TestEncoding:
         assert written == target and target.stat().st_size > 0
 
     def test_png_path_writes_numbered_frames(self, tmp_path: Path) -> None:
-        written = svg.video.Scene(_doc()).save(tmp_path / "intro.png", fps=4, duration=0.75, renderer=gray_array)
+        written = vs.video.Scene(_doc()).save(tmp_path / "intro.png", fps=4, duration=0.75, renderer=gray_array)
         assert written.name == "intro_%04d.png"
         assert sorted(p.name for p in tmp_path.glob("intro_*.png")) == ["intro_0000.png", "intro_0001.png", "intro_0002.png"]
 
@@ -191,11 +191,11 @@ class TestEncoding:
         assert footage.path is not None and footage.path.parent != cache_folder() and len(footage) == 5
 
     def test_ffmpeg_failure_is_reported(self, tmp_path: Path) -> None:
-        with pytest.raises(svg.errors.FFmpegError, match="ffmpeg exited"):
-            svg.video.Scene(_doc()).save(tmp_path / "missing-dir" / "x.mkv", fps=5, duration=0.4, renderer=solid_png)
+        with pytest.raises(vs.errors.FFmpegError, match="ffmpeg exited"):
+            vs.video.Scene(_doc()).save(tmp_path / "missing-dir" / "x.mkv", fps=5, duration=0.4, renderer=solid_png)
 
     def test_renderer_error_stops_ffmpeg(self) -> None:
-        def broken(document: svg.Document, seconds: float) -> bytes:
+        def broken(document: vs.Document, seconds: float) -> bytes:
             if seconds > 0:
                 raise RuntimeError("boom")
             return solid_png(document, seconds)
@@ -205,7 +205,7 @@ class TestEncoding:
         assert not [path for path in cache_folder().iterdir() if "partial" in path.name]
 
     def test_scene_update_is_rendered(self, tmp_path: Path) -> None:
-        class Grow(svg.video.Scene):
+        class Grow(vs.video.Scene):
             width, height, fps, duration = 16, 12, 6, 0.5
 
             def build(self, doc):
@@ -215,17 +215,17 @@ class TestEncoding:
                 self.dot.r = 2 + 8 * seconds
 
         target = Grow().save(tmp_path / "grow.gif")
-        footage = svg.video.Footage(target)
+        footage = vs.video.Footage(target)
         assert len(footage) == 3 and footage.width == 16
         assert (footage[-1].to_array(mode="rgba")[..., 1] < 0.5).sum() > (footage[0].to_array(mode="rgba")[..., 1] < 0.5).sum()
 
     def test_document_saves_video_through_the_formats(self, tmp_path: Path) -> None:
         doc = _doc()
-        doc.root.find(svg.Circle).animate.fade_in(duration=0.5)
+        doc.root.find(vs.Circle).animate.fade_in(duration=0.5)
         written = doc.save(tmp_path / "fade.webm", fps=6)
-        assert written == tmp_path / "fade.webm" and svg.video.Footage(written).fps == 6
+        assert written == tmp_path / "fade.webm" and vs.video.Footage(written).fps == 6
         assert doc.export("mp4", fps=6)[4:8] == b"ftyp"
-        assert svg.formats.writer("clip.mov").name == "video"
+        assert vs.formats.writer("clip.mov").name == "video"
 
 
 @needs_ffmpeg
@@ -233,7 +233,7 @@ class TestCache:
     def test_same_drawing_reuses_the_file(self) -> None:
         calls: list[float] = []
 
-        def counting(document: svg.Document, seconds: float) -> bytes:
+        def counting(document: vs.Document, seconds: float) -> bytes:
             calls.append(seconds)
             return solid_png(document, seconds)
 
@@ -246,7 +246,7 @@ class TestCache:
         assert _doc().to_video(fps=8, duration=0.5, renderer=counting).path != first.path
 
     def test_scene_hash_follows_update(self) -> None:
-        class Move(svg.video.Scene):
+        class Move(vs.video.Scene):
             width, height, fps, duration = 16, 12, 4, 0.5
             speed = 1.0
 
@@ -263,7 +263,7 @@ class TestCache:
         assert Move().to_video().path == Move().to_video().path
 
     def test_cap_drops_the_oldest(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        from svgwriter.motion.video import _cache
+        from vecscript.motion.video import _cache
 
         video.clear_cache()
         monkeypatch.setattr(_cache, "CACHE_ENTRIES", 2)
@@ -273,9 +273,9 @@ class TestCache:
 
 
 SCENE = '''
-import svgwriter as svg
+import vecscript as vs
 
-class Grow(svg.video.Scene):
+class Grow(vs.video.Scene):
     width, height, fps, duration = 16, 12, 4, 1.0
     renderer = "tests.motion.video.test_video:solid_png"
 
@@ -308,7 +308,7 @@ class TestAnimateCommand:
         empty = tmp_path / "empty.py"
         empty.write_text("x = 1\n", encoding="utf-8")
         assert main(["animate", str(empty)]) == 1
-        assert "defines no svgwriter.video.Scene" in capsys.readouterr().err
+        assert "defines no vecscript.video.Scene" in capsys.readouterr().err
 
     def test_out_needs_one_scene(self, script: Path, capsys: pytest.CaptureFixture[str]) -> None:
         assert main(["animate", str(script), "-o", "x.gif"]) == 1
@@ -316,13 +316,13 @@ class TestAnimateCommand:
 
     def test_missing_ffmpeg(self, script: Path, capsys: pytest.CaptureFixture[str],
                             monkeypatch: pytest.MonkeyPatch) -> None:
-        monkeypatch.setenv("SVGWRITER_FFMPEG", "no-such-ffmpeg-xyz")
+        monkeypatch.setenv("VECSCRIPT_FFMPEG", "no-such-ffmpeg-xyz")
         code = main(["animate", str(script), "Grow", "--encoder", "ffmpeg"])
         assert code == 1 and "was not found" in capsys.readouterr().err
 
     def test_the_old_ffmpeg_option_names_the_new_one(self, script: Path, capsys: pytest.CaptureFixture[str]) -> None:
         assert main(["animate", str(script), "Grow", "--ffmpeg", "/opt/ffmpeg"]) == 2
-        assert "--ffmpeg is now --encoder ffmpeg with SVGWRITER_FFMPEG=/opt/ffmpeg set" in capsys.readouterr().err
+        assert "--ffmpeg is now --encoder ffmpeg with VECSCRIPT_FFMPEG=/opt/ffmpeg set" in capsys.readouterr().err
 
     @needs_ffmpeg
     def test_animate_every_scene(self, script: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
@@ -360,19 +360,19 @@ class TestRenderAndOutlineCommands:
     def test_outline(self, tmp_path: Path) -> None:
         target = tmp_path / "hi.svg"
         assert main(["outline", "Hi", "--size", "20", "-o", str(target)]) == 0
-        doc = svg.Document.open(target)
-        path = doc.root.find(svg.Path)
+        doc = vs.Document.open(target)
+        path = doc.root.find(vs.Path)
         assert path is not None and path.bbox.x >= 3.9
 
 
 def test_scene_at_combines_per_frame_animations_update_and_smil() -> None:
-    class Mixed(svg.video.Scene):
+    class Mixed(vs.video.Scene):
         width, height = 20, 20
 
         def build(self, doc):
             self.box = doc.rect(0, 0, 1, 1)
             self.dot = doc.circle(0, 5, 1)
-            self.dot.add(svg.Animate(attribute_name="cx", from_=0, to=10, dur=2))
+            self.dot.add(vs.Animate(attribute_name="cx", from_=0, to=10, dur=2))
             self.spun = self.attach(doc.rect(5, 5, 2, 2), lambda element, seconds: element.set("x", 5 + seconds))
 
         def step(self, seconds):
@@ -384,26 +384,26 @@ def test_scene_at_combines_per_frame_animations_update_and_smil() -> None:
 
 
 def test_gif_without_ffmpeg_uses_the_built_in_encoder(tmp_path, monkeypatch) -> None:
-    monkeypatch.setenv("SVGWRITER_FFMPEG", str(tmp_path / "missing-ffmpeg"))
-    doc = svg.Document(20, 10)
+    monkeypatch.setenv("VECSCRIPT_FFMPEG", str(tmp_path / "missing-ffmpeg"))
+    doc = vs.Document(20, 10)
     doc.rect(0, 0, 5, 5).animate.fade_in(duration=0.5)
     out = doc.to_video(fps=4, format="gif").save(tmp_path / "clip.gif")
     assert out.read_bytes()[:6] == b"GIF89a"
 
 
 def test_other_formats_still_need_ffmpeg(bare) -> None:
-    with pytest.raises(svg.errors.FFmpegNotFoundError):
-        svg.Document(20, 10).to_video(fps=4, duration=0.5)
+    with pytest.raises(vs.errors.FFmpegNotFoundError):
+        vs.Document(20, 10).to_video(fps=4, duration=0.5)
     with pytest.raises(ValueError, match="not one of"):
-        svg.Document(20, 10).to_video(duration=0.5, format="mkv")
+        vs.Document(20, 10).to_video(duration=0.5, format="mkv")
 
 
 def test_video_format_is_timed_and_needs_a_duration_for_a_still() -> None:
-    assert svg.formats.writer("x.mp4").timed and not svg.formats.writer("x.gif").timed
+    assert vs.formats.writer("x.mp4").timed and not vs.formats.writer("x.gif").timed
     with pytest.raises(ValueError, match="duration"):
         _doc().export("mp4")
 
 
 @needs_ffmpeg
 def test_still_document_saves_as_video_with_a_duration(tmp_path: Path) -> None:
-    assert len(svg.video.Footage(_doc().save(tmp_path / "still.mp4", fps=4, duration=0.5))) == 2
+    assert len(vs.video.Footage(_doc().save(tmp_path / "still.mp4", fps=4, duration=0.5))) == 2

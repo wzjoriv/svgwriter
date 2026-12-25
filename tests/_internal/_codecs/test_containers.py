@@ -6,10 +6,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from svgwriter._internal._codecs._apng import encode_apng, png_chunks
-from svgwriter._internal._codecs._chunks import VideoChunk
-from svgwriter._internal._codecs._mp4 import mux_mp4, vp9_configuration
-from svgwriter._internal._codecs._webm import mux_webm
+from vecscript._internal._codecs._apng import encode_apng, png_chunks
+from vecscript._internal._codecs._chunks import VideoChunk
+from vecscript._internal._codecs._mp4 import mux_mp4, vp9_configuration
+from vecscript._internal._codecs._webm import mux_webm
 
 from . import bitstreams
 
@@ -33,9 +33,9 @@ def _chunks(count: int = 4, every: int = 2) -> list[VideoChunk]:
 
 class TestApng:
     def test_frames_keep_their_compressed_data_and_order(self) -> None:
-        import svgwriter as svg
+        import vecscript as vs
 
-        pngs = [svg.Pixels.from_array(np.full((3, 2, 4), value)).encode("png") for value in (0.0, 0.5, 1.0)]
+        pngs = [vs.Pixels.from_array(np.full((3, 2, 4), value)).encode("png") for value in (0.0, 0.5, 1.0)]
         data = encode_apng(pngs, 4, loop=2)
         kinds = [kind for kind, _ in png_chunks(data)]
         assert kinds[:2] == [b"IHDR", b"acTL"] and kinds[-1] == b"IEND"
@@ -46,17 +46,17 @@ class TestApng:
         assert sequences == list(range(len(sequences)))
 
     def test_sizes_must_match_and_frames_exist(self) -> None:
-        import svgwriter as svg
+        import vecscript as vs
 
-        small, large = (svg.Pixels.from_array(np.zeros(shape)).encode("png") for shape in ((2, 2, 4), (3, 2, 4)))
+        small, large = (vs.Pixels.from_array(np.zeros(shape)).encode("png") for shape in ((2, 2, 4), (3, 2, 4)))
         with pytest.raises(ValueError, match="frame 1 is 2x3, not 2x2"):
             encode_apng([small, large], 10)
         with pytest.raises(ValueError, match="at least one frame"):
             encode_apng([], 10)
 
     def test_raster_export_is_the_chunked_frames(self) -> None:
-        from svgwriter.formats.export._raster._animated import _encode_png
-        from svgwriter.formats.export._raster._animated import encode_apng as raster_apng
+        from vecscript.formats.export._raster._animated import _encode_png
+        from vecscript.formats.export._raster._animated import encode_apng as raster_apng
 
         frames = [np.full((2, 2, 4), value, np.uint8) for value in (0, 255)]
         assert raster_apng(frames, 10) == encode_apng([_encode_png(frame) for frame in frames], 10)
@@ -66,7 +66,7 @@ class TestWebm:
     def test_clusters_start_at_key_frames_and_cues_point_at_them(self) -> None:
         data = mux_webm(_chunks(5, every=2), "vp9", 16, 8, FPS)
         assert data.count(bytes.fromhex("1f43b675")) == 3
-        assert data.count(bytes.fromhex("bb")) >= 3 and b"V_VP9" in data and b"svgwriter" in data
+        assert data.count(bytes.fromhex("bb")) >= 3 and b"V_VP9" in data and b"vecscript" in data
 
     def test_alpha_goes_into_block_additions(self) -> None:
         chunks = [chunk._replace(alpha=b"A" * 3) for chunk in _chunks(3)]

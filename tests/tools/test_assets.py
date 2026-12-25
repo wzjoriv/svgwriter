@@ -4,15 +4,15 @@ from importlib import resources
 
 import pytest
 
-from svgwriter.tools._assets import asset, fill
-from svgwriter.tools._live import render_page
+from vecscript.tools._assets import asset, fill
+from vecscript.tools._live import render_page
 
 FILES = [
-    ("svgwriter.tools._live", "page.html"),
-    ("svgwriter.tools._live", "page.css"),
-    ("svgwriter.tools._live", "page.js"),
-    ("svgwriter.tools.project", "gallery.css"),
-    ("svgwriter.tools.widgets", "drawing.css"),
+    ("vecscript.tools._live", "page.html"),
+    ("vecscript.tools._live", "page.css"),
+    ("vecscript.tools._live", "page.js"),
+    ("vecscript.tools.project", "gallery.css"),
+    ("vecscript.tools.widgets", "drawing.css"),
 ]
 
 
@@ -23,7 +23,7 @@ def test_asset_ships_with_the_package(package: str, name: str) -> None:
 
 
 def test_asset_is_read_once() -> None:
-    assert asset("svgwriter.tools._live", "page.css") is asset("svgwriter.tools._live", "page.css")
+    assert asset("vecscript.tools._live", "page.css") is asset("vecscript.tools._live", "page.css")
 
 
 def test_page_fills_every_placeholder() -> None:
@@ -37,10 +37,10 @@ def test_page_fills_every_placeholder() -> None:
 
 
 def test_asset_drops_comments_and_layout() -> None:
-    page = asset("svgwriter.tools._live", "page.html")
+    page = asset("vecscript.tools._live", "page.html")
     assert "<!--" not in page
-    assert "/*" not in asset("svgwriter.tools._live", "page.css")
-    assert "\n  " not in asset("svgwriter.tools._live", "page.js")
+    assert "/*" not in asset("vecscript.tools._live", "page.css")
+    assert "\n  " not in asset("vecscript.tools._live", "page.js")
     assert "{{ title }}" in page
 
 

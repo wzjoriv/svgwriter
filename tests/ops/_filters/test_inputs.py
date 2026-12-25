@@ -3,7 +3,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 LIME = (0.0, 1.0, 0.0, 1.0)
 WHITE = (1.0, 1.0, 1.0, 1.0)
@@ -12,7 +12,7 @@ SHIFT = ('<filter id="f" filterUnits="userSpaceOnUse" x="0" y="0" width="100" he
 
 
 def draw(body: str) -> np.ndarray:
-    doc = svg.Document.from_string(f'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">{body}</svg>')
+    doc = vs.Document.from_string(f'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">{body}</svg>')
     return doc.rasterize(background="white")
 
 

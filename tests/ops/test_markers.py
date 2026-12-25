@@ -3,14 +3,14 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 BLUE = (0.0, 0.0, 1.0, 1.0)
 WHITE = (1.0, 1.0, 1.0, 1.0)
 
 
 def draw(body: str, style: str = "") -> np.ndarray:
-    doc = svg.Document.from_string(
+    doc = vs.Document.from_string(
         '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100">'
         f'<style>{style}</style><defs><marker id="m" markerWidth="2" markerHeight="2" fill="blue">'
         '<rect width="50" height="50"/></marker></defs>' + body + "</svg>")
@@ -19,7 +19,7 @@ def draw(body: str, style: str = "") -> np.ndarray:
 
 @pytest.mark.parametrize("overflow, painted", [("hidden", False), ("visible", True)])
 def test_content_is_clipped_to_the_marker_viewport(overflow: str, painted: bool) -> None:
-    doc = svg.Document.from_string(
+    doc = vs.Document.from_string(
         '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><defs>'
         f'<marker id="m" markerWidth="2" markerHeight="2" overflow="{overflow}" fill="blue">'
         '<rect width="50" height="50"/></marker></defs>'
@@ -59,9 +59,9 @@ def test_opacity_and_filters_act_on_the_shape_and_its_markers_together(where: st
 
 
 def test_a_filter_reaches_the_marker_head() -> None:
-    doc = svg.Document(120, 40)
-    line = doc.line(10, 20, 80, 20, stroke="blue", stroke_width=4, marker_end=svg.markers.arrow(color="blue"))
-    line.filter = svg.filters.blur(3)
+    doc = vs.Document(120, 40)
+    line = doc.line(10, 20, 80, 20, stroke="blue", stroke_width=4, marker_end=vs.markers.arrow(color="blue"))
+    line.filter = vs.filters.blur(3)
     pixels = np.asarray(doc.rasterize(scale=2))
     assert pixels[40, 165, 3] < 0.6  # the head's tip is blurred too, not drawn sharp over the blur
     assert pixels[25, 160, 3] > 0.02  # and its blur spreads beside it

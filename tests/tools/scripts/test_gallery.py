@@ -13,7 +13,7 @@ SCRIPTS = Path(__file__).resolve().parents[3] / "scripts"
 @pytest.fixture
 def gallery(monkeypatch):
     monkeypatch.syspath_prepend(str(SCRIPTS))
-    return pytest.importorskip("svgwriter_tools._gallery")
+    return pytest.importorskip("vecscript_tools._gallery")
 
 
 def _failing(*_args, **_kwargs):

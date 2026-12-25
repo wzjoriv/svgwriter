@@ -1,4 +1,4 @@
-"""Every built-in preset: ``svgwriter new NAME --preset X`` with no other choice generates, builds and writes
+"""Every built-in preset: ``vecscript new NAME --preset X`` with no other choice generates, builds and writes
 valid files, also with a layout card, a typeface from assets/fonts and theme expressions added, and rebuilds
 after edits; the build features the presets rely on (named pages, PNG sizes, the web manifest, sprites)."""
 
@@ -14,9 +14,9 @@ from pathlib import Path
 import pytest
 import tomlkit
 
-import svgwriter as svg
-from svgwriter.tools.cli import main
-from svgwriter.tools.project import presets
+import vecscript as vs
+from vecscript.tools.cli import main
+from vecscript.tools.project import presets
 from tests.conftest import wellformed
 from tests.ops.test_typeface import _font
 
@@ -37,7 +37,7 @@ OUTPUTS = {
     "chart": ["chart.svg", "chart.png", "chart.pdf"],
 }
 """What each preset writes, in build order."""
-LAYOUT = {"svgwriter.toml", "main.py", "theme.toml", "README.md", ".gitignore", "components/__init__.py",
+LAYOUT = {"vecscript.toml", "main.py", "theme.toml", "README.md", ".gitignore", "components/__init__.py",
           "components/title_block.py", "animations/__init__.py", "animations/rise.py",
           "assets/fonts/.gitkeep", "assets/images/.gitkeep", "assets/data/.gitkeep"}
 """The project layout the general presets generate."""
@@ -45,12 +45,12 @@ LAYOUT = {"svgwriter.toml", "main.py", "theme.toml", "README.md", ".gitignore", 
 CARD = '''
 from pathlib import Path as _Path
 
-_FACE = svg.Typeface.from_files(*sorted(_Path("assets/fonts").glob("*.ttf")))
+_FACE = vs.Typeface.from_files(*sorted(_Path("assets/fonts").glob("*.ttf")))
 
 
-def _card(doc: svg.Document, label: str = "Card") -> svg.VStack:
-    text = svg.text(label, font_family=_FACE, font_size=12).as_role("text")
-    card = svg.VStack(text, svg.rect(0, 0, 30, 6).as_role("edge"), gap=4, padding=6, fill="surface")
+def _card(doc: vs.Document, label: str = "Card") -> vs.VStack:
+    text = vs.text(label, font_family=_FACE, font_size=12).as_role("text")
+    card = vs.VStack(text, vs.rect(0, 0, 30, 6).as_role("edge"), gap=4, padding=6, fill="surface")
     doc += card
     return card
 
@@ -89,7 +89,7 @@ def _check(path: Path) -> None:
     elif kind == ".png":
         assert min(_png_size(path)) > 0
     elif kind == ".pdf":
-        assert data.startswith(b"%PDF") and svg.Document.open_all(path)
+        assert data.startswith(b"%PDF") and vs.Document.open_all(path)
     elif kind == ".gif":
         assert data[:6] == b"GIF89a"
     elif kind == ".ico":
@@ -104,15 +104,15 @@ def _check(path: Path) -> None:
         assert len(pptx.Presentation(str(path)).slides) > 0
 
 
-def _quick(root: Path) -> svg.Project:
+def _quick(root: Path) -> vs.Project:
     """The project at *root* with quick GIF settings."""
-    manifest = root / "svgwriter.toml"
+    manifest = root / "vecscript.toml"
     document = tomlkit.parse(manifest.read_text(encoding="utf-8"))
     for format, options in QUICK.items():
         if format in document["outputs"]["formats"]:
             document["outputs"][format] = options
     manifest.write_text(tomlkit.dumps(document), encoding="utf-8")
-    return svg.Project.load(root)
+    return vs.Project.load(root)
 
 
 def _customize(root: Path, preset: str) -> None:
@@ -134,7 +134,7 @@ def _customize(root: Path, preset: str) -> None:
 
 
 def test_every_builtin_preset_is_covered() -> None:
-    assert set(OUTPUTS) <= set(svg.Project.presets.list())
+    assert set(OUTPUTS) <= set(vs.Project.presets.list())
     assert set(HOOKS) == set(presets) == set(OUTPUTS)
 
 
@@ -146,7 +146,7 @@ def test_new_with_only_a_preset_builds(preset: str, tmp_path: Path, monkeypatch:
     if preset == "slides":
         pytest.importorskip("pptx")
     monkeypatch.chdir(tmp_path)
-    monkeypatch.setattr("svgwriter.tools.cli._project.interactive", lambda: True)   # a terminal still asks nothing
+    monkeypatch.setattr("vecscript.tools.cli._project.interactive", lambda: True)   # a terminal still asks nothing
     assert main(["new", preset, "--preset", preset]) == 0
     assert "created" in capsys.readouterr().out
     root = tmp_path / preset
@@ -160,9 +160,9 @@ def test_new_with_only_a_preset_builds(preset: str, tmp_path: Path, monkeypatch:
     assert [path.name for path in written] == OUTPUTS[preset]
     for path in written:
         _check(path)
-    assert "rise" not in svg.registry.animation.list()
+    assert "rise" not in vs.registry.animation.list()
     if preset == "poster":
-        page = svg.Document.open(root / "output" / "poster.svg").root
+        page = vs.Document.open(root / "output" / "poster.svg").root
         assert str(page.get("width")) == "210mm" and page.view_box.width == 210
         assert _png_size(root / "output" / "poster.png") == tuple(math.ceil(mm * 150 / 25.4) for mm in (210, 297))
         after_the_others = (root / "output" / "poster.png").read_bytes()
@@ -171,7 +171,7 @@ def test_new_with_only_a_preset_builds(preset: str, tmp_path: Path, monkeypatch:
         pptx = pytest.importorskip("pptx")
         presentation = pptx.Presentation(str(written[0]))
         assert len(presentation.slides) == 5 and presentation.slide_width == 12192000
-        assert len(svg.Document.open_all(written[1])) == 5
+        assert len(vs.Document.open_all(written[1])) == 5
         return
     vector = [path for path in written if path.name.endswith(".svg") and not path.name.endswith(".sprite.svg")]
     assert vector, f"{preset}: no SVG output to check"
@@ -184,17 +184,17 @@ def test_new_with_only_a_preset_builds(preset: str, tmp_path: Path, monkeypatch:
     assert ">Edited<" in vector[0].read_text(encoding="utf-8")
 
 
-def _contrasts(doc: svg.Document) -> dict[str, float]:
+def _contrasts(doc: vs.Document) -> dict[str, float]:
     """Each text's contrast with what is under it once animations end, from renders with and without it."""
     import numpy as np
 
-    def color(pixels: np.ndarray) -> svg.Color:
-        return svg.Color.from_string("#" + "".join(f"{round(float(v) * 255):02x}" for v in pixels))
+    def color(pixels: np.ndarray) -> vs.Color:
+        return vs.Color.from_string("#" + "".join(f"{round(float(v) * 255):02x}" for v in pixels))
 
-    doc = svg.Document.from_string(doc.snapshot(60).to_string())   # every animation settled
+    doc = vs.Document.from_string(doc.snapshot(60).to_string())   # every animation settled
     full = doc.rasterize(background="white")
     found: dict[str, float] = {}
-    for text in doc.root.find_all(svg.Text):
+    for text in doc.root.find_all(vs.Text):
         if not text.characters.strip():
             continue
         text.attributes["display"] = "none"
@@ -211,42 +211,42 @@ def _contrasts(doc: svg.Document) -> dict[str, float]:
 @pytest.mark.parametrize("preset", list(OUTPUTS))
 def test_every_preset_reads_in_light_and_dark(preset: str, theme: str, tmp_path: Path) -> None:
     # A chosen theme used to keep the preset's own palette: the dark social card kept its light background.
-    project = svg.Project.new(tmp_path / preset, preset=preset, theme=theme)
+    project = vs.Project.new(tmp_path / preset, preset=preset, theme=theme)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         pages = [path for path in project.build(["svg"]) if not path.name.endswith(".sprite.svg")]
         faint = {f"{path.name}: {text!r}": round(ratio, 2) for path in pages
-                 for text, ratio in _contrasts(svg.Document.open(path)).items() if ratio < 3}
+                 for text, ratio in _contrasts(vs.Document.open(path)).items() if ratio < 3}
     assert pages and not faint
 
 
 @pytest.mark.parametrize("preset", list(OUTPUTS))
 def test_preset_has_a_readme_naming_its_commands(preset: str, tmp_path: Path) -> None:
-    root = svg.Project.new(tmp_path / preset, preset=preset).root
+    root = vs.Project.new(tmp_path / preset, preset=preset).root
     readme = (root / "README.md").read_text(encoding="utf-8")
-    assert "svgwriter preview" in readme and "svgwriter build" in readme and "## Layout" in readme
+    assert "vecscript preview" in readme and "vecscript build" in readme and "## Layout" in readme
     assert "{{" not in readme and (root / ".gitignore").is_file() and (root / "theme.toml").is_file()
 
 
 @pytest.mark.parametrize("preset", ["blank", "social", "diagram", "chart"])
 def test_preset_builds_as_a_notebook(preset: str, tmp_path: Path) -> None:
-    project = svg.Project.new(tmp_path / preset, preset=preset, notebook=True)
+    project = vs.Project.new(tmp_path / preset, preset=preset, notebook=True)
     assert project.config.entry.startswith("main.ipynb:") and (project.root / "main.ipynb").is_file()
 
 
 def test_logo_writes_icon_sizes_and_a_themed_manifest(tmp_path: Path) -> None:
-    project = svg.Project.new(tmp_path / "brand", preset="logo")
+    project = vs.Project.new(tmp_path / "brand", preset="logo")
     written = {path.name: path for path in project.build()}
     assert _png_size(written["brand-180.png"]) == (180, 180)
     manifest = json.loads(written["brand.webmanifest"].read_text(encoding="utf-8"))
     assert manifest["name"] == manifest["short_name"] == "brand"
     assert {icon["sizes"] for icon in manifest["icons"]} == {"any", "16x16", "32x32", "180x180", "192x192", "512x512"}
-    theme = svg.Theme.open(project.root / "theme.toml")
+    theme = vs.Theme.open(project.root / "theme.toml")
     assert manifest["theme_color"] == str(theme.palette["primary"])
 
 
 def test_icons_sprite_holds_one_symbol_per_named_page(tmp_path: Path) -> None:
-    project = svg.Project.new(tmp_path / "set", preset="icons")
+    project = vs.Project.new(tmp_path / "set", preset="icons")
     (sprite,) = project.build(["sprite"])
     root = wellformed(sprite.read_text(encoding="utf-8"))
     symbols = [element.get("id") for element in root if element.tag.endswith("symbol")]
@@ -255,13 +255,13 @@ def test_icons_sprite_holds_one_symbol_per_named_page(tmp_path: Path) -> None:
 
 
 def test_social_cards_have_their_own_sizes(tmp_path: Path) -> None:
-    project = svg.Project.new(tmp_path / "post", preset="social")
+    project = vs.Project.new(tmp_path / "post", preset="social")
     link, square = project.build(["png"])
     assert _png_size(link) == (1200, 630) and _png_size(square) == (1080, 1080)
 
 
 def test_data_edits_reach_the_drawing(tmp_path: Path) -> None:
-    project = svg.Project.new(tmp_path / "flow", preset="diagram")
+    project = vs.Project.new(tmp_path / "flow", preset="diagram")
     data = project.root / "assets" / "data" / "flow.toml"
     data.write_text(data.read_text(encoding="utf-8").replace('"Share"', '"Publish"'), encoding="utf-8")
     (drawing,) = project.build(["svg"])
@@ -269,22 +269,22 @@ def test_data_edits_reach_the_drawing(tmp_path: Path) -> None:
 
 
 def test_slides_still_formats_show_every_point(tmp_path: Path) -> None:
-    project = svg.Project.new(tmp_path / "talk", preset="slides")
+    project = vs.Project.new(tmp_path / "talk", preset="slides")
     names = [path.name for path in project.build(["png"])]
     assert names == ["talk-Cover.png", "talk-Agenda.png", "talk-Stat.png", "talk-Quote.png", "talk-Closing.png"]
     with warnings.catch_warnings():
-        warnings.simplefilter("error", svg.errors.ExportLossWarning)   # settled, not dropped
+        warnings.simplefilter("error", vs.errors.ExportLossWarning)   # settled, not dropped
         project.build(["pdf"])
 
 
 class TestBuildFeatures:
-    def _project(self, tmp_path: Path, main: str, outputs: str) -> svg.Project:
+    def _project(self, tmp_path: Path, main: str, outputs: str) -> vs.Project:
         root = tmp_path / "named"
         root.mkdir()
-        (root / "svgwriter.toml").write_text(f'[project]\nname = "named"\nsize = [40, 20]\n'
+        (root / "vecscript.toml").write_text(f'[project]\nname = "named"\nsize = [40, 20]\n'
                                              f'entry = "main:pages"\n[outputs]\n{outputs}\n', encoding="utf-8")
         (root / "main.py").write_text(main, encoding="utf-8")
-        return svg.Project.load(root)
+        return vs.Project.load(root)
 
     def test_dict_entry_names_each_page(self, tmp_path: Path) -> None:
         project = self._project(tmp_path, "def a(doc): doc.rect(0, 0, 4, 4)\ndef b(doc): doc.circle(5, 5, 3)\n"
@@ -312,6 +312,6 @@ class TestBuildFeatures:
         assert manifest["display"] == "browser" and manifest["icons"][0]["sizes"] == "any"
 
     def test_unknown_format_still_fails(self, tmp_path: Path) -> None:
-        with pytest.raises(svg.errors.ProjectError, match="webmanifest"):
+        with pytest.raises(vs.errors.ProjectError, match="webmanifest"):
             self._project(tmp_path, "def pages(doc): pass\n", 'formats = ["webmanifst"]')
 

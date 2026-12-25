@@ -1,0 +1,38 @@
+"""The icon set. Each function draws one icon on the page's 24 x 24 grid, with 2-unit strokes and a 2-unit
+margin; the `icon` role (`theme.toml`) gives every stroke the same color, width and round ends.
+
+Icons are built the way they are sketched: from a few plain shapes joined (``|``) or cut (``-``) into one
+outline, with details placed on the points of the shapes they belong to.
+"""
+
+import vecscript as vs
+
+
+def home(doc: vs.Document) -> None:
+    """A house: a roof over the walls, with a door cut into them."""
+    walls = vs.rect(5, 10, 14, 11)
+    roof = vs.polygon([(2.5, 11.5), (12, 3), (21.5, 11.5)])
+    door = vs.rect(0, 0, 4, 6)
+    door.place(walls.bottom_center, at="bottom_center")
+    doc += ((roof | walls) - door).as_role("icon")
+
+
+def search(doc: vs.Document) -> None:
+    """A magnifying glass: a lens and a handle leaving it toward the bottom right."""
+    lens = doc.circle(10.5, 10.5, 6.5).as_role("icon")
+    doc.line(*lens.at(0.125), 21, 21).as_role("icon")
+
+
+def heart(doc: vs.Document) -> None:
+    """A heart."""
+    doc += vs.paths.heart(12, 12.5, 18).as_role("icon")
+
+
+def bell(doc: vs.Document) -> None:
+    """A bell: a round dome over straight sides and a flared rim, with its clapper below."""
+    dome = vs.circle(12, 10, 6)
+    sides = vs.rect(6, 10, 12, 6)
+    rim = vs.polygon([(6, 15), (18, 15), (20, 18), (4, 18)])
+    body = doc.add((dome | sides | rim).as_role("icon"))
+    clapper = doc.line(0, 0, 4, 0).as_role("icon")
+    clapper.place(body.bottom_center + (0, 3))

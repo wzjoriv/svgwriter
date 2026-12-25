@@ -7,8 +7,8 @@ from collections.abc import Iterator
 
 import pytest
 
-from svgwriter._internal._backend import BACKENDS, active, backend_instance, require, select
-from svgwriter.errors import UnknownNameError
+from vecscript._internal._backend import BACKENDS, active, backend_instance, require, select
+from vecscript.errors import UnknownNameError
 
 pytestmark = pytest.mark.usefixtures("fresh")
 
@@ -34,10 +34,10 @@ def test_require_names_the_action_and_the_backend(canvaskit: object, feature: st
 
 
 def test_pdf_export_says_what_the_browser_writes_instead(canvaskit: object) -> None:
-    import svgwriter as svg
+    import vecscript as vs
 
     with pytest.raises(ImportError, match=r"^PDF export needs a PDF writer, .* CanvasKit yet; save SVG, PNG or JPEG"):
-        svg.Document(10, 10).export("pdf")
+        vs.Document(10, 10).export("pdf")
 
 
 def test_backend_instance_follows_the_backend_in_use(canvaskit: object) -> None:
@@ -86,7 +86,7 @@ def test_an_unknown_backend_names_the_closest(monkeypatch: pytest.MonkeyPatch) -
 @pytest.fixture
 def browser(monkeypatch: pytest.MonkeyPatch) -> Iterator[types.SimpleNamespace]:
     """Pyodide without skia; set ``CanvasKit`` on the yielded ``js`` module to put CanvasKit on the page."""
-    from svgwriter._internal._platform._system import system
+    from vecscript._internal._platform._system import system
 
     page = types.SimpleNamespace(CanvasKit=None)
     monkeypatch.setitem(sys.modules, "skia", None)
@@ -99,7 +99,7 @@ def browser(monkeypatch: pytest.MonkeyPatch) -> Iterator[types.SimpleNamespace]:
 
 
 def test_without_skia_in_the_browser_canvaskit_is_tried(browser: types.SimpleNamespace) -> None:
-    from svgwriter._internal._backend._canvaskit import install
+    from vecscript._internal._backend._canvaskit import install
 
     from .skia_adapter import SkiaAdapter
 
@@ -114,7 +114,7 @@ def test_without_skia_in_the_browser_canvaskit_is_tried(browser: types.SimpleNam
 
 def test_in_the_browser_canvaskit_on_the_page_is_attached(browser: types.SimpleNamespace,
                                                          monkeypatch: pytest.MonkeyPatch) -> None:
-    from svgwriter._internal._backend import _canvaskit
+    from vecscript._internal._backend import _canvaskit
 
     attached: list[object] = []
     page_canvaskit = browser.CanvasKit = object()
@@ -134,7 +134,7 @@ def test_in_the_browser_canvaskit_on_the_page_is_attached(browser: types.SimpleN
 @pytest.fixture
 def unloaded(pyodide: object, monkeypatch: pytest.MonkeyPatch) -> Iterator[list[str]]:
     """Pyodide without skia or CanvasKit, whose loader installs the skia stand-in; yields the loads made."""
-    from svgwriter._internal._backend import _canvaskit
+    from vecscript._internal._backend import _canvaskit
 
     from .skia_adapter import SkiaAdapter
 
@@ -167,9 +167,9 @@ def test_where_python_cannot_wait_the_error_names_the_asynchronous_save(pyodide,
 
 
 def test_asynchronous_saves_fetch_canvaskit_first(pyodide, unloaded: list[str], tmp_path) -> None:
-    import svgwriter as svg
+    import vecscript as vs
 
-    doc = svg.Document(8, 6)
+    doc = vs.Document(8, 6)
     doc.rect(0, 0, 8, 6, fill="teal")
     asyncio.run(doc.save_async(tmp_path / "a.svg"))
     assert unloaded == []
@@ -180,7 +180,7 @@ def test_asynchronous_saves_fetch_canvaskit_first(pyodide, unloaded: list[str], 
 
 
 def test_load_if_needed_does_nothing_outside_the_browser(monkeypatch: pytest.MonkeyPatch) -> None:
-    from svgwriter._internal._backend import _canvaskit
+    from vecscript._internal._backend import _canvaskit
 
     async def load(url: str | None = None) -> None:
         pytest.fail("fetched CanvasKit outside the browser")

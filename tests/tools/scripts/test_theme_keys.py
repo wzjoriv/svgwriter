@@ -10,11 +10,11 @@ SCRIPTS = Path(__file__).resolve().parents[3] / "scripts"
 @pytest.fixture
 def page(monkeypatch):
     monkeypatch.syspath_prepend(str(SCRIPTS))
-    return pytest.importorskip("svgwriter_tools._theme_keys")
+    return pytest.importorskip("vecscript_tools._theme_keys")
 
 
 def test_theme_key_reference_is_current(page) -> None:
-    assert page.check() == [], "run: python scripts/dev.py svgwriter theme-keys write"
+    assert page.check() == [], "run: python scripts/dev.py vecscript theme-keys write"
 
 
 def test_reference_lists_component_keys(page) -> None:

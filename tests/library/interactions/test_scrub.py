@@ -7,12 +7,12 @@ import re
 import numpy as np
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 
-def _player(**options) -> tuple[svg.Document, svg.Element, svg.Element]:
+def _player(**options) -> tuple[vs.Document, vs.Element, vs.Element]:
     """A ball crossing in 2 s, a track under it and a knob on the track."""
-    doc = svg.Document(width=200, height=60)
+    doc = vs.Document(width=200, height=60)
     ball = doc.circle(20, 20, 8, fill="tomato", id="ball")
     ball.animate.tween("cx", 20, 180, duration=2)
     track = doc.rect(20, 44, 160, 4, fill="lightgray", id="track")
@@ -20,7 +20,7 @@ def _player(**options) -> tuple[svg.Document, svg.Element, svg.Element]:
     return doc, ball, knob
 
 
-def _knob_x(doc: svg.Document, seconds: float, events=()) -> float:
+def _knob_x(doc: vs.Document, seconds: float, events=()) -> float:
     return doc.snapshot(seconds, events=events)["knob"].bbox.center.x
 
 
@@ -39,7 +39,7 @@ def test_html_pages_get_the_scrub_script_once():
     assert 'data-scrub-track="#track"' in page and 'data-scrub-steps="5"' in page
     handled = str(doc.export("html", handlers={"ball": {"click": "this.style.opacity = 0.5"}}))
     assert handled.count("<script>") == 2
-    plain = svg.Document(20, 20)
+    plain = vs.Document(20, 20)
     plain.circle(10, 10, 5)
     assert "<script>" not in str(plain.export("html"))
 
@@ -52,7 +52,7 @@ def test_notebook_output_gets_the_script_and_renamed_ids():
     assert found is not None
     prefix = found[1]
     assert f'id="{prefix}track"' in markup and f'begin="{prefix}knob_stop1.click+0.001s; {prefix}knob_next0.click+0.001s"' in markup
-    assert "<script>" not in str(svg.circle(0, 0, 5)._repr_html_())
+    assert "<script>" not in str(vs.circle(0, 0, 5)._repr_html_())
 
 
 def test_the_svg_stand_in_jumps_to_a_clicked_stop_and_holds_it():
@@ -85,7 +85,7 @@ def test_rest_places_the_knob_for_stills_and_opens_pages_there():
     assert knob.get("data-scrub-rest") == "1.5"
     assert knob.bbox.center.x == pytest.approx(140)
     assert [_knob_x(doc, t) for t in (0, 2)] == pytest.approx([20, 180])
-    with pytest.warns(svg.errors.ExportLossWarning, match="png: 2 animations dropped"):
+    with pytest.warns(vs.errors.ExportLossWarning, match="png: 2 animations dropped"):
         doc.export("png")
     pixels = doc.rasterize()
     column = np.flatnonzero((pixels[46, :, 1] > 0.4) & (pixels[46, :, 0] < 0.2))
@@ -99,7 +99,7 @@ def test_stills_show_the_start_by_default():
 
 
 def test_a_vertical_track_and_a_target_scope():
-    doc = svg.Document(width=100, height=200)
+    doc = vs.Document(width=100, height=200)
     spinner = doc.group(id="spinner")
     dot = spinner.circle(50, 50, 10, id="dot")
     dot.animate.tween("r", 10, 30, duration=4)
@@ -109,7 +109,7 @@ def test_a_vertical_track_and_a_target_scope():
     knob = doc.circle(92, 20, 5, id="knob").interact.scrub(track, axis="y", target=spinner, steps=3)
     assert knob.get("data-scrub-duration") == "4"
     assert doc.snapshot(2)["knob"].bbox.center.y == pytest.approx(100)
-    reopened = svg.Document.from_string(doc.to_string()).root
+    reopened = vs.Document.from_string(doc.to_string()).root
     knob_copy, dot_copy, other_copy = (reopened.get_element_by_id(name) for name in ("knob", "dot", "other"))
     assert knob_copy is not None and dot_copy is not None and other_copy is not None
     assert knob_copy.get("data-scrub-axis") == "y"
@@ -117,7 +117,7 @@ def test_a_vertical_track_and_a_target_scope():
 
 
 def test_a_looping_timeline_loops_the_knob_and_samples_before_the_seam():
-    doc = svg.Document(width=200, height=60)
+    doc = vs.Document(width=200, height=60)
     ball = doc.circle(20, 20, 8, id="ball")
     ball.animate.tween("cx", 20, 180, duration=2, repeat="indefinite")
     track = doc.rect(20, 44, 160, 4, id="track")
@@ -129,7 +129,7 @@ def test_a_looping_timeline_loops_the_knob_and_samples_before_the_seam():
 
 
 def test_moved_and_transformed_targets_hold_their_whole_transform():
-    doc = svg.Document(width=200, height=100)
+    doc = vs.Document(width=200, height=100)
     box = doc.rect(0, 0, 10, 10, id="box").translate(10, 10)
     box.animate.translate(100, 0, duration=2)
     track = doc.rect(20, 80, 160, 4, id="track")
@@ -139,8 +139,8 @@ def test_moved_and_transformed_targets_hold_their_whole_transform():
 
 
 def test_registered_and_typed_like_the_other_interactions():
-    assert "scrub" in svg.registry.interaction.list()
-    assert svg.interactions.get("scrub") is svg.interactions.scrub
+    assert "scrub" in vs.registry.interaction.list()
+    assert vs.interactions.get("scrub") is vs.interactions.scrub
     doc, _, knob = _player()
     assert knob.tag == "circle"
 
@@ -159,7 +159,7 @@ def test_bad_options_are_refused(options, error, message):
 
 
 def test_bad_tracks_are_refused():
-    doc = svg.Document(width=100, height=100)
+    doc = vs.Document(width=100, height=100)
     doc.circle(5, 5, 2).animate.fade_in(duration=1)
     knob = doc.circle(10, 10, 5)
     with pytest.raises(TypeError, match="track is the element"):
@@ -167,7 +167,7 @@ def test_bad_tracks_are_refused():
     with pytest.raises(ValueError, match="not the knob itself"):
         knob.interact.scrub(knob)
     with pytest.raises(ValueError, match="one drawing"):
-        knob.interact.scrub(svg.rect(0, 0, 10, 2))
+        knob.interact.scrub(vs.rect(0, 0, 10, 2))
     with pytest.raises(ValueError, match="no length along y"):
         knob.interact.scrub(doc.line(0, 50, 100, 50, stroke="black"), axis="y")
     knob.interact.scrub(doc.rect(0, 50, 100, 2))
@@ -176,7 +176,7 @@ def test_bad_tracks_are_refused():
 
 
 def test_nothing_animated_needs_a_duration():
-    doc = svg.Document(width=100, height=40)
+    doc = vs.Document(width=100, height=40)
     track = doc.rect(0, 30, 100, 2)
     with pytest.raises(ValueError, match="pass duration="):
         doc.circle(0, 31, 4).interact.scrub(track)
@@ -184,9 +184,9 @@ def test_nothing_animated_needs_a_duration():
 
 
 def test_a_knob_placed_by_a_layout_must_already_rest_on_the_track():
-    doc = svg.Document(width=300, height=100)
+    doc = vs.Document(width=300, height=100)
     doc.circle(20, 20, 8).animate.tween("cx", 20, 180, duration=2)
-    track, knob = svg.rect(0, 0, 160, 4), svg.circle(0, 0, 6)
-    doc.add(svg.VStack(track, knob, gap=10, padding=20))
+    track, knob = vs.rect(0, 0, 160, 4), vs.circle(0, 0, 6)
+    doc.add(vs.VStack(track, knob, gap=10, padding=20))
     with pytest.raises(ValueError, match="placed by its VStack"):
         knob.interact.scrub(track, rest=1)

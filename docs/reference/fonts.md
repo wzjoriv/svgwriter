@@ -1,10 +1,10 @@
 # Fonts
 
-Building fonts from drawings; see [Making fonts](../guides/fonts.md). `svg.FontBuilder` is also
+Building fonts from drawings; see [Making fonts](../guides/fonts.md). `vs.FontBuilder` is also
 available at the top level.
 
 ```{eval-rst}
-.. automodule:: svgwriter.library.fonts
+.. automodule:: vecscript.library.fonts
    :members:
    :show-inheritance:
 ```

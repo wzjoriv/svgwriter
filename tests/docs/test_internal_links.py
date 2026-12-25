@@ -6,7 +6,7 @@ The check reads the Markdown sources, not a build, so it runs in well under a se
 - ``{doc}`` and ``{ref}`` roles and toctree entries name existing pages and labels;
 - ``[text](page.md#anchor)`` links and images name existing files, and anchors name a heading of the
   target page (levels 1 to 3, the ones ``myst_heading_anchors`` makes ids for) or a ``(label)=`` target;
-- absolute links to the published docs (``https://wzjoriv.github.io/svgwriter/stable/...``), as the README
+- absolute links to the published docs (``https://wzjoriv.github.io/vecscript/stable/...``), as the README
   and the project templates use them, name an existing page and anchor.
 
 Course pages under ``docs/tutorial/`` are made from ``tutorial/**/README.md`` at build time, so links to
@@ -28,7 +28,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
 TUTORIAL = ROOT / "tutorial"
-SITE = re.compile(r"https://wzjoriv\.github\.io/svgwriter/(?:stable|dev|v\d+\.\d+)/([^\s)\"'<>`]*)")
+SITE = re.compile(r"https://wzjoriv\.github\.io/vecscript/(?:stable|dev|v\d+\.\d+)/([^\s)\"'<>`]*)")
 ANCHOR_LEVELS = 3
 """``myst_heading_anchors`` in ``docs/conf.py``: headings deeper than this get no id."""
 BUILTIN_LABELS = {"genindex", "modindex", "py-modindex", "search"}
@@ -219,7 +219,7 @@ def problem(page: Page, kind: str, target: str) -> str | None:
         forwarded = [docs_page(other) for other in forwarding().get(name, [])]
         if found is None and not forwarded:
             return f"no docs page for {target}"
-        if anchor.startswith("svgwriter.") or anchor.startswith("module-"):
+        if anchor.startswith("vecscript.") or anchor.startswith("module-"):
             return None
         reasons = [_anchor_problem(candidate, anchor) for candidate in [found, *forwarded] if candidate is not None]
         return None if not reasons or None in reasons else reasons[0]
@@ -251,13 +251,13 @@ def problem(page: Page, kind: str, target: str) -> str | None:
 def _external_urls() -> list[tuple[Path, int, str]]:
     """Absolute docs links in the package (project templates, docstrings) and the plugins."""
     found = []
-    for path in [*(ROOT / "svgwriter").rglob("*.py"), *(ROOT / "svgwriter").rglob("*.toml"),
+    for path in [*(ROOT / "vecscript").rglob("*.py"), *(ROOT / "vecscript").rglob("*.toml"),
                  *(ROOT / "plugins").rglob("*.py")]:
         text = path.read_text(encoding="utf-8", errors="replace")
-        if "wzjoriv.github.io/svgwriter/" not in text:
+        if "wzjoriv.github.io/vecscript/" not in text:
             continue
         for number, line in enumerate(text.splitlines(), 1):
-            if "wzjoriv.github.io/svgwriter/" in line and "/svgwriter/ns/" not in line:
+            if "wzjoriv.github.io/vecscript/" in line and "/vecscript/ns/" not in line:
                 found.append((path, number, line))
     return found
 

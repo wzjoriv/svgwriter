@@ -6,57 +6,57 @@ import sys
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.motion.video.per_frame import bob, breathe, wiggle
+import vecscript as vs
+from vecscript.motion.video.per_frame import bob, breathe, wiggle
 
 
-def sway(element: svg.types.Drawable, seconds: float, *, angle: float = 10.0) -> None:
+def sway(element: vs.types.Drawable, seconds: float, *, angle: float = 10.0) -> None:
     element.matrix = element.home.matrix
     element.rotate(angle * math.sin(math.tau * seconds))
 
 
 @pytest.fixture
 def registered():
-    assert svg.registry.animation(sway, per_frame=True) is sway
+    assert vs.registry.animation(sway, per_frame=True) is sway
     yield "sway"
-    svg.registry.animation.unregister("sway")
+    vs.registry.animation.unregister("sway")
     del sway.per_frame
 
 
-class Stage(svg.video.Scene):
+class Stage(vs.video.Scene):
     width, height, fps, duration = 40, 40, 4, 1.0
 
-    def build(self, doc: svg.Document) -> None:
+    def build(self, doc: vs.Document) -> None:
         self.box = doc.rect(10, 10, 20, 20)
 
 
 class TestRegistry:
     def test_builtins_are_listed(self) -> None:
-        assert {"wiggle", "bob", "breathe", "fade_in"} <= set(svg.registry.animation.list())
-        assert svg.registry.animation.get("wiggle") is wiggle and wiggle.per_frame is True
+        assert {"wiggle", "bob", "breathe", "fade_in"} <= set(vs.registry.animation.list())
+        assert vs.registry.animation.get("wiggle") is wiggle and wiggle.per_frame is True
 
     def test_named_and_replace(self) -> None:
-        @svg.registry.animation(name="rock", per_frame=True)
-        def rocking(element: svg.types.Drawable, seconds: float, *, angle: float = 1.0) -> None:
+        @vs.registry.animation(name="rock", per_frame=True)
+        def rocking(element: vs.types.Drawable, seconds: float, *, angle: float = 1.0) -> None:
             pass
 
-        def rolling(element: svg.types.Drawable, seconds: float, *, angle: float = 1.0) -> None:
+        def rolling(element: vs.types.Drawable, seconds: float, *, angle: float = 1.0) -> None:
             pass
 
         try:
             assert rocking.per_frame is True
             with pytest.raises(ValueError, match="already registered"):
-                svg.registry.animation(name="rock", per_frame=True)(rocking)
-            assert svg.registry.animation(name="rock", replace=True, per_frame=True)(rolling) is rolling
-            assert svg.registry.animation.get("rock") is rolling
+                vs.registry.animation(name="rock", per_frame=True)(rocking)
+            assert vs.registry.animation(name="rock", replace=True, per_frame=True)(rolling) is rolling
+            assert vs.registry.animation.get("rock") is rolling
         finally:
-            svg.registry.animation.unregister("rock")
+            vs.registry.animation.unregister("rock")
 
     def test_builtin_needs_replace(self) -> None:
         with pytest.raises(ValueError, match=r"built in"):
-            svg.registry.animation(name="wiggle")(lambda motion: motion)
+            vs.registry.animation(name="wiggle")(lambda motion: motion)
         with pytest.raises(KeyError, match="built in"):
-            svg.registry.animation.unregister("wiggle")
+            vs.registry.animation.unregister("wiggle")
 
     @pytest.mark.parametrize("function", [
         lambda element: None,
@@ -65,21 +65,21 @@ class TestRegistry:
     ])
     def test_signature_is_checked(self, function) -> None:
         with pytest.raises(TypeError, match="def bad"):
-            svg.registry.animation(name="bad", per_frame=True)(function)
-        assert "bad" not in svg.registry.animation.list()
+            vs.registry.animation(name="bad", per_frame=True)(function)
+        assert "bad" not in vs.registry.animation.list()
 
     def test_keyframe_shape_is_not_per_frame(self) -> None:
         with pytest.raises(TypeError, match=r"def bad\(motion"):
-            svg.registry.animation(name="bad")(lambda motion, seconds: None)
+            vs.registry.animation(name="bad")(lambda motion, seconds: None)
         with pytest.raises(ValueError, match="identifiers"):
-            svg.registry.animation(name="_hidden", per_frame=True)(lambda element, seconds: None)
+            vs.registry.animation(name="_hidden", per_frame=True)(lambda element, seconds: None)
 
     def test_entry_point_declares_per_frame(self, monkeypatch: pytest.MonkeyPatch) -> None:
         from importlib import metadata
 
-        from svgwriter._internal._presets import AnimationPresets
+        from vecscript._internal._presets import AnimationPresets
 
-        def drift(element: svg.types.Drawable, seconds: float, *, speed: float = 1.0) -> None:
+        def drift(element: vs.types.Drawable, seconds: float, *, speed: float = 1.0) -> None:
             element.matrix = element.home.matrix
             element.translate(speed * seconds)
 
@@ -87,8 +87,8 @@ class TestRegistry:
         module = type(sys)("drift_plugin")
         module.drift = drift  # type: ignore[attr-defined]
         monkeypatch.setitem(sys.modules, "drift_plugin", module)
-        points = [metadata.EntryPoint("drift", "drift_plugin:drift", "svgwriter.animation")]
-        monkeypatch.setattr(metadata, "entry_points", lambda group: points if group == "svgwriter.animation" else [])
+        points = [metadata.EntryPoint("drift", "drift_plugin:drift", "vecscript.animation")]
+        monkeypatch.setattr(metadata, "entry_points", lambda group: points if group == "vecscript.animation" else [])
         animations = AnimationPresets("animation")
         assert animations.get("drift") is drift
 
@@ -105,7 +105,7 @@ class TestAttach:
         calls: list[tuple[str, float]] = []
 
         class Logged(Stage):
-            def build(self, doc: svg.Document) -> None:
+            def build(self, doc: vs.Document) -> None:
                 super().build(doc)
                 self.attach(self.box, lambda el, t: calls.append(("first", t)))
                 self.attach(self.box, lambda el, t, *, tag="second": calls.append((tag, t)), tag="other")
@@ -126,7 +126,7 @@ class TestAttach:
 
     def test_by_name_in_build(self) -> None:
         class Built(Stage):
-            def build(self, doc: svg.Document) -> None:
+            def build(self, doc: vs.Document) -> None:
                 super().build(doc)
                 self.box.animate.bob(height=6)
 
@@ -135,26 +135,26 @@ class TestAttach:
         assert scene.box.matrix.f == pytest.approx(-6)
 
     def test_bound_signature_hides_the_element_and_time(self) -> None:
-        bound = svg.rect(0, 0, 1, 1).animate.bob
+        bound = vs.rect(0, 0, 1, 1).animate.bob
         assert list(inspect.signature(bound).parameters) == ["height", "period"]
         assert bound.__name__ == "bob" and bound.__doc__ == bob.__doc__
 
     def test_hover_is_not_an_animation_name(self) -> None:
-        assert "hover" not in svg.registry.animation.list()
+        assert "hover" not in vs.registry.animation.list()
 
     def test_by_name_outside_a_scene(self) -> None:
         with pytest.raises(ValueError, match=r"runs only in a Scene: call it .* inside the Scene's build\(\), or use a SMIL animation"):
-            svg.rect(0, 0, 4, 4).animate.wiggle()
+            vs.rect(0, 0, 4, 4).animate.wiggle()
         with pytest.raises(ValueError, match=r"runs only in a Scene: call it .* inside the Scene's build\(\), or use a SMIL animation"):
-            svg.Document(10, 10).rect(0, 0, 4, 4).animate.wiggle()
+            vs.Document(10, 10).rect(0, 0, 4, 4).animate.wiggle()
 
     def test_unknown_name_suggests(self) -> None:
-        with pytest.raises(svg.errors.UnknownNameError, match="unknown animation 'wigle'; did you mean 'wiggle'"):
-            svg.rect(0, 0, 1, 1).animate.wigle()
+        with pytest.raises(vs.errors.UnknownNameError, match="unknown animation 'wigle'; did you mean 'wiggle'"):
+            vs.rect(0, 0, 1, 1).animate.wigle()
 
     def test_home_needs_a_per_frame_animation(self) -> None:
         with pytest.raises(ValueError, match="no home yet"):
-            _ = svg.rect(0, 0, 1, 1).home
+            _ = vs.rect(0, 0, 1, 1).home
 
 
 class TestBuiltins:
@@ -178,23 +178,23 @@ class TestBuiltins:
         assert scene.box.matrix.decompose().angle == pytest.approx(90)
 
 
-def widen(element: svg.types.Drawable, progress: float, *, extra: float = 10.0) -> None:
+def widen(element: vs.types.Drawable, progress: float, *, extra: float = 10.0) -> None:
     element.width = 20 + extra * progress
 
 
 class TestProgress:
-    def width(self, scene: svg.video.Scene, seconds: float) -> float:
+    def width(self, scene: vs.video.Scene, seconds: float) -> float:
         return float(str(scene.snapshot(seconds).root[-1].get("width")))
 
     def test_detected_once_at_registration(self) -> None:
-        from svgwriter._internal._presets import takes_progress
+        from vecscript._internal._presets import takes_progress
 
         assert takes_progress(widen) and not takes_progress(sway)
-        svg.registry.animation(widen, per_frame=True)
+        vs.registry.animation(widen, per_frame=True)
         try:
             assert widen.progress is True
         finally:
-            svg.registry.animation.unregister("widen")
+            vs.registry.animation.unregister("widen")
 
     def test_default_duration_and_clamping(self) -> None:
         scene = Stage()
@@ -214,17 +214,17 @@ class TestProgress:
         assert self.width(scene, 1.0) == 60.0
 
     def test_by_name_shows_the_keywords(self) -> None:
-        svg.registry.animation(widen, per_frame=True)
+        vs.registry.animation(widen, per_frame=True)
         try:
             scene = Stage()
             motion = scene.box.animate.widen(duration=0.5)
             assert list(inspect.signature(motion.widen).parameters) == ["extra", "begin", "duration", "ease"]
             assert self.width(scene, 0.5) == 30.0
         finally:
-            svg.registry.animation.unregister("widen")
+            vs.registry.animation.unregister("widen")
 
     def test_seconds_animations_keep_duration_as_an_option(self) -> None:
-        def slide(element: svg.types.Drawable, seconds: float, *, duration: float = 1.0) -> None:
+        def slide(element: vs.types.Drawable, seconds: float, *, duration: float = 1.0) -> None:
             element.width = 20 + duration * seconds
 
         scene = Stage()
@@ -249,7 +249,7 @@ class TestSnapshotProgress:
         with pytest.raises(ValueError, match="0 to 1"):
             Stage().snapshot(progress=1.5)
 
-        class Open(svg.video.Scene):
+        class Open(vs.video.Scene):
             width, height = 10, 10
 
         with pytest.raises(ValueError, match="duration"):

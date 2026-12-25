@@ -1,13 +1,13 @@
 """Placing text before it joins a document measures with the theme then in effect; ``keep=True`` fixes it later."""
 
-import svgwriter as svg
+import vecscript as vs
 
 
 def _gap(keep: bool) -> float:
-    big = svg.themes.get("default").replace(roles={"text": {"font-size": "40px"}})
-    doc = svg.Document(width=300, height=200, theme=big)
-    anchor = svg.rect(100, 0, 10, 10)
-    label = svg.text("Hello").as_role("text")
+    big = vs.themes.get("default").replace(roles={"text": {"font-size": "40px"}})
+    doc = vs.Document(width=300, height=200, theme=big)
+    anchor = vs.rect(100, 0, 10, 10)
+    label = vs.text("Hello").as_role("text")
     label.left_of(anchor, gap=5, keep=keep)
     doc.add(anchor)
     doc.add(label)

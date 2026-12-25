@@ -5,8 +5,8 @@ from pathlib import Path
 import pytest
 from click.testing import CliRunner
 
-import svgwriter as svg
-from svgwriter.tools.cli import app, main
+import vecscript as vs
+from vecscript.tools.cli import app, main
 
 
 @pytest.fixture
@@ -34,7 +34,7 @@ def test_no_arguments_shows_help(runner: CliRunner) -> None:
 
 def test_version(runner: CliRunner) -> None:
     result = runner.invoke(app, ["--version"])
-    assert result.exit_code == 0 and result.output.strip() == f"svgwriter {svg.__version__}"
+    assert result.exit_code == 0 and result.output.strip() == f"vecscript {vs.__version__}"
 
 
 def test_every_command_has_help(runner: CliRunner) -> None:

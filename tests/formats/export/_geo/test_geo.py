@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 COLLECTION = {"type": "FeatureCollection", "features": [
     {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [
@@ -29,41 +29,41 @@ WKTS = [
 
 
 def test_geojson_round_trips_features() -> None:
-    doc = svg.Document.from_string(json.dumps(COLLECTION), "geojson")
+    doc = vs.Document.from_string(json.dumps(COLLECTION), "geojson")
     assert [element.tag for element in doc] == ["path", "polyline"]
     assert json.loads(doc.export("geojson")) == COLLECTION
 
 
 def test_geojson_reads_bare_geometries_with_options() -> None:
-    doc = svg.formats.reader("geojson").read(b'{"type": "Point", "coordinates": [2, 3]}', flip=False, radius=4)
+    doc = vs.formats.reader("geojson").read(b'{"type": "Point", "coordinates": [2, 3]}', flip=False, radius=4)
     circle = doc[0]
     assert (float(circle.attributes["cy"]), float(circle.attributes["r"])) == (3, 4)
 
 
 @pytest.mark.parametrize("text", WKTS)
 def test_wkt_round_trips(text: str) -> None:
-    assert svg.Document.from_string(text, "wkt").export("wkt") == text
+    assert vs.Document.from_string(text, "wkt").export("wkt") == text
 
 
 def test_wkt_reads_ewkt_and_drops_z() -> None:
-    doc = svg.Document.from_string("SRID=4326;LINESTRING Z (0 0 1, 3 4 1)", "wkt")
+    doc = vs.Document.from_string("SRID=4326;LINESTRING Z (0 0 1, 3 4 1)", "wkt")
     assert doc.export("wkt") == "LINESTRING (0 0, 3 4)"
     with pytest.raises(ValueError, match="WKT"):
-        svg.Document.from_string("POLYGON ((0 0, 1", "wkt")
+        vs.Document.from_string("POLYGON ((0 0, 1", "wkt")
 
 
 def test_geojson_and_wkt_are_detected_and_excalidraw_is_not_stolen() -> None:
-    assert svg.formats.detect(json.dumps(COLLECTION).encode()).name == "geojson"
-    assert svg.formats.detect(b"  polygon ((0 0, 1 0, 1 1, 0 0))").name == "wkt"
-    assert svg.formats.detect(b"POINT EMPTY").name == "wkt"
-    scene = svg.Document(4, 4).export("excalidraw").encode()
-    assert svg.formats.detect(scene).name == "excalidraw"
-    assert not svg.formats.reader("wkt").recognizes(b"POINTS are nice")
-    assert not svg.formats.reader("geojson").recognizes(b'{"type": "Topology"}')
+    assert vs.formats.detect(json.dumps(COLLECTION).encode()).name == "geojson"
+    assert vs.formats.detect(b"  polygon ((0 0, 1 0, 1 1, 0 0))").name == "wkt"
+    assert vs.formats.detect(b"POINT EMPTY").name == "wkt"
+    scene = vs.Document(4, 4).export("excalidraw").encode()
+    assert vs.formats.detect(scene).name == "excalidraw"
+    assert not vs.formats.reader("wkt").recognizes(b"POINTS are nice")
+    assert not vs.formats.reader("geojson").recognizes(b'{"type": "Topology"}')
 
 
 def test_writers_follow_drawn_shapes() -> None:
-    doc = svg.Document(20, 20)
+    doc = vs.Document(20, 20)
     doc.rect(0, 0, 4, 2, id="field")
     assert doc.export("wkt", flip=False) == "POLYGON ((0 0, 4 0, 4 2, 0 2, 0 0))"
     (feature,) = json.loads(doc.export("geojson"))["features"]

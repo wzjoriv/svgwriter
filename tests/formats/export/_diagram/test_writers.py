@@ -2,13 +2,13 @@ import warnings
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.errors import ExportLossWarning
-from svgwriter.formats.export._diagram._mermaid import parse_flowchart
+import vecscript as vs
+from vecscript.errors import ExportLossWarning
+from vecscript.formats.export._diagram._mermaid import parse_flowchart
 
 
-def _flow() -> svg.Document:
-    doc = svg.Document(400, 200)
+def _flow() -> vs.Document:
+    doc = vs.Document(400, 200)
     team = doc.group(id="team")
     team.label = "Team"
     ask = team.rect(0, 10, 80, 40, id="ask", fill="#a5d8ff", rx=6)
@@ -21,7 +21,7 @@ def _flow() -> svg.Document:
     return doc
 
 
-def _quiet(document: svg.Document, name: str) -> str:
+def _quiet(document: vs.Document, name: str) -> str:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         source = document.export(name)
@@ -31,7 +31,7 @@ def _quiet(document: svg.Document, name: str) -> str:
 
 class TestGraph:
     def test_nodes_take_labels_shapes_and_colors(self):
-        from svgwriter.formats.export._diagram._graph import graph_of
+        from vecscript.formats.export._diagram._graph import graph_of
 
         graph = graph_of(_flow(), "dot")
         assert [(n.id, n.label, n.shape) for n in graph.nodes.values()] == [
@@ -41,7 +41,7 @@ class TestGraph:
         assert graph.direction == "LR"
 
     def test_edges_take_labels_heads_and_dashes(self):
-        from svgwriter.formats.export._diagram._graph import graph_of
+        from vecscript.formats.export._diagram._graph import graph_of
 
         edges = graph_of(_flow(), "dot").edges
         assert [(e.source, e.target, e.label, e.head, e.tail, e.dashed) for e in edges] == [
@@ -50,7 +50,7 @@ class TestGraph:
             ("done", "ask", "", False, True, False)]
 
     def test_a_group_of_nodes_is_a_cluster(self):
-        from svgwriter.formats.export._diagram._graph import graph_of
+        from vecscript.formats.export._diagram._graph import graph_of
 
         graph = graph_of(_flow(), "dot")
         assert graph.clusters == {"team": ("Team", None)}
@@ -63,7 +63,7 @@ class TestGraph:
             doc.export("mermaid")
 
     def test_awkward_ids_become_safe_names(self):
-        doc = svg.Document(200, 60)
+        doc = vs.Document(200, 60)
         first = doc.rect(0, 0, 40, 40, id="my.box")
         doc.line(first, doc.rect(100, 0, 40, 40), marker_end="arrow")
         assert "my_box -> rect1" in _quiet(doc, "dot")
@@ -101,7 +101,7 @@ class TestMermaid:
         assert "  style done stroke:#c92a2a\n" in source
 
     def test_reads_back_as_a_drawing(self):
-        back = svg.Document.from_string(_quiet(_flow(), "mermaid").encode(), "mermaid")
+        back = vs.Document.from_string(_quiet(_flow(), "mermaid").encode(), "mermaid")
         words = [t.text_content for t in back.root.iter() if t.tag == "text"]
         assert {"Ask", "check", "done", "go"} <= set(words)
 
@@ -122,13 +122,13 @@ class TestD2:
 
 @pytest.mark.tool("d2")
 def test_d2_draws_what_it_wrote():
-    back = svg.Document.from_string(_quiet(_flow(), "d2").encode(), "d2")
+    back = vs.Document.from_string(_quiet(_flow(), "d2").encode(), "d2")
     words = [t.text_content for t in back.root.iter() if t.tag == "text"]
     assert {"Ask", "check", "done", "go", "Team"} <= set(words)
 
 
 @pytest.mark.tool("mmdc")
 def test_mermaid_draws_what_it_wrote():
-    back = svg.Document.from_string(_quiet(_flow(), "mermaid").encode(), "mermaid")
+    back = vs.Document.from_string(_quiet(_flow(), "mermaid").encode(), "mermaid")
     box = back.root.bbox
     assert not box.empty and box.width > 0

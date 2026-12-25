@@ -3,19 +3,19 @@ from __future__ import annotations
 import re
 from typing import Any
 
-import svgwriter as svg
-from svgwriter import formats
+import vecscript as vs
+from vecscript import formats
 
 
-def exported(doc: svg.Document, fmt: str) -> Any:
+def exported(doc: vs.Document, fmt: str) -> Any:
     return doc.export(fmt)
 
 
 def opened(fmt: str, data: Any) -> Any:
     return formats.reader(fmt).read(data)
 
-def layered() -> svg.Document:
-    doc = svg.Document(100, 100)
+def layered() -> vs.Document:
+    doc = vs.Document(100, 100)
     doc.rect(0, 0, 10, 10, fill="green")
     back = doc.layer("Back")
     back.rect(0, 0, 50, 50, fill="red")
@@ -38,7 +38,7 @@ def test_layers_read_back_with_names_visibility_and_order() -> None:
     back = opened("pdf", exported(doc, "pdf"))
     assert [(e.tag, e.label) for e in back] == [
         ("path", None), ("g", "Back"), ("g", "Fore ü"), ("path", None)]
-    assert [e.visible for e in back if isinstance(e, svg.Layer)] == [False, True]
+    assert [e.visible for e in back if isinstance(e, vs.Layer)] == [False, True]
     assert back[1][0].get("fill") == "#ff0000" and back[2][0].get("fill") == "#0000ff"
 
 
@@ -50,16 +50,16 @@ def test_hidden_layers_do_not_show() -> None:
 
 
 def test_links_inside_layers_are_kept() -> None:
-    doc = svg.Document(100, 40)
+    doc = vs.Document(100, 40)
     layer = doc.layer("Links")
-    link = layer.add(svg.A(href="https://example.com"))
+    link = layer.add(vs.A(href="https://example.com"))
     link.rect(10, 10, 30, 20, fill="navy")
     back = opened("pdf", exported(doc, "pdf"))
-    (layer_back,) = [e for e in back if isinstance(e, svg.Layer)]
+    (layer_back,) = [e for e in back if isinstance(e, vs.Layer)]
     assert [e.tag for e in layer_back] == ["a"]
 
 
 def test_pages_without_layers_are_unchanged() -> None:
-    doc = svg.Document(20, 20)
+    doc = vs.Document(20, 20)
     doc.rect(0, 0, 5, 5)
     assert b"/OCProperties" not in exported(doc, "pdf")

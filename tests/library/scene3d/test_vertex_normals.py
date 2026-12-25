@@ -8,8 +8,8 @@ import re
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 from tests.library.scene3d.formats.models import mesh, normals
 
 ROUND = {"sphere": scene3d.sphere, "cylinder": scene3d.cylinder, "cone": scene3d.cone, "torus": scene3d.torus,
@@ -17,9 +17,9 @@ ROUND = {"sphere": scene3d.sphere, "cylinder": scene3d.cylinder, "cone": scene3d
 
 
 def _reopened(world: scene3d.Node) -> scene3d.Node:
-    doc = svg.Document(120, 90)
+    doc = vs.Document(120, 90)
     doc.add(scene3d.View3D(world, scene3d.PerspectiveCamera().orbit(azimuth=30, distance=6), width=120, height=90))
-    return svg.Document.from_string(doc.to_string())[0].world
+    return vs.Document.from_string(doc.to_string())[0].world
 
 
 def test_given_normals_are_unit_length_and_read_only() -> None:
@@ -70,7 +70,7 @@ def test_faces_turning_by_exactly_the_crease_stay_smooth() -> None:
 
 def test_transformed_turns_given_normals_by_the_inverse_transpose() -> None:
     slope = scene3d.Mesh([[0, 0, 0], [1, -1, 0], [0, 0, 1]], [[0, 1, 2]], vertex_normals=[[1, 1, 0]] * 3)
-    stretched = slope.transformed(svg.Matrix3D.scale(2, 1, 1))
+    stretched = slope.transformed(vs.Matrix3D.scale(2, 1, 1))
     edge = stretched.vertices[1] - stretched.vertices[0]
     assert np.allclose(stretched.vertex_normals @ edge, 0)
     assert np.allclose(normals(stretched)[0], np.array([1, 2, 0]) / np.sqrt(5))
@@ -78,14 +78,14 @@ def test_transformed_turns_given_normals_by_the_inverse_transpose() -> None:
 
 def test_transformed_works_smooth_normals_out_again() -> None:
     ball = scene3d.sphere(segments=8, rings=4)
-    flat = ball.transformed(svg.Matrix3D.scale(2, 1, 1))
+    flat = ball.transformed(vs.Matrix3D.scale(2, 1, 1))
     assert flat.shading == "smooth" and flat._derived
     expected = scene3d.Mesh(flat.vertices, flat.face_list(), shading="smooth")
     assert np.array_equal(flat.vertex_normals, expected.vertex_normals)
 
 
 def test_mirrored_normals_still_point_out() -> None:
-    ball = scene3d.sphere(segments=8, rings=4).transformed(svg.Matrix3D.scale(-1, 1, 1))
+    ball = scene3d.sphere(segments=8, rings=4).transformed(vs.Matrix3D.scale(-1, 1, 1))
     assert (np.einsum("ij,ij->i", ball.vertex_normals, ball.vertices) > 0).all()
 
 
@@ -112,9 +112,9 @@ def test_a_saved_view_keeps_the_rule_not_the_normals() -> None:
     world = scene3d.World()
     world.add(scene3d.sphere(name="ball", segments=8, rings=4))
     world.add(scene3d.Mesh(scene3d.box().vertices, scene3d.box().faces, shading="smooth", crease=100, name="soft"))
-    doc = svg.Document(120, 90)
+    doc = vs.Document(120, 90)
     doc.add(scene3d.View3D(world, scene3d.PerspectiveCamera().orbit(azimuth=30, distance=6), width=120, height=90))
-    found = re.search(r'svgwriter:params="([^"]*)"', doc.to_string())
+    found = re.search(r'vecscript:params="([^"]*)"', doc.to_string())
     assert found is not None
     params = json.loads(found.group(1).replace("&quot;", '"'))
     assert "vertex_normals" not in json.dumps(params)

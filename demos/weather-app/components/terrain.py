@@ -2,8 +2,8 @@
 
 import numpy as np
 
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 
 GRID = 44
 """Points along each side of the height field."""
@@ -55,9 +55,9 @@ def temperatures(x: np.ndarray, z: np.ndarray, towns: list[dict[str, str]], *, p
     return blend - lapse * (heights(x, z, place=place, shore=shore) - base) / top
 
 
-def terrain(info: dict[str, str], towns: list[dict[str, str]], *, colormap: svg.colors.Colormap, sea: svg.Color,
-            width: float, height: float) -> tuple[scene3d.View3D, list[svg.Element]]:
-    """The view and the town markers and labels placed on it with :meth:`~svgwriter.scene3d.View3D.project`.
+def terrain(info: dict[str, str], towns: list[dict[str, str]], *, colormap: vs.colors.Colormap, sea: vs.Color,
+            width: float, height: float) -> tuple[scene3d.View3D, list[vs.Element]]:
+    """The view and the town markers and labels placed on it with :meth:`~vecscript.scene3d.View3D.project`.
 
     *info* is the place's row of ``places.csv``: its hills, how far the coast runs and how much colder the top is.
 
@@ -77,16 +77,16 @@ def terrain(info: dict[str, str], towns: list[dict[str, str]], *, colormap: svg.
     world.add(scene3d.plane(*SIZE, material=scene3d.Lambert(sea, ambient=0.8))).translate(0, SEA * RELIEF, 0)
     camera = scene3d.PerspectiveCamera(fov=FOV).orbit(azimuth=AZIMUTH, elevation=ELEVATION)
     view = scene3d.View3D(world, camera, width=width, height=height, fit=True)
-    marks: list[svg.Element] = []
+    marks: list[vs.Element] = []
     for row in towns:
         x, z = float(row["x"]), float(row["z"])
         ground_y = float(heights(np.array(x), np.array(z), place=place, shore=shore)) * RELIEF
         foot = view.project((x * SIZE[0] / 2, ground_y, z * SIZE[1] / 2))
         head = view.project((x * SIZE[0] / 2, ground_y + 0.35, z * SIZE[1] / 2))
-        marks.append(svg.line(foot.x, foot.y, head.x, head.y).as_role("terrain.pin"))
-        marks.append(svg.circle(foot.x, foot.y, 3).as_role("terrain.pin.foot"))
-        tag = svg.HStack(svg.text(row["town"], font_size=12, font_weight="bold").as_role("terrain.label"),
-                         svg.text(f"{row['temperature']}°", font_size=12).as_role("terrain.value"), gap=6,
+        marks.append(vs.line(foot.x, foot.y, head.x, head.y).as_role("terrain.pin"))
+        marks.append(vs.circle(foot.x, foot.y, 3).as_role("terrain.pin.foot"))
+        tag = vs.HStack(vs.text(row["town"], font_size=12, font_weight="bold").as_role("terrain.label"),
+                         vs.text(f"{row['temperature']}°", font_size=12).as_role("terrain.value"), gap=6,
                          padding=(4, 8), corner_radius=8, fill="terrain.tag", align="center")
         tag.place(head, at="bottom_center")
         marks.append(tag)

@@ -5,8 +5,8 @@ from typing import Any
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._backend import active, select
+import vecscript as vs
+from vecscript._internal._backend import active, select
 
 from .filter_cases import PRIMITIVES, SVG_HEAD, filtered_demo, preset_document, primitive_document
 
@@ -27,7 +27,7 @@ def _gap(make: object, scale: float = 1.0) -> float:
     return float(np.abs(_premultiplied(ours) - _premultiplied(theirs)).mean())
 
 
-@pytest.mark.parametrize("name", svg.filters.list())
+@pytest.mark.parametrize("name", vs.filters.list())
 def test_each_filter_preset_draws_through_canvaskit_as_through_skia(canvaskit: object, name: str) -> None:
     assert _gap(lambda: preset_document(name)) <= MEAN_LIMIT
 
@@ -49,8 +49,8 @@ def test_a_drawing_using_filters_like_the_demos_draws_through_canvaskit_as_throu
 
 
 def test_runtime_color_filters_run_only_the_component_transfer(canvaskit: object) -> None:
-    from svgwriter._internal._backend._canvaskit._color_math import TRANSFER_MAIN
-    from svgwriter.ops._constants import TRANSFER_SHADER
+    from vecscript._internal._backend._canvaskit._color_math import TRANSFER_MAIN
+    from vecscript.ops._constants import TRANSFER_SHADER
 
     assert TRANSFER_SHADER.format(helpers="").endswith(TRANSFER_MAIN)
     sk = active("drawing")
@@ -85,8 +85,8 @@ def _sample_pixels() -> np.ndarray:
 def test_blend_modes_match_skia(mode: str) -> None:
     import skia
 
-    from svgwriter._internal._backend._canvaskit._color_math import blend
-    from svgwriter._internal._backend._canvaskit._paint import BlendMode
+    from vecscript._internal._backend._canvaskit._color_math import blend
+    from vecscript._internal._backend._canvaskit._paint import BlendMode
 
     pixels = _sample_pixels()
     color = skia.Color(200, 60, 120, 180)
@@ -100,7 +100,7 @@ def test_blend_modes_match_skia(mode: str) -> None:
 def test_lighting_matches_skia_exactly(canvaskit: object) -> None:
     import skia
 
-    from svgwriter._internal._backend._canvaskit._image_filters import run_filter
+    from vecscript._internal._backend._canvaskit._image_filters import run_filter
 
     sk = active("drawing")
     pixels = _sample_pixels()
@@ -115,7 +115,7 @@ def test_lighting_matches_skia_exactly(canvaskit: object) -> None:
 def test_table_color_filters_match_skia(canvaskit: object) -> None:
     import skia
 
-    from svgwriter._internal._backend._canvaskit._image_filters import run_filter
+    from vecscript._internal._backend._canvaskit._image_filters import run_filter
 
     sk = active("drawing")
     pixels = _sample_pixels()
@@ -153,8 +153,8 @@ def test_color_filters_map_single_colors(canvaskit: object) -> None:
     assert swap.filterColor(sk.Color(255, 0, 0)) == sk.Color(0, 0, 255)
 
 
-def _picture_filtered() -> svg.Document:
-    return svg.Document.from_string(
+def _picture_filtered() -> vs.Document:
+    return vs.Document.from_string(
         f'{SVG_HEAD}<defs><filter id="blur"><feGaussianBlur stdDeviation="2"/></filter>'
         '<circle id="target" cx="40" cy="40" r="15" fill="orange" filter="url(#blur)"/></defs>'
         '<filter id="f"><feImage xlink:href="#target"/></filter><rect width="80" height="80" filter="url(#f)"/></svg>')

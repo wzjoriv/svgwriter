@@ -17,7 +17,7 @@ import time
 
 import numpy as np
 
-import svgwriter as svg
+import vecscript as vs
 
 FPS = 8.0
 SIZE = (24, 16)
@@ -28,9 +28,9 @@ CONTAINERS = ("webm", "mp4", "mov")
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
-def moving() -> svg.Document:
+def moving() -> vs.Document:
     """A small opaque animation: a dot moving across and a square fading in."""
-    doc = svg.Document(48, 32)
+    doc = vs.Document(48, 32)
     doc.rect(0, 0, 48, 32, fill="white")
     dot = doc.circle(8, 16, 6, fill="tomato", stroke="navy", stroke_width=2)
     dot.animate.translate(32, 0, duration=0.5)
@@ -54,7 +54,7 @@ def _arrays() -> list[np.ndarray]:
 
 
 def _frames() -> list:
-    from svgwriter.motion.video import Frame
+    from vecscript.motion.video import Frame
 
     width, height = SIZE
     return [Frame(index, index / FPS, width, height, image.tobytes(), png=False)
@@ -62,7 +62,7 @@ def _frames() -> list:
 
 
 def _chunks() -> list:
-    from svgwriter._internal._codecs._chunks import MICROSECONDS, VideoChunk
+    from vecscript._internal._codecs._chunks import MICROSECONDS, VideoChunk
 
     step = round(MICROSECONDS / FPS)
     return [VideoChunk(hashlib.sha256(image.tobytes()).digest(), index % 3 == 0, index * step, step)
@@ -71,7 +71,7 @@ def _chunks() -> list:
 
 def _codecs():
     """The desktop's stand-in encoder; None in the browser, which uses the page's."""
-    from svgwriter._internal._platform import in_browser
+    from vecscript._internal._platform import in_browser
 
     if in_browser():
         return None
@@ -86,11 +86,11 @@ def _digest(data: bytes) -> str:
 
 async def exact() -> dict[str, str]:
     """Files written in pure Python from the same inputs, which must match byte for byte."""
-    from svgwriter._internal._codecs._gif import encode_gif_animation
-    from svgwriter._internal._codecs._mp4 import mux_mp4
-    from svgwriter._internal._codecs._webm import mux_webm
-    from svgwriter.formats.export._raster._animated import encode_apng
-    from svgwriter.motion.video._webcodecs import encode_web_video
+    from vecscript._internal._codecs._gif import encode_gif_animation
+    from vecscript._internal._codecs._mp4 import mux_mp4
+    from vecscript._internal._codecs._webm import mux_webm
+    from vecscript.formats.export._raster._animated import encode_apng
+    from vecscript.motion.video._webcodecs import encode_web_video
 
     width, height = SIZE
     cases = {
@@ -128,7 +128,7 @@ def raster() -> dict:
 
 async def timings() -> dict[str, float]:
     """Milliseconds per frame for the animated PNG and GIF of :func:`moving`, and for the page encoder's glue."""
-    from svgwriter.motion.video._webcodecs import encode_web_video
+    from vecscript.motion.video._webcodecs import encode_web_video
 
     found = {}
     for name, write in (("apng export, ms per frame", lambda: moving().export("png", animate=True, fps=FPS)),
@@ -160,14 +160,14 @@ def _refused(error: Exception, *words: str) -> tuple[bool, str]:
 
 async def checks() -> dict[str, list]:
     """What only the browser does: each check's name, whether it behaved, and what happened."""
-    from svgwriter._internal._platform import can_wait, find_executable
+    from vecscript._internal._platform import can_wait, find_executable
 
     waits = can_wait()
     found: dict[str, list] = {"promise integration": [True, "run_sync works" if waits else "no run_sync"]}
 
     async def pdf():
         try:
-            svg.Document(10, 10).export("pdf")
+            vs.Document(10, 10).export("pdf")
         except Exception as error:  # noqa: BLE001
             return _refused(error, "PDF", "SVG, PNG or JPEG")
         return False, "PDF export worked"
@@ -192,12 +192,12 @@ async def checks() -> dict[str, list]:
         return data.startswith(start), _digest(data)
 
     async def copy():
-        written = svg.clipboard.copy(moving())
+        written = vs.clipboard.copy(moving())
         return "image/png" in written, f"wrote {written}"
 
     async def paste():
         try:
-            clip = svg.clipboard.paste()
+            clip = vs.clipboard.paste()
         except Exception as error:  # noqa: BLE001
             return (False, f"{type(error).__name__}: {error}") if waits else _refused(error, "navigator.clipboard")
         data = clip["image/png"]
@@ -214,7 +214,7 @@ async def checks() -> dict[str, list]:
 
 async def results() -> str:
     """The exact cases, the timings and (in the browser) the checks, as JSON text."""
-    from svgwriter._internal._platform import in_browser
+    from vecscript._internal._platform import in_browser
 
     return json.dumps({"exact": await exact(), "timings": await timings(),
                        "checks": await checks() if in_browser() else {}})

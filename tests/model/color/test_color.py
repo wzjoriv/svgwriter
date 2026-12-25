@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.model.attributes import FuncIRI
-from svgwriter.model.color import (
+import vecscript as vs
+from vecscript.model.attributes import FuncIRI
+from vecscript.model.color import (
     NAMED_COLORS,
     Color,
     PaintKeyword,
@@ -134,49 +134,49 @@ def test_parse_paint() -> None:
 
 class TestOnElements:
     def test_tuple_fill(self) -> None:
-        r = svg.Rect(0, 0, 1, 1, fill=(1, 0, 0))
+        r = vs.Rect(0, 0, 1, 1, fill=(1, 0, 0))
         assert 'fill="#ff0000"' in str(r) and not r.has("fill-opacity")
 
     def test_alpha_goes_to_matching_opacity(self) -> None:
-        r = svg.Rect(0, 0, 1, 1, fill=(1, 0, 0, 0.5), stroke="rgba(0, 0, 255, 0.25)")
+        r = vs.Rect(0, 0, 1, 1, fill=(1, 0, 0, 0.5), stroke="rgba(0, 0, 255, 0.25)")
         assert r.get("fill-opacity") == 0.5 and str(r.get("fill")) == "#ff0000"
         assert r.get("stroke") == "rgba(0, 0, 255, 0.25)"
         r.stroke = Color.from_string("rgba(0, 0, 255, 0.25)")
         assert r.get("stroke-opacity") == 0.25 and str(r.get("stroke")) == "#0000ff"
-        assert svg.Stop(0, (0, 1, 0, 0.5)).get("stop-opacity") == 0.5
-        assert svg.elements.FeFlood(flood_color=(0, 0, 0, 0.3)).get("flood-opacity") == 0.3
+        assert vs.Stop(0, (0, 1, 0, 0.5)).get("stop-opacity") == 0.5
+        assert vs.elements.FeFlood(flood_color=(0, 0, 0, 0.3)).get("flood-opacity") == 0.3
 
     def test_attribute_without_opacity_rejects_alpha(self) -> None:
         with pytest.raises(ValueError, match="no opacity"):
-            svg.elements.FeDiffuseLighting(lighting_color=(1, 1, 1, 0.5))
+            vs.elements.FeDiffuseLighting(lighting_color=(1, 1, 1, 0.5))
 
     def test_paint_objects_pass_through(self) -> None:
-        r = svg.Rect(0, 0, 1, 1, fill=PaintKeyword.NONE)
+        r = vs.Rect(0, 0, 1, 1, fill=PaintKeyword.NONE)
         r.stroke = PaintRef(FuncIRI("#g"))
         assert str(r.get("stroke")) == "url(#g)"
 
 
 @pytest.mark.parametrize(("spelling", "standard"), [("Masooma", "green"), ("rosy", "purple")], ids=["one", "two"])
 def test_unlisted_spellings_parse(spelling, standard):
-    color = svg.Color(spelling)
-    assert color.hex == svg.Color(standard).hex and color.name == standard
-    assert spelling.lower() not in svg.colors.list() and spelling.lower() not in dir(svg.colors)
-    assert f'fill="{standard}"' in str(svg.rect(0, 0, 1, 1, fill=spelling))
+    color = vs.Color(spelling)
+    assert color.hex == vs.Color(standard).hex and color.name == standard
+    assert spelling.lower() not in vs.colors.list() and spelling.lower() not in dir(vs.colors)
+    assert f'fill="{standard}"' in str(vs.rect(0, 0, 1, 1, fill=spelling))
 
 
 @pytest.mark.parametrize(("first", "second"), [("gray", "grey"), ("darkslategray", "darkslategrey"), ("aqua", "cyan"),
                                                ("fuchsia", "magenta")])
 def test_spellings_of_one_color_are_listed_and_kept(first, second):
-    assert svg.Color(first).hex == svg.Color(second).hex
-    assert {first, second} <= set(svg.colors.list()) and svg.colors.get(second).name == second
+    assert vs.Color(first).hex == vs.Color(second).hex
+    assert {first, second} <= set(vs.colors.list()) and vs.colors.get(second).name == second
 
 
 def test_system_colors_parse_case_insensitively_and_keep_their_name():
-    from svgwriter.model.color.color import parse_color
+    from vecscript.model.color.color import parse_color
 
     face = parse_color("buttonFACE")
     assert face.hex == parse_color("ThreeDFace").hex and str(face) == "buttonFACE"
-    doc = svg.Document(4, 4)
+    doc = vs.Document(4, 4)
     doc.rect(0, 0, 4, 4, fill="ActiveCaption")
     assert 'fill="ActiveCaption"' in doc.to_string()
     pixel = doc.rasterize()[2, 2]
@@ -184,15 +184,15 @@ def test_system_colors_parse_case_insensitively_and_keep_their_name():
 
 
 def test_a_color_array_previews_as_text_not_an_error() -> None:
-    colormap = svg.Color(["red", "green", "blue"])
+    colormap = vs.Color(["red", "green", "blue"])
     assert colormap._repr_svg_() is None and colormap._repr_png_() is None
     assert colormap[0]._repr_svg_().startswith("<svg")
     with pytest.raises(TypeError, match="index one color first"):
-        svg.Document(10, 10).add(colormap)
+        vs.Document(10, 10).add(colormap)
 
 
-@pytest.mark.parametrize("make", [svg.Color, svg.Color.from_string, parse_color, lambda text: svg.colors.get(text),
-                                  lambda text: svg.rect(0, 0, 1, 1, fill=text)],
+@pytest.mark.parametrize("make", [vs.Color, vs.Color.from_string, parse_color, lambda text: vs.colors.get(text),
+                                  lambda text: vs.rect(0, 0, 1, 1, fill=text)],
                          ids=["Color", "from_string", "parse_color", "colors.get", "fill"])
 def test_a_misspelled_color_name_suggests_the_close_one(make) -> None:
     with pytest.raises(ValueError, match=r"did you mean 'tomato'\?"):
@@ -201,4 +201,4 @@ def test_a_misspelled_color_name_suggests_the_close_one(make) -> None:
 
 def test_an_unknown_color_far_from_any_name_says_what_a_color_is() -> None:
     with pytest.raises(ValueError, match=r"unknown color 'xyzzy'; use a name, #rrggbb, rgb\(\.\.\.\)"):
-        svg.Color("xyzzy")
+        vs.Color("xyzzy")

@@ -4,7 +4,7 @@ You will build: a six-slide talk about a school trip to a mountain, with full-bl
 number, a matplotlib chart, a formula and a quote, saved as one PowerPoint deck, one PDF and a contact sheet.
 
 Run it from this folder with ``python slide_deck.py``, or open ``slide_deck.ipynb``. The PowerPoint file needs
-``pip install "pysvgwriter[office]"``; the chart slide needs matplotlib and the formula needs ``[math]``.
+``pip install "vecscript[office]"``; the chart slide needs matplotlib and the formula needs ``[math]``.
 The photos in ``assets/`` are public domain (CC0) from Wikimedia Commons: "Mount Fuji from Mount Tonmaku" by
 Alpsdake and "Roppongi at night seen from Shibuya Stream" by Syced; see ``assets/CREDITS.md``.
 
@@ -14,7 +14,7 @@ Skills from this module: formats (lesson 1), PowerPoint (lesson 3), formulas (le
 ```python
 import importlib.util
 
-import svgwriter as svg
+import vecscript as vs
 ```
 
 Every slide starts from the same few pieces, so the deck looks like one piece: two background colors (white
@@ -26,15 +26,15 @@ INK, PAPER, ACCENT, MUTED = "#0b0f19", "#ffffff", "#2563eb", "#6b7280"
 FONT = "Helvetica, Arial, sans-serif"
 
 
-def slide(background: str = PAPER) -> svg.Document:
+def slide(background: str = PAPER) -> vs.Document:
     """An empty 16:9 slide painted one color."""
-    doc = svg.Document(WIDTH, HEIGHT)
+    doc = vs.Document(WIDTH, HEIGHT)
     doc.rect(0, 0, WIDTH, HEIGHT, fill=background)
     return doc
 
 
-def headline(doc: svg.Document, label: str, *lines: str, y: float = 64, color: str = INK,
-             size: float = 30, accent: str = ACCENT) -> svg.Text:
+def headline(doc: vs.Document, label: str, *lines: str, y: float = 64, color: str = INK,
+             size: float = 30, accent: str = ACCENT) -> vs.Text:
     """A small label in capitals in the *accent* color, then one bold line of headline per string, each under the one before.
 
     Returns the last line, so more text can go under it.
@@ -49,13 +49,13 @@ def headline(doc: svg.Document, label: str, *lines: str, y: float = 64, color: s
     return above
 
 
-def photo(path: str, width: float, height: float, *, x: float = 0, focus: float = 0.5) -> svg.Image:
+def photo(path: str, width: float, height: float, *, x: float = 0, focus: float = 0.5) -> vs.Image:
     """A photo cropped to *width* by *height* (no stretching), *focus* picking how far down the crop sits."""
-    pixels = svg.Image.open(path).to_array(alpha=True)
+    pixels = vs.Image.open(path).to_array(alpha=True)
     rows, cols = pixels.shape[:2]
     keep_rows, keep_cols = min(rows, round(cols * height / width)), min(cols, round(rows * width / height))
     top, left = round((rows - keep_rows) * focus), (cols - keep_cols) // 2
-    return svg.Image(pixels[top:top + keep_rows, left:left + keep_cols], x, 0, width, height)
+    return vs.Image(pixels[top:top + keep_rows, left:left + keep_cols], x, 0, width, height)
 ```
 
 The title slide: a full-bleed photo, darkened on the left by a gradient that fades to clear, so the white
@@ -64,7 +64,7 @@ headline reads well and the mountain stays bright. The label above it is a pale 
 ```python
 cover = slide(INK)
 cover += photo("assets/fuji.jpg", WIDTH, HEIGHT, focus=0.35)
-shade = svg.LinearGradient(svg.Stop(0, INK, 0.85), svg.Stop(0.6, INK, 0.25), svg.Stop(1, INK, 0))
+shade = vs.LinearGradient(vs.Stop(0, INK, 0.85), vs.Stop(0.6, INK, 0.25), vs.Stop(1, INK, 0))
 cover.rect(0, 0, WIDTH, HEIGHT, fill=shade)
 headline(cover, "Class 4B  ·  Spring field trip", "Three days", "on the mountain", y=124, color="white", size=34,
          accent="#93c5fd")
@@ -85,12 +85,12 @@ where = slide()
 title = headline(where, "The route", "Where", "we went")
 where.text("Three days, three towns.", font_family=FONT, font_size=12,
            fill=MUTED).below(title, gap=14, align="left")
-island = svg.group(svg.geo.draw({"type": "Polygon", "coordinates": [ISLAND]}, scale=SCALE).update(
+island = vs.group(vs.geo.draw({"type": "Polygon", "coordinates": [ISLAND]}, scale=SCALE).update(
     fill="#e5e7eb", stroke="none"))
 for name, spot in TOWNS:
-    town = island.add(svg.geo.draw({"type": "Point", "coordinates": spot}, scale=SCALE, radius=4))
+    town = island.add(vs.geo.draw({"type": "Point", "coordinates": spot}, scale=SCALE, radius=4))
     town.update(fill=ACCENT)
-    label = island.add(svg.text(name, font_family=FONT, font_size=10, font_weight="bold", fill=INK))
+    label = island.add(vs.text(name, font_family=FONT, font_size=10, font_weight="bold", fill=INK))
     label.right_of(town, gap=4)
 where.add(island).place(330, 140)
 where
@@ -153,7 +153,7 @@ A formula slide: how fast we climbed. With LaTeX missing, the formula is written
 speed = slide()
 headline(speed, "The math", "How fast", "we climbed")
 try:
-    speed.add(svg.latex(r"v = \frac{\Delta h}{\Delta t} = \frac{1400\,\mathrm{m}}{7\,\mathrm{h}} = 200\,"
+    speed.add(vs.latex(r"v = \frac{\Delta h}{\Delta t} = \frac{1400\,\mathrm{m}}{7\,\mathrm{h}} = 200\,"
                         r"\mathrm{m/h}", display=True).scale(1.5).place(330, 140))
 except Exception:  # noqa: BLE001 - no LaTeX on this computer
     speed.text("v = 1400 m / 7 h = 200 m/h", font_family=FONT, font_size=18, fill=INK).center = (330, 140)
@@ -185,8 +185,8 @@ document and goes into the grid as it is.
 
 ```python
 DECK = [cover, where, stat, seen, speed, said]
-sheet = svg.Document()
-sheet += svg.Grid(*DECK, columns=2, gap=12, padding=12, fill="#d1d5db")
+sheet = vs.Document()
+sheet += vs.Grid(*DECK, columns=2, gap=12, padding=12, fill="#d1d5db")
 sheet
 ```
 
@@ -199,7 +199,7 @@ flowcharts and sketches and draws networks.
 ```python
 if __name__ == "__main__":
     sheet.save("06_contact_sheet.svg")
-    svg.Document.save_all(DECK, "06_field_trip.pdf")
+    vs.Document.save_all(DECK, "06_field_trip.pdf")
     if importlib.util.find_spec("pptx") is not None:
-        svg.Document.save_all(DECK, "06_field_trip.pptx")
+        vs.Document.save_all(DECK, "06_field_trip.pptx")
 ```

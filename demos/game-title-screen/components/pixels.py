@@ -4,12 +4,12 @@ from collections.abc import Sequence
 
 import numpy as np
 
-import svgwriter as svg
+import vecscript as vs
 
 CLEAR = "."   # a see-through pixel in a sprite
 
 
-def sprite(rows: Sequence[str], palette: dict[str, str], *, cell: float) -> svg.batch.Batch:
+def sprite(rows: Sequence[str], palette: dict[str, str], *, cell: float) -> vs.batch.Batch:
     """One rectangle per run of same-colored pixels in *rows*, each pixel *cell* units square.
 
     Each character of a row names a color of *palette*; ``"."`` leaves the pixel clear.
@@ -26,7 +26,7 @@ def sprite(rows: Sequence[str], palette: dict[str, str], *, cell: float) -> svg.
                     fills.append(palette[line[start]])
                 start = column
     cells = np.array([xs, ys, widths], dtype=float) * cell
-    return svg.batch.rects(cells[0], cells[1], cells[2], cell, fill=fills, shape_rendering="crispEdges")
+    return vs.batch.rects(cells[0], cells[1], cells[2], cell, fill=fills, shape_rendering="crispEdges")
 
 
 def skyline(heights: Sequence[float] | np.ndarray, *, left: float, step: float, base: float) -> list[tuple[float, float]]:
@@ -47,7 +47,7 @@ def ridge(count: int, *, seed: int, low: float, high: float, waves: Sequence[flo
     return low + wave * (high - low)
 
 
-def pixelate(layers: Sequence[tuple[str, svg.types.Drawable]], *, area: svg.BBox, cell: float) -> list[str]:
+def pixelate(layers: Sequence[tuple[str, vs.types.Drawable]], *, area: vs.BBox, cell: float) -> list[str]:
     """Rows of characters for :func:`sprite`, one per *cell*-sized pixel of *area*.
 
     Each pixel takes the character of the last of *layers* (character, shape) whose shape holds its center, so

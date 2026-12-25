@@ -7,24 +7,24 @@ from pathlib import Path
 
 import pytest
 
-from svgwriter._internal._lazy import lazy_numpy
+from vecscript._internal._lazy import lazy_numpy
 
 pytestmark = pytest.mark.pure
 
 ROOT = Path(__file__).resolve().parents[2]
 BLOCKED_RUN = """
 import tests._no_native
-import svgwriter as svg
+import vecscript as vs
 
-doc = svg.Document(120, 60, color_scheme="dark")
-doc.add(svg.HStack(svg.rect(0, 0, 20, 10).as_role("box"), svg.circle(0, 0, 5), gap=4))
+doc = vs.Document(120, 60, color_scheme="dark")
+doc.add(vs.HStack(vs.rect(0, 0, 20, 10).as_role("box"), vs.circle(0, 0, 5), gap=4))
 doc.text("Hello", x=10, y=50)
 assert "<text" in doc.to_string() and doc._repr_svg_()
-assert svg.Color("oklch(0.7 0.1 200)").mix("red").to("srgb")
-found = svg.capabilities()
+assert vs.Color("oklch(0.7 0.1 200)").mix("red").to("srgb")
+found = vs.capabilities()
 assert not found["skia"].available and not found["harfbuzz"].available
 try:
-    svg.ops.union(svg.rect(0, 0, 4, 4), svg.rect(2, 2, 4, 4))
+    vs.ops.union(vs.rect(0, 0, 4, 4), vs.rect(2, 2, 4, 4))
 except ImportError as error:
     print(error)
 import sys

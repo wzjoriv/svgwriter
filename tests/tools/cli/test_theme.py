@@ -1,4 +1,4 @@
-"""``svgwriter theme check|keys|explain``."""
+"""``vecscript theme check|keys|explain``."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ from pathlib import Path
 
 from click.testing import CliRunner
 
-from svgwriter.tools.cli import app
+from vecscript.tools.cli import app
 
 
 def test_check_reports_every_problem(tmp_path: Path) -> None:

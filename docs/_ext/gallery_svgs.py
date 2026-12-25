@@ -1,7 +1,7 @@
 """
 Sphinx extension: the examples' and demos' real SVG output on the docs pages.
 
-``scripts/svgwriter_tools/_gallery.py`` writes the SVGs when the build starts (into ``docs/_gallery/gallery``,
+``scripts/vecscript_tools/_gallery.py`` writes the SVGs when the build starts (into ``docs/_gallery/gallery``,
 copied to the site's ``gallery/`` folder). The ``svg-figure`` directive shows one by name: as an ``<img>``, or as an
 ``<object>`` when it reacts to the pointer (hover, click-started animation, links), as images get no pointer events.
 Animation (SMIL) plays either way.
@@ -27,8 +27,8 @@ SIZE = re.compile(r'<svg[^>]*?\swidth="([\d.]+)[a-z]*"[^>]*?\sheight="([\d.]+)')
 
 
 def _build(app: Any) -> None:
-    path = ROOT / "scripts" / "svgwriter_tools" / "_gallery.py"
-    spec = importlib.util.spec_from_file_location("_svgwriter_gallery", path)
+    path = ROOT / "scripts" / "vecscript_tools" / "_gallery.py"
+    spec = importlib.util.spec_from_file_location("_vecscript_gallery", path)
     if spec is None or spec.loader is None:
         raise ImportError(f"cannot load {path}")
     module = importlib.util.module_from_spec(spec)

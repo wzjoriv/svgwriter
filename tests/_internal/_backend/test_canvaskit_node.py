@@ -8,7 +8,7 @@ from pathlib import Path
 
 import pytest
 
-MODULES = "SVGWRITER_CANVASKIT_MODULES"
+MODULES = "VECSCRIPT_CANVASKIT_MODULES"
 """Set to a node_modules folder holding pyodide and canvaskit-wasm to run the check against real CanvasKit."""
 COMPARE = Path(__file__).resolve().parents[3] / "scripts" / "canvaskit_parity" / "compare.py"
 

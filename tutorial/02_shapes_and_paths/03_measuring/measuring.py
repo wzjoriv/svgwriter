@@ -7,14 +7,14 @@ Run it from this folder with ``python measuring.py``, or open ``measuring.ipynb`
 
 import numpy as np
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # A winding trail and a lake. Keep both in variables: they are measured and tested below.
 
 # %%
 FONT = "Arial, Helvetica, sans-serif"
-doc = svg.Document(360, 240)
+doc = vs.Document(360, 240)
 doc.rect(0, 0, 360, 240, rx=16, fill="#ecfccb")
 lake = doc.ellipse(250, 70, 80, 42, fill="#7dd3fc")
 trail = (doc.path(fill="none", stroke="#b45309", stroke_width=4, stroke_linecap="round")

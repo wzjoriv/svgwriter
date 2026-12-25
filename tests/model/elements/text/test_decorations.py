@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 
 @pytest.mark.parametrize("line", ["underline", "line-through", "overline"])
 def test_decoration_lines_are_drawn(line: str) -> None:
-    plain, marked = svg.Document(60, 30), svg.Document(60, 30)
+    plain, marked = vs.Document(60, 30), vs.Document(60, 30)
     plain.text("ac", x=5, y=20, font_size=16)
     marked.text("ac", x=5, y=20, font_size=16, decoration=line)
     outline, lines = marked.root[0].run_outlines()
@@ -16,7 +16,7 @@ def test_decoration_lines_are_drawn(line: str) -> None:
 
 
 def test_underline_bridges_letter_spacing() -> None:
-    text = svg.Text("AV", x=5, y=20, font_size=16, letter_spacing=6, decoration="underline")
+    text = vs.Text("AV", x=5, y=20, font_size=16, letter_spacing=6, decoration="underline")
     boxes = text.glyph_boxes()
     lines = text.run_outlines()[1].bbox
     assert not lines.empty
@@ -24,6 +24,6 @@ def test_underline_bridges_letter_spacing() -> None:
 
 
 def test_tspan_decoration_marks_only_its_run() -> None:
-    text = svg.Text("plain ", x=0, y=20)
+    text = vs.Text("plain ", x=0, y=20)
     text.span("marked", text_decoration="underline")
     assert [p.get("text-decoration") for p in text.run_outlines()] == [None, "underline", "underline"]

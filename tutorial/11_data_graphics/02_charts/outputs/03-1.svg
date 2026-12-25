@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="324.205" height="200.6967" viewBox="-6.205 5.7317 324.205 200.6967" version="1.1">
-  <style id="s22943e_svgwriter-theme" type="text/css">.s22943e_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="324.205" height="200.6967" viewBox="-6.205 5.7317 324.205 200.6967" version="1.1">
+  <style id="s22943e_vecscript-theme" type="text/css">.s22943e_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
 .s22943e_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
 .s22943e_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
 .s22943e_role-chart-label { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
 .s22943e_role-chart-value { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
 .s22943e_role-chart-highlight { fill:#fbbf24;stroke:none }
 .s22943e_role-chart-dim { fill:#bcbfc2;stroke:none }</style>
-  <g svgwriter:component="charts.bar" svgwriter:params="{&quot;data&quot;:{&quot;Q1&quot;:12,&quot;Q2&quot;:18,&quot;Q3&quot;:9,&quot;Q4&quot;:15},&quot;labels&quot;:null,&quot;width&quot;:320,&quot;height&quot;:200,&quot;direction&quot;:&quot;vertical&quot;,&quot;stacked&quot;:false,&quot;highlight&quot;:&quot;Q2&quot;,&quot;values&quot;:true,&quot;value_scale&quot;:&quot;linear&quot;,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:&quot;Orders&quot;,&quot;ticks&quot;:5,&quot;label_every&quot;:null,&quot;colors&quot;:null}" svgwriter:hash="ad00a27d4d319092">
+  <g vecscript:component="charts.bar" vecscript:params="{&quot;data&quot;:{&quot;Q1&quot;:12,&quot;Q2&quot;:18,&quot;Q3&quot;:9,&quot;Q4&quot;:15},&quot;labels&quot;:null,&quot;width&quot;:320,&quot;height&quot;:200,&quot;direction&quot;:&quot;vertical&quot;,&quot;stacked&quot;:false,&quot;highlight&quot;:&quot;Q2&quot;,&quot;values&quot;:true,&quot;value_scale&quot;:&quot;linear&quot;,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:&quot;Orders&quot;,&quot;ticks&quot;:5,&quot;label_every&quot;:null,&quot;colors&quot;:null}" vecscript:hash="ad00a27d4d319092">
     <g transform="translate(37.2354 183)">
       <text x="34.0956" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s22943e_role-chart-tick">Q1</text>
       <text x="102.2867" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s22943e_role-chart-tick">Q2</text>

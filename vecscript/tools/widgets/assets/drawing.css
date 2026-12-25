@@ -1,0 +1,10 @@
+/*
+  Style of a drawing inside the notebook widget (widgets/_ipywidgets.py). No places are filled in here.
+  Comments and layout are removed when the file is loaded.
+*/
+
+/* The drawing never overflows its cell and keeps its proportions */
+.vecscript-drawing svg {
+  max-width: 100%;
+  height: auto;
+}

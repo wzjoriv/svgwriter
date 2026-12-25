@@ -10,7 +10,7 @@ Path effects turn an outline into new shapes, so PDF, PowerPoint and plotters al
 
 import math
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # `roughen` breaks an outline into short wobbly pieces, as if drawn by hand. The same `seed` always gives the
@@ -18,8 +18,8 @@ import svgwriter as svg
 
 # %%
 PAPER, INK = "#f8fafc", "#78350f"
-doc = svg.Document(420, 260, background=PAPER)
-island = svg.ellipse(200, 130, 150, 90, fill="#fde68a", stroke=INK, stroke_width=2.5)
+doc = vs.Document(420, 260, background=PAPER)
+island = vs.ellipse(200, 130, 150, 90, fill="#fde68a", stroke=INK, stroke_width=2.5)
 doc.add(island.roughen(12, 5, seed=3))
 doc
 
@@ -28,9 +28,9 @@ doc
 # arrow head every 40 units shows the way.
 
 # %%
-trail = svg.path("M90 170 C130 90 200 200 250 120 S310 80 305 145", fill="none", stroke=INK, stroke_width=2.5)
+trail = vs.path("M90 170 C130 90 200 200 250 120 S310 80 305 145", fill="none", stroke=INK, stroke_width=2.5)
 doc.add(trail.clone().dash(8, 6))
-arrow = svg.polygon([(-5, -5), (6, 0), (-5, 5)])
+arrow = vs.polygon([(-5, -5), (6, 0), (-5, 5)])
 doc.add(trail.clone().update(fill=INK).stamp(arrow, 40, offset=20))
 doc
 
@@ -38,30 +38,30 @@ doc
 # `taper` makes a brush stroke that changes width along the line: thin, thick, then thin again.
 
 # %%
-river = svg.path("M40 40 C90 70 120 20 170 60 S240 70 230 130", fill="#0284c7")
+river = vs.path("M40 40 C90 70 120 20 170 60 S240 70 230 130", fill="#0284c7")
 doc.add(river.taper(1, 9, 3))
 doc
 
 # %% [markdown]
-# Make your own path effect with `@svg.registry.path_effect`: a function from path data to new path data.
+# Make your own path effect with `@vs.registry.path_effect`: a function from path data to new path data.
 # This one turns any outline into a star of spikes round its center; `fills=True` says the result is a shape
 # to fill.
 
 # %%
-@svg.registry.path_effect(fills=True)
-def spikes(data: svg.PathData, *, points: int = 8, depth: float = 0.5) -> svg.PathData:
+@vs.registry.path_effect(fills=True)
+def spikes(data: vs.PathData, *, points: int = 8, depth: float = 0.5) -> vs.PathData:
     """A star with *points* spikes inside the bounding box of *data*."""
-    box = svg.path(data).bbox
+    box = vs.path(data).bbox
     cx, cy, radius = box.center.x, box.center.y, min(box.width, box.height) / 2
     corners = []
     for index in range(2 * points):
         r = radius if index % 2 == 0 else radius * depth
         angle = math.pi * index / points - math.pi / 2
         corners.append((cx + r * math.cos(angle), cy + r * math.sin(angle)))
-    return svg.polygon(corners).to_path().d
+    return vs.polygon(corners).to_path().d
 
 
-compass = svg.circle(380, 48, 26, fill=INK).path_effect("spikes", points=8, depth=0.35)
+compass = vs.circle(380, 48, 26, fill=INK).path_effect("spikes", points=8, depth=0.35)
 doc.add(compass)
 north = doc.text("N", font_size=14, font_weight="bold", fill=INK, font_family="Georgia, serif")
 north.bottom_center = compass.top_center - (0, 4)
@@ -72,7 +72,7 @@ doc
 
 # %%
 for dx in (-1, 1):
-    doc.add(svg.line(305 - 10 * dx, 135, 305 + 10 * dx, 155, stroke="#b91c1c", stroke_width=4).roughen(4, 1.5))
+    doc.add(vs.line(305 - 10 * dx, 135, 305 + 10 * dx, 155, stroke="#b91c1c", stroke_width=4).roughen(4, 1.5))
 doc
 
 # %% [markdown]
@@ -81,4 +81,4 @@ doc
 
 # %%
 doc.save("05_treasure_map.svg")
-svg.registry.path_effect.unregister("spikes")
+vs.registry.path_effect.unregister("spikes")

@@ -7,36 +7,36 @@ from typing import Any
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter import scene3d
-from svgwriter.library.scene3d.materials import Material
+import vecscript as vs
+from vecscript import scene3d
+from vecscript.library.scene3d.materials import Material
 
 WIDTH, HEIGHT = 320.0, 240.0
 SIZE_OVERHEAD = 0.2
 """Largest share the saved world may add to a sphere scene's file."""
-_SVGWRITER_ATTRIBUTE = re.compile(r' (?:xmlns:)?svgwriter(?::\w+)?="[^"]*"')
+_VECSCRIPT_ATTRIBUTE = re.compile(r' (?:xmlns:)?vecscript(?::\w+)?="[^"]*"')
 
 
 def _world() -> scene3d.World:
     world = scene3d.World(background="#eef")
     world.add(scene3d.plane(4, 4, name="floor", material=scene3d.Flat("#888", double_sided=True)))
     pair = world.add(scene3d.Group3D(name="pair")).translate(0, 0.5, 0)
-    shared = scene3d.Lambert(svg.Color(0.9, 0.3, 0.2), ambient=0.4)
+    shared = scene3d.Lambert(vs.Color(0.9, 0.3, 0.2), ambient=0.4)
     pair.add(scene3d.sphere(name="ball", material=shared)).translate(0.8, 0, 0)
     pair.add(scene3d.box(name="box", material=shared)).rotate_y(20)
     pair.add(scene3d.box(name="hidden", material="flat")).visible = False
     return world
 
 
-def _reopen(doc: svg.Document) -> tuple[Any, list[str]]:
+def _reopen(doc: vs.Document) -> tuple[Any, list[str]]:
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
-        opened = svg.Document.from_string(doc.to_string())
-    return opened[0], [str(w.message) for w in caught if w.category is svg.errors.ComponentWarning]
+        opened = vs.Document.from_string(doc.to_string())
+    return opened[0], [str(w.message) for w in caught if w.category is vs.errors.ComponentWarning]
 
 
 def _saved(world: scene3d.Node, camera: scene3d.Camera, **options: Any) -> tuple[Any, scene3d.View3D]:
-    doc = svg.Document(WIDTH, HEIGHT)
+    doc = vs.Document(WIDTH, HEIGHT)
     view = doc.add(scene3d.View3D(world, camera, width=WIDTH, height=HEIGHT, **options))
     opened, notes = _reopen(doc)
     assert not notes
@@ -107,22 +107,22 @@ def test_a_camera_inside_the_world_stays_inside_it() -> None:
 
 
 def test_a_view_edited_by_another_program_opens_as_a_plain_group() -> None:
-    doc = svg.Document(WIDTH, HEIGHT)
+    doc = vs.Document(WIDTH, HEIGHT)
     doc.add(scene3d.View3D(_world(), scene3d.PerspectiveCamera(), width=WIDTH, height=HEIGHT))
     text = re.sub(r'(<path d="M)[-\d.]+', r"\g<1>1", doc.to_string(), count=1)
-    with pytest.warns(svg.errors.ComponentWarning, match="changed by another program"):
-        opened = svg.Document.from_string(text)
-    assert type(opened[0]) is svg.Group
+    with pytest.warns(vs.errors.ComponentWarning, match="changed by another program"):
+        opened = vs.Document.from_string(text)
+    assert type(opened[0]) is vs.Group
 
 
 def test_saved_mesh_data_is_compact() -> None:
     world = scene3d.World()
     world.add(scene3d.sphere(segments=32, rings=16))
-    doc = svg.Document(WIDTH, HEIGHT)
+    doc = vs.Document(WIDTH, HEIGHT)
     doc.add(scene3d.View3D(world, scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25, distance=4),
                            width=WIDTH, height=HEIGHT))
     text = doc.to_string()
-    plain = _SVGWRITER_ATTRIBUTE.sub("", text)
+    plain = _VECSCRIPT_ATTRIBUTE.sub("", text)
     assert "zlib" in text and len(text) - len(plain) < SIZE_OVERHEAD * len(plain)
 
 
@@ -130,15 +130,15 @@ def test_unregistered_materials_save_the_view_as_plain_svg() -> None:
     class Glow(Material):
         pass
 
-    doc = svg.Document(WIDTH, HEIGHT)
+    doc = vs.Document(WIDTH, HEIGHT)
     doc.add(scene3d.View3D(scene3d.box(material=Glow("gold")), scene3d.PerspectiveCamera()))
-    with pytest.warns(svg.errors.ComponentWarning, match="registered material"):
+    with pytest.warns(vs.errors.ComponentWarning, match="registered material"):
         text = doc.to_string()
-    assert "svgwriter:params" not in text
+    assert "vecscript:params" not in text
 
 
 def test_material_priority_of_older_files_reads_as_render_order() -> None:
-    from svgwriter.library.scene3d._saved import read_material
+    from vecscript.library.scene3d._saved import read_material
 
     material = read_material({"kind": "flat", "state": {"color": "red", "opacity": 1.0, "double_sided": False,
                                                         "priority": 3}})
@@ -174,14 +174,14 @@ def test_labels_and_the_ground_are_saved() -> None:
     world.add(scene3d.box()).translate(0, 0.6, 0)
     world.add(scene3d.Label3D("tag", size=0.4, color="accent", on_top=True, font_weight="bold", name="tag"))
     camera = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=30, distance=5)
-    doc = svg.Document(WIDTH, HEIGHT)
+    doc = vs.Document(WIDTH, HEIGHT)
     doc.add(scene3d.View3D(world, camera, width=WIDTH, height=HEIGHT))
     written = doc.to_string()
-    opened = next(element for element in svg.Document.from_string(written).root.iter()
+    opened = next(element for element in vs.Document.from_string(written).root.iter()
                   if isinstance(element, scene3d.View3D))
     assert opened.world.ground == world.ground  # type: ignore[attr-defined]
     tag = opened.world["tag"]
     assert isinstance(tag, scene3d.Label3D)
     assert (tag.text, tag.size, tag.color, tag.on_top, tag.face_camera, tag.font) == \
         ("tag", 0.4, "accent", True, True, {"font_weight": "bold"})
-    assert svg.Document.from_string(written).to_string() == written
+    assert vs.Document.from_string(written).to_string() == written

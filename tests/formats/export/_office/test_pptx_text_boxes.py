@@ -4,7 +4,7 @@ import io
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 pptx = pytest.importorskip("pptx")
 from pptx.dml.color import RGBColor  # noqa: E402
@@ -12,10 +12,10 @@ from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN  # noqa: E402
 from pptx.oxml import parse_xml  # noqa: E402
 from pptx.util import Emu, Inches, Pt  # noqa: E402
 
-from svgwriter.formats.export._office._constants import A_NS, THEME_RELATIONSHIP  # noqa: E402
-from svgwriter.formats.export._office._pptx_paragraphs import plain_paragraphs  # noqa: E402
-from svgwriter.formats.export._office._pptx_text import PptxText  # noqa: E402
-from svgwriter.formats.export._office._pptx_textbox import ascent_share  # noqa: E402
+from vecscript.formats.export._office._constants import A_NS, THEME_RELATIONSHIP  # noqa: E402
+from vecscript.formats.export._office._pptx_paragraphs import plain_paragraphs  # noqa: E402
+from vecscript.formats.export._office._pptx_text import PptxText  # noqa: E402
+from vecscript.formats.export._office._pptx_textbox import ascent_share  # noqa: E402
 from tests.formats.export._office.decks import deck_bytes  # noqa: E402
 
 LONG = "A long paragraph that should wrap inside its box rather than run off the edge of the slide."
@@ -34,8 +34,8 @@ def _box(slide, text=LONG, *, width=3.0, height=2.0, auto=MSO_AUTO_SIZE.NONE, wr
 
 
 def _blocks(data):
-    doc = svg.formats.reader("pptx").read(data)
-    assert isinstance(doc, svg.Document)
+    doc = vs.formats.reader("pptx").read(data)
+    assert isinstance(doc, vs.Document)
     return doc, [element for element in doc.root.iter() if isinstance(element, PptxText)]
 
 
@@ -59,7 +59,7 @@ def test_a_long_paragraph_wraps_inside_the_box():
     _, (block,) = _blocks(deck_bytes(lambda slide: _box(slide)))
     assert len(block.lines) > 2
     assert " ".join(block.lines) == LONG
-    assert block.bbox == svg.BBox(96, 96, 288, 192)
+    assert block.bbox == vs.BBox(96, 96, 288, 192)
     text = next(element for element in block.iter() if element.tag == "text")
     assert text.bbox.x + text.bbox.width <= 288 - 9.6 + 0.5
 
@@ -239,8 +239,8 @@ def test_round_trip_keeps_shape_autofit_and_wrap_none(auto, tag):
 
 
 def test_a_text_block_exports_as_a_wrapping_text_box():
-    doc = svg.Document(400, 200)
-    doc.add(svg.TextBlock("one two three four five six", width=120, padding=6, align="center",
+    doc = vs.Document(400, 200)
+    doc.add(vs.TextBlock("one two three four five six", width=120, padding=6, align="center",
                           font_size=16, text_fill="red")).translate(20, 30)
     (body,) = _body(doc.export("pptx"))
     written, _ = _settings(body)
@@ -253,9 +253,9 @@ def test_a_text_block_exports_as_a_wrapping_text_box():
 
 
 def test_text_kerns_in_powerpoint_as_it_was_measured():
-    doc = svg.Document(width=400, height=200)
-    doc.add(svg.Text("AVATAR", x=10, y=50, font_size=30))
-    doc.add(svg.Text("To Ty", x=10, y=120, font_size=30, style="font-kerning: none"))
+    doc = vs.Document(width=400, height=200)
+    doc.add(vs.Text("AVATAR", x=10, y=50, font_size=30))
+    doc.add(vs.Text("To Ty", x=10, y=120, font_size=30, style="font-kerning: none"))
     deck = pptx.Presentation(io.BytesIO(doc.export("pptx")))
     kerns = {shape.text_frame.text: shape.text_frame.paragraphs[0].runs[0].font._rPr.get("kern")
              for shape in deck.slides[0].shapes if shape.has_text_frame}
@@ -274,9 +274,9 @@ def test_never_kern_reads_back_as_font_kerning_none():
 
 
 def test_text_block_kerning_round_trips_through_powerpoint():
-    doc = svg.Document(width=400, height=200)
+    doc = vs.Document(width=400, height=200)
     doc.add(PptxText(plain_paragraphs("To Ty", 20, kerning=False), width=200))
-    doc.add(svg.TextBlock("AVATAR", width=200, y=100, style="font-kerning: none"))
+    doc.add(vs.TextBlock("AVATAR", width=200, y=100, style="font-kerning: none"))
     kerns = [run.get("kern") for body in _body(doc.export("pptx"))
              for run in body.iter(f"{{{A_NS}}}rPr")]
     assert kerns == ["0", "0"]
@@ -330,13 +330,13 @@ def test_theme_font_references_read_as_the_theme_typefaces():
     data = deck_bytes(build)
     _, (block,) = _blocks(data)
     major = pptx.Presentation(io.BytesIO(data)).slide_masters[0].part
-    from svgwriter.formats.export._office._pptx_read import read_theme_fonts
+    from vecscript.formats.export._office._pptx_read import read_theme_fonts
 
     assert block.paragraphs[0].runs[0].family == read_theme_fonts(major)["+mj-lt"]
 
 
 def _theme_fonts(data):
-    from svgwriter.formats.export._office._pptx_read import read_theme_fonts
+    from vecscript.formats.export._office._pptx_read import read_theme_fonts
 
     return read_theme_fonts(pptx.Presentation(io.BytesIO(data)).slide_masters[0].part)
 
@@ -366,7 +366,7 @@ def test_title_placeholders_read_in_the_theme_heading_font():
 
 @pytest.mark.parametrize("family", ["Arial", "Times New Roman", "Georgia", "Yu Gothic"])
 def test_free_text_sits_on_its_baseline_by_the_font_ascent_share(family):
-    doc = svg.Document(200, 100)
+    doc = vs.Document(200, 100)
     doc.text("H", x=10, y=60, font_size=48, font_family=family)
     data = doc.export("pptx")
     assert isinstance(data, bytes)
@@ -380,7 +380,7 @@ def test_free_text_sits_on_its_baseline_by_the_font_ascent_share(family):
 
 def test_box_paragraphs_end_in_their_own_font_and_place_the_first_baseline_by_it():
     box = PptxText(plain_paragraphs("H", 48, family="Georgia"), width=100, height=100)
-    doc = svg.Document(200, 200)
+    doc = vs.Document(200, 200)
     doc.add(box)
     data = doc.export("pptx")
     _, (back,) = _blocks(data)

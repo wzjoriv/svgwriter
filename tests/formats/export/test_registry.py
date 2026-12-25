@@ -5,53 +5,53 @@ import gzip
 import numpy as np
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 
-def drawing() -> svg.Document:
-    doc = svg.Document(40, 20)
+def drawing() -> vs.Document:
+    doc = vs.Document(40, 20)
     doc.rect(0, 0, 40, 20, fill="red", id="bg")
-    doc.link(href="https://example.org").add(svg.Circle(10, 10, 5, fill="blue"))
+    doc.link(href="https://example.org").add(vs.Circle(10, 10, 5, fill="blue"))
     return doc
 
 
 class TestRegistry:
     def test_builtin_formats_and_lookup(self) -> None:
-        names = set(svg.formats.writers())
+        names = set(vs.formats.writers())
         assert {"svg", "svgz", "png", "jpeg", "webp", "pdf", "tikz", "eps"} <= names
-        assert svg.formats.writer("x/y/figure.JPG").name == "jpeg"
-        assert svg.formats.writer(".tex").name == "tikz" and svg.formats.writer("PNG").name == "png"
-        assert svg.formats.get("png").description
-        assert svg.formats.writer("a.svgz").name == "svgz" and svg.formats.reader("a.svgz").name == "svg"
-        assert svg.formats.reader("md").name == "markdown" and svg.formats.writer("jpg").name == "jpeg"
+        assert vs.formats.writer("x/y/figure.JPG").name == "jpeg"
+        assert vs.formats.writer(".tex").name == "tikz" and vs.formats.writer("PNG").name == "png"
+        assert vs.formats.get("png").description
+        assert vs.formats.writer("a.svgz").name == "svgz" and vs.formats.reader("a.svgz").name == "svg"
+        assert vs.formats.reader("md").name == "markdown" and vs.formats.writer("jpg").name == "jpeg"
 
     def test_unknown_format(self) -> None:
         with pytest.raises(ValueError, match="no format can write 'figure.xyz'"):
-            svg.formats.writer("figure.xyz")
+            vs.formats.writer("figure.xyz")
         with pytest.raises(KeyError, match="did you mean .*'png'"):
-            svg.formats.writer("pnf")
-        with pytest.raises(svg.errors.UnknownNameError, match="no format can read"):
-            svg.formats.reader("x.emf")
+            vs.formats.writer("pnf")
+        with pytest.raises(vs.errors.UnknownNameError, match="no format can read"):
+            vs.formats.reader("x.emf")
 
     def test_register_custom_and_duplicates(self) -> None:
-        class Count(svg.formats.Format, name="count-test", extensions=(".cnt",), binary=False):
+        class Count(vs.formats.Format, name="count-test", extensions=(".cnt",), binary=False):
             """Number of top-level elements."""
 
             def write(self, document, **options):
                 return str(len(document))
 
-        assert drawing().export("count-test") == "2" and svg.formats.writer("a.cnt").description.startswith("Number")
-        assert svg.formats.writer("a.cnt").writable and not svg.formats.get("count-test").readable
+        assert drawing().export("count-test") == "2" and vs.formats.writer("a.cnt").description.startswith("Number")
+        assert vs.formats.writer("a.cnt").writable and not vs.formats.get("count-test").readable
         with pytest.raises(ValueError, match="already registered"):
-            type("Again", (svg.formats.Format,), {}, name="count-test")
+            type("Again", (vs.formats.Format,), {}, name="count-test")
         with pytest.raises(NotImplementedError, match="cannot be read"):
-            svg.formats.get("count-test").read(b"")
-        svg.registry.format.unregister("count-test")
-        assert "count-test" not in svg.formats.list()
+            vs.formats.get("count-test").read(b"")
+        vs.registry.format.unregister("count-test")
+        assert "count-test" not in vs.formats.list()
         with pytest.raises(KeyError, match="unknown format 'count-test'"):
-            svg.registry.format.unregister("count-test")
+            vs.registry.format.unregister("count-test")
         with pytest.raises(KeyError, match="built in"):
-            svg.registry.format.unregister("png")
+            vs.registry.format.unregister("png")
 
     def test_save_and_open_round_trip(self, tmp_path) -> None:
         doc = drawing()
@@ -59,10 +59,10 @@ class TestRegistry:
             doc.save(tmp_path / name)
             assert (tmp_path / name).stat().st_size > 0
         assert gzip.decompress((tmp_path / "a.svgz").read_bytes()).startswith(b"<?xml")
-        again = svg.Document.open(tmp_path / "a.svgz")
+        again = vs.Document.open(tmp_path / "a.svgz")
         assert again["bg"].tag == "rect" and 'href="https://example.org"' in again.to_string()
-        image = svg.Document.open(tmp_path / "a.png")
-        assert isinstance(image[0], svg.Image) and image[0].shape == (20, 40)
+        image = vs.Document.open(tmp_path / "a.png")
+        assert isinstance(image[0], vs.Image) and image[0].shape == (20, 40)
         assert np.allclose(image.rasterize()[2, 30], (1, 0, 0, 1), atol=0.02)
 
     def test_explicit_format_overrides_extension(self, tmp_path) -> None:
@@ -105,16 +105,16 @@ class TestFormats:
 
     def test_formats_without_images_warn_about_them(self) -> None:
         doc = drawing()
-        doc += svg.Image(np.zeros((2, 2, 3)))
+        doc += vs.Image(np.zeros((2, 2, 3)))
         with pytest.warns(UserWarning, match="<image>"):
             doc.export("tikz")
 
     def test_flatten_transforms_opacity_and_paint_fallbacks(self) -> None:
-        from svgwriter._internal._flat._flatten import flatten
+        from vecscript._internal._flat._flatten import flatten
 
-        doc = svg.Document(100, 100)
+        doc = vs.Document(100, 100)
         g = doc.group(opacity=0.5).translate(10, 0)
-        g.add(svg.Rect(0, 0, 10, 10, fill=svg.LinearGradient.horizontal("lime", "red"), stroke="black",
+        g.add(vs.Rect(0, 0, 10, 10, fill=vs.LinearGradient.horizontal("lime", "red"), stroke="black",
                        stroke_width=2)).scale(2, about=(0, 0))
         doc.rect(0, 0, 1, 1, fill="none", display="none")
         (item,) = flatten(doc).items
@@ -122,16 +122,16 @@ class TestFormats:
         assert item.fill_opacity == 0.5 and item.stroke_width == pytest.approx(4)
 
 
-def _losses(doc: svg.Document, *expected: str) -> list[str]:
+def _losses(doc: vs.Document, *expected: str) -> list[str]:
     import warnings
 
-    with warnings.catch_warnings(record=True) as caught, svg.formats.expect_losses(*expected):
+    with warnings.catch_warnings(record=True) as caught, vs.formats.expect_losses(*expected):
         warnings.simplefilter("always")
         doc.export("png")
-    return [str(w.message) for w in caught if w.category is svg.errors.ExportLossWarning]
+    return [str(w.message) for w in caught if w.category is vs.errors.ExportLossWarning]
 
 
-def _card() -> svg.Document:
+def _card() -> vs.Document:
     doc = drawing()
     doc.rect(0, 0, 5, 5).interact.hover(fill="gold")
     return doc
@@ -144,12 +144,12 @@ class TestExpectLosses:
         assert _losses(_card(), "HOVER", "links") == []
 
     def test_blocks_nest_and_end(self) -> None:
-        with svg.formats.expect_losses("hover"):
+        with vs.formats.expect_losses("hover"):
             assert _losses(_card(), "links") == []
             assert _losses(_card()) == ["png: 1 link dropped"]
         assert len(_losses(_card())) == 1 and "hover" in _losses(_card())[0]
 
     def test_names_are_strings(self) -> None:
         with pytest.raises(TypeError, match=r"expect_losses\('hover', 'links'\); got list"):
-            with svg.formats.expect_losses(["hover"]):  # type: ignore[arg-type]
+            with vs.formats.expect_losses(["hover"]):  # type: ignore[arg-type]
                 pass

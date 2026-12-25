@@ -7,9 +7,9 @@ from typing import Any
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter import scene3d
-from svgwriter.library.scene3d.render import render
+import vecscript as vs
+from vecscript import scene3d
+from vecscript.library.scene3d.render import render
 
 SIZE = 200.0
 
@@ -19,8 +19,8 @@ def _orbit(*, azimuth: float = 30.0, elevation: float = 25.0, distance: float = 
 
 
 def test_space_imports_nothing_until_used() -> None:
-    code = ("import sys, svgwriter as svg; assert 'svgwriter.library.scene3d.world' not in sys.modules;"
-            "svg.scene3d.World; assert 'svgwriter.library.scene3d.world' in sys.modules")
+    code = ("import sys, vecscript as vs; assert 'vecscript.library.scene3d.world' not in sys.modules;"
+            "vs.scene3d.World; assert 'vecscript.library.scene3d.world' in sys.modules")
     subprocess.run([sys.executable, "-c", code], check=True)
 
 
@@ -97,9 +97,9 @@ def test_closed_primitives_face_outwards(make) -> None:
 
 
 def test_primitives_are_registered_and_check_sizes() -> None:
-    assert {"box", "sphere", "plane"} <= set(svg.registry.shape3d.list())
-    assert svg.registry.shape3d.get("box") is scene3d.box
-    assert {"flat", "lambert"} <= set(svg.registry.material.list())
+    assert {"box", "sphere", "plane"} <= set(vs.registry.shape3d.list())
+    assert vs.registry.shape3d.get("box") is scene3d.box
+    assert {"flat", "lambert"} <= set(vs.registry.material.list())
     with pytest.raises(ValueError, match="positive"):
         scene3d.box(0)
     with pytest.raises(ValueError, match="segments >= 3"):
@@ -107,15 +107,15 @@ def test_primitives_are_registered_and_check_sizes() -> None:
 
 
 def test_a_registered_material_is_used_by_name() -> None:
-    @svg.registry.material(name="snow")
+    @vs.registry.material(name="snow")
     def snow() -> scene3d.Material:
         return scene3d.Flat("white")
 
     try:
         assert scene3d.box(material="snow").material.rgb == (1.0, 1.0, 1.0)
     finally:
-        svg.registry.material.unregister("snow")
-    with pytest.raises(svg.errors.UnknownNameError):
+        vs.registry.material.unregister("snow")
+    with pytest.raises(vs.errors.UnknownNameError):
         scene3d.box(material="snowy")
 
 
@@ -124,7 +124,7 @@ def test_mesh_checks_its_arrays_and_bakes_transforms() -> None:
         scene3d.Mesh([[0, 0]], [[0, 0, 0]])
     with pytest.raises(ValueError, match="name vertices"):
         scene3d.Mesh([[0, 0, 0]], [[0, 1, 2]])
-    mirrored = scene3d.box().transformed(svg.Matrix3D.scale(-1, 1, 1))
+    mirrored = scene3d.box().transformed(vs.Matrix3D.scale(-1, 1, 1))
     centers = mirrored.vertices[mirrored.faces].mean(axis=1)
     assert ((mirrored.face_normals * centers).sum(axis=1) > 0).all()
 
@@ -164,43 +164,43 @@ def test_lambert_lights_faces_turned_to_the_key_light() -> None:
 
 def test_theme_palette_names_follow_the_active_theme() -> None:
     material = scene3d.Flat("accent")
-    with svg.themes.default.dark:
-        assert material.rgb == svg.themes.default.dark.palette["accent"].rgb
-    assert material.rgb == svg.themes.default.palette["accent"].rgb
+    with vs.themes.default.dark:
+        assert material.rgb == vs.themes.default.dark.palette["accent"].rgb
+    assert material.rgb == vs.themes.default.palette["accent"].rgb
 
 
 def test_palette_names_follow_the_document_theme_when_written() -> None:
-    dark, light = svg.themes.default.dark.palette["accent"].hex, svg.themes.default.palette["accent"].hex
-    doc = svg.Document(100, 100, color_scheme="dark")
+    dark, light = vs.themes.default.dark.palette["accent"].hex, vs.themes.default.palette["accent"].hex
+    doc = vs.Document(100, 100, color_scheme="dark")
     view = doc.add(scene3d.View3D(scene3d.box(material=scene3d.Lambert("accent")), _orbit(), width=100, height=100))
     view.translate(5, 0)
     written = doc.to_string()
     assert "translate" in written and light.lower() not in written.lower()
     assert view.faces and doc.to_string() == written
-    flat = svg.Document(100, 100, color_scheme="dark")
+    flat = vs.Document(100, 100, color_scheme="dark")
     flat.add(scene3d.View3D(scene3d.box(material=scene3d.Flat("accent")), _orbit(), width=100, height=100))
     assert dark.lower() in flat.to_string().lower()
 
 
 def test_palette_names_in_a_scene_build_use_the_scene_theme() -> None:
-    class Night(svg.video.Scene):
-        width, height, theme = 100, 100, svg.themes.get("default").dark
+    class Night(vs.video.Scene):
+        width, height, theme = 100, 100, vs.themes.get("default").dark
 
-        def build(self, doc: svg.Document) -> None:
+        def build(self, doc: vs.Document) -> None:
             doc.add(scene3d.View3D(scene3d.box(material=scene3d.Flat("accent")), _orbit(), width=100, height=100))
 
     written = Night().document.to_string().lower()
-    assert svg.themes.default.dark.palette["accent"].hex.lower() in written
-    assert svg.themes.default.palette["accent"].hex.lower() not in written
+    assert vs.themes.default.dark.palette["accent"].hex.lower() in written
+    assert vs.themes.default.palette["accent"].hex.lower() not in written
 
 
 def test_a_palette_name_only_the_document_theme_has_is_read_when_written() -> None:
-    brand = svg.themes.get("default").replace(name="brand", palette={"brand": "#123456"})
-    doc = svg.Document(100, 100, theme=brand)
+    brand = vs.themes.get("default").replace(name="brand", palette={"brand": "#123456"})
+    doc = vs.Document(100, 100, theme=brand)
     view = doc.add(scene3d.View3D(scene3d.box(material=scene3d.Flat("brand")), _orbit(), width=100, height=100))
     assert "#123456" in doc.to_string().lower()
     assert view.faces and view.faces[0].fill != "#123456"
-    stray = svg.Document(100, 100)
+    stray = vs.Document(100, 100)
     stray.add(scene3d.View3D(scene3d.box(material=scene3d.Flat("brandx")), _orbit(), width=100, height=100))
     with pytest.raises(ValueError, match="brandx"):
         stray.to_string()
@@ -217,12 +217,12 @@ def test_view_is_a_group_sized_to_the_viewport() -> None:
     world = scene3d.World(background="white")
     world.add(scene3d.sphere(segments=12, rings=6))
     view = scene3d.View3D(world, _orbit(), width=300, height=150)
-    assert isinstance(view, svg.Group) and view.bbox == svg.BBox(0, 0, 300, 150)
+    assert isinstance(view, vs.Group) and view.bbox == vs.BBox(0, 0, 300, 150)
     assert view.world is world and view.camera is not None
     background = view.children[0]
-    assert isinstance(background, svg.Rect) and background.fill == svg.Color("white")
+    assert isinstance(background, vs.Rect) and background.fill == vs.Color("white")
     assert all(face.tag == "path" for face in view.faces)
-    doc = svg.Document(300, 150)
+    doc = vs.Document(300, 150)
     doc.add(view)
     pixels = doc.to_object("numpy")
     assert pixels.shape[:2] == (150, 300) and pixels[75, 150, 2] > pixels[75, 150, 0]
@@ -252,18 +252,18 @@ def test_translucent_faces_skip_the_seam_stroke() -> None:
 
 @pytest.mark.parametrize("item", [scene3d.World(), scene3d.box(), scene3d.Group3D(), scene3d.Node(),
                                   scene3d.PerspectiveCamera(position=(3, 3, 5)), scene3d.OrthographicCamera(),
-                                  scene3d.Flat(), scene3d.Lambert("accent"), svg.registry.shape3d,
-                                  svg.registry.material])
+                                  scene3d.Flat(), scene3d.Lambert("accent"), vs.registry.shape3d,
+                                  vs.registry.material])
 def test_previews(item: Any) -> None:
     assert item._repr_svg_().startswith("<svg")
-    doc = svg.Document()
+    doc = vs.Document()
     assert not doc.add(item).visual_bbox.empty
 
 
 def test_surface_is_a_height_grid_facing_up() -> None:
     heights = np.array([[0.0, 0.2, 0.0], [0.1, 1.0, 0.3]])
     mesh = scene3d.surface(heights, 4, 2)
-    assert "surface" in svg.registry.shape3d.list()
+    assert "surface" in vs.registry.shape3d.list()
     assert mesh.vertices.shape == (6, 3) and mesh.faces.shape == (4, 3)
     assert mesh.vertices[:, 1].reshape(2, 3).tolist() == heights.tolist()
     assert (mesh.face_normals[:, 1] > 0).all() and mesh.material.double_sided
@@ -274,7 +274,7 @@ def test_surface_is_a_height_grid_facing_up() -> None:
 
 
 def _fills(view: scene3d.View3D) -> list[str]:
-    return [svg.Color.from_string(str(face.fill)).hex for face in view.faces]
+    return [vs.Color.from_string(str(face.fill)).hex for face in view.faces]
 
 
 def test_face_colors_replace_the_material_color_and_keep_its_shading() -> None:
@@ -288,7 +288,7 @@ def test_face_colors_replace_the_material_color_and_keep_its_shading() -> None:
     with pytest.raises(ValueError, match="one color per face"):
         scene3d.Mesh([[0, 0, 0], [1, 0, 0], [0, 1, 0]], [[0, 1, 2]], face_colors=["red", "blue"])
     box = scene3d.box()
-    moved = scene3d.Mesh(box.vertices, box.faces, face_colors=["red"] * 6).transformed(svg.Matrix3D.scale(2, 2, 2))
+    moved = scene3d.Mesh(box.vertices, box.faces, face_colors=["red"] * 6).transformed(vs.Matrix3D.scale(2, 2, 2))
     assert moved.face_colors is not None and moved.face_colors.shape == (6, 3)
 
 
@@ -297,7 +297,7 @@ def test_a_world_light_stays_put_as_the_camera_turns() -> None:
 
     def lit_side(azimuth: float, light: tuple[float, float, float] | None) -> float:
         view = scene3d.View3D(ball, _orbit(azimuth=azimuth, elevation=0), width=100, height=100, light=light)
-        brightest = max(view.faces, key=lambda face: sum(svg.Color(str(face.fill)).rgb))
+        brightest = max(view.faces, key=lambda face: sum(vs.Color(str(face.fill)).rgb))
         box = brightest.bbox
         assert not box.empty
         return box.center.x - view.project((0, 0, 0)).x

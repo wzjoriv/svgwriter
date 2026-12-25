@@ -2,15 +2,15 @@
 
 import csv
 
-import svgwriter as svg
+import vecscript as vs
 
 
-def schedule(width: float, *, family: svg.Typeface, gap: float) -> svg.Grid:
+def schedule(width: float, *, family: vs.Typeface, gap: float) -> vs.Grid:
     """One row per step, *width* mm wide: the time in bold, then what happens."""
-    with svg.Project.current().asset("data/schedule.csv").open(encoding="utf-8") as file:
+    with vs.Project.current().asset("data/schedule.csv").open(encoding="utf-8") as file:
         rows = list(csv.DictReader(file))
     cells = []
     for row in rows:
-        cells += [svg.text(row["time"], font_family=family, font_weight="bold").as_role("text"),
-                  svg.text(row["activity"], font_family=family).as_role("text")]
-    return svg.Grid(*cells, columns=["auto", "1fr"], gap=(8, gap), width=width, align="start")
+        cells += [vs.text(row["time"], font_family=family, font_weight="bold").as_role("text"),
+                  vs.text(row["activity"], font_family=family).as_role("text")]
+    return vs.Grid(*cells, columns=["auto", "1fr"], gap=(8, gap), width=width, align="start")

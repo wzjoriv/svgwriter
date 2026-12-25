@@ -7,10 +7,10 @@ import lcms2
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter import formats
-from svgwriter._internal._color._icc_embedded import embed_profile, embedded_profile
-from svgwriter._internal._color._icc_output import output_profile
+import vecscript as vs
+from vecscript import formats
+from vecscript._internal._color._icc_embedded import embed_profile, embedded_profile
+from vecscript._internal._color._icc_output import output_profile
 
 Image = pytest.importorskip("PIL.Image")
 
@@ -24,8 +24,8 @@ def cmyk_profile() -> bytes:
     return Profile.from_space(spaces.cmyk).to_bytes()
 
 
-def red() -> svg.Document:
-    doc = svg.Document(8, 4)
+def red() -> vs.Document:
+    doc = vs.Document(8, 4)
     doc.rect(0, 0, 8, 4, fill="red")
     return doc
 
@@ -77,9 +77,9 @@ def test_a_large_profile_spans_several_jpeg_segments():
 
 
 def test_an_animated_png_carries_the_profile_and_converted_frames():
-    doc = svg.Document(20, 10)
+    doc = vs.Document(20, 10)
     ball = doc.circle(5, 5, 4, fill="red")
-    ball.add(svg.Animate(attribute_name="cx", from_=5, to=15, dur=1))
+    ball.add(vs.Animate(attribute_name="cx", from_=5, to=15, dur=1))
     data = doc.export("png", animate=True, fps=4, icc="display-p3")
     assert b"acTL" in data and data.count(b"iCCP") == 1
     assert np.asarray(opened(data).convert("RGBA"))[5, 5, :3].tolist() == pytest.approx(P3_RED, abs=2)
@@ -90,12 +90,12 @@ def test_cmyk_tiff_writes_ink_on_a_white_page(cmyk_profile):
     assert image.mode == "CMYK" and image.info["dpi"] == pytest.approx((300, 300))
     cyan, magenta, yellow, _ = np.asarray(image)[0, 0].tolist()
     assert cyan < 20 and magenta > 200 and yellow > 200
-    blank = np.asarray(opened(svg.Document(4, 4).export("tiff", icc=cmyk_profile)))
+    blank = np.asarray(opened(vs.Document(4, 4).export("tiff", icc=cmyk_profile)))
     assert blank.max() == 0
 
 
 def test_tiff_keeps_alpha_and_resolution_without_a_profile():
-    image = opened(svg.Document(6, 3).export("tiff", scale=2))
+    image = opened(vs.Document(6, 3).export("tiff", scale=2))
     assert image.mode == "RGBA" and image.size == (12, 6) and image.info["dpi"] == pytest.approx((192, 192))
     assert "icc_profile" not in image.info
 
@@ -130,7 +130,7 @@ def test_pdf_srgb_output_intent_is_an_incremental_update():
 
 
 def test_pdf_cmyk_output_intent_names_the_print_condition(cmyk_profile):
-    data = svg.Document.export_all([red(), red()], "pdf", icc=cmyk_profile)
+    data = vs.Document.export_all([red(), red()], "pdf", icc=cmyk_profile)
     assert b"/S /GTS_PDFX" in data and b"/N 4" in data and data.count(b"/Type /Page\n") == 2
     _check_xref(data)
 
@@ -153,7 +153,7 @@ def test_tiff_takes_a_rendering_intent(cmyk_profile):
 
 
 def test_srgb_below_zero_mirrors_like_css():
-    from svgwriter._internal._color._icc import pixels_to_srgb
+    from vecscript._internal._color._icc import pixels_to_srgb
 
     p3 = lcms2.Profile.get("Display P3")
     red = pixels_to_srgb(p3, np.array([[[255, 0, 0, 255]]], np.uint8))[0, 0]
@@ -161,13 +161,13 @@ def test_srgb_below_zero_mirrors_like_css():
 
 
 def test_srgb_to_cmyk_keeps_black_to_the_black_plate():
-    from svgwriter._internal._color._icc import coated_cmyk, srgb_to_values
+    from vecscript._internal._color._icc import coated_cmyk, srgb_to_values
 
     ink = srgb_to_values(coated_cmyk(), np.array([[0.0, 0.0, 0.0], [1.0, 1.0, 1.0]]))
     assert np.allclose(ink, [[0.0, 0.0, 0.0, 1.0], [0.0, 0.0, 0.0, 0.0]], atol=1e-3)
 
 
 def test_the_coated_press_is_built_once():
-    from svgwriter._internal._color._icc import coated_cmyk
+    from vecscript._internal._color._icc import coated_cmyk
 
     assert coated_cmyk() is coated_cmyk()

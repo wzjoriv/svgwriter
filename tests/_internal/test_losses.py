@@ -4,24 +4,24 @@ import warnings
 
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._losses import lost, reporting
+import vecscript as vs
+from vecscript._internal._losses import lost, reporting
 
 
-def _doc() -> svg.Document:
-    doc = svg.Document(120, 80)
+def _doc() -> vs.Document:
+    doc = vs.Document(120, 80)
     doc.rect(10, 10, 40, 20, id="b", fill="teal").interact.hover(fill="tomato")
-    doc.circle(100, 60, 8, filter=svg.filters.blur(2))
-    doc.circle(60, 60, 8, filter=svg.filters.drop_shadow())
+    doc.circle(100, 60, 8, filter=vs.filters.blur(2))
+    doc.circle(60, 60, 8, filter=vs.filters.drop_shadow())
     doc.text("Neon", x=60, y=40).effect.neon()
     return doc
 
 
-def _losses(doc: svg.Document, format: str, **options: object) -> list[str]:
+def _losses(doc: vs.Document, format: str, **options: object) -> list[str]:
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         doc.export(format, **options)
-    return [str(w.message) for w in caught if w.category is svg.errors.ExportLossWarning]
+    return [str(w.message) for w in caught if w.category is vs.errors.ExportLossWarning]
 
 
 def test_one_grouped_report_per_export() -> None:
@@ -41,7 +41,7 @@ def test_drop_fallback_counts_elements_not_leaves() -> None:
 
 @pytest.mark.parametrize("format", ["pdf", "png"])
 def test_still_formats_report_hover(format: str) -> None:
-    doc = svg.Document(20, 20)
+    doc = vs.Document(20, 20)
     doc.rect(0, 0, 10, 10, id="a").interact.hover(fill="red")
     doc.rect(10, 0, 10, 10, id="b").interact.highlight()
     assert _losses(doc, format) == [f"{format}: 2 hover interactions dropped (resting state)"]

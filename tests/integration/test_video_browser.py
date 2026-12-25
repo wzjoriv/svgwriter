@@ -11,7 +11,7 @@ from typing import Any
 import numpy as np
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 pytestmark = [pytest.mark.slow, pytest.mark.ffmpeg]
 
@@ -19,7 +19,7 @@ sync_api = pytest.importorskip("playwright.sync_api")
 PIL = pytest.importorskip("PIL.Image")
 
 BLUE = (0.1, 0.5, 0.9)
-RED = svg.elements.FeColorMatrix(type="matrix", values="0 0 0 0 1  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0")
+RED = vs.elements.FeColorMatrix(type="matrix", values="0 0 0 0 1  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0")
 
 
 def _launch(playwright):
@@ -35,13 +35,13 @@ def _launch(playwright):
 @pytest.mark.parametrize("suffix", [".webm", ".mp4"])
 @pytest.mark.parametrize("filtered", [False, True])
 def test_video_plays_over_its_poster(tmp_path, suffix: str, filtered: bool) -> None:
-    svg.video.Footage.from_array(np.ones((12, 32, 64, 3)) * np.array(BLUE), fps=6).save(tmp_path / f"blue{suffix}")
-    doc = svg.Document(100, 50)
+    vs.video.Footage.from_array(np.ones((12, 32, 64, 3)) * np.array(BLUE), fps=6).save(tmp_path / f"blue{suffix}")
+    doc = vs.Document(100, 50)
     doc.rect(0, 0, 100, 50, fill="white")
     extra: dict[str, Any] = {"filter": doc.filter(RED)} if filtered else {}
     video = doc.video(tmp_path / f"blue{suffix}", 10, 10, 64, 32, **extra)
     video.src = f"blue{suffix}"
-    video.attributes["xlink:href"] = svg.Image(np.full((32, 64, 3), 0.3)).pixels
+    video.attributes["xlink:href"] = vs.Image(np.full((32, 64, 3), 0.3)).pixels
     doc.save(tmp_path / "page.svg")
     with sync_api.sync_playwright() as p:
         browser = _launch(p)

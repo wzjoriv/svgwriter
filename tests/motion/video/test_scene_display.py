@@ -1,9 +1,9 @@
 """What a scene shows in a notebook: the animation, or the moment the user moved it to."""
 
-import svgwriter as svg
+import vecscript as vs
 
 
-class Slide(svg.video.Scene):
+class Slide(vs.video.Scene):
     width, height, fps, duration = 40, 10, 4, 1.0
 
     def build(self, doc):

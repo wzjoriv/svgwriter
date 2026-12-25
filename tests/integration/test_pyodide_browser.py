@@ -1,8 +1,8 @@
-"""svgwriter in real Pyodide, in headless Chromium: the wheel built from this checkout, installed with micropip.
+"""vecscript in real Pyodide, in headless Chromium: the wheel built from this checkout, installed with micropip.
 
 Drawing, saving, rasterizing through CanvasKit, video through WebCodecs and the page's clipboard, each as a user
 writes it. Pyodide and CanvasKit come from jsDelivr, so this needs the network; it runs only when
-``SVGWRITER_PYODIDE_TESTS`` is set (the weekly ``pyodide`` CI job), with ``playwright`` and its Chromium installed.
+``VECSCRIPT_PYODIDE_TESTS`` is set (the weekly ``pyodide`` CI job), with ``playwright`` and its Chromium installed.
 """
 
 from __future__ import annotations
@@ -21,14 +21,14 @@ from typing import Any
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 PYODIDE_VERSION = "314.0.8"
-"""The Pyodide release svgwriter is checked against; 314 is the first whose micropip installs PEP 783 wheels."""
+"""The Pyodide release vecscript is checked against; 314 is the first whose micropip installs PEP 783 wheels."""
 PYODIDE_URL = f"https://cdn.jsdelivr.net/pyodide/v{PYODIDE_VERSION}/full/pyodide.js"
-ENABLE = "SVGWRITER_PYODIDE_TESTS"
+ENABLE = "VECSCRIPT_PYODIDE_TESTS"
 ROOT = Path(__file__).resolve().parents[2]
-SOURCES = ("pyproject.toml", "README.md", "LICENSE", "svgwriter")
+SOURCES = ("pyproject.toml", "README.md", "LICENSE", "vecscript")
 """What the wheel is built from, copied out first so the build leaves nothing in the checkout."""
 BOOT_TIMEOUT = 300_000
 """Milliseconds for Pyodide, the wheel and its dependencies to load."""
@@ -53,7 +53,7 @@ window.runSync = (code) => settle(() => pyodide.runPython(code));
 window.ready = (async () => {{
   window.pyodide = await loadPyodide();
   await pyodide.loadPackage("micropip");
-  return runAsync("import micropip\\nawait micropip.install('{wheel}')\\nimport svgwriter as svg\\nsvg.__version__");
+  return runAsync("import micropip\\nawait micropip.install('{wheel}')\\nimport vecscript as vs\\nsvg.__version__");
 }})();
 document.getElementById("act").onclick = () => {{
   window.clicked = window.pending.sync ? runSync(window.pending.code) : runAsync(window.pending.code);
@@ -63,7 +63,7 @@ document.getElementById("act").onclick = () => {{
 
 
 class Page:
-    """Pyodide with svgwriter on a page; Python runs as a page script would run it."""
+    """Pyodide with vecscript on a page; Python runs as a page script would run it."""
 
     def __init__(self, page: Any, version: str) -> None:
         self.page = page
@@ -103,7 +103,7 @@ def pyodide(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Page]:
             shutil.copy2(ROOT / name, source / name)
     subprocess.run([sys.executable, "-m", "pip", "wheel", "--no-deps", "-q", "-w", str(site), str(source)],
                    check=True, capture_output=True)
-    wheel = next(site.glob("pysvgwriter-*.whl")).name
+    wheel = next(site.glob("vecscript-*.whl")).name
     handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(site))
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
     server.RequestHandlerClass.log_message = lambda *args: None  # type: ignore[method-assign]
@@ -132,8 +132,8 @@ def pyodide(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Page]:
 def unloaded(pyodide: Page) -> Page:
     """The page with CanvasKit dropped, as before the first drawing."""
     pyodide.run("""
-from svgwriter._internal._backend._canvaskit import install
-from svgwriter._internal._backend._registry import _forget_loaded
+from vecscript._internal._backend._canvaskit import install
+from vecscript._internal._backend._registry import _forget_loaded
 install(None)
 _forget_loaded()
 """)
@@ -145,8 +145,8 @@ def _promise_integration(page: Page) -> bool:
 
 
 DRAWING = """
-import svgwriter as svg
-doc = svg.Document(120, 60)
+import vecscript as vs
+doc = vs.Document(120, 60)
 doc.rect(0, 0, 120, 60, fill="teal")
 doc.circle(30, 30, 20, fill="gold")
 label = doc.text("Hello", x=60, y=36, font_size=16)
@@ -154,13 +154,13 @@ label = doc.text("Hello", x=60, y=36, font_size=16)
 
 
 def test_micropip_installs_the_wheel(pyodide: Page) -> None:
-    assert pyodide.version == svg.__version__
+    assert pyodide.version == vs.__version__
 
 
 def test_documents_build_and_save_as_svg_without_canvaskit(unloaded: Page) -> None:
     unloaded.run(DRAWING + "doc.save('/tmp/drawing.svg')")
     assert unloaded.run("open('/tmp/drawing.svg').read().count('<circle')") == "1"
-    assert unloaded.run("from svgwriter._internal._backend._canvaskit import installed\ninstalled()") == "false"
+    assert unloaded.run("from vecscript._internal._backend._canvaskit import installed\ninstalled()") == "false"
 
 
 def test_save_async_fetches_canvaskit_then_drawing_is_synchronous(unloaded: Page) -> None:
@@ -182,24 +182,24 @@ def test_text_measures_and_draws_with_the_bundled_font(pyodide: Page) -> None:
     pyodide.run(DRAWING + "await doc.save_async('/tmp/text.png')")
     width, height = json.loads(pyodide.run("import json\njson.dumps([label.bbox.width, label.bbox.height])"))
     assert 30 < width < 60 and 10 < height < 25
-    pyodide.run("blank = svg.Document(120, 60)\nblank.rect(0, 0, 120, 60, fill='teal')\n"
+    pyodide.run("blank = vs.Document(120, 60)\nblank.rect(0, 0, 120, 60, fill='teal')\n"
                 "blank.circle(30, 30, 20, fill='gold')")
     assert pyodide.run("bool((doc.rasterize() != blank.rasterize()).any())", sync=True) == "true"
 
 
 def test_filters_rasterize(pyodide: Page) -> None:
     pyodide.run("""
-blurred = svg.Document(40, 40)
+blurred = vs.Document(40, 40)
 square = blurred.rect(10, 10, 20, 20, fill="red")
-square.filter = blurred.filter(svg.elements.FeGaussianBlur(3))
+square.filter = blurred.filter(vs.elements.FeGaussianBlur(3))
 await blurred.save_async('/tmp/blur.png')
 """)
     assert pyodide.run("0 < float(blurred.rasterize()[8, 20, 3]) < 1", sync=True) == "true"
 
 
 def test_path_operations(pyodide: Page) -> None:
-    found = pyodide.run("import json\nunion = svg.ops.union(svg.rect(0, 0, 10, 10), svg.circle(10, 10, 5))\n"
-                        "json.dumps([union.bbox.width, svg.rect(0, 0, 10, 10).stroked(width=2).bbox.width])")
+    found = pyodide.run("import json\nunion = vs.ops.union(vs.rect(0, 0, 10, 10), vs.circle(10, 10, 5))\n"
+                        "json.dumps([union.bbox.width, vs.rect(0, 0, 10, 10).stroked(width=2).bbox.width])")
     assert json.loads(found) == [15.0, 12.0]
 
 
@@ -210,7 +210,7 @@ def test_pdf_says_what_the_browser_writes_instead(pyodide: Page) -> None:
 
 def test_video_through_webcodecs_and_animated_images(pyodide: Page) -> None:
     pyodide.run("""
-clip = svg.Document(32, 16)
+clip = vs.Document(32, 16)
 clip.rect(0, 0, 16, 16, fill="tomato").animate.fade_in(duration=0.5)
 webm = open(await clip.save_async('/tmp/clip.webm', fps=10), 'rb').read()
 mp4 = open(await clip.save_async('/tmp/clip.mp4', fps=10), 'rb').read()
@@ -221,22 +221,22 @@ gif = open(clip.save('/tmp/clip.gif', fps=10), 'rb').read()
 
 def test_copy_from_a_click_and_paste_async(pyodide: Page) -> None:
     pyodide.run(DRAWING + "await doc.save_async('/tmp/clip.png')")
-    copied = pyodide.click("svg.clipboard.copy(doc)", sync=True)
+    copied = pyodide.click("vs.clipboard.copy(doc)", sync=True)
     assert copied == {"ok": True, "value": "['image/svg+xml', 'image/png', 'text/html', 'text/plain']"}
     types = pyodide.page.evaluate("async () => (await navigator.clipboard.read()).flatMap((item) => item.types)")
     assert set(types) == {"image/svg+xml", "image/png", "text/html", "text/plain"}
-    pyodide.run("clip = await svg.clipboard.paste_async()")
+    pyodide.run("clip = await vs.clipboard.paste_async()")
     assert pyodide.run("list(clip)", sync=True) == "['image/svg+xml', 'image/png', 'text/html', 'text/plain']"
-    assert pyodide.run("clip.to(svg.Document).root.width", sync=True) == "120"
-    assert pyodide.run("clip.to(svg.Image).shape", sync=True) == "(60, 120)"
+    assert pyodide.run("clip.to(vs.Document).root.width", sync=True) == "120"
+    assert pyodide.run("clip.to(vs.Image).shape", sync=True) == "(60, 120)"
 
 
 def test_synchronous_paste_needs_promise_integration(pyodide: Page) -> None:
-    assert pyodide.click("svg.clipboard.copy('plain words')", sync=True)["ok"]
-    found = pyodide.attempt("svg.clipboard.paste()", sync=True)
-    assert not found["ok"] and "use await svg.clipboard.paste_async()" in found["error"]
+    assert pyodide.click("vs.clipboard.copy('plain words')", sync=True)["ok"]
+    found = pyodide.attempt("vs.clipboard.paste()", sync=True)
+    assert not found["ok"] and "use await vs.clipboard.paste_async()" in found["error"]
     if not _promise_integration(pyodide):
         pytest.skip("this Chromium has no JavaScript Promise Integration")
-    assert pyodide.run("svg.clipboard.paste().to(str)") == "plain words"
-    pyodide.run("svg.clipboard.clear()")
-    assert pyodide.run("len(await svg.clipboard.paste_async())") == "0"
+    assert pyodide.run("vs.clipboard.paste().to(str)") == "plain words"
+    pyodide.run("vs.clipboard.clear()")
+    assert pyodide.run("len(await vs.clipboard.paste_async())") == "0"

@@ -4,24 +4,24 @@ import warnings
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 SHAPE = (10, 10, 80, 50)
 MASKED = (120, 20, 60, 60)
 
 
-def _effects() -> svg.Document:
-    doc = svg.Document(width=200, height=100)
+def _effects() -> vs.Document:
+    doc = vs.Document(width=200, height=100)
     doc.rect(0, 0, 200, 100, fill="#fde")
-    doc.rect(*SHAPE, fill="teal", filter=svg.filters.drop_shadow())
+    doc.rect(*SHAPE, fill="teal", filter=vs.filters.drop_shadow())
     mask = doc.mask(id="m")
     mask.circle(150, 50, 20, fill="white")
     doc.rect(*MASKED, fill="navy", mask="url(#m)")
     return doc
 
 
-def _stripped() -> svg.Document:
-    doc = svg.Document(width=200, height=100)
+def _stripped() -> vs.Document:
+    doc = vs.Document(width=200, height=100)
     doc.rect(0, 0, 200, 100, fill="#fde")
     doc.rect(*SHAPE, fill="teal")
     doc.mask(id="m").circle(150, 50, 20, fill="white")
@@ -29,17 +29,17 @@ def _stripped() -> svg.Document:
     return doc
 
 
-def _plain() -> svg.Document:
-    doc = svg.Document(width=200, height=100)
+def _plain() -> vs.Document:
+    doc = vs.Document(width=200, height=100)
     doc.rect(*SHAPE, fill="teal", fill_opacity=0.5)
     doc.circle(150, 50, 20, stroke="red", fill="none")
     doc.text("Hi", x=20, y=80)
     return doc
 
 
-def _quiet(document: svg.Document, fmt: str, **options) -> str | bytes:
+def _quiet(document: vs.Document, fmt: str, **options) -> str | bytes:
     with warnings.catch_warnings():
-        warnings.simplefilter("ignore", svg.errors.ExportLossWarning)
+        warnings.simplefilter("ignore", vs.errors.ExportLossWarning)
         return document.export(fmt, **options)
 
 
@@ -63,7 +63,7 @@ def _eps_pictures(data: bytes) -> list[tuple[float, float, float, float]]:
 
 
 def test_excalidraw_embeds_pictures_at_the_elements_bounds():
-    with pytest.warns(svg.errors.ExportLossWarning, match="2 elements with filters or masks drawn as images"):
+    with pytest.warns(vs.errors.ExportLossWarning, match="2 elements with filters or masks drawn as images"):
         scene = json.loads(_effects().export("excalidraw"))
     boxes = [(e["x"], e["y"], e["width"], e["height"]) for e in scene["elements"] if e["type"] == "image"]
     assert len(boxes) == 2 and len(scene["files"]) == 2
@@ -72,7 +72,7 @@ def test_excalidraw_embeds_pictures_at_the_elements_bounds():
 
 
 def test_eps_embeds_masked_pictures_at_the_elements_bounds():
-    with pytest.warns(svg.errors.ExportLossWarning, match="2 elements with filters or masks drawn as images"):
+    with pytest.warns(vs.errors.ExportLossWarning, match="2 elements with filters or masks drawn as images"):
         data = _effects().export("eps")
     boxes = _eps_pictures(data)
     assert len(boxes) == 2 and b"%%LanguageLevel: 3" in data
@@ -89,7 +89,7 @@ def test_dpi_sets_the_picture_resolution():
 
 @pytest.mark.parametrize("fmt", ["excalidraw", "eps"])
 def test_drop_writes_the_shapes_without_their_effects(fmt):
-    with pytest.warns(svg.errors.ExportLossWarning, match="1 filter dropped; 1 mask dropped$"):
+    with pytest.warns(vs.errors.ExportLossWarning, match="1 filter dropped; 1 mask dropped$"):
         dropped = _effects().export(fmt, fallback="drop")
     assert dropped == _quiet(_stripped(), fmt)
 
@@ -103,7 +103,7 @@ def test_documents_without_effects_do_not_depend_on_the_fallback(fmt):
 
 @pytest.mark.parametrize("fmt", ["tikz", "dxf", "hpgl"])
 def test_formats_without_pictures_drop_effects_and_say_why(fmt):
-    with pytest.warns(svg.errors.ExportLossWarning,
+    with pytest.warns(vs.errors.ExportLossWarning,
                       match=r"1 filter dropped; 1 mask dropped \(this format cannot hold pictures to draw them\)"):
         out = _effects().export(fmt)
     assert out == _quiet(_stripped(), fmt)

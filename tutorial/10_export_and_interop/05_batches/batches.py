@@ -8,10 +8,10 @@ Run it from this folder with ``python batches.py``, or open ``batches.ipynb``.
 
 import numpy as np
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
-# Two clusters of 10,000 points each. `svg.batch.points` takes the coordinate arrays as they are; the
+# Two clusters of 10,000 points each. `vs.batch.points` takes the coordinate arrays as they are; the
 # colormap turns each point's distance from the center into a color, and the shared opacity applies to
 # every dot, so dense regions come out darker.
 
@@ -21,9 +21,9 @@ x = np.concatenate([rng.normal(170, 45, 10_000), rng.normal(330, 30, 10_000)])
 y = np.concatenate([rng.normal(220, 60, 10_000), rng.normal(150, 35, 10_000)])
 distance = np.hypot(x - 250, y - 200)
 
-plot = svg.Document(500, 400)
+plot = vs.Document(500, 400)
 plot.rect(0, 0, 500, 400, fill="#fbfbf8")
-dots = plot.add(svg.batch.points(x, y, 2.2, fill=svg.batch.colormap("viridis", distance), opacity=0.55))
+dots = plot.add(vs.batch.points(x, y, 2.2, fill=vs.batch.colormap("viridis", distance), opacity=0.55))
 print(len(dots), "points,", len(plot.to_string()) // 1024, "KiB of SVG")
 
 # %% [markdown]
@@ -34,25 +34,25 @@ print(len(dots), "points,", len(plot.to_string()) // 1024, "KiB of SVG")
 # %%
 ticks = np.arange(50, 500, 50)
 plot.line(40, 370, 480, 370, stroke="#333")
-plot.add(svg.batch.lines(ticks, 370, ticks, 376, stroke="#333"))
-plot.add(svg.batch.texts([str(t) for t in ticks], x=ticks, y=390, font_size=10, text_anchor="middle", fill="#333"))
+plot.add(vs.batch.lines(ticks, 370, ticks, 376, stroke="#333"))
+plot.add(vs.batch.texts([str(t) for t in ticks], x=ticks, y=390, font_size=10, text_anchor="middle", fill="#333"))
 plot.save("05_scatter.svg")
 plot.save("05_scatter.png")
-svg.Image(plot.rasterize(scale=0.4))
+vs.Image(plot.rasterize(scale=0.4))
 
 # %% [markdown]
-# A particle field: one arrow repeated 1,500 times with `svg.batch.instances`. Each copy sits on a spiral,
+# A particle field: one arrow repeated 1,500 times with `vs.batch.instances`. Each copy sits on a spiral,
 # turns along it and takes a color from the plasma map.
 
 # %%
 count = 1500
 turn = np.linspace(0, 14 * np.pi, count)
 radius = 6 + turn * 4
-arrow = svg.polygon([(-4, -2), (4, 0), (-4, 2)])
-field = svg.Document(500, 500)
+arrow = vs.polygon([(-4, -2), (4, 0), (-4, 2)])
+field = vs.Document(500, 500)
 field.rect(0, 0, 500, 500, fill="#101018")
-particles = field.add(svg.batch.instances(arrow, 250 + radius * np.cos(turn), 250 + radius * np.sin(turn),
-                                          angle=np.degrees(turn) + 90, fill=svg.batch.colormap("plasma", turn)))
+particles = field.add(vs.batch.instances(arrow, 250 + radius * np.cos(turn), 250 + radius * np.sin(turn),
+                                          angle=np.degrees(turn) + 90, fill=vs.batch.colormap("plasma", turn)))
 field
 
 # %% [markdown]
@@ -76,7 +76,7 @@ field
 
 # %%
 outer, far = turn[-30:], radius[-30:]
-tail = svg.batch.instances(arrow, 250 + far * np.cos(outer), 250 + far * np.sin(outer),
+tail = vs.batch.instances(arrow, 250 + far * np.cos(outer), 250 + far * np.sin(outer),
                            angle=np.degrees(outer) + 90, scale=2.5, fill="white")
 tail.animate.fade_in(0.4, stagger=0.05)
 tail[0].fill = "gold"

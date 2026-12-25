@@ -1,6 +1,6 @@
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 pptx = pytest.importorskip("pptx")
 from pptx.enum.shapes import MSO_SHAPE  # noqa: E402
@@ -22,7 +22,7 @@ def test_common_presets_are_drawn(tmp_path):
                                       MSO_SHAPE.HEXAGON, MSO_SHAPE.STAR_5_POINT, MSO_SHAPE.CHEVRON)):
             slide.shapes.add_shape(kind, Inches(0.2 + index * 1.5), Inches(1), Inches(1.2), Inches(1))
 
-    doc = svg.Document.open(_deck(tmp_path, build))
+    doc = vs.Document.open(_deck(tmp_path, build))
     assert len([e for e in doc.root.iter() if e.tag == "path"]) == 6
 
 
@@ -31,7 +31,7 @@ def test_unknown_presets_warn_and_keep_their_box(tmp_path):
         slide.shapes.add_shape(MSO_SHAPE.HEART, Inches(1), Inches(1), Inches(2), Inches(1))
 
     with pytest.warns(UserWarning, match="'heart' is not supported yet"):
-        doc = svg.Document.open(_deck(tmp_path, build))
+        doc = vs.Document.open(_deck(tmp_path, build))
     assert any(e.tag == "path" for e in doc.root.iter())
 
 
@@ -43,8 +43,8 @@ def test_shape_text_follows_its_alignment_and_anchor(tmp_path):
         box.text_frame.paragraphs[0].runs[0].font.size = Pt(20)
         box.text_frame.vertical_anchor = MSO_ANCHOR.MIDDLE
 
-    doc = svg.Document.open(_deck(tmp_path, build))
-    block = next(e for e in doc.root.iter() if isinstance(e, svg.TextBlock))
+    doc = vs.Document.open(_deck(tmp_path, build))
+    block = next(e for e in doc.root.iter() if isinstance(e, vs.TextBlock))
     box = next(e for e in block.iter() if e.tag == "text").bbox
     center_x, center_y = (1 + 2) * 96, (1 + 1) * 96
     middle = block.matrix.map(box.x + box.width / 2, box.y + box.height / 2)
@@ -61,8 +61,8 @@ def test_theme_colors_follow_their_brightness(tmp_path):
             shape.fill.fore_color.theme_color = MSO_THEME_COLOR.ACCENT_1
             shape.fill.fore_color.brightness = brightness
 
-    doc = svg.Document.open(_deck(tmp_path, build))
-    fills = [svg.Color.from_string(str(e.get("fill"))) for e in doc.root.iter() if e.tag == "path"]
+    doc = vs.Document.open(_deck(tmp_path, build))
+    fills = [vs.Color.from_string(str(e.get("fill"))) for e in doc.root.iter() if e.tag == "path"]
     lightness = [max(c.r, c.g, c.b) + min(c.r, c.g, c.b) for c in fills]
     assert len(fills) == 3 and lightness[1] > lightness[0] > lightness[2]
 
@@ -76,7 +76,7 @@ def test_adjust_handles_change_the_outline(tmp_path):
         round_box = slide.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(5), Inches(1), Inches(2), Inches(2))
         round_box.adjustments[0] = 0.5
 
-    doc = svg.Document.open(_deck(tmp_path, build))
+    doc = vs.Document.open(_deck(tmp_path, build))
     plain, thin, round_box = [e for e in doc.root.iter() if e.tag == "path"]
     assert str(plain.get("d")) != str(thin.get("d"))
     assert round_box.bbox.width == pytest.approx(2 * 96, abs=1)
@@ -128,7 +128,7 @@ def _paths(tmp_path, shapes):
         for kind in shapes:
             slide.shapes.add_shape(kind, *(Inches(v) for v in _BOX))
 
-    doc = svg.Document.open(_deck(tmp_path, build))
+    doc = vs.Document.open(_deck(tmp_path, build))
     return [e for e in doc.root.iter() if e.tag == "path"]
 
 
@@ -176,7 +176,7 @@ def test_callout_tips_follow_their_adjust_handles(tmp_path):
             shape = slide.shapes.add_shape(MSO_SHAPE.RECTANGULAR_CALLOUT, Inches(2), Inches(2 + index * 3), Inches(2), Inches(1))
             shape.adjustments[0], shape.adjustments[1] = x, y
 
-    doc = svg.Document.open(_deck(tmp_path, build))
+    doc = vs.Document.open(_deck(tmp_path, build))
     paths = [e for e in doc.root.iter() if e.tag == "path"]
     right, left, below = (path.bbox for path in paths)
     assert right.right == pytest.approx(192 + 192 * 1.3, abs=0.01)
@@ -196,7 +196,7 @@ def test_all_new_presets_in_one_deck_round_trip(tmp_path):
     paths = _paths(tmp_path, kinds)
     assert len(paths) == len(kinds) + 2  # the multiple documents are three pages
     assert all(len(path.d) > 3 for path in paths)
-    assert svg.Document.open(_deck(tmp_path, lambda slide: [
+    assert vs.Document.open(_deck(tmp_path, lambda slide: [
         slide.shapes.add_shape(kind, Inches(1), Inches(1), Inches(2), Inches(1)) for kind in kinds])).export("svg")
 
 

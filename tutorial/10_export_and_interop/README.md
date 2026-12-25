@@ -16,7 +16,7 @@ After this module you can:
 | 10.5 | [Batches](05_batches/) | A 20,000-point scatter plot and a field of 1,500 arrows |
 | 10.6 | [Project: slide deck](06_project_slide_deck/) | A six-slide trip talk with photos, a big number and a quote, as PowerPoint and PDF |
 
-**Needs:** `pip install "pysvgwriter[office]"` for PowerPoint. Lessons skip what is missing. Builds on the modules before it.
+**Needs:** `pip install "vecscript[office]"` for PowerPoint. Lessons skip what is missing. Builds on the modules before it.
 
 Next module: [11 Data graphics](../11_data_graphics/).
 

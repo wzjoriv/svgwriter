@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from typing import Any
 
-import svgwriter as svg
+import vecscript as vs
 
 PROFILES = {"flat": (0.0, 0.0, 0.0), "low": (0.03, 0.08, 0.13), "high": (0.04, 0.12, 0.2)}
 """Skirt visible above, beside and below the top face, as shares of the key size."""
@@ -47,11 +47,11 @@ class Style:
     legend: float
     position: str
     shifted: bool
-    glow: svg.Color | None
+    glow: vs.Color | None
 
 
-def keycap(label: str, shift: str, *, top: svg.Color, side: svg.Color, ink: svg.Color, style: Style,
-           width: float = 1.0, gap: float = 0.0) -> svg.Grid:
+def keycap(label: str, shift: str, *, top: vs.Color, side: vs.Color, ink: vs.Color, style: Style,
+           width: float = 1.0, gap: float = 0.0) -> vs.Grid:
     """The cap for *label*: a ``Grid`` cell that stretches to however many key units its grid cell spans.
 
     The skirt is the grid's box and the top face, the :func:`legends` stack, its one child, so the face
@@ -62,13 +62,13 @@ def keycap(label: str, shift: str, *, top: svg.Color, side: svg.Color, ink: svg.
     above, beside, below = (share * style.size for share in PROFILES[style.profile])
     face = legends(label, shift, ink=ink, style=style, width=width * style.size - gap - 2 * beside,
                    height=style.size - above - below, corner_radius=max(style.radius - beside * 0.6, 0), fill=top)
-    skirt = svg.gradients.blend(side.mix(top, 0.4), side, side.shade(0.18), x1=0, y1=0, x2=0, y2=1)
-    return svg.Grid(face, columns=1, padding=(above, beside, below, beside), height=style.size, sizing="geometry",
+    skirt = vs.gradients.blend(side.mix(top, 0.4), side, side.shade(0.18), x1=0, y1=0, x2=0, y2=1)
+    return vs.Grid(face, columns=1, padding=(above, beside, below, beside), height=style.size, sizing="geometry",
                     corner_radius=style.radius, fill=skirt)
 
 
-def legends(label: str, shift: str, *, ink: svg.Color, style: Style, width: float, height: float,
-            **box: Any) -> svg.VStack:
+def legends(label: str, shift: str, *, ink: vs.Color, style: Style, width: float, height: float,
+            **box: Any) -> vs.VStack:
     """The legends of one top face *width* by *height* px: the shifted legend over the main one.
 
     Word legends (``Shift``, ``Enter``) are set smaller than single characters. A stack taller than the
@@ -84,27 +84,27 @@ def legends(label: str, shift: str, *, ink: svg.Color, style: Style, width: floa
     paint = style.glow or ink
     centered = style.position == "center"
 
-    def stack(scale: float, rows: list[tuple[str, float]] = lines, base: float = size) -> list[svg.Text]:
+    def stack(scale: float, rows: list[tuple[str, float]] = lines, base: float = size) -> list[vs.Text]:
         return [_legend(text, base * share * scale, paint, style) for text, share in rows]
 
-    def tall(items: list[svg.Text], gap: float) -> float:
-        return svg.VStack(*items, gap=gap).bbox.height if items else 0.0
+    def tall(items: list[vs.Text], gap: float) -> float:
+        return vs.VStack(*items, gap=gap).bbox.height if items else 0.0
 
     gap = size * 0.15
     full = tall(stack(1.0), gap)
     scale = min(1.0, (height - 2 * least - gap) / max(full - gap, 1e-9)) if full > height - 2 * least else 1.0
-    wide = svg.VStack(*stack(1.0)).bbox.width if lines else 0.0
+    wide = vs.VStack(*stack(1.0)).bbox.width if lines else 0.0
     scale = min(scale, (width - 2.5 * usual) / max(wide, 1e-9))
     two = tall(stack(1.0, [("M", 0.78), ("M", 1.0)], style.legend), style.legend * 0.15)
     inset = min(usual, max((height - (min(two, full * scale) if centered else two)) / 2, least))
-    return svg.VStack(*stack(scale), gap=gap * scale, padding=(inset, usual), width=width, height=height,
+    return vs.VStack(*stack(scale), gap=gap * scale, padding=(inset, usual), width=width, height=height,
                       align="center" if centered else "start", justify="center" if centered else "start",
                       sizing="geometry", **box)
 
 
-def _legend(text: str, size: float, paint: svg.Color, style: Style) -> svg.Text:
+def _legend(text: str, size: float, paint: vs.Color, style: Style) -> vs.Text:
     """One legend line."""
-    legend = svg.text(text, fill=paint, font_family=style.font, font_weight=style.weight, font_size=size)
+    legend = vs.text(text, fill=paint, font_family=style.font, font_weight=style.weight, font_size=size)
     if style.glow is not None:
-        legend.filter = svg.filters.glow(size * 0.25, color=style.glow)
+        legend.filter = vs.filters.glow(size * 0.25, color=style.glow)
     return legend

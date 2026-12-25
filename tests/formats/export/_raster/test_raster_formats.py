@@ -9,11 +9,11 @@ import io
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._codecs._encoders import encode_bmp
-from svgwriter._internal._codecs._gif import encode_gif, encode_gif_animation
-from svgwriter._internal._codecs._pnm import decode_pnm, encode_pnm
-from svgwriter.model.elements.structure import Image, Pixels
+import vecscript as vs
+from vecscript._internal._codecs._encoders import encode_bmp
+from vecscript._internal._codecs._gif import encode_gif, encode_gif_animation
+from vecscript._internal._codecs._pnm import decode_pnm, encode_pnm
+from vecscript.model.elements.structure import Image, Pixels
 
 
 def _noise(rows: int = 40, columns: int = 50, seed: int = 0) -> np.ndarray:
@@ -25,8 +25,8 @@ def _decode(data: bytes) -> np.ndarray:
     return np.rint(pixels.rgba() * 255).astype(np.uint8)
 
 
-def _doc() -> svg.Document:
-    doc = svg.Document(16, 8)
+def _doc() -> vs.Document:
+    doc = vs.Document(16, 8)
     doc.rect(0, 0, 8, 8, fill="red")
     doc.circle(12, 4, 3, fill="blue")
     return doc
@@ -245,17 +245,17 @@ def test_save_and_load_route_by_extension(tmp_path, name: str, magic: bytes) -> 
     path = tmp_path / name
     _doc().save(path)
     assert path.read_bytes().startswith(magic)
-    loaded = svg.Document.open(path)
+    loaded = vs.Document.open(path)
     assert loaded.root.view_box.width == 16 and len(loaded) == 1
 
 
 def test_save_pgm_and_load(tmp_path) -> None:
-    doc = svg.Document(4, 4)
+    doc = vs.Document(4, 4)
     doc.rect(0, 0, 4, 4, fill="gray")
     path = tmp_path / "g.pgm"
     doc.save(path, background="white")
     assert path.read_bytes().startswith(b"P5")
-    assert len(svg.Document.open(path)) == 1
+    assert len(vs.Document.open(path)) == 1
 
 
 def test_exporters_accept_png_options() -> None:
@@ -273,12 +273,12 @@ def test_gif_exporter_keeps_transparent_background() -> None:
 
 
 def test_animated_documents_export_animated_gifs():
-    import svgwriter as svg
-    from svgwriter.model.elements.structure import Pixels
+    import vecscript as vs
+    from vecscript.model.elements.structure import Pixels
 
-    doc = svg.Document(40, 20)
+    doc = vs.Document(40, 20)
     ball = doc.circle(4, 10, 4, fill="red")
-    ball.add(svg.Animate(attribute_name="cx", from_=4, to=36, dur=1))
+    ball.add(vs.Animate(attribute_name="cx", from_=4, to=36, dur=1))
     animated = doc.export("gif", fps=5)
     assert animated.count(b"NETSCAPE2.0") == 1 and animated.count(bytes([0x2C, 0, 0, 0, 0])) == 5
     still = doc.export("gif", animate=False)
@@ -288,12 +288,12 @@ def test_animated_documents_export_animated_gifs():
 def test_time_option_picks_the_frame_for_still_formats():
     import numpy as np
 
-    import svgwriter as svg
-    from svgwriter.model.elements.structure import Pixels
+    import vecscript as vs
+    from vecscript.model.elements.structure import Pixels
 
-    doc = svg.Document(40, 20)
+    doc = vs.Document(40, 20)
     ball = doc.circle(5, 10, 4, fill="red")
-    ball.add(svg.Animate(attribute_name="cx", from_=5, to=35, dur=1, fill="freeze"))
+    ball.add(vs.Animate(attribute_name="cx", from_=5, to=35, dur=1, fill="freeze"))
     start = Pixels.decode(doc.export("png")).rgba()
     end = Pixels.decode(doc.export("png", seconds=1)).rgba()
     assert np.argmax(start[10, :, 3]) < 10 < 30 < np.argmax(end[10, :, 3]) + 5
@@ -302,11 +302,11 @@ def test_time_option_picks_the_frame_for_still_formats():
 def test_animated_png_and_webp_on_request():
     import skia
 
-    import svgwriter as svg
+    import vecscript as vs
 
-    doc = svg.Document(40, 20)
+    doc = vs.Document(40, 20)
     ball = doc.circle(4, 10, 4, fill="red")
-    ball.add(svg.Animate(attribute_name="cx", from_=4, to=36, dur=1))
+    ball.add(vs.Animate(attribute_name="cx", from_=4, to=36, dur=1))
     apng = doc.export("png", animate=True, fps=4)
     assert apng.count(b"fcTL") == 4 and apng.count(b"acTL") == 1
     webp = doc.export("webp", animate=True, fps=4)
@@ -315,10 +315,10 @@ def test_animated_png_and_webp_on_request():
 
 
 def test_apng_extension_writes_the_animated_png(tmp_path):
-    import svgwriter as svg
+    import vecscript as vs
 
-    doc = svg.Document(40, 20)
-    doc.circle(4, 10, 4, fill="red").add(svg.Animate(attribute_name="cx", from_=4, to=36, dur=1))
+    doc = vs.Document(40, 20)
+    doc.circle(4, 10, 4, fill="red").add(vs.Animate(attribute_name="cx", from_=4, to=36, dur=1))
     data = doc.save(tmp_path / "ball.apng", fps=4).read_bytes()
     assert data.count(b"fcTL") == 4 and data.count(b"acTL") == 1
     assert doc.export(".apng", fps=4) == doc.export("png", animate=True, fps=4)

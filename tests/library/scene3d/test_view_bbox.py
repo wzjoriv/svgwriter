@@ -2,7 +2,7 @@
 
 import pytest
 
-from svgwriter import scene3d
+from vecscript import scene3d
 
 
 def _camera() -> scene3d.PerspectiveCamera:

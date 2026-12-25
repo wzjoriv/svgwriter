@@ -1,7 +1,7 @@
 name: Linux distributions
 
-# Weekly and by hand only: install svgwriter in distribution containers with each one's own
-# Python and packages, print `svgwriter doctor`, and run the tests (optional programs absent,
+# Weekly and by hand only: install vecscript in distribution containers with each one's own
+# Python and packages, print `vecscript doctor`, and run the tests (optional programs absent,
 # so their tests skip). debian:stable-slim has no fonts at all and runs only the tests that
 # need none. Alpine (musl) is not here: skia-python ships no musllinux wheels.
 
@@ -48,9 +48,9 @@ jobs:
           python3 -m venv /opt/venv
           /opt/venv/bin/pip install --upgrade pip
           /opt/venv/bin/pip install -e ".[test]"
-      - name: svgwriter doctor
+      - name: vecscript doctor
         run: |
-          /opt/venv/bin/svgwriter doctor
-          /opt/venv/bin/svgwriter doctor --json > doctor.json
+          /opt/venv/bin/vecscript doctor
+          /opt/venv/bin/vecscript doctor --json > doctor.json
       - name: Tests
         run: /opt/venv/bin/python -m pytest -q -p no:cacheprovider ${{ matrix.tests }}

@@ -8,7 +8,7 @@ import warnings
 import numpy as np
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 THRESHOLD = 0.01
 """Largest mean absolute difference per channel (0..1) for shapes and pictures."""
@@ -33,52 +33,52 @@ def _shapes(doc):
 
 
 def _gradients(doc):
-    doc.rect(10, 10, 80, 100, fill=svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue")))
-    doc.circle(140, 60, 40, fill=svg.RadialGradient(svg.Stop(0, "white"), svg.Stop(1, "navy")))
+    doc.rect(10, 10, 80, 100, fill=vs.LinearGradient(vs.Stop(0, "red"), vs.Stop(1, "blue")))
+    doc.circle(140, 60, 40, fill=vs.RadialGradient(vs.Stop(0, "white"), vs.Stop(1, "navy")))
 
 
 def _pattern(doc):
-    doc.rect(10, 10, 180, 100, fill=svg.patterns.checker(size=10, color="teal"), opacity=0.6)
+    doc.rect(10, 10, 180, 100, fill=vs.patterns.checker(size=10, color="teal"), opacity=0.6)
 
 
 def _markers_and_dashes(doc):
     doc.circle(60, 60, 40, fill="none", stroke="tomato", stroke_width=8, stroke_dasharray="60 30")
     line = doc.path("M120 100 L180 20", stroke="black", stroke_width=3)
-    line.marker_end = svg.markers.arrow()
+    line.marker_end = vs.markers.arrow()
 
 
 def _clip(doc):
-    doc.rect(0, 0, 200, 120, fill="gold").clip(svg.circle(100, 60, 50))
+    doc.rect(0, 0, 200, 120, fill="gold").clip(vs.circle(100, 60, 50))
 
 
 def _mask_and_filter(doc):
-    doc.rect(20, 20, 70, 70, fill="green", filter=svg.filters.blur(4))
-    doc.rect(110, 20, 70, 70, fill="navy").mask = svg.Mask(svg.rect(110, 20, 35, 70, fill="white"))
+    doc.rect(20, 20, 70, 70, fill="green", filter=vs.filters.blur(4))
+    doc.rect(110, 20, 70, 70, fill="navy").mask = vs.Mask(vs.rect(110, 20, 35, 70, fill="white"))
 
 
 def _text(doc):
     doc.text("Plain sans", x=10, y=30, font_size=20)
     text = doc.text("Bold ", x=10, y=70, font_size=22, font_family="serif")
-    text.add(svg.TSpan("and red", fill="red", font_weight="bold"))
+    text.add(vs.TSpan("and red", fill="red", font_weight="bold"))
     doc.text("S P A C E D", x=10, y=105, font_size=14, letter_spacing=3, stroke="blue", stroke_width=0.5)
 
 
 def _text_path(doc):
-    guide = doc.defs.add(svg.Path("M10 90 Q100 0 190 90", id="arc"))
-    text = doc.add(svg.Text(font_size=16))
-    text.add(svg.TextPath("along a curve of text", href=guide))
+    guide = doc.defs.add(vs.Path("M10 90 Q100 0 190 90", id="arc"))
+    text = doc.add(vs.Text(font_size=16))
+    text.add(vs.TextPath("along a curve of text", href=guide))
 
 
 def _image(doc):
     pixels = np.zeros((20, 20, 4), dtype=np.float32)
     pixels[..., 0], pixels[..., 3] = np.linspace(0, 1, 20)[None, :], 1
-    doc.add(svg.Image(pixels, 20, 20, 160, 80))
+    doc.add(vs.Image(pixels, 20, 20, 160, 80))
 
 
 def _opacity_and_transforms(doc):
-    group = doc.add(svg.Group(opacity=0.5))
-    group.add(svg.rect(20, 20, 80, 60, fill="red")).rotate(15)
-    doc.add(svg.Group(transform="translate(100 10) scale(1.5)")).add(svg.rect(0, 0, 40, 40, fill="blue"))
+    group = doc.add(vs.Group(opacity=0.5))
+    group.add(vs.rect(20, 20, 80, 60, fill="red")).rotate(15)
+    doc.add(vs.Group(transform="translate(100 10) scale(1.5)")).add(vs.rect(0, 0, 40, 40, fill="blue"))
 
 
 def _percent(doc):
@@ -92,7 +92,7 @@ def _compare(plt, doc) -> float:
     figure = plt.figure(figsize=(columns / 100, rows / 100), dpi=100)
     with warnings.catch_warnings():
         warnings.simplefilter("error", UserWarning)  # no font lookups that miss
-        warnings.simplefilter("ignore", svg.errors.ExportLossWarning)
+        warnings.simplefilter("ignore", vs.errors.ExportLossWarning)
         doc.draw_on(figure)
     buffer = io.BytesIO()
     figure.savefig(buffer, format="png", dpi=100)
@@ -106,7 +106,7 @@ def _compare(plt, doc) -> float:
                                      "mask_and_filter", "text", "text_path", "image", "opacity_and_transforms",
                                      "percent"])
 def test_matplotlib_matches_the_renderer(plt, feature):
-    doc = svg.Document(200, 120)
+    doc = vs.Document(200, 120)
     globals()[f"_{feature}"](doc)
     assert _compare(plt, doc) < (TEXT_THRESHOLD if feature.startswith("text") else THRESHOLD)
 
@@ -114,7 +114,7 @@ def test_matplotlib_matches_the_renderer(plt, feature):
 def test_registered_fonts_reach_matplotlib_as_files(plt):
     from matplotlib.text import Text
 
-    doc = svg.Document(200, 60)
+    doc = vs.Document(200, 60)
     doc.text("Heavy", x=10, y=40, font_size=30, font_weight=900, font_family="sans-serif")
     texts = [artist for artist in doc.draw_on(plt.figure()) if isinstance(artist, Text)]
     assert texts and all(text.get_fontproperties().get_file() for text in texts)

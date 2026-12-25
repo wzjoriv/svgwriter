@@ -1,42 +1,42 @@
-# svgwriter plugins
+# vecscript plugins
 
-This folder holds the adapters that bring svgwriter into other applications. Each plugin is a thin layer in
-its own folder, `plugins/<application>/`, that runs svgwriter code, saves through svgwriter formats or applies
+This folder holds the adapters that bring vecscript into other applications. Each plugin is a thin layer in
+its own folder, `plugins/<application>/`, that runs vecscript code, saves through vecscript formats or applies
 themes inside the host. A folder appears only when its first file does, so everything listed under Planned
 below has no folder yet.
 
 ## Available
 
-- **[Inkscape](inkscape/README.md)** (1.2 or newer): four effects under **Extensions > svgwriter**. *Run
-  svgwriter Code* runs Python on the open drawing, *Save with svgwriter* saves it to PowerPoint, Word, PDF,
-  TikZ and the other svgwriter formats, *Apply svgwriter Theme* styles objects that carry svgwriter roles, and *Insert svgwriter Icon* places
-  any icon from `svg.icons`.
+- **[Inkscape](inkscape/README.md)** (1.2 or newer): four effects under **Extensions > vecscript**. *Run
+  vecscript Code* runs Python on the open drawing, *Save with vecscript* saves it to PowerPoint, Word, PDF,
+  TikZ and the other vecscript formats, *Apply vecscript Theme* styles objects that carry vecscript roles, and *Insert vecscript Icon* places
+  any icon from `vs.icons`.
 
 ## Planned
 
 Listed in the order they are meant to be built.
 
-1. **VS Code extension.** Preview svgwriter scripts and documents beside the editor, run a file and show its
+1. **VS Code extension.** Preview vecscript scripts and documents beside the editor, run a file and show its
    SVG, browse components and themes. VS Code extensions are TypeScript packages that can open webview panels,
    so the extension would run the user's own Python as a subprocess and show the SVG it writes.
-2. **Office add-in (PowerPoint first, then Word).** Insert a live svgwriter drawing into a slide or page and
+2. **Office add-in (PowerPoint first, then Word).** Insert a live vecscript drawing into a slide or page and
    re-run its code later to edit it. Office add-ins are web apps built on Office.js and cannot run native
-   Python, so this needs svgwriter running in the browser (Pyodide) or a small local helper.
-3. **Krita.** Run svgwriter code and insert the result as a vector layer, from a docker panel.
-4. **GIMP 3.** Run svgwriter code and insert the result as a layer.
-5. **Blender**, after the 3D work reaches lighting and materials. Run svgwriter code from a text block, feed
-   the SVG to Blender's own SVG importer, and later export a 3D scene view through svgwriter formats.
+   Python, so this needs vecscript running in the browser (Pyodide) or a small local helper.
+3. **Krita.** Run vecscript code and insert the result as a vector layer, from a docker panel.
+4. **GIMP 3.** Run vecscript code and insert the result as a layer.
+5. **Blender**, after the 3D work reaches lighting and materials. Run vecscript code from a text block, feed
+   the SVG to Blender's own SVG importer, and later export a 3D scene view through vecscript formats.
 
-Not ranked yet: Joplin (render `svgwriter` code blocks in notes) and LibreOffice (insert drawings into Writer
+Not ranked yet: Joplin (render `vecscript` code blocks in notes) and LibreOffice (insert drawings into Writer
 and Impress).
 
 ### The script runner
 
-VS Code, Krita, GIMP and Blender all need to run a svgwriter script outside their own process and get back
-the drawing or the reason it failed. `svgwriter run SCRIPT --json` does that: it runs a script (or `-` for
+VS Code, Krita, GIMP and Blender all need to run a vecscript script outside their own process and get back
+the drawing or the reason it failed. `vecscript run SCRIPT --json` does that: it runs a script (or `-` for
 stdin), writes its drawing to files or stdout, and reports the outputs, warnings and any error, with file,
 line and column, as one JSON object. The JSON contract is in the
-[command-line reference](https://wzjoriv.github.io/svgwriter/stable/development/cli.html#run). The Office
+[command-line reference](https://wzjoriv.github.io/vecscript/stable/development/cli.html#run). The Office
 add-in additionally needs the Pyodide bundle.
 
 ## Host notes
@@ -53,7 +53,7 @@ How each host loads Python or script plug-ins, as far as it has been checked.
   Docker panels use `DockWidgetFactory` (seen in `batch_exporter/batch_exporter.py`).
 - `lib/krita-python-libs/PyKrita/krita.pyi` documents the API, `kritapykrita.dll` is the loader, and a
   `krita_script_starter` plug-in ships for creating new ones. Krita bundles its own Python (`python/`),
-  so the plan is to call the user's Python with svgwriter installed as a subprocess.
+  so the plan is to call the user's Python with vecscript installed as a subprocess.
 
 **GIMP 3** (checked on a local GIMP 3.2 install):
 

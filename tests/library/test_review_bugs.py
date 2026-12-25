@@ -5,8 +5,8 @@ import sys
 
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._registry import Catalog
+import vecscript as vs
+from vecscript._internal._registry import Catalog
 
 
 def _fresh(code: str) -> str:
@@ -15,33 +15,33 @@ def _fresh(code: str) -> str:
 
 
 def test_smooth_works_in_a_fresh_process():
-    out = _fresh("import svgwriter as svg\n"
-                 "el = svg.polygon([(0, 0), (40, 0), (20, 30)], stroke='black').smooth()\n"
-                 "print('smooth' in svg.registry.path_effect.list())")
+    out = _fresh("import vecscript as vs\n"
+                 "el = vs.polygon([(0, 0), (40, 0), (20, 30)], stroke='black').smooth()\n"
+                 "print('smooth' in vs.registry.path_effect.list())")
     assert out == "True"
 
 
 def test_user_shape_is_an_attribute_of_paths():
-    @svg.registry.shape
+    @vs.registry.shape
     def badgex(cx, cy, r):
-        return svg.circle(cx, cy, r)
+        return vs.circle(cx, cy, r)
 
     try:
-        assert "badgex" in svg.paths.list()
-        assert svg.paths.badgex is badgex is svg.paths.get("badgex")
-        assert "badgex" in dir(svg.paths)
+        assert "badgex" in vs.paths.list()
+        assert vs.paths.badgex is badgex is vs.paths.get("badgex")
+        assert "badgex" in dir(vs.paths)
     finally:
-        svg.registry.shape.unregister("badgex")
+        vs.registry.shape.unregister("badgex")
     with pytest.raises(AttributeError):
-        _ = svg.paths.badgex
+        _ = vs.paths.badgex
 
 
 def test_paths_module_attributes_still_resolve():
-    assert callable(svg.paths.star) and "star" in dir(svg.paths) and "builtins" not in dir(svg.paths)
+    assert callable(vs.paths.star) and "star" in dir(vs.paths) and "builtins" not in dir(vs.paths)
 
 
 def test_animations_list_leaves_out_motion_methods():
-    names = svg.animations.list()
+    names = vs.animations.list()
     assert "on" not in names and "tween" not in names
     assert "fade_in" in names
 
@@ -50,11 +50,11 @@ def test_animations_list_leaves_out_motion_methods():
 def test_catalog_method_names_are_reserved(name):
     assert hasattr(Catalog, name)
     with pytest.raises(ValueError, match="reserved"):
-        svg.registry.shape.register(lambda: svg.Path("M0 0 h1"), name=name)
-    assert name not in svg.registry.shape.user
+        vs.registry.shape.register(lambda: vs.Path("M0 0 h1"), name=name)
+    assert name not in vs.registry.shape.user
 
 
-@pytest.mark.parametrize("module", [svg.path_effects, svg.interactions])
+@pytest.mark.parametrize("module", [vs.path_effects, vs.interactions])
 def test_helpers_and_constants_stay_private(module):
     names = dir(module)
     assert "browsing" not in names

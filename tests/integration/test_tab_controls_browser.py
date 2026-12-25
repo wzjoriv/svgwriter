@@ -13,9 +13,9 @@ from pathlib import Path
 
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._platform import kill_tree
-from svgwriter.tools.show import LiveTab
+import vecscript as vs
+from vecscript._internal._platform import kill_tree
+from vecscript.tools.show import LiveTab
 from tests.integration.test_preview_browser import _Budget, _free_port, _launch, _wait_for_server
 from tests.tools.project.test_preview import TWO
 
@@ -59,8 +59,8 @@ def _watch(page) -> list[str]:
 
 def test_show_tabs_swap_their_controls() -> None:
     live = LiveTab(port=0, opener=lambda url: True, reconnect=0, at_exit=False)
-    disc = svg.explore(lambda radius=10: svg.circle(radius, radius, radius), radius=(2, 40), backend=live.backend())
-    box = svg.explore(lambda side=20, round=False: svg.rect(0, 0, side, side), side=(5, 60), backend=live.backend())
+    disc = vs.explore(lambda radius=10: vs.circle(radius, radius, radius), radius=(2, 40), backend=live.backend())
+    box = vs.explore(lambda side=20, round=False: vs.rect(0, 0, side, side), side=(5, 60), backend=live.backend())
     server = live.server
     assert server is not None
     try:
@@ -87,7 +87,7 @@ def test_show_tabs_swap_their_controls() -> None:
                 page.locator("[role=tab]").nth(0).click()
                 assert page.locator(".view-controls:not([hidden]) input[type=range]").input_value() == "40"
 
-                live.show(svg.Document(30, 30))
+                live.show(vs.Document(30, 30))
                 assert _until(lambda: page.locator("[role=tab]").count() == 3)
                 assert _selected(page) == "3" and page.locator(".panel").is_hidden()
                 page.locator("[role=tab]").nth(1).click()
@@ -100,9 +100,9 @@ def test_show_tabs_swap_their_controls() -> None:
 
 
 def test_project_tabs_swap_their_controls(tmp_path: Path) -> None:
-    made = svg.Project.new(tmp_path / "two")
+    made = vs.Project.new(tmp_path / "two")
     (made.root / "main.py").write_text(TWO, encoding="utf-8")
-    manifest = made.root / "svgwriter.toml"
+    manifest = made.root / "vecscript.toml"
     manifest.write_text(manifest.read_text(encoding="utf-8").replace('"main:build"', '"main:outputs"'),
                         encoding="utf-8")
     port = _free_port()
@@ -110,7 +110,7 @@ def test_project_tabs_swap_their_controls(tmp_path: Path) -> None:
            "PYTHONDONTWRITEBYTECODE": "1"}
     budget = _Budget(tmp_path / "preview.log")
     with budget.log.open("w", encoding="utf-8") as log:
-        server = subprocess.Popen([sys.executable, "-m", "svgwriter", "preview", "--no-open", "--port", str(port),
+        server = subprocess.Popen([sys.executable, "-m", "vecscript", "preview", "--no-open", "--port", str(port),
                                    "--path", str(made.root)], env=env, stdout=log, stderr=subprocess.STDOUT,
                                   start_new_session=sys.platform != "win32")
     try:

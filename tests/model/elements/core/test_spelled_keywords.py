@@ -5,19 +5,19 @@ from typing import Any
 
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._component import COMPONENTS
-from svgwriter.model.attributes.names import KNOWN_ATTRIBUTES, svg_name
-from svgwriter.model.elements import Element
-from svgwriter.model.elements.core._constants import KEYWORD_KINDS
-from svgwriter.model.elements.core._forward import forward_common
+import vecscript as vs
+from vecscript._internal._component import COMPONENTS
+from vecscript.model.attributes.names import KNOWN_ATTRIBUTES, svg_name
+from vecscript.model.elements import Element
+from vecscript.model.elements.core._constants import KEYWORD_KINDS
+from vecscript.model.elements.core._forward import forward_common
 
 
 def _classes() -> list[type[Element]]:
-    found = {svg.Element.lookup(tag) for tag in svg.Element.registered()}
+    found = {vs.Element.lookup(tag) for tag in vs.Element.registered()}
     for name in COMPONENTS:
         maker = COMPONENTS.find(name, plugins=False)
-        if isinstance(maker, type) and issubclass(maker, Element) and maker.__module__.startswith("svgwriter."):
+        if isinstance(maker, type) and issubclass(maker, Element) and maker.__module__.startswith("vecscript."):
             found.add(maker)
     return sorted((cls for cls in found if cls is not None), key=lambda cls: (cls.__module__, cls.__qualname__))
 
@@ -29,7 +29,7 @@ SAMPLE: dict[str, tuple[Any, ...]] = {
     "Breadcrumbs": (["a", "b"],), "ChatBubble": ("hi",), "CodeBlock": ("x = 1",), "ColorProfile": ("sRGB",), "Cross": (0, 0, 4),
     "Donut": ([1, 2],), "Gear": (0, 0, 4), "Grid": (2,), "HKern": (-10,), "Heart": (0, 0, 4),
     "Histogram": ([1, 2, 2],), "Kbd": (["Ctrl", "C"],), "KeyValueList": ({"a": "1"},), "Legend": (["a"],),
-    "Line": ([1, 2],), "Model3D": (svg.scene3d.box(),), "Note": ("hi", 0, 0), "Pie": ([1, 2],), "PptxText": ([],), "RegularPolygon": (0, 0, 4, 5),
+    "Line": ([1, 2],), "Model3D": (vs.scene3d.box(),), "Note": ("hi", 0, 0), "Pie": ([1, 2],), "PptxText": ([],), "RegularPolygon": (0, 0, 4, 5),
     "RoundedRect": (0, 0, 4, 4), "Scatter": ([1, 2], [1, 2]), "Spiral": (0, 0, 2, 1, 4), "Star": (0, 0, 4),
     "Stat": ("12",), "Steps": (["a", "b"],), "Table": ([["a"]],), "Tabs": (["a", "b"],), "TextBlock": ("hi",),
     "Timeline": ([("2020", "a")],), "Title": ("hi",), "VKern": (5,), "Wave": (0, 0, 10, 2, 5),
@@ -69,28 +69,28 @@ def test_svg_spelling_of_a_parameter_names_it(cls: type, name: str, spelled: str
 
 def test_std_deviation_in_svg_spelling_is_not_lost() -> None:
     with pytest.raises(TypeError, match=r"^FeGaussianBlur\(\) got stdDeviation=3; use std_deviation=3$"):
-        svg.elements.FeGaussianBlur(stdDeviation=3)
-    assert str(svg.elements.FeGaussianBlur(std_deviation=3)) == '<feGaussianBlur stdDeviation="3"/>'
+        vs.elements.FeGaussianBlur(stdDeviation=3)
+    assert str(vs.elements.FeGaussianBlur(std_deviation=3)) == '<feGaussianBlur stdDeviation="3"/>'
 
 
 def test_attributes_a_parameter_writes_over_raise() -> None:
     with pytest.raises(TypeError, match=r"attributes=\{'stdDeviation': 3\}, which the std_deviation parameter"):
-        svg.elements.FeGaussianBlur(attributes={"stdDeviation": 3})
+        vs.elements.FeGaussianBlur(attributes={"stdDeviation": 3})
     with pytest.raises(TypeError, match=r"use num_octaves=3$"):
-        svg.elements.FeTurbulence(attributes={"numOctaves": 3})
-    assert svg.Symbol(attributes={"viewBox": "0 0 4 2"}).view_box == svg.ViewBox(0, 0, 4, 2)
+        vs.elements.FeTurbulence(attributes={"numOctaves": 3})
+    assert vs.Symbol(attributes={"viewBox": "0 0 4 2"}).view_box == vs.ViewBox(0, 0, 4, 2)
 
 
 def test_two_spellings_of_one_attribute_raise() -> None:
     with pytest.raises(TypeError, match=r"use stroke_width=2"):
-        svg.rect(0, 0, 1, 1, stroke_width=1, **{"stroke-width": 2})  # pyright: ignore[reportArgumentType]
+        vs.rect(0, 0, 1, 1, stroke_width=1, **{"stroke-width": 2})  # pyright: ignore[reportArgumentType]
     with pytest.raises(TypeError, match=r"^Rect\(\) got path_length= and pathLength=, which both set pathLength; give one$"):
-        svg.rect(0, 0, 1, 1, path_length=10, pathLength=20)
+        vs.rect(0, 0, 1, 1, path_length=10, pathLength=20)
 
 
 def test_attributes_without_a_parameter_take_either_spelling() -> None:
-    assert svg.rect(0, 0, 1, 1, pathLength=10).get("pathLength") == 10
-    assert svg.rect(0, 0, 1, 1, path_length=10).get("pathLength") == 10
+    assert vs.rect(0, 0, 1, 1, pathLength=10).get("pathLength") == 10
+    assert vs.rect(0, 0, 1, 1, path_length=10).get("pathLength") == 10
 
 
 @pytest.mark.parametrize("assign", [
@@ -101,9 +101,9 @@ def test_attributes_without_a_parameter_take_either_spelling() -> None:
     lambda el: el.attributes.__setitem__("viewBox", (0, 0, 4, 2)),
 ], ids=["attribute-svg", "attribute-python", "set-svg", "set-python", "attributes"])
 def test_view_box_set_after_construction_matches_the_parameter(assign: Any) -> None:
-    element = svg.Symbol()
+    element = vs.Symbol()
     assign(element)
-    assert element.view_box == svg.Symbol(view_box=(0, 0, 4, 2)).view_box
+    assert element.view_box == vs.Symbol(view_box=(0, 0, 4, 2)).view_box
     assert element.viewBox == element.view_box
     assert str(element) == '<symbol viewBox="0 0 4 2"/>'
 
@@ -115,14 +115,14 @@ def test_view_box_set_after_construction_matches_the_parameter(assign: Any) -> N
     lambda el: el.update(std_deviation=3),
 ], ids=["attribute-svg", "attribute-python", "set", "update"])
 def test_std_deviation_set_after_construction_matches_the_parameter(assign: Any) -> None:
-    element = svg.elements.FeGaussianBlur()
+    element = vs.elements.FeGaussianBlur()
     assign(element)
-    assert str(element) == str(svg.elements.FeGaussianBlur(std_deviation=3))
+    assert str(element) == str(vs.elements.FeGaussianBlur(std_deviation=3))
 
 
 @pytest.mark.parametrize("on", [True, False])
 def test_stitch_tiles_set_after_construction_writes_the_svg_keyword(on: bool) -> None:
-    element = svg.elements.FeTurbulence()
+    element = vs.elements.FeTurbulence()
     element.stitch_tiles = on
     assert element.get("stitchTiles") == ("stitch" if on else "noStitch")
-    assert svg.elements.FeTurbulence(stitch_tiles=True).get("stitchTiles") == "stitch"
+    assert vs.elements.FeTurbulence(stitch_tiles=True).get("stitchTiles") == "stitch"

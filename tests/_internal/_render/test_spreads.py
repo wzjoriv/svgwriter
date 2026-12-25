@@ -3,8 +3,8 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._render._spreads import padded_spreads
+import vecscript as vs
+from vecscript._internal._render._spreads import padded_spreads
 
 skia = pytest.importorskip("skia")
 
@@ -21,15 +21,15 @@ GRADIENTS = {
 }
 
 
-def drawing(gradient: str) -> svg.Document:
-    return svg.Document.from_string(
+def drawing(gradient: str) -> vs.Document:
+    return vs.Document.from_string(
         f'<svg xmlns="http://www.w3.org/2000/svg" width="200" height="120"><defs>{gradient}</defs>'
         '<rect x="10" y="10" width="120" height="90" fill="url(#g)"/>'
         '<path d="M140 10 L190 110" stroke="url(#g)" stroke-width="12"/></svg>')
 
 
-def pixels(doc: svg.Document, pad: bool) -> np.ndarray:
-    from svgwriter.ops._render import paint_tree
+def pixels(doc: vs.Document, pad: bool) -> np.ndarray:
+    from vecscript.ops._render import paint_tree
 
     surface = skia.Surface(200, 120)
     paint_tree(surface.getCanvas(), doc.root, lambda text: text, 200, 120, viewport=True, pad_spreads=pad)

@@ -1,6 +1,6 @@
 """Weather icons from the built-in catalog, filled, each part colored by its theme role."""
 
-import svgwriter as svg
+import vecscript as vs
 
 ICONS = {"sunny": "weather.sun", "clear-night": "weather.moon", "partly": "weather.partly_cloudy",
          "cloudy": "weather.clouds", "rain": "weather.rain", "storm": "weather.storm"}
@@ -14,10 +14,10 @@ LABELS = {"sunny": "Sunny", "clear-night": "Clear", "partly": "Partly cloudy", "
           "rain": "Light rain", "storm": "Thunderstorms"}
 
 
-def icon(condition: str, size: float) -> svg.icons.Icon:
+def icon(condition: str, size: float) -> vs.icons.Icon:
     """The icon for *condition*, a *size* by *size* group with its corner at the origin."""
-    drawn = svg.icon(ICONS[condition], size, filled=True)
+    drawn = vs.icon(ICONS[condition], size, filled=True)
     for name in drawn.parts:
         drawn.parts[name].as_role("icon.cloud.dark" if name == "cloud" and condition in DARK else ROLES[name])
-    drawn.add(svg.rect(0, 0, size, size, fill="none", stroke="none"))
+    drawn.add(vs.rect(0, 0, size, size, fill="none", stroke="none"))
     return drawn

@@ -1,0 +1,13 @@
+"""``rise``: float up and back down, again and again."""
+
+import vecscript as vs
+
+
+@vs.registry.animation
+def rise(motion: vs.types.Motion, *, height: float = 8, duration: float = 2, begin: float = 0,
+        ease: vs.types.EaseLike | None = "ease-in-out") -> vs.types.Motion:
+    """Rise by *height* and settle back over *duration* seconds, forever."""
+    motion.element.add(vs.AnimateTransform("translate", attribute_name="transform", additive="sum",
+                                               values=f"0 0;0 {-height:g};0 0", dur=duration, begin=begin,
+                                               repeat_count="indefinite", ease=ease))
+    return motion

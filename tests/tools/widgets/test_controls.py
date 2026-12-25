@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.tools.widgets import (
+import vecscript as vs
+from vecscript.tools.widgets import (
     ColorPicker,
     Dropdown,
     MultiSelect,
@@ -17,7 +17,7 @@ from svgwriter.tools.widgets import (
     control,
     controls,
 )
-from svgwriter.tools.widgets._infer import controls_of
+from vecscript.tools.widgets._infer import controls_of
 
 
 class TestInference:
@@ -25,8 +25,8 @@ class TestInference:
         ((0, 10), Slider), ((0.0, 1.0), Slider), ((0, 10, 2), Slider), ((0, 1, 0.1), Slider),
         (True, Toggle), (False, Toggle), ("#ff0000", ColorPicker), ("hello", TextInput), ("red", TextInput),
         (["a", "b"], Segmented), (list("abcd"), Segmented), (list("abcde"), Dropdown),
-        ({"light": 300, "bold": 700}, Segmented), (["#f00", "#0f0"], SwatchPicker), (40, Slider), (0.5, Slider), (svg.mm(5), Slider),
-        ((svg.mm(0), svg.mm(20)), Slider),
+        ({"light": 300, "bold": 700}, Segmented), (["#f00", "#0f0"], SwatchPicker), (40, Slider), (0.5, Slider), (vs.mm(5), Slider),
+        ((vs.mm(0), vs.mm(20)), Slider),
     ])
     def test_kinds(self, spec, kind) -> None:
         assert type(control(spec)) is kind
@@ -36,9 +36,9 @@ class TestInference:
         sliders = [control(spec) for spec in [(0, 10), 40, (0.0, 1.0)]]
         assert [isinstance(s, Slider) and s.integer for s in sliders] == [True, True, False]
         assert control(80).max == 160 and control(-4).min == -100 and control(0).max == 100 and control(0.0).max == 1
-        length = control(svg.mm(5))
+        length = control(vs.mm(5))
         assert (length.min, length.max, length.units, length.initial) == (0, 100, "mm", 5)
-        assert control(svg.Color(1, 0, 0)).initial == "#ff0000"
+        assert control(vs.Color(1, 0, 0)).initial == "#ff0000"
         assert control({"light": 300, "bold": 700}).initial == 300
         same = Slider(0, 1)
         assert control(same) is same and control(same, label="x").label == "x"
@@ -49,7 +49,7 @@ class TestInference:
         with pytest.raises(ValueError, match="min < max"):
             control((5, 1))
         with pytest.raises(ValueError, match="one unit"):
-            control((svg.mm(0), svg.pt(4)))
+            control((vs.mm(0), vs.pt(4)))
         with pytest.raises(ValueError, match="empty"):
             control([])
 
@@ -74,10 +74,10 @@ class TestValidation:
         with pytest.raises(ValueError, match="whole"):
             ints.check(4.5)
         mm = Slider(0, 10, units="mm")
-        assert mm.check(svg.mm(4)) == 4.0 and str(mm.argument(4.0)) == "4mm" and mm.text(4) == "4mm"
-        assert mm.code(4.0) == "svg.length(4.0, 'mm')"
+        assert mm.check(vs.mm(4)) == 4.0 and str(mm.argument(4.0)) == "4mm" and mm.text(4) == "4mm"
+        assert mm.code(4.0) == "vs.length(4.0, 'mm')"
         with pytest.raises(ValueError, match="in mm"):
-            mm.check(svg.pt(4))
+            mm.check(vs.pt(4))
         degrees = Slider(0, 360, format="{:.0f}°")
         assert degrees.text(12.4) == "12°" and degrees.argument(5.0) == 5.0
         assert Slider(0, 9, units="items").text(3) == "3 items"
@@ -127,7 +127,7 @@ class TestValidation:
         with pytest.raises(TypeError):
             Toggle().check(1)
         picker = ColorPicker("tomato")
-        assert picker.initial == "#ff6347" and picker.check(svg.Color(0, 0, 1, 0.5)) == "#0000ff80"
+        assert picker.initial == "#ff6347" and picker.check(vs.Color(0, 0, 1, 0.5)) == "#0000ff80"
         with pytest.raises(ValueError, match="color"):
             picker.check("nope")
         assert TextInput("a").check("b") == "b" and TextInput().code("x") == "'x'"
@@ -149,14 +149,14 @@ class TestDeclaration:
         assert controls_of(card, other=(0, 5))["other"].max == 5
 
     def test_required_numbers_start_midway(self) -> None:
-        def box(x: float, width: svg.Length | None = None, name=None, *, depth: float = None):
-            return svg.rect(x, 0, width, width)
+        def box(x: float, width: vs.Length | None = None, name=None, *, depth: float = None):
+            return vs.rect(x, 0, width, width)
 
         found = controls_of(box)
         assert {name: c.initial for name, c in found.items()} == {"x": 50, "width": 50}
         assert found["x"].min == 0 and found["x"].max == 100
-        assert {n: c.initial for n, c in controls_of(svg.rect).items()} == {"x": 0, "y": 0, "width": 50, "height": 50}
-        assert controls_of(svg.rect)["x"].max == 100
+        assert {n: c.initial for n, c in controls_of(vs.rect).items()} == {"x": 0, "y": 0, "width": 50, "height": 50}
+        assert controls_of(vs.rect)["x"].max == 100
 
     def test_inferred_from_defaults(self) -> None:
         def ring(doc, size=40, color="#ff0000", note=None, weird=print):
@@ -210,17 +210,17 @@ class TestDefaultsAreTheSource:
         assert [found[name].initial for name in ("on", "note", "tone", "size")] == [True, "hi", "#ff0000", 4]
 
     def test_agreeing_value_is_allowed_and_conflict_raises(self) -> None:
-        @controls(size=svg.widgets.Slider(0, 10, value=4))
+        @controls(size=vs.widgets.Slider(0, 10, value=4))
         def same(doc, size=4.0):
             return doc
 
         assert controls_of(same)["size"].initial == 4
         with pytest.raises(ValueError, match=r"control 'size' starts at 3.0 but the parameter defaults to 4"):
-            @controls(size=svg.widgets.Slider(0, 10, value=3))
+            @controls(size=vs.widgets.Slider(0, 10, value=3))
             def other(doc, size=4):
                 return doc
         with pytest.raises(ValueError, match="does not fit its control"):
-            @controls(pick=svg.widgets.Dropdown(["a", "b"], value="a"))
+            @controls(pick=vs.widgets.Dropdown(["a", "b"], value="a"))
             def bad(doc, pick="z"):
                 return doc
 
@@ -230,14 +230,14 @@ class TestDefaultsAreTheSource:
     def test_color_picker_passes_a_color(self) -> None:
         picker = ColorPicker("tomato")
         assert picker.initial == "#ff6347"
-        assert isinstance(picker.argument(picker.initial), svg.Color)
+        assert isinstance(picker.argument(picker.initial), vs.Color)
         assert picker.code(picker.initial) == "'#ff6347'"
 
 
 def test_swatches_match_by_color_and_pass_options_as_given() -> None:
-    chips = SwatchPicker({"coral": svg.Color.from_string("#f0603c"), "teal": "#0f9b8e"})
+    chips = SwatchPicker({"coral": vs.Color.from_string("#f0603c"), "teal": "#0f9b8e"})
     assert chips.index("#F0603C") == 0 and chips.check("#0f9b8e") == "#0f9b8e"
-    assert isinstance(chips.argument(chips.check("#f0603c")), svg.Color)
+    assert isinstance(chips.argument(chips.check("#f0603c")), vs.Color)
     with pytest.raises(ValueError, match="is not one of"):
         chips.index("#000000")
 
@@ -253,6 +253,6 @@ def test_inferred_slider_reaches_twice_the_value_at_least_100(value, low, high) 
 
 
 def test_inferred_length_slider_reaches_at_least_100() -> None:
-    slider = control(svg.mm(5))
+    slider = control(vs.mm(5))
     assert (slider.min, slider.max, slider.units) == (0, 100, "mm")
-    assert control(svg.mm(80)).max == 160
+    assert control(vs.mm(80)).max == 160

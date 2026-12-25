@@ -1,18 +1,18 @@
 import pytest
 
-import svgwriter as svg
-from svgwriter.ops import Corner, corners, round_corners
+import vecscript as vs
+from vecscript.ops import Corner, corners, round_corners
 
 
 class TestCorners:
     def test_vertices_and_turning_angles(self):
-        found = svg.polyline([(0, 0), (10, 0), (10, 10), (0, 10)]).corners()
+        found = vs.polyline([(0, 0), (10, 0), (10, 10), (0, 10)]).corners()
         assert [c.index for c in found] == [1, 2] and all(c.angle.degrees == pytest.approx(90) for c in found)
         assert corners("M0 0 L10 0 L0 1")[0].angle.degrees == pytest.approx(174.29, abs=0.01)
         assert corners("M0 0 L10 0 L20 -10")[0].angle.degrees == pytest.approx(-45)
 
     def test_smooth_outlines_and_numbering_across_subpaths(self):
-        assert svg.circle(0, 0, 5).corners() == [] and svg.ellipse(0, 0, 5, 2).corners() == []
+        assert vs.circle(0, 0, 5).corners() == [] and vs.ellipse(0, 0, 5, 2).corners() == []
         found = corners("M0 0 H10 V10 H0 Z M20 0 L30 0 L30 10")
         assert [c.index for c in found] == [0, 1, 2, 3, 5]
         assert isinstance(found[0], Corner) and found[4].point == (30, 0)
@@ -21,12 +21,12 @@ class TestCorners:
 class TestRounding:
     def test_arcs_between_straight_sides(self):
         assert str(round_corners("M0 0 H10 V10", 2)) == "M0 0 L8 0 A2 2 0 0 1 10 2 L10 10"
-        square = svg.rect(0, 0, 10, 10).round_corners(2)
+        square = vs.rect(0, 0, 10, 10).round_corners(2)
         assert square.tag == "path" and square.corners() == []
         assert square.exact_bbox.width == pytest.approx(10)
 
     def test_selection_by_predicate_indices_and_single_corner(self):
-        square = svg.rect(0, 0, 10, 10, fill="red")
+        square = vs.rect(0, 0, 10, 10, fill="red")
         assert [c.point for c in square.round_corners(1, where=lambda c: c.index % 2 == 0).corners()] == [(10, 0), (0, 10)]
         assert [c.point for c in square.round_corners(1, where=[0]).corners()] == [(10, 0), (10, 10), (0, 10)]
         single = square.round_corners(3, where=2)
@@ -41,6 +41,6 @@ class TestRounding:
         assert str(clipped).count("A1 1") == 4
 
     def test_lengths_and_curved_neighbors(self):
-        assert str(svg.polyline([(0, 0), (10, 0), (10, 10)]).round_corners(svg.px(2)).d).startswith("M0 0 L8 0 A2 2")
+        assert str(vs.polyline([(0, 0), (10, 0), (10, 10)]).round_corners(vs.px(2)).d).startswith("M0 0 L8 0 A2 2")
         bent = round_corners("M0 0 Q5 -5 10 0 L10 10", 1)
         assert "C" in str(bent) and corners(bent) == []

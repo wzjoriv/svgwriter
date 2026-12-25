@@ -5,8 +5,8 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from svgwriter import scene3d
-from svgwriter.library.scene3d.world import mesh_points
+from vecscript import scene3d
+from vecscript.library.scene3d.world import mesh_points
 
 
 def _seen(camera: scene3d.Camera, world: scene3d.Node, aspect: float) -> np.ndarray:

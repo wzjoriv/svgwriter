@@ -7,7 +7,7 @@ Run it from this folder with ``python paths.py``, or open ``paths.ipynb``.
 ```python
 import math
 
-import svgwriter as svg
+import vecscript as vs
 ```
 
 A map background: grass, a lake and a few trees.
@@ -15,11 +15,11 @@ A map background: grass, a lake and a few trees.
 ```python
 WIDTH, HEIGHT = 360, 224
 FONT = "Arial, Helvetica, sans-serif"
-trail = svg.Document(WIDTH, HEIGHT)
+trail = vs.Document(WIDTH, HEIGHT)
 trail.rect(0, 0, WIDTH, HEIGHT, rx=16, fill="#ecfccb")
 trail.ellipse(260, 55, 60, 30, fill="#7dd3fc")
 for x, y in ((60, 60), (90, 45), (120, 70), (250, 190), (290, 175)):
-    trail.add(svg.paths.regular_polygon(x, y, 12, 3, fill="#4d7c0f"))
+    trail.add(vs.paths.regular_polygon(x, y, 12, 3, fill="#4d7c0f"))
 trail
 ```
 
@@ -47,7 +47,7 @@ show where the route goes.
 ```python
 path.marker_end = "arrow"
 trail.circle(30, 200, 7, fill="#b45309")
-summit = trail.add(svg.paths.star(306, 124, 12, tips=5, fill="#dc2626"))
+summit = trail.add(vs.paths.star(306, 124, 12, tips=5, fill="#dc2626"))
 trail.text("Summit", font_size=13, font_family=FONT, fill="#7f1d1d").above(summit, gap=4)
 trail
 ```
@@ -72,7 +72,7 @@ def rim(fraction: float) -> tuple[float, float]:
     return CX + R * math.cos(angle), CY + R * math.sin(angle)
 
 
-pie = svg.Document(360, 240, background="white")
+pie = vs.Document(360, 240, background="white")
 pie.background.rx = 16
 slices = pie.group()
 start = 0.0

@@ -9,16 +9,16 @@ import importlib.util
 import warnings
 from pathlib import Path
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # A small drawing with a gradient, shapes and text. Everything below is saved from this one document.
 
 # %%
 WIDTH, HEIGHT = 320, 180
-doc = svg.Document(WIDTH, HEIGHT)
+doc = vs.Document(WIDTH, HEIGHT)
 doc.accessible_title("Formats")
-doc.rect(0, 0, WIDTH, HEIGHT, rx=12, fill=svg.LinearGradient.vertical("#e0f2fe", "#bae6fd"))
+doc.rect(0, 0, WIDTH, HEIGHT, rx=12, fill=vs.LinearGradient.vertical("#e0f2fe", "#bae6fd"))
 doc.circle(80, 95, 46, fill="#f59e0b", stroke="#92400e", stroke_width=3)
 doc.polygon([(150, 140), (210, 50), (270, 140)], fill="#10b981", stroke="#065f46", stroke_width=3)
 doc.polyline([(20, 160), (90, 150), (160, 165), (300, 150)], fill="none", stroke="#1e3a8a", stroke_width=2)
@@ -52,7 +52,7 @@ print("\\node in TikZ:", [line.strip() for line in tikz.splitlines() if "\\node"
 print("text in PDF:", b"/Font" in (formats / "drawing.pdf").read_bytes())
 
 # %% [markdown]
-# PowerPoint gives editable shapes and text boxes (needs `pip install "pysvgwriter[office]"`).
+# PowerPoint gives editable shapes and text boxes (needs `pip install "vecscript[office]"`).
 # DXF is for CAD programs.
 
 # %%
@@ -73,7 +73,7 @@ with warnings.catch_warnings():
     for path in sorted(formats.iterdir()):
         if path.suffix == ".tikz":
             continue
-        back = svg.Document.open(path)
+        back = vs.Document.open(path)
         texts = back.root.find_all("text")
         shapes = sum(len(back.root.find_all(tag)) for tag in ("path", "polygon", "polyline", "rect", "circle", "line"))
         images = len(back.root.find_all("image"))
@@ -86,4 +86,4 @@ for name, texts, shapes, images in rows:
 # measures in millimeters for print.
 
 # %%
-svg.Document.open(formats / "drawing.pdf")
+vs.Document.open(formats / "drawing.pdf")

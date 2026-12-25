@@ -12,7 +12,7 @@ import subprocess
 
 import numpy as np
 
-from svgwriter._internal._codecs._chunks import MICROSECONDS, VideoChunk
+from vecscript._internal._codecs._chunks import MICROSECONDS, VideoChunk
 
 IVF_HEADER = 32
 IVF_FRAME_HEADER = 12
@@ -156,7 +156,7 @@ def apng_frames(data: bytes) -> list[bytes]:
     """Each frame of an animated PNG whose frames cover the whole image, as a PNG file of its own."""
     import zlib
 
-    from svgwriter._internal._codecs._apng import png_chunks
+    from vecscript._internal._codecs._apng import png_chunks
 
     def chunk(kind: bytes, body: bytes) -> bytes:
         return struct.pack(">I", len(body)) + kind + body + struct.pack(">I", zlib.crc32(kind + body) & 0xFFFFFFFF)

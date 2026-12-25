@@ -4,23 +4,23 @@ import io
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 GREEN = "oklch(0.7 0.3 145)"
 P3_RED = "color(display-p3 1 0 0)"
 
 
-def theme() -> svg.Theme:
-    return svg.themes.get("default").replace(palette={
+def theme() -> vs.Theme:
+    return vs.themes.get("default").replace(palette={
         "primary": "oklch(0.7 0.25 30)",
         "accent": P3_RED,
         "blend": lambda p: p.primary.mix(p.accent, space="oklch"),
     }, roles={"blend": {"fill": "{palette.blend}"}})
 
 
-def drawing() -> svg.Document:
-    doc = svg.Document(90, 30, theme=theme())
-    doc.rect(0, 0, 30, 30, fill=svg.LinearGradient.horizontal(GREEN, GREEN))
+def drawing() -> vs.Document:
+    doc = vs.Document(90, 30, theme=theme())
+    doc.rect(0, 0, 30, 30, fill=vs.LinearGradient.horizontal(GREEN, GREEN))
     doc.rect(30, 0, 30, 30).as_role("shape")
     doc.rect(60, 0, 30, 30).as_role("blend")
     return doc
@@ -28,7 +28,7 @@ def drawing() -> svg.Document:
 
 def test_mix_in_oklch_from_python_and_toml_agree():
     python = theme().palette.blend
-    toml = svg.Theme.from_toml('name = "w"\nextends = "default"\n[palette]\nprimary = "oklch(0.7 0.25 30)"\n'
+    toml = vs.Theme.from_toml('name = "w"\nextends = "default"\n[palette]\nprimary = "oklch(0.7 0.25 30)"\n'
                                f'accent = "{P3_RED}"\nblend = "=mix({{palette.primary}}, {{palette.accent}}, 0.5, \'oklch\')"\n')
     assert toml.palette.blend.hex == python.hex
     assert python.hex != theme().palette.primary.mix(theme().palette.accent).hex
@@ -50,7 +50,7 @@ def test_png_paints_every_wide_gamut_color(icc):
 def test_pdf_paints_wide_gamut_colors_not_black():
     doc = drawing()
     doc.rect(0, 0, 10, 10, fill=GREEN)
-    pdf = svg.Document.from_string(doc.export("pdf"), "pdf")
+    pdf = vs.Document.from_string(doc.export("pdf"), "pdf")
     fills = [str(path.get("fill")).lower() for path in pdf.root.iter("path")]
-    assert fills[-1] == svg.Color.from_string(GREEN).hex
+    assert fills[-1] == vs.Color.from_string(GREEN).hex
     assert "#000000" not in fills and "black" not in fills

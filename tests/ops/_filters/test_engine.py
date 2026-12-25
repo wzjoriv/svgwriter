@@ -5,7 +5,7 @@ import base64
 import numpy as np
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 LIME = (0.0, 1.0, 0.0, 1.0)
 WHITE = (1.0, 1.0, 1.0, 1.0)
@@ -13,14 +13,14 @@ RED = (1.0, 0.0, 0.0, 1.0)
 
 
 def draw(body: str) -> np.ndarray:
-    doc = svg.Document.from_string(
+    doc = vs.Document.from_string(
         '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" '
         f'height="100">{body}</svg>')
     return doc.rasterize(background="white")
 
 
 def png_uri(color: tuple[float, float, float]) -> str:
-    data = svg.Image(np.tile(color, (4, 4, 1))).encode("png")
+    data = vs.Image(np.tile(color, (4, 4, 1))).encode("png")
     return "data:image/png;base64," + base64.b64encode(data).decode()
 
 
@@ -133,7 +133,7 @@ def test_fe_displacement_map_reads_its_map_in_the_interpolation_space(space: str
 
 
 def test_fe_convolve_matrix_bias_lifts_only_painted_pixels() -> None:
-    doc = svg.Document.from_string(
+    doc = vs.Document.from_string(
         '<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><filter id="f" filterUnits="userSpaceOnUse" '
         'x="0" y="0" width="100" height="100"><feConvolveMatrix kernelMatrix="0 0 0 0 1 0 0 0 0" bias="1"/></filter>'
         '<g filter="url(#f)"><rect width="50" height="100" fill="black"/></g></svg>')
@@ -142,18 +142,18 @@ def test_fe_convolve_matrix_bias_lifts_only_painted_pixels() -> None:
 
 
 def test_filters_built_in_python_read_their_enum_keywords() -> None:
-    doc = svg.Document(100, 100)
-    doc.define(svg.rect(0, 0, 100, 100, fill="lime", id="r"))
-    image = svg.elements.FeImage("#r")
-    clip = svg.elements.FeComposite(svg.types.CompositeOperator.IN, in_=image, in2=svg.types.StandardInput.SOURCE_ALPHA)
-    effect = doc.define(svg.Filter(image, clip, x=0, y=0, width=1, height=1))
+    doc = vs.Document(100, 100)
+    doc.define(vs.rect(0, 0, 100, 100, fill="lime", id="r"))
+    image = vs.elements.FeImage("#r")
+    clip = vs.elements.FeComposite(vs.types.CompositeOperator.IN, in_=image, in2=vs.types.StandardInput.SOURCE_ALPHA)
+    effect = doc.define(vs.Filter(image, clip, x=0, y=0, width=1, height=1))
     doc.circle(50, 50, 20, fill="red", filter=effect)
     pixels = doc.rasterize(background="white")
     assert np.allclose(pixels[50, 50], LIME, atol=0.02) and np.allclose(pixels[5, 5], WHITE, atol=0.02)
 
 
 def test_an_offset_brings_in_what_lies_off_the_canvas():
-    doc = svg.Document.from_string(
+    doc = vs.Document.from_string(
         '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><filter id="f" primitiveUnits="objectBoundingBox" '
         'x="-100%" width="200%"><feOffset dx="-1"/></filter>'
         '<rect x="40" width="20" height="20" fill="lime" filter="url(#f)"/></svg>')
@@ -171,9 +171,9 @@ def test_fe_turbulence_draws_noise_for_a_filtered_image() -> None:
 @pytest.mark.parametrize("name", ["bevel", "mosaic", "emboss", "relief"])
 def test_a_turned_filter_runs_upright_and_matches_the_unturned_one_turned(name: str) -> None:
     def drawn(turn: float) -> np.ndarray:
-        doc = svg.Document(100, 100)
-        group = doc.add(svg.Group(filter=svg.filters.get(name)(), transform=f"rotate({turn} 50 50)"))
-        group.add(svg.rect(20, 30, 60, 40, fill="#ef4444", rx=6))
+        doc = vs.Document(100, 100)
+        group = doc.add(vs.Group(filter=vs.filters.get(name)(), transform=f"rotate({turn} 50 50)"))
+        group.add(vs.rect(20, 30, 60, 40, fill="#ef4444", rx=6))
         return doc.rasterize(background="white")
 
     plain, turned = drawn(0), drawn(90)

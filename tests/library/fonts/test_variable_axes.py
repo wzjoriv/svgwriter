@@ -8,11 +8,11 @@ from typing import Any
 import pytest
 import skia
 
-import svgwriter as svg
-from svgwriter._internal._typography import _font_match, _fonts
-from svgwriter._internal._typography._settled import settled_text
-from svgwriter._internal._typography._variations import font_axes, variation_css, variation_settings
-from svgwriter.ops._text_ops import glyph_shape
+import vecscript as vs
+from vecscript._internal._typography import _font_match, _fonts
+from vecscript._internal._typography._settled import settled_text
+from vecscript._internal._typography._variations import font_axes, variation_css, variation_settings
+from vecscript.ops._text_ops import glyph_shape
 
 EM = 1000
 BAR = 400
@@ -59,7 +59,7 @@ def _flex(family: str = "SvgwAxes", grow: int = 300) -> bytes:
 @pytest.fixture
 def flex():
     """The family name of the registered test font."""
-    svg.registry.font(_flex(), replace=True)
+    vs.registry.font(_flex(), replace=True)
     return "SvgwAxes"
 
 
@@ -80,7 +80,7 @@ def _forget_fonts() -> None:
 
 
 def _width(family: str, **style: Any) -> float:
-    return svg.Text("A", x=0, y=50, font_family=family, font_size=100, **style).local_bbox.width
+    return vs.Text("A", x=0, y=50, font_family=family, font_size=100, **style).local_bbox.width
 
 
 def test_settings_parse_css_and_mappings_alike():
@@ -99,8 +99,8 @@ def test_optical_sizing_follows_the_size_unless_opsz_is_set():
 
 
 def test_attributes_live_in_the_inline_style_and_inherit():
-    group = svg.Group(font_variation_settings={"wght": 700}, font_optical_sizing="none")
-    text = group.add(svg.Text("A"))
+    group = vs.Group(font_variation_settings={"wght": 700}, font_optical_sizing="none")
+    text = group.add(vs.Text("A"))
     assert group.get("font_variation_settings") == '"wght" 700'
     assert "font-variation-settings:" in group.to_string() and "font-optical-sizing:none" in group.to_string()
     assert text.computed("font-variation-settings") == '"wght" 700'
@@ -118,24 +118,24 @@ def test_axes_change_measured_width(flex):
 
 
 def test_axes_reach_advances_tspans_and_text_width(flex):
-    text = svg.Text("AA", x=0, y=50, font_family=flex, font_size=100)
+    text = vs.Text("AA", x=0, y=50, font_family=flex, font_size=100)
     text[1:].wrap(font_variation_settings={"GRAD": 100})
     boxes = text.glyph_boxes()
     assert boxes[1].x == _near((BAR + 100) / 10)
     assert text.local_bbox.width == _near((BAR + 100 + BAR + 300) / 10)
-    wide = svg.ops.text_width("A", font_family=flex, font_size=100, font_variation_settings={"GRAD": 100})
+    wide = vs.ops.text_width("A", font_family=flex, font_size=100, font_variation_settings={"GRAD": 100})
     assert wide == _near((BAR + 400) / 10)
 
 
 def test_css_rules_set_axes(flex):
-    doc = svg.Document(200, 100)
-    doc.root.add(svg.StyleTag(".heavy { font-variation-settings: 'wght' 900 }"))
+    doc = vs.Document(200, 100)
+    doc.root.add(vs.StyleTag(".heavy { font-variation-settings: 'wght' 900 }"))
     text = doc.text("A", x=0, y=50, font_family=flex, font_size=100, class_="heavy")
     assert text.local_bbox.width == _near((BAR + 300) / 10)
 
 
 def test_typeface_faces_take_axes(flex):
-    typeface = svg.Typeface.from_files(_flex("SvgwFaceAxes"))
+    typeface = vs.Typeface.from_files(_flex("SvgwFaceAxes"))
     face = typeface.face(axes={"GRAD": 100})
     assert face.variation == {"GRAD": 100.0}
     assert face.measure("A", font_size=100) == _near((BAR + 400) / 10)
@@ -149,7 +149,7 @@ def test_png_and_pdf_draw_the_axes(flex, instance_cache):
     pytest.importorskip("fontTools.varLib.instancer")
 
     def ink(settings: object, fmt: str) -> bytes:
-        doc = svg.Document(120, 100)
+        doc = vs.Document(120, 100)
         doc.text("A", x=0, y=80, font_family=flex, font_size=100, font_variation_settings=settings)
         return doc.export(fmt)
 
@@ -159,7 +159,7 @@ def test_png_and_pdf_draw_the_axes(flex, instance_cache):
 
 
 def test_svg_output_without_the_new_properties_is_unchanged(flex):
-    doc = svg.Document(120, 100)
+    doc = vs.Document(120, 100)
     doc.text("A", x=0, y=80, font_family=flex, font_size=100)
     assert "font-variation-settings" not in doc.to_string()
     assert "font-optical-sizing" not in doc.to_string()
@@ -170,8 +170,8 @@ def test_instances_are_cached_by_content_and_position(flex, instance_cache, monk
     calls = []
     made = _font_match._instanced
     monkeypatch.setattr(_font_match, "_instanced", lambda *args: calls.append(args[1]) or made(*args))
-    typeface = svg.ops._text_ops.font_for("A", flex, 20).getTypeface()
-    clone = svg.ops._text_ops.font_for("A", flex, 30, 700).getTypeface()
+    typeface = vs.ops._text_ops.font_for("A", flex, 20).getTypeface()
+    clone = vs.ops._text_ops.font_for("A", flex, 30, 700).getTypeface()
     first = _font_match.static_instance(typeface, {"wght": 700.0})
     assert _font_match.static_instance(clone, {"wght": 700.0}) is first  # clones share the font's digest
     assert len(calls) == 1
@@ -220,7 +220,7 @@ def test_glyph_cache_keys_hold_everything_that_changes_geometry(flex):
 
 def test_spacing_and_axes_do_not_share_measurements(flex):
     def measured(**style: Any) -> float:
-        return svg.Text("AA", x=0, y=50, font_family=flex, font_size=100, **style).local_bbox.width
+        return vs.Text("AA", x=0, y=50, font_family=flex, font_size=100, **style).local_bbox.width
 
     base = measured()
     assert measured(letter_spacing=10) == _near(base + 10)
@@ -230,7 +230,7 @@ def test_spacing_and_axes_do_not_share_measurements(flex):
 
 
 def test_settled_text_measures_once_and_forgets_after(flex):
-    text = svg.Text("A", x=0, y=50, font_family=flex, font_size=100)
+    text = vs.Text("A", x=0, y=50, font_family=flex, font_size=100)
     with settled_text():
         first = text.local_bbox
         assert text.local_bbox is first
@@ -239,5 +239,5 @@ def test_settled_text_measures_once_and_forgets_after(flex):
 
 
 def test_glyph_boxes_match_the_placed_outlines(flex):
-    text = svg.Text("AA", x=3, y=50, font_family=flex, font_size=100, rotate=[0, 30])
-    assert text.local_bbox == _near(sum((box.placed() for box in text.glyph_boxes()), svg.PathData()).bbox)
+    text = vs.Text("AA", x=3, y=50, font_family=flex, font_size=100, rotate=[0, 30])
+    assert text.local_bbox == _near(sum((box.placed() for box in text.glyph_boxes()), vs.PathData()).bbox)

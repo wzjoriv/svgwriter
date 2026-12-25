@@ -4,29 +4,29 @@ import io
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 
-def _box(element: svg.Element | None) -> svg.BBox:
-    assert isinstance(element, svg.types.Drawable)
+def _box(element: vs.Element | None) -> vs.BBox:
+    assert isinstance(element, vs.types.Drawable)
     box = element.bbox
     assert not box.empty
     return box
 
 
 @pytest.fixture
-def doc() -> svg.Document:
-    return svg.Document(200, 100)
+def doc() -> vs.Document:
+    return vs.Document(200, 100)
 
 
 class TestConnector:
-    def test_straight_runs_edge_to_edge(self, doc: svg.Document) -> None:
+    def test_straight_runs_edge_to_edge(self, doc: vs.Document) -> None:
         a, b = doc.rect(0, 0, 20, 20), doc.rect(100, 0, 20, 20)
         wire = doc.line(a, b, stroke="black")
         assert str(wire.d) == "M20 10 L100 10"
         assert wire.get("inkscape:connector-type") == "polyline" and wire.get("inkscape:connection-end") == f"#{b.id}"
 
-    def test_elbow_and_kind_change(self, doc: svg.Document) -> None:
+    def test_elbow_and_kind_change(self, doc: vs.Document) -> None:
         a, b = doc.rect(0, 0, 20, 20), doc.rect(10, 80, 20, 20)
         wire = doc.path(a, b, kind="elbow")
         assert str(wire.d) == "M10 20 V50 H20 V80" and wire.get("inkscape:connector-type") == "orthogonal"
@@ -35,7 +35,7 @@ class TestConnector:
         with pytest.raises(ValueError, match="elbow"):
             wire.kind = "wavy"  # type: ignore[assignment]
 
-    def test_ends_reassign_and_redraw(self, doc: svg.Document) -> None:
+    def test_ends_reassign_and_redraw(self, doc: vs.Document) -> None:
         a, b, c = doc.rect(0, 0, 20, 20), doc.rect(100, 0, 20, 20), doc.rect(100, 60, 20, 20)
         wire = doc.line(a, b)
         wire.target = c
@@ -45,31 +45,31 @@ class TestConnector:
         wire.redraw()
         assert str(wire.d) != before
 
-    def test_reads_back_as_connector(self, doc: svg.Document) -> None:
+    def test_reads_back_as_connector(self, doc: vs.Document) -> None:
         a, b = doc.circle(10, 10, 5), doc.circle(90, 10, 5)
         doc.line(a, b)
-        again = svg.Document.from_string(doc.to_string())
+        again = vs.Document.from_string(doc.to_string())
         wire = again[2]
-        assert isinstance(wire, svg.Connector) and wire.source.id == a.id and wire.target.id == b.id
+        assert isinstance(wire, vs.Connector) and wire.source.id == a.id and wire.target.id == b.id
 
-    def test_end_added_later_keeps_its_own_id(self, doc: svg.Document) -> None:
-        a, b = doc.add(svg.Rect(0, 0, 20, 20)), svg.Rect(100, 0, 20, 20)
+    def test_end_added_later_keeps_its_own_id(self, doc: vs.Document) -> None:
+        a, b = doc.add(vs.Rect(0, 0, 20, 20)), vs.Rect(100, 0, 20, 20)
         wire = doc.line(a, b)
         doc.add(b)
         assert a.id != b.id and wire.get("inkscape:connection-end") == f"#{b.id}"
         assert wire.source is a and wire.target is b
-        loose = svg.Rect(100, 60, 20, 20)
+        loose = vs.Rect(100, 60, 20, 20)
         wire.target = loose
         doc.add(loose)
         assert wire.target is loose and loose.id not in (a.id, b.id)
 
-    def test_detach(self, doc: svg.Document) -> None:
+    def test_detach(self, doc: vs.Document) -> None:
         wire = doc.line(doc.circle(10, 10, 5), doc.circle(90, 10, 5), stroke="red")
         plain = wire.detach()
-        assert type(plain) is svg.Path and plain.get("stroke") == "red"
+        assert type(plain) is vs.Path and plain.get("stroke") == "red"
         assert not any(name.startswith("inkscape:conn") for name in plain.attributes)
 
-    def test_pptx_native_connector(self, doc: svg.Document) -> None:
+    def test_pptx_native_connector(self, doc: vs.Document) -> None:
         pptx = pytest.importorskip("pptx")
         a, b = doc.rect(10, 10, 40, 30, fill="red"), doc.circle(150, 70, 20, fill="blue")
         doc.path(a, b, kind="elbow", stroke="black", stroke_width=2)
@@ -81,14 +81,14 @@ class TestConnector:
 
 
 class TestJoining:
-    def test_line_and_path_join_elements(self, doc: svg.Document) -> None:
+    def test_line_and_path_join_elements(self, doc: vs.Document) -> None:
         a, b = doc.rect(0, 0, 20, 20), doc.rect(100, 60, 20, 20)
         straight, elbow = doc.line(a, b), doc.path(a, b)
-        assert isinstance(straight, svg.Connector) and straight.kind == "straight"
-        assert isinstance(elbow, svg.Connector) and elbow.kind == "elbow"
-        assert isinstance(doc.line(0, 0, 10, 10), svg.Line) and isinstance(doc.path("M0 0 H5"), svg.Path)
+        assert isinstance(straight, vs.Connector) and straight.kind == "straight"
+        assert isinstance(elbow, vs.Connector) and elbow.kind == "elbow"
+        assert isinstance(doc.line(0, 0, 10, 10), vs.Line) and isinstance(doc.path("M0 0 H5"), vs.Path)
 
-    def test_line_refuses_other_kinds(self, doc: svg.Document) -> None:
+    def test_line_refuses_other_kinds(self, doc: vs.Document) -> None:
         a, b = doc.rect(0, 0, 20, 20), doc.rect(100, 0, 20, 20)
         with pytest.raises(TypeError, match="path"):
             doc.line(a, b, kind="elbow")  # type: ignore[call-overload]
@@ -102,24 +102,24 @@ class TestJoining:
         ("bottom", "left", "M10 20 V70 H100"),
         ("left", "left", "M0 10 H-16 V70 H100"),
     ])
-    def test_elbow_ports(self, doc: svg.Document, start: str, end: str, expected: str) -> None:
+    def test_elbow_ports(self, doc: vs.Document, start: str, end: str, expected: str) -> None:
         a, b = doc.rect(0, 0, 20, 20), doc.rect(100, 60, 20, 20)
         assert str(doc.path(a, b, start=start, end=end).d) == expected
 
-    def test_curved_leaves_each_end_straight_out(self, doc: svg.Document) -> None:
+    def test_curved_leaves_each_end_straight_out(self, doc: vs.Document) -> None:
         a, b = doc.rect(0, 0, 20, 20), doc.rect(100, 0, 20, 20)
         wire = doc.path(a, b, kind="curved")
         assert str(wire.d) == "M20 10 C60 10 60 10 100 10" and wire.kind == "curved"
         assert wire.get("inkscape:connector-curvature") == 1
-        again = svg.Document.from_string(doc.to_string())[2]
+        again = vs.Document.from_string(doc.to_string())[2]
         assert again.kind == "curved"
 
-    def test_unknown_end_name(self, doc: svg.Document) -> None:
+    def test_unknown_end_name(self, doc: vs.Document) -> None:
         a, b = doc.rect(0, 0, 20, 20), doc.rect(100, 0, 20, 20)
         with pytest.raises(ValueError, match="top_left"):
             doc.line(a, b, start="upper")
 
-    def test_meets_round_and_pointed_outlines(self, doc: svg.Document) -> None:
+    def test_meets_round_and_pointed_outlines(self, doc: vs.Document) -> None:
         box = doc.rect(0, 0, 20, 20)
         ring = doc.circle(100, 60, 10)
         diamond = doc.polygon([(150, 0), (170, 20), (150, 40), (130, 20)])
@@ -128,7 +128,7 @@ class TestJoining:
         x, y = doc.line(box, diamond).d.nodes[-1]
         assert abs(x - 150) / 20 + abs(y - 20) / 20 == pytest.approx(1, abs=0.01)
 
-    def test_label_sits_beside_the_middle_and_follows(self, doc: svg.Document) -> None:
+    def test_label_sits_beside_the_middle_and_follows(self, doc: vs.Document) -> None:
         a, b = doc.rect(0, 0, 20, 20), doc.rect(100, 0, 20, 20)
         wire = doc.line(a, b, label="yes")
         label = wire.label
@@ -140,28 +140,28 @@ class TestJoining:
         wire.label = None
         assert label.parent is None and wire.label is None
 
-    def test_label_on_a_vertical_line_sits_to_the_right(self, doc: svg.Document) -> None:
+    def test_label_on_a_vertical_line_sits_to_the_right(self, doc: vs.Document) -> None:
         a, b = doc.rect(0, 0, 20, 20), doc.rect(0, 80, 20, 20)
-        label = doc.line(a, b, label=svg.Text("no", font_size=10)).label
+        label = doc.line(a, b, label=vs.Text("no", font_size=10)).label
         assert label is not None and _box(label).left == pytest.approx(14)
 
-    def test_a_copy_keeps_the_label_it_copied_and_leaves_the_original_alone(self, doc: svg.Document) -> None:
+    def test_a_copy_keeps_the_label_it_copied_and_leaves_the_original_alone(self, doc: vs.Document) -> None:
         wire = doc.line(doc.rect(0, 0, 20, 20), doc.rect(100, 0, 20, 20), label="yes")
         copy = doc.clone()
-        [copied] = [e for e in copy.root.iter() if isinstance(e, svg.Connector)]
+        [copied] = [e for e in copy.root.iter() if isinstance(e, vs.Connector)]
         assert copied.label is not None and copied.label.root is copy.root and copied.label is not wire.label
         copied.label = "no"
         assert wire.label is not None and wire.label.parent is doc.root and wire.label.text_content == "yes"
         assert wire.clone().label is None
 
-    def test_a_connector_is_a_line_left_unfilled(self, doc: svg.Document) -> None:
+    def test_a_connector_is_a_line_left_unfilled(self, doc: vs.Document) -> None:
         a, b = doc.rect(0, 0, 20, 20), doc.rect(80, 80, 20, 20)
         assert doc.path(a, b, kind="elbow").get("fill") == "none"
         assert doc.line(a, b, fill="red").get("fill") == "red"
 
 
 class TestFollowing:
-    def test_follows_on_save_measure_and_read(self, doc: svg.Document) -> None:
+    def test_follows_on_save_measure_and_read(self, doc: vs.Document) -> None:
         a, b = doc.rect(0, 0, 20, 20), doc.rect(100, 0, 20, 20)
         wire = doc.line(a, b)
         b.translate(0, 40)
@@ -171,12 +171,12 @@ class TestFollowing:
         b.x = 150
         assert "L150" in doc.to_string()
 
-    def test_nothing_redrawn_when_nothing_moved(self, doc: svg.Document, monkeypatch: pytest.MonkeyPatch) -> None:
+    def test_nothing_redrawn_when_nothing_moved(self, doc: vs.Document, monkeypatch: pytest.MonkeyPatch) -> None:
         a, b = doc.rect(0, 0, 20, 20), doc.rect(100, 0, 20, 20)
         wire = doc.line(a, b)
         doc.to_string()
         calls: list[int] = []
-        monkeypatch.setattr(svg.Connector, "_follow_redo", lambda self: calls.append(1))
+        monkeypatch.setattr(vs.Connector, "_follow_redo", lambda self: calls.append(1))
         doc.circle(50, 50, 5)
         doc.to_string()
         assert calls == []
@@ -184,59 +184,59 @@ class TestFollowing:
         doc.to_string()
         assert calls == [1] and wire is not None
 
-    def test_settling_one_document_leaves_another_alone(self, doc: svg.Document,
+    def test_settling_one_document_leaves_another_alone(self, doc: vs.Document,
                                                          monkeypatch: pytest.MonkeyPatch) -> None:
-        other = svg.Document(200, 100)
+        other = vs.Document(200, 100)
         c, d = other.rect(0, 0, 20, 20), other.rect(100, 0, 20, 20)
         far = other.line(c, d)
         a, b = doc.rect(0, 0, 20, 20), doc.rect(100, 0, 20, 20)
         near = doc.line(a, b)
-        redrawn: list[svg.Element] = []
-        redo = svg.Connector._follow_redo
-        monkeypatch.setattr(svg.Connector, "_follow_redo", lambda self: (redrawn.append(self), redo(self))[1])
+        redrawn: list[vs.Element] = []
+        redo = vs.Connector._follow_redo
+        monkeypatch.setattr(vs.Connector, "_follow_redo", lambda self: (redrawn.append(self), redo(self))[1])
         d.translate(0, 40)
         b.translate(20, 0)
-        svg.ops.settle(doc.root)
+        vs.ops.settle(doc.root)
         assert redrawn == [near] and str(near.d) == "M20 10 L120 10"
         doc.to_string()
         assert redrawn == [near]
         other.to_string()
         assert redrawn == [near, far] and str(far.d) == "M20 14 L100 46"
 
-    def test_follows_again_after_a_pass_over_its_document(self, doc: svg.Document) -> None:
+    def test_follows_again_after_a_pass_over_its_document(self, doc: vs.Document) -> None:
         a, b = doc.rect(0, 0, 20, 20), doc.rect(100, 0, 20, 20)
         wire = doc.line(a, b)
-        svg.ops.settle(doc.root)
+        vs.ops.settle(doc.root)
         b.translate(20, 0)
-        svg.ops.settle(doc.root)
+        vs.ops.settle(doc.root)
         assert str(wire.d) == "M20 10 L120 10"
         late = doc.line(b, a)
         b.translate(20, 0)
         assert str(late.d).startswith("M140") and "L140" in doc.to_string()
 
-    def test_follows_ends_in_moved_groups(self, doc: svg.Document) -> None:
-        group = doc.add(svg.Group())
+    def test_follows_ends_in_moved_groups(self, doc: vs.Document) -> None:
+        group = doc.add(vs.Group())
         a, b = doc.rect(0, 0, 20, 20), group.rect(100, 0, 20, 20)
         wire = doc.line(a, b)
         group.translate(0, 50)
         x, y = wire.d.nodes[-1]
         assert y > 50
 
-    def test_ends_inside_layouts(self, doc: svg.Document) -> None:
-        a, b = svg.rect(0, 0, 20, 20), svg.rect(0, 0, 20, 20)
-        row = doc.add(svg.HStack(a, b, gap=50))
+    def test_ends_inside_layouts(self, doc: vs.Document) -> None:
+        a, b = vs.rect(0, 0, 20, 20), vs.rect(0, 0, 20, 20)
+        row = doc.add(vs.HStack(a, b, gap=50))
         wire = doc.line(a, b)
         assert str(wire.d) == "M20 10 L70 10"
         row.gap = 80
         doc.to_string()
         assert str(wire.d) == "M20 10 L100 10"
 
-    def test_removed_end_warns_once(self, doc: svg.Document) -> None:
+    def test_removed_end_warns_once(self, doc: vs.Document) -> None:
         a, b = doc.rect(0, 0, 20, 20), doc.rect(100, 0, 20, 20)
         wire = doc.line(a, b)
         before = str(wire.d)
         doc.remove(b)
-        with pytest.warns(svg.errors.FollowWarning, match="no longer"):
+        with pytest.warns(vs.errors.FollowWarning, match="no longer"):
             doc.to_string()
         a.translate(5, 0)
         import warnings
@@ -246,9 +246,9 @@ class TestFollowing:
             doc.to_string()
         assert str(wire.d) == before
 
-    def test_loose_connector_outside_a_document_stays_quiet(self, doc: svg.Document) -> None:
+    def test_loose_connector_outside_a_document_stays_quiet(self, doc: vs.Document) -> None:
         a, b = doc.rect(0, 0, 20, 20), doc.rect(100, 0, 20, 20)
-        svg.Connector(a, b)
+        vs.Connector(a, b)
         import warnings
 
         with warnings.catch_warnings():
@@ -257,10 +257,10 @@ class TestFollowing:
 
 
 class TestRemovedShortcut:
-    def test_names_line_and_path(self, doc: svg.Document) -> None:
+    def test_names_line_and_path(self, doc: vs.Document) -> None:
         a, b = doc.rect(0, 0, 20, 20), doc.rect(100, 0, 20, 20)
         with pytest.raises(AttributeError, match=r"doc\.line\(a, b\).*doc\.path\(a, b, kind="):
             doc.connector(a, b)  # type: ignore[attr-defined]
         with pytest.raises(AttributeError, match=r"\.line\(a, b\)"):
             doc.group().connector(a, b)  # type: ignore[attr-defined]
-        assert isinstance(doc.line(a, b), svg.Connector) and isinstance(doc.path(a, b, kind="curved"), svg.Connector)
+        assert isinstance(doc.line(a, b), vs.Connector) and isinstance(doc.path(a, b, kind="curved"), vs.Connector)

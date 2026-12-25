@@ -3,9 +3,9 @@
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter import scene3d
-from svgwriter.library.scene3d._shadow import above_ground, shadow_outlines
+import vecscript as vs
+from vecscript import scene3d
+from vecscript.library.scene3d._shadow import above_ground, shadow_outlines
 
 SIZE = 200
 UP = np.array([0.0, 1.0, 0.0])
@@ -81,10 +81,10 @@ def test_contact_shadows_are_a_spot_per_object_fading_with_height() -> None:
 
 
 def test_the_shadow_follows_the_document_theme() -> None:
-    doc = svg.Document(SIZE, SIZE, color_scheme="dark")
+    doc = vs.Document(SIZE, SIZE, color_scheme="dark")
     doc.add(scene3d.View3D(_world(), _camera(), width=SIZE, height=SIZE))
     written = doc.to_string().lower()
-    dark, light = (svg.Color(theme.palette["shadow"].rgb).hex.lower() for theme in (svg.themes.default.dark, svg.themes.default))
+    dark, light = (vs.Color(theme.palette["shadow"].rgb).hex.lower() for theme in (vs.themes.default.dark, vs.themes.default))
     assert dark != light and f'fill="{dark}"' in written and f'fill="{light}"' not in written
 
 

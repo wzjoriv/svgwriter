@@ -7,10 +7,10 @@ import pytest
 from lxml import etree
 
 pytest.importorskip("latex2mathml")
-import svgwriter as svg  # noqa: E402
-from svgwriter._internal._math._constants import LATEX_SYMBOLS  # noqa: E402
-from svgwriter._internal._math._omml import latex_to_omml  # noqa: E402
-from svgwriter._internal._math._omml_read import omml_to_latex  # noqa: E402
+import vecscript as vs  # noqa: E402
+from vecscript._internal._math._constants import LATEX_SYMBOLS  # noqa: E402
+from vecscript._internal._math._omml import latex_to_omml  # noqa: E402
+from vecscript._internal._math._omml_read import omml_to_latex  # noqa: E402
 
 ASCIIMATH = ["a-b", "-x", "x+-y", "a*b", "a**b", "a***b", "a xx b", "a!=b", "a<=b", "a->b", "a|->b",
              "sum_(i=1)^n i", "int_0^1 f(x) dx", "root(3)(x)", "alpha+varepsilon", "a cdot b", "a -: b", "oo",
@@ -49,7 +49,7 @@ def test_equations_inside_a_paragraph_are_found():
 
 @pytest.mark.parametrize("source", ASCIIMATH)
 def test_asciimath_reads_back_as_plain_latex(source):
-    latex = svg.math.asciimath(source).to_latex()
+    latex = vs.math.asciimath(source).to_latex()
     assert latex.isascii() and r"\minus" not in latex
 
 
@@ -58,12 +58,12 @@ def test_asciimath_reads_back_as_plain_latex(source):
     ("RR", r"\mathbb{R}"), ("dot x", r"\dot{x}"), ("ddot x", r"\ddot{x}"), ("frown", r"\frown"),
 ])
 def test_asciimath_operators_use_standard_commands(source, expected):
-    assert svg.math.asciimath(source).to_latex() == expected
+    assert vs.math.asciimath(source).to_latex() == expected
 
 
 @pytest.mark.skipif(shutil.which("pdflatex") is None, reason="no TeX installed")
 def test_latex_read_back_compiles(tmp_path):
-    formulas = [svg.math.asciimath(source).to_latex() for source in ASCIIMATH]
+    formulas = [vs.math.asciimath(source).to_latex() for source in ASCIIMATH]
     formulas += [command for command in set(LATEX_SYMBOLS.values()) if command.startswith("\\")]
     body = "\n".join(f"${formula}$\\par" for formula in formulas)
     (tmp_path / "check.tex").write_text("\\documentclass{article}\\usepackage{amsmath,amssymb}\\begin{document}\n"

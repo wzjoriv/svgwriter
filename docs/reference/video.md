@@ -1,34 +1,34 @@
 # Animation export
 
-Scenes, frame rendering, video backends and footage. `svg.video.Scene`, `svg.video.Footage` and `svg.Video` are
+Scenes, frame rendering, video backends and footage. `vs.video.Scene`, `vs.video.Footage` and `vs.Video` are
 exported at the top level as well.
 
 ```{eval-rst}
 .. autosummary::
 
-   svgwriter.motion.video.Scene
-   svgwriter.motion.video.Scene.attach
-   svgwriter.motion.video.Scene.bake
-   svgwriter.motion.video.Scene.to_video
-   svgwriter.motion.video.Footage
-   svgwriter.motion.video.Footage.trim
-   svgwriter.motion.video.Footage.from_array
-   svgwriter.motion.video.Footage.load_async
-   svgwriter.motion.video.VideoBackend
-   svgwriter.motion.video.VideoBackend.configure
-   svgwriter.motion.video.Video
-   svgwriter.motion.video.clear_cache
-   svgwriter.motion.video.load_scenes
+   vecscript.motion.video.Scene
+   vecscript.motion.video.Scene.attach
+   vecscript.motion.video.Scene.bake
+   vecscript.motion.video.Scene.to_video
+   vecscript.motion.video.Footage
+   vecscript.motion.video.Footage.trim
+   vecscript.motion.video.Footage.from_array
+   vecscript.motion.video.Footage.load_async
+   vecscript.motion.video.VideoBackend
+   vecscript.motion.video.VideoBackend.configure
+   vecscript.motion.video.Video
+   vecscript.motion.video.clear_cache
+   vecscript.motion.video.load_scenes
 ```
 
 ```{eval-rst}
-.. automodule:: svgwriter.motion.video
+.. automodule:: vecscript.motion.video
    :members:
 ```
 
 ## Per-frame animations
 
 ```{eval-rst}
-.. automodule:: svgwriter.motion.video.per_frame
+.. automodule:: vecscript.motion.video.per_frame
    :members:
 ```

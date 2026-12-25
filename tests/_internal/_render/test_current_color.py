@@ -5,14 +5,14 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._flat._flatten import flatten
-from svgwriter._internal._render._rendering import renderable_copy
+import vecscript as vs
+from vecscript._internal._flat._flatten import flatten
+from vecscript._internal._render._rendering import renderable_copy
 
 
-def _doc(name: str) -> svg.Document:
-    doc = svg.Document(20, 20)
-    group = doc.add(svg.Group(svg.Rect(0, 0, 20, 20, color="blue"), color="red"))
+def _doc(name: str) -> vs.Document:
+    doc = vs.Document(20, 20)
+    group = doc.add(vs.Group(vs.Rect(0, 0, 20, 20, color="blue"), color="red"))
     group.attributes[name] = "currentColor"
     return doc
 
@@ -34,8 +34,8 @@ def test_raster_paints_the_descendant_color() -> None:
 
 
 def test_own_color_falls_back_to_the_declaring_group() -> None:
-    doc = svg.Document(20, 20)
-    doc.add(svg.Group(svg.Rect(0, 0, 20, 20), color="red", fill="currentColor"))
+    doc = vs.Document(20, 20)
+    doc.add(vs.Group(vs.Rect(0, 0, 20, 20), color="red", fill="currentColor"))
     assert str(next(renderable_copy(doc.root).iter("g")).get("fill")) == "#ff0000"
     fill = flatten(doc).items[0].fill
     assert fill is not None and fill.hex == "#ff0000"

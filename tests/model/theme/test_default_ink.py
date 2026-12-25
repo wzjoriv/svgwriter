@@ -2,11 +2,11 @@
 
 import numpy as np
 
-import svgwriter as svg
+import vecscript as vs
 
 
-def _doc() -> svg.Document:
-    return svg.Document(20, 20)
+def _doc() -> vs.Document:
+    return vs.Document(20, 20)
 
 
 def test_a_line_without_stroke_is_drawn_in_the_foreground():
@@ -32,7 +32,7 @@ def test_the_foreground_follows_the_theme():
     doc = _doc()
     doc.line(0, 10, 20, 10)
     light = doc.to_string()
-    doc.theme = svg.themes.get("default").dark
+    doc.theme = vs.themes.get("default").dark
     dark = doc.to_string()
     assert doc.theme.palette.foreground.hex in dark
     assert dark != light
@@ -49,7 +49,7 @@ def test_anything_that_strokes_is_left_as_it_was():
     with doc.group().as_role("outline"):
         doc.line(0, 0, 5, 5)
     animated = doc.line(0, 0, 5, 5)
-    animated.add(svg.Animate(attribute_name="stroke", from_="red", to="blue", dur="1s"))
+    animated.add(vs.Animate(attribute_name="stroke", from_="red", to="blue", dur="1s"))
     assert "role-ink" not in doc.to_string()
 
 
@@ -86,10 +86,10 @@ def test_a_class_a_line_already_has_is_kept():
 
 def test_definitions_are_stroked_where_they_are_used():
     doc = _doc()
-    doc.define(svg.Line(0, 0, 5, 5, id="rule"))
+    doc.define(vs.Line(0, 0, 5, 5, id="rule"))
     doc.use("rule", stroke="red")
     assert "role-ink" not in doc.to_string()
 
 
 def test_an_element_on_its_own_writes_what_it_always_did():
-    assert str(svg.Line(0, 0, 3, 4)) == '<line x1="0" y1="0" x2="3" y2="4"/>'
+    assert str(vs.Line(0, 0, 3, 4)) == '<line x1="0" y1="0" x2="3" y2="4"/>'

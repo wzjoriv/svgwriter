@@ -1,22 +1,22 @@
 # Maps
 
-`svg.geo.Map` draws geographic data as a map: projected onto the page with north up and true to aspect, each
+`vs.geo.Map` draws geographic data as a map: projected onto the page with north up and true to aspect, each
 kind of feature in its own layer, colored by the theme. It takes what map tools hand you: GeoDataFrames
 (buildings, water, parks), street networks from [osmnx](https://osmnx.readthedocs.io/), shapely geometries
 and GeoJSON. Routes, markers, contour lines, hill shading, a scale bar, a north arrow, a legend and the data's
 credits go on top. Everything stays editable SVG, and the layers open as layers in Inkscape and PDF readers.
-Maps need `pip install "pysvgwriter[geo]"` for data from OpenStreetMap and for projections other than
-svgwriter's own ([extras](../start/extras.md)).
+Maps need `pip install "vecscript[geo]"` for data from OpenStreetMap and for projections other than
+vecscript's own ([extras](../start/extras.md)).
 
 ## A town from OpenStreetMap
 
-`svg.geo.place` looks a place up in OpenStreetMap and fetches its water, green areas, streets and buildings
+`vs.geo.place` looks a place up in OpenStreetMap and fetches its water, green areas, streets and buildings
 through osmnx, the square `dist` meters around it:
 
 ```py
-import svgwriter as svg
+import vecscript as vs
 
-town = svg.geo.place("Heidelberg, Germany", dist=900, width=600)
+town = vs.geo.place("Heidelberg, Germany", dist=900, width=600)
 town.scale_bar()
 town.north_arrow()
 town
@@ -32,7 +32,7 @@ import geopandas as gpd
 import networkx as nx
 from shapely.geometry import LineString, Polygon, box
 
-import svgwriter as svg
+import vecscript as vs
 
 LON, LAT = 8.69, 49.41
 
@@ -74,7 +74,7 @@ water, roads, buildings) whatever order the data comes in. Roads are drawn by cl
 ground (or the theme's width, if that is wider), each on a darker edge:
 
 ```python
-m = svg.geo.Map(nature, streets, houses, width=560)
+m = vs.geo.Map(nature, streets, houses, width=560)
 m
 ```
 
@@ -96,7 +96,7 @@ you can place your own elements relative to the map:
 ```python
 walk = m.route([spot(-400, -400), spot(-450, 0), spot(0, 0), spot(150, 150)], label="Walk")
 station = m.marker(spot(-400, -400), "Station")
-note = m.add(svg.text("fish here", font_size=10, font_style="italic"))
+note = m.add(vs.text("fish here", font_size=10, font_style="italic"))
 note.top_center = m.to_page(spot(230, 175))
 m
 ```
@@ -119,8 +119,8 @@ straight up in the map's projection. The legend lists each kind of feature drawn
 `names={"map.building": "Houses", "map.road.minor": None}` renames or leaves out entries. Each one takes `at=`,
 the corner it sits in (`"bottom_left"`, `"top_right"`, ...); here the scale bar leaves its usual bottom left
 corner to the station. They are components too, to build and place
-yourself: `svg.geo.ScaleBar(500, "m", size=120)`, `svg.geo.NorthArrow(angle=12)`,
-`svg.geo.Legend([("Water", "map.water", "area")])`.
+yourself: `vs.geo.ScaleBar(500, "m", size=120)`, `vs.geo.NorthArrow(angle=12)`,
+`vs.geo.Legend([("Water", "map.water", "area")])`.
 
 ## Terrain
 
@@ -133,7 +133,7 @@ import numpy as np
 rows, columns = np.mgrid[-1:1:80j, -1:1:80j]
 heights = 180 + 70 * np.exp(-4 * ((columns + 0.4) ** 2 + (rows - 0.3) ** 2)) + 20 * columns
 area = (*spot(-600, -600), *spot(600, 600))
-hills = svg.geo.Map(nature, streets, houses, width=560)
+hills = vs.geo.Map(nature, streets, houses, width=560)
 hills.hillshade(heights, area, exaggeration=3)
 hills.contours(heights, area, levels=12)
 hills
@@ -146,7 +146,7 @@ interval (or the levels you list), every `major`-th one bolder with its height w
 
 ## Projections
 
-A map of longitude and latitude data uses svgwriter's local projection, centered on the map: distances from
+A map of longitude and latitude data uses vecscript's local projection, centered on the map: distances from
 the middle are true and north is straight up, which suits towns and regions and needs no extra library. Give
 `crs="EPSG:32633"` (any CRS pyproj knows) for another projection; a map whose data is already projected, such
 as an osmnx graph after `ox.project_graph`, keeps that projection. `m.crs` is the map's CRS as text, so
@@ -168,8 +168,8 @@ features (the map's width when it is given no size, road widths and casings, mar
 furniture) come from the nearest theme when the map is built:
 
 ```python
-doc = svg.Document.from_object(m)
-doc.theme = svg.themes.get("default").dark
+doc = vs.Document.from_object(m)
+doc.theme = vs.themes.get("default").dark
 doc
 ```
 
@@ -200,7 +200,7 @@ width = 640
 ## Adding data to a document
 
 `doc.add(data)` draws data that knows where on Earth it is (an osmnx street graph, a GeoDataFrame with a
-`crs`) as a map, with the defaults: the same as `doc.add(svg.geo.Map(data))`. Geometries without a CRS keep
-their own coordinates, drawn by `svg.geo.draw` ([Python objects](python-objects.md#maps-and-geometry)). A map is
+`crs`) as a map, with the defaults: the same as `doc.add(vs.geo.Map(data))`. Geometries without a CRS keep
+their own coordinates, drawn by `vs.geo.draw` ([Python objects](python-objects.md#maps-and-geometry)). A map is
 a [layer](documents.md#layers) of its own holding the kinds of features as sublayers, so Inkscape lists them in
 its Layers panel, a PDF lists the map as one layer and DXF files keep the nesting in each layer's name.

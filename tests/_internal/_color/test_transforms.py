@@ -5,9 +5,9 @@ import pickle
 import numpy as np
 from lcms2 import Profile, spaces
 
-from svgwriter._internal._color._icc import coated_cmyk, load_profile
-from svgwriter._internal._color._transforms import apply, profile_key, transform
-from svgwriter.model.color._space import ColorSpace, css_space, profile_space
+from vecscript._internal._color._icc import coated_cmyk, load_profile
+from vecscript._internal._color._transforms import apply, profile_key, transform
+from vecscript.model.color._space import ColorSpace, css_space, profile_space
 
 
 def test_each_pair_is_built_once():

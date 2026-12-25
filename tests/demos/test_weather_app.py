@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 DEMO = Path(__file__).resolve().parents[2] / "demos" / "weather-app"
 DATA = DEMO / "assets" / "data"
@@ -48,7 +48,7 @@ def test_radar_labels_stay_inside_the_screen(parts, slug: str) -> None:
     info = next(row for row in rows("places") if row["slug"] == slug)
     content, _ = parts.radar(info, rows(f"{slug}/towns"), rows(f"{slug}/roads"), rows(f"{slug}/cells"))
     width, _ = parts.SCREEN
-    tags = [child for child in content.children if isinstance(child, svg.Overlay)]
+    tags = [child for child in content.children if isinstance(child, vs.Overlay)]
     assert len(tags) >= len(rows(f"{slug}/towns"))
     for tag in tags:
         box = tag.bbox

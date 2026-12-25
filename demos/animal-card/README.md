@@ -21,8 +21,8 @@ What it builds:
 
 What it shows:
 
-- `@svg.widgets.controls` on a page function: `svgwriter preview` shows the controls as a form and redraws
-  the card as they move; `svgwriter build` uses their starting values.
+- `@vs.widgets.controls` on a page function: `vecscript preview` shows the controls as a form and redraws
+  the card as they move; `vecscript build` uses their starting values.
 - A dict entry (`outputs` in `main.py`): each page is named by its key, so one project writes the card, a file
   per animal, the back and both animations.
 - Drawings built the way a designer builds them: each animal is one module in `components/animals/` whose
@@ -42,24 +42,24 @@ What it shows:
   its name); the drawing fitted into an `Overlay` panel; the fun fact as a `TextBlock` that wraps by measured
   width; the foil border as a `gradients.metallic` stroke, and the glint as a clipped band that `animate.translate`
   repeats forever. The back is drawn once, in `back.py`.
-- The table (`components/table/`) in 3D: `svg.scene3d` renders the table, the mat and the deck piles once; every
+- The table (`components/table/`) in 3D: `vs.scene3d` renders the table, the mat and the deck piles once; every
   card, zone outline and label is drawn flat and mapped onto its spot in the world with an affine transform from
   `View3D.project`, so the cards stay vector. Shadows are the projected footprints, blurred. The opponent's
   fanned hand is an `Arc3D` of empty nodes, each card mapped onto where its node ends up.
-- `svg.sweep` for both animations: the card stepped over its controls, and the table stepped over the clock of
+- `vs.sweep` for both animations: the card stepped over its controls, and the table stepped over the clock of
   its timeline (`animations/table.py`). The table keeps the same elements on every frame and only moves them,
   so the animated SVG animates each card instead of storing every frame.
 - The theme (card stock, ink, fonts and the `fine` role in `theme.toml`) and a project animation preset
   (`animations/deal.py`, built from `slide_in` and `fade_in`).
 
 Controls: animal (a menu), accent color, corner radius and rarity (as printed, or common, rare, legendary); the
-notebook adds `svg.explore` and stills of other cards.
+notebook adds `vs.explore` and stills of other cards.
 
 Open the notebook, [animal-card.ipynb](animal-card.ipynb), to see the demo step by step with its pictures; run it
 to get a panel for the controls.
 
 ```console
-$ svgwriter preview    # the card with its controls, live
-$ svgwriter build      # output/animal-card-{card,fox,...,back}.{svg,png}, animal-card.pdf,
+$ vecscript preview    # the card with its controls, live
+$ vecscript build      # output/animal-card-{card,fox,...,back}.{svg,png}, animal-card.pdf,
                        # output/animal-card-sweep.{svg,gif,...} and output/animal-card-table.{svg,gif,...}
 ```

@@ -1,0 +1,22 @@
+"""# {{ project_name }}
+
+A deck: each slide is a `Scene` in `scenes/`, and `slides` lists them in order. Their animations become
+PowerPoint effects.
+"""
+
+# %%
+from scenes import Agenda, Closing, Cover, Quote, Stat
+
+import vecscript as vs
+
+# %% [markdown]
+# `Slide` (`scenes/base.py`) draws what every slide shares, the background, the label and the heading,
+# so each scene only draws its content. Add a slide: a new file in `scenes/`, a class on `Slide`, and its
+# name in this list.
+
+# %%
+slides = [Cover, Agenda, Stat, Quote, Closing]
+
+# %%
+if __name__ == "__main__":
+    print(*vs.Project.current().build(), sep="\n")

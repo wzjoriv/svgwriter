@@ -6,7 +6,7 @@ of three cards set side by side.
 Run it from this folder with ``python alignment.py``, or open ``alignment.ipynb``.
 """
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # Draw the card. Its `bbox` is the box around it: `box.left`, `box.top`, `box.right` and `box.bottom` are the
@@ -14,7 +14,7 @@ import svgwriter as svg
 
 # %%
 FONT, INK, MUTED, BLUE, GUIDE = "Arial, Helvetica, sans-serif", "#0f172a", "#64748b", "#0369a1", "#e11d48"
-doc = svg.Document(480, 330)
+doc = vs.Document(480, 330)
 doc.rect(0, 0, 480, 330, fill="#eef2f6")
 card = doc.rect(150, 30, 180, 270, rx=14, fill="white", stroke="#cbd5e1")
 box = card.bbox
@@ -26,7 +26,7 @@ doc
 # picture, a dot and the name mark each one. `box.point(name)` looks a point up by its name.
 
 # %%
-points = svg.Document(root=doc.root.clone())
+points = vs.Document(root=doc.root.clone())
 for name in ("top_left", "top_center", "top_right", "center_left", "center", "center_right",
              "bottom_left", "bottom_center", "bottom_right"):
     dot = points.circle(box.point(name), r=4, fill=GUIDE)
@@ -43,9 +43,9 @@ points
 
 
 # %%
-def guide(*marks: tuple[str, svg.Point]) -> svg.Document:
+def guide(*marks: tuple[str, vs.Point]) -> vs.Document:
     """A copy of the drawing with each named point in *marks* marked and labeled."""
-    shown = svg.Document(root=doc.root.clone())
+    shown = vs.Document(root=doc.root.clone())
     for index, (name, spot) in enumerate(marks):
         left = spot[0] < box.center[0] or (spot[0] == box.center[0] and index % 2 == 0)
         edge = box.left - 30 if left else box.right + 30
@@ -117,7 +117,7 @@ guide(("card.top_right", card.top_right))
 
 # %%
 product = doc.group(*doc.root.children[1:])
-shelf = svg.Document(700, 320)
+shelf = vs.Document(700, 320)
 shelf.rect(0, 0, 700, 320, fill="#eef2f6")
 previous = shelf.add(product.clone())
 previous.top_left = (24, 24)
