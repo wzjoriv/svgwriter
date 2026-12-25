@@ -26,7 +26,7 @@ from ._constants import (
     UNIT_DIGITS,
 )
 from ._expression import is_expression
-from ._resolve import resolve_role
+from ._resolve import palette_paint, resolve_role
 from ._validate import role_hint
 from .theme import THEMES, Theme, role_state, themes
 
@@ -101,14 +101,14 @@ def _named_paint(theme: Theme, name: str, value: str) -> str:
     text = value.strip()
     if name not in PAINT_PROPERTIES or not text or text.startswith("url(") or "{" in text or is_expression(text):
         return value
+    if palette_paint(theme, text) is not None:
+        return "{palette." + text + "}"
     try:
         parse_color(text)
     except ValueError:
         pass
     else:
         return value
-    if text in theme.palette:
-        return "{palette." + text + "}"
     paint = theme._style_texts().get(text, {}).get(name)
     return value if paint is None else paint
 

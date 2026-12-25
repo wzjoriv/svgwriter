@@ -9,12 +9,13 @@ from typing import TYPE_CHECKING, Any, Final, cast
 
 from ...errors import ThemeError
 from ..attributes.style import Style
-from ..color.color import Color
+from ..color.color import Color, parse_color
 from ._constants import (
     EFFECT_KEY,
     EFFECT_TABLE_KEYS,
     LENGTH_PROPERTIES,
     OPACITY_PROPERTIES,
+    PAINT_PROPERTIES,
     PAINT_SPEC_PROPERTIES,
     PATH_EFFECT_KEY,
     REFERENCE_RE,
@@ -28,7 +29,7 @@ if TYPE_CHECKING:
     from ...types import RoleSource
     from .theme import Theme
 
-__all__ = ["PAINTS", "check_role_name", "flatten_roles", "resolve_role", "resolve_value", "role_source"]
+__all__ = ["PAINTS", "check_role_name", "flatten_roles", "palette_paint", "resolve_role", "resolve_value", "role_source"]
 
 PAINTS: Final = "paints"
 
@@ -147,6 +148,20 @@ def role_source(theme: Theme, where: str, source: RoleSource) -> Style:
     return Style(source)
 
 
+def palette_paint(theme: Theme, value: object) -> Color | None:
+    """The palette color *value* names (``"accent"``, ``"tiger.shade"``, a group's name for its ``base``), or None.
+
+    A CSS color's own name wins, so ``"red"`` stays red even when the palette has a ``red``.
+    """
+    if not isinstance(value, str) or not (text := value.strip()) or text not in theme.palette:
+        return None
+    try:
+        parse_color(text)
+    except ValueError:
+        return theme.palette[text]
+    return None
+
+
 def _text(value: object) -> str:
     return value.svg_value() if isinstance(value, Color) else str(value)
 
@@ -167,10 +182,11 @@ def resolve_role(theme: Theme, name: str, source: RoleSource, where: str | None 
             _special(theme, name, where, prop, raw, style, specials)
             continue
         check_property(f"{where}.{prop}", prop)
-        value = resolve_value(theme, f"{where}.{prop}", raw)
+        named = palette_paint(theme, raw) if prop in PAINT_PROPERTIES else None
+        value = named if named is not None else resolve_value(theme, f"{where}.{prop}", raw)
         if isinstance(value, bool) or not isinstance(value, (str, int, float, Color)):
             raise ThemeError(f"{where}.{prop}: unsupported value {value!r}")
-        check_value(f"{where}.{prop}", prop, value)
+        check_value(f"{where}.{prop}", prop, value, palette=theme.palette)
         if prop in LENGTH_PROPERTIES and isinstance(value, (int, float)):
             value = f"{value:g}px"
         style[prop] = value

@@ -78,8 +78,9 @@ A palette can hold colors of its own next to the standard ones, and group a fami
 table under `[palette]` is a group: `[palette.tiger]` with `base`, `shade` and `light` gives the colors
 `tiger.base`, `tiger.shade` and `tiger.light`. Groups nest (`[palette.tiger.eye]` gives `tiger.eye.base`).
 The dotted name works wherever a palette name does: `palette["tiger.shade"]`, references and expressions
-(`{palette.tiger.shade}`), and paint names such as a layout's box `stroke` or an interaction's hover
-`fill`. Attributes walk the groups: `palette.tiger` is a `PaletteGroup`, a mapping of the group's colors by
+(`{palette.tiger.shade}`), and paint names: a role's `fill = "tiger.shade"`, a layout's box `stroke` or an
+interaction's hover `fill`. A CSS color's own name wins, so a palette color named `red` is reached as
+`{palette.red}`. Attributes walk the groups: `palette.tiger` is a `PaletteGroup`, a mapping of the group's colors by
 the names inside it, so `palette.tiger.shade` is one color and a function can take the whole family.
 
 ```python
@@ -92,8 +93,8 @@ shade = "=darken({palette.tiger}, 0.08)"
 light = "#ffd8a8"
 
 [roles.tiger]
-fill = "{palette.tiger}"
-stroke = "{palette.tiger.shade}"
+fill = "tiger"
+stroke = "tiger.shade"
 stroke-width = 4
 """)
 tiger = cat.palette.tiger

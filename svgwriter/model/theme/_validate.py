@@ -70,8 +70,9 @@ def _valid_filter(text: str) -> bool:
     return found
 
 
-def check_value(where: str, prop: str, value: object) -> None:
-    """Raise ThemeError if a resolved *value* could break out of its CSS declaration or is not a valid paint."""
+def check_value(where: str, prop: str, value: object, *, palette: Iterable[str] = ()) -> None:
+    """Raise ThemeError if a resolved *value* could break out of its CSS declaration or is not a valid paint; a
+    paint that is not a color suggests the closest *palette* names first."""
     if isinstance(value, Color) or not isinstance(value, str):
         return
     if UNSAFE_VALUE_RE.search(value) or value.count('"') % 2 or value.count("'") % 2:
@@ -87,5 +88,6 @@ def check_value(where: str, prop: str, value: object) -> None:
         try:
             parse_paint(value)
         except ValueError:
-            hint = suggest(value.strip().lower(), NAMED_COLORS) or "; use a name, #rrggbb, rgb(...), none or url(#id)"
+            hint = (suggest(value.strip(), palette) or suggest(value.strip().lower(), NAMED_COLORS)
+                    or "; use a palette name, a color name, #rrggbb, rgb(...), none or url(#id)")
             raise ThemeError(f"{where}: {value!r} is not a color{hint}") from None
