@@ -244,8 +244,8 @@ StampOrient: TypeAlias = Literal["rotate", "translate", "morph"]
 
 LengthLike: TypeAlias = _Length | float | int | str
 """A :class:`~svgwriter.Length`, a number of user units, or a length string (``"5mm"``)."""
-AngleLike: TypeAlias = _Angle | float
-"""An :class:`~svgwriter.Angle` or a number of degrees."""
+AngleLike: TypeAlias = _Angle | float | str
+"""An :class:`~svgwriter.Angle`, a number of degrees, or an angle string (``"90deg"``, ``"0.25turn"``)."""
 Coordinates: TypeAlias = LengthLike | Sequence[LengthLike]
 """One length or a list of them (``x=``, ``dy=`` on text)."""
 

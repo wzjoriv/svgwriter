@@ -11,12 +11,12 @@ from ._constants import SHADOW_BLUR, SHADOW_KINDS, SHADOW_OPACITY
 from ._math import world_length
 
 if TYPE_CHECKING:
-    from ...types import ColorLike, GroundShadow
+    from ...types import ColorLike, GroundShadow, LengthLike
 
 __all__ = ["Ground"]
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, init=False)
 class Ground:
     """A level floor at height ``y`` that catches the shadows of what stands over it, for :attr:`World.ground`.
 
@@ -66,19 +66,21 @@ class Ground:
     blur: float = SHADOW_BLUR
     color: ColorLike = "shadow"
 
-    def __post_init__(self) -> None:
-        object.__setattr__(self, "y", world_length(self.y, "ground height"))
-        if self.shadow is not None:
-            kind = str(self.shadow).replace("-", "_")
-            if kind not in SHADOW_KINDS:
-                raise ValueError(f"shadow is one of {', '.join(map(repr, SHADOW_KINDS))} or None, got {self.shadow!r}")
-            object.__setattr__(self, "shadow", kind)
-        if not 0 <= self.opacity <= 1:
-            raise ValueError(f"opacity is between 0 and 1, got {self.opacity}")
-        object.__setattr__(self, "blur", world_length(self.blur, "shadow blur"))
-        if not self.blur >= 0:
-            raise ValueError(f"blur is 0 or more, got {self.blur}")
-        object.__setattr__(self, "opacity", float(self.opacity))
+    def __init__(self, y: LengthLike = 0.0, shadow: GroundShadow | None = "planar", opacity: float = SHADOW_OPACITY,
+                 blur: LengthLike = SHADOW_BLUR, color: ColorLike = "shadow") -> None:
+        kind = None if shadow is None else str(shadow).replace("-", "_")
+        if kind is not None and kind not in SHADOW_KINDS:
+            raise ValueError(f"shadow is one of {', '.join(map(repr, SHADOW_KINDS))} or None, got {shadow!r}")
+        if not 0 <= opacity <= 1:
+            raise ValueError(f"opacity is between 0 and 1, got {opacity}")
+        softness = world_length(blur, "shadow blur")
+        if not softness >= 0:
+            raise ValueError(f"blur is 0 or more, got {softness}")
+        object.__setattr__(self, "y", world_length(y, "ground height"))
+        object.__setattr__(self, "shadow", kind)
+        object.__setattr__(self, "opacity", float(opacity))
+        object.__setattr__(self, "blur", softness)
+        object.__setattr__(self, "color", color)
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

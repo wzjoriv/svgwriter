@@ -134,7 +134,7 @@ def saturate(amount: float = SATURATE_AMOUNT, **kwargs: Any) -> Filter:
 
 
 @filter
-def hue_rotate(degrees: AngleLike | str = HUE_ANGLE, **kwargs: Any) -> Filter:
+def hue_rotate(degrees: AngleLike = HUE_ANGLE, **kwargs: Any) -> Filter:
     """Turn every hue around the color wheel, like CSS ``hue-rotate()``.
 
     Parameters
