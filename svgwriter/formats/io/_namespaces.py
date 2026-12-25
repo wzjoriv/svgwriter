@@ -6,7 +6,13 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
-from ..._internal._constants import COMPONENT_NS, COMPONENT_PREFIX, KNOWN_NAMESPACES, SHEET_THEME_KEY, SVG_NS
+from ..._internal._constants import (
+    COMPONENT_NS,
+    COMPONENT_PREFIX,
+    KNOWN_NAMESPACES,
+    SHEET_THEME_KEY,
+    SVG_NS,
+)
 from ...model.elements.core import Element, UnknownElement
 from ._component import save_data
 from ._constants import FOREIGN_PREFIX, NAMESPACE_DECLARATION
@@ -23,7 +29,8 @@ def document_namespaces(element: Element, options: SerializeOptions
     """The declarations written on the top element, each namespace URI's prefix, and the saved data of
     each component by element id.
 
-    A file with component data also names the theme that wrote its theme sheet, on the sheet.
+    A file with component data also names the theme that wrote its theme sheet, on the sheet; without a sheet
+    it names the document's theme on the root, so opening rebuilds the components in it.
     """
     declared: dict[str, str] = {}
     if element.tag == "svg" and not isinstance(element, UnknownElement):
@@ -37,6 +44,12 @@ def document_namespaces(element: Element, options: SerializeOptions
                       and SHEET_THEME_KEY in child.__dict__), None)
         if sheet is not None:
             components[id(sheet)] = [("sheet-theme", sheet.__dict__[SHEET_THEME_KEY])]
+        elif element.tag == "svg":
+            from ...model.theme.sheet import file_theme_name
+
+            named = file_theme_name(element)
+            if named is not None:
+                components.setdefault(id(element), []).append(("document-theme", named))
     scope: Element | None = element
     while scope is not None:
         for key, value in scope.attributes.items():

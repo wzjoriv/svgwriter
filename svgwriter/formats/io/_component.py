@@ -46,6 +46,7 @@ from ..._internal._constants import (
     COMPONENT_NS_BASE,
     COMPONENT_VERSION,
     DEFAULT_PRECISION,
+    FILE_THEME_KEY,
     INK_ROLE,
     KEPT_ATTRIBUTES,
     LETTERING_ROLE,
@@ -988,6 +989,9 @@ def restore(root: Element, found: list[tuple[Element, ET.Element]], prefixes: se
 
     reshaped: frozenset[str] | None = None
     sheet: Theme | None = None
+    named = root.attributes.pop(FILE_THEME_KEY, None)
+    if named is not None:
+        root.__dict__[FILE_THEME_KEY] = str(named)
     for element, node in (reversed(found) if plain else _rebuild_order(root, found)):
         _strip(element, prefixes)
         if plain:

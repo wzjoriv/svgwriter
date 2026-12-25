@@ -235,6 +235,7 @@ __all__ = [
     "SCOPE_SCHEME_KEY",
     "SCOPE_THEME_KEY",
     "SHEET_THEME_KEY",
+    "FILE_THEME_KEY",
     "VIEWPORT_AXES",
     "TILE_OFFSETS",
     "TILE_COPY_SUFFIX",
@@ -1182,7 +1183,8 @@ LAYER_OPERATIONS: Final = ("cut", "draw")
 """What a cutting machine does with a layer's lines (``svg.Layer(operation=)``): cut along them or draw them with a pen."""
 OPERATION_KEY: Final = f"{{{COMPONENT_NS}}}operation"
 """The attribute holding a layer's operation."""
-KEPT_ATTRIBUTES: Final = (*SCOPE_ATTRIBUTES, "operation", "connector-start", "connector-end", "sheet-theme")
+KEPT_ATTRIBUTES: Final = (*SCOPE_ATTRIBUTES, "operation", "connector-start", "connector-end", "sheet-theme",
+                          "document-theme")
 """The svgwriter attributes kept in files on any element, never component data: the theme scope's, a layer's
 operation, the box points a connector's ends attach at and the name of the theme a theme sheet was written in."""
 SCOPE_ROLE: Final = "scope"
@@ -1200,6 +1202,8 @@ SCOPE_SCHEME_KEY: Final = f"{{{COMPONENT_NS}}}color-scheme"
 """The attribute holding the side an element shows its subtree in (``"light"`` or ``"dark"``)."""
 SHEET_THEME_KEY: Final = f"{{{COMPONENT_NS}}}sheet-theme"
 """The attribute of the theme ``<style>`` holding the name of the theme that wrote it, so reopening finds it."""
+FILE_THEME_KEY: Final = f"{{{COMPONENT_NS}}}document-theme"
+"""The root attribute naming the document's theme in a file with component data but no theme sheet."""
 COMPONENT_LIMITS: Final = {
     "params": 1 << 20,
     "depth": 32,

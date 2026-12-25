@@ -95,7 +95,14 @@ class LayoutBox(LayoutSizing):
         from ..theme.theme import theme_for
 
         theme = theme_for(self)
-        if _names_paint(self._box_options.get("stroke"), theme):
+        stroke = self._box_options.get("stroke")
+        if _names_paint(stroke, theme):
+            if _named_stroke(stroke, theme) is None and self.root.tag == "svg":
+                from ..._internal._messages import suggest
+                from ...errors import ThemeError
+
+                raise ThemeError(f"box stroke {stroke!r} is not a color, nor a palette color or role of theme "
+                                 f"{theme.name!r}{suggest(stroke, [*theme.palette, *theme.roles])}")
             vars(self)[BOX_THEME] = theme
             THEMED[0] = True
         else:
@@ -365,13 +372,21 @@ def _names_paint(stroke: Any, theme: Theme) -> TypeGuard[str]:
 
 
 def _stroke_paint(options: dict[str, Any], theme: Theme) -> Any:
-    """The box stroke, with a palette color name or a role name read as that color or the role's stroke in *theme*."""
+    """The box stroke, with a palette color name or a role name read as that color or the role's stroke in *theme*.
+
+    A name *theme* doesn't know gives None: the box waits for the theme of the document it joins.
+    """
     stroke = options.get("stroke")
     if not _names_paint(stroke, theme):
         return stroke
-    if stroke in theme.palette:
-        return theme.palette[stroke]
-    return theme._style_texts().get(stroke, {}).get("stroke", stroke)
+    return _named_stroke(stroke, theme)
+
+
+def _named_stroke(name: str, theme: Theme) -> Any:
+    """The palette color *name*, else the stroke of the role *name*, in *theme*; None when it is neither."""
+    if name in theme.palette:
+        return theme.palette[name]
+    return theme._style_texts().get(name, {}).get("stroke")
 
 
 def style_border(path: Path, options: dict[str, Any], theme: Theme) -> None:
