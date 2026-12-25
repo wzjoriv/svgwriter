@@ -111,3 +111,24 @@ def test_a_copied_document_keeps_its_ids_when_its_elements_take_new_references()
     card = copy["card"]
     card.filter = svg.filters.glow(3)
     assert card.id == "card" and copy["card"] is card
+
+
+def test_a_renamed_id_renames_its_selectors_and_urls_in_style_sheets():
+    from svgwriter.model.elements.core import rename_ids
+
+    icon = svg.io.parse('<g><style>#dot { fill: #fff; stroke: url(#grad) } #dotted, .a #dot:hover{opacity:.5}'
+                        ' @media print { #dot { fill: red } }</style><circle id="dot" r="2"/>'
+                        '<linearGradient id="grad"/></g>')
+    assert rename_ids(icon, icon.iter(), {"dot", "grad", "fff"}) == {"dot": "dot-2", "grad": "grad-2"}
+    sheet = icon.find("style")
+    assert isinstance(sheet, svg.StyleTag) and sheet.css == ("#dot-2 { fill: #fff; stroke: url(#grad-2) } #dotted, .a #dot-2:hover"
+                                      "{opacity:.5} @media print { #dot-2 { fill: red } }")
+
+
+def test_a_copy_with_its_own_style_sheet_keeps_its_look():
+    doc = svg.Document(20, 20)
+    doc.add(svg.io.parse('<g><style>#a{fill:red}</style><rect id="a" width="5" height="5"/></g>'))
+    second = doc.add(svg.io.parse('<g><style>#a{fill:blue}</style><rect id="a" width="5" height="5"/></g>').copy())
+    sheet, rect = second.find("style"), second.find("rect")
+    assert isinstance(sheet, svg.StyleTag) and sheet.css == "#a-2{fill:blue}"
+    assert rect is not None and rect.id == "a-2"
