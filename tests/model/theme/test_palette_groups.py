@@ -64,6 +64,25 @@ def test_references_expressions_and_roles(theme: svg.Theme) -> None:
         "fill": "#ffd8a8", "stroke": "#000080"}
 
 
+def test_role_paints_take_bare_palette_names(theme: svg.Theme) -> None:
+    named = theme.replace(roles={"band": {"fill": "tiger.shade", "stroke": "tiger", "color": "ink"}})
+    assert named.style("band")["fill"] == theme.palette["tiger.shade"]
+    assert named.style("band")["stroke"] == theme.palette["tiger.base"] and named.style("band")["color"].hex == "#222222"
+    darker = named.replace(palette={"tiger": {"shade": "black"}})
+    assert darker.style("band")["fill"].hex == "#000000"
+    assert svg.Theme.from_toml(named.to_toml()).style("band") == named.style("band")
+
+
+def test_a_css_color_name_wins_over_a_palette_name() -> None:
+    theme = svg.Theme("marks", palette={"red": "#123456", "accent": "teal"}, roles={"mark": {"fill": "red", "stroke": "accent"}})
+    assert str(theme.style("mark")["fill"]) == "red" and theme.style("mark")["stroke"] == svg.Color("teal")
+
+
+def test_a_misspelled_palette_name_suggests_the_palette(theme: svg.Theme) -> None:
+    with pytest.raises(ThemeError, match=r"'tigr\.shade' is not a color; did you mean 'tiger\.shade'"):
+        theme.replace(roles={"band": {"fill": "tigr.shade"}})
+
+
 def test_layout_strokes_take_dotted_names(theme: svg.Theme) -> None:
     with theme:
         strokes = [str(next(node for node in svg.VStack(svg.rect(0, 0, 5, 5), stroke=name, padding=4).iter()
