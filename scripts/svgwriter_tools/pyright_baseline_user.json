@@ -1,112 +1,31 @@
 {
- "demos/animal-card/components/animals/hedgehog.py": {
-  "reportAttributeAccessIssue": 1,
-  "reportCallIssue": 1
- },
- "demos/animal-card/components/animals/owl.py": {
-  "reportAttributeAccessIssue": 1
- },
- "demos/animal-card/components/animals/turtle.py": {
-  "reportAttributeAccessIssue": 5,
-  "reportCallIssue": 1
- },
- "demos/animal-card/components/animals/whale.py": {
-  "reportAttributeAccessIssue": 2,
-  "reportCallIssue": 1
- },
- "demos/animal-card/components/card/back.py": {
-  "reportAttributeAccessIssue": 1
- },
  "demos/animal-card/components/card/face.py": {
   "reportOptionalMemberAccess": 1
  },
  "demos/animal-card/components/card/habitats.py": {
-  "reportAttributeAccessIssue": 1,
   "reportCallIssue": 1
  },
- "demos/animal-card/components/table/hands.py": {
-  "reportAttributeAccessIssue": 1
- },
- "demos/beach-cleanup-poster/components/bring.py": {
-  "reportAttributeAccessIssue": 1,
-  "reportCallIssue": 2
- },
- "demos/beach-cleanup-poster/components/route.py": {
-  "reportAttributeAccessIssue": 1
- },
- "demos/game-title-screen/components/layers/castle.py": {
-  "reportAttributeAccessIssue": 1
- },
- "demos/game-title-screen/main.py": {
-  "reportAttributeAccessIssue": 1
- },
  "demos/hero-banner/components/goo.py": {
-  "reportAttributeAccessIssue": 1
- },
- "demos/hero-banner/main.py": {
   "reportAttributeAccessIssue": 1
  },
  "demos/keyboard-kit/components/keyboard.py": {
   "reportOptionalMemberAccess": 1
  },
  "demos/solar-system-lesson/components/orrery.py": {
-  "reportArgumentType": 2,
-  "reportAttributeAccessIssue": 3
- },
- "demos/solar-system-lesson/scenes/base.py": {
-  "reportArgumentType": 1,
-  "reportAttributeAccessIssue": 1
- },
- "demos/solar-system-lesson/scenes/betelgeuse.py": {
-  "reportAttributeAccessIssue": 3
- },
- "demos/solar-system-lesson/scenes/orbits.py": {
-  "reportAttributeAccessIssue": 3
- },
- "demos/solar-system-lesson/scenes/planets.py": {
-  "reportAttributeAccessIssue": 3
- },
- "demos/solar-system-lesson/scenes/quiz.py": {
-  "reportAttributeAccessIssue": 1
- },
- "demos/solar-system-lesson/scenes/title.py": {
-  "reportAttributeAccessIssue": 3
- },
- "demos/sticker-pack/components/characters.py": {
-  "reportAttributeAccessIssue": 27,
-  "reportCallIssue": 4
- },
- "demos/sticker-pack/components/faces.py": {
-  "reportAttributeAccessIssue": 2,
-  "reportCallIssue": 1
- },
- "demos/sticker-pack/main.py": {
   "reportAttributeAccessIssue": 1
  },
  "demos/weather-app/components/radar.py": {
-  "reportAttributeAccessIssue": 3
- },
- "demos/weather-app/components/terrain.py": {
-  "reportArgumentType": 1
- },
- "demos/weather-app/main.py": {
-  "reportAttributeAccessIssue": 1,
-  "reportGeneralTypeIssues": 1
+  "reportAttributeAccessIssue": 1
  },
  "docs/development/formats-and-clipboard.py": {
   "reportOptionalMemberAccess": 2
  },
  "docs/guides/3d.py": {
-  "reportArgumentType": 11,
-  "reportAttributeAccessIssue": 18,
   "reportOptionalMemberAccess": 1
  },
  "docs/guides/animation.py": {
   "reportAttributeAccessIssue": 1,
   "reportOptionalMemberAccess": 1
- },
- "docs/guides/charts.py": {
-  "reportGeneralTypeIssues": 4
  },
  "docs/guides/components.py": {
   "reportCallIssue": 1,
@@ -114,15 +33,12 @@
   "reportIndexIssue": 2
  },
  "docs/guides/custom-themes.py": {
-  "reportAttributeAccessIssue": 2,
-  "reportGeneralTypeIssues": 2
+  "reportAttributeAccessIssue": 2
  },
  "docs/guides/documents.py": {
-  "reportAttributeAccessIssue": 7,
-  "reportOptionalMemberAccess": 2
+  "reportOptionalMemberAccess": 1
  },
  "docs/guides/export.py": {
-  "reportAttributeAccessIssue": 2,
   "reportOptionalMemberAccess": 1
  },
  "docs/guides/extending/formats.py": {
@@ -135,22 +51,11 @@
  "docs/guides/filters.py": {
   "reportOptionalMemberAccess": 1
  },
- "docs/guides/geometry.py": {
-  "reportAttributeAccessIssue": 6,
-  "reportCallIssue": 1
- },
  "docs/guides/images.py": {
   "reportAttributeAccessIssue": 2
  },
  "docs/guides/layout.py": {
   "reportOptionalMemberAccess": 4
- },
- "docs/guides/mockups.py": {
-  "reportAttributeAccessIssue": 2,
-  "reportGeneralTypeIssues": 2
- },
- "docs/guides/office.py": {
-  "reportAttributeAccessIssue": 1
  },
  "docs/guides/presets.py": {
   "reportArgumentType": 1,
@@ -217,72 +122,14 @@
  "scripts/svgwriter_tools/_typing.py": {
   "reportMissingImports": 1
  },
- "tutorial/01_basics/04_alignment/alignment.py": {
-  "reportAttributeAccessIssue": 8
- },
- "tutorial/02_shapes_and_paths/01_paths/paths.py": {
-  "reportAttributeAccessIssue": 6,
-  "reportOptionalMemberAccess": 1
- },
- "tutorial/02_shapes_and_paths/05_path_effects/path_effects.py": {
-  "reportAttributeAccessIssue": 2
- },
  "tutorial/03_color_and_style/01_paint/paint.py": {
   "reportAttributeAccessIssue": 1
- },
- "tutorial/03_color_and_style/04_themes/themes.py": {
-  "reportAttributeAccessIssue": 6,
-  "reportOptionalMemberAccess": 1
- },
- "tutorial/03_color_and_style/05_custom_themes/custom_themes.py": {
-  "reportAttributeAccessIssue": 6,
-  "reportGeneralTypeIssues": 1,
-  "reportOptionalMemberAccess": 1
- },
- "tutorial/03_color_and_style/06_project_themed_card/themed_card.py": {
-  "reportAttributeAccessIssue": 6,
-  "reportOptionalMemberAccess": 1
  },
  "tutorial/04_images_and_effects/06_presets/presets.py": {
   "reportAttributeAccessIssue": 2
  },
  "tutorial/04_images_and_effects/07_effects/effects.py": {
   "reportAttributeAccessIssue": 1
- },
- "tutorial/05_text/02_text_blocks/text_blocks.py": {
-  "reportArgumentType": 1,
-  "reportAttributeAccessIssue": 12,
-  "reportOptionalMemberAccess": 2
- },
- "tutorial/05_text/04_making_fonts/fonts.py": {
-  "reportAttributeAccessIssue": 3
- },
- "tutorial/06_layout/04_connectors/connectors.py": {
-  "reportAttributeAccessIssue": 1
- },
- "tutorial/07_motion/01_animation/animation.py": {
-  "reportAttributeAccessIssue": 6,
-  "reportOptionalMemberAccess": 1
- },
- "tutorial/08_3d/01_first_scene/first_scene.py": {
-  "reportArgumentType": 2,
-  "reportAttributeAccessIssue": 2
- },
- "tutorial/08_3d/02_cameras_and_labels/cameras_and_labels.py": {
-  "reportArgumentType": 4,
-  "reportAttributeAccessIssue": 1
- },
- "tutorial/08_3d/03_layout_3d/layout_3d.py": {
-  "reportArgumentType": 5
- },
- "tutorial/08_3d/04_project_podium/podium.py": {
-  "reportAttributeAccessIssue": 2
- },
- "tutorial/10_export_and_interop/06_project_slide_deck/slide_deck.py": {
-  "reportAttributeAccessIssue": 1
- },
- "tutorial/11_data_graphics/02_charts/charts.py": {
-  "reportGeneralTypeIssues": 1
  },
  "tutorial/11_data_graphics/03_maps/maps.py": {
   "reportArgumentType": 1
