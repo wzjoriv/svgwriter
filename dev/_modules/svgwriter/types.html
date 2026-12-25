@@ -729,8 +729,8 @@
 
 <span class="n">LengthLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_Length</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span>
 <span class="sd">"""A :class:`~svgwriter.Length`, a number of user units, or a length string (``"5mm"``)."""</span>
-<span class="n">AngleLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_Angle</span> <span class="o">|</span> <span class="nb">float</span>
-<span class="sd">"""An :class:`~svgwriter.Angle` or a number of degrees."""</span>
+<span class="n">AngleLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_Angle</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""An :class:`~svgwriter.Angle`, a number of degrees, or an angle string (``"90deg"``, ``"0.25turn"``)."""</span>
 <span class="n">Coordinates</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">LengthLike</span><span class="p">]</span>
 <span class="sd">"""One length or a list of them (``x=``, ``dy=`` on text)."""</span>
 
