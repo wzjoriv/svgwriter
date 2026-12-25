@@ -12,6 +12,7 @@ from ..._internal._roles import themed_role
 from ...model.elements import Element, Group
 from ...model.elements.shapes import Circle, Line, Path, Rect
 from ...model.elements.text import Text
+from ...model.theme.roles import as_role_name
 from ._constants import FURNITURE_LIGHT_ROLE, FURNITURE_ROLE, NICE_STEPS, PANEL_ROLE, TEXT_ROLE
 
 if TYPE_CHECKING:
@@ -215,8 +216,8 @@ class Legend(Group):
 
     Parameters
     ----------
-    entries : list of (str, str, str)
-        Each entry's name, theme role and swatch kind: ``"area"`` (a filled box), ``"line"`` or ``"point"``.
+    entries : list of (str, str or Role, str)
+        Each entry's name, theme role (by name or as a :class:`~svgwriter.model.theme.Role`) and swatch kind: ``"area"`` (a filled box), ``"line"`` or ``"point"``.
     **attributes
         Attributes of the legend's group.
 
@@ -242,7 +243,7 @@ class Legend(Group):
 
     def __init__(self, entries: LegendEntries = (), **attributes: Any) -> None:
         super().__init__(**attributes)
-        self.entries = [list(entry) for entry in entries]
+        self.entries = [[name, as_role_name(role), swatch] for name, role, swatch in entries]
 
     def draw(self) -> dict[str, Element]:
         """The panel, the swatches and the names.

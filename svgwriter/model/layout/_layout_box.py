@@ -18,7 +18,7 @@ from ._lengths import Edges, edges, user_scale
 from ._measure import _child_bbox, move, resize
 
 if TYPE_CHECKING:
-    from ...types import PaddingLike, RadiusLike
+    from ...types import PaddingLike, RadiusLike, RoleLike
     from ..theme.theme import Theme
 from ._layout_size import LayoutSizing
 
@@ -230,6 +230,9 @@ class LayoutBox(LayoutSizing):
         style_border(border, options, theme)
 
     def _set_box(self, name: str, value: Any) -> None:
+        from ..theme.roles import as_role_name
+
+        value = as_role_name(value)
         box = {key: item for key, item in self._box_options.items() if key != name}
         if value is not None:
             box[name] = value
@@ -250,7 +253,8 @@ class LayoutBox(LayoutSizing):
 
     @property
     def fill(self) -> Any:  # type: ignore[override]
-        """Fill of the layout's :attr:`box`: a role name, color or paint, or None.
+        """Fill of the layout's :attr:`box`: a role name, color or paint, or None; a role read from a theme
+        (``theme.roles.surface``) is kept as its name.
 
         A :class:`~svgwriter.TextBlock`'s text color is its ``text_fill``.
 
@@ -348,8 +352,10 @@ class LayoutBox(LayoutSizing):
         return self._box_options.get("shadow")  # type: ignore[no-any-return]
 
     @shadow.setter
-    def shadow(self, value: str | None) -> None:
-        self._set_box("shadow", check_shadow(value))
+    def shadow(self, value: RoleLike | None) -> None:
+        from ..theme.roles import as_role_name
+
+        self._set_box("shadow", check_shadow(as_role_name(value)))
 
     def _clip_to_box(self) -> None:
         width, height = self._size

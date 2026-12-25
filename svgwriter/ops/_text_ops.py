@@ -31,6 +31,7 @@ if TYPE_CHECKING:
         FontWeight,
         LengthLike,
         OpticalSizing,
+        RoleLike,
     )
 
 __all__ = [
@@ -92,7 +93,7 @@ on_switch(glyph_shape.cache_clear)
 def text_width(
     text: str,
     *,
-    role: str | None = None,
+    role: RoleLike | None = None,
     theme: Theme | str | None = None,
     font_family: str | None = None,
     font_size: float | None = None,
@@ -111,7 +112,7 @@ def text_width(
     ----------
     text : str
         The characters to measure.
-    role : str, optional
+    role : str or Role, optional
         A theme role whose font sets the text (``"chart.tick"``): its family, size, weight and style, and the
         theme's body text font for what the role leaves unset. Defaults to None (no role).
     theme : Theme or str, optional
@@ -195,7 +196,7 @@ def text_width(
     return float(boxes[-1].x + boxes[-1].advance - boxes[0].x) if boxes else 0.0
 
 
-def _font(role: str | None, theme: Theme | str | None, family: str | None, size: float | None,
+def _font(role: RoleLike | None, theme: Theme | str | None, family: str | None, size: float | None,
           weight: FontWeight | None, style: FontStyle | None) -> tuple[str, float, FontWeight, FontStyle]:
     """The font to set text in: the arguments given, then *role*'s font in *theme*, then plain text's."""
     from ..model.theme.theme import Theme, role_font
@@ -232,7 +233,7 @@ def _laid_out(text: str, font_family: str, size: float, weight: FontWeight, ital
 def text_outline(
     text: str,
     *,
-    role: str | None = None,
+    role: RoleLike | None = None,
     theme: Theme | str | None = None,
     font_family: str | None = None,
     font_size: float | None = None,
@@ -257,7 +258,7 @@ def text_outline(
     ----------
     text : str
         The characters to outline.
-    role : str, optional
+    role : str or Role, optional
         A theme role whose font sets the text, as :func:`text_width` reads it. Defaults to None (no role).
     theme : Theme or str, optional
         The theme *role* resolves in, and whose ``fonts.family`` sets text without *role* or *font_family*.

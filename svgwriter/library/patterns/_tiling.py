@@ -25,7 +25,7 @@ from ._constants import (
 from ._tile import ink, tile
 
 if TYPE_CHECKING:
-    from ...types import ColorLike
+    from ...types import ColorLike, RoleLike
 
 __all__ = ["argyle", "bricks", "crosses", "herringbone", "honeycomb", "plaid", "scales", "triangles"]
 
@@ -58,7 +58,7 @@ def _rect(x: float, y: float, width: float, height: float, gap: float) -> list[P
             (x + half, y + height - half)]
 
 
-def _pieces(polygons: Iterable[list[Point]], width: float, height: float, color: ColorLike | None, role: str | None,
+def _pieces(polygons: Iterable[list[Point]], width: float, height: float, color: ColorLike | None, role: RoleLike | None,
             opacity: float | None = None) -> Iterator[Element]:
     for points in polygons:
         if _touches(points, width, height):
@@ -70,7 +70,7 @@ def _pieces(polygons: Iterable[list[Point]], width: float, height: float, color:
 
 @pattern
 def bricks(*, width: float = BRICK_WIDTH, height: float = BRICK_HEIGHT, gap: float = TILE_GAP, angle: float = 0.0,
-           color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
+           color: ColorLike | None = None, role: RoleLike | None = ROLE, background: ColorLike | None = None,
            **kwargs: Any) -> Pattern:
     """A brick wall: rows of *width* by *height* bricks, every other row shifted by half a brick.
 
@@ -105,7 +105,7 @@ def bricks(*, width: float = BRICK_WIDTH, height: float = BRICK_HEIGHT, gap: flo
 
 @pattern
 def herringbone(*, size: float = DEFAULT_GAP, gap: float = TILE_GAP, angle: float = 45.0, color: ColorLike | None = None,
-                role: str | None = ROLE, background: ColorLike | None = None, **kwargs: Any) -> Pattern:
+                role: RoleLike | None = ROLE, background: ColorLike | None = None, **kwargs: Any) -> Pattern:
     """Herringbone parquet: blocks twice as long as wide, laid at right angles in a zigzag.
 
     Parameters
@@ -144,7 +144,7 @@ def herringbone(*, size: float = DEFAULT_GAP, gap: float = TILE_GAP, angle: floa
 
 @pattern
 def honeycomb(*, size: float = DEFAULT_GAP, gap: float = TILE_GAP, angle: float = 0.0, color: ColorLike | None = None,
-              role: str | None = ROLE, background: ColorLike | None = None, **kwargs: Any) -> Pattern:
+              role: RoleLike | None = ROLE, background: ColorLike | None = None, **kwargs: Any) -> Pattern:
     """A honeycomb of hexagons with *size* sides, *gap* apart.
 
     Parameters
@@ -180,7 +180,7 @@ def honeycomb(*, size: float = DEFAULT_GAP, gap: float = TILE_GAP, angle: float 
 
 @pattern
 def triangles(*, size: float = 2 * DEFAULT_GAP, gap: float = TILE_GAP, angle: float = 0.0,
-              color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
+              color: ColorLike | None = None, role: RoleLike | None = ROLE, background: ColorLike | None = None,
               **kwargs: Any) -> Pattern:
     """Equilateral triangles in two tones: the upward ones solid, the downward ones lighter.
 
@@ -222,7 +222,7 @@ def triangles(*, size: float = 2 * DEFAULT_GAP, gap: float = TILE_GAP, angle: fl
 
 @pattern
 def scales(*, size: float = 2 * DEFAULT_GAP, stroke_width: float = 1.5 * LINE_WIDTH, angle: float = 0.0,
-           color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
+           color: ColorLike | None = None, role: RoleLike | None = ROLE, background: ColorLike | None = None,
            **kwargs: Any) -> Pattern:
     """Fish scales: rows of overlapping arcs, each row shifted by half a scale.
 
@@ -263,7 +263,7 @@ def scales(*, size: float = 2 * DEFAULT_GAP, stroke_width: float = 1.5 * LINE_WI
 
 @pattern
 def argyle(*, width: float = 2 * DEFAULT_GAP, height: float = 3 * DEFAULT_GAP, stroke_width: float = 0.5 * LINE_WIDTH,
-           angle: float = 0.0, color: ColorLike | None = None, role: str | None = ROLE,
+           angle: float = 0.0, color: ColorLike | None = None, role: RoleLike | None = ROLE,
            background: ColorLike | None = None, **kwargs: Any) -> Pattern:
     """Argyle: diamonds in two tones crossed by thin diagonal lines, as on a knitted sweater.
 
@@ -308,7 +308,7 @@ def argyle(*, width: float = 2 * DEFAULT_GAP, height: float = 3 * DEFAULT_GAP, s
 
 
 @pattern
-def plaid(*, size: float = 4 * DEFAULT_GAP, angle: float = 0.0, color: ColorLike | None = None, role: str | None = ROLE,
+def plaid(*, size: float = 4 * DEFAULT_GAP, angle: float = 0.0, color: ColorLike | None = None, role: RoleLike | None = ROLE,
           background: ColorLike | None = None, **kwargs: Any) -> Pattern:
     """Plaid: translucent bands of several widths woven across and down, darker where they cross.
 
@@ -344,7 +344,7 @@ def plaid(*, size: float = 4 * DEFAULT_GAP, angle: float = 0.0, color: ColorLike
 
 @pattern
 def crosses(*, gap: float = 2 * DEFAULT_GAP, size: float = 4.0, stroke_width: float = LINE_WIDTH, angle: float = 0.0,
-            color: ColorLike | None = None, role: str | None = ROLE, background: ColorLike | None = None,
+            color: ColorLike | None = None, role: RoleLike | None = ROLE, background: ColorLike | None = None,
             **kwargs: Any) -> Pattern:
     """Small plus signs on a square grid, as on dot-grid paper.
 

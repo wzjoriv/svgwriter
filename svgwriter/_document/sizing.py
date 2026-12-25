@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from ..model.attributes.viewbox import ViewBox
     from ..model.elements.shapes import Rect
     from ..model.elements.structure import Svg
+    from ..model.theme.roles import Role
     from ..model.units.lengths import Length
     from ..types import LengthLike, PaintLike, ViewBoxLike
 
@@ -152,7 +153,7 @@ class Sizing:
         """The rect painting the whole page under the content.
 
         Assign what ``Document(background=)`` takes: True for the theme's ``background`` role, another role
-        name (``"surface"``), a color or a paint; None or False turns it off. The rect is the first thing drawn,
+        (``"surface"``, ``theme.roles.surface``), a color or a paint; None or False turns it off. The rect is the first thing drawn,
         always covers :attr:`view_box` (it follows :attr:`width`, :attr:`height`, :attr:`view_box` and
         :meth:`fit_to_content`), and is page furniture rather than content: ``doc[0]``, ``len(doc)`` and
         :meth:`content_bbox` leave it out. Style it like any rect (``doc.background.rx = 12``); it is saved with
@@ -193,14 +194,17 @@ class Sizing:
         return rect
 
     @background.setter
-    def background(self, value: bool | PaintLike) -> None:
+    def background(self, value: bool | PaintLike | Role) -> None:
         rect = self._background_rect()
         if value is None or value is False:
             if rect is not None:
                 rect.remove()
                 self._spare = rect
             return
-        role = PAGE_BACKGROUND_ROLE if value is True else value if self._is_role(value) else None
+        from ..model.theme.roles import Role, as_role_name
+
+        role = (PAGE_BACKGROUND_ROLE if value is True else as_role_name(value)
+                if isinstance(value, Role) or self._is_role(value) else None)
         if rect is None:
             rect = self._spare_background()
             children = list(self.root)

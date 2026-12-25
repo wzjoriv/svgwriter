@@ -52,7 +52,7 @@ from ._constants import (
 from ._parts import flood, region
 
 if TYPE_CHECKING:
-    from ...types import ColorLike
+    from ...types import ColorLike, RoleLike
 
 __all__ = ["bloom", "blur", "drop_shadow", "elevation", "glow", "inner_glow", "inner_shadow", "long_shadow", "soft_focus"]
 
@@ -248,7 +248,7 @@ def soft_focus(radius: float = SOFT_FOCUS_RADIUS, *, amount: float = SOFT_FOCUS_
 
 @filter
 def drop_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, *, blur: float = DEFAULT_BLUR,
-                color: ColorLike | None = None, opacity: Opacity = 1.0, role: str | None = SHADOW_ROLE,
+                color: ColorLike | None = None, opacity: Opacity = 1.0, role: RoleLike | None = SHADOW_ROLE,
                 **kwargs: Any) -> Filter:
     """A blurred, offset, tinted copy of the element's shape, under the element.
 
@@ -262,7 +262,7 @@ def drop_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, *, blur:
         Shadow color. Defaults to None, which takes the theme `role`.
     opacity : float, optional
         Shadow opacity, on top of the color's own alpha. Defaults to 1.
-    role : str or None, optional
+    role : str, Role or None, optional
         Theme role giving the ``flood-color`` when no `color` is given. Defaults to ``"filter.shadow"`` (the
         palette's translucent shadow color).
     **kwargs
@@ -296,7 +296,7 @@ def drop_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, *, blur:
 
 @filter
 def elevation(level: float = 1.0, *, color: ColorLike | None = None, opacity: Opacity = 1.0,
-              role: str | None = SHADOW_ROLE, **kwargs: Any) -> Filter:
+              role: RoleLike | None = SHADOW_ROLE, **kwargs: Any) -> Filter:
     """Lift the element off the page: a tight contact shade under a soft shadow falling below it.
 
     Two shadows layer as under a real light: an ambient one hugging the shape and a key one that drops
@@ -350,7 +350,7 @@ def elevation(level: float = 1.0, *, color: ColorLike | None = None, opacity: Op
 
 @filter
 def inner_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, *, blur: float = DEFAULT_BLUR,
-                 color: ColorLike | None = None, opacity: Opacity = 1.0, role: str | None = SHADOW_ROLE,
+                 color: ColorLike | None = None, opacity: Opacity = 1.0, role: RoleLike | None = SHADOW_ROLE,
                  **kwargs: Any) -> Filter:
     """A shadow cast inside the shape, as if it were pressed in.
 
@@ -381,7 +381,7 @@ def inner_shadow(dx: float = DEFAULT_OFFSET, dy: float = DEFAULT_OFFSET, *, blur
 
 @filter
 def long_shadow(angle: float = 45.0, length: float = LONG_SHADOW_LENGTH, *, color: ColorLike | None = None,
-                opacity: Opacity = 1.0, role: str | None = SHADOW_ROLE, **kwargs: Any) -> Filter:
+                opacity: Opacity = 1.0, role: RoleLike | None = SHADOW_ROLE, **kwargs: Any) -> Filter:
     """A hard shadow stretched *length* units along *angle*, the flat-design long shadow.
 
     The shape is swept by doubling offsets, so the filter has a handful of primitives for any length.

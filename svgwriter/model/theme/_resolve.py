@@ -144,7 +144,11 @@ def role_source(theme: Theme, where: str, source: RoleSource) -> Style:
         except AttributeError as error:
             raise ThemeError(f"{where}: {error}") from None
     if not isinstance(source, (Style, Mapping, str)):
-        raise ThemeError(f"{where}: expected a mapping of CSS properties, got {type(source).__name__}")
+        from .roles import Role
+
+        hint = (f"; give {source.name!r}'s look as its style (role.style) or its source (role.source)"
+                if isinstance(source, Role) else "")
+        raise ThemeError(f"{where}: expected a mapping of CSS properties, got {type(source).__name__}{hint}")
     return Style(source)
 
 

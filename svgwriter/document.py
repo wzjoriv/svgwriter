@@ -25,6 +25,7 @@ from .model.units.sizes import PageSize, resolve_size
 
 if TYPE_CHECKING:
     from .formats.io.parser import Strictness
+    from .model.theme.roles import Role
     from .model.theme.theme import Theme
     from .types import LengthLike, PaintLike, PathLike
 
@@ -71,9 +72,10 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
     color_scheme : {"light", "dark", "auto"}, optional
         The side of the theme the output shows (see :attr:`color_scheme`): ``theme="paper", color_scheme="dark"``
         draws Noir. Defaults to None, the theme as it is.
-    background : bool, str, Color or paint, optional
+    background : bool, str, Role, Color or paint, optional
         Paint the whole page under the content (see :attr:`background`): True in the theme's ``background``
-        role, another role name (``"surface"``), or a color or paint. It follows the page when it is resized.
+        role, another role by name (``"surface"``) or read from a theme (``theme.roles.surface``), or a color
+        or paint. It follows the page when it is resized.
         Defaults to None, no background.
     **kwargs
         Forwarded to :class:`~svgwriter.model.elements.Svg`.
@@ -120,7 +122,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
 
     def __init__(self, width: LengthLike | None = None, height: LengthLike | None = None, *,
                  size: str | PageSize | tuple[LengthLike, LengthLike] | None = None, root: Svg | None = None, theme: Theme | str | None = None,
-                 color_scheme: str | None = None, background: bool | PaintLike = None, **kwargs: Any) -> None:
+                 color_scheme: str | None = None, background: bool | PaintLike | Role = None, **kwargs: Any) -> None:
         from .model.theme.plain import release_plain
         from .model.theme.scopes import release_scopes
         from .model.theme.sheet import release_role_filters, sheet_theme

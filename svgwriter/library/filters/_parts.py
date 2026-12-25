@@ -13,7 +13,7 @@ from ...model.elements.core import Element
 from ._constants import FILTER_EXTENT, FILTER_MARGIN, SRGB, STEP_SAMPLES
 
 if TYPE_CHECKING:
-    from ...types import ColorLike
+    from ...types import ColorLike, RoleLike
 
 __all__ = ["flood", "region", "staircase"]
 
@@ -28,7 +28,7 @@ def region(*primitives: Element, margin: str = FILTER_MARGIN, extent: str = FILT
     return Filter(*primitives, **kwargs)
 
 
-def flood(color: ColorLike | None, opacity: Opacity, role: str | None, fallback: str) -> FeFlood:
+def flood(color: ColorLike | None, opacity: Opacity, role: RoleLike | None, fallback: str) -> FeFlood:
     """A flood of *color*, or of the theme *role*'s ``flood-color`` (*fallback* without a theme) when it is None."""
     if color is not None or role is None:
         return FeFlood(color if color is not None else fallback, opacity)

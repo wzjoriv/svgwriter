@@ -12,9 +12,10 @@ from __future__ import annotations
 from .data import ThemeData
 from .fonts import Fonts
 from .palette import Palette, PaletteGroup
+from .roles import Role, Roles
 from .theme import Theme
 
-__all__ = ["Fonts", "Palette", "PaletteGroup", "Theme", "ThemeData"]
+__all__ = ["Fonts", "Palette", "PaletteGroup", "Role", "Roles", "Theme", "ThemeData"]
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

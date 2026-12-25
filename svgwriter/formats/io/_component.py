@@ -734,10 +734,10 @@ def _opening_theme(theme: Theme | None) -> Theme:
 
     current = Theme.current()
     if theme is not None:
-        look = (theme.palette, theme.fonts.to_dict(), theme.roles)
+        look = (theme.palette, theme.fonts.to_dict(), theme.roles.sources)
         for family in sheet_families(theme.name):
             for side in (family, family.side("light" if family.is_dark else "dark")):
-                if side is theme or (side.palette, side.fonts.to_dict(), side.roles) == look:
+                if side is theme or (side.palette, side.fonts.to_dict(), side.roles.sources) == look:
                     return side
     return current
 
@@ -749,7 +749,7 @@ def _opening_scope(theme: Theme) -> Theme:
 
     found = THEMES.find(theme.name)
     if found is None:
-        return Theme.current().replace(name=theme.name, roles=theme.roles)
+        return Theme.current().replace(name=theme.name, roles=theme.roles.sources)
     return theme if theme in (found.side("light"), found.side("dark")) else found
 
 

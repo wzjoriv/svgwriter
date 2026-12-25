@@ -62,9 +62,10 @@ from ._validate import renamed_role, role_hint
 from .data import ThemeData
 from .fonts import Fonts
 from .palette import Palette
+from .roles import Roles, as_role_name
 
 if TYPE_CHECKING:
-    from ...types import FontStyle, FontWeight, PaletteSource, RoleSource, StyleLike
+    from ...types import FontStyle, FontWeight, PaletteSource, RoleLike, RoleSource, StyleLike
     from ..elements.core import Element
     from ._schema import KeySpec
     from ._specs import RoleEffect, RolePaint, RolePathEffect
@@ -346,8 +347,8 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
     __slots__ = ("_class_rules", "_dark", "_dark_source", "_data_sources", "_data_tables", "_data_values",
                  "_dimension_sources", "_dimensions", "_document", "_effects",
                  "_extends", "_extends_scheme", "_extends_theme", "_fonts", "_label", "_light", "_light_source", "_motion", "_motion_sources",
-                 "_name", "_origins", "_paints", "_palette", "_path_effects", "_resolving", "_role_fonts", "_roles",
-                 "_styles")
+                 "_name", "_origins", "_paints", "_palette", "_path_effects", "_resolving", "_role_fonts", "_role_groups",
+                 "_roles", "_styles")
 
     def __svgwriter__(self) -> Any:
         """A swatch sheet: palette chips and a sample of each role, on the theme background (``doc.add(theme)``, notebook display)."""
@@ -383,6 +384,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
             data_value(self, key)
         merged = {check_role_name(k): v for k, v in {**base.roles, **flatten_roles(roles or {})}.items()}
         object.__setattr__(self, "_roles", MappingProxyType(merged))
+        object.__setattr__(self, "_role_groups", None)
         for role in merged:
             _check_state(role, merged, {})
         tables = RoleTables(merged, self._resolve_role)
@@ -544,9 +546,23 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         return self._extends
 
     @property
-    def roles(self) -> Mapping[str, RoleSource]:
-        """Every role's source, standard roles included, as given."""
-        return self._roles
+    def roles(self) -> Roles:
+        """Every role, standard roles included, by name or with dots (see :class:`Roles`).
+
+        ``theme.roles.sheet.note`` and ``theme.roles["sheet.note"]`` give the :class:`Role`, whose look reads in
+        code (``fill``, ``stroke``, ``style``, ``effect``) and which ``as_role`` takes as it takes the name;
+        ``theme.roles.sources`` holds each role's source as given.
+
+        Examples
+        --------
+        >>> import svgwriter as svg
+        >>> theme = svg.themes.default
+        >>> theme.roles.chart.axis.name, theme.roles.line.stroke.hex, "arrow.head" in theme.roles
+        ('chart.axis', '#0f766e', True)
+        >>> svg.rect(0, 0, 10, 10).as_role(theme.roles.card).classes
+        ['role-card']
+        """
+        return Roles(self)
 
     @property
     def dimensions(self) -> Mapping[str, float]:
@@ -745,13 +761,13 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
     def __deepcopy__(self, memo: dict[int, object]) -> Theme:
         return self
 
-    def effect(self, role: str) -> Mapping[str, object] | None:
+    def effect(self, role: RoleLike) -> Mapping[str, object] | None:
         """The effect *role* applies to its elements when a document is written, or None.
 
         Parameters
         ----------
-        role : str
-            The role name.
+        role : str or Role
+            The role, by name or as a :class:`Role`.
 
         Returns
         -------
@@ -770,17 +786,18 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         >>> dict(soft.effect("box")), soft.effect("line")
         ({'name': 'drop_shadow', 'blur': 3}, None)
         """
+        role = as_role_name(role)
         self.style(role)
         found = self._effects.get(role)
         return None if found is None else MappingProxyType({"name": found.name, **found.options})
 
-    def path_effect(self, role: str) -> Mapping[str, object] | None:
+    def path_effect(self, role: RoleLike) -> Mapping[str, object] | None:
         """The path effect that reshapes *role*'s shapes when a document is written, or None.
 
         Parameters
         ----------
-        role : str
-            The role name.
+        role : str or Role
+            The role, by name or as a :class:`Role`.
 
         Returns
         -------
@@ -800,17 +817,18 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         >>> svg.themes.get("default").path_effect("box") is None
         True
         """
+        role = as_role_name(role)
         self.style(role)
         found = self._path_effects.get(role)
         return None if found is None else MappingProxyType({"name": found.name, **found.options})
 
-    def style(self, role: str) -> Style:
+    def style(self, role: RoleLike) -> Style:
         """The resolved style of *role* (a copy).
 
         Parameters
         ----------
-        role : str
-            The role name, such as ``"box"`` or ``"arrow.head"``.
+        role : str or Role
+            The role, by name (``"box"``, ``"arrow.head"``) or as a :class:`Role`.
 
         Returns
         -------
@@ -828,17 +846,18 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         >>> str(svg.themes.get("default").style("line"))
         'fill:none;stroke:#0f766e;stroke-width:2px'
         """
+        role = as_role_name(role)
         if role not in self._styles:
             raise ThemeError(f"theme {self._name!r} has no role {role!r}{role_hint(role, self._styles)}")
         return Style(self._styles[role])
 
-    def resolve(self, role: str) -> ResolvedRole:
+    def resolve(self, role: RoleLike) -> ResolvedRole:
         """*role*'s style after inheritance and the role each value came from, for finding where a value is set.
 
         Parameters
         ----------
-        role : str
-            The role name, such as ``"arrow.head"``.
+        role : str or Role
+            The role, by name (``"arrow.head"``) or as a :class:`Role`.
 
         Returns
         -------
@@ -867,6 +886,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         >>> dict(found.origins)
         {'stroke': 'man.head.smile', 'stroke-width': 'man', 'fill': 'man.head'}
         """
+        role = as_role_name(role)
         style = self.style(role)
         origins = self._origins.get(role)
         if origins is None:
@@ -875,13 +895,13 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         return ResolvedRole(role, style, MappingProxyType(dict(origins)), role_chain(role, self._roles))
 
     @staticmethod
-    def class_name(role: str) -> str:
+    def class_name(role: RoleLike) -> str:
         """The CSS class that marks elements of *role*: ``role-`` plus the name with dots as dashes.
 
         Parameters
         ----------
-        role : str
-            The role name.
+        role : str or Role
+            The role, by name or as a :class:`Role`.
 
         Returns
         -------
@@ -894,6 +914,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         >>> svg.Theme.class_name("arrow.head")
         'role-arrow-head'
         """
+        role = as_role_name(role)
         state = role_state(check_role_name(role))
         if state is not None:
             raise ThemeError(f"{role!r} is the {state[1]} state of role {state[0]!r}: mark elements with "
@@ -901,13 +922,13 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         return ROLE_CLASS_PREFIX + role.replace(".", "-")
 
     @staticmethod
-    def selector(role: str) -> str:
+    def selector(role: RoleLike) -> str:
         """The CSS selector of *role*'s rule: ``.role-box``, or ``.role-button:hover`` for a state role.
 
         Parameters
         ----------
-        role : str
-            The role name.
+        role : str or Role
+            The role, by name or as a :class:`Role`.
 
         Returns
         -------
@@ -920,18 +941,19 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         >>> svg.Theme.selector("box"), svg.Theme.selector("button.hover")
         ('.role-box', '.role-button:hover')
         """
+        role = as_role_name(role)
         state = role_state(check_role_name(role))
         if state is None:
             return "." + Theme.class_name(role)
         return f".{Theme.class_name(state[0])}:{state[1]}"
 
-    def to_css(self, roles: Iterable[str] | None = None) -> StyleSheet:
+    def to_css(self, roles: Iterable[RoleLike] | None = None) -> StyleSheet:
         """A style sheet with one ``.role-<name>`` rule per role.
 
         Parameters
         ----------
-        roles : iterable of str, optional
-            The roles to include, in theme order. Defaults to None, which includes every role.
+        roles : iterable of str or Role, optional
+            The roles to include, by name or as :class:`Role`, in theme order. Defaults to None, which includes every role.
 
         Returns
         -------
@@ -949,7 +971,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         >>> svg.themes.get("mono").to_css(["dot"]).to_css()
         '.role-dot { fill:#000000;stroke:#000000;stroke-width:1px }'
         """
-        wanted = set(self._styles) if roles is None else set(roles)
+        wanted = set(self._styles) if roles is None else {as_role_name(role) for role in roles}
         missing = sorted(wanted - set(self._styles))
         if missing:
             hint = role_hint(missing[0], self._styles) if len(missing) == 1 else ""
@@ -957,13 +979,13 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         return StyleSheet((self.selector(k), {p: x for p, x in self._styles[k].items() if p not in ROLE_ATTRIBUTES})
                           for k in self._styles if k in wanted)
 
-    def attributes(self, role: str) -> dict[str, object]:
+    def attributes(self, role: RoleLike) -> dict[str, object]:
         """The geometry a role sets as attributes (``rx``, ``ry``, ``r``); SVG 1.1 CSS cannot style them.
 
         Parameters
         ----------
-        role : str
-            The role name.
+        role : str or Role
+            The role, by name or as a :class:`Role`.
 
         Returns
         -------
@@ -1046,7 +1068,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         for role, source in flatten_roles(roles or {}).items():
             base = merged.get(role)
             if isinstance(source, Mapping) and any(value is None for value in source.values()):
-                inherited = parent.roles.get(role) if parent is not None else standard().roles.get(role)
+                inherited = parent._roles.get(role) if parent is not None else standard().roles.get(role)
                 inherited_style = Style(inherited) if isinstance(inherited, Mapping) else Style()
                 kept = dict(Style(base).items()) if isinstance(base, Mapping) else {}
                 for key, value in source.items():
@@ -1180,7 +1202,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         return f"Theme({self._name!r})"
 
 
-def role_font(theme: Theme, role: str) -> tuple[str, float, FontWeight, FontStyle]:
+def role_font(theme: Theme, role: RoleLike) -> tuple[str, float, FontWeight, FontStyle]:
     """The font *role* sets text in under *theme*: family, size, weight and style, cached per theme and role.
 
     What the role leaves unset is the theme's body text: ``fonts.family``, ``fonts.sizes.text``, normal weight
@@ -1190,8 +1212,8 @@ def role_font(theme: Theme, role: str) -> tuple[str, float, FontWeight, FontStyl
     ----------
     theme : Theme
         The theme to resolve *role* in.
-    role : str
-        The role name, such as ``"chart.title"``.
+    role : str or Role
+        The role, by name (``"chart.title"``) or as a :class:`Role`.
 
     Returns
     -------
@@ -1211,6 +1233,7 @@ def role_font(theme: Theme, role: str) -> tuple[str, float, FontWeight, FontStyl
     >>> size, weight, style
     (18.0, 700, 'normal')
     """
+    role = as_role_name(role)
     found = theme._role_fonts.get(role)
     if found is None:
         from ..._internal._typography._fonts import font_size
@@ -1484,7 +1507,7 @@ def _scoped_role(element: Element, role: str) -> bool:
         if value is not None or SCOPE_SCHEME_KEY in node.attributes:
             found = value if isinstance(value, Theme) else THEMES.find(str(value)) if value is not None else None
             sides = [found] if found is not None else [themes.get(name) for name in THEMES.list()]
-            if any(role in side.roles or role in side.dark.roles for side in sides):
+            if any(role in side._roles or role in side.dark._roles for side in sides):
                 return True
         node = node.parent
     return False
@@ -1506,9 +1529,9 @@ def check_roles(element: Element, roles: Iterable[str]) -> None:
     if theme is None:
         return
     for role in roles:
-        if role not in theme.roles and not _scoped_role(element, role):
+        if role not in theme._roles and not _scoped_role(element, role):
             raise ThemeError(f"as_role({role!r}): theme {theme.name!r} has no role {role!r}"
-                             f"{role_hint(role, theme.roles)}")
+                             f"{role_hint(role, theme._roles)}")
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

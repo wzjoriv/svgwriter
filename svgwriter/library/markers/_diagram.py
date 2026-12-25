@@ -31,7 +31,7 @@ from ._constants import (
 from ._library import _line_end
 
 if TYPE_CHECKING:
-    from ...types import ColorLike
+    from ...types import ColorLike, RoleLike
 
 __all__ = ["cross", "crow_foot", "harpoon", "hollow_arrow", "hollow_diamond", "ring", "swept_arrow"]
 
@@ -39,7 +39,7 @@ MIDDLE = BOX / 2
 Point = tuple[float, float]
 
 
-def _ink(shape: Element, color: ColorLike | None, role: str | None, fallback: str = FALLBACK_INK) -> Element:
+def _ink(shape: Element, color: ColorLike | None, role: RoleLike | None, fallback: str = FALLBACK_INK) -> Element:
     if color is not None or role is None:
         shape.fill = color if color is not None else fallback
         return shape
@@ -93,7 +93,7 @@ def _annulus(cx: float, outer: float, inner: float) -> Path:
     return Path(d=f"{circle(outer)} {circle(inner)}", fill_rule="evenodd")
 
 
-def _hollow(outer: Sequence[Point], size: float, color: ColorLike | None, role: str | None,
+def _hollow(outer: Sequence[Point], size: float, color: ColorLike | None, role: RoleLike | None,
             inside: ColorLike | None) -> list[Element]:
     inner = _inset(outer, _line(size) * OUTLINE_SHARE)
     shapes: list[Element] = []
@@ -113,7 +113,7 @@ def _bar(start: Point, end: Point, width: float) -> Polygon:
 
 
 @marker
-def swept_arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
+def swept_arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: RoleLike | None = ROLE,
                 **kwargs: Any) -> Marker:
     """A filled arrowhead with a swept-back notch, sharper than :func:`arrow`.
 
@@ -123,7 +123,7 @@ def swept_arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, ro
         Width and height in stroke widths. Defaults to 5.
     color : Color or str, optional
         Fill. Defaults to None, which takes the theme `role`.
-    role : str or None, optional
+    role : str, Role or None, optional
         Theme role when no `color` is given. Defaults to ``"arrow.head"`` (the palette's foreground); None
         draws black.
     **kwargs
@@ -146,7 +146,7 @@ def swept_arrow(size: float = MARKER_SIZE, *, color: ColorLike | None = None, ro
 
 
 @marker
-def harpoon(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
+def harpoon(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: RoleLike | None = ROLE,
             **kwargs: Any) -> Marker:
     """A half arrowhead, one barb on the left of the line, as in reaction and signal diagrams.
 
@@ -173,7 +173,7 @@ def harpoon(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: 
 
 
 @marker
-def hollow_arrow(size: float = DIAGRAM_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
+def hollow_arrow(size: float = DIAGRAM_SIZE, *, color: ColorLike | None = None, role: RoleLike | None = ROLE,
                  inside: ColorLike | None = None, **kwargs: Any) -> Marker:
     """An outlined triangle, its tip at the line's end, as for inheritance in class diagrams.
 
@@ -209,7 +209,7 @@ def hollow_arrow(size: float = DIAGRAM_SIZE, *, color: ColorLike | None = None, 
 
 
 @marker
-def hollow_diamond(size: float = DIAGRAM_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
+def hollow_diamond(size: float = DIAGRAM_SIZE, *, color: ColorLike | None = None, role: RoleLike | None = ROLE,
                    inside: ColorLike | None = None, **kwargs: Any) -> Marker:
     """An outlined diamond, its far corner at the line's end, as for aggregation in class diagrams.
 
@@ -235,7 +235,7 @@ def hollow_diamond(size: float = DIAGRAM_SIZE, *, color: ColorLike | None = None
 
 
 @marker
-def ring(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
+def ring(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: RoleLike | None = ROLE,
          inside: ColorLike | None = None, **kwargs: Any) -> Marker:
     """An outlined circle centered on the vertex.
 
@@ -270,7 +270,7 @@ def ring(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str
 
 
 @marker
-def cross(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: str | None = ROLE,
+def cross(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: RoleLike | None = ROLE,
           **kwargs: Any) -> Marker:
     """An X centered on the vertex: a lost message, a removed point, a closed end.
 
@@ -299,7 +299,7 @@ def cross(size: float = MARKER_SIZE, *, color: ColorLike | None = None, role: st
 
 @marker
 def crow_foot(size: float = DIAGRAM_SIZE, *, minimum: Literal[0, 1] | None = None, color: ColorLike | None = None,
-              role: str | None = ROLE, inside: ColorLike | None = None, **kwargs: Any) -> Marker:
+              role: RoleLike | None = ROLE, inside: ColorLike | None = None, **kwargs: Any) -> Marker:
     """Three prongs spreading to the line's end, "many" in entity-relationship diagrams.
 
     Parameters

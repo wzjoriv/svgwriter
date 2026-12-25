@@ -89,7 +89,7 @@ def _sources(theme: Theme, section: str) -> dict[str, object]:
     from ._resolve import role_source
 
     found = {}
-    for role, source in theme.roles.items():
+    for role, source in theme.roles.sources.items():
         for prop, raw in role_source(theme, f"roles.{role}", source).items():
             found[f"{role}.{prop}"] = raw
     return found

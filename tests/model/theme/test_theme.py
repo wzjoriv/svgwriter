@@ -199,7 +199,7 @@ class TestRobustness:
         theme = svg.themes.get("default").replace(roles={"box": lambda th: {"fill": th.palette.accent}})
         merged = theme.replace(roles={"box": {"stroke": "blue"}})
         assert str(merged.style("box")) == "fill:#fbbf24;stroke:blue"
-        assert callable(merged.roles["box"])
+        assert callable(merged.roles["box"].source)
         assert merged.replace(palette={"accent": "red"}).style("box")["fill"].hex == "#ff0000"
 
     def test_unknown_role_suggests_close_names(self) -> None:

@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, TypeVar
 if TYPE_CHECKING:
     from ..model.elements.core import Element
     from ..model.theme.theme import Theme
+    from ..types import RoleLike
 
 __all__ = ["default_role", "drop_default_role", "role_name", "themed_role", "with_role"]
 
@@ -27,7 +28,7 @@ def role_name(family: str, part: str | None = None) -> str:
     return family if part is None else f"{family}.{part}"
 
 
-def with_role(element: E, role: str | None, given: Iterable[str], fallback: Mapping[str, object] | None = None) -> E:
+def with_role(element: E, role: RoleLike | None, given: Iterable[str], fallback: Mapping[str, object] | None = None) -> E:
     """Mark *element* with *role*; presentation attributes the caller *given* move into its inline style.
 
     The theme rule overrides plain attributes, so the caller's choices are kept in ``style`` where they
@@ -50,7 +51,7 @@ def with_role(element: E, role: str | None, given: Iterable[str], fallback: Mapp
     return element
 
 
-def default_role(element: E, role: str | None) -> E:
+def default_role(element: E, role: RoleLike | None) -> E:
     """Remember *role* as *element*'s builder default, with the plain paint the builder wrote beside it.
 
     The caller's own values are in the inline style by now (see :func:`with_role`), so the presentation
