@@ -69,7 +69,7 @@ if TYPE_CHECKING:
     from .model.elements.core import Element
     from .model.elements.text import Character, CharacterRange
     from .model.pathdata.data import PathData
-    from .model.theme import Palette, Theme
+    from .model.theme import Palette, Role, Theme
     from .motion.video import RGBAArray, VideoBackend
     from .ops import Corner
     from .ops.typeface import Typeface
@@ -153,6 +153,7 @@ __all__ = [
     "RendererName",
     "FormatName",
     "RepeatCount",
+    "RoleLike",
     "RoleSource",
     "SortKey",
     "SpreadMethod",
@@ -293,6 +294,8 @@ PaletteSource: TypeAlias = "ColorLike | Callable[[Palette], ColorLike]"
 """A palette entry: a color, or a function of the palette that returns one."""
 RoleSource: TypeAlias = "StyleLike | Callable[[Theme], StyleLike]"
 """A theme role: a style, or a function of the theme that returns one."""
+RoleLike: TypeAlias = "str | Role"
+"""A theme role to mark or read: its name (``"arrow.head"``) or a role read from a theme (``theme.roles.arrow.head``)."""
 
 PathLike: TypeAlias = str | os.PathLike[str]
 """A file system path: a string or a :class:`pathlib.Path` (any ``os.PathLike``)."""
@@ -325,9 +328,9 @@ or one mapping of dates to titles."""
 CRSLike: TypeAlias = "str | int | pyproj.CRS"
 """A coordinate reference system: text such as ``"EPSG:32633"`` or a PROJ string, an EPSG code, or a
 ``pyproj.CRS``."""
-LegendEntries: TypeAlias = Iterable[tuple[str, str, Literal["area", "line", "point"]]]
-"""What ``svg.geo.Legend`` lists: ``(name, role, swatch)`` triples, the swatch an ``"area"``, a ``"line"`` or a
-``"point"`` drawn in the role's style."""
+LegendEntries: TypeAlias = "Iterable[tuple[str, RoleLike, Literal['area', 'line', 'point']]]"
+"""What ``svg.geo.Legend`` lists: ``(name, role, swatch)`` triples, the role a name or a role read from a theme,
+the swatch an ``"area"``, a ``"line"`` or a ``"point"`` drawn in the role's style."""
 
 Anchor: TypeAlias = Literal["start", "middle", "end"]
 """A text anchor: where the text sits against its ``x``."""

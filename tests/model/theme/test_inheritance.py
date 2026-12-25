@@ -21,7 +21,7 @@ def test_nested_dicts_become_dotted_roles() -> None:
     theme = LIGHT.replace(roles=MAN)
     assert {"man", "man.head", "man.head.smile"} <= set(theme.roles)
     assert "head" not in theme.style("man")
-    assert dict(theme.roles["man"]) == {"stroke": "#000000", "stroke-width": 2}
+    assert dict(theme.roles["man"].source) == {"stroke": "#000000", "stroke-width": 2}
 
 
 def test_nested_and_dotted_spellings_agree() -> None:
@@ -106,7 +106,7 @@ def test_theme_file_round_trip_keeps_own_values(tmp_path: Path) -> None:
     path = tmp_path / "people.toml"
     theme.save(path)
     again = svg.Theme.open(path)
-    assert dict(again.roles["man.head"]) == {"fill": "#d2b48c"}
+    assert dict(again.roles.sources["man.head"]) == {"fill": "#d2b48c"}
     assert again.style("man.head.smile") == theme.style("man.head.smile")
 
 

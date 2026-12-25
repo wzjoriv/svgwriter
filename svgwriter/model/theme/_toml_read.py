@@ -218,7 +218,7 @@ def _entry(entry: str | tuple[str, str], folder: Path | None, chain: tuple[Path,
             found = found.side(scheme)
     if current is None:
         return found
-    return current.replace(palette=dict(found.palette.sources), fonts=found.fonts, roles=found.roles,
+    return current.replace(palette=dict(found.palette.sources), fonts=found.fonts, roles=found.roles.sources,
                            motion=dict(found._motion_sources), dimensions=dict(found._dimension_sources),
                            data=dict(found._data_sources),
                            dark=found._dark_source or "none", light=found._light_source or "none")

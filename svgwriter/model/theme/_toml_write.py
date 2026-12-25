@@ -224,8 +224,8 @@ def _special(where: str, prop: str, raw: object) -> object:
 def _write_roles(theme: Theme, base: Theme | None, roles: _Table) -> None:
     from ._standard import standard
 
-    base_roles = base.roles if base is not None else standard().roles
-    for name, source in theme.roles.items():
+    base_roles = base.roles.sources if base is not None else standard().roles
+    for name, source in theme.roles.sources.items():
         base_source = base_roles.get(name)
         table = roles.role(name)
         if source is base_source and not table.exists:

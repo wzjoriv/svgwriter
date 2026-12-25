@@ -12,7 +12,7 @@ from ...attributes.names import PRESENTATION_ATTRIBUTES
 from ...attributes.style import Style
 
 if TYPE_CHECKING:
-    from ....types import StyleLike
+    from ....types import RoleLike, StyleLike
     from ...theme.theme import Theme
     from .._accessors import Effects
 
@@ -171,7 +171,7 @@ class StyleMethods(_Host):
         return self
 
     @chainable
-    def as_role(self, *roles: str) -> Self:
+    def as_role(self, *roles: RoleLike) -> Self:
         """Mark this element with theme roles; the document's theme styles it through CSS classes.
 
         An element's own presentation values always beat its role, whichever comes first: attributes
@@ -185,15 +185,17 @@ class StyleMethods(_Host):
 
         Parameters
         ----------
-        *roles : str
-            Role names such as ``"box"``, ``"title"`` or ``"arrow.head"``.
+        *roles : str or Role
+            Role names such as ``"box"``, ``"title"`` or ``"arrow.head"``, or roles read from a theme
+            (``theme.roles.arrow.head``, a :class:`~svgwriter.model.theme.Role`). A role stands for its name:
+            the element follows the theme in effect for it, whichever theme the role was read from.
 
         Raises
         ------
         ThemeError
-            If a role name is malformed, or the theme already known (a theme chosen for the
-            element's document, else an active ``with theme:`` block) has no such role. Otherwise an
-            unknown role is reported when the document is written.
+            If a role name is malformed, a role is a group of roles, or the theme already known (a theme
+            chosen for the element's document, else an active ``with theme:`` block) has no such role.
+            Otherwise an unknown role is reported when the document is written.
 
         See Also
         --------
@@ -218,12 +220,15 @@ class StyleMethods(_Host):
         >>> doc += box
         >>> ".role-box" in doc.to_string()
         True
+        >>> svg.circle(0, 0, 4).as_role(svg.themes.default.roles.arrow.head).classes
+        ['role-arrow-head']
         """
-        from ...._internal._roles import drop_default_role
+        from ...._internal._roles import as_role_name, drop_default_role
         from ...theme.theme import Theme, check_roles
 
-        names = [Theme.class_name(role) for role in roles]
-        check_roles(self, roles)
+        given = [as_role_name(role) for role in roles]
+        names = [Theme.class_name(role) for role in given]
+        check_roles(self, given)
         drop_default_role(self)  # type: ignore[arg-type]
         if isinstance(self, PresentationMethods):
             self.inline_style()
