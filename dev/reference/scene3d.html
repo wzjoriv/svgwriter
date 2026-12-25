@@ -499,24 +499,32 @@
 extra); see <a class="reference internal" href="../guides/3d.html"><span class="std std-doc">3D</span></a>. New primitives register in <code class="docutils literal notranslate"><span class="pre">svg.registry.shape3d</span></code>, new materials in
 <code class="docutils literal notranslate"><span class="pre">svg.registry.material</span></code>, new renderers in <code class="docutils literal notranslate"><span class="pre">svg.registry.renderer3d</span></code> and new model file formats in
 <code class="docutils literal notranslate"><span class="pre">svg.registry.mesh_format</span></code> (<a class="reference internal" href="registry.html"><span class="doc">Registries</span></a>).</p>
-<p>The world is right-handed with y up; the flip to the page’s y down happens inside the view. A view draws
-its world when it is first written, measured or shown, and again after the world, camera or a material
-changes. Nothing here is imported until first used.</p>
+<p>The world is right-handed with y up; the flip to the page’s y down happens inside the view. Its plain
+numbers are in its <code class="docutils literal notranslate"><span class="pre">unit</span></code> (CSS pixels unless <code class="docutils literal notranslate"><span class="pre">World(unit=&quot;mm&quot;)</span></code> says otherwise), and lengths with units
+convert into it, also those given to nodes before they join it. A view draws its world when it is first
+written, measured or shown, and again after the world, camera or a material changes; a redraw that replaces
+edits made to the face paths warns. Nothing here is imported until first used.</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.World">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">World</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ColorLike" title="svgwriter.types.ColorLike"><span class="pre">ColorLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ground</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.library.scene3d.Ground" title="svgwriter.library.scene3d.Ground"><span class="pre">Ground</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/library/scene3d/world.html#World"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.scene3d.World" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">World</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'px'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">background</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.ColorLike" title="svgwriter.types.ColorLike"><span class="pre">ColorLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ground</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.library.scene3d.Ground" title="svgwriter.library.scene3d.Ground"><span class="pre">Ground</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/library/scene3d/world.html#World"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.scene3d.World" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#svgwriter.library.scene3d.Group3D" title="svgwriter.library.scene3d.world.Group3D"><code class="xref py py-class docutils literal notranslate"><span class="pre">Group3D</span></code></a></p>
 <p>The root of a 3D scene: every node to draw, and how the space around them looks.</p>
 <p>Draw it into a document through <code class="xref py py-class docutils literal notranslate"><span class="pre">View3D</span></code> with a camera.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
+<li><p><strong>unit</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – What the world’s plain numbers mean: <code class="docutils literal notranslate"><span class="pre">&quot;px&quot;</span></code> (CSS pixels, user units of the page), <code class="docutils literal notranslate"><span class="pre">&quot;pt&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;pc&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;mm&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;cm&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;in&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;Q&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;m&quot;</span></code>. Lengths with a unit (<code class="docutils literal notranslate"><span class="pre">&quot;2cm&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.mm(5)</span></code>) convert
+into it, including those given to nodes made before they join the world. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;px&quot;</span></code>.</p></li>
 <li><p><strong>background</strong> (<a class="reference internal" href="charts.html#svgwriter.library.charts.Scatter.color" title="svgwriter.library.charts.Scatter.color"><em>color</em></a><em>, </em><em>optional</em>) – Paint behind everything in a view of this world. Defaults to None (transparent).</p></li>
-<li><p><strong>ground</strong> (<a class="reference internal" href="#svgwriter.library.scene3d.Ground" title="svgwriter.library.scene3d.Ground"><em>Ground</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – The level things stand on, which catches their shadows: a <a class="reference internal" href="#svgwriter.library.scene3d.Ground" title="svgwriter.library.scene3d.Ground"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ground</span></code></a>, or its height <code class="docutils literal notranslate"><span class="pre">y</span></code>
+<li><p><strong>ground</strong> (<a class="reference internal" href="#svgwriter.library.scene3d.Ground" title="svgwriter.library.scene3d.Ground"><em>Ground</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point.length" title="svgwriter.model.transform.Point.length"><em>length</em></a><em>, </em><em>optional</em>) – The level things stand on, which catches their shadows: a <a class="reference internal" href="#svgwriter.library.scene3d.Ground" title="svgwriter.library.scene3d.Ground"><code class="xref py py-class docutils literal notranslate"><span class="pre">Ground</span></code></a>, or its height <code class="docutils literal notranslate"><span class="pre">y</span></code>
 for one with planar shadows. Kept as <a class="reference internal" href="#svgwriter.library.scene3d.World.ground" title="svgwriter.library.scene3d.World.ground"><code class="xref py py-attr docutils literal notranslate"><span class="pre">ground</span></code></a>; set it again at any time. Defaults to None,
 no shadows.</p></li>
 <li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – A name for the world. Defaults to None.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <em>unit</em> names no world unit.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
@@ -546,6 +554,32 @@ no shadows.</p></li>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/api-reference-scene3d-0-1-0.svg" />
 </figure>
+<p>A world in millimetres: plain numbers are millimetres, and lengths convert, made before or after:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">desk</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">World</span><span class="p">(</span><span class="n">unit</span><span class="o">=</span><span class="s2">"mm"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">plate</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="s2">"8cm"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">desk</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">plate</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">size</span>
+<span class="go">(120.0, 4.0, 80.0)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">desk</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">sphere</span><span class="p">(</span><span class="mi">10</span><span class="p">))</span><span class="o">.</span><span class="n">above</span><span class="p">(</span><span class="n">plate</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="s2">"1cm"</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">bottom</span>
+<span class="go">12.0</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-0-2-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-0-2-1.svg" />
+</figcaption>
+</figure>
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.library.scene3d.World.unit">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">unit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#svgwriter.library.scene3d.World.unit" title="Link to this definition">¶</a></dt>
+<dd><p>The unit of the world’s plain numbers (<code class="docutils literal notranslate"><span class="pre">&quot;px&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;mm&quot;</span></code>…), set when it is made.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">World</span><span class="p">()</span><span class="o">.</span><span class="n">unit</span><span class="p">,</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">World</span><span class="p">(</span><span class="n">unit</span><span class="o">=</span><span class="s2">"mm"</span><span class="p">)</span><span class="o">.</span><span class="n">unit</span>
+<span class="go">('px', 'mm')</span>
+</pre></div>
+</div>
+</dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.World.ground">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ground</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.library.scene3d.Ground" title="svgwriter.library.scene3d.ground.Ground"><span class="pre">Ground</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.library.scene3d.World.ground" title="Link to this definition">¶</a></dt>
@@ -558,7 +592,7 @@ no shadows.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-1-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-2-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -576,7 +610,8 @@ with the camera.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>y</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point.length" title="svgwriter.model.transform.Point.length"><em>length</em></a><em>, </em><em>optional</em>) – The ground’s height. Defaults to 0.</p></li>
+<li><p><strong>y</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point.length" title="svgwriter.model.transform.Point.length"><em>length</em></a><em>, </em><em>optional</em>) – The ground’s height, in the unit of the world it is for; a length (<code class="docutils literal notranslate"><span class="pre">&quot;1cm&quot;</span></code>) converts into it.
+Defaults to 0.</p></li>
 <li><p><strong>shadow</strong> (<em>{&quot;planar&quot;</em><em>, </em><em>&quot;contact&quot;}</em><em> or </em><em>None</em><em>, </em><em>optional</em>) – <code class="docutils literal notranslate"><span class="pre">&quot;planar&quot;</span></code> casts each mesh’s outline along the light onto the ground; <code class="docutils literal notranslate"><span class="pre">&quot;contact&quot;</span></code> puts a
 soft round spot under each object of the world (its direct children), darker the closer it
 stands; None casts nothing. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;planar&quot;</span></code>.</p></li>
@@ -604,10 +639,10 @@ Defaults to 2.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-2-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-2-0-1.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-2-0-2.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-2-0-3.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-3-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-3-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-3-0-2.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-3-0-3.svg" />
 </figcaption>
 </figure>
 <dl class="py attribute">
@@ -639,7 +674,7 @@ Defaults to 2.</p></li>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Group3D">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Group3D</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">visible</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/library/scene3d/world.html#Group3D"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.scene3d.Group3D" title="Link to this definition">¶</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Group3D</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">visible</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/library/scene3d/world.html#Group3D"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.scene3d.Group3D" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="#svgwriter.library.scene3d.Node" title="svgwriter.library.scene3d.world.Node"><code class="xref py py-class docutils literal notranslate"><span class="pre">Node</span></code></a></p>
 <p>A node that only holds other nodes, so they move, turn and hide together.</p>
 <dl class="field-list simple">
@@ -647,7 +682,13 @@ Defaults to 2.</p></li>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – A name to find the group by. Defaults to None.</p></li>
 <li><p><strong>visible</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Whether the group’s nodes are drawn. Defaults to True.</p></li>
+<li><p><strong>unit</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The unit of the plain numbers inside the group (<code class="docutils literal notranslate"><span class="pre">&quot;mm&quot;</span></code>, one of the units <a class="reference internal" href="#svgwriter.library.scene3d.World" title="svgwriter.library.scene3d.World"><code class="xref py py-class docutils literal notranslate"><span class="pre">World</span></code></a> takes),
+whatever the unit of the world it is in: a view scales the group into the world’s. Defaults to None,
+the unit of the world the group is in.</p></li>
 </ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If <em>unit</em> names no world unit.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
@@ -659,14 +700,27 @@ Defaults to 2.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-3-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-4-0-0.svg" />
+</figure>
+<p>A part drawn in millimetres, placed in a world in centimetres:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">world</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">World</span><span class="p">(</span><span class="n">unit</span><span class="o">=</span><span class="s2">"cm"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">part</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">Group3D</span><span class="p">(</span><span class="n">unit</span><span class="o">=</span><span class="s2">"mm"</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">bolt</span> <span class="o">=</span> <span class="n">part</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">cylinder</span><span class="p">(</span><span class="n">radius</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">30</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">bolt</span><span class="o">.</span><span class="n">world_bbox</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<span class="go">3.0</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-4-1-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-4-1-1.svg" />
+</figcaption>
 </figure>
 </dd></dl>
 
 <dl class="py class">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Node">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">Node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">visible</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/library/scene3d/world.html#Node"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.scene3d.Node" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">NodeMoves</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">NodePlacement</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Pictured</span></code></p>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">NodeUnits</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">NodeMoves</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">NodePlacement</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">NodeFiles</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Pictured</span></code></p>
 <p>Anything placed in a 3D world: a transform <a class="reference internal" href="#svgwriter.library.scene3d.Node.t" title="svgwriter.library.scene3d.Node.t"><code class="xref py py-attr docutils literal notranslate"><span class="pre">t</span></code></a> relative to its parent, and children.</p>
 <p>The transform and placement methods change the node in place and return it, like those of 2D elements:
 <code class="docutils literal notranslate"><span class="pre">translate</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate_x</span></code>/<code class="docutils literal notranslate"><span class="pre">y</span></code>/<code class="docutils literal notranslate"><span class="pre">z</span></code>, <code class="docutils literal notranslate"><span class="pre">rotate3d</span></code>, <code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">flip_x</span></code>/<code class="docutils literal notranslate"><span class="pre">y</span></code>/<code class="docutils literal notranslate"><span class="pre">z</span></code>, <code class="docutils literal notranslate"><span class="pre">apply</span></code>,
@@ -690,12 +744,21 @@ Defaults to 2.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-4-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-5-0-0.svg" />
 </figure>
-<dl class="py attribute">
+<dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Node.t">
-<span class="sig-name descname"><span class="pre">t</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#svgwriter.model.transform.Matrix3D" title="svgwriter.model.transform.Matrix3D"><span class="pre">Matrix3D</span></a></span><a class="headerlink" href="#svgwriter.library.scene3d.Node.t" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">t</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#svgwriter.model.transform.Matrix3D" title="svgwriter.model.transform.matrix3d.Matrix3D"><span class="pre">Matrix3D</span></a></span><a class="headerlink" href="#svgwriter.library.scene3d.Node.t" title="Link to this definition">¶</a></dt>
+<dd><p>The transform from this node’s coordinates into its parent’s, a <code class="xref py py-class docutils literal notranslate"><span class="pre">Matrix3D</span></code>.</p>
+<p>Its numbers are in the unit of the parent’s space; moves by lengths (<code class="docutils literal notranslate"><span class="pre">translate(&quot;2cm&quot;)</span></code>) made before the
+node is in a world read in pixels until it joins one.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">Node</span><span class="p">()</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">t</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="mi">3</span><span class="p">]</span>
+<span class="go">1.0</span>
+</pre></div>
+</div>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Node.add">
@@ -727,7 +790,7 @@ Defaults to 2.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-5-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-7-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -749,8 +812,8 @@ Defaults to 2.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-6-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-6-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-8-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-8-0-1.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -768,96 +831,10 @@ Defaults to 2.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-7-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-7-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-9-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-9-0-1.svg" />
 </figcaption>
 </figure>
-</dd></dl>
-
-<dl class="py property">
-<dt class="sig sig-object py" id="svgwriter.library.scene3d.Node.source">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">source</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.library.scene3d.MeshSource" title="svgwriter.library.scene3d.MeshSource"><span class="pre">MeshSource</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.library.scene3d.Node.source" title="Link to this definition">¶</a></dt>
-<dd><p>The model file this node was read from, while it and everything below it are as read; else None.</p>
-<p>Saving or exporting the node unchanged in the file’s own format, with no options, writes the file’s
-own bytes (and the files it named beside it), so nothing is lost on the way back out.</p>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">part</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">()</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"ply"</span><span class="p">))</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">part</span><span class="o">.</span><span class="n">source</span><span class="o">.</span><span class="n">format</span>
-<span class="go">'ply'</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">part</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">source</span> <span class="ow">is</span> <span class="kc">None</span>
-<span class="go">True</span>
-</pre></div>
-</div>
-<figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-8-0-0.svg" />
-</figure>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.library.scene3d.Node.save">
-<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.PathLike" title="svgwriter.types.PathLike"><span class="pre">PathLike</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes.Path"><span class="pre">Path</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/scene3d/world.html#Node.save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.scene3d.Node.save" title="Link to this definition">¶</a></dt>
-<dd><p>Write this node and everything below it to a 3D model file, as seen from its parent.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>path</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.path" title="svgwriter.model.elements.shapes.PathNode.path"><em>path</em></a>) – The file; its extension picks the format unless <em>format</em> is given. Files the format keeps
-beside it (an OBJ’s <code class="docutils literal notranslate"><span class="pre">.mtl</span></code>) are written into the same folder.</p></li>
-<li><p><strong>format</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – A name of <code class="docutils literal notranslate"><span class="pre">svg.registry.mesh_format</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;glb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;gltf&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;obj&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;stl&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ply&quot;</span></code>).
-Defaults to None, from the extension.</p></li>
-<li><p><strong>**options</strong> – The format’s options: <code class="docutils literal notranslate"><span class="pre">ascii=True</span></code> for text STL and PLY files.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>pathlib.Path</em> – The file written.</p>
-</dd>
-<dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the format can’t be told from the extension or only reads files.</p>
-</dd>
-</dl>
-<div class="admonition seealso">
-<p class="admonition-title">See also</p>
-<dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.library.scene3d.Node.export" title="svgwriter.library.scene3d.Node.export"><code class="xref py py-obj docutils literal notranslate"><span class="pre">export</span></code></a></dt><dd><p>The file contents as bytes.</p>
-</dd>
-<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.scene3d.load</span></code></dt><dd><p>Read a model file.</p>
-</dd>
-</dl>
-</div>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">tempfile</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">folder</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">sphere</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ball"</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s2">"ball.glb"</span><span class="p">))</span><span class="o">.</span><span class="n">name</span>
-<span class="go">'ball.glb'</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s2">"ball.glb"</span><span class="p">))</span><span class="o">.</span><span class="n">name</span>
-<span class="go">'ball'</span>
-</pre></div>
-</div>
-</dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="svgwriter.library.scene3d.Node.export">
-<span class="sig-name descname"><span class="pre">export</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/scene3d/world.html#Node.export"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.scene3d.Node.export" title="Link to this definition">¶</a></dt>
-<dd><p>This node and everything below it as the contents of a 3D model file, as seen from its parent.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><ul class="simple">
-<li><p><strong>format</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – A name of <code class="docutils literal notranslate"><span class="pre">svg.registry.mesh_format</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;glb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;gltf&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;obj&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;stl&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ply&quot;</span></code>).</p></li>
-<li><p><strong>**options</strong> – The format’s options: <code class="docutils literal notranslate"><span class="pre">ascii=True</span></code> for text STL and PLY files.</p></li>
-</ul>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>bytes</em> – The file contents. Formats that keep parts in files beside the main one (an OBJ’s colors in a
-<code class="docutils literal notranslate"><span class="pre">.mtl</span></code>) leave them out; <a class="reference internal" href="#svgwriter.library.scene3d.Node.save" title="svgwriter.library.scene3d.Node.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a> writes them.</p>
-</dd>
-</dl>
-<p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">()</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"glb"</span><span class="p">)[:</span><span class="mi">4</span><span class="p">]</span>
-<span class="go">b'glTF'</span>
-</pre></div>
-</div>
 </dd></dl>
 
 <dl class="py property">
@@ -873,8 +850,8 @@ Defaults to None, from the extension.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-11-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-11-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-10-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-10-0-1.svg" />
 </figcaption>
 </figure>
 <dl class="field-list simple">
@@ -915,7 +892,7 @@ to put things relative to the node.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-12-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-11-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -941,8 +918,8 @@ layout too, so its points go straight to <code class="xref py py-meth docutils l
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-13-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-13-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-12-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-12-0-1.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -969,8 +946,8 @@ does the same.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-14-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-14-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-13-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-13-0-1.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -1008,7 +985,7 @@ does the same.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-16-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-15-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1059,9 +1036,9 @@ one level and <code class="docutils literal notranslate"><span class="pre">a.ali
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-18-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-18-0-1.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-18-0-2.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-17-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-17-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-17-0-2.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -1108,6 +1085,30 @@ one level and <code class="docutils literal notranslate"><span class="pre">a.ali
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">()</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">())</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">top</span>
 <span class="go">-0.5</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.library.scene3d.Node.export">
+<span class="sig-name descname"><span class="pre">export</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a></span></span><a class="headerlink" href="#svgwriter.library.scene3d.Node.export" title="Link to this definition">¶</a></dt>
+<dd><p>This node and everything below it as the contents of a 3D model file, as seen from its parent.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>format</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – A name of <code class="docutils literal notranslate"><span class="pre">svg.registry.mesh_format</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;glb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;gltf&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;obj&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;stl&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ply&quot;</span></code>).</p></li>
+<li><p><strong>**options</strong> – The format’s options: <code class="docutils literal notranslate"><span class="pre">ascii=True</span></code> for text STL and PLY files.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>bytes</em> – The file contents. Formats that keep parts in files beside the main one (an OBJ’s colors in a
+<code class="docutils literal notranslate"><span class="pre">.mtl</span></code>) leave them out; <a class="reference internal" href="#svgwriter.library.scene3d.Node.save" title="svgwriter.library.scene3d.Node.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a> writes them.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">()</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"glb"</span><span class="p">)[:</span><span class="mi">4</span><span class="p">]</span>
+<span class="go">b'glTF'</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1470,6 +1471,48 @@ or a point in the parent’s coordinates (the node’s own with <em>local</em>).
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.library.scene3d.Node.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.PathLike" title="svgwriter.types.PathLike"><span class="pre">PathLike</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.Path" title="svgwriter.model.elements.shapes.Path"><span class="pre">Path</span></a></span></span><a class="headerlink" href="#svgwriter.library.scene3d.Node.save" title="Link to this definition">¶</a></dt>
+<dd><p>Write this node and everything below it to a 3D model file, as seen from its parent.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.shapes.PathNode.path" title="svgwriter.model.elements.shapes.PathNode.path"><em>path</em></a>) – The file; its extension picks the format unless <em>format</em> is given. Files the format keeps
+beside it (an OBJ’s <code class="docutils literal notranslate"><span class="pre">.mtl</span></code>) are written into the same folder.</p></li>
+<li><p><strong>format</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – A name of <code class="docutils literal notranslate"><span class="pre">svg.registry.mesh_format</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;glb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;gltf&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;obj&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;stl&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ply&quot;</span></code>).
+Defaults to None, from the extension.</p></li>
+<li><p><strong>**options</strong> – The format’s options: <code class="docutils literal notranslate"><span class="pre">ascii=True</span></code> for text STL and PLY files.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>pathlib.Path</em> – The file written.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the format can’t be told from the extension or only reads files.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.library.scene3d.Node.export" title="svgwriter.library.scene3d.Node.export"><code class="xref py py-obj docutils literal notranslate"><span class="pre">export</span></code></a></dt><dd><p>The file contents as bytes.</p>
+</dd>
+<dt><code class="xref py py-obj docutils literal notranslate"><span class="pre">svgwriter.scene3d.load</span></code></dt><dd><p>Read a model file.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">os</span><span class="o">,</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">folder</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkdtemp</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">sphere</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"ball"</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s2">"ball.glb"</span><span class="p">))</span><span class="o">.</span><span class="n">name</span>
+<span class="go">'ball.glb'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s2">"ball.glb"</span><span class="p">))</span><span class="o">.</span><span class="n">name</span>
+<span class="go">'ball'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Node.scale">
 <span class="sig-name descname"><span class="pre">scale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">sy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">about</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.Pivot3D" title="svgwriter.types.Pivot3D"><span class="pre">Pivot3D</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#svgwriter.library.scene3d.Node.scale" title="Link to this definition">¶</a></dt>
 <dd><p>Scale about the pivot and return <code class="docutils literal notranslate"><span class="pre">self</span></code>; negative factors mirror.</p>
@@ -1517,6 +1560,26 @@ or a point in the parent’s coordinates (the node’s own with <em>local</em>).
 </div>
 </dd></dl>
 
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.library.scene3d.Node.source">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">source</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#svgwriter.library.scene3d.MeshSource" title="svgwriter.library.scene3d.MeshSource"><span class="pre">MeshSource</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.library.scene3d.Node.source" title="Link to this definition">¶</a></dt>
+<dd><p>The model file this node was read from, while it and everything below it are as read; else None.</p>
+<p>Saving or exporting the node unchanged in the file’s own format, with no options, writes the file’s
+own bytes (and the files it named beside it), so nothing is lost on the way back out.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">part</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">()</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"ply"</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">part</span><span class="o">.</span><span class="n">source</span><span class="o">.</span><span class="n">format</span>
+<span class="go">'ply'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">part</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">source</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-39-0-0.svg" />
+</figure>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Node.translate">
 <span class="sig-name descname"><span class="pre">translate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dx</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">dy</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dz</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">local</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="headerlink" href="#svgwriter.library.scene3d.Node.translate" title="Link to this definition">¶</a></dt>
@@ -1537,6 +1600,33 @@ or a point in the parent’s coordinates (the node’s own with <em>local</em>).
 <span class="go">Point3D(x=0.0, y=0.0, z=-1.0)</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="svgwriter.library.scene3d.Node.unit">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">unit</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#svgwriter.library.scene3d.Node.unit" title="Link to this definition">¶</a></dt>
+<dd><p>it uses its parent’s.</p>
+<p>A <code class="xref py py-class docutils literal notranslate"><span class="pre">World</span></code> always sets one (<code class="docutils literal notranslate"><span class="pre">&quot;px&quot;</span></code> unless given). A
+<code class="xref py py-class docutils literal notranslate"><span class="pre">Group3D</span></code> can set one (<code class="docutils literal notranslate"><span class="pre">Group3D(unit=&quot;mm&quot;)</span></code>), a model read with
+<code class="docutils literal notranslate"><span class="pre">load(unit=)</span></code> sets the file’s, and a node moved from a world into one of another unit keeps its old
+unit, so it keeps its size: a view scales it into the world’s unit.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">plate</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">World</span><span class="p">(</span><span class="n">unit</span><span class="o">=</span><span class="s2">"mm"</span><span class="p">)</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">plate</span><span class="o">.</span><span class="n">unit</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">,</span> <span class="n">plate</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">unit</span>
+<span class="go">(True, 'mm')</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scene3d</span><span class="o">.</span><span class="n">World</span><span class="p">()</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">plate</span><span class="p">)</span><span class="o">.</span><span class="n">unit</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">plate</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>   <span class="c1"># 80 mm in a world of pixels</span>
+<span class="go">('mm', 302.36)</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-41-0-0.svg" />
+</figure>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The unit of this node’s plain numbers when it sets one, else None</p>
+</dd>
+</dl>
 </dd></dl>
 
 </dd></dl>
@@ -2062,8 +2152,8 @@ the first and last stay and the others move so the gaps between all of them are 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-49-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-49-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-52-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-52-0-1.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -2121,7 +2211,7 @@ the result changes nothing, so a saved view keeps the rule, not the normals.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-50-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-53-0-0.svg" />
 </figure>
 <p>A house front: a square wall under a triangular gable, one quad and one triangle:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">house</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Mesh</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">4</span><span class="p">]])</span>
@@ -2130,7 +2220,7 @@ the result changes nothing, so a saved view keeps the rule, not the normals.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-50-1-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-53-1-0.svg" />
 </figure>
 <p>A triangle that bulges towards its first corner:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">bent</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">Mesh</span><span class="p">([[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]],</span> <span class="p">[[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]],</span> <span class="n">vertex_normals</span><span class="o">=</span><span class="p">[[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">]])</span>
@@ -2139,7 +2229,7 @@ the result changes nothing, so a saved view keeps the rule, not the normals.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-50-2-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-53-2-0.svg" />
 </figure>
 <p>A box with smooth shading keeps its edges (they turn by 90 degrees), a looser crease rounds them:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">Mesh</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">()</span><span class="o">.</span><span class="n">vertices</span><span class="p">,</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">()</span><span class="o">.</span><span class="n">faces</span><span class="p">,</span> <span class="n">shading</span><span class="o">=</span><span class="s2">"smooth"</span><span class="p">)</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
@@ -2234,7 +2324,7 @@ right angles to the surface under uneven scales.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-56-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-59-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2374,8 +2464,8 @@ with y down; empty when the plane misses the mesh.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-64-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-64-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-67-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-67-0-1.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -2408,7 +2498,7 @@ with y down; empty when the plane misses the mesh.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-65-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-68-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2480,10 +2570,16 @@ bottoms and backs), <code class="docutils literal notranslate"><span class="pre"
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-67-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-67-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-70-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-70-0-1.svg" />
 </figcaption>
 </figure>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.library.scene3d.Stack3D.gap">
+<span class="sig-name descname"><span class="pre">gap</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">LengthField</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.library.scene3d.Stack3D.gap" title="Link to this definition">¶</a></dt>
+<dd><p>The space between neighboring children, in the layout’s unit; set a number or a length.</p>
+</dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Stack3D.axis">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">axis</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'x'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'y'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'z'</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.library.scene3d.Stack3D.axis" title="Link to this definition">¶</a></dt>
@@ -2566,8 +2662,19 @@ front with rows from top to bottom, like a page. Defaults to <code class="docuti
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-70-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-73-0-0.svg" />
 </figure>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.library.scene3d.Grid3D.gap">
+<span class="sig-name descname"><span class="pre">gap</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">LengthField</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.library.scene3d.Grid3D.gap" title="Link to this definition">¶</a></dt>
+<dd><p>across, then down), in the layout’s unit.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The space between columns and rows (one number, or a pair</p>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Grid3D.columns">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">columns</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#svgwriter.library.scene3d.Grid3D.columns" title="Link to this definition">¶</a></dt>
@@ -2670,10 +2777,22 @@ Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;c
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-74-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-74-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-77-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-77-0-1.svg" />
 </figcaption>
 </figure>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.library.scene3d.Arc3D.radius">
+<span class="sig-name descname"><span class="pre">radius</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">LengthField</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.library.scene3d.Arc3D.radius" title="Link to this definition">¶</a></dt>
+<dd><p>The distance from the arc’s center to each child’s middle, in the layout’s unit.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.library.scene3d.Arc3D.gap">
+<span class="sig-name descname"><span class="pre">gap</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">LengthField</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.library.scene3d.Arc3D.gap" title="Link to this definition">¶</a></dt>
+<dd><p>The space along the arc between neighboring children, in the layout’s unit.</p>
+</dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Arc3D.axis">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">axis</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'x'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'y'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'z'</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.library.scene3d.Arc3D.axis" title="Link to this definition">¶</a></dt>
@@ -2766,7 +2885,7 @@ up along. Defaults to <code class="docutils literal notranslate"><span class="pr
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-78-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-81-0-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Layout3D.align_items">
@@ -2862,7 +2981,7 @@ up along. Defaults to <code class="docutils literal notranslate"><span class="pr
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-82-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-85-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2895,7 +3014,7 @@ up along. Defaults to <code class="docutils literal notranslate"><span class="pr
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-83-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-86-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2929,7 +3048,7 @@ up along. Defaults to <code class="docutils literal notranslate"><span class="pr
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-84-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-87-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -2971,7 +3090,7 @@ of a cell take its color. Defaults to None, the material’s color.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-85-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-88-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3014,7 +3133,7 @@ faces the front (+z).</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-86-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-89-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3073,8 +3192,8 @@ it has.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-87-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-87-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-90-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-90-0-1.svg" />
 </figcaption>
 </figure>
 <p>A frame: a square with a square hole has a front, a back and eight walls:</p>
@@ -3084,7 +3203,7 @@ it has.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-87-1-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-90-1-0.svg" />
 </figure>
 <p>A big disc made smooth by a tolerance, centered on the origin:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">disc</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">extrude</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="mf">0.2</span><span class="p">,</span> <span class="n">center</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">tolerance</span><span class="o">=</span><span class="mf">0.01</span><span class="p">)</span>
@@ -3093,7 +3212,7 @@ it has.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-87-2-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-90-2-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3143,7 +3262,7 @@ baseline on the origin, as for <code class="xref py py-class docutils literal no
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-88-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-91-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3185,7 +3304,7 @@ baseline on the origin, as for <code class="xref py py-class docutils literal no
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-89-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-92-0-0.svg" />
 </figure>
 <p>The side shades round and the ends stay flat: smooth shading splits the corners where they meet.</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">can</span><span class="o">.</span><span class="n">shading</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">can</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span>
@@ -3230,7 +3349,7 @@ baseline on the origin, as for <code class="xref py py-class docutils literal no
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-90-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-93-0-0.svg" />
 </figure>
 <p>The side shades round, the base flat:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">tip</span><span class="o">.</span><span class="n">shading</span>
@@ -3299,7 +3418,7 @@ baseline on the origin, as for <code class="xref py py-class docutils literal no
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-92-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-95-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3341,7 +3460,7 @@ baseline on the origin, as for <code class="xref py py-class docutils literal no
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-93-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-96-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3381,7 +3500,7 @@ arrowhead marker does on a page.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-94-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-97-0-0.svg" />
 </figure>
 <p>Joining two boxes, from the right of one to the left of the other:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">world</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">World</span><span class="p">()</span>
@@ -3393,10 +3512,10 @@ arrowhead marker does on a page.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-94-1-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-94-1-1.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-94-1-2.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-94-1-3.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-97-1-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-97-1-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-97-1-2.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-97-1-3.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -3414,7 +3533,7 @@ from (<code class="docutils literal notranslate"><span class="pre">face_camera</
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The words, one line.</p></li>
-<li><p><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point.length" title="svgwriter.model.transform.Point.length"><em>length</em></a><em>, </em><em>optional</em>) – The font size in world units. Defaults to 0.25.</p></li>
+<li><p><strong>size</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><a class="reference internal" href="geometry.html#svgwriter.model.transform.Point.length" title="svgwriter.model.transform.Point.length"><em>length</em></a><em>, </em><em>optional</em>) – The font size in world units, or a length (<code class="docutils literal notranslate"><span class="pre">&quot;4mm&quot;</span></code>) in any unit. Defaults to 0.25.</p></li>
 <li><p><strong>color</strong> (<a class="reference internal" href="#svgwriter.library.scene3d.Label3D.color" title="svgwriter.library.scene3d.Label3D.color"><em>color</em></a><em>, </em><em>optional</em>) – The text color: any color, or a palette name of the theme (followed like a material’s).
 Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;foreground&quot;</span></code>, the theme’s text color.</p></li>
 <li><p><strong>segments</strong> (<em>optional</em>) – How finely curves of the letters are cut, as for <code class="xref py py-func docutils literal notranslate"><span class="pre">extrude()</span></code>: <em>segments</em>
@@ -3456,10 +3575,10 @@ straight pieces per curve (8 by default), or as many as keep within <em>toleranc
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-95-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-95-0-1.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-95-0-2.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-95-0-3.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-98-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-98-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-98-0-2.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-98-0-3.svg" />
 </figcaption>
 </figure>
 <p>A label always in view, even behind the box:</p>
@@ -3469,7 +3588,7 @@ straight pieces per curve (8 by default), or as many as keep within <em>toleranc
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-95-1-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-98-1-0.svg" />
 </figure>
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Label3D.text">
@@ -3483,7 +3602,7 @@ straight pieces per curve (8 by default), or as many as keep within <em>toleranc
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-96-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-99-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3499,7 +3618,7 @@ straight pieces per curve (8 by default), or as many as keep within <em>toleranc
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-97-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-100-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3515,7 +3634,7 @@ straight pieces per curve (8 by default), or as many as keep within <em>toleranc
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-98-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-101-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3531,7 +3650,7 @@ straight pieces per curve (8 by default), or as many as keep within <em>toleranc
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-99-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-102-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3547,7 +3666,7 @@ straight pieces per curve (8 by default), or as many as keep within <em>toleranc
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-100-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-103-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -3568,7 +3687,7 @@ straight pieces per curve (8 by default), or as many as keep within <em>toleranc
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-101-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-104-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3598,6 +3717,18 @@ straight pieces per curve (8 by default), or as many as keep within <em>toleranc
 <span class="go">(0.0, 0.0, 0.0)</span>
 </pre></div>
 </div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.library.scene3d.Camera.near">
+<span class="sig-name descname"><span class="pre">near</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">LengthField</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.library.scene3d.Camera.near" title="Link to this definition">¶</a></dt>
+<dd><p>The nearest distance drawn, in the camera’s unit (faces nearer are cut off); set a number or a length.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.library.scene3d.Camera.far">
+<span class="sig-name descname"><span class="pre">far</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">LengthField</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.library.scene3d.Camera.far" title="Link to this definition">¶</a></dt>
+<dd><p>The farthest distance drawn, in the camera’s unit; set a number or a length.</p>
+</dd></dl>
+
 <dl class="py property">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Camera.target">
 <span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">target</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.library.scene3d.Camera.target" title="Link to this definition">¶</a></dt>
@@ -3696,7 +3827,7 @@ Defaults to 0.05.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-106-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-109-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3756,8 +3887,13 @@ Defaults to 0.05.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-108-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-111-0-0.svg" />
 </figure>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.library.scene3d.PerspectiveCamera.fov">
+<span class="sig-name descname"><span class="pre">fov</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><a class="headerlink" href="#svgwriter.library.scene3d.PerspectiveCamera.fov" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.PerspectiveCamera.project">
 <span class="sig-name descname"><span class="pre">project</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">points</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">aspect</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/scene3d/camera.html#PerspectiveCamera.project"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.scene3d.PerspectiveCamera.project" title="Link to this definition">¶</a></dt>
@@ -3812,6 +3948,12 @@ Defaults to 0.05.</p></li>
 <span class="go">10.0</span>
 </pre></div>
 </div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="svgwriter.library.scene3d.OrthographicCamera.height">
+<span class="sig-name descname"><span class="pre">height</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">LengthField</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="types.html#svgwriter.types.LengthLike" title="svgwriter.types.LengthLike"><span class="pre">LengthLike</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#svgwriter.library.scene3d.OrthographicCamera.height" title="Link to this definition">¶</a></dt>
+<dd><p>The world units shown from the bottom to the top of the view; set a number or a length.</p>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.OrthographicCamera.project">
 <span class="sig-name descname"><span class="pre">project</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">points</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">aspect</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/scene3d/camera.html#OrthographicCamera.project"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.scene3d.OrthographicCamera.project" title="Link to this definition">¶</a></dt>
@@ -3935,7 +4077,7 @@ color (a mesh’s <code class="xref py py-attr docutils literal notranslate"><sp
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-115-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-118-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -3966,7 +4108,7 @@ color (a mesh’s <code class="xref py py-attr docutils literal notranslate"><sp
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-116-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-119-0-0.svg" />
 </figure>
 <dl class="py method">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.Lambert.shade">
@@ -4080,10 +4222,10 @@ Defaults to None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-118-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-118-0-1.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-118-0-2.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-118-0-3.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-121-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-121-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-121-0-2.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-121-0-3.svg" />
 </figcaption>
 </figure>
 <p>Moving things after the view is made shows in it:</p>
@@ -4094,9 +4236,9 @@ Defaults to None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-118-1-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-118-1-1.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-118-1-2.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-121-1-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-121-1-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-121-1-2.svg" />
 </figcaption>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">fit=True</span></code> frames the world from the camera’s direction, however far away it stood:</p>
@@ -4107,8 +4249,8 @@ Defaults to None.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-118-2-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-118-2-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-121-2-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-121-2-1.svg" />
 </figcaption>
 </figure>
 <p class="rubric">Notes</p>
@@ -4135,7 +4277,7 @@ plain group of the paths it shows.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-119-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-122-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4160,7 +4302,7 @@ plain group of the paths it shows.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-120-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-123-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4177,8 +4319,8 @@ plain group of the paths it shows.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-121-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-121-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-124-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-124-0-1.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -4196,8 +4338,52 @@ plain group of the paths it shows.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-122-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-122-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-125-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-125-0-1.svg" />
+</figcaption>
+</figure>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="svgwriter.library.scene3d.View3D.fit">
+<span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.library.scene3d.Node" title="svgwriter.library.scene3d.Node"><span class="pre">Node</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Iterable</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#svgwriter.library.scene3d.Node" title="svgwriter.library.scene3d.Node"><span class="pre">Node</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/scene3d/view.html#View3D.fit"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.scene3d.View3D.fit" title="Link to this definition">¶</a></dt>
+<dd><p>Move the camera so the world (or <em>nodes</em>) fill the view again, looking the same way; return <code class="docutils literal notranslate"><span class="pre">self</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">fit=True</span></code> frames the camera once, when the view is made; later moves of the camera (an orbit, a zoom)
+are kept. Call this after the world grew or moved to frame it anew: it changes the camera, so other
+views through the same camera follow.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>nodes</strong> (<a class="reference internal" href="#svgwriter.library.scene3d.Node" title="svgwriter.library.scene3d.Node"><em>Node</em></a><em> or </em><em>iterable</em><em> of </em><a class="reference internal" href="#svgwriter.library.scene3d.Node" title="svgwriter.library.scene3d.Node"><em>Node</em></a><em>, </em><em>optional</em>) – What to frame, as for <code class="docutils literal notranslate"><span class="pre">fit=</span></code>: some nodes of the world. Defaults to None, the whole world.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If there is nothing visible to frame.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#svgwriter.library.scene3d.Camera.fit_to" title="svgwriter.library.scene3d.Camera.fit_to"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Camera.fit_to</span></code></a></dt><dd><p>Frame nodes for a view of any shape.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">world</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">World</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">crate</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">camera</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">PerspectiveCamera</span><span class="p">()</span><span class="o">.</span><span class="n">orbit</span><span class="p">(</span><span class="n">azimuth</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">elevation</span><span class="o">=</span><span class="mi">25</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">view</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">150</span><span class="p">,</span> <span class="n">fit</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">())</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">crate</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">faces</span><span class="p">)</span>   <span class="c1"># the new box stands out of the picture</span>
+<span class="go">3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span><span class="o">.</span><span class="n">faces</span><span class="p">)</span>
+<span class="go">6</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-126-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-126-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-126-0-2.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-126-0-3.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -4214,7 +4400,7 @@ plain group of the paths it shows.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-123-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-127-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -4235,7 +4421,7 @@ plain group of the paths it shows.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-124-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-128-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4256,10 +4442,10 @@ plain group of the paths it shows.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-125-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-125-0-1.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-125-0-2.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-125-0-3.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-129-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-129-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-129-0-2.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-129-0-3.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -4281,8 +4467,8 @@ hidden parts below it; restyle it like any group (<code class="docutils literal 
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-126-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-126-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-130-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-130-0-1.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -4318,10 +4504,10 @@ view’s box.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-127-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-127-0-1.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-127-0-2.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-127-0-3.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-131-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-131-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-131-0-2.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-131-0-3.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -4334,7 +4520,7 @@ view’s box.</p>
 follows the camera and the view’s own transform, as the faces do.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>point</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em>) – A point in world coordinates.</p>
+<dd class="field-odd"><p><strong>point</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em>) – A point in world coordinates: numbers in the world’s unit, or lengths.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>Point</em> – The point on the page; inside the view’s box when the camera sees it.</p>
@@ -4354,8 +4540,8 @@ follows the camera and the view’s own transform, as the faces do.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-128-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-128-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-132-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-132-0-1.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -4440,7 +4626,7 @@ without a <cite>camera</cite>, False with one.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-129-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-133-0-0.svg" />
 </figure>
 <p class="rubric">Notes</p>
 <p>A saved SVG file keeps the model’s nodes, the camera and the options, so opening it gives a Model3D
@@ -4466,7 +4652,7 @@ again; the bytes of the file it was read from are not kept in the SVG.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-130-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-134-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4496,7 +4682,7 @@ again; the bytes of the file it was read from are not kept in the SVG.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-131-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-135-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4504,7 +4690,7 @@ again; the bytes of the file it was read from are not kept in the SVG.</p>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.load">
-<span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.PathLike" title="svgwriter.types.PathLike"><span class="pre">PathLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">material</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.library.scene3d.Material" title="svgwriter.library.scene3d.Material"><span class="pre">Material</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.library.scene3d.Node" title="svgwriter.library.scene3d.Node"><span class="pre">Node</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/scene3d/formats/_base.html#load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.scene3d.load" title="Link to this definition">¶</a></dt>
+<span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#svgwriter.types.PathLike" title="svgwriter.types.PathLike"><span class="pre">PathLike</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">format</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">material</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.library.scene3d.Material" title="svgwriter.library.scene3d.Material"><span class="pre">Material</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.library.scene3d.Node" title="svgwriter.library.scene3d.Node"><span class="pre">Node</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/library/scene3d/formats/_base.html#load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.library.scene3d.load" title="Link to this definition">¶</a></dt>
 <dd><p>Read a 3D model file: a <code class="xref py py-class docutils literal notranslate"><span class="pre">Mesh</span></code> when it holds one, else a
 <code class="xref py py-class docutils literal notranslate"><span class="pre">Group3D</span></code> of its parts with their names and transforms.</p>
 <dl class="field-list simple">
@@ -4514,6 +4700,10 @@ again; the bytes of the file it was read from are not kept in the SVG.</p>
 <li><p><strong>format</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – A name of <code class="docutils literal notranslate"><span class="pre">svg.registry.mesh_format</span></code> (<code class="docutils literal notranslate"><span class="pre">&quot;glb&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;gltf&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;obj&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;stl&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ply&quot;</span></code>,
 <code class="docutils literal notranslate"><span class="pre">&quot;off&quot;</span></code>). Defaults to None: the file extension, else the content, picks it.</p></li>
 <li><p><strong>material</strong> (<a class="reference internal" href="#svgwriter.library.scene3d.Material" title="svgwriter.library.scene3d.Material"><em>Material</em></a><em> or </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – Paint every mesh with this material instead of the file’s colors. Defaults to None, the file’s.</p></li>
+<li><p><strong>unit</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The unit of the file’s numbers, made the model’s own <code class="xref py py-attr docutils literal notranslate"><span class="pre">unit</span></code> so it keeps
+its real size in a world of any unit: <code class="docutils literal notranslate"><span class="pre">&quot;m&quot;</span></code> for glTF files (the format’s unit), most often <code class="docutils literal notranslate"><span class="pre">&quot;mm&quot;</span></code>
+for STL, OBJ, PLY and OFF files, which say none. Defaults to None: the numbers are plain numbers in the
+unit of the world the model joins.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -4522,7 +4712,8 @@ the same format writes the same bytes.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the format can’t be told from the extension or the content, or the file is damaged.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If the format can’t be told from the extension or the content, the file is damaged, or <em>unit</em> names no
+    world unit.</p></li>
 <li><p><a class="reference internal" href="errors.html#svgwriter.errors.UnknownNameError" title="svgwriter.errors.UnknownNameError"><strong>UnknownNameError</strong></a> – If <em>format</em> is not a registered name.</p></li>
 <li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#FileNotFoundError" title="(in Python v3.15)"><strong>FileNotFoundError</strong></a> – If the file, or a file it names beside it, is missing.</p></li>
 </ul>
@@ -4545,7 +4736,16 @@ the same format writes the same bytes.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-132-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-136-0-0.svg" />
+</figure>
+<p>A glTF model in metres, placed in a world in millimetres at its real size:</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">part</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"glb"</span><span class="p">),</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"m"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">World</span><span class="p">(</span><span class="n">unit</span><span class="o">=</span><span class="s2">"mm"</span><span class="p">)</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">part</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>   <span class="c1"># glTF keeps 32-bit numbers</span>
+<span class="go">200.0</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-136-1-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4720,7 +4920,7 @@ file on its own.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-136-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-140-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.MeshSource.data">
@@ -4958,7 +5158,7 @@ which <code class="docutils literal notranslate"><span class="pre">node.save</sp
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-141-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-145-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.formats.Obj.extensions">
@@ -5245,7 +5445,7 @@ colors (each face the mean of its corners).</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-148-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-152-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.formats.Off.extensions">
@@ -5426,7 +5626,7 @@ materials name palette colors. Defaults to None, which runs the renderer again.<
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-152-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-156-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="svgwriter.library.scene3d.renderers.RenderResult.children">
@@ -5509,6 +5709,7 @@ materials name palette colors. Defaults to None, which runs the renderer again.<
             <ul>
 <li><a class="reference internal" href="#">3D</a><ul>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.World"><code class="docutils literal notranslate"><span class="pre">World</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.library.scene3d.World.unit"><code class="docutils literal notranslate"><span class="pre">World.unit</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.World.ground"><code class="docutils literal notranslate"><span class="pre">World.ground</span></code></a></li>
 </ul>
 </li>
@@ -5526,9 +5727,6 @@ materials name palette colors. Defaults to None, which runs the renderer again.<
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Node.add"><code class="docutils literal notranslate"><span class="pre">Node.add()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Node.remove"><code class="docutils literal notranslate"><span class="pre">Node.remove()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Node.walk"><code class="docutils literal notranslate"><span class="pre">Node.walk()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.library.scene3d.Node.source"><code class="docutils literal notranslate"><span class="pre">Node.source</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.library.scene3d.Node.save"><code class="docutils literal notranslate"><span class="pre">Node.save()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.library.scene3d.Node.export"><code class="docutils literal notranslate"><span class="pre">Node.export()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Node.world_matrix"><code class="docutils literal notranslate"><span class="pre">Node.world_matrix</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Node.bbox"><code class="docutils literal notranslate"><span class="pre">Node.bbox</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Node.world_bbox"><code class="docutils literal notranslate"><span class="pre">Node.world_bbox</span></code></a></li>
@@ -5540,6 +5738,7 @@ materials name palette colors. Defaults to None, which runs the renderer again.<
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Node.apply"><code class="docutils literal notranslate"><span class="pre">Node.apply()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Node.behind"><code class="docutils literal notranslate"><span class="pre">Node.behind()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Node.below"><code class="docutils literal notranslate"><span class="pre">Node.below()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.scene3d.Node.export"><code class="docutils literal notranslate"><span class="pre">Node.export()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Node.flip_x"><code class="docutils literal notranslate"><span class="pre">Node.flip_x()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Node.flip_y"><code class="docutils literal notranslate"><span class="pre">Node.flip_y()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Node.flip_z"><code class="docutils literal notranslate"><span class="pre">Node.flip_z()</span></code></a></li>
@@ -5554,9 +5753,12 @@ materials name palette colors. Defaults to None, which runs the renderer again.<
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Node.rotate_x"><code class="docutils literal notranslate"><span class="pre">Node.rotate_x()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Node.rotate_y"><code class="docutils literal notranslate"><span class="pre">Node.rotate_y()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Node.rotate_z"><code class="docutils literal notranslate"><span class="pre">Node.rotate_z()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.scene3d.Node.save"><code class="docutils literal notranslate"><span class="pre">Node.save()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Node.scale"><code class="docutils literal notranslate"><span class="pre">Node.scale()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Node.show"><code class="docutils literal notranslate"><span class="pre">Node.show()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.scene3d.Node.source"><code class="docutils literal notranslate"><span class="pre">Node.source</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Node.translate"><code class="docutils literal notranslate"><span class="pre">Node.translate()</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.scene3d.Node.unit"><code class="docutils literal notranslate"><span class="pre">Node.unit</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.BBox3D"><code class="docutils literal notranslate"><span class="pre">BBox3D</span></code></a><ul>
@@ -5639,17 +5841,21 @@ materials name palette colors. Defaults to None, which runs the renderer again.<
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Stack3D"><code class="docutils literal notranslate"><span class="pre">Stack3D</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.library.scene3d.Stack3D.gap"><code class="docutils literal notranslate"><span class="pre">Stack3D.gap</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Stack3D.axis"><code class="docutils literal notranslate"><span class="pre">Stack3D.axis</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Stack3D.arrange"><code class="docutils literal notranslate"><span class="pre">Stack3D.arrange()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Grid3D"><code class="docutils literal notranslate"><span class="pre">Grid3D</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.library.scene3d.Grid3D.gap"><code class="docutils literal notranslate"><span class="pre">Grid3D.gap</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Grid3D.columns"><code class="docutils literal notranslate"><span class="pre">Grid3D.columns</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Grid3D.plane"><code class="docutils literal notranslate"><span class="pre">Grid3D.plane</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Grid3D.arrange"><code class="docutils literal notranslate"><span class="pre">Grid3D.arrange()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Arc3D"><code class="docutils literal notranslate"><span class="pre">Arc3D</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.library.scene3d.Arc3D.radius"><code class="docutils literal notranslate"><span class="pre">Arc3D.radius</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.scene3d.Arc3D.gap"><code class="docutils literal notranslate"><span class="pre">Arc3D.gap</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Arc3D.axis"><code class="docutils literal notranslate"><span class="pre">Arc3D.axis</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Arc3D.angles"><code class="docutils literal notranslate"><span class="pre">Arc3D.angles()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Arc3D.arrange"><code class="docutils literal notranslate"><span class="pre">Arc3D.arrange()</span></code></a></li>
@@ -5684,6 +5890,8 @@ materials name palette colors. Defaults to None, which runs the renderer again.<
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Camera"><code class="docutils literal notranslate"><span class="pre">Camera</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.library.scene3d.Camera.near"><code class="docutils literal notranslate"><span class="pre">Camera.near</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.scene3d.Camera.far"><code class="docutils literal notranslate"><span class="pre">Camera.far</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Camera.target"><code class="docutils literal notranslate"><span class="pre">Camera.target</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Camera.look_at"><code class="docutils literal notranslate"><span class="pre">Camera.look_at()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.Camera.orbit"><code class="docutils literal notranslate"><span class="pre">Camera.orbit()</span></code></a></li>
@@ -5692,10 +5900,12 @@ materials name palette colors. Defaults to None, which runs the renderer again.<
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.PerspectiveCamera"><code class="docutils literal notranslate"><span class="pre">PerspectiveCamera</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.library.scene3d.PerspectiveCamera.fov"><code class="docutils literal notranslate"><span class="pre">PerspectiveCamera.fov</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.PerspectiveCamera.project"><code class="docutils literal notranslate"><span class="pre">PerspectiveCamera.project()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.OrthographicCamera"><code class="docutils literal notranslate"><span class="pre">OrthographicCamera</span></code></a><ul>
+<li><a class="reference internal" href="#svgwriter.library.scene3d.OrthographicCamera.height"><code class="docutils literal notranslate"><span class="pre">OrthographicCamera.height</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.OrthographicCamera.project"><code class="docutils literal notranslate"><span class="pre">OrthographicCamera.project()</span></code></a></li>
 </ul>
 </li>
@@ -5714,6 +5924,7 @@ materials name palette colors. Defaults to None, which runs the renderer again.<
 <li><a class="reference internal" href="#svgwriter.library.scene3d.View3D.from_params"><code class="docutils literal notranslate"><span class="pre">View3D.from_params()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.View3D.world"><code class="docutils literal notranslate"><span class="pre">View3D.world</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.View3D.camera"><code class="docutils literal notranslate"><span class="pre">View3D.camera</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.library.scene3d.View3D.fit"><code class="docutils literal notranslate"><span class="pre">View3D.fit()</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.View3D.renderer"><code class="docutils literal notranslate"><span class="pre">View3D.renderer</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.View3D.faces"><code class="docutils literal notranslate"><span class="pre">View3D.faces</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.library.scene3d.View3D.shadow"><code class="docutils literal notranslate"><span class="pre">View3D.shadow</span></code></a></li>

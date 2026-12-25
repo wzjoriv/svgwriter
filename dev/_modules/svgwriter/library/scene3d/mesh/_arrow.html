@@ -496,7 +496,9 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">SHAPES3D</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ARROW_HEAD_RADIUS</span><span class="p">,</span> <span class="n">ARROW_HEAD_SHARE</span><span class="p">,</span> <span class="n">ARROW_RADIUS</span><span class="p">,</span> <span class="n">ARROW_SEGMENTS</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.._math</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_point_3d</span><span class="p">,</span> <span class="n">unit</span><span class="p">,</span> <span class="n">world_length</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._kept</span><span class="w"> </span><span class="kn">import</span> <span class="n">remade</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._math</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_point_3d</span><span class="p">,</span> <span class="n">unit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._units</span><span class="w"> </span><span class="kn">import</span> <span class="n">world_length</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mesh</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
@@ -509,6 +511,7 @@
 <div class="viewcode-block" id="arrow">
 <a class="viewcode-back" href="../../../../../reference/scene3d.html#svgwriter.library.scene3d.arrow">[docs]</a>
 <span class="nd">@SHAPES3D</span><span class="o">.</span><span class="n">register</span>
+<span class="nd">@remade</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">arrow</span><span class="p">(</span><span class="n">start</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">end</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="o">*</span><span class="p">,</span>
           <span class="n">radius</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">=</span> <span class="n">ARROW_RADIUS</span><span class="p">,</span> <span class="n">head_radius</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
           <span class="n">head_length</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">segments</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">ARROW_SEGMENTS</span><span class="p">,</span>

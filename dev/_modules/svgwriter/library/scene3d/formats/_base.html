@@ -497,6 +497,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._files</span><span class="w"> </span><span class="kn">import</span> <span class="n">by_suffix</span><span class="p">,</span> <span class="n">detect</span><span class="p">,</span> <span class="n">fingerprint</span><span class="p">,</span> <span class="n">inside</span><span class="p">,</span> <span class="n">made</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._units</span><span class="w"> </span><span class="kn">import</span> <span class="n">unit_name</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Mapping</span>
@@ -691,7 +692,8 @@
 
 <div class="viewcode-block" id="load">
 <a class="viewcode-back" href="../../../../../reference/scene3d.html#svgwriter.library.scene3d.load">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="n">PathLike</span> <span class="o">|</span> <span class="nb">bytes</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">material</span><span class="p">:</span> <span class="n">Material</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Node</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="n">PathLike</span> <span class="o">|</span> <span class="nb">bytes</span><span class="p">,</span> <span class="nb">format</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">material</span><span class="p">:</span> <span class="n">Material</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+         <span class="n">unit</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Node</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Read a 3D model file: a :class:`~svgwriter.scene3d.Mesh` when it holds one, else a</span>
 <span class="sd">    :class:`~svgwriter.scene3d.Group3D` of its parts with their names and transforms.</span>
 
@@ -704,6 +706,11 @@
 <span class="sd">        ``"off"``). Defaults to None: the file extension, else the content, picks it.</span>
 <span class="sd">    material : Material or str, optional</span>
 <span class="sd">        Paint every mesh with this material instead of the file's colors. Defaults to None, the file's.</span>
+<span class="sd">    unit : str, optional</span>
+<span class="sd">        The unit of the file's numbers, made the model's own :attr:`~svgwriter.scene3d.Node.unit` so it keeps</span>
+<span class="sd">        its real size in a world of any unit: ``"m"`` for glTF files (the format's unit), most often ``"mm"``</span>
+<span class="sd">        for STL, OBJ, PLY and OFF files, which say none. Defaults to None: the numbers are plain numbers in the</span>
+<span class="sd">        unit of the world the model joins.</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
@@ -714,7 +721,8 @@
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ValueError</span>
-<span class="sd">        If the format can't be told from the extension or the content, or the file is damaged.</span>
+<span class="sd">        If the format can't be told from the extension or the content, the file is damaged, or *unit* names no</span>
+<span class="sd">        world unit.</span>
 <span class="sd">    UnknownNameError</span>
 <span class="sd">        If *format* is not a registered name.</span>
 <span class="sd">    FileNotFoundError</span>
@@ -732,7 +740,15 @@
 <span class="sd">    ('Mesh', (8, 3), 12)</span>
 <span class="sd">    &gt;&gt;&gt; part.export("glb") == part.source.data</span>
 <span class="sd">    True</span>
+
+<span class="sd">    A glTF model in metres, placed in a world in millimetres at its real size:</span>
+
+<span class="sd">    &gt;&gt;&gt; part = scene3d.load(scene3d.box(0.2, 0.1, 0.1).export("glb"), unit="m")</span>
+<span class="sd">    &gt;&gt;&gt; round(scene3d.World(unit="mm").add(part).bbox.width, 3)   # glTF keeps 32-bit numbers</span>
+<span class="sd">    200.0</span>
 <span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">unit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">unit</span> <span class="o">=</span> <span class="n">unit_name</span><span class="p">(</span><span class="n">unit</span><span class="p">)</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..materials</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_material</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..mesh</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mesh</span>
 
@@ -759,6 +775,8 @@
         <span class="k">return</span> <span class="n">found</span>
 
     <span class="n">node</span> <span class="o">=</span> <span class="n">reader</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">files</span><span class="o">=</span><span class="n">files</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">unit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">node</span><span class="o">.</span><span class="n">_unit</span> <span class="o">=</span> <span class="n">unit</span>
     <span class="k">if</span> <span class="n">material</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">paint</span> <span class="o">=</span> <span class="n">as_material</span><span class="p">(</span><span class="n">material</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">node</span><span class="o">.</span><span class="n">walk</span><span class="p">():</span>

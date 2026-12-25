@@ -498,6 +498,7 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CREASE_ANGLE</span><span class="p">,</span> <span class="n">NORMAL_TOLERANCE</span><span class="p">,</span> <span class="n">SHADINGS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._kept</span><span class="w"> </span><span class="kn">import</span> <span class="n">remade</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._math</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">as_degrees</span><span class="p">,</span>
     <span class="n">as_matrix_3d</span><span class="p">,</span>
@@ -607,6 +608,9 @@
 <span class="sd">    8</span>
 <span class="sd">    """</span>
 
+    <span class="n">_REMADE</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"_vertices"</span><span class="p">,</span> <span class="s2">"_faces"</span><span class="p">,</span> <span class="s2">"_sizes"</span><span class="p">,</span> <span class="s2">"_face_colors"</span><span class="p">,</span> <span class="s2">"_vertex_normals"</span><span class="p">,</span> <span class="s2">"_pieces"</span><span class="p">,</span> <span class="s2">"_crease"</span><span class="p">,</span> <span class="s2">"_derived"</span><span class="p">)</span>
+
+    <span class="nd">@remade</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vertices</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">faces</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">material</span><span class="p">:</span> <span class="n">Material</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">face_colors</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ColorLike</span><span class="p">]</span> <span class="o">|</span> <span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">visible</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">render_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">vertex_normals</span><span class="p">:</span> <span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -645,7 +649,7 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="n">label</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">" </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="k">else</span> <span class="s2">""</span>
-        <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;Mesh</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_vertices</span><span class="p">)</span><span class="si">}</span><span class="s2"> vertices and </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_faces</span><span class="p">)</span><span class="si">}</span><span class="s2"> faces&gt;"</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"&lt;Mesh</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> with </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">vertices</span><span class="p">)</span><span class="si">}</span><span class="s2"> vertices and </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">faces</span><span class="p">)</span><span class="si">}</span><span class="s2"> faces&gt;"</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">vertices</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
@@ -657,7 +661,7 @@
 <span class="sd">        &gt;&gt;&gt; scene3d.box().vertices.shape</span>
 <span class="sd">        (8, 3)</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vertices</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current</span><span class="p">()</span><span class="o">.</span><span class="n">_vertices</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">faces</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
@@ -674,7 +678,7 @@
 <span class="sd">        &gt;&gt;&gt; scene3d.Mesh([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], [[0, 1, 2, 3], [0, 2, 3]]).faces.tolist()</span>
 <span class="sd">        [[0, 1, 2, 3], [0, 2, 3, 3]]</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_faces</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current</span><span class="p">()</span><span class="o">.</span><span class="n">_faces</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">face_sizes</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
@@ -686,11 +690,12 @@
 <span class="sd">        &gt;&gt;&gt; scene3d.box().face_sizes.tolist()</span>
 <span class="sd">        [4, 4, 4, 4, 4, 4]</span>
 <span class="sd">        """</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sizes</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">sizes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_faces</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_faces</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intp</span><span class="p">)</span>
+        <span class="n">mesh</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">mesh</span><span class="o">.</span><span class="n">_sizes</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">sizes</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">_faces</span><span class="p">),</span> <span class="n">mesh</span><span class="o">.</span><span class="n">_faces</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intp</span><span class="p">)</span>
             <span class="n">sizes</span><span class="o">.</span><span class="n">setflags</span><span class="p">(</span><span class="n">write</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
             <span class="k">return</span> <span class="n">sizes</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sizes</span>
+        <span class="k">return</span> <span class="n">mesh</span><span class="o">.</span><span class="n">_sizes</span>
 
 <div class="viewcode-block" id="Mesh.face_list">
 <a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Mesh.face_list">[docs]</a>
@@ -708,7 +713,7 @@
 <span class="sd">        &gt;&gt;&gt; scene3d.Mesh([[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]], [[0, 1, 2, 3], [0, 2, 3]]).face_list()</span>
 <span class="sd">        [[0, 1, 2, 3], [0, 2, 3]]</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="p">[</span><span class="n">row</span><span class="p">[:</span><span class="n">size</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="n">size</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_faces</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_sizes</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span></div>
+        <span class="k">return</span> <span class="p">[</span><span class="n">row</span><span class="p">[:</span><span class="n">size</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span> <span class="k">for</span> <span class="n">row</span><span class="p">,</span> <span class="n">size</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">faces</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_sizes</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span></div>
 
 
     <span class="nd">@property</span>
@@ -721,7 +726,7 @@
 <span class="sd">        &gt;&gt;&gt; scene3d.box().face_colors is None</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_face_colors</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current</span><span class="p">()</span><span class="o">.</span><span class="n">_face_colors</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">vertex_normals</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -740,7 +745,7 @@
 <span class="sd">        &gt;&gt;&gt; bool(outward.min() &gt; 0.97), scene3d.box().vertex_normals is None</span>
 <span class="sd">        (True, True)</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vertex_normals</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current</span><span class="p">()</span><span class="o">.</span><span class="n">_vertex_normals</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">shading</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">MeshShading</span><span class="p">:</span>
@@ -752,7 +757,7 @@
 <span class="sd">        &gt;&gt;&gt; scene3d.sphere().shading, scene3d.box().shading</span>
 <span class="sd">        ('smooth', 'flat')</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="s2">"flat"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vertex_normals</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"smooth"</span>
+        <span class="k">return</span> <span class="s2">"flat"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">vertex_normals</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="s2">"smooth"</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">crease</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
@@ -776,13 +781,15 @@
 <span class="sd">        &gt;&gt;&gt; scene3d.plane().face_normals.tolist()</span>
 <span class="sd">        [[0.0, 1.0, 0.0]]</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="n">unit</span><span class="p">(</span><span class="n">face_normals</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_vertices</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_faces</span><span class="p">]))</span>
+        <span class="n">mesh</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">unit</span><span class="p">(</span><span class="n">face_normals</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">_vertices</span><span class="p">[</span><span class="n">mesh</span><span class="o">.</span><span class="n">_faces</span><span class="p">]))</span>
 
     <span class="nd">@cached_property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">_topology</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Topology</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">._measures</span><span class="w"> </span><span class="kn">import</span> <span class="n">topology</span>
 
-        <span class="k">return</span> <span class="n">topology</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_vertices</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_faces</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_sizes</span><span class="p">)</span>
+        <span class="n">sizes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sizes</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sizes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_faces</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">_faces</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">intp</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">topology</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_vertices</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_faces</span><span class="p">,</span> <span class="n">sizes</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">closed</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
@@ -796,7 +803,7 @@
 <span class="sd">        &gt;&gt;&gt; scene3d.box().closed, scene3d.sphere().closed, scene3d.plane().closed</span>
 <span class="sd">        (True, True, False)</span>
 <span class="sd">        """</span>
-        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_topology</span><span class="o">.</span><span class="n">closed</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current</span><span class="p">()</span><span class="o">.</span><span class="n">_topology</span><span class="o">.</span><span class="n">closed</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
@@ -810,8 +817,9 @@
 <span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">._measures</span><span class="w"> </span><span class="kn">import</span> <span class="n">area</span>
 
-        <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_topology</span>
-        <span class="k">return</span> <span class="n">area</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_vertices</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">triangles</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_normals</span><span class="p">[</span><span class="n">found</span><span class="o">.</span><span class="n">owners</span><span class="p">])</span>
+        <span class="n">mesh</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current</span><span class="p">()</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">_topology</span>
+        <span class="k">return</span> <span class="n">area</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">_vertices</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">triangles</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">face_normals</span><span class="p">[</span><span class="n">found</span><span class="o">.</span><span class="n">owners</span><span class="p">])</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">volume</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
@@ -832,10 +840,11 @@
 <span class="sd">        """</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">._measures</span><span class="w"> </span><span class="kn">import</span> <span class="n">volume_and_centroid</span>
 
-        <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_topology</span>
+        <span class="n">mesh</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current</span><span class="p">()</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">_topology</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">found</span><span class="o">.</span><span class="n">closed</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="si">!r}</span><span class="s2"> is not closed, so it holds no volume; see Mesh.closed"</span><span class="p">)</span>
-        <span class="k">return</span> <span class="nb">abs</span><span class="p">(</span><span class="n">volume_and_centroid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_vertices</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">triangles</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
+        <span class="k">return</span> <span class="nb">abs</span><span class="p">(</span><span class="n">volume_and_centroid</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">_vertices</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">triangles</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">centroid</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Point3D</span><span class="p">:</span>
@@ -850,11 +859,12 @@
         <span class="kn">from</span><span class="w"> </span><span class="nn">..bbox</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point3D</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">._measures</span><span class="w"> </span><span class="kn">import</span> <span class="n">surface_centroid</span><span class="p">,</span> <span class="n">volume_and_centroid</span>
 
-        <span class="n">found</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_topology</span>
+        <span class="n">mesh</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current</span><span class="p">()</span>
+        <span class="n">found</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">_topology</span>
         <span class="k">if</span> <span class="n">found</span><span class="o">.</span><span class="n">closed</span><span class="p">:</span>
-            <span class="n">point</span> <span class="o">=</span> <span class="n">volume_and_centroid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_vertices</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">triangles</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="n">point</span> <span class="o">=</span> <span class="n">volume_and_centroid</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">_vertices</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">triangles</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
         <span class="k">else</span><span class="p">:</span>
-            <span class="n">point</span> <span class="o">=</span> <span class="n">surface_centroid</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_vertices</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">triangles</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_normals</span><span class="p">[</span><span class="n">found</span><span class="o">.</span><span class="n">owners</span><span class="p">])</span>
+            <span class="n">point</span> <span class="o">=</span> <span class="n">surface_centroid</span><span class="p">(</span><span class="n">mesh</span><span class="o">.</span><span class="n">_vertices</span><span class="p">,</span> <span class="n">found</span><span class="o">.</span><span class="n">triangles</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">face_normals</span><span class="p">[</span><span class="n">found</span><span class="o">.</span><span class="n">owners</span><span class="p">])</span>
         <span class="k">return</span> <span class="n">Point3D</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.0</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">point</span><span class="p">))</span>
 
 <div class="viewcode-block" id="Mesh.section">
@@ -929,6 +939,9 @@
     <span class="k">def</span><span class="w"> </span><span class="nf">_convex_split</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">],</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Faces that are not convex cut into convex pieces: their vertex indices and the face each piece is</span>
 <span class="sd">        part of, every convex face as itself; None when all faces are convex (worked out once)."""</span>
+        <span class="n">mesh</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">mesh</span> <span class="ow">is</span> <span class="ow">not</span> <span class="bp">self</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">mesh</span><span class="o">.</span><span class="n">_convex_split</span><span class="p">()</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pieces</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">False</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_pieces</span>  <span class="c1"># type: ignore[return-value]</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">._convex</span><span class="w"> </span><span class="kn">import</span> <span class="n">convex_pieces</span>
@@ -959,6 +972,7 @@
 
 <div class="viewcode-block" id="Mesh.transformed">
 <a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Mesh.transformed">[docs]</a>
+    <span class="nd">@remade</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">transformed</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">matrix</span><span class="p">:</span> <span class="n">Matrix3D</span> <span class="o">|</span> <span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Mesh</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""A new mesh with *matrix* baked into its vertices (same faces, material and name, no transform).</span>
 
@@ -980,14 +994,15 @@
 <span class="sd">        1.0</span>
 <span class="sd">        """</span>
         <span class="n">grid</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">as_matrix_3d</span><span class="p">(</span><span class="n">matrix</span><span class="p">))</span>
-        <span class="n">points</span> <span class="o">=</span> <span class="n">transform_points</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vertices</span><span class="p">)</span>
-        <span class="n">normals</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vertex_normals</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_derived</span> <span class="k">else</span> <span class="n">transform_normals</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_vertex_normals</span><span class="p">)</span>
-        <span class="n">faces</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_faces</span>
+        <span class="n">mesh</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_current</span><span class="p">()</span>
+        <span class="n">points</span> <span class="o">=</span> <span class="n">transform_points</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">_vertices</span><span class="p">)</span>
+        <span class="n">normals</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">mesh</span><span class="o">.</span><span class="n">_vertex_normals</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">mesh</span><span class="o">.</span><span class="n">_derived</span> <span class="k">else</span> <span class="n">transform_normals</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">mesh</span><span class="o">.</span><span class="n">_vertex_normals</span><span class="p">)</span>
+        <span class="n">faces</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="n">mesh</span><span class="o">.</span><span class="n">_faces</span>
         <span class="k">if</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">det</span><span class="p">(</span><span class="n">grid</span><span class="p">[:</span><span class="mi">3</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">])</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="n">faces</span> <span class="o">=</span> <span class="p">[</span><span class="n">face</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">face</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">face_list</span><span class="p">()]</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_sizes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_faces</span><span class="p">[:,</span> <span class="p">::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
-        <span class="k">return</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">faces</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">material</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">face_colors</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_face_colors</span><span class="p">,</span>
+            <span class="n">faces</span> <span class="o">=</span> <span class="p">[</span><span class="n">face</span><span class="p">[::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="k">for</span> <span class="n">face</span> <span class="ow">in</span> <span class="n">mesh</span><span class="o">.</span><span class="n">face_list</span><span class="p">()]</span> <span class="k">if</span> <span class="n">mesh</span><span class="o">.</span><span class="n">_sizes</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">mesh</span><span class="o">.</span><span class="n">_faces</span><span class="p">[:,</span> <span class="p">::</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">Mesh</span><span class="p">(</span><span class="n">points</span><span class="p">,</span> <span class="n">faces</span><span class="p">,</span> <span class="n">material</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">material</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">face_colors</span><span class="o">=</span><span class="n">mesh</span><span class="o">.</span><span class="n">_face_colors</span><span class="p">,</span>
                     <span class="n">visible</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">visible</span><span class="p">,</span> <span class="n">render_order</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">render_order</span><span class="p">,</span> <span class="n">vertex_normals</span><span class="o">=</span><span class="n">normals</span><span class="p">,</span>
-                    <span class="n">shading</span><span class="o">=</span><span class="s2">"smooth"</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_derived</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">crease</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_crease</span><span class="p">)</span></div>
+                    <span class="n">shading</span><span class="o">=</span><span class="s2">"smooth"</span> <span class="k">if</span> <span class="n">mesh</span><span class="o">.</span><span class="n">_derived</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">crease</span><span class="o">=</span><span class="n">mesh</span><span class="o">.</span><span class="n">_crease</span><span class="p">)</span></div>
 </div>
 
 
