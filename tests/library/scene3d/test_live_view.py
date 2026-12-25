@@ -159,3 +159,17 @@ def test_view_sizes_take_lengths() -> None:
     assert view.bbox == svg.BBox(0, 0, 192, 96)
     with pytest.raises(ValueError, match="absolute unit"):
         scene3d.View3D(scene3d.box(), _camera(), width="50%")
+
+
+def test_a_copy_in_a_dark_document_paints_its_own_world() -> None:
+    dark = svg.themes.default.dark.palette["accent"].hex.lower()
+    world = scene3d.World()
+    crate = world.add(scene3d.box(material=scene3d.Flat("accent")))
+    view = scene3d.View3D(world, _camera(), width=SIZE, height=SIZE)
+    doc = svg.Document(SIZE, SIZE, color_scheme="dark")
+    copy = doc.add(view.clone())
+    drawn = [str(face.d) for face in copy.faces]
+    crate.translate(1, 0, 0)
+    written = doc.to_string().lower()
+    assert dark in written and [str(face.d) for face in copy.faces] == drawn
+    assert all(path.lower() in written for path in drawn)

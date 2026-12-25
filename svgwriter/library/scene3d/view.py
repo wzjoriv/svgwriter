@@ -266,8 +266,11 @@ class View3D(Group):
         fields["_drawn_state"] = now
         fields["_seen"] = count()
 
-    def _draw(self) -> None:
-        """Render the world into the view's children, replacing what was drawn before."""
+    def _draw(self, *, remember: bool = True) -> None:
+        """Render the world into the view's children, replacing what was drawn before.
+
+        With *remember*, a drawing that read the theme is marked to be drawn again under a document's theme.
+        """
         from ...model.theme._recipes import RECIPE
         from ...model.theme.theme import remember_redraw, theme_probe
         from .materials import later_names
@@ -299,11 +302,14 @@ class View3D(Group):
         self._shadow = drawn.shadow
         self._edges = lines
         self._renderer = name
+        if not remember:
+            return
         if themed[0]:
             redraw = cast("Callable[[Element], None]", drawn.repaint or partial(_rerender, render, job, backdrop))
             if lines is not None:
                 redraw = partial(_with_edges, redraw)
-            remember_redraw(self, redraw, always=bool(waiting))
+            token = self._drawn_by = object()
+            remember_redraw(self, partial(_redraw_themed, token, redraw), always=bool(waiting))
         else:
             self.__dict__.pop(RECIPE, None)
 
@@ -330,6 +336,7 @@ class View3D(Group):
         world, camera = copy.deepcopy((self._world, self._camera))
         fields = twin.__dict__
         fields["_world"], fields["_camera"] = world, camera
+        fields.pop("_drawn_by", None)
         for name in ("_shadow", "_edges"):
             mine = self.__dict__.get(name)
             if mine is not None:
@@ -635,6 +642,15 @@ def _state(view: View3D) -> tuple[Any, ...]:
         holders.append(node)
         node = node.parent
     return (state(view.world, camera), tuple((id(holder), version(holder)) for holder in holders))
+
+
+def _redraw_themed(token: object, redraw: Callable[[Element], None], view: Element) -> None:
+    """Paint *view* again under the theme in effect: with *redraw* when it is the drawing that made it, else (a copy)
+    by drawing the copy's own world again."""
+    if view.__dict__.get("_drawn_by") is token:
+        redraw(view)
+    else:
+        cast("View3D", view)._draw(remember=False)
 
 
 def _rerender(render: Callable[[RenderJob], RenderResult], job: RenderJob, backdrop: Rect | None, view: Element) -> None:
