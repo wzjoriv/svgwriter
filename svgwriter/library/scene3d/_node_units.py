@@ -22,7 +22,16 @@ __all__ = ["NodeUnits"]
 
 class NodeUnits:
     """The unit side of a 3D node: which unit its numbers are in, its transform with any length still kept, and
-    settling into a world's unit."""
+    settling into a world's unit.
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> post = scene3d.Node().translate("1cm", 0, 0)
+    >>> _ = scene3d.World(unit="mm").add(post)
+    >>> post.position.x
+    10.0
+    """
 
     _unit: str | None = None
     _t_split: np.ndarray | None = None

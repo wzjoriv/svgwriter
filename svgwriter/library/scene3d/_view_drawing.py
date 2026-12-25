@@ -27,7 +27,16 @@ __all__ = ["automatic", "drawn_state", "edge_group", "redraw_themed", "renderer_
 
 
 def settle_camera(camera: Camera, world: Node) -> None:
-    """Settle the lengths of a camera outside any world into the unit of the world the view draws."""
+    """Settle the lengths of a camera outside any world into the unit of the world the view draws.
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> camera = scene3d.OrthographicCamera(height="2cm")
+    >>> settle_camera(camera, scene3d.World(unit="mm"))
+    >>> camera.height
+    20.0
+    """
     from ._kept import settle
 
     if camera._space() is None:
@@ -37,7 +46,13 @@ def settle_camera(camera: Camera, world: Node) -> None:
 
 
 def renderer_named(name: str | None) -> Callable[[RenderJob], RenderResult]:
-    """The registered 3D renderer called *name* (the vector one for None); unknown names raise with the closest ones."""
+    """The registered 3D renderer called *name* (the vector one for None); unknown names raise with the closest ones.
+
+    Examples
+    --------
+    >>> renderer_named(None) is renderer_named("vector")
+    True
+    """
     from ..._internal._presets import RENDERERS3D
 
     if name is not None and not isinstance(name, str):
@@ -46,7 +61,14 @@ def renderer_named(name: str | None) -> Callable[[RenderJob], RenderResult]:
 
 
 def automatic(world: Node, limit: int, *, warn: bool = True) -> str:
-    """``"vector"`` for a world of at most *limit* faces, else ``"raster"``, warning (with *warn*) that the view switched."""
+    """``"vector"`` for a world of at most *limit* faces, else ``"raster"``, warning (with *warn*) that the view switched.
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> automatic(scene3d.box(), 100), automatic(scene3d.box(), 4, warn=False)
+    ('vector', 'raster')
+    """
     import warnings
 
     from ..._internal._errors import ExportLossWarning
@@ -64,7 +86,17 @@ def automatic(world: Node, limit: int, *, warn: bool = True) -> str:
 
 
 def drawn_state(view: View3D) -> tuple[Any, ...]:
-    """What *view* draws from now: its world, and its camera with the nodes the camera hangs from."""
+    """What *view* draws from now: its world, and its camera with the nodes the camera hangs from.
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> view = scene3d.View3D(scene3d.box(), scene3d.PerspectiveCamera().orbit(distance=5))
+    >>> before = drawn_state(view)
+    >>> _ = view.camera.orbit(distance=6)
+    >>> drawn_state(view) == before
+    False
+    """
     from ._changes import state, version
 
     camera = view.camera

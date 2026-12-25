@@ -21,7 +21,14 @@ __all__ = ["NodeFiles", "by_suffix", "detect", "export_node", "fingerprint", "in
 
 
 class NodeFiles:
-    """Model files of a 3D node: the file it was read from, and saving it and what is below it as one."""
+    """Model files of a 3D node: the file it was read from, and saving it and what is below it as one.
+
+    Examples
+    --------
+    >>> from svgwriter import scene3d
+    >>> scene3d.box().export("obj")[:2]
+    b'# '
+    """
 
     @property
     def source(self) -> MeshSource | None:
