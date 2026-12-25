@@ -5,17 +5,8 @@
  "demos/animal-card/components/card/habitats.py": {
   "reportCallIssue": 1
  },
- "demos/hero-banner/components/goo.py": {
-  "reportAttributeAccessIssue": 1
- },
  "demos/keyboard-kit/components/keyboard.py": {
   "reportOptionalMemberAccess": 1
- },
- "demos/solar-system-lesson/components/orrery.py": {
-  "reportAttributeAccessIssue": 1
- },
- "demos/weather-app/components/radar.py": {
-  "reportAttributeAccessIssue": 1
  },
  "docs/development/formats-and-clipboard.py": {
   "reportOptionalMemberAccess": 2
@@ -58,8 +49,7 @@
   "reportOptionalMemberAccess": 4
  },
  "docs/guides/presets.py": {
-  "reportArgumentType": 1,
-  "reportAttributeAccessIssue": 1
+  "reportArgumentType": 1
  },
  "docs/guides/show.py": {
   "reportArgumentType": 1
@@ -121,15 +111,6 @@
  },
  "scripts/svgwriter_tools/_typing.py": {
   "reportMissingImports": 1
- },
- "tutorial/03_color_and_style/01_paint/paint.py": {
-  "reportAttributeAccessIssue": 1
- },
- "tutorial/04_images_and_effects/06_presets/presets.py": {
-  "reportAttributeAccessIssue": 2
- },
- "tutorial/04_images_and_effects/07_effects/effects.py": {
-  "reportAttributeAccessIssue": 1
  },
  "tutorial/11_data_graphics/03_maps/maps.py": {
   "reportArgumentType": 1
