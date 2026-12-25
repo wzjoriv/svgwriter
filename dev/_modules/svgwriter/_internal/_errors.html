@@ -495,6 +495,7 @@
     <span class="s2">"ClipboardError"</span><span class="p">,</span>
     <span class="s2">"ComponentWarning"</span><span class="p">,</span>
     <span class="s2">"DiagramToolError"</span><span class="p">,</span>
+    <span class="s2">"DuplicateIdWarning"</span><span class="p">,</span>
     <span class="s2">"ExportLossWarning"</span><span class="p">,</span>
     <span class="s2">"FFmpegError"</span><span class="p">,</span>
     <span class="s2">"FFmpegNotFoundError"</span><span class="p">,</span>
@@ -813,6 +814,28 @@
 <span class="sd">    ...     doc = svg.Document.from_string(text)</span>
 <span class="sd">    &gt;&gt;&gt; type(doc[0]).__name__, caught[0].category.__name__</span>
 <span class="sd">    ('Group', 'ComponentWarning')</span>
+<span class="sd">    """</span>
+
+    <span class="vm">__module__</span> <span class="o">=</span> <span class="s2">"svgwriter.errors"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">DuplicateIdWarning</span><span class="p">(</span><span class="ne">UserWarning</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""An added element carries an id that another element of the document already holds.</span>
+
+<span class="sd">    The file then holds the id twice, and ``#id`` references and ``get_element_by_id`` find the first. A copy</span>
+<span class="sd">    (``el.copy()``) gets a fresh id by itself; elements made with ``id=`` keep theirs as given.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import warnings</span>
+<span class="sd">    &gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">    &gt;&gt;&gt; doc = svg.Document(20, 20)</span>
+<span class="sd">    &gt;&gt;&gt; _ = doc.rect(0, 0, 5, 5, id="tile")</span>
+<span class="sd">    &gt;&gt;&gt; with warnings.catch_warnings(record=True) as caught:</span>
+<span class="sd">    ...     warnings.simplefilter("always")</span>
+<span class="sd">    ...     _ = doc.circle(10, 10, 4, id="tile")</span>
+<span class="sd">    &gt;&gt;&gt; caught[0].category.__name__, str(caught[0].message)</span>
+<span class="sd">    ('DuplicateIdWarning', "id 'tile' is already held by a &lt;rect&gt;, so the document holds it twice and #tile finds the first; give the &lt;circle&gt; another id")</span>
 <span class="sd">    """</span>
 
     <span class="vm">__module__</span> <span class="o">=</span> <span class="s2">"svgwriter.errors"</span>

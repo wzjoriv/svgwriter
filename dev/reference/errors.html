@@ -555,6 +555,31 @@ it was and what brings it back (usually importing the module that defines it).</
 </dd></dl>
 
 <dl class="py exception">
+<dt class="sig sig-object py" id="svgwriter.errors.DuplicateIdWarning">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DuplicateIdWarning</span></span><a class="headerlink" href="#svgwriter.errors.DuplicateIdWarning" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#UserWarning" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">UserWarning</span></code></a></p>
+<p>An added element carries an id that another element of the document already holds.</p>
+<p>The file then holds the id twice, and <code class="docutils literal notranslate"><span class="pre">#id</span></code> references and <code class="docutils literal notranslate"><span class="pre">get_element_by_id</span></code> find the first. A copy
+(<code class="docutils literal notranslate"><span class="pre">el.copy()</span></code>) gets a fresh id by itself; elements made with <code class="docutils literal notranslate"><span class="pre">id=</span></code> keep theirs as given.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"tile"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">caught</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"always"</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"tile"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">caught</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">category</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">caught</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
+<span class="go">('DuplicateIdWarning', "id 'tile' is already held by a &lt;rect&gt;, so the document holds it twice and #tile finds the first; give the &lt;circle&gt; another id")</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<a class="reference internal image-reference" href="../_images/api-reference-errors-3-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-errors-3-0-0.svg" style="width: 120px;" />
+</a>
+</figure>
+</dd></dl>
+
+<dl class="py exception">
 <dt class="sig sig-object py" id="svgwriter.errors.ExportLossWarning">
 <span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ExportLossWarning</span></span><a class="headerlink" href="#svgwriter.errors.ExportLossWarning" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#UserWarning" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">UserWarning</span></code></a></p>
@@ -613,7 +638,7 @@ it was and what brings it back (usually importing the module that defines it).</
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-errors-4-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-errors-4-0-0.svg" style="width: 160px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-errors-5-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-errors-5-0-0.svg" style="width: 160px;" />
 </a>
 </figure>
 </dd></dl>
@@ -639,8 +664,8 @@ it was and what brings it back (usually importing the module that defines it).</
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-errors-5-0-0.svg" />
-<img alt="What the code above draws" src="../_images/api-reference-errors-5-0-1.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-errors-6-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-errors-6-0-1.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -683,7 +708,7 @@ need and the size it was given; shrink or wrap the children, lower the gap, or g
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-errors-7-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-errors-8-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -713,9 +738,9 @@ drawn element lives in one place.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-errors-8-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-errors-8-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-errors-9-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-errors-9-0-0.svg" style="width: 60px;" />
 </a>
-<a class="reference internal image-reference" href="../_images/api-reference-errors-8-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-errors-8-0-1.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-errors-9-0-1.svg"><img alt="What the code above draws" src="../_images/api-reference-errors-9-0-1.svg" style="width: 60px;" />
 </a>
 </figcaption>
 </figure>
@@ -988,6 +1013,7 @@ default treat the name as missing.</p>
 <li><a class="reference internal" href="#svgwriter.errors.ClipboardError"><code class="docutils literal notranslate"><span class="pre">ClipboardError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.ComponentWarning"><code class="docutils literal notranslate"><span class="pre">ComponentWarning</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.DiagramToolError"><code class="docutils literal notranslate"><span class="pre">DiagramToolError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.DuplicateIdWarning"><code class="docutils literal notranslate"><span class="pre">DuplicateIdWarning</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.ExportLossWarning"><code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.FFmpegError"><code class="docutils literal notranslate"><span class="pre">FFmpegError</span></code></a></li>
 <li><a class="reference internal" href="#svgwriter.errors.FFmpegNotFoundError"><code class="docutils literal notranslate"><span class="pre">FFmpegNotFoundError</span></code></a></li>
