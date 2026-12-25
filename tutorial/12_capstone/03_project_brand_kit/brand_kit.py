@@ -6,10 +6,10 @@ web banner on one brand sheet, plus app icons, all controlled by a slider you ca
 Run it from this folder with ``python brand_kit.py``, or open ``brand_kit.ipynb``.
 
 Skills from the whole course, and from this module: a logo from a theme (lesson 2) and controls you can
-explore and sweep (lesson 3). Lesson 1 shows how to turn this into a project folder with ``svgwriter new``.
+explore and sweep (lesson 3). Lesson 1 shows how to turn this into a project folder with ``vecscript new``.
 """
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # The brand is one function of a hue: it makes a theme whose primary color comes from OKLCH, so every hue
@@ -20,10 +20,10 @@ import svgwriter as svg
 NAME, FONT = "Crumb & Co.", "Georgia, serif"
 
 
-def brand(hue: float) -> svg.Theme:
+def brand(hue: float) -> vs.Theme:
     """The brand theme for *hue* (degrees)."""
-    primary = svg.Color([0.55, 0.14, hue], space="oklch")
-    return svg.themes.get("default").replace(
+    primary = vs.Color([0.55, 0.14, hue], space="oklch")
+    return vs.themes.get("default").replace(
         name="crumb",
         palette={"primary": primary.hex, "accent": primary.mix("gold", 0.6, space="oklch").hex,
                  "background": primary.tint(0.92).hex, "on_primary": "=readable({palette.primary})"},
@@ -32,7 +32,7 @@ def brand(hue: float) -> svg.Theme:
 
 
 HUES = (20, 40, 90, 150, 220, 300)
-preview = svg.Document(len(HUES) * 70 + 10, 100)
+preview = vs.Document(len(HUES) * 70 + 10, 100)
 tile = None
 for hue in HUES:
     palette = brand(hue).palette
@@ -50,14 +50,14 @@ preview
 # The logo: a round loaf cut with three scores, drawn from the theme like the logo in lesson 2.
 
 # %%
-def logo(theme: svg.Theme, size: float = 100) -> svg.Document:
+def logo(theme: vs.Theme, size: float = 100) -> vs.Document:
     """The logo mark on a rounded tile."""
     palette = theme.palette
-    doc = svg.Document(size, size)
+    doc = vs.Document(size, size)
     doc.rect(0, 0, size, size, rx=size * 0.24, fill=palette.primary)
-    loaf = svg.ellipse(size / 2, size * 0.55, size * 0.32, size * 0.24)
+    loaf = vs.ellipse(size / 2, size * 0.55, size * 0.32, size * 0.24)
     for index in range(3):
-        loaf -= svg.rect(size * (0.32 + index * 0.13), size * 0.38, size * 0.05, size * 0.3, rx=size * 0.02)
+        loaf -= vs.rect(size * (0.32 + index * 0.13), size * 0.38, size * 0.05, size * 0.3, rx=size * 0.02)
     doc += loaf.update(fill=palette.on_primary)
     doc.circle(size * 0.74, size * 0.26, size * 0.07, fill=palette.accent)
     return doc
@@ -70,15 +70,15 @@ logo(brand(40))
 # `doc.add(logo(...))` puts a whole logo document on the sheet as a group, so it stays sharp vector art and
 # lines up by its points like any shape. Every piece hangs off the one before it: the name beside the logo, the
 # swatches under it, the business card under the swatches and the banner beside the card.
-# `@svg.widgets.controls` gives the hue a slider for `svg.explore`.
+# `@vs.widgets.controls` gives the hue a slider for `vs.explore`.
 
 # %%
-@svg.widgets.controls(hue=svg.widgets.Slider(0, 360, step=1, format="{:.0f}°"))
-def sheet(hue: float = 40) -> svg.Document:
+@vs.widgets.controls(hue=vs.widgets.Slider(0, 360, step=1, format="{:.0f}°"))
+def sheet(hue: float = 40) -> vs.Document:
     """The whole brand kit for one hue."""
     theme = brand(hue)
     palette = theme.palette
-    doc = svg.Document(560, 300, theme=theme)
+    doc = vs.Document(560, 300, theme=theme)
     page = doc.rect(width=560, height=300, fill=palette.background)
     mark = doc.add(logo(theme))
     mark.top_left = page.top_left + (20, 20)
@@ -112,22 +112,22 @@ def sheet(hue: float = 40) -> svg.Document:
 sheet()
 
 # %% [markdown]
-# Explore other hues with the slider (`pip install "pysvgwriter[widget]"`), or try one directly.
+# Explore other hues with the slider (`pip install "vecscript[widget]"`), or try one directly.
 
 # %%
-view = svg.explore(sheet)
+view = vs.explore(sheet)
 view.update(hue=150)
 sheet(hue=150)
 
 # %% [markdown]
 # Save the sheet, an animation that sweeps through the hues, and the app icons of the logo.
-# This is the last lesson of the course: the [demos](https://github.com/wzjoriv/svgwriter/tree/main/demos) show
+# This is the last lesson of the course: the [demos](https://github.com/wzjoriv/vecscript/tree/main/demos) show
 # whole projects to explore next.
 
 # %%
 if __name__ == "__main__":
     sheet().save("03_brand_sheet.svg")
-    svg.sweep(sheet, hue=(0, 360), duration=4, fps=8).save("03_brand_hues.svg")
+    vs.sweep(sheet, hue=(0, 360), duration=4, fps=8).save("03_brand_hues.svg")
     mark = logo(brand(40))
     for size in (32, 180, 512):
         mark.save(f"03_icon-{size}.png", pixels=size)

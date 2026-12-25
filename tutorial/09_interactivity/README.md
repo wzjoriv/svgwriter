@@ -12,7 +12,7 @@ After this module you can:
 | 9.2 | [Events](02_events/) | A control panel whose buttons switch a lamp on and off |
 | 9.3 | [Widgets and explore](03_widgets/) | A playing card with sliders and buttons, and an animated sweep |
 
-**Needs:** `pip install "pysvgwriter[widget]"` for live controls in a notebook. Builds on the modules before it.
+**Needs:** `pip install "vecscript[widget]"` for live controls in a notebook. Builds on the modules before it.
 
 Next module: [10 Export and interop](../10_export_and_interop/).
 

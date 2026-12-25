@@ -1,15 +1,15 @@
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 
-def _set(begin: str, end: str | None = None, attribute: str = "fill", to: str = "red") -> svg.Element:
+def _set(begin: str, end: str | None = None, attribute: str = "fill", to: str = "red") -> vs.Element:
     options = {"end": end} if end else {}
-    return svg.Set(attribute_name=attribute, to=to, begin=begin, **options)
+    return vs.Set(attribute_name=attribute, to=to, begin=begin, **options)
 
 
-def _doc() -> tuple[svg.Document, svg.Element, svg.Element]:
-    doc = svg.Document(100, 40)
+def _doc() -> tuple[vs.Document, vs.Element, vs.Element]:
+    doc = vs.Document(100, 40)
     left = doc.rect(0, 0, 50, 40, id="left", fill="blue")
     right = doc.rect(50, 0, 50, 40, id="right", fill="blue")
     return doc, left, right
@@ -45,9 +45,9 @@ def test_registered_names_map_to_svg_events_and_a_click_also_presses():
 
 
 def test_events_bubble_to_ancestors_but_not_to_siblings():
-    doc = svg.Document(100, 40)
-    group = doc.add(svg.Group(id="g"))
-    inner = group.add(svg.rect(0, 0, 10, 10, id="inner"))
+    doc = vs.Document(100, 40)
+    group = doc.add(vs.Group(id="g"))
+    inner = group.add(vs.rect(0, 0, 10, 10, id="inner"))
     other = doc.rect(20, 0, 10, 10, id="other")
     inner.add(_set("g.click", attribute="stroke"))
     other.add(_set("click"))
@@ -82,7 +82,7 @@ def test_a_mouseout_at_a_point_leaves_the_element_there_and_the_one_under_the_po
 
 
 def test_pointer_events_and_visibility_decide_what_a_point_hits():
-    doc = svg.Document(100, 40)
+    doc = vs.Document(100, 40)
     below = doc.rect(0, 0, 50, 40, fill="blue")
     hollow = doc.rect(0, 0, 50, 40, fill="none", stroke="black", stroke_width=4)
     hidden = doc.rect(0, 0, 50, 40, fill="green", visibility="hidden")
@@ -99,10 +99,10 @@ def test_pointer_events_and_visibility_decide_what_a_point_hits():
 
 
 def test_a_point_on_a_use_reaches_the_element_it_shows():
-    doc = svg.Document(100, 40)
-    source = doc.defs.add(svg.rect(0, 0, 10, 10, id="src", fill="red"))
+    doc = vs.Document(100, 40)
+    source = doc.defs.add(vs.rect(0, 0, 10, 10, id="src", fill="red"))
     source.add(_set("click", to="blue"))
-    doc.add(svg.Use.of(source, x=40))
+    doc.add(vs.Use.of(source, x=40))
     assert doc.snapshot(5, events=[((45, 5), "click", 1)]).get_element_by_id("src").get("fill") == "blue"
     assert doc.snapshot(5, events=[((5, 5), "click", 1)]).get_element_by_id("src").get("fill") == "red"
 
@@ -116,16 +116,16 @@ def test_hover_style_shows_while_the_pointer_is_over():
 
 def test_unknown_events_and_ids_fail_clearly():
     doc, _, _ = _doc()
-    with pytest.raises(svg.errors.UnknownNameError):
+    with pytest.raises(vs.errors.UnknownNameError):
         doc.snapshot(1, events=[("left", "clik", 0)])
     with pytest.raises(KeyError, match="nowhere"):
         doc.snapshot(1, events=[("nowhere", "click", 0)])
     with pytest.raises(ValueError, match="not in this document"):
-        doc.snapshot(1, events=[(svg.rect(0, 0, 1, 1), "click", 0)])
+        doc.snapshot(1, events=[(vs.rect(0, 0, 1, 1), "click", 0)])
 
 
 def test_following_a_link_to_an_animation_begins_it():
-    doc = svg.Document.from_string(
+    doc = vs.Document.from_string(
         '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">'
         '<rect id="box" width="10" height="10" fill="white">'
         '<animate id="fade" attributeName="fill" to="blue" begin="indefinite" dur="2s" fill="freeze"/></rect>'
@@ -136,23 +136,23 @@ def test_following_a_link_to_an_animation_begins_it():
 
 @pytest.mark.parametrize(("time", "height"), [(1.0, "15"), (3.0, "35"), (10.0, "40")])
 def test_accumulate_sum_builds_on_each_repeat(time, height):
-    doc = svg.Document(40, 40)
+    doc = vs.Document(40, 40)
     bar = doc.rect(0, 0, 10, 0)
-    bar.add(svg.Animate(attribute_name="height", from_=10, to=20, dur=2, repeat_count=2, fill="freeze",
+    bar.add(vs.Animate(attribute_name="height", from_=10, to=20, dur=2, repeat_count=2, fill="freeze",
                            accumulate="sum"))
     assert doc.snapshot(time)[0].get("height") == height
 
 
 def test_motion_goes_on_top_of_an_animated_transform():
-    doc = svg.Document(200, 200)
+    doc = vs.Document(200, 200)
     box = doc.rect(0, 0, 10, 10)
-    box.add(svg.AnimateMotion(values="0,0;0,100", dur=1, fill="freeze"))
-    box.add(svg.AnimateTransform(attribute_name="transform", type="scale", from_=1, to=2, dur=1, fill="freeze"))
+    box.add(vs.AnimateMotion(values="0,0;0,100", dur=1, fill="freeze"))
+    box.add(vs.AnimateTransform(attribute_name="transform", type="scale", from_=1, to=2, dur=1, fill="freeze"))
     assert doc.snapshot(5)[0].matrix.map(10, 10) == pytest.approx((20, 120))
 
 
 def test_a_begin_that_loops_on_its_own_end_repeats():
-    doc = svg.Document.from_string(
+    doc = vs.Document.from_string(
         '<svg xmlns="http://www.w3.org/2000/svg"><rect fill="red"><set id="blink" attributeName="fill" to="blue" '
         'begin="0s; blink.end + 1s" dur="1s"/></rect><rect fill="red"><set attributeName="fill" to="green" '
         'begin="blink.end" dur="0.5s"/></rect></svg>')

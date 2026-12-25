@@ -6,8 +6,8 @@ from collections.abc import Callable
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._backend import BACKENDS, active, select, supports
+import vecscript as vs
+from vecscript._internal._backend import BACKENDS, active, select, supports
 
 from .skia_adapter import SkiaAdapter
 
@@ -16,20 +16,20 @@ MAX_LIMIT = 8
 DIAGNOSED_PIXELS = 5
 
 
-def _scene() -> svg.Document:
-    doc = svg.Document(160, 120)
-    doc.rect(5, 5, 60, 40, fill=svg.LinearGradient.horizontal("red", "blue"), stroke="black", stroke_width=3, rx=6)
-    doc.circle(40, 90, 25, fill=svg.RadialGradient(svg.Stop(0, "white"), svg.Stop(1, "black", opacity=0.5), fx=0.3),
+def _scene() -> vs.Document:
+    doc = vs.Document(160, 120)
+    doc.rect(5, 5, 60, 40, fill=vs.LinearGradient.horizontal("red", "blue"), stroke="black", stroke_width=3, rx=6)
+    doc.circle(40, 90, 25, fill=vs.RadialGradient(vs.Stop(0, "white"), vs.Stop(1, "black", opacity=0.5), fx=0.3),
                stroke="orange", stroke_width=4)
-    doc.rect(95, 5, 50, 50, fill="green", clip_path=doc.define(svg.ClipPath(svg.circle(120, 30, 20))))
-    mask = doc.define(svg.Mask(svg.rect(0, 60, 160, 60, fill="white"), svg.circle(110, 90, 10, fill="black")))
-    group = doc.add(svg.Group(opacity=0.6, transform="rotate(15 110 90)", mask=mask))
-    group.add(svg.rect(80, 70, 50, 30, fill="purple"))
-    group.add(svg.rect(100, 80, 50, 30, fill="teal"))
+    doc.rect(95, 5, 50, 50, fill="green", clip_path=doc.define(vs.ClipPath(vs.circle(120, 30, 20))))
+    mask = doc.define(vs.Mask(vs.rect(0, 60, 160, 60, fill="white"), vs.circle(110, 90, 10, fill="black")))
+    group = doc.add(vs.Group(opacity=0.6, transform="rotate(15 110 90)", mask=mask))
+    group.add(vs.rect(80, 70, 50, 30, fill="purple"))
+    group.add(vs.rect(100, 80, 50, 30, fill="teal"))
     doc.path("M10 110 Q50 60 90 110", fill="none", stroke="navy", stroke_width=2, stroke_dasharray="6 3")
     pixels = np.zeros((8, 8, 4), np.uint8)
     pixels[..., 0], pixels[..., 3] = np.arange(8) * 30, 255
-    doc.add(svg.Image(pixels, 130, 95, 24, 24))
+    doc.add(vs.Image(pixels, 130, 95, 24, 24))
     return doc
 
 
@@ -37,7 +37,7 @@ def _premultiplied(pixels: np.ndarray) -> np.ndarray:
     return np.concatenate([pixels[..., :3] * pixels[..., 3:], pixels[..., 3:]], axis=-1) * 255
 
 
-def _alone(index: int) -> svg.Document:
+def _alone(index: int) -> vs.Document:
     """The scene with only its *index*-th drawn top-level element (definitions kept)."""
     doc = _scene()
     drawn = [child for child in doc.root if child.tag != "defs"]
@@ -46,7 +46,7 @@ def _alone(index: int) -> svg.Document:
     return doc
 
 
-def _both(make: Callable[[], svg.Document]) -> tuple[np.ndarray, np.ndarray]:
+def _both(make: Callable[[], vs.Document]) -> tuple[np.ndarray, np.ndarray]:
     """*make()* rasterized through CanvasKit and through skia, premultiplied in 0..255."""
     select("canvaskit")
     ours = _premultiplied(make().rasterize())
@@ -95,9 +95,9 @@ def test_exports_and_previews_go_through_canvaskit(canvaskit: object, format: st
 
 
 def test_the_raster_frame_renderer_draws_through_canvaskit(canvaskit: SkiaAdapter) -> None:
-    from svgwriter.motion.video import frames
+    from vecscript.motion.video import frames
 
-    doc = svg.Document(8, 4)
+    doc = vs.Document(8, 4)
     doc.rect(0, 0, 4, 4, fill="red")
     frame = next(iter(frames(doc, fps=1, duration=1, renderer="raster")))
     pixels = np.frombuffer(frame.data, np.uint8).reshape(4, 8, 4)

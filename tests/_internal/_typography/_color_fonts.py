@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 UNITS = 1000
 ADVANCE = 1000
@@ -157,7 +157,7 @@ def sbix() -> bytes:
     return build("Test sbix", extra={"sbix": table})
 
 
-def typeface(data: bytes) -> svg.Typeface:
+def typeface(data: bytes) -> vs.Typeface:
     """The font registered as a typeface, read back by the text engine."""
     pytest.importorskip("fontTools")
-    return svg.Typeface.from_files(data)
+    return vs.Typeface.from_files(data)

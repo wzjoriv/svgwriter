@@ -8,14 +8,14 @@ from typing import Any
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._backend import active
-from svgwriter._internal._backend._canvaskit._tables import read_tables, tag_number
-from svgwriter._internal._backend._canvaskit._text import NO_FONTS
-from svgwriter._internal._presets import FONTS
-from svgwriter._internal._typography._bundled import BUNDLED_FAMILY
+import vecscript as vs
 from tests.conftest import box_font
 from tests.library.fonts.test_variable_axes import _flex
+from vecscript._internal._backend import active
+from vecscript._internal._backend._canvaskit._tables import read_tables, tag_number
+from vecscript._internal._backend._canvaskit._text import NO_FONTS
+from vecscript._internal._presets import FONTS
+from vecscript._internal._typography._bundled import BUNDLED_FAMILY
 
 FAMILY = "SvgwCanvasKitBox"
 
@@ -43,7 +43,7 @@ def no_fonts(clean_fonts: None) -> Iterator[None]:
 @pytest.fixture
 def text_backend(backend: str, clean_fonts: None) -> str:
     """Each backend in turn with the box font registered."""
-    svg.registry.font(box_font(FAMILY))
+    vs.registry.font(box_font(FAMILY))
     return backend
 
 
@@ -54,12 +54,12 @@ def _rgba(png: bytes) -> np.ndarray:
     return image.toarray(colorType=skia.kRGBA_8888_ColorType, alphaType=skia.kUnpremul_AlphaType) / 255
 
 
-def _text(text: str = "AAA", **style: Any) -> svg.Text:
-    return svg.Text(text, x=3, y=40, font_family=FAMILY, font_size=50, **style)
+def _text(text: str = "AAA", **style: Any) -> vs.Text:
+    return vs.Text(text, x=3, y=40, font_family=FAMILY, font_size=50, **style)
 
 
 def _measured(backend: str) -> tuple[object, ...]:
-    font = active("measuring").Font(svg.registry.font.get(FAMILY).faces[0].typeface, 50)
+    font = active("measuring").Font(vs.registry.font.get(FAMILY).faces[0].typeface, 50)
     glyphs = font.textToGlyphs("AB")
     metrics = font.getMetrics()
     box = _text().bbox
@@ -69,19 +69,19 @@ def _measured(backend: str) -> tuple[object, ...]:
 
 
 def test_text_measures_the_same_through_canvaskit(canvaskit, clean_fonts) -> None:
-    from svgwriter._internal._backend import select
+    from vecscript._internal._backend import select
 
     select("skia")
-    svg.registry.font(box_font(FAMILY))
+    vs.registry.font(box_font(FAMILY))
     expected = _measured("skia")
     FONTS.restore({})
     select("canvaskit")
-    svg.registry.font(box_font(FAMILY))
+    vs.registry.font(box_font(FAMILY))
     assert _measured("canvaskit") == pytest.approx(expected, abs=1e-4)
 
 
 def test_glyphs_cross_to_canvaskit_once(canvaskit, clean_fonts) -> None:
-    svg.registry.font(box_font(FAMILY))
+    vs.registry.font(box_font(FAMILY))
     _text().bbox  # noqa: B018
     before = list(canvaskit.calls)
     _text("AAAA").bbox  # noqa: B018
@@ -89,7 +89,7 @@ def test_glyphs_cross_to_canvaskit_once(canvaskit, clean_fonts) -> None:
 
 
 def test_text_draws_the_same_through_canvaskit(text_backend: str) -> None:
-    doc = svg.Document(220, 60)
+    doc = vs.Document(220, 60)
     doc.add(_text(fill="#2563eb", stroke="black", stroke_width=1))
     pixels = _rgba(doc.export("png"))
     assert pixels[..., 3].max() > 0.9
@@ -97,11 +97,11 @@ def test_text_draws_the_same_through_canvaskit(text_backend: str) -> None:
 
 
 def test_png_of_text_matches_skia(canvaskit, clean_fonts) -> None:
-    from svgwriter._internal._backend import select
+    from vecscript._internal._backend import select
 
     def drawn() -> np.ndarray:
-        svg.registry.font(box_font(FAMILY), replace=True)
-        doc = svg.Document(220, 60)
+        vs.registry.font(box_font(FAMILY), replace=True)
+        doc = vs.Document(220, 60)
         doc.add(_text(transform="rotate(5 50 30)", fill="#16a34a"))
         return _rgba(doc.export("png"))
 
@@ -113,7 +113,7 @@ def test_png_of_text_matches_skia(canvaskit, clean_fonts) -> None:
 
 def test_canvas_draws_strings_and_blobs(text_backend: str) -> None:
     sk = active("drawing")
-    font = sk.Font(svg.registry.font.get(FAMILY).faces[0].typeface, 20)
+    font = sk.Font(vs.registry.font.get(FAMILY).faces[0].typeface, 20)
     surface = sk.Surface(60, 30)
     canvas = surface.getCanvas()
     paint = sk.Paint(AntiAlias=False)
@@ -130,12 +130,12 @@ def test_canvas_draws_strings_and_blobs(text_backend: str) -> None:
 
 
 def test_with_nothing_registered_the_bundled_family_draws_text(canvaskit, clean_fonts) -> None:
-    from svgwriter._internal._platform import font_summary
-    from svgwriter.model.theme._font_check import family_problem
+    from vecscript._internal._platform import font_summary
+    from vecscript.model.theme._font_check import family_problem
 
-    box = svg.Text("Hi", x=0, y=10).bbox
+    box = vs.Text("Hi", x=0, y=10).bbox
     assert not box.empty and box.width > 0
-    assert box == svg.Text("Hi", x=0, y=10, font_family=BUNDLED_FAMILY).bbox
+    assert box == vs.Text("Hi", x=0, y=10, font_family=BUNDLED_FAMILY).bbox
     summary = font_summary()
     assert summary.families == 1
     assert {name: summary.resolved[name] for name in ("sans-serif", "serif", "monospace")} == dict.fromkeys(
@@ -144,10 +144,10 @@ def test_with_nothing_registered_the_bundled_family_draws_text(canvaskit, clean_
 
 
 def test_without_any_family_text_says_how_to_add_one(canvaskit, no_fonts) -> None:
-    from svgwriter._internal._platform import font_summary
+    from vecscript._internal._platform import font_summary
 
-    with pytest.raises(LookupError, match="svg.fonts.fetch"):
-        svg.Text("Hi", x=0, y=10).bbox  # noqa: B018
+    with pytest.raises(LookupError, match="vs.fonts.fetch"):
+        vs.Text("Hi", x=0, y=10).bbox  # noqa: B018
     summary = font_summary()
     assert summary.families == 0 and set(summary.resolved.values()) == {""}
     assert "registry.font" in NO_FONTS
@@ -155,8 +155,8 @@ def test_without_any_family_text_says_how_to_add_one(canvaskit, no_fonts) -> Non
 
 def test_font_manager_holds_the_registered_families(canvaskit, clean_fonts) -> None:
     sk = active("font discovery")
-    svg.registry.font(box_font(FAMILY))
-    svg.registry.font(box_font("SvgwCanvasKitOther"))
+    vs.registry.font(box_font(FAMILY))
+    vs.registry.font(box_font("SvgwCanvasKitOther"))
     manager = sk.FontMgr.RefDefault()
     assert [manager.getFamilyName(index) for index in range(manager.countFamilies())] == [
         BUNDLED_FAMILY, FAMILY, "SvgwCanvasKitOther"]
@@ -188,8 +188,8 @@ def test_typefaces_answer_from_their_tables(canvaskit) -> None:
 
 def test_variable_fonts_are_instanced_at_their_position(backend: str, clean_fonts) -> None:
     pytest.importorskip("fontTools")
-    svg.registry.font(_flex())
-    widths = [svg.ops.text_width("A", font_family="SvgwAxes", font_size=100, font_weight=weight)
+    vs.registry.font(_flex())
+    widths = [vs.ops.text_width("A", font_family="SvgwAxes", font_size=100, font_weight=weight)
               for weight in (400, 900)]
     assert widths[1] > widths[0]
 
@@ -268,10 +268,10 @@ def _color_font() -> bytes:
 
 
 def test_color_glyphs_draw_in_color(backend: str, clean_fonts: None) -> None:
-    svg.registry.font(_color_font())
-    text = svg.Text("A", x=5, y=40, font_family="SvgwColorBox", font_size=40)
+    vs.registry.font(_color_font())
+    text = vs.Text("A", x=5, y=40, font_family="SvgwColorBox", font_size=40)
     assert [bool(box.color) for box in text.glyph_boxes()] == [True]
-    doc = svg.Document(60, 50)
+    doc = vs.Document(60, 50)
     doc.add(text)
     red, green = _rgba(doc.export("png"))[25, 15, :2]
     assert red > 0.9 > 0.1 > green

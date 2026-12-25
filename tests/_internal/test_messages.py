@@ -2,8 +2,8 @@
 
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._messages import UnknownValueError, count, one_of, suggest
+import vecscript as vs
+from vecscript._internal._messages import UnknownValueError, count, one_of, suggest
 
 
 @pytest.mark.parametrize(("number", "expected"), [(0, "0 sheets"), (1, "1 sheet"), (2, "2 sheets")])
@@ -24,9 +24,9 @@ def test_unknown_value_error_works_out_its_hint_when_shown() -> None:
 
 
 @pytest.mark.parametrize(("make", "message"), [
-    (lambda: svg.charts.Bar([1, 2], labels=["a"]), r"has 2 values per series but 1 label$"),
-    (lambda: svg.charts.Scatter([1], [1, 2]), r"has 1 x value but 2 y values$"),
-    (lambda: svg.VStack(padding=(1, 2, 3)).bbox, r"not 3 values$"),
+    (lambda: vs.charts.Bar([1, 2], labels=["a"]), r"has 2 values per series but 1 label$"),
+    (lambda: vs.charts.Scatter([1], [1, 2]), r"has 1 x value but 2 y values$"),
+    (lambda: vs.VStack(padding=(1, 2, 3)).bbox, r"not 3 values$"),
 ], ids=["bar", "scatter", "padding"])
 def test_counted_nouns_in_messages(make, message: str) -> None:
     with pytest.raises(ValueError, match=message):

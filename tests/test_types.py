@@ -1,4 +1,4 @@
-"""``svg.types`` exports every input alias and overloaded methods show each form to type checkers."""
+"""``vs.types`` exports every input alias and overloaded methods show each form to type checkers."""
 
 from __future__ import annotations
 
@@ -12,9 +12,9 @@ from pathlib import Path
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.model.elements._behavior._measure import Measurement
-from svgwriter.model.transform.matrix import Matrix
+import vecscript as vs
+from vecscript.model.elements._behavior._measure import Measurement
+from vecscript.model.transform.matrix import Matrix
 
 ALIASES = {
     "AlphaLike", "Anchor", "GroundShadow", "Cutter", "LayerOperation", "AngleLike", "ArrayLike", "AttributeType", "BlendModeName", "Cap", "Child", "ClipboardPlatform", "Clock", "Copyable", "CRSLike", "DataFrameLike", "TableRows", "TimelineEvents",
@@ -31,7 +31,7 @@ ALIASES = {
 }
 
 ANY_ALLOWED = {
-    # svg.batch columns: per-copy values of any attribute (a scalar, a sequence or an array)
+    # vs.batch columns: per-copy values of any attribute (a scalar, a sequence or an array)
     "Batch.add(child)", "Batch.insert(child)", "Batch.remove(child)", "Batch.set(value)", "colormap(values)",
     *(f"{name}({column})" for name in ("circles", "ellipses", "rects", "polygons", "polylines", "lines", "points",
                                        "instances", "texts") for column in ("fill", "stroke", "points", "text")),
@@ -74,10 +74,10 @@ def _any_parameters() -> set[str]:
             except Exception:  # noqa: BLE001
                 continue
             if isinstance(value, pytypes.ModuleType):
-                if value.__name__.startswith("svgwriter"):
+                if value.__name__.startswith("vecscript"):
                     walk(value, depth + 1)
                 continue
-            if not str(getattr(value, "__module__", "") or "").startswith("svgwriter"):
+            if not str(getattr(value, "__module__", "") or "").startswith("vecscript"):
                 continue
             if inspect.isclass(value):
                 walk(value, depth + 1)
@@ -94,42 +94,42 @@ def _any_parameters() -> set[str]:
                 if parameter.annotation in ("Any", typing.Any):
                     found.add(f"{getattr(value, '__qualname__', name)}({parameter.name})")
 
-    walk(svg, 0)
+    walk(vs, 0)
     return found
 
 
 def test_public_parameters_name_their_types():
     loose = {entry for entry in _any_parameters() - ANY_ALLOWED if entry.split(".")[0] not in WIDGETS}
-    assert not loose, f"type these with svg.types aliases or allow them: {sorted(loose)}"
+    assert not loose, f"type these with vs.types aliases or allow them: {sorted(loose)}"
 
 
 def test_new_aliases_cover_their_forms():
-    assert set(typing.get_args(svg.types.FilterLike)) == {svg.Filter, svg.elements.FilterPrimitive}
-    assert set(typing.get_args(svg.types.MarkerLike)) == {str, svg.Marker, svg.Element}
+    assert set(typing.get_args(vs.types.FilterLike)) == {vs.Filter, vs.elements.FilterPrimitive}
+    assert set(typing.get_args(vs.types.MarkerLike)) == {str, vs.Marker, vs.Element}
     import inspect as _inspect
 
     for name in ("marker", "marker_start", "marker_mid", "marker_end"):
-        annotation = str(_inspect.signature(svg.Path).parameters[name].annotation)
+        annotation = str(_inspect.signature(vs.Path).parameters[name].annotation)
         assert annotation == "MarkerLike | None", (name, annotation)
-    assert "multiply" in typing.get_args(svg.types.BlendModeName)
-    assert "ease-in-out" in typing.get_args(svg.types.EaseName)
-    from svgwriter._internal._constants import BUILTIN_EVENTS
+    assert "multiply" in typing.get_args(vs.types.BlendModeName)
+    assert "ease-in-out" in typing.get_args(vs.types.EaseName)
+    from vecscript._internal._constants import BUILTIN_EVENTS
 
-    assert set(typing.get_args(svg.types.EventName)) == set(BUILTIN_EVENTS)
-    assert str in typing.get_args(svg.types.SortKey)
+    assert set(typing.get_args(vs.types.EventName)) == set(BUILTIN_EVENTS)
+    assert str in typing.get_args(vs.types.SortKey)
     import inspect
 
-    assert "LengthLike" in str(inspect.signature(svg.Document).parameters["width"].annotation)
+    assert "LengthLike" in str(inspect.signature(vs.Document).parameters["width"].annotation)
 
 
 def test_named_eases_take_underscores():
-    assert svg.Ease("ease_in_out")(0.5) == svg.Ease("ease-in-out")(0.5)
+    assert vs.Ease("ease_in_out")(0.5) == vs.Ease("ease-in-out")(0.5)
 
 
 def test_animations_start_on_an_event_object():
-    rect = svg.rect(0, 0, 4, 4, id="r")
-    rect.animate.on(svg.registry.event.get("click")).pulse()
-    assert "r.click" in svg.io.to_string(rect)
+    rect = vs.rect(0, 0, 4, 4, id="r")
+    rect.animate.on(vs.registry.event.get("click")).pulse()
+    assert "r.click" in vs.io.to_string(rect)
 
 
 ENTRY_TYPES = {"ColorSpaceDefinition", "Event"}
@@ -140,29 +140,29 @@ KEYWORD_TYPES = {"StyleKeywords"}
 
 
 def test_types_exports_every_alias():
-    assert set(svg.types.__all__) == ALIASES | ENTRY_TYPES | KEYWORD_TYPES
-    assert "types" in svg.__all__
+    assert set(vs.types.__all__) == ALIASES | ENTRY_TYPES | KEYWORD_TYPES
+    assert "types" in vs.__all__
     for name in ALIASES:
-        assert getattr(svg.types, name) is not None
+        assert getattr(vs.types, name) is not None
 
 
 @pytest.mark.parametrize("name", sorted(ALIASES))
 def test_aliases_live_only_in_types(name):
-    import svgwriter.model.attributes
-    import svgwriter.model.color
-    import svgwriter.model.elements
-    import svgwriter.model.elements.filters
-    import svgwriter.model.theme
+    import vecscript.model.attributes
+    import vecscript.model.color
+    import vecscript.model.elements
+    import vecscript.model.elements.filters
+    import vecscript.model.theme
 
-    modules = (svg, svgwriter.model.attributes, svgwriter.model.color, svgwriter.model.elements,
-               svgwriter.model.elements.filters, svg.ops, svg.video, svgwriter.model.theme)
+    modules = (vs, vecscript.model.attributes, vecscript.model.color, vecscript.model.elements,
+               vecscript.model.elements.filters, vs.ops, vs.video, vecscript.model.theme)
     for module in modules:
         assert name not in getattr(module, "__all__", ())
         assert not hasattr(module, name)
 
 
 def test_point_alias_covers_point():
-    assert svg.Point in typing.get_args(svg.types.PointLike)
+    assert vs.Point in typing.get_args(vs.types.PointLike)
 
 
 @pytest.mark.skipif(sys.version_info < (3, 11), reason="typing.get_overloads needs Python 3.11")
@@ -176,26 +176,26 @@ def test_overloads_registered(func, count):
 
 REVEAL = """
 import numpy as np
-import svgwriter as svg
+import vecscript as vs
 
-r = svg.rect(0, 0, 10, 10)
+r = vs.rect(0, 0, 10, 10)
 reveal_type(r.contains(1, 2))
 reveal_type(r.contains((1, 2)))
 reveal_type(r.contains(np.zeros((3, 2))))
-p: svg.types.PointLike = (1.0, 2.0)
-reveal_type(svg.Matrix.translate(1, 2) @ p)
-operand: svg.types.FilterLike = svg.elements.FeGaussianBlur(std_deviation=2)
+p: vs.types.PointLike = (1.0, 2.0)
+reveal_type(vs.Matrix.translate(1, 2) @ p)
+operand: vs.types.FilterLike = vs.elements.FeGaussianBlur(std_deviation=2)
 reveal_type(operand)
-key: svg.types.SortKey = "y"
+key: vs.types.SortKey = "y"
 reveal_type(key)
-ease: svg.types.EaseName = "ease-in"
+ease: vs.types.EaseName = "ease-in"
 reveal_type(ease)
-space: svg.types.ColorSpaceName = "oklch"
+space: vs.types.ColorSpaceName = "oklch"
 reveal_type(space)
-reveal_type(svg.Color.from_string("red").mix("blue", space="hsl", hue="longer"))
-paint: svg.types.PaintLike = "red"
+reveal_type(vs.Color.from_string("red").mix("blue", space="hsl", hue="longer"))
+paint: vs.types.PaintLike = "red"
 reveal_type(paint)
-doc = svg.Document(100, 100)
+doc = vs.Document(100, 100)
 reveal_type(doc.paths.star(50, 50, 20))
 reveal_type(doc.paths.polygon(50, 50, 20, 6))
 reveal_type(doc.paths.arrow(0, 0, 10, 10))
@@ -211,7 +211,7 @@ def _pyright() -> str | None:
 def test_editors_see_each_form(tmp_path):
     check = tmp_path / "reveal.py"
     check.write_text(textwrap.dedent(REVEAL), encoding="utf-8")
-    root = Path(svg.__file__).resolve().parent.parent
+    root = Path(vs.__file__).resolve().parent.parent
     (tmp_path / "pyrightconfig.json").write_text(json.dumps({
         "extraPaths": [str(root)], "pythonVersion": f"{sys.version_info[0]}.{sys.version_info[1]}",
     }), encoding="utf-8")
@@ -240,13 +240,13 @@ def test_editors_see_each_form(tmp_path):
 
 
 ACCESSORS = """
-import svgwriter as svg
+import vecscript as vs
 
-dot = svg.circle(0, 0, 5)
+dot = vs.circle(0, 0, 5)
 reveal_type(dot.effect.glow)
 reveal_type(dot.effect("glow"))
-reveal_type(svg.path("M0 0 L5 5").path_effect.roughen)
-motion: svg.elements.Motion = svg.elements.Motion(dot)
+reveal_type(vs.path("M0 0 L5 5").path_effect.roughen)
+motion: vs.elements.Motion = vs.elements.Motion(dot)
 reveal_type(motion.fade_in)
 motion.fade_in(1, bogus=2)
 """
@@ -256,7 +256,7 @@ motion.fade_in(1, bogus=2)
 def test_stubs_type_preset_accessors(tmp_path):
     check = tmp_path / "accessors.py"
     check.write_text(textwrap.dedent(ACCESSORS), encoding="utf-8")
-    root = Path(svg.__file__).resolve().parent.parent
+    root = Path(vs.__file__).resolve().parent.parent
     (tmp_path / "pyrightconfig.json").write_text(json.dumps({
         "extraPaths": [str(root)], "pythonVersion": f"{sys.version_info[0]}.{sys.version_info[1]}",
     }), encoding="utf-8")
@@ -278,9 +278,9 @@ def test_point_attributes_are_typed_properties():
     """Named points and edges are real annotated properties, so editors and stubs see them."""
     import typing
 
-    from svgwriter.model.elements._behavior._placement import Placement
-    from svgwriter.model.pathdata.data import BBox
-    from svgwriter.model.transform.matrix import Point
+    from vecscript.model.elements._behavior._placement import Placement
+    from vecscript.model.pathdata.data import BBox
+    from vecscript.model.transform.matrix import Point
 
     for name in ("center", "top_left", "top_center", "top_right", "center_left",
                  "center_right", "bottom_left", "bottom_center", "bottom_right"):
@@ -295,25 +295,25 @@ def test_point_attributes_are_typed_properties():
 SWEEP_SETUP = """
 import typing
 import numpy as np
-import svgwriter as svg
+import vecscript as vs
 
-moving = typing.cast(svg.types.Drawable, svg.circle(0, 0, 5))
-line = svg.text("Hello world", x=0, y=30)
-dot = svg.circle(0, 0, 5)
-scene = typing.cast(svg.video.Scene, None)
+moving = typing.cast(vs.types.Drawable, vs.circle(0, 0, 5))
+line = vs.text("Hello world", x=0, y=30)
+dot = vs.circle(0, 0, 5)
+scene = typing.cast(vs.video.Scene, None)
 
 
-def grow(element: svg.types.Drawable, progress: float, *, width: float = 40) -> None: ...
+def grow(element: vs.types.Drawable, progress: float, *, width: float = 40) -> None: ...
 """
 SWEEP = [
-    ('reveal_type(svg.Color("red"))', '"Color"'),
-    ("reveal_type(svg.Color(1, 0.5, 0))", '"Color"'),
-    ('reveal_type(svg.Color([0.7, 0.1, 30], "oklch"))', '"Color"'),
-    ('reveal_type(svg.Color(np.zeros((2, 4, 3)), "oklab", alpha=0.5))', '"Color"'),
-    ('reveal_type(svg.Color(["red"] * 3, space="oklch"))', '"Color"'),
-    ("svg.Color(1, 0)", None),
-    ('svg.Color("red", "srgb")', None),
-    ("reveal_type(svg.circle(0, 0, 5).home)", '"Circle"'),
+    ('reveal_type(vs.Color("red"))', '"Color"'),
+    ("reveal_type(vs.Color(1, 0.5, 0))", '"Color"'),
+    ('reveal_type(vs.Color([0.7, 0.1, 30], "oklch"))', '"Color"'),
+    ('reveal_type(vs.Color(np.zeros((2, 4, 3)), "oklab", alpha=0.5))', '"Color"'),
+    ('reveal_type(vs.Color(["red"] * 3, space="oklch"))', '"Color"'),
+    ("vs.Color(1, 0)", None),
+    ('vs.Color("red", "srgb")', None),
+    ("reveal_type(vs.circle(0, 0, 5).home)", '"Circle"'),
     ("reveal_type(moving.matrix)", '"Matrix"'),
     ("reveal_type(moving.home.matrix)", '"Matrix"'),
     ("reveal_type(moving.translate(1, 2))", '"Transformable"'),
@@ -327,24 +327,24 @@ SWEEP = [
     ("reveal_type(dot.cx)", '"float | Length"'),
     ('dot.cx = "5mm"', ""),
     ("reveal_type(dot.opacity)", '"float | None"'),
-    ("reveal_type(svg.group().bbox)", '"BBox"'),
-    ("reveal_type(svg.Image(svg.Pixels(np.zeros((2, 2, 3)))).pixels)", '"Pixels"'),
-    ('svg.text("a", text_anchor="midle")', None),
-    ('svg.text("a", dominant_baseline="central", writing_mode="vertical-rl", pointer_events="none")', ""),
-    ('svg.text("a", font_family=svg.Document(1, 1).theme.fonts.family)', ""),
-    ('svg.rect(0, 0, 1, 1).below(dot, align="upper")', None),
-    ('svg.HStack(dot, justify="between")', None),
-    ('svg.Document(1, 1).export("png")', ""),
-    ('reveal_type(svg.Document(1, 1).export("png"))', '"bytes"'),
-    ('reveal_type(svg.Document(1, 1).export("svg"))', '"str"'),
-    ('reveal_type(svg.filters.get("blur")())', '"Filter"'),
-    ('reveal_type(svg.markers.get("arrow")())', '"Marker"'),
-    ('reveal_type(svg.fonts.get("x"))', '"Typeface"'),
-    ("reveal_type(svg.patterns.list())", '"list[str]"'),
-    ("reveal_type(svg.gradients.swatches())", '"Document"'),
-    ("svg.VStack(svg.Document(10, 10), dot, gap=2)", ""),
-    ("svg.Image(svg.Pixels(np.zeros((2, 2, 3))))", ""),
-    ("reveal_type(svg.Document(10, 10).root)", '"Svg"'),
+    ("reveal_type(vs.group().bbox)", '"BBox"'),
+    ("reveal_type(vs.Image(vs.Pixels(np.zeros((2, 2, 3)))).pixels)", '"Pixels"'),
+    ('vs.text("a", text_anchor="midle")', None),
+    ('vs.text("a", dominant_baseline="central", writing_mode="vertical-rl", pointer_events="none")', ""),
+    ('vs.text("a", font_family=vs.Document(1, 1).theme.fonts.family)', ""),
+    ('vs.rect(0, 0, 1, 1).below(dot, align="upper")', None),
+    ('vs.HStack(dot, justify="between")', None),
+    ('vs.Document(1, 1).export("png")', ""),
+    ('reveal_type(vs.Document(1, 1).export("png"))', '"bytes"'),
+    ('reveal_type(vs.Document(1, 1).export("svg"))', '"str"'),
+    ('reveal_type(vs.filters.get("blur")())', '"Filter"'),
+    ('reveal_type(vs.markers.get("arrow")())', '"Marker"'),
+    ('reveal_type(vs.fonts.get("x"))', '"Typeface"'),
+    ("reveal_type(vs.patterns.list())", '"list[str]"'),
+    ("reveal_type(vs.gradients.swatches())", '"Document"'),
+    ("vs.VStack(vs.Document(10, 10), dot, gap=2)", ""),
+    ("vs.Image(vs.Pixels(np.zeros((2, 2, 3))))", ""),
+    ("reveal_type(vs.Document(10, 10).root)", '"Svg"'),
     ("reveal_type(scene.attach(dot, grow, begin=1, duration=0.5, width=3))", '"Circle"'),
     ("reveal_type(scene.attach(dot, grow, width=3))", '"Circle"'),
     ("scene.attach(dot, grow, widht=3)", None),
@@ -358,7 +358,7 @@ def test_editor_sweep(tmp_path):
     check = tmp_path / "sweep.py"
     setup = textwrap.dedent(SWEEP_SETUP).strip().splitlines()
     check.write_text("\n".join([*setup, *lines]) + "\n", encoding="utf-8")
-    root = Path(svg.__file__).resolve().parent.parent
+    root = Path(vs.__file__).resolve().parent.parent
     (tmp_path / "pyrightconfig.json").write_text(json.dumps({
         "extraPaths": [str(root)], "pythonVersion": f"{sys.version_info[0]}.{sys.version_info[1]}",
     }), encoding="utf-8")
@@ -390,17 +390,17 @@ def test_editor_sweep(tmp_path):
 
 
 def test_format_renderer_and_video_backend_names_match_their_registries():
-    names = typing.get_args(typing.get_args(svg.types.FormatName)[0])
-    assert set(names) == set(svg.formats.list())
-    assert set(typing.get_args(typing.get_args(svg.types.RendererName)[0])) <= set(svg.registry.renderer)
-    assert set(typing.get_args(typing.get_args(svg.types.VideoBackendName)[0])) == set(svg.registry.video_backend.list())
+    names = typing.get_args(typing.get_args(vs.types.FormatName)[0])
+    assert set(names) == set(vs.formats.list())
+    assert set(typing.get_args(typing.get_args(vs.types.RendererName)[0])) <= set(vs.registry.renderer)
+    assert set(typing.get_args(typing.get_args(vs.types.VideoBackendName)[0])) == set(vs.registry.video_backend.list())
 
 
 def test_export_return_types_follow_each_format():
-    from svgwriter._internal._typing import BinaryFormatName, TextFormatName
+    from vecscript._internal._typing import BinaryFormatName, TextFormatName
 
     binary, text = set(typing.get_args(BinaryFormatName)), set(typing.get_args(TextFormatName))
-    writers = {name: svg.formats.get(name).binary for name in svg.formats.writers() if name != "video"}
+    writers = {name: vs.formats.get(name).binary for name in vs.formats.writers() if name != "video"}
     assert binary == {name for name, is_binary in writers.items() if is_binary}
     assert text == {name for name, is_binary in writers.items() if not is_binary}
 
@@ -410,7 +410,7 @@ def test_preset_runtime_signatures_spell_out_keywords(preset):
     import inspect
 
     module, name = preset.split(".")
-    parameters = inspect.signature(getattr(getattr(svg, module), name)).parameters
+    parameters = inspect.signature(getattr(getattr(vs, module), name)).parameters
     assert "stroke_width" in parameters and "id" in parameters
     assert list(parameters.values())[-1].kind is inspect.Parameter.VAR_KEYWORD
 
@@ -419,7 +419,7 @@ def test_public_modules_list_no_private_names():
     import importlib
     import pkgutil
 
-    modules = [importlib.import_module(info.name) for info in pkgutil.walk_packages(svg.__path__, "svgwriter.")]
+    modules = [importlib.import_module(info.name) for info in pkgutil.walk_packages(vs.__path__, "vecscript.")]
     leaks = {}
     for module in modules:
         if any(part.startswith("_") for part in module.__name__.split(".")):

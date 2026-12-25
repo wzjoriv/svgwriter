@@ -10,7 +10,7 @@ Skills from this module: stacks, grids, spacers, pins and callouts (lesson 1), c
 (lesson 2) and shared definitions (lesson 3).
 """
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # The data the card shows. Change a number and the whole card redraws.
@@ -26,17 +26,17 @@ INK, MUTED, ACCENT = "#0f172a", "#64748b", "#0284c7"
 # shares one gradient definition.
 
 # %%
-@svg.component("tutorial.meter", preview={"value": 0.6})
-class Meter(svg.Group):
+@vs.component("tutorial.meter", preview={"value": 0.6})
+class Meter(vs.Group):
     """A horizontal meter filled to *value* (0 to 1)."""
 
     value: float = 0.5
     width: float = 120
 
-    def draw(self) -> dict[str, svg.Element]:
-        return {"track": svg.rect(0, 0, self.width, 8, rx=4, fill="#e2e8f0"),
-                "bar": svg.rect(0, 0, self.width * self.value, 8, rx=4,
-                                fill=svg.LinearGradient.horizontal("#38bdf8", ACCENT))}
+    def draw(self) -> dict[str, vs.Element]:
+        return {"track": vs.rect(0, 0, self.width, 8, rx=4, fill="#e2e8f0"),
+                "bar": vs.rect(0, 0, self.width * self.value, 8, rx=4,
+                                fill=vs.LinearGradient.horizontal("#38bdf8", ACCENT))}
 
 
 Meter(0.6)
@@ -45,11 +45,11 @@ Meter(0.6)
 # One tile per reading: a `VStack` of a label, a big value and a meter, on a rounded background.
 
 # %%
-def tile(label: str, value: str, level: float) -> svg.VStack:
+def tile(label: str, value: str, level: float) -> vs.VStack:
     """A reading tile."""
-    return svg.VStack(
-        svg.text(label, font_size=12, fill=MUTED, font_family=FONT),
-        svg.text(value, font_size=26, font_weight="bold", fill=INK, font_family=FONT),
+    return vs.VStack(
+        vs.text(label, font_size=12, fill=MUTED, font_family=FONT),
+        vs.text(value, font_size=26, font_weight="bold", fill=INK, font_family=FONT),
         Meter(level),
         gap=8, padding=14,
         corner_radius=12, fill="white", stroke="#e2e8f0",
@@ -63,14 +63,14 @@ tile(*READINGS[0])
 # right with a `Spacer` between them.
 
 # %%
-header = svg.HStack(svg.text("Station Lakeside", font_size=20, font_weight="bold", fill=INK, font_family=FONT),
-                    svg.Spacer(),
-                    svg.text("updated 09:41", font_size=12, fill=MUTED, font_family=FONT),
+header = vs.HStack(vs.text("Station Lakeside", font_size=20, font_weight="bold", fill=INK, font_family=FONT),
+                    vs.Spacer(),
+                    vs.text("updated 09:41", font_size=12, fill=MUTED, font_family=FONT),
                     align="center")
-grid = svg.Grid(*(tile(*reading) for reading in READINGS), columns=2, gap=12)
-card = svg.VStack(header, grid, gap=16, padding=20, align="stretch",
+grid = vs.Grid(*(tile(*reading) for reading in READINGS), columns=2, gap=12)
+card = vs.VStack(header, grid, gap=16, padding=20, align="stretch",
                   corner_radius=20, fill="#f1f5f9")
-dashboard = svg.Document()
+dashboard = vs.Document()
 dashboard += card
 dashboard
 
@@ -90,7 +90,7 @@ dashboard
 # layout, so the tile keeps its size.
 
 # %%
-alert = svg.Callout("Gusts!", tail="left", tail_offset=(-8, 0), padding=(4, 8),
+alert = vs.Callout("Gusts!", tail="left", tail_offset=(-8, 0), padding=(4, 8),
                     fill="#fee2e2", stroke="#dc2626", font_size=11, font_family=FONT)
 wind_tile = grid.slots[2]
 wind_tile.add(alert)
@@ -103,7 +103,7 @@ dashboard
 
 # %%
 dashboard.save("04_dashboard.svg")
-again = svg.Document.open("04_dashboard.svg")
+again = vs.Document.open("04_dashboard.svg")
 meters = [element for element in again.root.iter() if isinstance(element, Meter)]
 print(len(meters), "meters;", dashboard.to_string().count("<linearGradient"), "gradient definition")
 again

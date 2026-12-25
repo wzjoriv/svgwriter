@@ -9,14 +9,14 @@ import warnings
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter.errors import ExportLossWarning
-from svgwriter.formats.export._metafile._constants import EMR
+import vecscript as vs
+from vecscript.errors import ExportLossWarning
+from vecscript.formats.export._metafile._constants import EMR
 
 NAMES = {number: name for name, number in EMR.items()}
 
 
-def _emf(doc: svg.Document) -> bytes:
+def _emf(doc: vs.Document) -> bytes:
     data = doc.export("emf")
     assert isinstance(data, bytes)
     return data
@@ -32,8 +32,8 @@ def _records(data: bytes) -> list[tuple[str, bytes]]:
     return found
 
 
-def _drawing() -> svg.Document:
-    doc = svg.Document(120, 60)
+def _drawing() -> vs.Document:
+    doc = vs.Document(120, 60)
     doc.rect(5, 5, 50, 30, rx=5, fill="gold", stroke="navy", stroke_width=3)
     doc.circle(90, 25, 18, fill="teal")
     doc.path("M10 50 C40 40 80 60 110 50", fill="none", stroke="crimson", stroke_width=2, stroke_dasharray="6 3")
@@ -55,7 +55,7 @@ def test_shapes_become_paths_with_pens_and_brushes():
 
 
 def test_text_stays_text():
-    doc = svg.Document(100, 30)
+    doc = vs.Document(100, 30)
     doc.text("Hi there", x=10, y=20, font_size=14, font_family="Arial", font_weight="bold")
     records = dict(_records(_emf(doc)))
     font = records["EXTCREATEFONTINDIRECTW"]
@@ -68,8 +68,8 @@ def test_text_stays_text():
 
 
 def test_pictures_and_losses_are_reported():
-    doc = svg.Document(40, 40)
-    doc.add(svg.Image(np.ones((4, 4, 4)) * 0.5, 0, 0, 20, 20))
+    doc = vs.Document(40, 40)
+    doc.add(vs.Image(np.ones((4, 4, 4)) * 0.5, 0, 0, 20, 20))
     doc.circle(30, 30, 8, fill="blue", fill_opacity=0.5)
     with pytest.warns(ExportLossWarning, match="translucent shape written opaque"):
         kinds = [name for name, _ in _records(_emf(doc))]

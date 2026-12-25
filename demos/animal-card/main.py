@@ -18,9 +18,9 @@ from components import DRAWINGS, MARGIN, RARITIES, Animal, card_back, card_face
 from components.card import glint, is_foil
 from components.table import FRAME, Deal, Hands, table_scene
 
-import svgwriter as svg
+import vecscript as vs
 
-DATA = svg.Project.current().asset("data/animals.csv")
+DATA = vs.Project.current().asset("data/animals.csv")
 """The card data; ``asset`` finds it from the project folder whatever the current folder is."""
 STATS = ("speed", "size", "smarts")
 
@@ -52,17 +52,17 @@ RADIUS = 16
 # off the card's edge does not widen the page.
 
 # %%
-@svg.widgets.controls(
-    animal=svg.widgets.Dropdown(list(ANIMALS)),
-    accent=svg.widgets.SwatchPicker(ACCENTS),
-    radius=svg.widgets.Slider(0, 24, step=1, label="corner radius"),
-    rarity=svg.widgets.Dropdown(["as printed", *RARITIES]),
+@vs.widgets.controls(
+    animal=vs.widgets.Dropdown(list(ANIMALS)),
+    accent=vs.widgets.SwatchPicker(ACCENTS),
+    radius=vs.widgets.Slider(0, 24, step=1, label="corner radius"),
+    rarity=vs.widgets.Dropdown(["as printed", *RARITIES]),
 )
-def card(doc: svg.Document, *, animal: str = "Fox", accent: str = "#0d9488", radius: float = RADIUS,
-         rarity: str = "as printed") -> svg.Document:
+def card(doc: vs.Document, *, animal: str = "Fox", accent: str = "#0d9488", radius: float = RADIUS,
+         rarity: str = "as printed") -> vs.Document:
     """Draw the card into *doc* and size the page to it, with a clear margin around it."""
     printed = ANIMALS[animal].rarity if rarity == "as printed" else rarity
-    face = doc.add(svg.Group(card_face(animal, ANIMALS[animal], svg.Color.from_string(accent), width=WIDTH,
+    face = doc.add(vs.Group(card_face(animal, ANIMALS[animal], vs.Color.from_string(accent), width=WIDTH,
                                        height=HEIGHT, radius=radius, rarity=printed)))
     face.animate.pipe(deal)
     if is_foil(printed):
@@ -75,29 +75,29 @@ def card(doc: svg.Document, *, animal: str = "Fox", accent: str = "#0d9488", rad
 # a page function per animal, plus the back that every card shares.
 
 # %%
-def flat_card(animal: str) -> Callable[[svg.Document], svg.Document]:
+def flat_card(animal: str) -> Callable[[vs.Document], vs.Document]:
     """A page function that draws *animal*'s card as printed, with its own accent."""
-    def page(doc: svg.Document) -> svg.Document:
+    def page(doc: vs.Document) -> vs.Document:
         doc.add(card_face(animal, ANIMALS[animal], accent_of(animal), width=WIDTH, height=HEIGHT, radius=RADIUS,
 ))
         return doc.fit_to_content(padding=MARGIN)
     return page
 
 
-def back(doc: svg.Document) -> svg.Document:
+def back(doc: vs.Document) -> vs.Document:
     """The card back, on a page sized to the card: its pattern runs past the edge, cut off by a clip."""
     doc.add(card_back(width=WIDTH, height=HEIGHT, radius=RADIUS))
     return doc.fit_to_content(padding=MARGIN)
 
 
-def accent_of(animal: str) -> svg.Color:
+def accent_of(animal: str) -> vs.Color:
     """The accent an animal's card is printed with: the swatches in turn, down the card list."""
     colors = list(ACCENTS.values())
-    return svg.Color.from_string(colors[list(ANIMALS).index(animal) % len(colors)])
+    return vs.Color.from_string(colors[list(ANIMALS).index(animal) % len(colors)])
 
 
 # %% [markdown]
-# The table: a 3D table and play mat from `svg.scene3d`, seen at a slant. The cards stay vector: each one is
+# The table: a 3D table and play mat from `vs.scene3d`, seen at a slant. The cards stay vector: each one is
 # drawn flat, then mapped onto its spot in the world with an affine transform taken from `View3D.project`, and
 # its shadow is the projected footprint, blurred. The timeline in `animations/table.py` deals the cards from
 # the decks one by one, turns the active card face up, lifts it and sends a glint across it.
@@ -113,23 +113,23 @@ HANDS = Hands(player=["Owl", "Panda", "Penguin", "Cat", "Turtle"], opponent_coun
 
 
 @cache
-def _art(name: str) -> svg.Element:
+def _art(name: str) -> vs.Element:
     if name == "back":
         return card_back(width=WIDTH, height=HEIGHT, radius=RADIUS)
     return card_face(name, ANIMALS[name], accent_of(name), width=WIDTH, height=HEIGHT, radius=RADIUS,
                      shadow=None)
 
 
-def art(name: str) -> svg.Element:
+def art(name: str) -> vs.Element:
     """A fresh copy of a card's drawing: an animal's front, or ``"back"``."""
     return _art(name).copy()
 
 
-def table(doc: svg.Document, *, t: float = timeline.LOOP) -> svg.Document:
+def table(doc: vs.Document, *, t: float = timeline.LOOP) -> vs.Document:
     """The table *t* seconds into its loop, on a page of its own size (*doc* is not used)."""
     scene = table_scene(t, art, DEALS, HANDS, width=WIDTH, height=HEIGHT,
                         glint=lambda at: glint(WIDTH, HEIGHT, RADIUS, at=at))
-    page = svg.Document(TABLE_WIDTH, TABLE_WIDTH * FRAME[1] / FRAME[0])
+    page = vs.Document(TABLE_WIDTH, TABLE_WIDTH * FRAME[1] / FRAME[0])
     page.add(scene.scale(TABLE_WIDTH / FRAME[0], about=(0, 0)))
     return page
 
@@ -139,12 +139,12 @@ def table(doc: svg.Document, *, t: float = timeline.LOOP) -> svg.Document:
 # the project builds both as GIFs and animated SVGs next to the card pages.
 
 # %%
-sweep = svg.sweep(card, animal=["Fox", "Owl", "Panda", "Whale", "Penguin"], accent=list(ACCENTS.values()), duration=5,
+sweep = vs.sweep(card, animal=["Fox", "Owl", "Panda", "Whale", "Penguin"], accent=list(ACCENTS.values()), duration=5,
                   fps=12, name="sweep")
-table_loop = svg.sweep(table, t=(0, timeline.LOOP), duration=timeline.LOOP, fps=10, name="table")
+table_loop = vs.sweep(table, t=(0, timeline.LOOP), duration=timeline.LOOP, fps=10, name="table")
 outputs = {"card": card, **{name.lower(): flat_card(name) for name in ANIMALS}, "back": back,
            "sweep": sweep, "table": table_loop}
 
 # %%
 if __name__ == "__main__":
-    print(*svg.Project.current().build(), sep="\n")
+    print(*vs.Project.current().build(), sep="\n")

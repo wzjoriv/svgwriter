@@ -9,14 +9,14 @@ import base64
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 pytestmark = pytest.mark.slow
 
 sync_api = pytest.importorskip("playwright.sync_api")
 
 PAINTS = {
-    "ink": svg.Color([0, 0.6, 0.9, 0], space="cmyk"),
+    "ink": vs.Color([0, 0.6, 0.9, 0], space="cmyk"),
     "style": None,
     "legacy": "#e57e22 icc-color(press, 0, 0.6, 0.9, 0)",
 }
@@ -33,12 +33,12 @@ def _launch(playwright):
 
 
 def _document(kind: str) -> str:
-    doc = svg.Svg(width=20, height=20)
+    doc = vs.Svg(width=20, height=20)
     if kind == "style":
-        doc.add(svg.rect(0, 0, 20, 20, style={"fill": PAINTS["ink"]}))
+        doc.add(vs.rect(0, 0, 20, 20, style={"fill": PAINTS["ink"]}))
     else:
-        doc.add(svg.rect(0, 0, 20, 20, fill=PAINTS[kind]))
-    return svg.io.parse(doc.to_string()).to_string() if kind == "legacy" else doc.to_string()
+        doc.add(vs.rect(0, 0, 20, 20, fill=PAINTS[kind]))
+    return vs.io.parse(doc.to_string()).to_string() if kind == "legacy" else doc.to_string()
 
 
 @pytest.mark.parametrize("kind", list(PAINTS))

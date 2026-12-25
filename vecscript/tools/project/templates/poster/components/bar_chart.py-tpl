@@ -1,0 +1,24 @@
+"""A bar chart laid out as a row of columns: each column stacks a value, its bar and a label."""
+
+from typing import NamedTuple
+
+import vecscript as vs
+from data import Row
+
+
+class BarChart(NamedTuple):
+    """The chart and its bars, in row order, so a caller can animate or highlight one."""
+
+    group: vs.HStack
+    bars: list[vs.Rect]
+
+
+def bar_chart(rows: list[Row], *, width: float, height: float, fill: float = 0.7) -> BarChart:
+    """Bars for *rows* in a row *width* wide, the tallest *height* high; each bar takes *fill* of its column."""
+    top = max(row.value for row in rows)
+    column = width / len(rows)
+    bars = [vs.rect(0, 0, column * fill, height * row.value / top, rx=1.5).as_role("shape") for row in rows]
+    columns = [vs.VStack(vs.text(f"{row.value:g}").as_role("caption"), bar, vs.text(row.label).as_role("caption"),
+                          gap=3, width=column, align="center")
+               for row, bar in zip(rows, bars, strict=True)]
+    return BarChart(vs.HStack(*columns, align="end"), bars)

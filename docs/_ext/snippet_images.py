@@ -2,7 +2,7 @@
 Sphinx extension: under each Python block, what a notebook shows for it; under each docstring example that
 draws something, the picture it draws.
 
-The outputs come from ``scripts/svgwriter_tools/_snippets.py``: guide pages' blocks are run once when the build
+The outputs come from ``scripts/vecscript_tools/_snippets.py``: guide pages' blocks are run once when the build
 starts, as cells of one notebook (printed text, ``show()`` pictures, the value of a last bare expression), and
 each documented object's examples (``>>>`` blocks) when its page is read.
 """
@@ -32,8 +32,8 @@ _TOOL: list[ModuleType] = []
 def _tool() -> ModuleType:
     """The snippet renderer, loaded by path so the docs build needs none of the developer tools' dependencies."""
     if not _TOOL:
-        path = ROOT / "scripts" / "svgwriter_tools" / "_snippets.py"
-        spec = importlib.util.spec_from_file_location("_svgwriter_snippets", path)
+        path = ROOT / "scripts" / "vecscript_tools" / "_snippets.py"
+        spec = importlib.util.spec_from_file_location("_vecscript_snippets", path)
         if spec is None or spec.loader is None:
             raise ImportError(f"cannot load {path}")
         module = importlib.util.module_from_spec(spec)

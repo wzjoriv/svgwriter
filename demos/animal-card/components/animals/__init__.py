@@ -9,9 +9,9 @@ import importlib
 import pkgutil
 from collections.abc import Callable
 
-import svgwriter as svg
+import vecscript as vs
 
-Drawing = Callable[[svg.Group], None]
+Drawing = Callable[[vs.Group], None]
 
 
 def _drawings() -> dict[str, Drawing]:

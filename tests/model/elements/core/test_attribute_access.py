@@ -2,41 +2,41 @@ from __future__ import annotations
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 from tests.conftest import make
 
 
 class TestAttributeAccess:
     def test_read_write_any_presentation_attribute(self) -> None:
-        r = svg.Rect(0, 0, 1, 1)
+        r = vs.Rect(0, 0, 1, 1)
         r.stroke_linejoin = "round"
         r.fill_opacity = 0.5
         assert r.stroke_linejoin == "round" and r.get("fill-opacity") == 0.5
         assert 'stroke-linejoin="round"' in str(r)
 
     def test_unset_known_attribute_reads_none(self) -> None:
-        assert svg.Rect(0, 0, 1, 1).marker_end is None and svg.Circle(0, 0, 1).clip_rule is None
+        assert vs.Rect(0, 0, 1, 1).marker_end is None and vs.Circle(0, 0, 1).clip_rule is None
 
     def test_camel_case_and_prefixed(self) -> None:
-        g = svg.LinearGradient()
+        g = vs.LinearGradient()
         g.spread_method = "reflect"
-        u = svg.Use()
+        u = vs.Use()
         u.xlink_title = "t"
         assert g.get("spreadMethod") == "reflect" and u.get("xlink:title") == "t"
 
     def test_reserved_words_use_trailing_underscore(self) -> None:
-        blur = svg.elements.FeGaussianBlur()
+        blur = vs.elements.FeGaussianBlur()
         blur.in_ = "SourceGraphic"
         assert blur.get("in") == "SourceGraphic" and blur.in_ == "SourceGraphic"
 
     def test_method_name_clash_uses_underscore(self) -> None:
-        t = svg.Text("Hi", rotate=[10, 20])
+        t = vs.Text("Hi", rotate=[10, 20])
         assert callable(t.rotate) and t.rotate_ is not None
         t.rotate_ = 5
         assert t.get("rotate") == 5
 
     def test_none_removes_and_del(self) -> None:
-        r = svg.Rect(0, 0, 1, 1, fill="red")
+        r = vs.Rect(0, 0, 1, 1, fill="red")
         r.fill = None
         assert not r.has("fill")
         r.stroke_dashoffset = 3
@@ -44,7 +44,7 @@ class TestAttributeAccess:
         assert not r.has("stroke-dashoffset")
 
     def test_set_takes_keywords_and_none_removes(self) -> None:
-        r = svg.Rect(0, 0, 1, 1, stroke="red", opacity=0.5)
+        r = vs.Rect(0, 0, 1, 1, stroke="red", opacity=0.5)
         assert r.set(fill="blue", stroke=None) is r
         assert r.get("fill") == "blue" and not r.has("stroke") and r.get("opacity") == 0.5
         r.set("stroke-width", 2, fill_opacity=0.25, opacity=None)
@@ -56,62 +56,62 @@ class TestAttributeAccess:
 
     def test_set_without_a_value_says_how(self) -> None:
         with pytest.raises(TypeError, match=r"set\(fill=value\)"):
-            svg.Rect(0, 0, 1, 1).set("fill")  # pyright: ignore[reportCallIssue]
+            vs.Rect(0, 0, 1, 1).set("fill")  # pyright: ignore[reportCallIssue]
 
     def test_typo_suggests(self) -> None:
         with pytest.raises(AttributeError, match="did you mean 'stroke_width'"):
-            svg.Rect(0, 0, 1, 1).strok_width = 2
+            vs.Rect(0, 0, 1, 1).strok_width = 2
         with pytest.raises(AttributeError, match="no attribute"):
-            _ = svg.Rect(0, 0, 1, 1).strok_width
+            _ = vs.Rect(0, 0, 1, 1).strok_width
 
     def test_unlisted_attribute_already_present_is_accessible(self) -> None:
-        r = svg.Rect(0, 0, 1, 1)
+        r = vs.Rect(0, 0, 1, 1)
         r.set("data-x", 1)
         assert r.data_x == 1
 
     def test_web_only_rejected(self) -> None:
         with pytest.raises((AttributeError, ValueError)):
-            svg.Rect(0, 0, 1, 1).onclick = "x"
+            vs.Rect(0, 0, 1, 1).onclick = "x"
 
 
 class TestKeywordChecking:
     def test_typo_in_constructor_suggests(self) -> None:
         with pytest.raises(TypeError, match="did you mean 'stroke_width'"):
-            svg.Rect(0, 0, 1, 1, strok_width=2)
+            vs.Rect(0, 0, 1, 1, strok_width=2)
         with pytest.raises(AttributeError):
-            svg.circle(0, 0, 1, fil="red")
+            vs.circle(0, 0, 1, fil="red")
 
     def test_custom_attributes_stay_possible(self) -> None:
-        r = svg.Rect(0, 0, 1, 1, data_role="x", aria_label="box", attributes={"my-attr": 1})
+        r = vs.Rect(0, 0, 1, 1, data_role="x", aria_label="box", attributes={"my-attr": 1})
         assert r.get("data-role") == "x" and r.get("aria-label") == "box" and r.get("my-attr") == 1
 
     def test_shortcuts_check_too(self) -> None:
         with pytest.raises(TypeError, match="did you mean 'opacity'"):
-            svg.Document(10, 10).rect(0, 0, 1, 1, opactiy=0.5)
+            vs.Document(10, 10).rect(0, 0, 1, 1, opactiy=0.5)
 
 
 class TestReferences:
     def test_url_and_iri_point_at_the_element(self) -> None:
-        g = svg.LinearGradient(id="g")
+        g = vs.LinearGradient(id="g")
         assert g.url.svg_value() == "url(#g)" and g.iri.svg_value() == "#g"
-        assert svg.Rect(0, 0, 1, 1).url.svg_value().startswith("url(#rect")
+        assert vs.Rect(0, 0, 1, 1).url.svg_value().startswith("url(#rect")
 
     def test_href_reads_an_xlink_elements_own_link(self) -> None:
-        track = svg.Path("M0 0 L1 1", id="track")
-        mpath = svg.MPath(track)
+        track = vs.Path("M0 0 L1 1", id="track")
+        mpath = vs.MPath(track)
         assert str(mpath.href) == "#track" and mpath.id is None
-        use = svg.Use()
+        use = vs.Use()
         use.href = track
         assert str(use.get("xlink:href")) == "#track"
-        assert svg.Image("photo.png").href == "photo.png"
+        assert vs.Image("photo.png").href == "photo.png"
 
 
 class TestDeterministicIds:
     @staticmethod
-    def build() -> svg.Document:
-        doc = svg.Document(10, 10)
-        doc.rect(0, 0, 5, 5, fill=svg.LinearGradient.horizontal("red", "blue"))
-        doc.circle(5, 5, 2).clip(svg.circle(5, 5, 1))
+    def build() -> vs.Document:
+        doc = vs.Document(10, 10)
+        doc.rect(0, 0, 5, 5, fill=vs.LinearGradient.horizontal("red", "blue"))
+        doc.circle(5, 5, 2).clip(vs.circle(5, 5, 1))
         return doc
 
     def test_same_document_twice_in_one_process_is_identical(self) -> None:
@@ -131,13 +131,13 @@ class TestDeterministicIds:
         assert copy.id != doc.defs[0].id and len({e.id for e in doc.defs}) == len(doc.defs)
 
     def test_explicit_ids_are_kept(self) -> None:
-        doc = svg.Document(10, 10)
-        doc.rect(0, 0, 1, 1, fill=svg.LinearGradient(id="mine"))
+        doc = vs.Document(10, 10)
+        doc.rect(0, 0, 1, 1, fill=vs.LinearGradient(id="mine"))
         assert 'id="mine"' in doc.to_string()
 
 
 def test_an_attribute_error_inside_a_property_surfaces_as_itself() -> None:
-    class Badge(svg.Group):
+    class Badge(vs.Group):
         @property
         def label_width(self) -> float:
             return self.missing_helper()  # type: ignore[attr-defined]
@@ -148,8 +148,8 @@ def test_an_attribute_error_inside_a_property_surfaces_as_itself() -> None:
 
 
 def _renamed_keywords():
-    layouts = [svg.VStack(), svg.HStack(), svg.Grid(columns=1), svg.Overlay(), svg.TextBlock("x"), svg.Callout("x"),
-               svg.ui.Card("x")]
+    layouts = [vs.VStack(), vs.HStack(), vs.Grid(columns=1), vs.Overlay(), vs.TextBlock("x"), vs.Callout("x"),
+               vs.ui.Card("x")]
     for layout in layouts:
         for klass in type(layout).__mro__:
             for name, (attribute, _) in klass.__dict__.get("_parameters", {}).items():
@@ -167,8 +167,8 @@ def test_assigning_a_keyword_stored_under_another_name_names_it(layout, name, at
 
 
 @pytest.mark.parametrize(("make_layout", "keyword", "value", "attribute"), [
-    (svg.VStack, "align", "end", "align_items"), (svg.HStack, "justify", "center", "justify_content"),
-    (lambda: svg.TextBlock("x"), "align", "center", "text_align")])
+    (vs.VStack, "align", "end", "align_items"), (vs.HStack, "justify", "center", "justify_content"),
+    (lambda: vs.TextBlock("x"), "align", "center", "text_align")])
 def test_a_layout_keeps_its_align_method_after_a_wrong_assignment(make_layout, keyword, value, attribute) -> None:
     layout = make_layout()
     with pytest.raises(AttributeError):
@@ -186,14 +186,14 @@ def test_assigning_any_element_method_is_refused(any_tag: str) -> None:
 
 
 def test_a_method_that_is_also_an_attribute_points_to_set() -> None:
-    rect = svg.rect(0, 0, 1, 1)
+    rect = vs.rect(0, 0, 1, 1)
     with pytest.raises(AttributeError, match=r"\.set\('clip', value\)"):
         rect.clip = "auto"  # type: ignore[method-assign]
     assert rect.set("clip", "auto").get("clip") == "auto"
 
 
 def test_a_users_own_subclass_may_still_override_its_methods() -> None:
-    class Badge(svg.Group):
+    class Badge(vs.Group):
         def label(self) -> str:
             return "own"
 
@@ -203,11 +203,11 @@ def test_a_users_own_subclass_may_still_override_its_methods() -> None:
 
 
 @pytest.mark.parametrize(("make", "message"), [
-    (lambda: svg.circle(0, 0, -3), r"<circle> r must be >= 0, got -3"),
-    (lambda: svg.ellipse(0, 0, 2, -1), r"<ellipse> ry must be >= 0, got -1"),
-    (lambda: svg.Use(width=-3), r"<use> width must be >= 0, got -3"),
-    (lambda: svg.Image(href="a.png", width=10, height=svg.mm(-2)), r"<image> height must be >= 0, got -2mm"),
-    (lambda: svg.rect(0, 0, 1, 1).set("rx", -1), r"<rect> rx must be >= 0, got -1"),
+    (lambda: vs.circle(0, 0, -3), r"<circle> r must be >= 0, got -3"),
+    (lambda: vs.ellipse(0, 0, 2, -1), r"<ellipse> ry must be >= 0, got -1"),
+    (lambda: vs.Use(width=-3), r"<use> width must be >= 0, got -3"),
+    (lambda: vs.Image(href="a.png", width=10, height=vs.mm(-2)), r"<image> height must be >= 0, got -2mm"),
+    (lambda: vs.rect(0, 0, 1, 1).set("rx", -1), r"<rect> rx must be >= 0, got -1"),
 ], ids=["circle", "ellipse", "use", "image", "rect-rx"])
 def test_a_negative_size_or_radius_is_refused(make, message: str) -> None:
     with pytest.raises(ValueError, match=message):

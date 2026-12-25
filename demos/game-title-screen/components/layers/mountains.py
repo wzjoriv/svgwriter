@@ -2,7 +2,7 @@
 
 import math
 
-import svgwriter as svg
+import vecscript as vs
 
 from ..pixels import ridge, skyline
 
@@ -13,11 +13,11 @@ RANGES = (                                 # (seed, lowest, highest, role), far 
 )
 
 
-def mountains(width: float, *, base: float) -> svg.Group:
+def mountains(width: float, *, base: float) -> vs.Group:
     """Both ranges across *width*, standing on the line *base*."""
     count = math.ceil(width / STEP)
-    group = svg.Group()
+    group = vs.Group()
     for seed, low, high, role in RANGES:
         heights = ridge(count, seed=seed, low=low, high=high, waves=(2, 3, 7))
-        group += svg.polygon(skyline(heights, left=0, step=STEP, base=base)).as_role(role)
+        group += vs.polygon(skyline(heights, left=0, step=STEP, base=base)).as_role(role)
     return group

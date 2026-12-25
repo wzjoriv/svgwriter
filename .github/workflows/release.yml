@@ -1,6 +1,6 @@
 name: Build and publish
 
-# svgwriter is pure Python: one sdist and one universal wheel (skia-python, numpy and uharfbuzz bring
+# vecscript is pure Python: one sdist and one universal wheel (skia-python, numpy and uharfbuzz bring
 # their own binary wheels). The Inkscape extension in plugins/inkscape is attached to the release as a zip. Publishing uses the PYPI_API_TOKEN secret when set, otherwise PyPI
 # trusted publishing (environment `pypi`).
 
@@ -37,7 +37,7 @@ jobs:
         run: |
           python -m pip install --force-reinstall --no-deps dist/*.whl
           cd "$RUNNER_TEMP"
-          python -c "import pathlib, svgwriter; root = pathlib.Path(svgwriter.__file__).parent; missing = [str(p.relative_to(root)) for p in root.rglob('*.py') if not p.with_suffix('.pyi').exists()]; assert not missing, f'stubs missing: {missing}'"
+          python -c "import pathlib, vecscript; root = pathlib.Path(vecscript.__file__).parent; missing = [str(p.relative_to(root)) for p in root.rglob('*.py') if not p.with_suffix('.pyi').exists()]; assert not missing, f'stubs missing: {missing}'"
       - uses: actions/upload-artifact@v7
         with:
           name: dist
@@ -53,17 +53,17 @@ jobs:
         with:
           persist-credentials: false
       - name: Zip plugins/inkscape
-        run: cd plugins/inkscape && zip -r "$RUNNER_TEMP/svgwriter-inkscape.zip" . -x "__pycache__/*"
+        run: cd plugins/inkscape && zip -r "$RUNNER_TEMP/vecscript-inkscape.zip" . -x "__pycache__/*"
       - uses: actions/upload-artifact@v7
         with:
-          name: svgwriter-inkscape
-          path: ${{ runner.temp }}/svgwriter-inkscape.zip
+          name: vecscript-inkscape
+          path: ${{ runner.temp }}/vecscript-inkscape.zip
       - name: Attach to the release
         if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" "$RUNNER_TEMP/svgwriter-inkscape.zip" --clobber --repo "$GITHUB_REPOSITORY"
+        run: gh release upload "$TAG" "$RUNNER_TEMP/vecscript-inkscape.zip" --clobber --repo "$GITHUB_REPOSITORY"
 
   publish:
     name: Publish to PyPI

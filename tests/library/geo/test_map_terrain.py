@@ -1,4 +1,4 @@
-"""``Map.contours``, ``Map.hillshade`` and ``svg.geo.place`` (with a stand-in osmnx, no network)."""
+"""``Map.contours``, ``Map.hillshade`` and ``vs.geo.place`` (with a stand-in osmnx, no network)."""
 
 from __future__ import annotations
 
@@ -9,8 +9,8 @@ import types
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter.library.geo._terrain import Grid, contour_levels, shade
+import vecscript as vs
+from vecscript.library.geo._terrain import Grid, contour_levels, shade
 
 from .conftest import LAT, LON, lonlat
 
@@ -34,7 +34,7 @@ def test_contour_levels_are_round() -> None:
 
 def test_contours_run_where_the_heights_are() -> None:
     pytest.importorskip("contourpy")
-    m = svg.geo.Map(bounds=BOUNDS, width=200)
+    m = vs.geo.Map(bounds=BOUNDS, width=200)
     layer = m.contours(_ramp(), BOUNDS, levels=[25, 50, 75], major=2)
     paths = [element for element in layer if element.tag == "path"]
     assert [path.label for path in paths] == ["25 m", "50 m", "75 m"]
@@ -46,7 +46,7 @@ def test_contours_run_where_the_heights_are() -> None:
 
 def test_major_contours_are_labelled_along_the_line() -> None:
     pytest.importorskip("contourpy")
-    m = svg.geo.Map(bounds=BOUNDS, width=200)
+    m = vs.geo.Map(bounds=BOUNDS, width=200)
     layer = m.contours(_ramp(), BOUNDS, levels=10, major=5)
     labels = [element for element in layer if element.tag == "text"]
     majors = [element for element in layer if "role-map-contour-major" in element.classes]
@@ -60,7 +60,7 @@ def test_major_contours_are_labelled_along_the_line() -> None:
 def test_contours_read_rows_from_the_south_with_origin_lower() -> None:
     pytest.importorskip("contourpy")
     rising_north = np.tile(np.linspace(0.0, 100.0, 21)[:, None], (1, 21))
-    m = svg.geo.Map(bounds=BOUNDS, width=200)
+    m = vs.geo.Map(bounds=BOUNDS, width=200)
     path = m.contours(rising_north, BOUNDS, levels=[75], origin="lower", labels=False)[0]
     ys = [float(y) for y in re.findall(r"[ML]-?[\d.]+ (-?[\d.]+)", str(path.get("d")))]
     assert np.allclose(ys, m.to_page(lonlat(0, 250)).y, atol=0.6)
@@ -76,7 +76,7 @@ def test_shading_faces_the_light() -> None:
 
 
 def test_hillshade_is_a_map_sized_image_clear_on_flat_ground() -> None:
-    m = svg.geo.Map(bounds=BOUNDS, width=120)
+    m = vs.geo.Map(bounds=BOUNDS, width=120)
     flat = m.hillshade(np.full((10, 10), 50.0), BOUNDS)
     assert (flat.width, flat.height) == (pytest.approx(m.width), pytest.approx(m.height))
     pixels = flat.pixels
@@ -129,25 +129,25 @@ def fake_osmnx(monkeypatch, streets, buildings, nature):
 
 
 def test_place_fetches_each_layer_and_credits_osm(fake_osmnx) -> None:
-    town = svg.geo.place("Heidelberg, Germany", dist=300, width=300)
+    town = vs.geo.place("Heidelberg, Germany", dist=300, width=300)
     assert fake_osmnx[0] == ("geocode", "Heidelberg, Germany")
     assert ("graph", (LAT, LON), 300, "all") in fake_osmnx
     assert list(town.layers) == ["Background", "Land use", "Water", "Roads", "Buildings", "Furniture"]
-    assert town.to_page((LON, LAT)) == svg.Point(150, 150)
+    assert town.to_page((LON, LAT)) == vs.Point(150, 150)
     assert "OpenStreetMap" in (town.attribution or "")
 
 
 def test_place_takes_a_point_and_chosen_layers(fake_osmnx) -> None:
-    town = svg.geo.place((LON, LAT), dist=200, layers=["streets"], network="walk")
+    town = vs.geo.place((LON, LAT), dist=200, layers=["streets"], network="walk")
     assert fake_osmnx == [("graph", (LAT, LON), 200, "walk")]
     assert list(town.layers) == ["Background", "Roads", "Furniture"]
     with pytest.raises(ValueError, match="dist"):
-        svg.geo.place((LON, LAT))
+        vs.geo.place((LON, LAT))
     with pytest.raises(ValueError, match="unknown place layer"):
-        svg.geo.place("x", dist=1, layers=["rivers"])  # type: ignore[list-item]
+        vs.geo.place("x", dist=1, layers=["rivers"])  # type: ignore[list-item]
 
 
 def test_place_says_how_to_install_osmnx(monkeypatch) -> None:
     monkeypatch.setitem(sys.modules, "osmnx", None)
-    with pytest.raises(ImportError, match=r"pysvgwriter\[geo\]"):
-        svg.geo.place("Heidelberg, Germany", dist=100)
+    with pytest.raises(ImportError, match=r"vecscript\[geo\]"):
+        vs.geo.place("Heidelberg, Germany", dist=100)

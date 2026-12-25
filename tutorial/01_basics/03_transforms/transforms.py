@@ -7,7 +7,7 @@ row of playing cards tilted in 3D.
 Run it from this folder with ``python transforms.py``, or open ``transforms.ipynb``.
 """
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # Start with a light tile and a green stem. `FLOWER` is the point the petals will turn around.
@@ -17,7 +17,7 @@ WIDTH, HEIGHT = 320, 360
 FLOWER = (160, 110)
 PETALS = 12
 
-doc = svg.Document(WIDTH, HEIGHT)
+doc = vs.Document(WIDTH, HEIGHT)
 doc.rect(0, 0, WIDTH, HEIGHT, rx=24, fill="#f0fdf4")
 doc.line(FLOWER, (160, 290), stroke="#15803d", stroke_width=6)
 doc
@@ -27,7 +27,7 @@ doc
 # turns counterclockwise; `about` is the point it turns around, here where the leaf meets the stem.
 
 # %%
-leaf = svg.ellipse(190, 230, 30, 11, fill="#22c55e")
+leaf = vs.ellipse(190, 230, 30, 11, fill="#22c55e")
 leaf.rotate(-30, about=(160, 230))
 doc.add(leaf)
 doc
@@ -44,7 +44,7 @@ doc
 # Draw one petal straight above the flower's center.
 
 # %%
-petal = doc.ellipse(FLOWER[0], FLOWER[1] - 45, 14, 38, fill=svg.LinearGradient.vertical("#f472b6", "#7c3aed"))
+petal = doc.ellipse(FLOWER[0], FLOWER[1] - 45, 14, 38, fill=vs.LinearGradient.vertical("#f472b6", "#7c3aed"))
 doc
 
 # %% [markdown]
@@ -63,7 +63,7 @@ doc
 # `clone()`, is a separate shape, so the leaf would change alone.
 
 # %%
-petal.fill = svg.LinearGradient.vertical("#93c5fd", "#4338ca")
+petal.fill = vs.LinearGradient.vertical("#93c5fd", "#4338ca")
 doc
 
 # %% [markdown]
@@ -71,7 +71,7 @@ doc
 # to think about, then placed at the foot of the stem.
 
 # %%
-pot = svg.polygon([(-40, -25), (40, -25), (30, 25), (-30, 25)], fill="#c2410c")
+pot = vs.polygon([(-40, -25), (40, -25), (30, 25), (-30, 25)], fill="#c2410c")
 doc.add(pot.place(160, 295))
 doc
 
@@ -93,9 +93,9 @@ doc
 
 
 # %%
-def card(name: str, fill: str = "#eef2ff") -> svg.Group:
+def card(name: str, fill: str = "#eef2ff") -> vs.Group:
     """A small card with *name* on it."""
-    face = svg.group()
+    face = vs.group()
     face.rect(0, 0, 90, 120, rx=10, fill=fill, stroke="#4338ca", stroke_width=2)
     face.text(name, x=45, y=66, font_size=16, text_anchor="middle", fill="#312e81",
               font_family="Arial, Helvetica, sans-serif")
@@ -106,8 +106,8 @@ flat = card("flat")
 door = card("rotate_y").rotate_y(45).perspective(300)
 tipped = card("rotate_x").rotate_x(45).perspective(300)
 both = card("both").rotate_x(25).rotate_y(-35).perspective(300)
-cards = svg.Document()
-cards += svg.HStack(flat, door, tipped, both, gap=24, padding=20, align="center")
+cards = vs.Document()
+cards += vs.HStack(flat, door, tipped, both, gap=24, padding=20, align="center")
 cards
 
 # %% [markdown]
@@ -115,16 +115,16 @@ cards
 # you, so a front and a back stacked together make a card that flips: here turned 30 and 150 degrees.
 
 # %%
-def flip_card(turn: float) -> svg.Group:
+def flip_card(turn: float) -> vs.Group:
     """A two-sided card turned *turn* degrees about its upright middle."""
     front, back = card("front"), card("back", fill="#fef3c7")
     back.rotate_y(180)
     front.backface_visible = back.backface_visible = False
-    return svg.group(back, front).rotate_y(turn).perspective(300)
+    return vs.group(back, front).rotate_y(turn).perspective(300)
 
 
-flips = svg.Document()
-flips += svg.HStack(flip_card(30), flip_card(150), gap=24, padding=20, align="center")
+flips = vs.Document()
+flips += vs.HStack(flip_card(30), flip_card(150), gap=24, padding=20, align="center")
 flips
 
 # %% [markdown]

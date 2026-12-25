@@ -5,7 +5,7 @@ You will build: a flower sticker made by merging petals, punching a hole and cut
 Run it from this folder with ``python booleans.py``, or open ``booleans.ipynb``.
 """
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # Six petals, each a turned copy of one ellipse. Drawn as thin outlines, they overlap in a tangle of lines.
@@ -16,9 +16,9 @@ CENTER_X, CENTER_Y = WIDTH / 2, HEIGHT / 2
 PETALS = 6
 FONT = "Arial, Helvetica, sans-serif"
 
-doc = svg.Document(WIDTH, HEIGHT)
+doc = vs.Document(WIDTH, HEIGHT)
 doc.rect(0, 0, WIDTH, HEIGHT, fill="#f1f5f9")
-petal = svg.ellipse(CENTER_X, CENTER_Y - 50, 22, 50)
+petal = vs.ellipse(CENTER_X, CENTER_Y - 50, 22, 50)
 petals = [petal.clone().rotate(360 * i / PETALS, about=(CENTER_X, CENTER_Y)) for i in range(PETALS)]
 tangle = doc.group(*[p.clone().update(fill="none", stroke="orchid") for p in petals])
 doc
@@ -29,22 +29,22 @@ doc
 # %%
 flower = petals[0].union(*petals[1:])
 doc.remove(tangle)
-doc += flower.update(fill=svg.LinearGradient.vertical("orchid", "indigo"), stroke="indigo", stroke_width=2)
+doc += flower.update(fill=vs.LinearGradient.vertical("orchid", "indigo"), stroke="indigo", stroke_width=2)
 doc
 
 # %% [markdown]
 # Subtracting a shape (`-`) cuts it away: a hole through the middle of the flower.
 
 # %%
-flower -= svg.circle(CENTER_X, CENTER_Y, 30)
+flower -= vs.circle(CENTER_X, CENTER_Y, 30)
 doc
 
 # %% [markdown]
 # Text can be cut out too: a gold coin with the letter "A" punched through it, sitting in the hole.
 
 # %%
-coin = svg.circle(CENTER_X, CENTER_Y, 26)
-letter = svg.text("A", font_size=34, font_family=FONT, font_weight="bold")
+coin = vs.circle(CENTER_X, CENTER_Y, 26)
+letter = vs.text("A", font_size=34, font_family=FONT, font_weight="bold")
 letter.center = coin.center
 doc += (coin - letter).update(fill="gold")
 doc
@@ -54,7 +54,7 @@ doc
 # frames the sticker and could be cut or merged like any other shape.
 
 # %%
-doc += svg.circle(CENTER_X, CENTER_Y, 110).stroked(4).update(fill="indigo")
+doc += vs.circle(CENTER_X, CENTER_Y, 110).stroked(4).update(fill="indigo")
 doc
 
 # %% [markdown]

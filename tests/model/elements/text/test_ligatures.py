@@ -7,15 +7,15 @@ from xml.etree import ElementTree
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._flat._text_runs import text_runs
-from svgwriter._internal._typography._bundled import BUNDLED_FAMILY as FONT
-from svgwriter._internal._typography._font_constants import LIGATURE_FEATURES
-from svgwriter._internal._typography._fonts import font_for
-from svgwriter._internal._typography._shaping import harfbuzz, ligature_features, shape_ligatures
-from svgwriter.formats.export._office._docx import word_ligatures
-from svgwriter.formats.export._vector._eps import to_eps
-from svgwriter.ops import text_outline, text_width
+import vecscript as vs
+from vecscript._internal._flat._text_runs import text_runs
+from vecscript._internal._typography._bundled import BUNDLED_FAMILY as FONT
+from vecscript._internal._typography._font_constants import LIGATURE_FEATURES
+from vecscript._internal._typography._fonts import font_for
+from vecscript._internal._typography._shaping import harfbuzz, ligature_features, shape_ligatures
+from vecscript.formats.export._office._docx import word_ligatures
+from vecscript.formats.export._vector._eps import to_eps
+from vecscript.ops import text_outline, text_width
 
 SAMPLE = "office affine fluffy"
 
@@ -30,7 +30,7 @@ def family():
 
 
 def _text(family, **kwargs):
-    return svg.Text(SAMPLE, x=10, y=50, font_family=family, font_size=40, xml_space="preserve", **kwargs)
+    return vs.Text(SAMPLE, x=10, y=50, font_family=family, font_size=40, xml_space="preserve", **kwargs)
 
 
 def _end(text):
@@ -39,9 +39,9 @@ def _end(text):
 
 
 def test_the_keyword_writes_the_css_property():
-    text = svg.Text("fi", font_variant_ligatures=["common-ligatures", "discretionary-ligatures"])
+    text = vs.Text("fi", font_variant_ligatures=["common-ligatures", "discretionary-ligatures"])
     assert str(text) == '<text style="font-variant-ligatures:common-ligatures discretionary-ligatures">fi</text>'
-    assert str(svg.TSpan("fi", font_variant_ligatures="none")) == '<tspan style="font-variant-ligatures:none">fi</tspan>'
+    assert str(vs.TSpan("fi", font_variant_ligatures="none")) == '<tspan style="font-variant-ligatures:none">fi</tspan>'
 
 
 @pytest.mark.parametrize(("value", "expected"), [
@@ -79,7 +79,7 @@ def test_without_ligatures_the_layout_is_letter_by_letter(family, style):
 
 def test_ligatures_inherit_and_keep_kerning_switch(family):
     text = _text(family)
-    svg.Group(text, style="font-variant-ligatures: normal")
+    vs.Group(text, style="font-variant-ligatures: normal")
     assert any(box.ligature is not None for box in text.glyph_boxes())
     assert any(box.ligature is not None for box in _text(family, font_variant_ligatures="normal",
                                                           font_kerning="none").glyph_boxes())
@@ -95,7 +95,7 @@ def test_measuring_and_outlines_follow_the_keyword(family):
 
 
 def _document(family, **style):
-    doc = svg.Document(420, 70)
+    doc = vs.Document(420, 70)
     doc.rect(0, 0, 420, 70, fill="white")
     doc.add(_text(family, **style))
     return doc
@@ -138,16 +138,16 @@ def test_word_names_the_ligature_kinds(features, expected):
 ])
 def test_word_writes_and_reads_ligatures(value, written, read):
     pytest.importorskip("docx")
-    doc = svg.Document(300, 60)
-    doc.add(svg.Text("office", x=10, y=40, font_size=30, font_variant_ligatures=value))
+    doc = vs.Document(300, 60)
+    doc.add(vs.Text("office", x=10, y=40, font_size=30, font_variant_ligatures=value))
     data = doc.export("docx")
     assert isinstance(data, bytes)
     with zipfile.ZipFile(io.BytesIO(data)) as package:
         body = ElementTree.fromstring(package.read("word/document.xml"))
     w14 = "{http://schemas.microsoft.com/office/word/2010/wordml}"
     assert [node.get(f"{w14}val") for node in body.iter(f"{w14}ligatures")] == ([written] if written else [])
-    back = svg.formats.reader("docx").read(data)
-    assert isinstance(back, svg.Document)
+    back = vs.formats.reader("docx").read(data)
+    assert isinstance(back, vs.Document)
     spans = [node for node in back.root.iter() if node.tag == "tspan"]
     found = {str(span.computed("font-variant-ligatures", "")) for span in spans}
     assert found == {read or ""}
@@ -155,4 +155,4 @@ def test_word_writes_and_reads_ligatures(value, written, read):
 
 def test_unknown_keywords_are_refused_when_set():
     with pytest.raises(ValueError, match="font-variant-ligatures"):
-        svg.Text("fi", font_variant_ligatures="ligatures")  # type: ignore[arg-type]
+        vs.Text("fi", font_variant_ligatures="ligatures")  # type: ignore[arg-type]

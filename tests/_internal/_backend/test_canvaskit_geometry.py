@@ -6,10 +6,10 @@ import re
 import pytest
 import skia
 
-import svgwriter as svg
-from svgwriter import ops
-from svgwriter._internal._backend import active
-from svgwriter._internal._backend._canvaskit._path import commands_of
+import vecscript as vs
+from vecscript import ops
+from vecscript._internal._backend import active
+from vecscript._internal._backend._canvaskit._path import commands_of
 
 from .skia_adapter import to_commands
 
@@ -17,32 +17,32 @@ NUMBER = re.compile(r"-?\d+(?:\.\d+)?(?:e-?\d+)?")
 TOLERANCE = 2e-3
 
 CASES = {
-    "union": lambda: ops.union(svg.circle(10, 10, 8), svg.rect(5, 5, 20, 10)),
-    "intersection": lambda: ops.intersection(svg.circle(10, 10, 8), "M0 0 L30 30 L0 30 Z"),
-    "difference": lambda: ops.difference(svg.rect(0, 0, 20, 20), svg.circle(10, 10, 5)),
-    "simplify even-odd": lambda: ops.simplify(svg.Path("M0 0 L10 10 L10 0 L0 10 Z").set("fill-rule", "evenodd")),
-    "length": lambda: ops.length(svg.circle(0, 0, 10)),
+    "union": lambda: ops.union(vs.circle(10, 10, 8), vs.rect(5, 5, 20, 10)),
+    "intersection": lambda: ops.intersection(vs.circle(10, 10, 8), "M0 0 L30 30 L0 30 Z"),
+    "difference": lambda: ops.difference(vs.rect(0, 0, 20, 20), vs.circle(10, 10, 5)),
+    "simplify even-odd": lambda: ops.simplify(vs.Path("M0 0 L10 10 L10 0 L0 10 Z").set("fill-rule", "evenodd")),
+    "length": lambda: ops.length(vs.circle(0, 0, 10)),
     "at_length on an arc": lambda: ops.at_length("M0 0 A10 10 0 0 1 20 0", 7),
-    "between": lambda: ops.between(svg.ellipse(0, 0, 10, 5), 3, 20),
+    "between": lambda: ops.between(vs.ellipse(0, 0, 10, 5), 3, 20),
     "exact_bbox": lambda: ops.exact_bbox("M0 0 C10 -10 20 10 30 0"),
-    "contains": lambda: ops.contains(svg.circle(5, 5, 5), 5, 5),
+    "contains": lambda: ops.contains(vs.circle(5, 5, 5), 5, 5),
     "stroked": lambda: ops.stroked("M0 0 Q10 10 20 0", 2, cap="round", join="round"),
     "stroked square bevel": lambda: ops.stroked("M0 0 L10 0 L10 10", 3, cap="square", join="bevel"),
-    "dash": lambda: ops.dash(svg.circle(0, 0, 10), 5, 3, offset=1),
-    "dash negative offset": lambda: ops.dash(svg.line(0, 0, 50, 0), 4, 2, offset=-7),
-    "roughen": lambda: ops.roughen(svg.rect(0, 0, 40, 20), 4, 1, seed=3),
-    "roughen open": lambda: ops.roughen(svg.Path("M0 0 Q30 30 60 0"), 3, 2, seed=11),
-    "stamp rotate": lambda: ops.stamp(svg.Path("M0 0 Q50 40 100 0"), svg.circle(0, 0, 2), 10),
-    "stamp translate": lambda: ops.stamp(svg.line(0, 0, 100, 0), svg.rect(-1, -1, 2, 2), 10, orient="translate"),
-    "stamp morph": lambda: ops.stamp(svg.Path("M0 0 Q50 40 100 0"), svg.rect(0, -1, 8, 2), 10, orient="morph",
+    "dash": lambda: ops.dash(vs.circle(0, 0, 10), 5, 3, offset=1),
+    "dash negative offset": lambda: ops.dash(vs.line(0, 0, 50, 0), 4, 2, offset=-7),
+    "roughen": lambda: ops.roughen(vs.rect(0, 0, 40, 20), 4, 1, seed=3),
+    "roughen open": lambda: ops.roughen(vs.Path("M0 0 Q30 30 60 0"), 3, 2, seed=11),
+    "stamp rotate": lambda: ops.stamp(vs.Path("M0 0 Q50 40 100 0"), vs.circle(0, 0, 2), 10),
+    "stamp translate": lambda: ops.stamp(vs.line(0, 0, 100, 0), vs.rect(-1, -1, 2, 2), 10, orient="translate"),
+    "stamp morph": lambda: ops.stamp(vs.Path("M0 0 Q50 40 100 0"), vs.rect(0, -1, 8, 2), 10, orient="morph",
                                      offset=3),
-    "taper": lambda: ops.taper(svg.line(0, 0, 100, 0), 0, 10, 0),
-    "arc round trip": lambda: ops.from_skia(ops.to_skia(svg.PathData("M0 0 A5 5 0 1 0 10 0 Z"))),
-    "sample_frames": lambda: ops.sample_frames(svg.circle(0, 0, 10), 5),
+    "taper": lambda: ops.taper(vs.line(0, 0, 100, 0), 0, 10, 0),
+    "arc round trip": lambda: ops.from_skia(ops.to_skia(vs.PathData("M0 0 A5 5 0 1 0 10 0 Z"))),
+    "sample_frames": lambda: ops.sample_frames(vs.circle(0, 0, 10), 5),
     "frame_at_length": lambda: ops.frame_at_length("M0 0 C10 -10 20 10 30 0", 12),
-    "offset closed": lambda: ops.offset(svg.polygon([(0, 0), (40, 0), (40, 30), (20, 8), (0, 30)]), -2),
+    "offset closed": lambda: ops.offset(vs.polygon([(0, 0), (40, 0), (40, 30), (20, 8), (0, 30)]), -2),
     "offset open round": lambda: ops.offset("M0 0 L30 0 L30 30 Q40 40 60 30", 3, join="round"),
-    "element contains": lambda: svg.rect(0, 0, 10, 10).contains(5, 5),
+    "element contains": lambda: vs.rect(0, 0, 10, 10).contains(5, 5),
 }
 
 

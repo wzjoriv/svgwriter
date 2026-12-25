@@ -10,7 +10,7 @@ video needs ffmpeg.
 
 import math
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # ## Write the story first
@@ -31,12 +31,12 @@ TITLE_END, OUTRO_START, END = 4.0, 27.0, 31.0
 # ## One theme for the whole video
 #
 # A theme gives the video one palette and one set of fonts (lesson 3.4). A scene takes it as a class
-# attribute, `theme = svg.themes.get("one").dark` (One Dark), so the text below only says what it is
+# attribute, `theme = vs.themes.get("one").dark` (One Dark), so the text below only says what it is
 # (`as_role("title")`, `as_role("caption")`) and the theme decides how it looks. The shapes take their colors from the same
 # palette, so nothing clashes.
 
 # %%
-THEME = svg.themes.get("one").dark
+THEME = vs.themes.get("one").dark
 COLORS = THEME.palette
 WIDTH, HEIGHT = 480, 270
 CENTER, RADIUS = (118, 132), 62
@@ -45,13 +45,13 @@ AXIS_X, AXIS_LENGTH = 212, 236          # where the wave starts, and the width o
 # %% [markdown]
 # ## Timing helpers
 #
-# Moves feel natural when they ease in and out. `svg.Ease("ease-in-out")` is the same curve the ready-made
+# Moves feel natural when they ease in and out. `vs.Ease("ease-in-out")` is the same curve the ready-made
 # animations use, as a Python function from 0..1 to 0..1. `progress` turns the clock into an eased share of
 # one move; `visible` gives the opacity of something shown from `start` to `end`, fading in and out over
 # `fade` seconds: the crossfade between parts.
 
 # %%
-EASE = svg.Ease("ease-in-out")
+EASE = vs.Ease("ease-in-out")
 
 
 def progress(seconds: float, start: float, end: float) -> float:
@@ -97,20 +97,20 @@ def angle_at(seconds: float) -> float:
 #
 # `build` draws every part once, each in its own group: the title card, the diagram and the closing card.
 # Ready-made animations (lesson 7.1) do what needs no Python: the title's underline and the circle draw
-# themselves at their `begin` times. The formula is real typesetting from `svg.math.latex` (lesson 5.5).
+# themselves at their `begin` times. The formula is real typesetting from `vs.math.latex` (lesson 5.5).
 #
 # `step` is the Python half (lesson 7.3). It reads the clock, works out the angle and redraws what follows
 # it: the radius, the arc, the height and the wave so far. The groups and captions fade with `visible`, so
 # each part crossfades into the next.
 
 # %%
-class Explainer(svg.video.Scene):
+class Explainer(vs.video.Scene):
     width, height = WIDTH, HEIGHT
     fps = 20
     duration = END
     theme = THEME
 
-    def build(self, doc: svg.Document) -> None:
+    def build(self, doc: vs.Document) -> None:
         doc.background = True
         self.title_card = self.draw_title(doc)
         self.diagram = self.draw_diagram(doc)
@@ -120,7 +120,7 @@ class Explainer(svg.video.Scene):
         doc.rect(0, HEIGHT - 3, WIDTH, 3, fill=COLORS.surface)
         self.progress_bar = doc.rect(0, HEIGHT - 3, 0, 3, fill=COLORS.primary)
 
-    def draw_title(self, doc: svg.Document) -> svg.Group:
+    def draw_title(self, doc: vs.Document) -> vs.Group:
         card = doc.group()
         card.text("Where do sine waves", x=WIDTH / 2, y=112, font_size=30, text_anchor="middle").as_role("title")
         card.text("come from?", x=WIDTH / 2, y=148, font_size=30, text_anchor="middle").as_role("title")
@@ -131,7 +131,7 @@ class Explainer(svg.video.Scene):
                   text_anchor="middle").as_role("subtitle").animate.fade_in(0.8, begin=1.2)
         return card
 
-    def draw_diagram(self, doc: svg.Document) -> svg.Group:
+    def draw_diagram(self, doc: vs.Document) -> vs.Group:
         diagram = doc.group()
         x0, y0 = CENTER
         top, bottom = y0 - RADIUS, y0 + RADIUS
@@ -151,17 +151,17 @@ class Explainer(svg.video.Scene):
         self.radius_line = diagram.line(x0, y0, x0, y0, stroke=COLORS.foreground, stroke_width=2)
         self.arc = diagram.path(d=f"M {x0 + 18} {y0}", fill="none", stroke=COLORS.secondary, stroke_width=2)
         self.theta = diagram.text("θ", x=x0 + 24, y=y0 - 6, font_size=13, fill=COLORS.secondary)
-        self.sine_label = diagram.add(svg.math.latex(r"\sin\theta").update(fill=COLORS.warning).scale(1.5))
+        self.sine_label = diagram.add(vs.math.latex(r"\sin\theta").update(fill=COLORS.warning).scale(1.5))
         self.point = diagram.circle(x0 + RADIUS, y0, 5, fill=COLORS.warning, stroke=COLORS.background,
                                     stroke_width=2)
         self.wave_height = diagram.line(0, 0, 0, 0, stroke=COLORS.warning, stroke_width=3, stroke_linecap="round")
         self.tip = diagram.circle(AXIS_X, y0, 4, fill=COLORS.primary)
-        formula = diagram.add(svg.math.latex(r"y = \sin\theta", display=True).update(fill=COLORS.primary))
+        formula = diagram.add(vs.math.latex(r"y = \sin\theta", display=True).update(fill=COLORS.primary))
         formula.scale(2.2).place(AXIS_X + AXIS_LENGTH * 0.72, 40)
         self.formula = formula
         return diagram
 
-    def draw_outro(self, doc: svg.Document) -> svg.Group:
+    def draw_outro(self, doc: vs.Document) -> vs.Group:
         card = doc.group()
         card.text("A sine wave is a circle,", x=WIDTH / 2, y=118, font_size=26, text_anchor="middle").as_role("title")
         card.text("seen from the side.", x=WIDTH / 2, y=152, font_size=26, text_anchor="middle").as_role("title")
@@ -213,7 +213,7 @@ explainer
 # its angle, its height, the wave half drawn and the finished curve.
 
 # %%
-beats = svg.Document(WIDTH * 2 + 10, HEIGHT * 2 + 10, theme=THEME)
+beats = vs.Document(WIDTH * 2 + 10, HEIGHT * 2 + 10, theme=THEME)
 for index, seconds in enumerate((9.0, 13.0, 19.0, 25.5)):
     beats.add(explainer.snapshot(seconds).root).place(index % 2 * (WIDTH + 10), index // 2 * (HEIGHT + 10),
                                                  at="top_left")
@@ -222,7 +222,7 @@ beats
 # %% [markdown]
 # ## Render the video
 #
-# `to_video()` draws every frame and encodes them with ffmpeg. It gives back `svg.video.Footage`: the video,
+# `to_video()` draws every frame and encodes them with ffmpeg. It gives back `vs.video.Footage`: the video,
 # frame by frame. Rendering is remembered, so asking again for the same scene returns at once; change a
 # color or a caption and it renders anew. Shown on its own in a notebook, `video` plays.
 
@@ -252,7 +252,7 @@ len(wave_part), wave_part.duration
 # `video.frame(25.5)` is the finished diagram as an image. Under a title band it makes a thumbnail.
 
 # %%
-thumbnail = svg.Document(WIDTH, HEIGHT, theme=THEME)
+thumbnail = vs.Document(WIDTH, HEIGHT, theme=THEME)
 thumbnail.add(video.frame(25.5))
 thumbnail.rect(0, 0, WIDTH, 66, fill=COLORS.background)
 thumbnail.text("Sine waves in 30 seconds", x=WIDTH / 2, y=42, font_size=24, text_anchor="middle").as_role("title")
@@ -266,7 +266,7 @@ thumbnail
 # the frame at `time`. Here the explainer plays on a page with its title beside it.
 
 # %%
-page = svg.Document(WIDTH + 220, HEIGHT, theme=THEME, background="surface")
+page = vs.Document(WIDTH + 220, HEIGHT, theme=THEME, background="surface")
 player = page.video(video, 0, 0, controls=True, loop=True, time=20.0)
 page.text("Sine waves", x=WIDTH + 24, y=110, font_size=26).as_role("title")
 page.text("A 30-second explainer", x=WIDTH + 24, y=138, font_size=14).as_role("subtitle")
@@ -274,7 +274,7 @@ page
 
 # %% [markdown]
 # `explainer.save("explainer.mp4")` writes the video (`.webm`, `.mov` and `.gif` too); it is already
-# rendered, so it is copied out at once. `svg.video.clear_cache()` forgets the rendered videos.
+# rendered, so it is copied out at once. `vs.video.clear_cache()` forgets the rendered videos.
 # Next: [7.5 Project: animated title](../05_project_animated_title/animated_title.py) puts this module together in
 # an animated title.
 

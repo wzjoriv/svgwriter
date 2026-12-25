@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import numpy as np
 
-import svgwriter as svg
+import vecscript as vs
 
 WIDTH, HEIGHT = 400, 300
 INK = 220 / 255
@@ -20,13 +20,13 @@ def _picture() -> np.ndarray:
     return pixels
 
 
-def formats_drawing(*, formula: bool = True) -> svg.Document:
+def formats_drawing(*, formula: bool = True) -> vs.Document:
     """Build the feature drawing the format audit exports to every format.
 
     Parameters
     ----------
     formula : bool, optional
-        Add an ``svg.latex`` formula. Defaults to True; it is skipped when no TeX engine is available.
+        Add an ``vs.latex`` formula. Defaults to True; it is skipped when no TeX engine is available.
 
     Returns
     -------
@@ -34,13 +34,13 @@ def formats_drawing(*, formula: bool = True) -> svg.Document:
         A 400 x 300 drawing with fills, gradients, a pattern, strokes, opacity, a clip, text, an image,
         transforms, markers, a grid, a star and a formula.
     """
-    doc = svg.Document(WIDTH, HEIGHT)
+    doc = vs.Document(WIDTH, HEIGHT)
     doc.rect(0, 0, WIDTH, HEIGHT, fill="white")
-    doc.add(svg.paths.grid(10, 10, 180, 120, spacing=20, stroke="#94a3b8", stroke_width=1, fill="none"))
+    doc.add(vs.paths.grid(10, 10, 180, 120, spacing=20, stroke="#94a3b8", stroke_width=1, fill="none"))
     doc.rect(20, 20, 70, 40, fill="#ef4444", stroke="black", stroke_width=2)
-    doc.rect(100, 20, 80, 40, fill=svg.LinearGradient.horizontal("#facc15", "#2563eb"))
-    doc.circle(55, 100, 25, fill=svg.RadialGradient(svg.Stop(0, "white"), svg.Stop(1, "#16a34a")))
-    dots = doc.define(svg.Pattern(svg.circle(5, 5, 3, fill="#7c3aed"), width=10, height=10,
+    doc.rect(100, 20, 80, 40, fill=vs.LinearGradient.horizontal("#facc15", "#2563eb"))
+    doc.circle(55, 100, 25, fill=vs.RadialGradient(vs.Stop(0, "white"), vs.Stop(1, "#16a34a")))
+    dots = doc.define(vs.Pattern(vs.circle(5, 5, 3, fill="#7c3aed"), width=10, height=10,
                                   pattern_units="userSpaceOnUse"))
     doc.rect(100, 75, 80, 50, fill=dots, stroke="#7c3aed")
     doc.path("M210 30 L260 70 L310 30 L360 70", fill="none", stroke="#0ea5e9", stroke_width=8,
@@ -49,19 +49,19 @@ def formats_drawing(*, formula: bool = True) -> svg.Document:
              stroke_linecap="butt")
     doc.circle(240, 150, 30, fill="#ec4899", fill_opacity=0.5, stroke="#831843", stroke_width=3, stroke_opacity=0.6)
     doc.circle(270, 150, 30, fill="#3b82f6", opacity=0.5)
-    clip = doc.define(svg.ClipPath(svg.circle(340, 160, 28)))
-    doc.add(svg.Rect(340, 120, 40, 80, fill="#14b8a6", clip_path=clip))
-    tilted = doc.add(svg.Group(transform="rotate(20 60 200)"))
-    tilted.add(svg.rect(30, 180, 60, 30, fill="#a855f7", stroke="#3b0764", stroke_width=2))
-    head = svg.markers.arrow(6, color="#dc2626")
+    clip = doc.define(vs.ClipPath(vs.circle(340, 160, 28)))
+    doc.add(vs.Rect(340, 120, 40, 80, fill="#14b8a6", clip_path=clip))
+    tilted = doc.add(vs.Group(transform="rotate(20 60 200)"))
+    tilted.add(vs.rect(30, 180, 60, 30, fill="#a855f7", stroke="#3b0764", stroke_width=2))
+    head = vs.markers.arrow(6, color="#dc2626")
     doc.path("M110 220 Q150 160 190 220", fill="none", stroke="#dc2626", stroke_width=3, marker_end=head)
-    doc.add(svg.paths.star(240, 240, 35, 15, tips=5, fill="#fbbf24", stroke="#92400e", stroke_width=2))
-    doc.add(svg.Image(_picture(), 300, 215, 60, 60))
+    doc.add(vs.paths.star(240, 240, 35, 15, tips=5, fill="#fbbf24", stroke="#92400e", stroke_width=2))
+    doc.add(vs.Image(_picture(), 300, 215, 60, 60))
     title = doc.text("Formats audit", x=20, y=275, font_size=22, font_family="Helvetica", fill="#111827")
     title[8:13].wrap(fill="#be123c", font_weight="bold")
     if formula:
         try:
-            equation = svg.latex(r"e^{i\pi}+1=0")
+            equation = vs.latex(r"e^{i\pi}+1=0")
         except Exception:  # noqa: BLE001
             return doc
         equation.translate(20, 230)

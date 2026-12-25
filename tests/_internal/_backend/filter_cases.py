@@ -9,7 +9,7 @@ import base64
 
 import numpy as np
 
-import svgwriter as svg
+import vecscript as vs
 
 __all__ = ["ATTRIBUTES", "PRIMITIVES", "SVG_HEAD", "filtered_demo", "preset_document", "primitive_document"]
 
@@ -20,7 +20,7 @@ def _picture_uri() -> str:
     ys, xs = np.mgrid[0:16, 0:16]
     pixels = np.zeros((16, 16, 4))
     pixels[..., 0], pixels[..., 1], pixels[..., 2], pixels[..., 3] = xs / 15, ys / 15, 0.5, 1
-    return "data:image/png;base64," + base64.b64encode(svg.Image(pixels).encode("png")).decode()
+    return "data:image/png;base64," + base64.b64encode(vs.Image(pixels).encode("png")).decode()
 
 
 PRIMITIVES = {
@@ -65,9 +65,9 @@ PRIMITIVES = {
 ATTRIBUTES = {"bounding box units": 'primitiveUnits="objectBoundingBox"', "srgb": 'color-interpolation-filters="sRGB"'}
 
 
-def primitive_document(name: str) -> svg.Document:
+def primitive_document(name: str) -> vs.Document:
     body = PRIMITIVES[name].format(picture=_picture_uri())
-    return svg.Document.from_string(
+    return vs.Document.from_string(
         f'{SVG_HEAD}<defs><linearGradient id="g"><stop offset="0" stop-color="#3b82f6"/>'
         '<stop offset="1" stop-color="#facc15"/></linearGradient><circle id="target" cx="40" cy="40" r="15" '
         f'fill="orange"/></defs><filter id="f" {ATTRIBUTES.get(name, "")}>{body}</filter>'
@@ -77,30 +77,30 @@ def primitive_document(name: str) -> svg.Document:
         '<circle cx="75" cy="55" r="22" fill="url(#g)" stroke="navy" stroke-width="2"/></g></g></svg>')
 
 
-def preset_document(name: str, transform: str | None = None) -> svg.Document:
-    doc = svg.Document(120, 90)
+def preset_document(name: str, transform: str | None = None) -> vs.Document:
+    doc = vs.Document(120, 90)
     doc.rect(0, 0, 120, 90, fill="#f1f5f9")
-    group = doc.add(svg.Group(filter=svg.filters.get(name)(), transform=transform))
-    group.add(svg.rect(20, 15, 50, 40, fill="#ef4444", rx=6))
-    group.add(svg.circle(75, 55, 22, fill=svg.LinearGradient.horizontal("#3b82f6", "#facc15")))
+    group = doc.add(vs.Group(filter=vs.filters.get(name)(), transform=transform))
+    group.add(vs.rect(20, 15, 50, 40, fill="#ef4444", rx=6))
+    group.add(vs.circle(75, 55, 22, fill=vs.LinearGradient.horizontal("#3b82f6", "#facc15")))
     return doc
 
 
 
 
-def filtered_demo() -> svg.Document:
+def filtered_demo() -> vs.Document:
     """A drawing using filters the way the demos do: shadows, a glow, a bevel, noise and a blurred image."""
     ys, xs = np.mgrid[0:24, 0:24]
     pixels = np.zeros((24, 24, 4), np.uint8)
     pixels[..., 0], pixels[..., 1], pixels[..., 2], pixels[..., 3] = xs * 10, ys * 10, 160, 255
-    doc = svg.Document(320, 200)
-    doc.rect(0, 0, 320, 200, fill=svg.LinearGradient.vertical("#e0f2fe", "#f8fafc"))
-    doc.rect(20, 20, 120, 70, fill="white", rx=10, filter=svg.filters.drop_shadow(3, 4, blur=4))
-    doc.circle(220, 60, 32, fill="#f59e0b", filter=svg.filters.glow(5, color="#fde68a"))
-    doc.rect(170, 110, 120, 60, fill="#6366f1", rx=8, filter=svg.filters.bevel())
-    doc.rect(20, 110, 120, 60, fill="#10b981", filter=svg.filters.grain())
-    picture = doc.add(svg.Image(pixels, 40, 30, 60, 50))
-    picture.filter = svg.filters.blur(1.5)
-    group = doc.add(svg.Group(filter=svg.filters.sepia(), transform="rotate(-8 80 140)"))
-    group.add(svg.circle(80, 140, 18, fill="#ef4444"))
+    doc = vs.Document(320, 200)
+    doc.rect(0, 0, 320, 200, fill=vs.LinearGradient.vertical("#e0f2fe", "#f8fafc"))
+    doc.rect(20, 20, 120, 70, fill="white", rx=10, filter=vs.filters.drop_shadow(3, 4, blur=4))
+    doc.circle(220, 60, 32, fill="#f59e0b", filter=vs.filters.glow(5, color="#fde68a"))
+    doc.rect(170, 110, 120, 60, fill="#6366f1", rx=8, filter=vs.filters.bevel())
+    doc.rect(20, 110, 120, 60, fill="#10b981", filter=vs.filters.grain())
+    picture = doc.add(vs.Image(pixels, 40, 30, 60, 50))
+    picture.filter = vs.filters.blur(1.5)
+    group = doc.add(vs.Group(filter=vs.filters.sepia(), transform="rotate(-8 80 140)"))
+    group.add(vs.circle(80, 140, 18, fill="#ef4444"))
     return doc

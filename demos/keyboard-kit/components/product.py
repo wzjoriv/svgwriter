@@ -6,8 +6,8 @@ from dataclasses import replace
 
 import numpy as np
 
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 
 from .keyboard import positions, read_layout
 from .keycap import PROFILES, Style, legends
@@ -57,9 +57,9 @@ def rounded_block(width: float, depth: float, height: float, radius: float, *, i
     return block
 
 
-def product_shot(layout: str, colors: Callable[[dict[str, str]], tuple[svg.Color, svg.Color, svg.Color]], *,
-                 style: Style, palette: Mapping[str, svg.Color], brand: str, lights: tuple[svg.Color, svg.Color],
-                 width: float, iso: bool = False, glow: svg.Color | None = None) -> svg.Group:
+def product_shot(layout: str, colors: Callable[[dict[str, str]], tuple[vs.Color, vs.Color, vs.Color]], *,
+                 style: Style, palette: Mapping[str, vs.Color], brand: str, lights: tuple[vs.Color, vs.Color],
+                 width: float, iso: bool = False, glow: vs.Color | None = None) -> vs.Group:
     """The keyboard of *layout* in 3D, *width* px wide, with a soft shadow where it meets the desk.
 
     *colors* gives a key's top, side and legend colors, as the flat keyboard paints them; the legends
@@ -76,7 +76,7 @@ def product_shot(layout: str, colors: Callable[[dict[str, str]], tuple[svg.Color
     case_w, case_d = across + 2 * rim, deep + 2 * rim + strip
     back = -deep / 2 - 0.85
     gap = 0.04
-    name = svg.text(brand, font_family=style.font, font_weight=700, font_size=0.22 * PX,
+    name = vs.text(brand, font_family=style.font, font_weight=700, font_size=0.22 * PX,
                     letter_spacing=0.02 * PX).as_role("badge_ink")
     plate_w = name.bbox.width / PX + 0.36
 
@@ -84,7 +84,7 @@ def product_shot(layout: str, colors: Callable[[dict[str, str]], tuple[svg.Color
     board = world.add(scene3d.Group3D())
     body = board.add(rounded_block(case_w, case_d, DEPTH, 0.3, inset=0.03, material=scene3d.Lambert(palette["case"])))
     body.translate(0, -DEPTH, -strip / 2)
-    well = scene3d.Lambert(palette["plate"]) if glow is None else scene3d.Flat(glow.mix(svg.Color("black"), 0.35))
+    well = scene3d.Lambert(palette["plate"]) if glow is None else scene3d.Flat(glow.mix(vs.Color("black"), 0.35))
     board.add(rounded_block(across + 0.12, deep + 0.12, PLATE, 0.08, material=well))
     badge = board.add(rounded_block(plate_w, 0.42, 0.03, 0.14, material=scene3d.Lambert(palette["badge"])))
     badge.translate(-across / 2 + plate_w / 2, 0, back)
@@ -114,22 +114,22 @@ def product_shot(layout: str, colors: Callable[[dict[str, str]], tuple[svg.Color
     def at(x: float, y: float, z: float) -> np.ndarray:
         return np.array(view.project(tuple((placed @ (x, y, z, 1.0))[:3])))
 
-    def decal(item: svg.Element, center: tuple[float, float, float], size: tuple[float, float]) -> svg.Element:
+    def decal(item: vs.Element, center: tuple[float, float, float], size: tuple[float, float]) -> vs.Element:
         (cx, cy, cz), (w, d) = center, size
         origin = at(cx - w / 2, cy, cz - d / 2)
         u = (at(cx + w / 2, cy, cz - d / 2) - origin) / (w * PX)
         v = (at(cx - w / 2, cy, cz + d / 2) - origin) / (d * PX)
-        return item.apply(svg.Matrix(u[0], u[1], v[0], v[1], origin[0], origin[1]))
+        return item.apply(vs.Matrix(u[0], u[1], v[0], v[1], origin[0], origin[1]))
 
-    shot = svg.Group()
+    shot = vs.Group()
     outline = [(x * case_w / 2, -DEPTH, z * case_d / 2 - strip / 2) for x, z in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
     footprint = [at(*corner) for corner in outline]
     spread = view.bbox.width
-    shadow = svg.polygon([tuple(point + (0, spread * 0.008)) for point in footprint], fill="black", opacity=0.3)
-    shadow.filter = svg.filters.blur(spread * 0.012)
+    shadow = vs.polygon([tuple(point + (0, spread * 0.008)) for point in footprint], fill="black", opacity=0.3)
+    shadow.filter = vs.filters.blur(spread * 0.012)
     shot += shadow
     shot += view
-    label = svg.VStack(name, width=plate_w * PX, height=0.42 * PX, align="center", justify="center")
+    label = vs.VStack(name, width=plate_w * PX, height=0.42 * PX, align="center", justify="center")
     shot += decal(label, (-across / 2 + plate_w / 2, 0.03, back), (plate_w, 0.42))
     scaled = replace(style, size=PX, legend=style.legend * PX / style.size)
     for key, ink, center, (w, d) in tops:

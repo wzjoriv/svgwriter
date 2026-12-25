@@ -3,8 +3,8 @@
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 
 PX_PER_MM = 96 / 25.4
 
@@ -16,7 +16,7 @@ def _close(value: float, expected: float) -> bool:
 def test_a_world_is_in_pixels_unless_told() -> None:
     assert scene3d.World().unit == "px"
     assert scene3d.World(unit="mm").unit == "mm"
-    assert scene3d.World(unit=svg.Unit.CM).unit == "cm"
+    assert scene3d.World(unit=vs.Unit.CM).unit == "cm"
 
 
 @pytest.mark.parametrize("unit", ["em", "%", "km", ""])
@@ -54,7 +54,7 @@ def test_shapes_made_with_plain_numbers_keep_nothing() -> None:
 
 
 def test_a_curve_tolerance_given_as_a_length_cuts_in_the_world_unit() -> None:
-    disc = scene3d.extrude(svg.circle(0, 0, 10), "1mm", tolerance="0.01mm")
+    disc = scene3d.extrude(vs.circle(0, 0, 10), "1mm", tolerance="0.01mm")
     scene3d.World(unit="mm").add(disc)
     assert disc.bbox.depth == 1.0
     assert disc.bbox.width == pytest.approx(20.0, abs=0.02)
@@ -62,7 +62,7 @@ def test_a_curve_tolerance_given_as_a_length_cuts_in_the_world_unit() -> None:
 
 def test_a_mesh_from_lengths_and_its_moved_copy_settle() -> None:
     triangle = scene3d.Mesh([["1cm", 0, 0], [0, "1cm", 0], [0, 0, 0]], [[0, 1, 2]])
-    moved = triangle.transformed(svg.Matrix3D.translate(5, 0, 0))
+    moved = triangle.transformed(vs.Matrix3D.translate(5, 0, 0))
     world = scene3d.World(unit="mm")
     world.add(triangle, moved)
     assert triangle.vertices.max() == 10.0
@@ -88,7 +88,7 @@ def test_turns_and_scales_keep_what_a_move_by_lengths_kept() -> None:
     node = scene3d.Node().translate("1cm", 0, 0).rotate_y(90).scale(2)
     scene3d.World(unit="mm").add(node)
     assert node.position.x == pytest.approx(10.0)
-    assert np.allclose(np.asarray(node.t)[:3, :3], 2 * np.asarray(svg.Matrix3D.rotate_y(90))[:3, :3])
+    assert np.allclose(np.asarray(node.t)[:3, :3], 2 * np.asarray(vs.Matrix3D.rotate_y(90))[:3, :3])
 
 
 def test_placing_beside_a_shape_made_from_lengths_settles_with_both() -> None:

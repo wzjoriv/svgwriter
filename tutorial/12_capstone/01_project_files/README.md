@@ -9,10 +9,10 @@ command for you and shows what it wrote. The project is made in a folder called 
 file. In your own terminal the whole workflow is:
 
 ```console
-$ svgwriter new book-club --preset social
+$ vecscript new book-club --preset social
 $ cd book-club
-$ svgwriter preview      # a live page in your browser that redraws when you save a file
-$ svgwriter build        # writes every output into output/
+$ vecscript preview      # a live page in your browser that redraws when you save a file
+$ vecscript build        # writes every output into output/
 ```
 
 ```python
@@ -21,24 +21,24 @@ import subprocess
 import sys
 from pathlib import Path
 
-import svgwriter as svg
+import vecscript as vs
 
 
-def svgwriter(command: str, cwd: str | Path = ".") -> None:
-    """Run `svgwriter <command>` as you would in a terminal and print what it says."""
-    done = subprocess.run([sys.executable, "-m", "svgwriter", *command.split()], cwd=cwd, check=True,
+def vecscript(command: str, cwd: str | Path = ".") -> None:
+    """Run `vecscript <command>` as you would in a terminal and print what it says."""
+    done = subprocess.run([sys.executable, "-m", "vecscript", *command.split()], cwd=cwd, check=True,
                           capture_output=True, text=True)
     print(done.stdout.strip())
 ```
 
-`svgwriter presets` lists the starting points: a poster, slides, a logo, an icon set, social cards and more.
+`vecscript presets` lists the starting points: a poster, slides, a logo, an icon set, social cards and more.
 
 ```console
-$ svgwriter presets
+$ vecscript presets
 ```
 
 ```python
-svgwriter("presets")
+vecscript("presets")
 ```
 
 ```text
@@ -50,19 +50,19 @@ social       Social media cards from one design: 1200x630 link preview and 1080x
 logo         A logo and its app files: SVG, PNG icon sizes, favicon ICO, macOS ICNS and web manifest
 icons        An icon set on a 24x24 grid: one SVG per icon, a sprite and PNG previews
 diagram      Boxes and arrows laid out on a grid from a TOML file; SVG, PNG and PDF
-chart        A line chart drawn from a CSV file with svgwriter shapes; SVG, PNG and PDF
+chart        A line chart drawn from a CSV file with vecscript shapes; SVG, PNG and PDF
 ```
 
-`svgwriter new` makes a project folder from one of them. Here the `social` preset.
+`vecscript new` makes a project folder from one of them. Here the `social` preset.
 
 ```console
-$ svgwriter new 01_book_club --preset social
+$ vecscript new 01_book_club --preset social
 ```
 
 ```python
 FOLDER = Path("01_book_club")
 shutil.rmtree(FOLDER, ignore_errors=True)
-svgwriter("new 01_book_club --preset social")
+vecscript("new 01_book_club --preset social")
 for path in sorted(FOLDER.rglob("*")):
     if path.is_file():
         print(path.relative_to(FOLDER).as_posix())
@@ -70,7 +70,7 @@ for path in sorted(FOLDER.rglob("*")):
 
 ```text
 created 01_book_club
-next: cd 01_book_club && svgwriter preview
+next: cd 01_book_club && vecscript preview
 .gitignore
 assets/data/post.toml
 components/__init__.py
@@ -78,25 +78,25 @@ components/card.py
 content.py
 main.py
 README.md
-svgwriter.toml
+vecscript.toml
 theme.toml
 ```
 
-Every project has the same layout: `svgwriter.toml` says what to build, `main.py` draws, `theme.toml` holds
+Every project has the same layout: `vecscript.toml` says what to build, `main.py` draws, `theme.toml` holds
 the colors and fonts, `components/` the reusable pieces and `assets/data/` the words and numbers.
 Build it as it comes. `--format` limits the build to one file type and can be repeated; without it
 `build` writes every format the project lists, into `output/`. Run it inside the project folder.
 
 ```console
 $ cd 01_book_club
-$ svgwriter build --format svg
+$ vecscript build --format svg
 ```
 
 ```python
-svgwriter("build --format svg", cwd=FOLDER)
+vecscript("build --format svg", cwd=FOLDER)
 built = sorted((FOLDER / "output").glob("*.svg"))
 print([path.name for path in built])
-svg.Document.open(built[0])
+vs.Document.open(built[0])
 ```
 
 ```text
@@ -118,9 +118,9 @@ tagline = "Chapters 1 to 5, Thursday at seven"
 handle = "@riverside-readers"
 '''
 (FOLDER / "assets" / "data" / "post.toml").write_text(POST, encoding="utf-8")
-svgwriter("build --format svg", cwd=FOLDER)
+vecscript("build --format svg", cwd=FOLDER)
 link_card = next(path for path in (FOLDER / "output").glob("*.svg") if path.name.endswith("link.svg"))
-svg.Document.open(link_card)
+vs.Document.open(link_card)
 ```
 
 ```text
@@ -134,7 +134,7 @@ The colors live in `theme.toml`. Change the palette there and every card follows
 repeating `--format`.
 
 ```console
-$ svgwriter build --format svg --format png
+$ vecscript build --format svg --format png
 ```
 
 ```python
@@ -143,10 +143,10 @@ text = theme_file.read_text(encoding="utf-8")
 text = text.replace('primary = "#9a3412"', 'primary = "#0f766e"').replace('accent = "#ea580c"',
                                                                          'accent = "#14b8a6"')
 theme_file.write_text(text, encoding="utf-8")
-svgwriter("build --format svg --format png", cwd=FOLDER)
+vecscript("build --format svg --format png", cwd=FOLDER)
 cards = sorted((FOLDER / "output").iterdir())
 print([path.name for path in cards])
-svg.Document.open(next(path for path in cards if path.name.endswith("link.svg")))
+vs.Document.open(next(path for path in cards if path.name.endswith("link.svg")))
 ```
 
 ```text
@@ -164,9 +164,9 @@ the page size. Here they are side by side, each scaled to 315 units tall, the sq
 wide one.
 
 ```python
-wide = svg.Document.open(next(path for path in cards if path.name.endswith("link.svg")))
-square = svg.Document.open(next(path for path in cards if path.name.endswith("square.svg")))
-both = svg.Document()
+wide = vs.Document.open(next(path for path in cards if path.name.endswith("link.svg")))
+square = vs.Document.open(next(path for path in cards if path.name.endswith("square.svg")))
+both = vs.Document()
 left = both.add(wide).scale(0.5)
 both.add(square).scale(315 / 1080).right_of(left, gap=20)
 both
@@ -174,7 +174,7 @@ both
 
 <p align="center"><img src="outputs/13-1.svg" alt="Figure 4 of Project files" width="480"></p>
 
-Save the picture. To keep going, open `01_book_club` in your editor and run `svgwriter preview` inside it:
+Save the picture. To keep going, open `01_book_club` in your editor and run `vecscript preview` inside it:
 the page redraws every time you save a file.
 Next: [12.2 Logo](../02_logo/) makes an app logo and every icon file it needs.
 

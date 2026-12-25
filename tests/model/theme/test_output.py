@@ -6,15 +6,15 @@ import warnings
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
-LIGHT = svg.themes.get("default")
-DARK = svg.themes.get("default").dark
+LIGHT = vs.themes.get("default")
+DARK = vs.themes.get("default").dark
 SOFT = {"tile": {"fill": "{palette.surface}", "effect": {"name": "drop_shadow", "blur": 3}}}
 
 
-def _tiles(theme: svg.Theme, count: int = 2) -> svg.Document:
-    doc = svg.Document(120, 60, theme=theme)
+def _tiles(theme: vs.Theme, count: int = 2) -> vs.Document:
+    doc = vs.Document(120, 60, theme=theme)
     for index in range(count):
         doc.rect(10 + 50 * index, 10, 40, 30).as_role("tile")
     return doc
@@ -46,7 +46,7 @@ def test_switching_the_theme_switches_effects() -> None:
 
 def test_an_elements_own_filter_wins() -> None:
     doc = _tiles(LIGHT.replace(roles=SOFT), 1)
-    doc.root.children[-1].filter = svg.filters.blur(2)
+    doc.root.children[-1].filter = vs.filters.blur(2)
     out = doc.to_string()
     assert out.count("<filter") == 1 and "feGaussianBlur" in out and "feOffset" not in out
 
@@ -71,7 +71,7 @@ def test_office_export_takes_role_effects_like_filters(tmp_path) -> None:
     pytest.importorskip("pptx")
     path = tmp_path / "deck.pptx"
     doc = _tiles(LIGHT.replace(roles=SOFT), 1)
-    with pytest.warns(svg.errors.ExportLossWarning, match="1 element with filters or masks drawn as an image"):
+    with pytest.warns(vs.errors.ExportLossWarning, match="1 element with filters or masks drawn as an image"):
         doc.save(path)
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
@@ -97,7 +97,7 @@ def test_pattern_role_carries_its_own_roles() -> None:
 
 
 def test_paint_element_is_copied_each_output() -> None:
-    paint = svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue"))
+    paint = vs.LinearGradient(vs.Stop(0, "red"), vs.Stop(1, "blue"))
     doc = _tiles(LIGHT.replace(roles={"tile": {"fill": paint}}), 1)
     assert 'id="role-tile-fill"' in doc.to_string()
     paint.children[0].set("stop-color", "green")
@@ -108,7 +108,7 @@ def test_paint_element_is_copied_each_output() -> None:
 def test_reopened_file_does_not_duplicate_the_paint() -> None:
     theme = LIGHT.replace(roles={"tile": {"fill": {"gradient": "theme"}}})
     text = _tiles(theme, 1).to_string()
-    again = svg.Document.from_string(text, theme=theme)
+    again = vs.Document.from_string(text, theme=theme)
     assert again.to_string().count('id="role-tile-fill"') == 1
 
 
@@ -116,7 +116,7 @@ def test_state_roles_write_pseudo_class_rules() -> None:
     theme = LIGHT.replace(roles={"button": {"fill": "{palette.primary}"},
                                  "button.hover": {"fill": "{palette.accent}"},
                                  "button.active": {"opacity": 0.8}, "button.focus": {"stroke": "{palette.link}"}})
-    doc = svg.Document(60, 30, theme=theme)
+    doc = vs.Document(60, 30, theme=theme)
     doc.rect(0, 0, 60, 30).as_role("button")
     out = doc.to_string()
     assert ".role-button { fill:#0f766e }" in out
@@ -126,21 +126,21 @@ def test_state_roles_write_pseudo_class_rules() -> None:
 
 def test_state_rules_wait_for_their_role() -> None:
     theme = LIGHT.replace(roles={"box.hover": {"fill": "red"}})
-    doc = svg.Document(60, 30, theme=theme)
+    doc = vs.Document(60, 30, theme=theme)
     doc.circle(5, 5, 2).as_role("dot")
     assert ":hover" not in doc.to_string()
 
 
 def test_state_sheet_reopens() -> None:
     theme = LIGHT.replace(name="states", roles={"box.hover": {"fill": "#123456"}})
-    doc = svg.Document(60, 30, theme=theme)
+    doc = vs.Document(60, 30, theme=theme)
     doc.rect(0, 0, 60, 30).as_role("box")
-    reopened = svg.Document.from_string(doc.to_string())
+    reopened = vs.Document.from_string(doc.to_string())
     assert str(reopened.theme.style("box.hover")) == "fill:#123456"
 
 
 def test_hover_interactions_resolve_theme_values() -> None:
-    doc = svg.Document(60, 30, color_scheme="dark")
+    doc = vs.Document(60, 30, color_scheme="dark")
     doc.rect(0, 0, 20, 20, id="a").interact.hover(fill="{palette.accent}")
     doc.rect(30, 0, 20, 20, id="b").interact.highlight(stroke="{palette.primary}")
     out = doc.to_string()

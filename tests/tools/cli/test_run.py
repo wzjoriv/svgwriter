@@ -9,12 +9,12 @@ from typing import Any
 import pytest
 from click.testing import CliRunner
 
-from svgwriter.tools.cli import app, main
-from svgwriter.tools.cli._run import run_script, split_target
+from vecscript.tools.cli import app, main
+from vecscript.tools.cli._run import run_script, split_target
 
 DRAWING = """import warnings
-import svgwriter as svg
-doc = svg.Document(40, 40)
+import vecscript as vs
+doc = vs.Document(40, 40)
 doc.circle(20, 20, 10, fill="gold")
 print("drawn")
 warnings.warn("careful")
@@ -70,15 +70,15 @@ def test_warning_carries_its_script_line(runner: CliRunner, script: Path) -> Non
     assert warning == {"type": "UserWarning", "message": "careful", "file": str(script), "line": 6}
 
 
-def test_svgwriter_warning_maps_to_the_calling_line(runner: CliRunner, script: Path) -> None:
-    script.write_text("import warnings\nimport svgwriter as svg\n\ndef helper():\n"
-                      "    warnings.warn('deep', stacklevel=3)\n\ndoc = svg.Document(5, 5)\nhelper()\n")
+def test_vecscript_warning_maps_to_the_calling_line(runner: CliRunner, script: Path) -> None:
+    script.write_text("import warnings\nimport vecscript as vs\n\ndef helper():\n"
+                      "    warnings.warn('deep', stacklevel=3)\n\ndoc = vs.Document(5, 5)\nhelper()\n")
     (warning,) = _report(runner, str(script))[1]["warnings"]
     assert warning["line"] == 5
 
 
 def test_syntax_error(runner: CliRunner, script: Path) -> None:
-    script.write_text("import svgwriter as svg\ndoc = (\n")
+    script.write_text("import vecscript as vs\ndoc = (\n")
     status, report = _report(runner, str(script))
     assert status == 1 and report["ok"] is False and report["outputs"] == []
     error = report["error"]
@@ -88,7 +88,7 @@ def test_syntax_error(runner: CliRunner, script: Path) -> None:
 
 
 def test_runtime_error_maps_to_the_script_line(runner: CliRunner, script: Path) -> None:
-    script.write_text("import svgwriter as svg\ndoc = svg.Document(5, 5)\n\ndef draw():\n    return doc.nothing\n\ndraw()\n")
+    script.write_text("import vecscript as vs\ndoc = vs.Document(5, 5)\n\ndef draw():\n    return doc.nothing\n\ndraw()\n")
     status, report = _report(runner, str(script))
     error = report["error"]
     assert status == 1
@@ -106,16 +106,16 @@ def test_runtime_error_without_json_is_located(runner: CliRunner, script: Path) 
 
 def test_stdin_script_and_named_function(runner: CliRunner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
-    code = "import svgwriter as svg\n\ndef main():\n    return svg.Document(8, 8)\n"
+    code = "import vecscript as vs\n\ndef main():\n    return vs.Document(8, 8)\n"
     status, report = _report(runner, "-:main", stdin=code)
     assert status == 0 and report["script"] == "<stdin>" and 'width="8"' in report["outputs"][0]["data"]
-    status, report = _report(runner, "-", stdin="import svgwriter as svg\nd = svg.Document(5, 5)\nraise ValueError('no')\n")
+    status, report = _report(runner, "-", stdin="import vecscript as vs\nd = vs.Document(5, 5)\nraise ValueError('no')\n")
     assert status == 1 and report["error"]["file"] == "<stdin>" and report["error"]["line"] == 3
 
 
 def test_last_shown_picture_is_the_drawing(runner: CliRunner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
-    status, report = _report(runner, "-", stdin="import svgwriter as svg\nsvg.circle(5, 5, 4, fill='red').show()\n")
+    status, report = _report(runner, "-", stdin="import vecscript as vs\nvs.circle(5, 5, 4, fill='red').show()\n")
     assert status == 0 and "<circle" in report["outputs"][0]["data"]
 
 
@@ -170,14 +170,14 @@ def test_usage_errors(capsys: pytest.CaptureFixture[str], script: Path) -> None:
 def test_script_modules_reload_between_runs(script: Path) -> None:
     helper = script.parent / "helper_mod.py"
     helper.write_text("SIZE = 5\n")
-    script.write_text("import svgwriter as svg\nfrom helper_mod import SIZE\ndoc = svg.Document(SIZE, SIZE)\n")
+    script.write_text("import vecscript as vs\nfrom helper_mod import SIZE\ndoc = vs.Document(SIZE, SIZE)\n")
     assert 'width="5"' in run_script(str(script), embed=True)[1]["outputs"][0]["data"]
     helper.write_text("SIZE = 7\n")
     assert 'width="7"' in run_script(str(script), embed=True)[1]["outputs"][0]["data"]
 
 
 def test_watch_runs_again_on_save(runner: CliRunner, script: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    import svgwriter.tools.cli._run as module
+    import vecscript.tools.cli._run as module
 
     ticks = iter(range(3))
 

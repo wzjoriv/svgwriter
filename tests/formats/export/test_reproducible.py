@@ -7,19 +7,19 @@ import zipfile
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 from tests.formats.export.formats_drawing import formats_drawing
 
 
 def _document():
-    doc = svg.Document(120, 60)
+    doc = vs.Document(120, 60)
     doc.rect(x=0, y=0, width=120, height=60, fill="red")
     doc.text("Hello", x=10, y=30, font_size=14)
     return doc
 
 
 def _linked():
-    return svg.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="50">'
+    return vs.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg" width="100" height="50">'
                                     '<a href="https://example.com"><rect width="50" height="20"/></a></svg>')
 
 
@@ -56,9 +56,9 @@ def _drawing():
     doc = formats_drawing(formula=False)
     doc.root.set("width", "105mm")
     doc.root.set("height", "78.75mm")
-    doc.add(svg.HStack(svg.rect(0, 0, 20, 10, fill="teal"),
-                       svg.Cascade(*[svg.rect(0, 0, 8, 12) for _ in range(3)], rotate=(-9, 9), seed=4), gap=3))
-    doc.add(svg.paths.star(380, 20, 12, 5, fill="gold")).animate.fade_in(duration=1)
+    doc.add(vs.HStack(vs.rect(0, 0, 20, 10, fill="teal"),
+                       vs.Cascade(*[vs.rect(0, 0, 8, 12) for _ in range(3)], rotate=(-9, 9), seed=4), gap=3))
+    doc.add(vs.paths.star(380, 20, 12, 5, fill="gold")).animate.fade_in(duration=1)
     return doc
 
 
@@ -71,10 +71,10 @@ def _written(doc, fmt):
 
 
 def test_no_export_changes_what_another_writes():
-    names = [name for name in svg.registry.format.list()
-             if svg.registry.format.get(name).writable and not svg.registry.format.get(name).timed]
+    names = [name for name in vs.registry.format.list()
+             if vs.registry.format.get(name).writable and not vs.registry.format.get(name).timed]
     with warnings.catch_warnings():
-        warnings.simplefilter("ignore", svg.errors.ExportLossWarning)
+        warnings.simplefilter("ignore", vs.errors.ExportLossWarning)
         alone = {name: _written(_drawing(), name) for name in names}
         for order in (names, names[::-1]):
             doc = _drawing()

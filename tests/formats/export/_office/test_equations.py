@@ -4,10 +4,10 @@ import zipfile
 import pytest
 from lxml import etree
 
-import svgwriter as svg
+import vecscript as vs
 
 pytest.importorskip("latex2mathml")
-from svgwriter._internal._math._omml import latex_to_omml  # noqa: E402
+from vecscript._internal._math._omml import latex_to_omml  # noqa: E402
 
 M = "{http://schemas.openxmlformats.org/officeDocument/2006/math}"
 ORDER = {
@@ -99,18 +99,18 @@ def test_unconvertible_source_raises_value_error():
 
 
 def _formula_doc():
-    doc = svg.Document(300, 120)
+    doc = vs.Document(300, 120)
     doc.rect(5, 5, 50, 50, fill="red")
-    doc.add(svg.latex(r"\frac{a}{b} + x^2", engine="mathtext")).scale(2).place(150, 60)
+    doc.add(vs.latex(r"\frac{a}{b} + x^2", engine="mathtext")).scale(2).place(150, 60)
     return doc
 
 
 def test_latex_remembers_its_source():
-    group = svg.latex("x^2", engine="mathtext", display=True)
+    group = vs.latex("x^2", engine="mathtext", display=True)
     assert group.get("data-latex") == "x^2" and float(group.get("data-math-size")) == pytest.approx(12)
-    doc = svg.Document(10, 10)
+    doc = vs.Document(10, 10)
     doc.add(group)
-    again = svg.Document.from_string(doc.to_string())
+    again = vs.Document.from_string(doc.to_string())
     assert again[0].get("data-latex") == "x^2"
 
 
@@ -128,7 +128,7 @@ def test_pptx_writes_an_editable_equation_where_the_formula_was():
     _check(math[0])
     size = math.find(".//{http://schemas.openxmlformats.org/drawingml/2006/main}rPr").get("sz")
     assert int(size) == 1500
-    back = svg.formats.reader("pptx").read(data)
+    back = vs.formats.reader("pptx").read(data)
     assert [e.tag for e in back] == ["path", "g"] and back[1].get("data-latex") == r"\frac{a}{b}+x^{2}"
     box = back[1].bbox
     assert (box.x + box.width / 2, box.y + box.height / 2) == pytest.approx((150, 60), abs=0.5)
@@ -139,17 +139,17 @@ def test_pptx_equations_fall_back_to_their_characters(monkeypatch):
     data = _formula_doc().export("pptx")
 
     def fail(*args, **kwargs):
-        raise svg.errors.DiagramToolError("no engine")
+        raise vs.errors.DiagramToolError("no engine")
 
-    monkeypatch.setattr("svgwriter.library.math.latex", fail)
-    back = svg.formats.reader("pptx").read(data)
+    monkeypatch.setattr("vecscript.library.math.latex", fail)
+    back = vs.formats.reader("pptx").read(data)
     assert back[1][0].tag == "text" and back[1][0].text_content == "ab+x2"
 
 
 def test_pptx_falls_back_to_outlines_when_the_source_does_not_convert():
     pptx = pytest.importorskip("pptx")
-    doc = svg.Document(100, 50)
-    group = doc.add(svg.latex("x", engine="mathtext"))
+    doc = vs.Document(100, 50)
+    group = doc.add(vs.latex("x", engine="mathtext"))
     group.set("data-latex", r"\frac{1}")
     shapes = list(pptx.Presentation(io.BytesIO(doc.export("pptx"))).slides[0].shapes)
     assert shapes and all(s.name != "Equation" for s in shapes)
@@ -170,14 +170,14 @@ def test_docx_floats_equations_over_the_shapes():
     offset = equation.find(f"{wp}positionH/{wp}posOffset")
     assert int(offset.text) / 9525 == pytest.approx(150 - 0.5 * int(equation.find(f"{wp}extent").get("cx"))
                                                     / 9525, abs=1)
-    back = svg.formats.reader("docx").read(data)
+    back = vs.formats.reader("docx").read(data)
     assert [e.tag for e in back] == ["path", "g"] and "x" in back[1][0].text_content
 
 
 def test_docx_with_only_a_formula_writes_an_equation_paragraph():
     docx = pytest.importorskip("docx")
-    doc = svg.Document(100, 40)
-    doc.add(svg.latex("a^2 + b^2 = c^2", engine="mathtext"))
+    doc = vs.Document(100, 40)
+    doc.add(vs.latex("a^2 + b^2 = c^2", engine="mathtext"))
     data = doc.export("docx")
     out = docx.Document(io.BytesIO(data))
     assert not out.inline_shapes

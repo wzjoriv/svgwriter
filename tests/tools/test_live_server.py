@@ -3,8 +3,8 @@ from http.server import BaseHTTPRequestHandler
 
 import pytest
 
-from svgwriter.tools._live import ExclusiveServer
-from svgwriter.tools.show._server import ShowServer
+from vecscript.tools._live import ExclusiveServer
+from vecscript.tools.show._server import ShowServer
 
 
 def test_both_servers_share_the_exclusive_bind() -> None:

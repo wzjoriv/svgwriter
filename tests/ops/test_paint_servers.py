@@ -3,7 +3,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 LIME = (0.0, 1.0, 0.0, 1.0)
 BLUE = (0.0, 0.0, 1.0, 1.0)
@@ -11,7 +11,7 @@ WHITE = (1.0, 1.0, 1.0, 1.0)
 
 
 def draw(body: str, size: int = 100) -> np.ndarray:
-    doc = svg.Document.from_string(
+    doc = vs.Document.from_string(
         f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" '
         f'width="{size}" height="{size}">{body}</svg>')
     return doc.rasterize(background="white")

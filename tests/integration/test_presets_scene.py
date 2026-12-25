@@ -5,43 +5,43 @@ from typing import Any
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 SLIDE_PX = 40
 
 
 @pytest.fixture
 def presets():
-    @svg.registry.shape(role="accent")
-    def integration_badge(cx: float, cy: float, r: float, **kwargs: Any) -> svg.Circle:
-        return svg.circle(cx, cy, r, **kwargs)
+    @vs.registry.shape(role="accent")
+    def integration_badge(cx: float, cy: float, r: float, **kwargs: Any) -> vs.Circle:
+        return vs.circle(cx, cy, r, **kwargs)
 
-    @svg.registry.animation
-    def integration_pop(motion: svg.types.Motion, *, duration: float = 1.0) -> svg.types.Motion:
+    @vs.registry.animation
+    def integration_pop(motion: vs.types.Motion, *, duration: float = 1.0) -> vs.types.Motion:
         return motion.fade_in(duration)
 
-    @svg.registry.animation(per_frame=True)
-    def integration_slide(element: svg.types.Drawable, seconds: float, *, dx: float = SLIDE_PX) -> None:
+    @vs.registry.animation(per_frame=True)
+    def integration_slide(element: vs.types.Drawable, seconds: float, *, dx: float = SLIDE_PX) -> None:
         element.matrix = element.home.matrix
         element.translate(dx * seconds, 0)
 
-    svg.registry.size("integration-card", 320, 180)
+    vs.registry.size("integration-card", 320, 180)
     yield integration_badge
     for kind, name in (("shape", "integration_badge"), ("animation", "integration_pop"),
                        ("animation", "integration_slide"), ("size", "integration-card")):
-        getattr(svg.registry, kind).unregister(name)
+        getattr(vs.registry, kind).unregister(name)
 
 
 def scene(badge):
-    class Card(svg.video.Scene):
+    class Card(vs.video.Scene):
         size = "integration-card"
         fps = 4
         duration = 1.0
 
-        def build(self, doc: svg.Document) -> None:
-            doc.theme = svg.themes.get("default").dark
-            label = svg.text("Hi", font_size=12).as_role("text")
-            self.card = svg.HStack(badge(0, 0, 10), label, gap=6, padding=8, fill="surface")
+        def build(self, doc: vs.Document) -> None:
+            doc.theme = vs.themes.get("default").dark
+            label = vs.text("Hi", font_size=12).as_role("text")
+            self.card = vs.HStack(badge(0, 0, 10), label, gap=6, padding=8, fill="surface")
             doc += self.card
             label.animate.integration_pop(duration=0.5)
             self.card.animate.integration_slide()
@@ -66,7 +66,7 @@ def test_baking_keeps_layout_roles_and_motion(presets):
     assert baked.theme.label == "Default Dark"
     assert all(f".role-{role}" in text for role in ("surface", "accent", "text"))
     assert "<animateTransform" in text and 'attributeName="opacity"' in text
-    group = baked.snapshot(1.0).root.find(svg.Group)
+    group = baked.snapshot(1.0).root.find(vs.Group)
     assert group.matrix.map(0, 0).x == pytest.approx(SLIDE_PX)
 
 

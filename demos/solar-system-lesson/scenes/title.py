@@ -2,7 +2,7 @@
 
 from data import read_planets
 
-import svgwriter as svg
+import vecscript as vs
 
 from .base import MARGIN, LessonSlide
 
@@ -22,11 +22,11 @@ class TitleSlide(LessonSlide):
     subtitle = "Science, lesson 4: distances and sizes"
     heading_top = MARGIN + 60
 
-    def draw(self, doc: svg.Document) -> None:
+    def draw(self, doc: vs.Document) -> None:
         planets = read_planets()
         sun = doc.circle(0, 0, self.page.height * 0.3).as_role("sun")
         sun.place(self.page.center_right + (sun.r * 0.3, 0))
-        sun.filter = svg.filters.glow(sun.r * 0.12, color=doc.theme.palette["primary"])
+        sun.filter = vs.filters.glow(sun.r * 0.12, color=doc.theme.palette["primary"])
         outer = planets[-len(ORBITS):]
         for index, (scale, along, planet) in enumerate(zip(ORBITS, ON_ORBIT, outer, strict=True)):
             orbit = doc.circle(*sun.center, sun.r * scale).as_role("orbit")
@@ -36,11 +36,11 @@ class TitleSlide(LessonSlide):
                 drawn.animate.fade_in(0.6, begin=(0.3 + index * 0.15) / self.speed)
         sun.to_front()
 
-        intro = svg.text("Today we will learn", font_size=34).as_role("subtitle")
-        rows = [svg.HStack(svg.circle(0, 0, 7, fill=planet.color), svg.text(goal, font_size=30).as_role("text"),
+        intro = vs.text("Today we will learn", font_size=34).as_role("subtitle")
+        rows = [vs.HStack(vs.circle(0, 0, 7, fill=planet.color), vs.text(goal, font_size=30).as_role("text"),
                            gap=22, align="center")
                 for goal, planet in zip(GOALS, planets[1:], strict=False)]
-        goals = doc.add(svg.VStack(intro, svg.VStack(*rows, gap=26, align="start", padding=(0, 0, 0, 6)), gap=34,
+        goals = doc.add(vs.VStack(intro, vs.VStack(*rows, gap=26, align="start", padding=(0, 0, 0, 6)), gap=34,
                                    align="start"))
         goals.below(self.header, gap=self.page.height * 0.1, align="left")
         for index, row in enumerate(rows):

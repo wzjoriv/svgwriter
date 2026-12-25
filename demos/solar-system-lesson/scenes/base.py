@@ -2,12 +2,12 @@
 
 from components import starfield
 
-import svgwriter as svg
+import vecscript as vs
 
 MARGIN = 80
 
 
-class LessonSlide(svg.video.Scene):
+class LessonSlide(vs.video.Scene):
     """A 720p slide at 30 fps on a starry sky, with a fading heading kept in front.
 
     Subclasses set `title` and `subtitle` and draw their content in :meth:`draw`, placing it from `page` (the
@@ -25,7 +25,7 @@ class LessonSlide(svg.video.Scene):
         self.speed = speed
         super().__init__()
 
-    def build(self, doc: svg.Document) -> None:
+    def build(self, doc: vs.Document) -> None:
         doc.background = True
         self.page = doc.background
         doc += starfield(self.page)
@@ -35,13 +35,13 @@ class LessonSlide(svg.video.Scene):
         self.draw(doc)
         self.header.to_front()   # content drawn later must not cover the heading
 
-    def draw(self, doc: svg.Document) -> None:
+    def draw(self, doc: vs.Document) -> None:
         """Draw the slide's content on *doc*, under the heading."""
 
     @staticmethod
-    def heading(title: str, subtitle: str) -> svg.VStack:
+    def heading(title: str, subtitle: str) -> vs.VStack:
         """A title over a subtitle, fading in."""
-        block = svg.VStack(svg.text(title).as_role("title"), svg.text(subtitle).as_role("subtitle"), gap=10,
+        block = vs.VStack(vs.text(title).as_role("title"), vs.text(subtitle).as_role("subtitle"), gap=10,
                            align="start")
         block.animate.fade_in(0.8)
         return block

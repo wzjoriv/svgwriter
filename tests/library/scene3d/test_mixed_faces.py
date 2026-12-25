@@ -5,8 +5,8 @@ from typing import Literal
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 
 CORNERS = [[0, 0, 0], [2, 0, 0], [2, 2, 0], [0, 2, 0], [1, 3, 0]]
 FACES = [[0, 1, 2, 3], [3, 2, 4]]
@@ -43,17 +43,17 @@ def test_faces_need_three_corners() -> None:
 
 
 def test_mirroring_turns_each_face_by_its_own_corners() -> None:
-    mirrored = scene3d.Mesh(CORNERS, FACES).transformed(svg.Matrix3D.scale(-1, 1, 1))
+    mirrored = scene3d.Mesh(CORNERS, FACES).transformed(vs.Matrix3D.scale(-1, 1, 1))
     assert mirrored.face_list() == [[3, 2, 1, 0], [4, 2, 3]]
     assert np.allclose(mirrored.face_normals[:, 2], 1.0)
 
 
 def test_mixed_faces_and_face_colors_survive_saving(tmp_path) -> None:
-    doc = svg.Document(200, 150)
+    doc = vs.Document(200, 150)
     doc.add(scene3d.View3D(scene3d.Mesh(CORNERS, FACES, face_colors=["red", "blue"]), _camera(),
                            width=200, height=150))
     doc.save(tmp_path / "house.svg")
-    view = svg.Document.open(tmp_path / "house.svg")[0]
+    view = vs.Document.open(tmp_path / "house.svg")[0]
     assert isinstance(view, scene3d.View3D) and isinstance(view.world, scene3d.Mesh)
     assert view.world.face_colors is not None
     assert view.world.face_list() == FACES and view.world.face_colors.tolist() == [[1, 0, 0], [0, 0, 1]]

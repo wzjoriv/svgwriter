@@ -5,15 +5,15 @@ from pathlib import Path
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.errors import FFmpegNotFoundError
-from svgwriter.motion.video import Scene
+import vecscript as vs
+from vecscript.errors import FFmpegNotFoundError
+from vecscript.motion.video import Scene
 
 
-class Orbit(svg.video.Scene):
+class Orbit(vs.video.Scene):
     width, height, fps, duration = 20, 10, 4, 1.0
 
-    def build(self, doc: svg.Document) -> None:
+    def build(self, doc: vs.Document) -> None:
         self.dot = doc.circle(0, 5, 2)
 
     def step(self, seconds: float) -> None:
@@ -35,17 +35,17 @@ def test_build_runs_once_with_class_size() -> None:
 
 def test_theme_class_attribute_themes_the_built_document() -> None:
     class Night(Scene):
-        theme = svg.themes.get("default").dark
+        theme = vs.themes.get("default").dark
         width, height = 40, 30
 
-        def build(self, doc: svg.Document) -> None:
+        def build(self, doc: vs.Document) -> None:
             self.title = doc.text("Hi", x=4, y=20).as_role("title")
 
     night = Night()
     assert night.document.theme.label == "Default Dark"
     view_box = night.document.root.get("viewBox")
     assert view_box is not None and view_box.width == 40
-    with svg.themes.get("paper"):
+    with vs.themes.get("paper"):
         assert Scene().document.theme.name == "paper"
 
 
@@ -61,19 +61,19 @@ def test_frames_call_step_with_absolute_time() -> None:
 def test_render_moves_and_plays_smil() -> None:
     scene = Orbit()
     assert scene.snapshot(0.5).export("png").startswith(b"\x89PNG") and scene.dot.cx == 10
-    doc = svg.Document(10, 10)
-    doc.circle(5, 5, 1).add(svg.Animate(attribute_name="r", from_=1, to=4, dur=1))
+    doc = vs.Document(10, 10)
+    doc.circle(5, 5, 1).add(vs.Animate(attribute_name="r", from_=1, to=4, dur=1))
     smil = Scene(doc, name="pulse")
     assert smil.name == "pulse" and len(list(smil.frames())) == 30
 
 
 def test_duration_required_without_smil() -> None:
     with pytest.raises(ValueError, match="duration"):
-        next(Scene(svg.Document(4, 4)).frames())
+        next(Scene(vs.Document(4, 4)).frames())
 
 
 def test_notebook_display_is_the_animated_svg() -> None:
-    doc = svg.Document(10, 10)
+    doc = vs.Document(10, 10)
     doc.circle(5, 5, 1).animate.fade_in(1)
     scene = Scene(doc)
     assert scene._repr_svg_() == doc._repr_svg_() and "<animate" in scene._repr_svg_()
@@ -83,7 +83,7 @@ def test_notebook_display_is_the_animated_svg() -> None:
 def test_save_defaults_to_name_mp4(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
     with pytest.raises(FFmpegNotFoundError):
-        Orbit().save(encoder=svg.video.backends.ffmpeg.configure(executable="no-such-ffmpeg-xyz"))
+        Orbit().save(encoder=vs.video.backends.ffmpeg.configure(executable="no-such-ffmpeg-xyz"))
     if shutil.which("ffmpeg"):
         assert Orbit().save() == Path("Orbit.mp4") and (tmp_path / "Orbit.mp4").stat().st_size > 0
         assert Orbit().save("frames.png", renderer="raster").name == "frames_%04d.png"
@@ -92,23 +92,23 @@ def test_save_defaults_to_name_mp4(tmp_path: Path, monkeypatch: pytest.MonkeyPat
 
 def test_a_document_cannot_replace_a_scene_classes_build():
     with pytest.raises(TypeError, match="defines build"):
-        Orbit(svg.Document(20, 10))
-    assert Scene(svg.Document(20, 10)).document.root.get("viewBox").width == 20
+        Orbit(vs.Document(20, 10))
+    assert Scene(vs.Document(20, 10)).document.root.get("viewBox").width == 20
 
 
-class _Stacked(svg.video.Scene):
+class _Stacked(vs.video.Scene):
     width, height, duration = 120, 80, 1.0
 
-    def build(self, doc: svg.Document) -> None:
-        stack = svg.VStack(svg.text("Ab", font_size=20), svg.text("cd", font_size=10), gap=4)
-        stack.matrix = svg.Matrix.translate(10, 10)
+    def build(self, doc: vs.Document) -> None:
+        stack = vs.VStack(vs.text("Ab", font_size=20), vs.text("cd", font_size=10), gap=4)
+        stack.matrix = vs.Matrix.translate(10, 10)
         doc += stack
 
 
 def test_render_settles_layout_like_rasterize():
     import numpy as np
 
-    from svgwriter.model.elements.structure import Pixels
+    from vecscript.model.elements.structure import Pixels
 
     scene = _Stacked()
     png = np.rint(Pixels.decode(scene.snapshot(0.5).export("png")).rgba() * 255)
@@ -122,16 +122,16 @@ def test_frames_keep_the_transform_of_placed_text() -> None:
     import numpy as np
     import skia
 
-    class Placed(svg.video.Scene):
+    class Placed(vs.video.Scene):
         width, height, fps, duration = 120, 60, 2, 1.0
 
-        def build(self, doc: svg.Document) -> None:
+        def build(self, doc: vs.Document) -> None:
             doc.rect(0, 0, 120, 60, fill="white")
             top = doc.text("Top", font_size=16)
             top.place(10, 20, at="bottom_left")
             top.animate.fade_in(0.1)
             doc.text("Under", font_size=16).below(top, gap=6, align="left")
-            stack = svg.VStack(svg.text("One", font_size=12), svg.text("Two", font_size=12), gap=2)
+            stack = vs.VStack(vs.text("One", font_size=12), vs.text("Two", font_size=12), gap=2)
             stack.place(70, 10, at="top_left")
             doc += stack
 
@@ -139,7 +139,7 @@ def test_frames_keep_the_transform_of_placed_text() -> None:
     frame = list(scene.frames())[-1]
     pixels = np.frombuffer(frame.data, np.uint8).reshape(frame.height, frame.width, 4)
     still = Placed()
-    still.build(document := svg.Document(120, 60))
+    still.build(document := vs.Document(120, 60))
     expected = document.rasterize(background="white", snapshot=True)
     info = skia.ImageInfo.Make(expected.width(), expected.height(), skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType)
     reference = np.empty((expected.height(), expected.width(), 4), np.uint8)

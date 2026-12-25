@@ -23,7 +23,7 @@ LAYERS = {
     "tools": 8,
     "__main__": 8,
 }
-"""Layer of each top-level name under ``svgwriter``; a module may import its own layer and lower ones.
+"""Layer of each top-level name under ``vecscript``; a module may import its own layer and lower ones.
 The package root is exempt. See ``DESIGN/structure.md`` for the model."""
 
 CEILING = 435
@@ -36,7 +36,7 @@ _IMPORT = re.compile(
     rf"\s*(?:import\s+{_NAMES}|from\s+\.*\w*(?:\.\w+)*\s+import\s+(?:\(\s*(?:{_NAMES}\s*,?\s*)?|\*|{_NAMES}))\s*(?:#.*)?$"
 )
 _TYPE_CHECKING = re.compile(r"(\s*)if\s+(?:typing\.)?TYPE_CHECKING\s*:")
-_LITERAL = re.compile(r"\b(?:import_module|provider)\(\s*[\"'](svgwriter\.[\w.]+)[\"']")
+_LITERAL = re.compile(r"\b(?:import_module|provider)\(\s*[\"'](vecscript\.[\w.]+)[\"']")
 
 
 def _runtime_imports(source: str) -> ast.Module:
@@ -99,7 +99,7 @@ def upward_imports() -> tuple[tuple[str, int, str, str], ...]:
             continue
         text = path.read_text(encoding="utf-8")
         for line, target in _targets(importer, _runtime_imports(text)) + _literal_imports(text):
-            if not target.startswith("svgwriter."):
+            if not target.startswith("vecscript."):
                 continue
             module = _resolve(target)
             above = _layer(module)
@@ -155,8 +155,8 @@ def test_allowlist_is_within_the_ceiling() -> None:
 
 
 def test_every_ops_provider_names_an_ops_module() -> None:
-    from svgwriter._internal._constants import OPS_PROVIDERS
-    from svgwriter._internal._providers import provider
+    from vecscript._internal._constants import OPS_PROVIDERS
+    from vecscript._internal._providers import provider
 
     for name, module in OPS_PROVIDERS.items():
         assert module in MODULES and _layer(module) == LAYERS["ops"], f"{name}: {module} is not an ops module"

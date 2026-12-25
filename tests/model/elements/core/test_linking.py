@@ -4,17 +4,17 @@ import io
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 
-def _link(element: svg.Element) -> svg.A:
+def _link(element: vs.Element) -> vs.A:
     link = element.parent
-    assert isinstance(link, svg.A)
+    assert isinstance(link, vs.A)
     return link
 
 
 def test_link_wraps_the_element_in_place():
-    doc = svg.Document(100, 100)
+    doc = vs.Document(100, 100)
     first, second, third = doc.rect(0, 0, 5, 5), doc.rect(10, 0, 5, 5), doc.rect(20, 0, 5, 5)
     assert second.link("https://example.com") is second
     assert [c.tag for c in doc.root] == ["rect", "a", "rect"]
@@ -25,20 +25,20 @@ def test_link_wraps_the_element_in_place():
 
 
 def test_link_keeps_the_element_id_and_chains():
-    doc = svg.Document(100, 100)
+    doc = vs.Document(100, 100)
     box = doc.rect(0, 0, 5, 5, id="box").link("#x", target="_blank").translate(1, 1)
     assert box.id == "box" and _link(box).get("target") == "_blank"
 
 
 def test_link_to_an_element_gives_it_an_id():
-    doc = svg.Document(100, 100)
+    doc = vs.Document(100, 100)
     there = doc.circle(50, 50, 5)
     here = doc.rect(0, 0, 5, 5).link(there)
     assert str(_link(here).href) == f"#{there.id}"
 
 
 def test_linking_again_updates_instead_of_nesting():
-    doc = svg.Document(100, 100)
+    doc = vs.Document(100, 100)
     box = doc.rect(0, 0, 5, 5).link("https://a.example", target="_blank")
     link = _link(box)
     box.link("https://b.example")
@@ -49,13 +49,13 @@ def test_linking_again_updates_instead_of_nesting():
 
 
 def test_a_group_can_be_linked():
-    doc = svg.Document(100, 100)
-    group = doc.group(svg.rect(0, 0, 5, 5)).link("https://example.com")
+    doc = vs.Document(100, 100)
+    group = doc.group(vs.rect(0, 0, 5, 5)).link("https://example.com")
     assert _link(group).tag == "a" and len(doc.root) == 1
 
 
 def test_unlink_puts_the_element_back():
-    doc = svg.Document(100, 100)
+    doc = vs.Document(100, 100)
     first, second = doc.rect(0, 0, 5, 5), doc.rect(10, 0, 5, 5)
     first.link("#x").unlink()
     assert list(doc.root) == [first, second]
@@ -63,34 +63,34 @@ def test_unlink_puts_the_element_back():
 
 
 def test_unlink_without_a_link_does_nothing():
-    doc = svg.Document(100, 100)
+    doc = vs.Document(100, 100)
     box = doc.rect(0, 0, 5, 5)
     assert box.unlink() is box and box.parent is doc.root
-    assert svg.rect(0, 0, 1, 1).unlink().parent is None
+    assert vs.rect(0, 0, 1, 1).unlink().parent is None
 
 
 def test_unlink_leaves_the_other_children_of_a_shared_link():
-    doc = svg.Document(100, 100)
-    first, second = svg.rect(0, 0, 5, 5), svg.rect(10, 0, 5, 5)
-    link = doc.add(svg.A(first, second, href="#x"))
+    doc = vs.Document(100, 100)
+    first, second = vs.rect(0, 0, 5, 5), vs.rect(10, 0, 5, 5)
+    link = doc.add(vs.A(first, second, href="#x"))
     first.unlink()
     assert list(doc.root) == [first, link] and list(link) == [second]
 
 
 def test_a_detached_linked_element_adds_its_link():
-    doc = svg.Document(100, 100)
-    box = doc.add(svg.rect(0, 0, 5, 5).link("https://example.com"))
+    doc = vs.Document(100, 100)
+    box = doc.add(vs.rect(0, 0, 5, 5).link("https://example.com"))
     assert _link(box).tag == "a" and _link(box).parent is doc.root
 
 
 def test_a_group_wraps_instead_of_adding_a_link():
-    group = svg.group().link("https://example.com")
+    group = vs.group().link("https://example.com")
     assert len(group) == 0 and _link(group).tag == "a"
 
 
 def test_pdf_export_keeps_the_links():
     pdfium = pytest.importorskip("pypdfium2")
-    doc = svg.Document(200, 100)
+    doc = vs.Document(200, 100)
     there = doc.rect(100, 50, 20, 20)
     doc.rect(10, 10, 30, 30).link("https://example.com")
     doc.rect(10, 60, 30, 30).link(there)
@@ -109,7 +109,7 @@ def test_pdf_export_keeps_the_links():
 
 def test_pptx_export_keeps_the_links():
     pptx = pytest.importorskip("pptx")
-    doc = svg.Document(200, 100)
+    doc = vs.Document(200, 100)
     there = doc.rect(100, 50, 20, 20, fill="blue")
     doc.rect(10, 10, 30, 30, fill="red").link("https://example.com")
     doc.rect(10, 60, 30, 30, fill="green").link(there)

@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.model.color._difference import ciede2000
+import vecscript as vs
+from vecscript.model.color._difference import ciede2000
 
 SHARMA_2005 = [
     ((50.0, 2.6772, -79.7751), (50.0, 0.0, -82.7485), 2.0425),
@@ -52,23 +52,23 @@ def test_ciede2000_matches_the_sharma_reference_pairs(first, second, expected):
 
 @pytest.mark.parametrize(("first", "second", "expected"), SHARMA_2005)
 def test_delta_e2000_compares_lab_colors_exactly(first, second, expected):
-    a, b = svg.Color(first, space="lab"), svg.Color(second, space="lab")
+    a, b = vs.Color(first, space="lab"), vs.Color(second, space="lab")
     assert a.delta(b, formula="2000") == pytest.approx(expected, abs=1e-4)
 
 
 def test_identical_colors_have_no_difference():
-    assert svg.Color.from_string("teal").delta("teal", formula="2000") == 0
-    assert svg.Color.from_string("teal").delta("#008080") == 0
+    assert vs.Color.from_string("teal").delta("teal", formula="2000") == 0
+    assert vs.Color.from_string("teal").delta("#008080") == 0
 
 
 def test_delta_is_the_oklab_distance_and_ignores_alpha():
-    red, blue = svg.Color.from_string("red"), svg.Color.from_string("blue")
+    red, blue = vs.Color.from_string("red"), vs.Color.from_string("blue")
     expected = sum((a - b) ** 2 for a, b in zip(red.to("oklab").channels, blue.to("oklab").channels, strict=False)) ** 0.5
     assert red.delta(blue.with_alpha(0.2)) == pytest.approx(expected)
-    assert svg.Color.from_string("black").delta("white") == pytest.approx(1.0, abs=1e-6)
+    assert vs.Color.from_string("black").delta("white") == pytest.approx(1.0, abs=1e-6)
 
 
 def test_delta_sees_wide_gamut_differences_that_clipping_hides():
-    green = svg.Color.from_string("color(display-p3 0 1 0)")
+    green = vs.Color.from_string("color(display-p3 0 1 0)")
     assert green.hex == "#00ff00"
     assert green.delta("lime") > 0.05

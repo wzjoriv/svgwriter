@@ -6,7 +6,7 @@ every shape that uses them.
 Run it from this folder with ``python shared_definitions.py``, or open ``shared_definitions.ipynb``.
 """
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # Arrow heads, gradients and patterns are *definitions*: SVG writes them once in a `<defs>` block and shapes
@@ -15,18 +15,18 @@ import svgwriter as svg
 # %%
 FONT = "Arial, Helvetica, sans-serif"
 INK = "#334155"
-doc = svg.Document(300, 80)
+doc = vs.Document(300, 80)
 doc.rect(0, 0, 300, 80, fill="#f8fafc")
 doc.line(20, 40, 140, 40, stroke=INK, stroke_width=2, marker_end="arrow")
 doc.line(160, 40, 280, 40, stroke=INK, stroke_width=2, marker_start="dot", marker_end="open_arrow")
 doc
 
 # %% [markdown]
-# Ten lines with the same arrow still write one arrow definition: svgwriter notices they are equal and shares
+# Ten lines with the same arrow still write one arrow definition: vecscript notices they are equal and shares
 # it. `to_string()` shows the file, so you can count.
 
 # %%
-fan = svg.Document(300, 160)
+fan = vs.Document(300, 160)
 fan.rect(0, 0, 300, 160, fill="#f8fafc")
 for index in range(10):
     fan.line(30, 80, 270, 10 + index * 15.5, stroke=INK, stroke_width=1.5, marker_end="arrow")
@@ -39,16 +39,16 @@ fan
 # of Sketch, Review under Sketch and Ship under Draw.
 
 # %%
-def box(label: str) -> svg.Group:
+def box(label: str) -> vs.Group:
     """A rounded box with a soft gradient and a centered label."""
-    shape = svg.rect(width=100, height=44, rx=10, stroke="#0369a1", stroke_width=1.5,
-                     fill=svg.LinearGradient.vertical("#e0f2fe", "#bae6fd"))
-    words = svg.text(label, font_size=14, fill="#0c4a6e", font_family=FONT)
+    shape = vs.rect(width=100, height=44, rx=10, stroke="#0369a1", stroke_width=1.5,
+                     fill=vs.LinearGradient.vertical("#e0f2fe", "#bae6fd"))
+    words = vs.text(label, font_size=14, fill="#0c4a6e", font_family=FONT)
     words.center = shape.center
-    return svg.group(shape, words)
+    return vs.group(shape, words)
 
 
-chart = svg.Document(460, 180)
+chart = vs.Document(460, 180)
 page = chart.rect(0, 0, 460, 180, fill="#f8fafc")
 boxes = {name: chart.add(box(name)) for name in ("Idea", "Sketch", "Draw", "Review", "Ship")}
 boxes["Idea"].align(page, "top_left", offset=(20, 20))

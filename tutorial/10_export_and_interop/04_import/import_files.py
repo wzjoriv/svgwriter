@@ -7,14 +7,14 @@ Run it from this folder with ``python import_files.py``, or open ``import_files.
 in ``assets/``.
 """
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # `Document.open` reads a file made elsewhere. `assets/sign.svg` was laid out in Inkscape, in millimeters,
 # with three layers. It opens as an ordinary document.
 
 # %%
-sign = svg.Document.open("assets/sign.svg")
+sign = vs.Document.open("assets/sign.svg")
 print(list(sign.layers))
 sign
 
@@ -41,7 +41,7 @@ CUP = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2"/>
   <path d="M8 2v3M12 2v3"/></svg>"""
-cup = svg.Document.from_string(CUP)
+cup = vs.Document.from_string(CUP)
 icon = sign.add(cup).scale(0.6)
 icon.align(sign["Board"], "top_left", offset=(6, 6))
 sign
@@ -52,9 +52,9 @@ sign
 
 # %%
 sign.save("04_sign.pdf")
-proof = svg.Document.open("04_sign.pdf", page=0)
+proof = vs.Document.open("04_sign.pdf", page=0)
 print(len(proof.root.find_all("text")), "text elements came back")
-svg.show(sign, proof)
+vs.show(sign, proof)
 
 # %% [markdown]
 # Saving writes the sign back with its layers and names, so it still opens as an Inkscape drawing. PowerPoint

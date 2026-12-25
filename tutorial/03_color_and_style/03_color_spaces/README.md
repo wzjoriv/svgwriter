@@ -8,16 +8,16 @@ Run it from this folder with ``python color_spaces.py``, or open ``color_spaces.
 ```python
 import numpy as np
 
-import svgwriter as svg
+import vecscript as vs
 ```
 
 A color space is a way of writing a color as numbers: sRGB as red, green and blue, OKLCH as lightness,
-chroma and hue, CMYK as four inks. `svg.colors.spaces` lists every space svgwriter knows, and `get` tells you
+chroma and hue, CMYK as four inks. `vs.colors.spaces` lists every space vecscript knows, and `get` tells you
 a space's channels.
 
 ```python
-print(svg.colors.spaces.list())
-print(svg.colors.spaces.get("oklch").channels)
+print(vs.colors.spaces.list())
+print(vs.colors.spaces.get("oklch").channels)
 ```
 
 ```text
@@ -31,11 +31,11 @@ A small helper draws a labeled swatch, so the rest of the lesson can compare col
 FONT = "Arial, Helvetica, sans-serif"
 
 
-def swatch(color: svg.Color, label: str) -> svg.VStack:
+def swatch(color: vs.Color, label: str) -> vs.VStack:
     """A rounded chip of *color* with *label* and its hex value under it."""
-    return svg.VStack(svg.rect(width=84, height=56, rx=8, fill=color),
-                      svg.text(label, font_size=11, fill="#334155", font_family=FONT),
-                      svg.text(color.hex, font_size=10, fill="#64748b", font_family=FONT),
+    return vs.VStack(vs.rect(width=84, height=56, rx=8, fill=color),
+                      vs.text(label, font_size=11, fill="#334155", font_family=FONT),
+                      vs.text(color.hex, font_size=10, fill="#64748b", font_family=FONT),
                       gap=4, align="center")
 ```
 
@@ -45,11 +45,11 @@ P3, the wider space of newer phones and laptops. The color keeps its own space a
 chroma until it fits, which keeps the hue and lightness.
 
 ```python
-green = svg.Color.from_string("color(display-p3 0 1 0)")
+green = vs.Color.from_string("color(display-p3 0 1 0)")
 print(green.space, green.in_gamut, green.to("oklch"))
 fitted = green.to_gamut()
 print(fitted.to_css("display-p3"), fitted.in_gamut)
-svg.HStack(swatch(green, "clipped"), swatch(fitted, "to_gamut()"), gap=16)
+vs.HStack(swatch(green, "clipped"), swatch(fitted, "to_gamut()"), gap=16)
 ```
 
 ```text
@@ -64,11 +64,11 @@ Print uses ink, not light. `to("cmyk")` gives the cyan, magenta, yellow and blac
 reach them.
 
 ```python
-screen = [svg.colors.dodgerblue, svg.colors.gold, svg.colors.orangered, svg.colors.magenta]
+screen = [vs.colors.dodgerblue, vs.colors.gold, vs.colors.orangered, vs.colors.magenta]
 inks = [color.to("cmyk") for color in screen]
 print(inks[0])
-pairs = [svg.VStack(swatch(color, "screen"), swatch(ink, "press"), gap=10) for color, ink in zip(screen, inks, strict=True)]
-press = svg.HStack(*pairs, gap=16)
+pairs = [vs.VStack(swatch(color, "screen"), swatch(ink, "press"), gap=10) for color, ink in zip(screen, inks, strict=True)]
+press = vs.HStack(*pairs, gap=16)
 press
 ```
 
@@ -78,13 +78,13 @@ device-cmyk(0.9156 0.5114 0.0001 0)
 
 <p align="center"><img src="outputs/09-1.svg" alt="Figure 2 of Color spaces and profiles" width="400"></p>
 
-A press is described by an ICC profile. `svg.colors.profiles` lists the ones registered by name, and
-`to(profile=...)` converts through one. `svg.registry.profile("press", "press.icc")` adds the profile your
+A press is described by an ICC profile. `vs.colors.profiles` lists the ones registered by name, and
+`to(profile=...)` converts through one. `vs.registry.profile("press", "press.icc")` adds the profile your
 printer gives you, and every `profile=` then takes its name.
 
 ```python
-print(svg.colors.profiles.list())
-proof = svg.colors.orangered.to(profile="coated-cmyk")
+print(vs.colors.profiles.list())
+proof = vs.colors.orangered.to(profile="coated-cmyk")
 print(proof)
 ```
 
@@ -95,7 +95,7 @@ print(proof)
 
 ## A color space of your own
 
-`svg.registry.color_space` adds a space by saying how it converts to and from CIE XYZ, the space every
+`vs.registry.color_space` adds a space by saying how it converts to and from CIE XYZ, the space every
 other one passes through. Here YCbCr, the brightness-plus-two-color-differences space of JPEG and video. The
 functions take whole arrays, so one call converts a whole image.
 
@@ -105,15 +105,15 @@ YCC = np.array([[0.299, 0.587, 0.114], [-0.169, -0.331, 0.5], [0.5, -0.419, -0.0
 
 def ycc_to_xyz(values: np.ndarray) -> np.ndarray:
     """YCbCr channels to CIE XYZ."""
-    return svg.colors.convert_array(values @ np.linalg.inv(YCC).T, "srgb", "xyz")
+    return vs.colors.convert_array(values @ np.linalg.inv(YCC).T, "srgb", "xyz")
 
 
 def xyz_to_ycc(values: np.ndarray) -> np.ndarray:
     """CIE XYZ to YCbCr channels."""
-    return svg.colors.convert_array(values, "xyz", "srgb") @ YCC.T
+    return vs.colors.convert_array(values, "xyz", "srgb") @ YCC.T
 
 
-svg.registry.color_space("ycc", to_xyz=ycc_to_xyz, from_xyz=xyz_to_ycc, channels=("y", "cb", "cr"),
+vs.registry.color_space("ycc", to_xyz=ycc_to_xyz, from_xyz=xyz_to_ycc, channels=("y", "cb", "cr"),
                          ranges=[(0, 1), (-0.5, 0.5), (-0.5, 0.5)])
 ```
 
@@ -123,8 +123,8 @@ The name now works anywhere a space does. Holding brightness `y` fixed and stepp
 gives a row of colors that differ only in their red-green balance.
 
 ```python
-steps = [svg.Color([0.6, 0.0, cr], space="ycc") for cr in np.linspace(-0.3, 0.3, 5)]
-balance = svg.HStack(*(swatch(color, f"cr {color['cr']:+.2f}") for color in steps), gap=10)
+steps = [vs.Color([0.6, 0.0, cr], space="ycc") for cr in np.linspace(-0.3, 0.3, 5)]
+balance = vs.HStack(*(swatch(color, f"cr {color['cr']:+.2f}") for color in steps), gap=10)
 balance
 ```
 
@@ -133,9 +133,9 @@ balance
 Everything on one card. Next: [3.4 Themes](../04_themes/) restyles a whole drawing at once.
 
 ```python
-card = svg.Document()
-card += svg.VStack(svg.text("Gamut card", font_size=20, font_weight="bold", fill="#0f172a", font_family=FONT),
-                   svg.HStack(swatch(green, "P3 clipped"), swatch(fitted, "P3 to_gamut()"), gap=16),
+card = vs.Document()
+card += vs.VStack(vs.text("Gamut card", font_size=20, font_weight="bold", fill="#0f172a", font_family=FONT),
+                   vs.HStack(swatch(green, "P3 clipped"), swatch(fitted, "P3 to_gamut()"), gap=16),
                    press, balance, gap=14, padding=20, align="start", fill="white", corner_radius=14)
 card.save("03_gamut_card.svg")
 card
@@ -144,7 +144,7 @@ card
 <p align="center"><img src="outputs/17-1.svg" alt="Figure 5 of Color spaces and profiles" width="480"></p>
 
 ```python
-svg.registry.color_space.unregister("ycc")
+vs.registry.color_space.unregister("ycc")
 ```
 
 <p align="center"><img src="outputs/18-1.svg" alt="Figure 6 of Color spaces and profiles" width="200"></p>

@@ -11,15 +11,15 @@ import importlib.util
 
 import numpy as np
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
-# `svg.charts` draws charts as plain shapes and real text. A bar chart takes a dict of categories to values;
+# `vs.charts` draws charts as plain shapes and real text. A bar chart takes a dict of categories to values;
 # `values=True` writes each bar's value and `highlight=` picks one bar out in the theme's accent color.
 
 # %%
 sales = {"Q1": 12, "Q2": 18, "Q3": 9, "Q4": 15}
-bars = svg.charts.Bar(sales, values=True, highlight="Q2", y_label="Orders", width=320, height=200)
+bars = vs.charts.Bar(sales, values=True, highlight="Q2", y_label="Orders", width=320, height=200)
 bars
 
 # %% [markdown]
@@ -56,28 +56,28 @@ flat
 # %%
 months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
 visits = {"web": [3, 5, 4, 7, 6, 8], "app": [2, 3, 5, 4, 6, 7]}
-line = svg.charts.Line(visits, labels=months, markers=True, width=320, height=200)
+line = vs.charts.Line(visits, labels=months, markers=True, width=320, height=200)
 rng = np.random.default_rng(0)
-spread = svg.charts.Scatter(rng.normal(50, 15, 400), rng.normal(20, 6, 400), color=rng.random(400),
+spread = vs.charts.Scatter(rng.normal(50, 15, 400), rng.normal(20, 6, 400), color=rng.random(400),
                             x_label="Height", y_label="Weight", width=320, height=200)
-board = svg.VStack(
-    svg.charts.Title("Shop dashboard", subtitle="Orders, visits and customers, 2026"),
-    svg.HStack(bars, svg.HStack(line, line.legend(), gap=8, align="center"), spread, gap=24),
+board = vs.VStack(
+    vs.charts.Title("Shop dashboard", subtitle="Orders, visits and customers, 2026"),
+    vs.HStack(bars, vs.HStack(line, line.legend(), gap=8, align="center"), spread, gap=24),
     gap=12,
 )
-doc = svg.Document()
-doc.add(svg.Overlay(board, padding=(16, 20), fill="background"))
+doc = vs.Document()
+doc.add(vs.Overlay(board, padding=(16, 20), fill="background"))
 doc
 
 # %% [markdown]
 # Colors come from the document's theme, so one line switches the whole board to the theme's dark side.
 
 # %%
-doc.theme = svg.themes.get("default").dark
+doc.theme = vs.themes.get("default").dark
 doc
 
 # %% [markdown]
-# Charts with axes are also layers: `svg.charts.Plot` draws several on one pair of axes. Here daily orders
+# Charts with axes are also layers: `vs.charts.Plot` draws several on one pair of axes. Here daily orders
 # as dots, their average over the last seven days as a line, and a `Rule` marking the target. The layers stay
 # themselves: when a correction adds four orders a day, give the line its new numbers and the whole plot,
 # axes included, follows.
@@ -86,18 +86,18 @@ doc
 days = np.arange(1, 29)
 orders = 40 + days * 1.5 + rng.normal(0, 6, days.size)
 weekly = np.convolve(orders, np.ones(7) / 7, mode="valid")
-trend = svg.charts.Line({"7-day average": weekly}, x=days[6:], x_label="Day", y_label="Orders")
-plot = svg.charts.Plot(svg.charts.Scatter(days, orders, name="daily"), trend,
-                       svg.charts.Rule(y=70, label="target"), width=420, height=240)
+trend = vs.charts.Line({"7-day average": weekly}, x=days[6:], x_label="Day", y_label="Orders")
+plot = vs.charts.Plot(vs.charts.Scatter(days, orders, name="daily"), trend,
+                       vs.charts.Rule(y=70, label="target"), width=420, height=240)
 trend.data = {"7-day average": weekly + 4}
-svg.HStack(plot, plot.legend(), gap=8, align="center")
+vs.HStack(plot, plot.legend(), gap=8, align="center")
 
 # %% [markdown]
 # A matplotlib figure still goes straight into `add`, and becomes shapes and text like the rest of the
-# drawing: handy for a plot type `svg.charts` does not draw.
+# drawing: handy for a plot type `vs.charts` does not draw.
 
 # %%
-figure_doc = svg.Document(300, 220)
+figure_doc = vs.Document(300, 220)
 if importlib.util.find_spec("matplotlib") is not None:
     import matplotlib
 

@@ -9,7 +9,7 @@ Skills from this module: paths (lesson 1), points along a path (lesson 3) and me
 (lesson 4).
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 ```
 
 Every icon is drawn on the same 48 by 48 square in one color, so the set looks like it belongs together.
@@ -20,9 +20,9 @@ SIZE, INK = 48, "#1e3a8a"
 FONT = "Arial, Helvetica, sans-serif"
 
 
-def show(icon: svg.Element) -> svg.Document:
+def show(icon: vs.Element) -> vs.Document:
     """One icon on a light tile, twice its size."""
-    tile = svg.Document(SIZE * 2, SIZE * 2)
+    tile = vs.Document(SIZE * 2, SIZE * 2)
     tile.rect(0, 0, SIZE * 2, SIZE * 2, rx=16, fill="#eff6ff")
     tile.add(icon.clone()).scale(1.5).place(SIZE, SIZE)
     return tile
@@ -31,9 +31,9 @@ def show(icon: svg.Element) -> svg.Document:
 **House.** A path drawn corner by corner: up the wall, over the roof, down again, with a door cut out.
 
 ```python
-house = (svg.path().move_to(6, 22).line_to(24, 6).line_to(42, 22).line_to(38, 22).line_to(38, 42)
+house = (vs.path().move_to(6, 22).line_to(24, 6).line_to(42, 22).line_to(38, 22).line_to(38, 42)
          .line_to(10, 42).line_to(10, 22).close())
-house = (house - svg.rect(20, 28, 8, 14)).update(fill=INK)
+house = (house - vs.rect(20, 28, 8, 14)).update(fill=INK)
 show(house)
 ```
 
@@ -42,9 +42,9 @@ show(house)
 **Map pin.** A circle merged with a triangle makes the drop shape, and a smaller circle punches the hole.
 
 ```python
-head = svg.circle(24, 18, 13)
-tip = svg.polygon([(13, 25), (35, 25), (24, 44)])
-pin = (head.union(tip) - svg.circle(24, 18, 5)).update(fill=INK)
+head = vs.circle(24, 18, 13)
+tip = vs.polygon([(13, 25), (35, 25), (24, 44)])
+pin = (head.union(tip) - vs.circle(24, 18, 5)).update(fill=INK)
 show(pin)
 ```
 
@@ -54,12 +54,12 @@ show(pin)
 a filled shape with `stroked`, so the whole icon is filled like the others.
 
 ```python
-road = svg.path().move_to(8, 40).curve_to(8, 20, 40, 30, 40, 8)
+road = vs.path().move_to(8, 40).curve_to(8, 20, 40, 30, 40, 8)
 route = road.stroked(4).update(fill=INK)
-stops = svg.group(route)
+stops = vs.group(route)
 for index in range(4):
     spot = road.at_length(road.length * index / 3)
-    stops += svg.circle(spot, r=3.5, fill="white", stroke=INK, stroke_width=2)
+    stops += vs.circle(spot, r=3.5, fill="white", stroke=INK, stroke_width=2)
 show(stops)
 ```
 
@@ -68,7 +68,7 @@ show(stops)
 **Cloud.** Three circles and a bar between them merge into one puffy outline with a flat bottom.
 
 ```python
-cloud = svg.circle(16, 28, 8).union(svg.circle(26, 22, 11), svg.circle(34, 28, 8), svg.rect(16, 24, 18, 12))
+cloud = vs.circle(16, 28, 8).union(vs.circle(26, 22, 11), vs.circle(34, 28, 8), vs.rect(16, 24, 18, 12))
 cloud.update(fill=INK)
 show(cloud)
 ```
@@ -82,7 +82,7 @@ sheet's top-left corner and each next one goes `GAP` right of the one before.
 ICONS = {"home": house, "pin": pin, "route": stops, "cloud": cloud}
 TILE, GAP = 96, 16
 SHEET_WIDTH, SHEET_HEIGHT = len(ICONS) * (TILE + GAP) + GAP, TILE + 2 * GAP + 20
-sheet = svg.Document(SHEET_WIDTH, SHEET_HEIGHT)
+sheet = vs.Document(SHEET_WIDTH, SHEET_HEIGHT)
 frame = sheet.rect(width=SHEET_WIDTH, height=SHEET_HEIGHT, rx=18, fill="white", stroke="#bfdbfe")
 tile = None
 for name, icon in ICONS.items():
@@ -104,7 +104,7 @@ Next: [3.1 Paint](../../03_color_and_style/01_paint/) fills shapes with gradient
 ```python
 sheet.save("06_icon_set.svg")
 for name, icon in ICONS.items():
-    one = svg.Document(SIZE, SIZE)
+    one = vs.Document(SIZE, SIZE)
     one.add(icon.clone())
     one.save(f"05_icon_{name}.svg")
 ```

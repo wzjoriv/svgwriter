@@ -4,11 +4,11 @@ from collections.abc import Iterator
 
 import pytest
 
-from svgwriter._internal._backend import active, select
-from svgwriter._internal._backend._canvaskit import install
-from svgwriter._internal._presets import FONTS
-from svgwriter._internal._typography._bundled import BUNDLED_FAMILY
-from svgwriter.ops.typeface import _bundled_typeface
+from vecscript._internal._backend import active, select
+from vecscript._internal._backend._canvaskit import install
+from vecscript._internal._presets import FONTS
+from vecscript._internal._typography._bundled import BUNDLED_FAMILY
+from vecscript.ops.typeface import _bundled_typeface
 
 
 def _reread_bundled() -> None:

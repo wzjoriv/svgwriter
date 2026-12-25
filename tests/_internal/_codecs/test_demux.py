@@ -4,10 +4,10 @@ from __future__ import annotations
 
 import pytest
 
-from svgwriter._internal._codecs._chunks import VideoChunk
-from svgwriter._internal._codecs._demux import demux, demux_mp4, demux_webm
-from svgwriter._internal._codecs._mp4 import mux_mp4, vp9_configuration
-from svgwriter._internal._codecs._webm import mux_webm
+from vecscript._internal._codecs._chunks import VideoChunk
+from vecscript._internal._codecs._demux import demux, demux_mp4, demux_webm
+from vecscript._internal._codecs._mp4 import mux_mp4, vp9_configuration
+from vecscript._internal._codecs._webm import mux_webm
 
 from . import bitstreams
 

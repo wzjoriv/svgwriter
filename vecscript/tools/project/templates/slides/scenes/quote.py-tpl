@@ -1,0 +1,22 @@
+"""A quote on a dark slide."""
+
+import vecscript as vs
+
+from .base import Slide
+
+LINES = ("Every slide starts from the", "same few pieces, so the whole", "deck looks like one piece.")
+
+
+class Quote(Slide):
+    """A large quote, line by line, with its opening mark hung in the margin, and who said it."""
+
+    label = "What people say"
+    dark = True
+
+    def draw(self, doc: vs.Document) -> None:
+        lines = vs.VStack(*(vs.text(line).as_role("quote") for line in LINES), gap=12, align="start")
+        quote = doc.add(vs.VStack(lines, vs.text("A HAPPY PRESENTER").as_role("eyebrow.inverse"), gap=40,
+                                   align="start"))
+        quote.below(self.header, gap=90, align="left")
+        mark = doc.text("“", font_size=160).as_role("number.inverse")
+        mark.place(lines.top_left - (12, 0), at="top_right")

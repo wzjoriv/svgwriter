@@ -5,29 +5,29 @@ import zlib
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter import formats
+import vecscript as vs
+from vecscript import formats
 
 TOLERANCE = 0.01
 PT = 96 / 72
 TEX_PT = 96 / 72.27
 
 
-def drawing() -> svg.Document:
-    doc = svg.Document(200, 100)
+def drawing() -> vs.Document:
+    doc = vs.Document(200, 100)
     doc.rect(10, 10, 50, 30, fill="red")
-    curve = doc.add(svg.Path(fill="none", stroke="blue", stroke_width=2))
+    curve = doc.add(vs.Path(fill="none", stroke="blue", stroke_width=2))
     curve.move_to(70, 80).curve_to(90, 10, 120, 10, 140, 80)
     doc.circle(170, 50, 20, fill="#00aa00")
     doc.rect(20, 50, 40, 40, fill="black", opacity=0.5)
     return doc
 
 
-def paints(doc: svg.Document) -> list[tuple[str, str]]:
+def paints(doc: vs.Document) -> list[tuple[str, str]]:
     return [(str(e.get("fill")), str(e.get("stroke"))) for e in doc]
 
 
-def assert_same_geometry(original: svg.Document, back: svg.Document) -> None:
+def assert_same_geometry(original: vs.Document, back: vs.Document) -> None:
     assert len(back) == len(original)
     for a, b in zip(original, back, strict=True):
         (ax, ay, aw, ah), (bx, by, bw, bh) = a.bbox, b.bbox
@@ -54,7 +54,7 @@ def test_round_trip_keeps_opacity(name: str) -> None:
 
 @pytest.mark.parametrize("name", ["eps", "tikz"])
 def test_round_trip_dashes_and_fill_with_stroke(name: str) -> None:
-    doc = svg.Document(50, 50)
+    doc = vs.Document(50, 50)
     doc.rect(5, 5, 20, 20, fill="yellow", stroke="purple", stroke_width=3, stroke_dasharray="4 2")
     data = doc.export(name)
     back = formats.reader(name).read(data.encode() if isinstance(data, str) else data)
@@ -65,7 +65,7 @@ def test_round_trip_dashes_and_fill_with_stroke(name: str) -> None:
 def test_load_and_save_through_registry(tmp_path) -> None:
     for suffix in (".pdf", ".eps", ".ps", ".tex", ".tikz"):
         target = drawing().save(tmp_path / f"figure{suffix}")
-        assert len(svg.Document.open(target)) == 4
+        assert len(vs.Document.open(target)) == 4
 
 
 def pdf_file(pages: list[bytes], extra: list[bytes] = (), fonts: dict[str, str] | None = None) -> bytes:
@@ -113,16 +113,16 @@ class TestPdf:
         assert line.bbox.y == pytest.approx(10 * PT)
         assert square.get("fill") == "#00ff00" and square.get("opacity") == 0.5
         assert square.bbox == pytest.approx(tuple(v * PT for v in (10, 30, 20, 10)))
-        assert curve.get("fill") == svg.Color([1, 0, 0, 0], space="cmyk") and curve.get("fill-rule") == "evenodd"
+        assert curve.get("fill") == vs.Color([1, 0, 0, 0], space="cmyk") and curve.get("fill-rule") == "evenodd"
         assert form.get("fill") == "#0000ff" and form.bbox == pytest.approx(tuple(v * PT for v in (50, 40, 10, 10)))
 
     def test_page_option(self, tmp_path) -> None:
         path = tmp_path / "two.pdf"
         path.write_bytes(pdf_file([PAGE_ONE, b"0 g 0 0 5 5 re f"], [FORM]))
-        second = svg.Document.open(path, page=1)
+        second = vs.Document.open(path, page=1)
         assert len(second) == 1 and second[0].bbox == pytest.approx(tuple(v * PT for v in (0, 45, 5, 5)))
         with pytest.raises(ValueError, match="page 2 out of range"):
-            svg.Document.open(path, page=2)
+            vs.Document.open(path, page=2)
 
     def test_uncompressed_stream_without_catalog(self) -> None:
         data = (b"%PDF-1.1\n1 0 obj << /Type /Page /MediaBox [0 0 20 20] /Contents 2 0 R >> endobj\n"
@@ -160,7 +160,7 @@ class TestEps:
         box, circle, dashed, rotated = doc
         assert box.get("fill") == "#808080" and box.bbox == pytest.approx(tuple(v * PT for v in (10, 70, 20, 20)))
         assert circle.get("stroke") == "#0000ff" and circle.bbox == pytest.approx(tuple(v * PT for v in (40, 40, 20, 20)), abs=TOLERANCE)
-        assert dashed.get("stroke") == svg.Color([0, 1, 0, 0], space="cmyk")
+        assert dashed.get("stroke") == vs.Color([0, 1, 0, 0], space="cmyk")
         assert dashed.get("stroke-dasharray") == "4 1.33333"
         assert dashed.get("stroke-linecap") == "round" and dashed.get("stroke-width") == pytest.approx(2 * PT)
         assert rotated.bbox == pytest.approx(tuple(v * PT for v in (80, 80, 10, 10)))
@@ -188,9 +188,9 @@ class TestEps:
     def test_exported_image_round_trip(self, angle: int) -> None:
         pixels = np.zeros((4, 6, 3))
         pixels[0, 0], pixels[3, 5] = (1, 0, 0), (0, 0, 1)
-        doc = svg.Document(100, 80)
-        original = doc.add(svg.Image(pixels, 20, 10, 36, 24, preserve_aspect_ratio="none"))
-        original.matrix = svg.Matrix.rotate(angle, about=(38, 22))
+        doc = vs.Document(100, 80)
+        original = doc.add(vs.Image(pixels, 20, 10, 36, 24, preserve_aspect_ratio="none"))
+        original.matrix = vs.Matrix.rotate(angle, about=(38, 22))
         back = formats.reader("eps").read(doc.export("eps"))
         image = next(e for e in back.root.iter() if e.tag == "image")
         assert image.bbox == pytest.approx(original.bbox, abs=0.5)
@@ -268,9 +268,9 @@ class TestTikz:
 
 class TestPdfContent:
     def test_images_and_clips_round_trip(self) -> None:
-        doc = svg.Document(100, 60)
-        doc.add(svg.Image(np.ones((4, 6, 3)) * [1, 0, 0], 10, 10, 30, 20))
-        doc.circle(70, 30, 20, fill="teal").clip(svg.rect(60, 20, 30, 30))
+        doc = vs.Document(100, 60)
+        doc.add(vs.Image(np.ones((4, 6, 3)) * [1, 0, 0], 10, 10, 30, 20))
+        doc.circle(70, 30, 20, fill="teal").clip(vs.rect(60, 20, 30, 30))
         back = formats.reader("pdf").read(doc.export("pdf"))
         tags = [e.tag for e in back.root.iter()]
         assert "image" in tags and "clipPath" in tags
@@ -287,7 +287,7 @@ class TestPdfContent:
 
 
 def test_tikz_nodes_become_text():
-    from svgwriter.formats.export._vector._tikz_read import read_tikz
+    from vecscript.formats.export._vector._tikz_read import read_tikz
 
     doc = read_tikz(r"\begin{tikzpicture}\draw (0,0) rectangle (2,1);"
                     r"\node[blue] (a) at (1,0.5) {\textbf{Hello} \\ world};\end{tikzpicture}")
@@ -300,13 +300,13 @@ def test_tikz_nodes_become_text():
 POINTS = r"\begin{tikzpicture}[x=0.75bp,y=0.75bp]"
 
 
-def tikz_doc(body: str) -> svg.Document:
-    from svgwriter.formats.export._vector._tikz_read import read_tikz
+def tikz_doc(body: str) -> vs.Document:
+    from vecscript.formats.export._vector._tikz_read import read_tikz
 
     return read_tikz(POINTS + body + r"\end{tikzpicture}")
 
 
-def kinds(doc: svg.Document, tag: str) -> list:
+def kinds(doc: vs.Document, tag: str) -> list:
     return [e for e in doc if e.tag == tag]
 
 
@@ -328,7 +328,7 @@ def test_tikz_coordinate_names_in_paths():
 
 
 def test_tikz_node_shapes_and_anchors():
-    from svgwriter.ops._text_ops import text_width
+    from vecscript.ops._text_ops import text_width
 
     doc = tikz_doc(r"\node[draw, circle, fill=yellow, minimum size=20pt] (a) at (10,10) {};"
                    r"\draw (a.east) -- (40,10);"
@@ -381,7 +381,7 @@ def test_tikz_foreach_unrolls():
 
 
 def test_pdf_page_sized_clips_are_dropped() -> None:
-    from svgwriter import formats
+    from vecscript import formats
 
     content = b"q 0 0 100 50 re W n 0 0 1 rg 10 10 20 20 re f Q q 0 0 100 50 re W n 1 0 0 rg 40 10 20 20 re f Q"
     pdf = pdf_file([content])
@@ -391,7 +391,7 @@ def test_pdf_page_sized_clips_are_dropped() -> None:
 
 
 def test_pdf_smaller_clips_are_kept() -> None:
-    from svgwriter import formats
+    from vecscript import formats
 
     doc = formats.reader("pdf").read(pdf_file([b"q 0 0 30 30 re W n 1 0 0 rg 0 0 100 50 re f Q"]))
     assert [e for e in doc.root.iter() if e.tag == "clipPath"]

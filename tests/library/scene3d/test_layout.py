@@ -5,7 +5,7 @@ from typing import Any
 import numpy as np
 import pytest
 
-from svgwriter import scene3d
+from vecscript import scene3d
 
 
 def _cube(size: float = 1.0) -> scene3d.Mesh:

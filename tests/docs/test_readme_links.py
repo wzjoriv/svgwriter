@@ -3,9 +3,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 README = ROOT / "README.md"
-DOCS = "https://wzjoriv.github.io/svgwriter/stable/"
+DOCS = "https://wzjoriv.github.io/vecscript/stable/"
 LESSON = re.compile(re.escape(DOCS) + r"tutorial/([^/)\s]+)/([^/)\s]+)/")
-DEMO = re.compile(r"https://github\.com/wzjoriv/svgwriter/tree/main/demos/([\w-]+)")
+DEMO = re.compile(r"https://github\.com/wzjoriv/vecscript/tree/main/demos/([\w-]+)")
 
 
 def _text() -> str:
@@ -27,4 +27,4 @@ def test_readme_demo_tiles_open_every_demo_folder() -> None:
 
 
 def test_readme_links_to_the_docs_not_notebooks() -> None:
-    assert not re.search(r"github\.com/wzjoriv/svgwriter/blob/main/(tutorial|demos)/", _text())
+    assert not re.search(r"github\.com/wzjoriv/vecscript/blob/main/(tutorial|demos)/", _text())

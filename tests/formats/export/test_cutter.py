@@ -6,18 +6,18 @@ import warnings
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.errors import ExportLossWarning
-from svgwriter.formats.io import Writer
+import vecscript as vs
+from vecscript.errors import ExportLossWarning
+from vecscript.formats.io import Writer
 
 PX_PER_MM = 96 / 25.4
 FORBIDDEN = ("<text", "<style", "Gradient", "<pattern", "<clipPath", "<mask", "<filter", "<use", "stroke=",
-             "svgwriter:", "inkscape:", "class=")
+             "vecscript:", "inkscape:", "class=")
 
 
-def sheet(*, metric: bool = True) -> svg.Document:
+def sheet(*, metric: bool = True) -> vs.Document:
     """Two round stickers with a caption each, their cut lines on a cut layer, and a title on no sticker."""
-    doc = svg.Document(100 * svg.mm, 60 * svg.mm) if metric else svg.Document(300, 200)
+    doc = vs.Document(100 * vs.mm, 60 * vs.mm) if metric else vs.Document(300, 200)
     scale = 1 if metric else PX_PER_MM / 2
     with doc.layer("Art"):
         doc.text("Title", x=5 * scale, y=8 * scale, font_size=5 * scale)
@@ -31,48 +31,48 @@ def sheet(*, metric: bool = True) -> svg.Document:
     return doc
 
 
-def quiet(document: svg.Document, **options) -> str:
+def quiet(document: vs.Document, **options) -> str:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", ExportLossWarning)
         return document.to_string(**options)
 
 
-def reopened(text: str) -> svg.Document:
-    return svg.Document.from_string(text)
+def reopened(text: str) -> vs.Document:
+    return vs.Document.from_string(text)
 
 
-def kids(element: svg.Element) -> list[svg.Element]:
+def kids(element: vs.Element) -> list[vs.Element]:
     """The element children of *element*, in order."""
-    return [child for child in element if isinstance(child, svg.Element)]
+    return [child for child in element if isinstance(child, vs.Element)]
 
 
-def view_box(root: svg.Svg) -> tuple[float, float]:
+def view_box(root: vs.Svg) -> tuple[float, float]:
     box = root.view_box
     assert box is not None
     return box.width, box.height
 
 
 def test_a_layer_keeps_its_operation_through_saving_and_reopening():
-    doc = svg.Document(10, 10)
+    doc = vs.Document(10, 10)
     doc.layer("Cut", operation="cut").rect(0, 0, 5, 5)
-    doc.add(svg.Layer(label="Pen", operation="draw"))
+    doc.add(vs.Layer(label="Pen", operation="draw"))
     back = reopened(doc.to_string())
     assert (back.layers["Cut"].operation, back.layers["Pen"].operation) == ("cut", "draw")
     assert back.to_string() == doc.to_string()
 
 
 def test_a_plain_file_leaves_the_operation_out():
-    doc = svg.Document(10, 10)
+    doc = vs.Document(10, 10)
     doc.layer("Cut", operation="cut")
     assert "operation" not in doc.to_string(plain=True)
 
 
 def test_an_operation_can_be_cleared_and_must_be_a_known_one():
-    layer = svg.Layer(operation="cut")
+    layer = vs.Layer(operation="cut")
     layer.operation = None
     assert layer.operation is None and not any("operation" in key for key in layer.attributes)
     with pytest.raises(ValueError, match="operation must be one of 'cut', 'draw'"):
-        svg.Layer(operation="score")  # type: ignore[arg-type]
+        vs.Layer(operation="score")  # type: ignore[arg-type]
 
 
 def test_a_print_then_cut_file_is_sized_in_millimeters_for_a_metric_document():
@@ -110,7 +110,7 @@ def test_print_then_cut_art_is_plain_filled_paths():
 
 
 def test_strokes_become_outlines_of_the_same_width():
-    doc = svg.Document(40 * svg.mm, 20 * svg.mm)
+    doc = vs.Document(40 * vs.mm, 20 * vs.mm)
     doc.rect(5, 5, 30, 10, fill="none", stroke="navy", stroke_width=2)
     doc.layer("Cut", operation="cut").rect(2, 2, 36, 16)
     group = kids(reopened(doc.to_string(cutter="print-then-cut")).root)[0]
@@ -126,7 +126,7 @@ def test_art_on_no_piece_is_left_out_with_a_warning():
 
 
 def test_art_past_its_cut_line_is_trimmed_to_it():
-    doc = svg.Document(40 * svg.mm, 40 * svg.mm)
+    doc = vs.Document(40 * vs.mm, 40 * vs.mm)
     doc.rect(0, 0, 30, 30, fill="gold")
     doc.layer("Cut", operation="cut").circle(20, 20, 10)
     with pytest.warns(ExportLossWarning, match="1 art element trimmed to its cut line"):
@@ -136,7 +136,7 @@ def test_art_past_its_cut_line_is_trimmed_to_it():
 
 
 def test_a_cut_line_inside_another_is_a_hole_of_the_same_piece():
-    doc = svg.Document(60 * svg.mm, 30 * svg.mm)
+    doc = vs.Document(60 * vs.mm, 30 * vs.mm)
     with doc.layer("Cut", operation="cut"):
         doc.circle(15, 15, 10)
         doc.circle(15, 15, 3)
@@ -147,8 +147,8 @@ def test_a_cut_line_inside_another_is_a_hole_of_the_same_piece():
 
 
 def test_a_gradient_prints_as_its_average_color_with_a_warning():
-    doc = svg.Document(20 * svg.mm, 20 * svg.mm)
-    doc.rect(2, 2, 16, 16, fill=svg.gradients.sunset())
+    doc = vs.Document(20 * vs.mm, 20 * vs.mm)
+    doc.rect(2, 2, 16, 16, fill=vs.gradients.sunset())
     doc.layer("Cut", operation="cut").rect(1, 1, 18, 18)
     with pytest.warns(ExportLossWarning, match="1 gradient printed as its average color"):
         text = doc.to_string(cutter="print-then-cut")
@@ -156,8 +156,8 @@ def test_a_gradient_prints_as_its_average_color_with_a_warning():
 
 
 def test_a_filter_is_drawn_as_a_picture_or_dropped():
-    doc = svg.Document(30 * svg.mm, 30 * svg.mm)
-    doc.rect(5, 5, 20, 20, fill="teal", filter=svg.filters.drop_shadow())
+    doc = vs.Document(30 * vs.mm, 30 * vs.mm)
+    doc.rect(5, 5, 20, 20, fill="teal", filter=vs.filters.drop_shadow())
     doc.layer("Cut", operation="cut").rect(1, 1, 28, 28)
     with pytest.warns(ExportLossWarning, match="1 picture in the print art"):
         text = doc.to_string(cutter="print-then-cut")
@@ -168,8 +168,8 @@ def test_a_filter_is_drawn_as_a_picture_or_dropped():
 
 
 def test_the_picture_resolution_follows_dpi():
-    doc = svg.Document(1 * svg.inch, 1 * svg.inch)
-    doc.rect(0, 0, 96, 96, fill="teal", filter=svg.filters.blur(1))
+    doc = vs.Document(1 * vs.inch, 1 * vs.inch)
+    doc.rect(0, 0, 96, 96, fill="teal", filter=vs.filters.blur(1))
     doc.layer("Cut", operation="cut").rect(0, 0, 96, 96)
     for dpi in (100, 200):
         image = next(e for e in reopened(quiet(doc, cutter="print-then-cut", dpi=dpi)).root.iter() if e.tag == "image")
@@ -177,7 +177,7 @@ def test_the_picture_resolution_follows_dpi():
 
 
 def test_a_piece_larger_than_cricut_prints_is_reported():
-    doc = svg.Document(11 * 96, 8.5 * 96)
+    doc = vs.Document(11 * 96, 8.5 * 96)
     with doc.layer("Cut", operation="cut"):
         doc.rect(10, 10, 9.5 * 96, 6 * 96)
         doc.rect(10, 6.5 * 96, 2 * 96, 1.5 * 96)
@@ -196,7 +196,7 @@ def test_animation_and_links_are_reported():
 
 
 def test_print_then_cut_needs_a_cut_layer():
-    doc = svg.Document(20, 20)
+    doc = vs.Document(20, 20)
     doc.circle(10, 10, 5)
     with pytest.raises(ValueError, match="needs its cut lines on a cut layer"):
         doc.to_string(cutter="print-then-cut")
@@ -212,7 +212,7 @@ def test_cut_only_keeps_the_cut_lines_filled_black():
 
 
 def test_cut_only_strokes_open_cut_lines_and_groups_draw_lines():
-    doc = svg.Document(40 * svg.mm, 20 * svg.mm)
+    doc = vs.Document(40 * vs.mm, 20 * vs.mm)
     doc.layer("Cut", operation="cut").line(2, 10, 38, 10)
     doc.layer("Pen", operation="draw").circle(20, 10, 5, fill="none", stroke="red")
     root = reopened(doc.to_string(cutter="cut-only")).root
@@ -223,7 +223,7 @@ def test_cut_only_strokes_open_cut_lines_and_groups_draw_lines():
 
 
 def test_cut_only_without_cut_layers_cuts_every_shape():
-    doc = svg.Document(40, 20)
+    doc = vs.Document(40, 20)
     doc.rect(2, 2, 10, 10, fill="gold")
     doc.circle(30, 10, 5, fill="none", stroke="black")
     text = doc.to_string(cutter="cut-only")
@@ -242,23 +242,23 @@ def test_saving_writes_the_cutter_file_as_svg_and_svgz(tmp_path):
 
 
 def test_ready_options_carry_the_cutter_and_writing_options():
-    options = svg.io.SerializeOptions(cutter="cut-only", pretty=False, xml_declaration=False)
+    options = vs.io.SerializeOptions(cutter="cut-only", pretty=False, xml_declaration=False)
     text = quiet(sheet(), options=options)
     assert text.startswith("<svg") and "\n" not in text and 'id="cut-1"' in text
 
 
 def test_bad_cutter_options_raise():
     with pytest.raises(ValueError, match="cutter must be one of 'print-then-cut', 'cut-only'"):
-        svg.io.SerializeOptions(cutter="laser")  # type: ignore[arg-type]
+        vs.io.SerializeOptions(cutter="laser")  # type: ignore[arg-type]
     with pytest.raises(ValueError, match="fallback must be 'image' or 'drop'"):
-        svg.io.SerializeOptions(fallback="blur")  # type: ignore[arg-type]
+        vs.io.SerializeOptions(fallback="blur")  # type: ignore[arg-type]
     with pytest.raises(ValueError, match="dpi must be positive"):
-        svg.io.SerializeOptions(dpi=0)
+        vs.io.SerializeOptions(dpi=0)
 
 
 def test_only_a_document_writes_a_cutter_file():
     with pytest.raises(ValueError, match="rebuilds a whole document"):
-        Writer(cutter="cut-only").to_string(svg.Circle(5, 5, 2))
+        Writer(cutter="cut-only").to_string(vs.Circle(5, 5, 2))
 
 
 def test_the_drawing_is_unchanged_by_writing_a_cutter_file():
@@ -270,8 +270,8 @@ def test_the_drawing_is_unchanged_by_writing_a_cutter_file():
 
 
 def test_a_sublayer_of_a_cut_layer_is_cut_too():
-    doc = svg.Document(30 * svg.mm, 30 * svg.mm)
+    doc = vs.Document(30 * vs.mm, 30 * vs.mm)
     doc.rect(5, 5, 20, 20, fill="gold")
-    doc.add(svg.Layer(svg.Layer(svg.Rect(2, 2, 26, 26), label="Inner"), label="Cut", operation="cut"))
+    doc.add(vs.Layer(vs.Layer(vs.Rect(2, 2, 26, 26), label="Inner"), label="Cut", operation="cut"))
     group = kids(reopened(doc.to_string(cutter="print-then-cut")).root)[0]
     assert kids(group)[0].bbox.width == pytest.approx(26) and str(kids(group)[1].get("fill")) == "#ffd700"

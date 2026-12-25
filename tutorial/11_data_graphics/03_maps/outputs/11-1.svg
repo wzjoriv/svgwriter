@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="436" height="335.9126" viewBox="-8 -8 436 335.9126" version="1.1">
-  <style id="s44f97f_svgwriter-theme" type="text/css">.s44f97f_role-map-background { fill:#f6f3eb;stroke:none }
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="436" height="335.9126" viewBox="-8 -8 436 335.9126" version="1.1">
+  <style id="s44f97f_vecscript-theme" type="text/css">.s44f97f_role-map-background { fill:#f6f3eb;stroke:none }
 .s44f97f_role-map-park { fill:#cee6c7;stroke:#b0d2a6;stroke-width:0.5px }
 .s44f97f_role-map-waterway { fill:none;stroke:#aed1ec;stroke-width:2px;stroke-linecap:round;stroke-linejoin:round }
 .s44f97f_role-map-marker { fill:#b91c1c;stroke:#ffffff;stroke-width:1.5px }
@@ -37,7 +37,7 @@
       </g>
     </g>
     <g inkscape:groupmode="layer" inkscape:label="Furniture" data-rank="11">
-      <g transform="translate(12.2214 305.9126)" svgwriter:component="geo.scale_bar" svgwriter:params="{&quot;distance&quot;:100.0,&quot;unit&quot;:&quot;km&quot;,&quot;size&quot;:53.148926421245456,&quot;segments&quot;:4}" svgwriter:hash="b39693c01690d9ca">
+      <g transform="translate(12.2214 305.9126)" vecscript:component="geo.scale_bar" vecscript:params="{&quot;distance&quot;:100.0,&quot;unit&quot;:&quot;km&quot;,&quot;size&quot;:53.148926421245456,&quot;segments&quot;:4}" vecscript:hash="b39693c01690d9ca">
         <g>
           <rect x="0" y="0" width="13.2872" height="4" style="stroke-width:0.6" fill="#1f2933" stroke="#1f2933" class="s44f97f_role-map-furniture" stroke-width="0.6"/>
           <rect x="13.2872" y="0" width="13.2872" height="4" style="stroke-width:0.6" fill="#ffffff" stroke="#1f2933" class="s44f97f_role-map-furniture-light" stroke-width="0.6"/>

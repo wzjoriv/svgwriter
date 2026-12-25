@@ -1,0 +1,67 @@
+"""
+Constants for ``vecscript._document``: defaults, tables and patterns.
+"""
+
+from __future__ import annotations
+
+from typing import Final
+
+__all__ = [
+    "SHARP_RENDERING",
+    "CLOSEPOLY",
+    "CURVE4",
+    "EFFECT_DPI",
+    "EFFECT_PIXELS",
+    "GRADIENT_PIXELS",
+    "GUIDE_HORIZONTAL",
+    "GUIDE_VERTICAL",
+    "HEADING_LEVELS",
+    "LINETO",
+    "MATPLOTLIB_CAPS",
+    "MATPLOTLIB_FONTS",
+    "MATPLOTLIB_JOINS",
+    "PAINTS",
+    "MOVETO",
+    "POINTS_PER_INCH",
+    "SVG_SUFFIX",
+    "RASTER_REPRS",
+    "SVGCANVAS_FEATURE",
+]
+
+RASTER_REPRS: Final = ("_repr_png_", "_repr_jpeg_")
+HEADING_LEVELS: Final = 6
+"""Heading levels ``doc.heading`` takes; the theme roles ``heading.1`` to ``heading.6``."""
+
+MOVETO: Final = 1
+LINETO: Final = 2
+CURVE4: Final = 4
+CLOSEPOLY: Final = 79
+"""matplotlib path codes."""
+POINTS_PER_INCH: Final = 72.0
+"""matplotlib sizes (line widths, font sizes) are in points."""
+PAINTS: Final = ("fill", "stroke")
+"""The paint properties of a shape, in the order SVG paints them."""
+
+MATPLOTLIB_FONTS: Final = "matplotlib-fonts"
+"""Folder of the user cache holding the font files handed to matplotlib."""
+
+MATPLOTLIB_CAPS: Final = {"butt": "butt", "round": "round", "square": "projecting"}
+MATPLOTLIB_JOINS: Final = {"miter": "miter", "miter-clip": "miter", "arcs": "miter", "round": "round",
+                           "bevel": "bevel"}
+GRADIENT_PIXELS: Final = 256
+"""Longest side of the image a gradient fill becomes in matplotlib."""
+EFFECT_DPI: Final = 192.0
+"""Resolution of the pictures filters and masks become in matplotlib."""
+EFFECT_PIXELS: Final = 4096
+"""Most pixels across the page those pictures may take, whatever the resolution."""
+
+
+GUIDE_HORIZONTAL: Final = 0.0
+GUIDE_VERTICAL: Final = 90.0
+
+SVG_SUFFIX: Final = ".svg"
+"""The extension ``Document.save`` writes as SVG text without the format registry."""
+SHARP_RENDERING: Final = frozenset({"pixelated", "crisp-edges", "optimizeSpeed"})
+"""``image-rendering`` values that keep enlarged pixels sharp (nearest sampling)."""
+SVGCANVAS_FEATURE: Final = "svgcanvas"
+"""The backend feature (``Backend.features``) reading a skia picture back as SVG needs."""

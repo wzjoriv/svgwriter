@@ -16,7 +16,7 @@ A five-slide classroom lesson on the Solar System, written as `Scene` classes:
 
 What it shows:
 
-- `svg.video.Scene` classes in a `scenes/` package on a shared base, `LessonSlide` (`scenes/base.py`), which holds
+- `vs.video.Scene` classes in a `scenes/` package on a shared base, `LessonSlide` (`scenes/base.py`), which holds
   the size, frame rate, starry background (`components/sky.py`), heading and `speed`, so each slide only draws
   its content.
 - Relative placement: every slide places its content from the background's named points (`page.bottom_center`,
@@ -26,21 +26,21 @@ What it shows:
 - 3D with `scene3d` (`components/orrery.py`): the Sun and each planet are `View3D` spheres seen through one
   tilted `OrthographicCamera`; the rings and the planet positions come from `View3D.project`, so moving a planet
   is a plain translation that bakes into the SVG, its label rides along, and a planet passing behind the Sun hides.
-- One PowerPoint deck for all scenes (`pptx = { deck = true }` in `svgwriter.toml`): animations become slide
+- One PowerPoint deck for all scenes (`pptx = { deck = true }` in `vecscript.toml`): animations become slide
   effects, and the quiz answers use click triggers (`animate.on("click", card)`).
 - Baking: the SVG of each slide plays in a browser like the GIF.
 - The theme (`theme.toml`): the Sun is the primary color, and Betelgeuse's gradient comes from palette
   entries (`star_surface`, `accent`, `star_core`); `data.py` reads the planet table (`assets/data`, found through the project) and
   `components/counter.py` is the rolling counter.
 
-Controls (`svgwriter preview` shows them as a form): which `scene` to show and a `time scale`.
+Controls (`vecscript preview` shows them as a form): which `scene` to show and a `time scale`.
 
 Open the notebook, [solar-system-lesson.ipynb](solar-system-lesson.ipynb), to see the demo step by step with its pictures; run it to get a panel for the controls.
 
 ```console
-$ svgwriter preview                # every output, playing
-$ svgwriter build                  # output/solar-system-lesson-<Scene>.{svg,gif} and output/solar-system-lesson.pptx
-$ svgwriter build --format mp4     # a video per scene; needs ffmpeg
+$ vecscript preview                # every output, playing
+$ vecscript build                  # output/solar-system-lesson-<Scene>.{svg,gif} and output/solar-system-lesson.pptx
+$ vecscript build --format mp4     # a video per scene; needs ffmpeg
 ```
 
-PowerPoint needs the office extra: `pip install pysvgwriter[office]`.
+PowerPoint needs the office extra: `pip install vecscript[office]`.

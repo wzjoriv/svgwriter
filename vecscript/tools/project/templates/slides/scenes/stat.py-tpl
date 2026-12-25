@@ -1,0 +1,17 @@
+"""One big number."""
+
+import vecscript as vs
+
+from .base import Slide
+
+
+class Stat(Slide):
+    """A figure as large as the slide allows, with one line to explain it."""
+
+    label = "In one number"
+
+    def draw(self, doc: vs.Document) -> None:
+        figure = doc.add(vs.VStack(vs.text("3×").as_role("hero"),
+                                    vs.text("faster than last year, from idea to finished deck.").as_role("subtitle"),
+                                    gap=28, align="start"))
+        figure.place(self.page.bottom_left + (self.header.left, -self.header.top), at="bottom_left")

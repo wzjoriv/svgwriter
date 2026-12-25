@@ -4,7 +4,7 @@ import sys
 
 import pytest
 
-from svgwriter._internal._backend import active, lazy_backend, select
+from vecscript._internal._backend import active, lazy_backend, select
 
 pytestmark = pytest.mark.usefixtures("fresh")
 

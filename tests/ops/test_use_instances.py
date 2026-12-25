@@ -1,12 +1,12 @@
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 HEAD = '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100" height="100">'
 
 
 def _pixel(body: str, *points: tuple[int, int]) -> list[list[float]]:
-    pixels = svg.ops.rasterize(svg.Document.from_string(HEAD + body + "</svg>"))
+    pixels = vs.ops.rasterize(vs.Document.from_string(HEAD + body + "</svg>"))
     return [pixels[y, x].round(2).tolist() for x, y in points]
 
 
@@ -36,7 +36,7 @@ def test_use_of_an_element_in_another_file(tmp_path):
                                          'height="10" fill="blue"/></svg>', encoding="utf-8")
     page = tmp_path / "page.svg"
     page.write_text(HEAD + '<use xlink:href="shapes.svg#box" x="30" y="30"/></svg>', encoding="utf-8")
-    pixels = svg.Document.open(page).rasterize()
+    pixels = vs.Document.open(page).rasterize()
     assert pixels[35, 35].round(2).tolist() == [0.0, 0.0, 1.0, 1.0]
 
 
@@ -44,7 +44,7 @@ def test_image_linking_back_to_its_own_file_is_skipped(tmp_path):
     page = tmp_path / "loop.svg"
     page.write_text(HEAD + '<rect width="10" height="10" fill="lime"/>'
                     '<image xlink:href="loop.svg" x="50" y="50" width="40" height="40"/></svg>', encoding="utf-8")
-    pixels = svg.Document.open(page).rasterize()
+    pixels = vs.Document.open(page).rasterize()
     assert pixels[5, 5].round(2).tolist() == [0.0, 1.0, 0.0, 1.0]
 
 
@@ -61,7 +61,7 @@ def test_external_instance_keeps_its_own_documents_resources(tmp_path):
     (tmp_path / "doc.svg").write_text(
         HEAD + '<linearGradient id="g"><stop stop-color="red"/></linearGradient>'
         '<use xlink:href="lib.svg#r"/></svg>', encoding="utf-8")
-    pixels = svg.ops.rasterize(svg.Document.open(tmp_path / "doc.svg"))
+    pixels = vs.ops.rasterize(vs.Document.open(tmp_path / "doc.svg"))
     assert pixels[25, 25].round(2).tolist() == [0.0, 1.0, 0.0, 1.0]
 
 
@@ -72,5 +72,5 @@ def test_used_svg_without_a_position_starts_at_the_use(tmp_path):
     page = tmp_path / "page.svg"
     page.write_text(HEAD + '<use xlink:href="lib.svg#root" x="20" y="20" width="20" height="20"/></svg>',
                     encoding="utf-8")
-    pixels = svg.Document.open(page).rasterize()
+    pixels = vs.Document.open(page).rasterize()
     assert pixels[30, 30].round(2).tolist() == [0.0, 1.0, 0.0, 1.0]

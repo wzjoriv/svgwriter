@@ -1,0 +1,216 @@
+# Roles of the interface components (vs.ui). Text roles set the color and the family; each component sets
+# its own size and weight. Every tone has a full fill, the text on it (WCAG AA), a soft fill, text in the tone
+# (AA on the background, the surface and the soft fill) and an outline.
+# Built in: the default theme includes this file.
+
+[roles."ui.text"]
+fill = "{palette.foreground}"
+color = "{palette.foreground}"
+stroke = "none"
+font-family = "{fonts.family}"
+
+[roles."ui.muted"]
+fill = "{palette.muted}"
+color = "{palette.muted}"
+stroke = "none"
+font-family = "{fonts.family}"
+
+[roles."ui.track"]
+fill = "=mix({palette.foreground}, {palette.background}, 0.85)"
+stroke = "none"
+color = "=mix({palette.foreground}, {palette.background}, 0.85)"
+
+[roles."ui.control"]
+fill = "{palette.border}"
+stroke = "none"
+
+[roles."ui.knob"]
+fill = "{palette.background}"
+stroke = "none"
+
+[roles."ui.field"]
+fill = "{palette.background}"
+stroke = "{palette.border}"
+stroke-width = 1.0
+
+[roles."ui.line"]
+fill = "none"
+stroke = "{palette.border}"
+stroke-width = 1.0
+
+[roles."ui.stripe"]
+fill = "=alpha({palette.foreground}, 0.045)"
+stroke = "none"
+
+[roles."ui.key"]
+fill = "{palette.surface}"
+stroke = "{palette.border}"
+stroke-width = 1.0
+
+[roles."ui.key.edge"]
+fill = "{palette.border}"
+stroke = "none"
+
+[roles."ui.star"]
+fill = "{palette.accent}"
+stroke = "none"
+
+[roles."ui.star.empty"]
+fill = "=mix({palette.foreground}, {palette.background}, 0.85)"
+stroke = "none"
+
+[roles."ui.neutral"]
+fill = "{palette.muted}"
+stroke = "none"
+color = "{palette.muted}"
+
+[roles."ui.neutral.on"]
+fill = "=if(contrast(readable({palette.muted}, {palette.background}, {palette.foreground}), {palette.muted}) >= 4.5, readable({palette.muted}, {palette.background}, {palette.foreground}), readable({palette.muted}, #ffffff, #000000))"
+color = "=if(contrast(readable({palette.muted}, {palette.background}, {palette.foreground}), {palette.muted}) >= 4.5, readable({palette.muted}, {palette.background}, {palette.foreground}), readable({palette.muted}, #ffffff, #000000))"
+stroke = "none"
+font-family = "{fonts.family}"
+
+[roles."ui.neutral.soft"]
+fill = "=mix({palette.muted}, {palette.background}, 0.88)"
+stroke = "none"
+
+[roles."ui.neutral.ink"]
+fill = "{palette.foreground}"
+color = "{palette.foreground}"
+stroke = "none"
+font-family = "{fonts.family}"
+
+[roles."ui.neutral.edge"]
+fill = "none"
+stroke = "{palette.muted}"
+stroke-width = 1.0
+
+[roles."ui.primary"]
+fill = "{palette.primary}"
+stroke = "none"
+color = "{palette.primary}"
+
+[roles."ui.primary.on"]
+fill = "=if(contrast({palette.on_primary}, {palette.primary}) >= 4.5, {palette.on_primary}, readable({palette.primary}, #ffffff, #000000))"
+color = "=if(contrast({palette.on_primary}, {palette.primary}) >= 4.5, {palette.on_primary}, readable({palette.primary}, #ffffff, #000000))"
+stroke = "none"
+font-family = "{fonts.family}"
+
+[roles."ui.primary.soft"]
+fill = "=mix({palette.primary}, {palette.background}, 0.88)"
+stroke = "none"
+
+[roles."ui.primary.ink"]
+fill = "=mix({palette.primary}, {palette.foreground}, 0.3)"
+color = "=mix({palette.primary}, {palette.foreground}, 0.3)"
+stroke = "none"
+font-family = "{fonts.family}"
+
+[roles."ui.primary.edge"]
+fill = "none"
+stroke = "{palette.primary}"
+stroke-width = 1.0
+
+[roles."ui.info"]
+fill = "{palette.secondary}"
+stroke = "none"
+color = "{palette.secondary}"
+
+[roles."ui.info.on"]
+fill = "=if(contrast(readable({palette.secondary}, {palette.background}, {palette.foreground}), {palette.secondary}) >= 4.5, readable({palette.secondary}, {palette.background}, {palette.foreground}), readable({palette.secondary}, #ffffff, #000000))"
+color = "=if(contrast(readable({palette.secondary}, {palette.background}, {palette.foreground}), {palette.secondary}) >= 4.5, readable({palette.secondary}, {palette.background}, {palette.foreground}), readable({palette.secondary}, #ffffff, #000000))"
+stroke = "none"
+font-family = "{fonts.family}"
+
+[roles."ui.info.soft"]
+fill = "=mix({palette.secondary}, {palette.background}, 0.88)"
+stroke = "none"
+
+[roles."ui.info.ink"]
+fill = "=mix({palette.secondary}, {palette.foreground}, 0.3)"
+color = "=mix({palette.secondary}, {palette.foreground}, 0.3)"
+stroke = "none"
+font-family = "{fonts.family}"
+
+[roles."ui.info.edge"]
+fill = "none"
+stroke = "{palette.secondary}"
+stroke-width = 1.0
+
+[roles."ui.success"]
+fill = "{palette.success}"
+stroke = "none"
+color = "{palette.success}"
+
+[roles."ui.success.on"]
+fill = "=if(contrast(readable({palette.success}, {palette.background}, {palette.foreground}), {palette.success}) >= 4.5, readable({palette.success}, {palette.background}, {palette.foreground}), readable({palette.success}, #ffffff, #000000))"
+color = "=if(contrast(readable({palette.success}, {palette.background}, {palette.foreground}), {palette.success}) >= 4.5, readable({palette.success}, {palette.background}, {palette.foreground}), readable({palette.success}, #ffffff, #000000))"
+stroke = "none"
+font-family = "{fonts.family}"
+
+[roles."ui.success.soft"]
+fill = "=mix({palette.success}, {palette.background}, 0.88)"
+stroke = "none"
+
+[roles."ui.success.ink"]
+fill = "=mix({palette.success}, {palette.foreground}, 0.45)"
+color = "=mix({palette.success}, {palette.foreground}, 0.45)"
+stroke = "none"
+font-family = "{fonts.family}"
+
+[roles."ui.success.edge"]
+fill = "none"
+stroke = "{palette.success}"
+stroke-width = 1.0
+
+[roles."ui.warning"]
+fill = "{palette.warning}"
+stroke = "none"
+color = "{palette.warning}"
+
+[roles."ui.warning.on"]
+fill = "=if(contrast(readable({palette.warning}, {palette.background}, {palette.foreground}), {palette.warning}) >= 4.5, readable({palette.warning}, {palette.background}, {palette.foreground}), readable({palette.warning}, #ffffff, #000000))"
+color = "=if(contrast(readable({palette.warning}, {palette.background}, {palette.foreground}), {palette.warning}) >= 4.5, readable({palette.warning}, {palette.background}, {palette.foreground}), readable({palette.warning}, #ffffff, #000000))"
+stroke = "none"
+font-family = "{fonts.family}"
+
+[roles."ui.warning.soft"]
+fill = "=mix({palette.warning}, {palette.background}, 0.88)"
+stroke = "none"
+
+[roles."ui.warning.ink"]
+fill = "=mix({palette.warning}, {palette.foreground}, 0.45)"
+color = "=mix({palette.warning}, {palette.foreground}, 0.45)"
+stroke = "none"
+font-family = "{fonts.family}"
+
+[roles."ui.warning.edge"]
+fill = "none"
+stroke = "{palette.warning}"
+stroke-width = 1.0
+
+[roles."ui.error"]
+fill = "{palette.error}"
+stroke = "none"
+color = "{palette.error}"
+
+[roles."ui.error.on"]
+fill = "=if(contrast(readable({palette.error}, {palette.background}, {palette.foreground}), {palette.error}) >= 4.5, readable({palette.error}, {palette.background}, {palette.foreground}), readable({palette.error}, #ffffff, #000000))"
+color = "=if(contrast(readable({palette.error}, {palette.background}, {palette.foreground}), {palette.error}) >= 4.5, readable({palette.error}, {palette.background}, {palette.foreground}), readable({palette.error}, #ffffff, #000000))"
+stroke = "none"
+font-family = "{fonts.family}"
+
+[roles."ui.error.soft"]
+fill = "=mix({palette.error}, {palette.background}, 0.88)"
+stroke = "none"
+
+[roles."ui.error.ink"]
+fill = "=mix({palette.error}, {palette.foreground}, 0.45)"
+color = "=mix({palette.error}, {palette.foreground}, 0.45)"
+stroke = "none"
+font-family = "{fonts.family}"
+
+[roles."ui.error.edge"]
+fill = "none"
+stroke = "{palette.error}"
+stroke-width = 1.0

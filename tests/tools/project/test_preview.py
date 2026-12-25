@@ -12,15 +12,15 @@ from pathlib import Path
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.errors import ProjectError
-from svgwriter.tools.project._config import PreviewConfig
-from svgwriter.tools.project._server import LiveProject, LiveServer
+import vecscript as vs
+from vecscript.errors import ProjectError
+from vecscript.tools.project._config import PreviewConfig
+from vecscript.tools.project._server import LiveProject, LiveServer
 
-MAIN = '''import svgwriter as svg
+MAIN = '''import vecscript as vs
 
 
-@svg.widgets.controls(size=(10, 80), shape=["box", "dot"])
+@vs.widgets.controls(size=(10, 80), shape=["box", "dot"])
 def build(doc, size=20, shape="box"):
     if size > 70:
         raise RuntimeError("too big on purpose")
@@ -30,7 +30,7 @@ def build(doc, size=20, shape="box"):
         doc.circle(size, size, size, fill="#0ea5e9")
 
 
-class Spin(svg.video.Scene):
+class Spin(vs.video.Scene):
     duration = 1.0
 
     def build(self, doc):
@@ -51,9 +51,9 @@ WAIT = 20
 
 @pytest.fixture
 def root(tmp_path: Path) -> Path:
-    made = svg.Project.new(tmp_path / "knobs")
+    made = vs.Project.new(tmp_path / "knobs")
     (made.root / "main.py").write_text(MAIN, encoding="utf-8")
-    manifest = made.root / "svgwriter.toml"
+    manifest = made.root / "vecscript.toml"
     manifest.write_text(manifest.read_text(encoding="utf-8").replace('"main:build"', '"main:outputs"')
                         + PREVIEW.format(build_on_save="false"), encoding="utf-8")
     return made.root
@@ -99,7 +99,7 @@ def _outputs(root: Path) -> list[str]:
 
 def test_page_and_values(server: LiveServer, root: Path) -> None:
     page = urllib.request.urlopen(server.url).read().decode("utf-8")
-    for needle in ("id='svgwriter-build'", "role='tablist'",
+    for needle in ("id='vecscript-build'", "role='tablist'",
                    "class='layout-auto'", "backdrop-checker", "prefers-color-scheme:dark"):
         assert needle in page, needle
     status, answer = _values(server, {"size": 40, "shape": 1})
@@ -218,7 +218,7 @@ def test_disconnecting_clients_are_quiet(server: LiveServer, capfd: pytest.Captu
 
 @pytest.mark.slow
 def test_file_save_reimports_and_builds(root: Path) -> None:
-    manifest = root / "svgwriter.toml"
+    manifest = root / "vecscript.toml"
     manifest.write_text(manifest.read_text(encoding="utf-8").replace("build_on_save = false", "build_on_save = true"),
                         encoding="utf-8")
     live = LiveServer(LiveProject(root), 0)
@@ -244,7 +244,7 @@ def test_file_save_reimports_and_builds(root: Path) -> None:
 
 
 def test_preview_pages_choose_and_order(root: Path) -> None:
-    manifest = root / "svgwriter.toml"
+    manifest = root / "vecscript.toml"
     manifest.write_text(manifest.read_text(encoding="utf-8") + 'pages = ["knobs-Spin", "knobs"]\n', encoding="utf-8")
     live = LiveServer(LiveProject(root), 0)
     try:
@@ -260,13 +260,13 @@ def test_preview_pages_choose_and_order(root: Path) -> None:
 
 
 def test_preview_config(tmp_path: Path) -> None:
-    project = svg.Project.new(tmp_path / "plain")
+    project = vs.Project.new(tmp_path / "plain")
     assert project.config.preview == PreviewConfig()
-    manifest = project.root / "svgwriter.toml"
+    manifest = project.root / "vecscript.toml"
     text = manifest.read_text(encoding="utf-8")
     manifest.write_text(text + '[preview]\nbackground = "#102030"\nlayout = "bottom"\nfit = "actual"\nport = 8123\n'
                         'open = false\ndebounce_ms = 40\nformats_on_build = ["SVG"]\n', encoding="utf-8")
-    settings = svg.Project.load(project.root).config.preview
+    settings = vs.Project.load(project.root).config.preview
     assert settings == PreviewConfig(background="#102030", layout="bottom", fit="actual", port=8123, open=False,
                                      debounce_ms=40, formats_on_build=("svg",))
     for table, message in [("zoom = 2", "unknown key preview.'zoom'"), ('layout = "left"', "preview.layout is one of"),
@@ -277,12 +277,12 @@ def test_preview_config(tmp_path: Path) -> None:
                            ('formats_on_build = ["doc"]', "unknown format 'doc'")]:
         manifest.write_text(text + f"[preview]\n{table}\n", encoding="utf-8")
         with pytest.raises(ProjectError, match=message) as error:
-            svg.Project.load(project.root)
-        assert "svgwriter.toml" in str(error.value)
+            vs.Project.load(project.root)
+        assert "vecscript.toml" in str(error.value)
     manifest.unlink()
-    (project.root / "pyproject.toml").write_text('[tool.svgwriter.project]\nname = "plain"\n'
-                                                 '[tool.svgwriter.preview]\nfit = "actual"\n', encoding="utf-8")
-    assert svg.Project.load(project.root).config.preview.fit == "actual"
+    (project.root / "pyproject.toml").write_text('[tool.vecscript.project]\nname = "plain"\n'
+                                                 '[tool.vecscript.preview]\nfit = "actual"\n', encoding="utf-8")
+    assert vs.Project.load(project.root).config.preview.fit == "actual"
 
 
 def test_live_project_restores_folder_and_modules(root: Path) -> None:
@@ -296,22 +296,22 @@ def test_live_project_restores_folder_and_modules(root: Path) -> None:
     assert Path.cwd() == before and sys.modules.get("main") is imported
 
 
-TWO = '''import svgwriter as svg
+TWO = '''import vecscript as vs
 
 
-@svg.widgets.controls(radius=(1, 30))
+@vs.widgets.controls(radius=(1, 30))
 def disc(doc, radius=10):
     doc.circle(radius, radius, radius)
 
 
-@svg.widgets.controls(side=(5, 60), label="Hi")
+@vs.widgets.controls(side=(5, 60), label="Hi")
 def box(doc, side=20, label="Hi"):
     doc.rect(0, 0, side, side)
     doc.text(label, x=0, y=0)
 
 
-@svg.widgets.controls(turns=(1, 4))
-class Spin(svg.video.Scene):
+@vs.widgets.controls(turns=(1, 4))
+class Spin(vs.video.Scene):
     duration = 1.0
 
     def __init__(self, turns=1):
@@ -331,9 +331,9 @@ outputs = {"disc": disc, "box": box, "spin": Spin}
 
 @pytest.fixture
 def two(tmp_path: Path) -> Iterator[LiveServer]:
-    made = svg.Project.new(tmp_path / "two")
+    made = vs.Project.new(tmp_path / "two")
     (made.root / "main.py").write_text(TWO, encoding="utf-8")
-    manifest = made.root / "svgwriter.toml"
+    manifest = made.root / "vecscript.toml"
     manifest.write_text(manifest.read_text(encoding="utf-8").replace('"main:build"', '"main:outputs"'),
                         encoding="utf-8")
     live = LiveServer(LiveProject(made.root), 0)
@@ -369,5 +369,5 @@ def test_an_edit_redraws_only_the_tabs_that_declare_it(two: LiveServer) -> None:
 
 def test_scene_controls_reach_the_build(two: LiveServer) -> None:
     _values(two, {"turns": 4})
-    paths = svg.Project.load(two.live.root).build(["svg"], values={"turns": 4})
+    paths = vs.Project.load(two.live.root).build(["svg"], values={"turns": 4})
     assert {path.name for path in paths} == {"two-disc.svg", "two-box.svg", "two-Spin.svg"}

@@ -3,13 +3,13 @@ import zipfile
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 pytest.importorskip("pptx")
 
 
 def _deck(tmp_path, event="click"):
-    doc = svg.Document(width=400, height=300)
+    doc = vs.Document(width=400, height=300)
     key = doc.rect(20, 20, 80, 40, fill="teal")
     lamp = doc.circle(250, 100, 30, fill="gold")
     lamp.animate.on(event, key).spin(1, repeat=1, begin=0.5)
@@ -28,7 +28,7 @@ def test_click_starts_become_a_trigger_on_the_clicked_shape(tmp_path):
 
 
 def test_triggers_read_back_as_click_starts(tmp_path):
-    back = svg.Document.open(_deck(tmp_path)).to_string()
+    back = vs.Document.open(_deck(tmp_path)).to_string()
     begins = re.findall(r'begin="([^"]+)"', back)
     clicked = [begin for begin in begins if ".click" in begin]
     assert clicked and all(begin.endswith(".click+0.5s") for begin in clicked)
@@ -36,7 +36,7 @@ def test_triggers_read_back_as_click_starts(tmp_path):
 
 
 def test_hover_starts_have_no_trigger_and_keep_the_resting_state(tmp_path):
-    with pytest.warns(svg.errors.ExportLossWarning, match=r"animations? dropped \(PowerPoint can't play"):
+    with pytest.warns(vs.errors.ExportLossWarning, match=r"animations? dropped \(PowerPoint can't play"):
         path = _deck(tmp_path, "hover")
     xml = zipfile.ZipFile(path).read("ppt/slides/slide1.xml").decode()
     assert "interactiveSeq" not in xml

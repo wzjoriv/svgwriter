@@ -8,13 +8,13 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter.motion.video import _webcodecs
-from svgwriter.motion.video._backends import encoder_waits
-from svgwriter.motion.video._frames import to_frame
-from svgwriter.motion.video._webcodecs import encode_web_video, plans
-from svgwriter.motion.video._webcodecs_js import JsWebCodecs
-from svgwriter.motion.video._write import write_frames, write_frames_async
+import vecscript as vs
+from vecscript.motion.video import _webcodecs
+from vecscript.motion.video._backends import encoder_waits
+from vecscript.motion.video._frames import to_frame
+from vecscript.motion.video._webcodecs import encode_web_video, plans
+from vecscript.motion.video._webcodecs_js import JsWebCodecs
+from vecscript.motion.video._write import write_frames, write_frames_async
 
 from .web_codecs import FakeCodecs, FakeVideoEncoder, FfmpegCodecs, page
 
@@ -44,8 +44,8 @@ def _encode(frames: list, container: str, found: _webcodecs.WebCodecs | None) ->
     return asyncio.run(encode_web_video(frames, container, FPS, found))
 
 
-def _animated() -> svg.Document:
-    doc = svg.Document(20, 10)
+def _animated() -> vs.Document:
+    doc = vs.Document(20, 10)
     doc.rect(0, 0, 5, 5, fill="tomato").animate.fade_in(duration=0.5)
     return doc
 
@@ -120,13 +120,13 @@ class TestEncoding:
 
 @pytest.mark.ffmpeg
 class TestRealEncoding:
-    """Frames drawn by svgwriter, encoded for real, come back from the file ffmpeg reads."""
+    """Frames drawn by vecscript, encoded for real, come back from the file ffmpeg reads."""
 
     @pytest.mark.parametrize("container", ["webm", "mp4", "mov"])
     def test_document_frames(self, tmp_path: Path, container: str) -> None:
         from tests._internal._codecs import bitstreams
 
-        frames = list(svg.video.frames(_animated(), fps=FPS, duration=0.5, renderer="raster"))
+        frames = list(vs.video.frames(_animated(), fps=FPS, duration=0.5, renderer="raster"))
         target = tmp_path / f"clip.{container}"
         target.write_bytes(_encode(frames, container, FfmpegCodecs()))
         found = bitstreams.probe(str(target))
@@ -165,7 +165,7 @@ class TestSaving:
 
     @pytest.mark.ffmpeg
     def test_ffmpeg_stays_the_writer_when_it_is_there(self, codecs: FakeCodecs) -> None:
-        missing = svg.video.backends.ffmpeg.configure(executable="no-such-ffmpeg")
+        missing = vs.video.backends.ffmpeg.configure(executable="no-such-ffmpeg")
         assert not encoder_waits(".webm") and not encoder_waits(".webm", missing)
         assert not encoder_waits(".gif") and encoder_waits(".webm", "webcodecs")
 
@@ -189,7 +189,7 @@ class TestSaving:
         assert len(codecs.encoders[0].frames) == 5
 
     def test_scene_save_async(self, pyodide, codecs, tmp_path) -> None:
-        class Grow(svg.video.Scene):
+        class Grow(vs.video.Scene):
             width, height, duration, fps = 8, 6, 0.3, FPS
 
             def build(self, doc):
@@ -216,11 +216,11 @@ class TestSaving:
                                                                              "step_0002.png"]
 
     def test_no_web_codecs_says_what_works(self, pyodide, tmp_path) -> None:
-        with pytest.raises(svg.errors.FFmpegNotFoundError, match="needs WebCodecs.*not available in Pyodide.*GIF, APNG"):
+        with pytest.raises(vs.errors.FFmpegNotFoundError, match="needs WebCodecs.*not available in Pyodide.*GIF, APNG"):
             _animated().save(tmp_path / "clip.webm", fps=FPS)
 
     def test_write_frames_async_off_the_browser_runs_on_a_thread(self, tmp_path, monkeypatch) -> None:
-        monkeypatch.setenv("SVGWRITER_FFMPEG", str(tmp_path / "missing-ffmpeg"))
+        monkeypatch.setenv("VECSCRIPT_FFMPEG", str(tmp_path / "missing-ffmpeg"))
         made = [to_frame(index, index / FPS, np.full((2, 2, 4), 9 * index, np.uint8)) for index in range(2)]
         target = asyncio.run(write_frames_async(lambda: made, tmp_path / "clip.apng", FPS))
         assert b"acTL" in target.read_bytes()

@@ -2,14 +2,14 @@ from __future__ import annotations
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 PAGE = ('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40"><defs><path id="p" d="M0 20 H200"/></defs>'
         '<text font-size="10" {text}><textPath href="#p" startOffset="50%" {path}>Middle</textPath></text></svg>')
 
 
 def _span(text: str = "", path: str = "") -> tuple[float, float]:
-    doc = svg.Document.from_string(PAGE.format(text=text, path=path))
+    doc = vs.Document.from_string(PAGE.format(text=text, path=path))
     boxes = [box for box in doc.root.iter() if box.tag == "text"][0].glyph_boxes()
     return boxes[0].x, boxes[-1].x + boxes[-1].advance
 

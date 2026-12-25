@@ -3,7 +3,7 @@
 import csv
 from collections.abc import Callable
 
-import svgwriter as svg
+import vecscript as vs
 
 LAYOUTS = {"60%": "60.csv", "65%": "65.csv", "75%": "75.csv", "TKL": "tkl.csv", "full-size": "full.csv",
            "numpad": "numpad.csv", "ortholinear": "ortho.csv"}
@@ -19,7 +19,7 @@ ALWAYS_ACCENT = frozenset({"ESC", "ENTER"})
 
 def read_layout(name: str, *, iso: bool = False) -> list[dict[str, str]]:
     """The keys of layout *name*, in reading order, turned into its ISO variant when *iso* is set."""
-    with svg.Project.current().asset("data", LAYOUTS[name]).open(encoding="utf-8") as file:
+    with vs.Project.current().asset("data", LAYOUTS[name]).open(encoding="utf-8") as file:
         keys = list(csv.DictReader(file))
     return to_iso(keys) if iso else keys
 
@@ -73,8 +73,8 @@ def positions(keys: list[dict[str, str]]) -> list[tuple[dict[str, str], float, f
     return placed
 
 
-def keyboard(layout: str, make_key: Callable[[dict[str, str]], svg.Element], *, unit: float, gap: float,
-             iso: bool = False) -> tuple[svg.Grid, dict[str, list[svg.Element]]]:
+def keyboard(layout: str, make_key: Callable[[dict[str, str]], vs.Element], *, unit: float, gap: float,
+             iso: bool = False) -> tuple[vs.Grid, dict[str, list[vs.Element]]]:
     """The key grid for *layout*, and its keys by legend (so animations can press them).
 
     Each key spans ``width × 4`` quarter columns and ``height`` rows; ``Grid`` places them left to right,
@@ -85,41 +85,41 @@ def keyboard(layout: str, make_key: Callable[[dict[str, str]], svg.Element], *, 
     columns = round(max(sum(float(key["width"]) for key in keys if key["row"] == row)
                         for row in {key["row"] for key in keys}) * QUARTERS)
     quarter = (unit - gap * QUARTERS) / QUARTERS    # a 1u key covers 4 quarters and 3 gaps, so its pitch is unit
-    grid = svg.Grid(columns=[quarter] * columns, gap=gap, sizing="geometry")
-    found: dict[str, list[svg.Element]] = {}
+    grid = vs.Grid(columns=[quarter] * columns, gap=gap, sizing="geometry")
+    found: dict[str, list[vs.Element]] = {}
     for key in keys:
-        cell = grid.add(svg.Spacer() if key["kind"] == "gap" else make_key(key))
+        cell = grid.add(vs.Spacer() if key["kind"] == "gap" else make_key(key))
         grid.span(cell, columns=round(float(key["width"]) * QUARTERS), rows=int(key["height"]))
         if key["kind"] != "gap":
             found.setdefault(key["label"].upper(), []).append(cell)
     return grid, found
 
 
-def case(keys: svg.Element, badge: svg.Element, *, padding: float, radius: float,
-         glow: svg.Color | None = None) -> svg.VStack:
+def case(keys: vs.Element, badge: vs.Element, *, padding: float, radius: float,
+         glow: vs.Color | None = None) -> vs.VStack:
     """The case: the badge strip above the key well, on a rounded body with a darker rim, raised off the desk.
 
     A *glow* color lights the well from below the keys, as a backlight would.
     """
-    well = svg.VStack(keys, padding=padding * 0.35, fill="plate", corner_radius=radius * 0.4, sizing="geometry")
+    well = vs.VStack(keys, padding=padding * 0.35, fill="plate", corner_radius=radius * 0.4, sizing="geometry")
     if glow is not None:
-        well.fill = glow.mix(svg.Color.from_string("black"), 0.35)
-        well.box.filter = svg.filters.glow(padding * 0.6, color=glow, opacity=0.7)
-    body = svg.VStack(badge, well, gap=padding * 0.5, padding=padding, align="stretch", sizing="geometry",
+        well.fill = glow.mix(vs.Color.from_string("black"), 0.35)
+        well.box.filter = vs.filters.glow(padding * 0.6, color=glow, opacity=0.7)
+    body = vs.VStack(badge, well, gap=padding * 0.5, padding=padding, align="stretch", sizing="geometry",
                       fill="case", corner_radius=radius)
-    return svg.VStack(body, padding=(0, 0, padding * 0.25, 0), sizing="geometry",
+    return vs.VStack(body, padding=(0, 0, padding * 0.25, 0), sizing="geometry",
                       fill="case_edge", corner_radius=radius, shadow="raised")
 
 
-def badge(brand: str, *, size: float, font: str, lights: tuple[svg.Color, svg.Color]) -> svg.HStack:
+def badge(brand: str, *, size: float, font: str, lights: tuple[vs.Color, vs.Color]) -> vs.HStack:
     """The strip above the keys: the brand on a small plate at the left, three status lights at the right.
 
     *lights* is the lit and the unlit color: the first light is on.
     """
-    name = svg.text(brand, font_family=font, font_weight=700, font_size=size, letter_spacing=size * 0.08)
-    plate = svg.HStack(name.as_role("badge_ink"), padding=(size * 0.3, size * 0.7),
+    name = vs.text(brand, font_family=font, font_weight=700, font_size=size, letter_spacing=size * 0.08)
+    plate = vs.HStack(name.as_role("badge_ink"), padding=(size * 0.3, size * 0.7),
                        fill="badge", corner_radius=size * 0.5)
     on, off = lights
-    dots = svg.HStack(*(svg.circle(0, 0, size * 0.22, fill=on if i == 0 else off) for i in range(3)),
+    dots = vs.HStack(*(vs.circle(0, 0, size * 0.22, fill=on if i == 0 else off) for i in range(3)),
                       gap=size * 0.5, align="center")
-    return svg.HStack(plate, svg.Spacer(), dots, align="center")
+    return vs.HStack(plate, vs.Spacer(), dots, align="center")

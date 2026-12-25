@@ -12,8 +12,8 @@ Skills from this module: worlds, groups and materials (lesson 1), cameras and la
 ```python
 import math
 
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 ```
 
 The winners, in the order they stand from left to right: second, first, third. Each has a step height
@@ -63,11 +63,11 @@ wherever the stack it stands in has put it (its `bbox` is in the stack's coordin
 points (`top_center`, `bottom_center_front`) are where the labels go.
 
 ```python
-class Podium(svg.video.Scene):
+class Podium(vs.video.Scene):
     width, height, fps, duration = WIDTH, HEIGHT, 10, 6.0
     loop = True
 
-    def build(self, doc: svg.Document) -> None:
+    def build(self, doc: vs.Document) -> None:
         self.world = stage()
         self.camera = scene3d.PerspectiveCamera(fov=40)
         self.view = doc.add(scene3d.View3D(self.world, self.camera, width=WIDTH, height=HEIGHT))

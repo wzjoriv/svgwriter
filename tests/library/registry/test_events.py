@@ -1,4 +1,4 @@
-"""``svg.registry.event``: built-in and custom events for ``el.animate.on``, plugins, and how formats map them."""
+"""``vs.registry.event``: built-in and custom events for ``el.animate.on``, plugins, and how formats map them."""
 
 from __future__ import annotations
 
@@ -8,11 +8,11 @@ import zipfile
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
-Event = svg.types.Event
+Event = vs.types.Event
 
-EVENTS = svg.registry.event
+EVENTS = vs.registry.event
 
 
 @pytest.fixture
@@ -27,15 +27,15 @@ def swipe():
     EVENTS.unregister("swipe")
 
 
-def _keyed(event: str) -> tuple[svg.Document, svg.Element]:
-    doc = svg.Document(100, 60)
+def _keyed(event: str) -> tuple[vs.Document, vs.Element]:
+    doc = vs.Document(100, 60)
     key = doc.rect(10, 10, 40, 40, id="key", fill="teal")
     key.animate.on(event).fade_out(0.5, begin=0.25)
     return doc, key
 
 
 def _losses(caught) -> list[str]:
-    return [str(w.message) for w in caught if w.category is svg.errors.ExportLossWarning]
+    return [str(w.message) for w in caught if w.category is vs.errors.ExportLossWarning]
 
 
 def test_built_in_events_and_their_svg_tokens():
@@ -45,8 +45,8 @@ def test_built_in_events_and_their_svg_tokens():
     assert EVENTS.get("hover") == Event("hover", "mouseover", "mouseout")
     assert EVENTS.get("enter") == Event("enter", "mouseover")
     assert EVENTS.get("blur").svg_event == "focusout" and EVENTS.get("mousemove").svg_event == "mousemove"
-    assert EVENTS.kind == "event" and EVENTS.group == "svgwriter.event"
-    assert svg.registry.event is EVENTS
+    assert EVENTS.kind == "event" and EVENTS.group == "vecscript.event"
+    assert vs.registry.event is EVENTS
 
 
 @pytest.mark.parametrize(("name", "token"), [("double_click", "dblclick"), ("dblclick", "dblclick"),
@@ -69,7 +69,7 @@ def test_dom_events_write_their_token_and_play_when_fired(name, token):
 def test_the_begin_keeps_the_event_name_and_writes_the_token():
     doc, key = _keyed("enter")
     begin = key.children[-1].get("begin")
-    assert isinstance(begin, svg.elements.EventStart) and begin.event == "enter" and begin.svg_event == "mouseover"
+    assert isinstance(begin, vs.elements.EventStart) and begin.event == "enter" and begin.svg_event == "mouseover"
     assert 'begin="key.mouseover+0.25s"' in str(doc)
 
 
@@ -84,8 +84,8 @@ def test_custom_event_with_an_svg_token(longpress):
 
 
 def test_unknown_events_suggest_the_closest_names(longpress):
-    with pytest.raises(svg.errors.UnknownNameError, match=r"did you mean 'longpress'.*svg\.registry\.event adds one"):
-        svg.rect(0, 0, 1, 1).animate.on("longpres")
+    with pytest.raises(vs.errors.UnknownNameError, match=r"did you mean 'longpress'.*vs\.registry\.event adds one"):
+        vs.rect(0, 0, 1, 1).animate.on("longpres")
 
 
 def test_taken_names_and_bad_names_are_refused():
@@ -95,7 +95,7 @@ def test_taken_names_and_bad_names_are_refused():
         EVENTS("long press")
     with pytest.raises(ValueError, match="svg_event= takes an SVG event name"):
         EVENTS("tap", svg_event="mouse down")
-    with pytest.raises(TypeError, match="svg.types.Event"):
+    with pytest.raises(TypeError, match="vs.types.Event"):
         EVENTS.register("mousedown", name="tap")  # type: ignore[arg-type]
 
 
@@ -121,7 +121,7 @@ def test_register_takes_an_event_under_another_name():
 def test_events_svg_cannot_express_rest_and_are_reported_once(swipe, format):
     doc, _ = _keyed("swipe")
     doc.rect(60, 10, 20, 20).animate.on("swipe").pulse(0.3)
-    with pytest.warns(svg.errors.ExportLossWarning) as caught:
+    with pytest.warns(vs.errors.ExportLossWarning) as caught:
         text = doc.export(format)
     messages = _losses(caught)
     assert len(messages) == 1
@@ -144,32 +144,32 @@ def test_powerpoint_maps_click_tokens_to_triggers(tmp_path, longpress):
     doc.save(path)
     xml = zipfile.ZipFile(path).read("ppt/slides/slide1.xml").decode()
     assert xml.count('nodeType="interactiveSeq"') == 1
-    back = svg.Document.open(path)
+    back = vs.Document.open(path)
     begins = [node.get("begin") for node in back.root.iter() if node.get("begin") is not None]
-    assert begins and all(isinstance(begin, svg.elements.EventStart) and begin.event == "click" for begin in begins)
+    assert begins and all(isinstance(begin, vs.elements.EventStart) and begin.event == "click" for begin in begins)
     assert re.search(r'begin="[^"]+\.click\+0\.25s"', back.to_string())
 
 
 def test_powerpoint_drops_events_it_cannot_express(tmp_path, swipe):
     pytest.importorskip("pptx")
     doc, _ = _keyed("swipe")
-    with pytest.warns(svg.errors.ExportLossWarning) as caught:
+    with pytest.warns(vs.errors.ExportLossWarning) as caught:
         doc.save(tmp_path / "deck.pptx")
     messages = _losses(caught)
     assert len(messages) == 1 and "animation dropped (PowerPoint can't play it)" in messages[0]
 
 
 def test_a_custom_format_reads_the_event_name(swipe):
-    class Events(svg.formats.Format, name="zz-events", extensions=(".zzev",), binary=False):
+    class Events(vs.formats.Format, name="zz-events", extensions=(".zzev",), binary=False):
         def write(self, document, **options):
             return ",".join(node.get("begin").event for node in document.root.iter()
-                            if isinstance(node.get("begin"), svg.elements.EventStart))
+                            if isinstance(node.get("begin"), vs.elements.EventStart))
 
     try:
         doc, _ = _keyed("swipe")
         assert doc.export("zz-events") == "swipe"
     finally:
-        svg.registry.format.unregister("zz-events")
+        vs.registry.format.unregister("zz-events")
 
 
 def test_plugins_load_from_entry_points(entry_point):

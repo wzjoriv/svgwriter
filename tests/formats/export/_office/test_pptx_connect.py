@@ -8,8 +8,8 @@ from typing import Any
 import pytest
 from lxml import etree
 
-import svgwriter as svg
-from svgwriter.formats.export._office._constants import A_NS, EMU_PER_UNIT
+import vecscript as vs
+from vecscript.formats.export._office._constants import A_NS, EMU_PER_UNIT
 
 pptx = pytest.importorskip("pptx")
 
@@ -17,12 +17,12 @@ LINE_ORDER = ("noFill", "solidFill", "gradFill", "pattFill", "prstDash", "custDa
               "headEnd", "tailEnd", "extLst")
 
 
-def _slide(doc: svg.Document) -> object:
+def _slide(doc: vs.Document) -> object:
     return pptx.Presentation(io.BytesIO(doc.export("pptx"))).slides[0]
 
 
-def _wired(**marks: Any) -> svg.Document:
-    doc = svg.Document(200, 100)
+def _wired(**marks: Any) -> vs.Document:
+    doc = vs.Document(200, 100)
     a, b = doc.rect(10, 10, 40, 30, fill="red", id="a"), doc.circle(150, 70, 20, fill="blue", id="b")
     (doc.path if "kind" in marks else doc.line)(a, b, stroke="black", stroke_width=2, **marks)
     return doc
@@ -47,15 +47,15 @@ def test_end_markers_become_native_line_ends(marker: str, kind: str) -> None:
 
 
 def test_both_ends_in_schema_order() -> None:
-    slide = _slide(_wired(marker_start="arrow", marker_end=svg.markers.dot(3, color="black"), stroke_dasharray="4 2"))
+    slide = _slide(_wired(marker_start="arrow", marker_end=vs.markers.dot(3, color="black"), stroke_dasharray="4 2"))
     ends = _ends(slide)
     assert ends["headEnd"]["type"] == "triangle" and ends["tailEnd"] == {"type": "oval", "w": "med", "len": "med"}
     names = [etree.QName(child).localname for child in _line(slide)]
     assert names == sorted(names, key=LINE_ORDER.index)
 
 
-@pytest.mark.parametrize("marks", [{"marker_end": "square"}, {"marker_end": svg.markers.arrow(color="red")},
-                                   {"marker_start": svg.markers.arrow(orient="auto")},
+@pytest.mark.parametrize("marks", [{"marker_end": "square"}, {"marker_end": vs.markers.arrow(color="red")},
+                                   {"marker_start": vs.markers.arrow(orient="auto")},
                                    {"marker_mid": "dot", "kind": "elbow"}])
 def test_markers_powerpoint_lacks_stay_shapes(marks: dict[str, object]) -> None:
     slide = _slide(_wired(**marks))
@@ -72,9 +72,9 @@ def test_connectors_keep_their_place_among_shapes() -> None:
 
 
 def test_connectors_glue_to_shapes_drawn_after_them() -> None:
-    doc = svg.Document(200, 100)
-    a = svg.Rect(10, 10, 40, 30, fill="red")
-    b = svg.Rect(140, 60, 40, 30, fill="blue")
+    doc = vs.Document(200, 100)
+    a = vs.Rect(10, 10, 40, 30, fill="red")
+    b = vs.Rect(140, 60, 40, 30, fill="blue")
     doc.add(a)
     doc.line(a, b, stroke="black")
     doc.add(b)
@@ -86,7 +86,7 @@ def test_connectors_glue_to_shapes_drawn_after_them() -> None:
 
 
 def test_a_connector_to_an_undrawn_end_is_a_freeform() -> None:
-    doc = svg.Document(200, 100)
+    doc = vs.Document(200, 100)
     a, b = doc.rect(10, 10, 40, 30, fill="red"), doc.rect(140, 60, 40, 30, fill="blue")
     doc.line(a, b, stroke="black", marker_end="arrow")
     b.attributes["display"] = "none"
@@ -105,5 +105,5 @@ def test_deck_parts_are_well_formed_and_read_back(tmp_path: Path) -> None:
                 if shape.shape_type == pptx.enum.shapes.MSO_SHAPE_TYPE.LINE)
     assert wire.begin_x == 50 * EMU_PER_UNIT and wire.line.width == 2 * EMU_PER_UNIT
     (tmp_path / "wired.pptx").write_bytes(data)
-    back = svg.Document.open(tmp_path / "wired.pptx")
+    back = vs.Document.open(tmp_path / "wired.pptx")
     assert len([e for e in back.root.iter() if not isinstance(e, str) and e.tag in ("path", "rect", "line")]) >= 3

@@ -7,7 +7,7 @@ Run it from this folder with ``python typography.py``, or open ``typography.ipyn
 
 import math
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # Text stays real, selectable text. Slicing it like a string (`title[0:10]` is "Typography") picks some letters,
@@ -18,7 +18,7 @@ WIDTH, HEIGHT = 420, 220
 SERIF = "Georgia, Times New Roman, serif"
 SANS = "Arial, Helvetica, sans-serif"
 
-doc = svg.Document(WIDTH, HEIGHT)
+doc = vs.Document(WIDTH, HEIGHT)
 doc.rect(0, 0, WIDTH, HEIGHT, fill="#f8fafc")
 
 title = doc.text("Typography in SVG", x=20, y=50, font_size=34, font_family=SERIF, fill="#1c1917")
@@ -41,8 +41,8 @@ doc
 # plate first (lesson 1.4).
 
 # %%
-plate = svg.rect(20, 130, 380, 70, rx=10)
-word = svg.text("STENCIL", font_size=56, font_family=SANS, font_weight="bold")
+plate = vs.rect(20, 130, 380, 70, rx=10)
+word = vs.text("STENCIL", font_size=56, font_family=SANS, font_weight="bold")
 word.center = plate.center
 doc += (plate - word).update(fill="#1c1917")
 doc
@@ -52,7 +52,7 @@ doc
 # like any shape: each letter here is a little bigger than the one before.
 
 # %%
-outlines = svg.text("glyphs", x=290, y=105, font_size=28, font_family=SERIF).glyphs()
+outlines = vs.text("glyphs", x=290, y=105, font_size=28, font_family=SERIF).glyphs()
 for index, path in enumerate(outlines):
     path.update(fill="#7c3aed").scale(1 + index * 0.08)
 doc += outlines
@@ -72,7 +72,7 @@ LINES = (
     ("Japanese", "こんにちは、世界", {"xml_lang": "ja"}),
     ("Chinese", "你好，世界", {"xml_lang": "zh"}),
 )
-world = svg.Document(WIDTH, 40 + 44 * len(LINES))
+world = vs.Document(WIDTH, 40 + 44 * len(LINES))
 world.rect(0, 0, WIDTH, 40 + 44 * len(LINES), fill="#f8fafc")
 for row, (name, line, options) in enumerate(LINES):
     baseline = 50 + 44 * row
@@ -88,8 +88,8 @@ world
 # and its metrics give the heights of small and capital letters (the lines behind "Hxg").
 
 # %%
-sans = svg.Typeface("sans-serif")
-faces = svg.Document(WIDTH, 130)
+sans = vs.Typeface("sans-serif")
+faces = vs.Document(WIDTH, 130)
 faces.rect(0, 0, WIDTH, 130, fill="#f8fafc")
 x = 20
 for weight in (300, 400, 700, 900):

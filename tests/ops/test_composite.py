@@ -1,10 +1,10 @@
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter.model.elements.structure import Pixels
-from svgwriter.ops import composite_rgba
-from svgwriter.ops.composite import _resolve_operator
+import vecscript as vs
+from vecscript.model.elements.structure import Pixels
+from vecscript.ops import composite_rgba
+from vecscript.ops.composite import _resolve_operator
 
 RED = np.array([1.0, 0, 0, 0.5])
 BLUE = np.array([0, 0, 1.0, 1.0])
@@ -41,8 +41,8 @@ def test_unknown_operator_lists_choices():
 
 
 def test_enum_members_are_accepted():
-    assert _resolve_operator(svg.types.CompositeOperator.XOR) is svg.types.CompositeOperator.XOR
-    assert _resolve_operator(svg.types.BlendMode.SCREEN) is svg.types.BlendMode.SCREEN
+    assert _resolve_operator(vs.types.CompositeOperator.XOR) is vs.types.CompositeOperator.XOR
+    assert _resolve_operator(vs.types.BlendMode.SCREEN) is vs.types.BlendMode.SCREEN
 
 
 def test_broadcast_color_onto_image_and_transparent_stays_zero():
@@ -78,8 +78,8 @@ def test_pixels_shape_mismatch_points_to_rasterize():
 
 
 def test_image_pixels_composite_pixel_for_pixel():
-    a = svg.Image(np.full((4, 4, 3), 0.5), x=3, y=2)
-    b = svg.Image(np.full((4, 4, 3), 0.5), x=3, y=2)
+    a = vs.Image(np.full((4, 4, 3), 0.5), x=3, y=2)
+    b = vs.Image(np.full((4, 4, 3), 0.5), x=3, y=2)
     product = a.pixels * b.pixels
     assert product.shape == (4, 4)
     np.testing.assert_allclose(product.to_array(), 0.25)
@@ -98,8 +98,8 @@ def test_pixel_operators_match_composite():
 
 
 def test_images_have_no_compositing_operators():
-    a = svg.Image(np.ones((2, 2, 3)))
-    b = svg.Image(np.ones((2, 2, 3)))
+    a = vs.Image(np.ones((2, 2, 3)))
+    b = vs.Image(np.ones((2, 2, 3)))
     assert not hasattr(a, "composite")
     for operation in (lambda: a | b, lambda: a & b, lambda: a ^ b):
         with pytest.raises(TypeError):
@@ -107,13 +107,13 @@ def test_images_have_no_compositing_operators():
 
 
 def test_numbers_and_offsets_keep_transform_meaning():
-    image = svg.Image(np.zeros((2, 2)))
+    image = vs.Image(np.zeros((2, 2)))
     assert str((image * 2).matrix) == "matrix(2 0 0 2 -1 -1)"
     assert str((image - (1, 1)).matrix) == "translate(-1 -1)"
 
 
 def test_lone_image_rasterizes():
-    image = svg.Image(np.ones((3, 3, 3)))
+    image = vs.Image(np.ones((3, 3, 3)))
     assert image.rasterize()[..., 3].mean() == pytest.approx(1)
     assert image.to_image().alpha == 1.0
 
@@ -121,17 +121,17 @@ def test_lone_image_rasterizes():
 def test_pixels_composite_with_elements_and_documents() -> None:
     import numpy as np
 
-    import svgwriter as svg
-    from svgwriter.model.elements.structure import Pixels
+    import vecscript as vs
+    from vecscript.model.elements.structure import Pixels
 
     photo = Pixels.from_array(np.full((10, 10, 3), 0.5))
-    spot = svg.circle(5, 5, 3, fill="red")
+    spot = vs.circle(5, 5, 3, fill="red")
     kept = photo & spot
     assert kept.shape == (10, 10)
     assert kept.rgba()[5, 5, 3] > 0.9 and kept.rgba()[0, 0, 3] == 0
     stamped = photo.on_grid(spot)
     assert stamped.rgba()[5, 5].tolist() == [1.0, 0.0, 0.0, 1.0]
-    doc = svg.Document(10, 10)
+    doc = vs.Document(10, 10)
     doc.rect(0, 0, 5, 10, fill="blue")
     assert ((photo - doc).rgba()[:, :5, 3] == 0).all()
     with pytest.raises(TypeError):
@@ -143,24 +143,24 @@ def test_composite_accepts_colors_and_pixels():
     rgba = np.concatenate([rgb, np.ones((3, 4, 1))], axis=-1)
     red = np.array([1.0, 0.0, 0.0, 0.5])
     expected = composite_rgba(red, rgba)
-    for backdrop in (svg.Color(rgb), svg.Pixels.from_array(rgb)):
-        assert composite_rgba(svg.colors.red.with_alpha(0.5), backdrop) == pytest.approx(expected, abs=1e-5)
-    assert composite_rgba(svg.Color(rgb).to("oklab"), rgba) == pytest.approx(rgba, abs=1e-4)
+    for backdrop in (vs.Color(rgb), vs.Pixels.from_array(rgb)):
+        assert composite_rgba(vs.colors.red.with_alpha(0.5), backdrop) == pytest.approx(expected, abs=1e-5)
+    assert composite_rgba(vs.Color(rgb).to("oklab"), rgba) == pytest.approx(rgba, abs=1e-4)
 
 
-@pytest.mark.parametrize("make", [np.asarray, svg.Color, Pixels.from_array])
+@pytest.mark.parametrize("make", [np.asarray, vs.Color, Pixels.from_array])
 @pytest.mark.parametrize("effect", ["blur", "grayscale", "drop_shadow"])
 def test_images_from_color_data_take_filters(make, effect):
     rgb = np.random.default_rng(2).random((8, 10, 3)).astype(np.float32)
-    plain = svg.Document(10, 8)
-    plain.add(svg.Image(rgb, filter=getattr(svg.filters, effect)()))
-    doc = svg.Document(10, 8)
-    doc.add(svg.Image(make(rgb), filter=getattr(svg.filters, effect)()))
+    plain = vs.Document(10, 8)
+    plain.add(vs.Image(rgb, filter=getattr(vs.filters, effect)()))
+    doc = vs.Document(10, 8)
+    doc.add(vs.Image(make(rgb), filter=getattr(vs.filters, effect)()))
     assert "filter=" in str(doc) and "<image" in str(doc)
     assert doc.rasterize() == pytest.approx(plain.rasterize(), abs=2)
 
 
-@pytest.mark.parametrize("color", ["orange", svg.Color.from_string("orange"), (1.0, 0.6470588, 0.0), (1.0, 0.6470588, 0.0, 1.0)])
+@pytest.mark.parametrize("color", ["orange", vs.Color.from_string("orange"), (1.0, 0.6470588, 0.0), (1.0, 0.6470588, 0.0, 1.0)])
 def test_pixels_composite_onto_a_color(color) -> None:
     gray = Pixels.from_array(np.full((3, 2, 3), 0.5))
     expected = gray.composite(np.array([[[1.0, 0.6470588, 0.0, 1.0]]]), "multiply")

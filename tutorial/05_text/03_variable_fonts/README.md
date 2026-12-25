@@ -6,10 +6,10 @@ from narrow to wide, plus a word whose letters grow heavier one by one.
 Run it from this folder with ``python variable_fonts.py``, or open ``variable_fonts.ipynb``.
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 ```
 
-`svg.Typeface(name)` opens an installed font family. `face()` gives one face of it, and `face.axes` lists
+`vs.Typeface(name)` opens an installed font family. `face()` gives one face of it, and `face.axes` lists
 what a variable font can change, each as `(smallest, default, largest)`. Common axes are weight (`wght`),
 width (`wdth`) and optical size (`opsz`).
 
@@ -21,7 +21,7 @@ def find_variable_font() -> tuple[str, dict[str, tuple[float, float, float]]]:
     """The first installed family of CANDIDATES with axes, else a plain sans-serif."""
     for name in CANDIDATES:
         try:
-            axes = svg.Typeface(name).face().axes
+            axes = vs.Typeface(name).face().axes
         except LookupError:
             continue
         if axes:
@@ -42,7 +42,7 @@ from the lightest to the heaviest the font allows. A font without the axis simpl
 
 ```python
 low, _, high = AXES.get("wght", (100, 400, 900))
-weights = svg.Document(420, 200, background="white")
+weights = vs.Document(420, 200, background="white")
 for row in range(5):
     weight = low + (high - low) * row / 4
     weights.text(f"River {weight:.0f}", x=16, y=36 + row * 36, font_size=28, font_family=FAMILY,
@@ -56,7 +56,7 @@ Width works the same way when the font has a `wdth` axis: narrow letters fit mor
 
 ```python
 narrow, _, wide = AXES.get("wdth", (100, 100, 100))
-widths = svg.Document(420, 110, background="white")
+widths = vs.Document(420, 110, background="white")
 for row, width in enumerate((narrow, wide)):
     widths.text(f"Width {width:.0f}: the quick brown fox", x=16, y=40 + row * 44, font_size=24,
                 font_family=FAMILY, font_variation_settings={"wdth": width, "wght": 600})
@@ -70,7 +70,7 @@ a little more weight than the one before.
 
 ```python
 word = "HEAVY"
-ramp = svg.Document(420, 100)
+ramp = vs.Document(420, 100)
 strip = ramp.rect(width=420, height=100, fill="white")
 heavy = ramp.text(word, font_size=64, font_family=FAMILY, fill="#7c2d12")
 heavy.center = strip.center
@@ -84,7 +84,7 @@ ramp
 Measure before you draw: `face.measure(text, font_size=size)` gives the width of a line, so you can check it fits.
 
 ```python
-face = svg.Typeface(FAMILY).face()
+face = vs.Typeface(FAMILY).face()
 print(f"'River' at 28 is {face.measure('River', font_size=28):.1f} units wide")
 ```
 
@@ -96,7 +96,7 @@ The specimen: the font's name, its axes and the three drawings above stacked on 
 units under the one before. A whole document can be added to another, like any element.
 
 ```python
-specimen = svg.Document(460, 520)
+specimen = vs.Document(460, 520)
 sheet = specimen.rect(width=460, height=520, rx=16, fill="#f8fafc")
 above = specimen.text(FAMILY, font_size=28, font_family=FAMILY, font_variation_settings={"wght": high})
 above.top_left = sheet.top_left + (20, 20)

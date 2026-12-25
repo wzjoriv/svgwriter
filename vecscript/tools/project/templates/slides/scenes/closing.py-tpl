@@ -1,0 +1,15 @@
+"""The last slide."""
+
+import vecscript as vs
+
+from .base import Slide
+
+
+class Closing(Slide):
+    """A big centered thank-you, with a line for questions under it."""
+
+    def draw(self, doc: vs.Document) -> None:
+        thanks = vs.text("Thank you", font_size=120).as_role("title")
+        closing = doc.add(vs.VStack(thanks, vs.text("QUESTIONS WELCOME").as_role("eyebrow"), gap=28,
+                                     align="center"))
+        closing.place(self.page.center)

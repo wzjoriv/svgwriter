@@ -1,4 +1,4 @@
-"""``svgwriter preview`` in a real browser: every control redraws the picture and a source edit reloads it.
+"""``vecscript preview`` in a real browser: every control redraws the picture and a source edit reloads it.
 
 Skipped unless ``playwright`` and a Chromium-family browser (Chromium, then Edge) are available.
 
@@ -22,7 +22,7 @@ from pathlib import Path
 
 import pytest
 
-from svgwriter._internal._platform import kill_tree
+from vecscript._internal._platform import kill_tree
 
 pytestmark = pytest.mark.slow
 
@@ -113,7 +113,7 @@ def test_preview_controls_redraw(demo: str, tmp_path: Path) -> None:
            "PYTHONDONTWRITEBYTECODE": "1"}
     budget = _Budget(tmp_path / "preview.log")
     with budget.log.open("w", encoding="utf-8") as log:
-        server = subprocess.Popen([sys.executable, "-m", "svgwriter", "preview", "--no-open", "--port", str(port),
+        server = subprocess.Popen([sys.executable, "-m", "vecscript", "preview", "--no-open", "--port", str(port),
                                    "--path", str(project)], env=env, stdout=log, stderr=subprocess.STDOUT,
                                   start_new_session=sys.platform != "win32")
     exempt = EXEMPT.get(demo, set())

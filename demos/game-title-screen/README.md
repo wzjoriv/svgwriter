@@ -11,14 +11,14 @@ What it shows:
 
 - A project split like a real one: `components/layers/` (one module per parallax layer), `components/sprites/`
   (the knight and the cursor), `components/ui/` (title, menu, prompt) and `main.py`, which composes them.
-- `svg.batch`: the stars are one `svg.batch.circles`, twinkling through `batch.animate` with a `stagger`
-  and a per-star dimness; the sprites are `svg.batch.rects` built from rows of characters
-  (`components/pixels.py`), and the pines one `svg.batch.polygons`.
+- `vs.batch`: the stars are one `vs.batch.circles`, twinkling through `batch.animate` with a `stagger`
+  and a per-star dimness; the sprites are `vs.batch.rects` built from rows of characters
+  (`components/pixels.py`), and the pines one `vs.batch.polygons`.
 - Pixel art built from shapes: the moon is a disc, its rim (the disc minus itself moved) and craters placed along
   its outline, turned into pixels by testing each pixel's center with `contains` (`pixelate` in
   `components/pixels.py`); the castle is a keep with walls and towers set `left_of` and `right_of` it, and every
   layer stands on one grass line given as a share of the panel height.
-- `svg.effects` on ranges of a line: `line[start:end].effect("fire")` styles only those letters, and the
+- `vs.effects` on ranges of a line: `line[start:end].effect("fire")` styles only those letters, and the
   title stays live, selectable text.
 - Layout and placement: a `VStack` centers the title, the menu window and the prompt on the panel with
   `place(..., at="center")`; the knight keeps to the menu's left with `left_of(window, keep=True)` and stands on the grass, and the
@@ -29,14 +29,14 @@ What it shows:
 - The theme (`theme.toml`), whose roles color every layer and set the fonts of the title, tagline, menu and
   prompt.
 
-Controls (`svgwriter preview` shows them as a form): the `title` text, dropdowns for the effect of the
+Controls (`vecscript preview` shows them as a form): the `title` text, dropdowns for the effect of the
 `first word` and the `second word`, and the `banner` color.
 
 Open the notebook, [game-title-screen.ipynb](game-title-screen.ipynb), to see the demo step by step with its pictures; run it to get a panel for the controls.
 
 ```console
-$ svgwriter preview    # the animated SVG and the GIF
-$ svgwriter build      # output/game-title-screen.svg and output/game-title-screen.gif
+$ vecscript preview    # the animated SVG and the GIF
+$ vecscript build      # output/game-title-screen.svg and output/game-title-screen.gif
 ```
 
 The GIF records one six-second loop at 8 frames a second, so a build takes about a minute.

@@ -1,5 +1,5 @@
 """
-Stand-ins for the browser's WebCodecs on CPython: a Python one for the adapter svgwriter encodes through, one that
+Stand-ins for the browser's WebCodecs on CPython: a Python one for the adapter vecscript encodes through, one that
 encodes for real with ffmpeg, and fake JavaScript objects for the adapter over the page itself.
 """
 
@@ -14,7 +14,7 @@ from typing import Any
 
 import numpy as np
 
-from svgwriter._internal._codecs._chunks import VideoChunk
+from vecscript._internal._codecs._chunks import VideoChunk
 
 DESCRIPTION = b"\x01avcC"
 

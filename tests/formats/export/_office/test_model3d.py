@@ -10,8 +10,8 @@ import zipfile
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 
 pytest.importorskip("pptx")
 pytest.importorskip("docx")
@@ -39,20 +39,20 @@ def _shop(background: str | None = "#eef") -> scene3d.World:
     return shop
 
 
-def _drawing(source: scene3d.Node | bytes, camera: scene3d.Camera | None = None) -> tuple[svg.Document, svg.Model3D]:
-    doc = svg.Document(480, 270)
-    model = doc.add(svg.Model3D(source, camera=camera, width=320, height=220)).translate(20, 30)
+def _drawing(source: scene3d.Node | bytes, camera: scene3d.Camera | None = None) -> tuple[vs.Document, vs.Model3D]:
+    doc = vs.Document(480, 270)
+    model = doc.add(vs.Model3D(source, camera=camera, width=320, height=220)).translate(20, 30)
     doc.text("A shop", font_size=18).below(model, gap=6, align="left")
     return doc, model
 
 
-def _export(doc: svg.Document, name: str, **options: object) -> bytes:
+def _export(doc: vs.Document, name: str, **options: object) -> bytes:
     data = doc.export(name, **options)
     assert isinstance(data, bytes)
     return data
 
 
-def _fov(model: svg.Model3D) -> float:
+def _fov(model: vs.Model3D) -> float:
     camera = model.camera
     assert isinstance(camera, scene3d.PerspectiveCamera)
     return camera.fov
@@ -87,7 +87,7 @@ def test_a_painted_background_stays_a_shape_behind_the_model() -> None:
 
 
 def test_views_stay_shapes_unless_view3d_asks_for_models() -> None:
-    doc = svg.Document(300, 200)
+    doc = vs.Document(300, 200)
     doc.add(scene3d.View3D(_shop(), scene3d.PerspectiveCamera().orbit(azimuth=30, distance=6), width=300, height=200))
     assert not any(name.endswith(".glb") for name in _parts(_export(doc, "pptx")))
     assert "word/media/model3d1.glb" in _parts(_export(doc, "docx", view3d="model"))
@@ -101,7 +101,7 @@ def test_models_read_back_as_model3d_seen_the_same_way(name: str) -> None:
     camera = scene3d.PerspectiveCamera(fov=40).orbit(azimuth=25, elevation=15, distance=4, target=(0.3, 0.2, 0))
     doc, model = _drawing(_shop(background=None), camera=camera)
     opened = _open(_export(doc, name), name)
-    models = [element for element in opened.root.iter() if isinstance(element, svg.Model3D)]
+    models = [element for element in opened.root.iter() if isinstance(element, vs.Model3D)]
     assert len(models) == 1
     found = models[0]
     assert _fov(found) == pytest.approx(40, abs=1e-3)
@@ -111,23 +111,23 @@ def test_models_read_back_as_model3d_seen_the_same_way(name: str) -> None:
     assert np.allclose(tuple(found.bbox), tuple(model.bbox), atol=0.5)
 
 
-def _open(data: bytes, name: str) -> svg.Document:
-    reader = svg.formats.reader(name)
+def _open(data: bytes, name: str) -> vs.Document:
+    reader = vs.formats.reader(name)
     assert reader is not None
     opened = reader.read(data)
-    assert isinstance(opened, svg.Document)
+    assert isinstance(opened, vs.Document)
     return opened
 
 
 def test_the_view_powerpoint_saved_reads_back_through_its_turn_and_viewport() -> None:
     from lxml import etree  # type: ignore[attr-defined]
 
-    from svgwriter.formats.export._office._model3d_read import model_frame, read_model
+    from vecscript.formats.export._office._model3d_read import model_frame, read_model
 
     frame = etree.fromstring(POWERPOINT_MODEL)
     cube = scene3d.box().export("glb")
     found = read_model(frame, {"rId2": cube}.get, *model_frame(frame))
-    assert isinstance(found, svg.Model3D)
+    assert isinstance(found, vs.Model3D)
     reach = 81469202 / 36_000_000
     turn = math.radians(30)
     assert np.allclose(found.camera.position, [-reach * math.sin(turn), 0, reach * math.cos(turn)], atol=1e-6)
@@ -144,21 +144,21 @@ def test_a_model_whose_file_cannot_be_read_comes_back_as_its_picture() -> None:
         for name, data in parts.items():
             archive.writestr(name, data)
     opened = _open(buffer.getvalue(), "pptx")
-    assert not any(isinstance(element, svg.Model3D) for element in opened.root.iter())
+    assert not any(isinstance(element, vs.Model3D) for element in opened.root.iter())
     assert any(element.tag == "image" for element in opened.root.iter())
 
 
-def _models(doc: svg.Document) -> list[svg.Model3D]:
-    return [element for element in doc.root.iter() if isinstance(element, svg.Model3D)]
+def _models(doc: vs.Document) -> list[vs.Model3D]:
+    return [element for element in doc.root.iter() if isinstance(element, vs.Model3D)]
 
 
 @pytest.mark.parametrize("name", ["pptx", "docx"])
 def test_a_named_model_in_a_group_keeps_its_name_title_and_group(name: str) -> None:
-    doc = svg.Document(480, 300)
-    stand = doc.add(svg.Group(id="stand"))
+    doc = vs.Document(480, 300)
+    stand = doc.add(vs.Group(id="stand"))
     stand.rect(0, 0, 340, 260, fill="#ddd")
-    crate = stand.add(svg.Model3D(_shop(), width=320, height=220, id="crate")).translate(10, 20)
-    crate.add(svg.Title("A crate"))
+    crate = stand.add(vs.Model3D(_shop(), width=320, height=220, id="crate")).translate(10, 20)
+    crate.add(vs.Title("A crate"))
     doc.circle(20, 0, 20, fill="gold").right_of(stand, gap=40)
     data = _export(doc, name)
     named = 'name="crate" descr="A crate" title="A crate"'
@@ -167,6 +167,6 @@ def test_a_named_model_in_a_group_keeps_its_name_title_and_group(name: str) -> N
     if name == "pptx":
         assert re.search(r'<p:grpSp>.*name="stand".*<mc:AlternateContent.*</p:grpSp>', markup)
     [model] = _models(_open(data, name))
-    assert model.label == "crate" and [child.text_content for child in model.children if isinstance(child, svg.Title)] == ["A crate"]
+    assert model.label == "crate" and [child.text_content for child in model.children if isinstance(child, vs.Title)] == ["A crate"]
     if name == "pptx":
         assert model.parent is not None and model.parent.label == "stand"

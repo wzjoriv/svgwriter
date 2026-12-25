@@ -3,7 +3,7 @@ around that edge."""
 
 from dataclasses import dataclass
 
-import svgwriter as svg
+import vecscript as vs
 
 from .characters import character
 from .faces import Palette
@@ -24,21 +24,21 @@ class Sticker:
     backing behind it) and *cut* (the line a cutter follows, the outside of the edge)."""
 
     name: str
-    art: svg.Group
-    edge: svg.Path
-    cut: svg.PathData
+    art: vs.Group
+    edge: vs.Path
+    cut: vs.PathData
 
-    def drawing(self, *, shadow: bool = True, cut_line: bool = False, named: bool = True) -> svg.Group:
+    def drawing(self, *, shadow: bool = True, cut_line: bool = False, named: bool = True) -> vs.Group:
         """The sticker as it looks on screen: optionally lifted by a soft shadow, and with the cut line dashed
         around it. *named* gives it the id ``sticker-<name>``; a second drawing of the same sticker on one page
         goes without, as ids are unique in a file."""
-        parts: list[svg.Element] = []
+        parts: list[vs.Element] = []
         if shadow:
-            parts.append(svg.path(self.cut, opacity=0.16).as_role("shadow").translate(0, LIFT))
+            parts.append(vs.path(self.cut, opacity=0.16).as_role("shadow").translate(0, LIFT))
         parts += [self.edge.copy(), self.art.copy()]
         if cut_line:
-            parts.append(svg.path(self.cut).as_role("cut_line"))
-        return svg.group(*parts, id=f"sticker-{self.name}" if named else None)
+            parts.append(vs.path(self.cut).as_role("cut_line"))
+        return vs.group(*parts, id=f"sticker-{self.name}" if named else None)
 
 
 def sticker(name: str, palette: Palette, caption: str | None = None, *, border: float = BORDER) -> Sticker:
@@ -46,10 +46,10 @@ def sticker(name: str, palette: Palette, caption: str | None = None, *, border: 
     hugs both, holes and gaps filled, and the cut line along the outside of that edge."""
     art = character(name, palette)
     if caption:
-        words = svg.text(caption, font_size=CAPTION, font_family=FONT, font_weight="bold",
+        words = vs.text(caption, font_size=CAPTION, font_family=FONT, font_weight="bold",
                          fill=palette["foreground"])
         words.below(art, gap=2)
-        art = svg.group(art, words)
+        art = vs.group(art, words)
     edge = art.silhouette(holes=False).offset(border, join="round").as_role("sticker_border")
     return Sticker(name, art, edge, edge.d)
 

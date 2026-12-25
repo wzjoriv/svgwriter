@@ -1,5 +1,5 @@
 """
-Compare svgwriter's geometry through skia (here) and through CanvasKit (Pyodide under Node).
+Compare vecscript's geometry through skia (here) and through CanvasKit (Pyodide under Node).
 
 Needs Node and a folder whose ``node_modules`` holds ``pyodide`` (314 or later) and ``canvaskit-wasm``; keep that
 folder outside the repository::
@@ -71,7 +71,7 @@ def font_files(folder: Path | None) -> list[str]:
         import matplotlib
 
         folder = Path(matplotlib.get_data_path()) / "fonts" / "ttf"
-    from svgwriter._internal._platform import font_dirs
+    from vecscript._internal._platform import font_dirs
 
     extra = [str(found) for name in EXTRA_FONTS for directory in font_dirs() if (found := directory / name).is_file()]
     return [str(path) for path in sorted(folder.glob(DEJAVU))] + list(dict.fromkeys(extra))

@@ -3,14 +3,14 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 LIGHT_UP = ('<filter id="f"><feDiffuseLighting surfaceScale="10" lighting-color="{color}">'
             '<feDistantLight elevation="90"/></feDiffuseLighting></filter>')
 
 
 def draw(body: str) -> np.ndarray:
-    doc = svg.Document.from_string(f'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="60">{body}</svg>')
+    doc = vs.Document.from_string(f'<svg xmlns="http://www.w3.org/2000/svg" width="100" height="60">{body}</svg>')
     return doc.rasterize(background="white")
 
 

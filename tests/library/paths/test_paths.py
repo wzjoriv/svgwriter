@@ -4,8 +4,8 @@ from typing import Any
 
 import pytest
 
-import svgwriter as svg
-from svgwriter import paths as builder
+import vecscript as vs
+from vecscript import paths as builder
 
 pytestmark = pytest.mark.pure
 
@@ -18,9 +18,9 @@ class TestPresets:
         assert builder.dot(3, 4).get("r") == 2 and builder.dot(3, 4).classes == ["role-dot"]
 
     def test_presets_follow_the_document_theme(self) -> None:
-        for theme in (svg.themes.get("default"), svg.themes.get("default").dark):
-            doc = svg.Document(20, 20, theme=theme)
-            doc += [svg.rect(1, 1, 18, 18).as_role("outline"), builder.dashed_line(0, 10, 20, 10), builder.dot(10, 10)]
+        for theme in (vs.themes.get("default"), vs.themes.get("default").dark):
+            doc = vs.Document(20, 20, theme=theme)
+            doc += [vs.rect(1, 1, 18, 18).as_role("outline"), builder.dashed_line(0, 10, 20, 10), builder.dot(10, 10)]
             doc += builder.star(10, 10, 5, stroke="red")
             text = doc.to_string()
             for role in ("outline", "line", "dot", "shape"):
@@ -37,9 +37,9 @@ class TestPresets:
         assert len(shape.classes) == 1
         shape.as_role("accent")
         assert shape.classes == ["role-accent"] and not shape.has("fill") and not shape.style
-        doc = svg.Document(80, 40)
+        doc = vs.Document(80, 40)
         doc += shape
-        accent = svg.themes.get("default").style("accent")
+        accent = vs.themes.get("default").style("accent")
         assert doc.root.children[-1].computed("fill") == accent["fill"]
 
     def test_as_role_keeps_the_callers_paint_and_later_roles_add_up(self) -> None:
@@ -47,7 +47,7 @@ class TestPresets:
         assert wave.classes == ["role-box"] and wave.style["fill"] == "none" and wave.style["stroke"] == "red"
         wave.as_role("accent")
         assert wave.classes == ["role-box", "role-accent"]
-        assert svg.rect(0, 0, 1, 1).as_role("box").as_role("accent").classes == ["role-box", "role-accent"]
+        assert vs.rect(0, 0, 1, 1).as_role("box").as_role("accent").classes == ["role-box", "role-accent"]
 
     def test_duplicates_of_the_aliases_are_gone(self) -> None:
         for name in ("rect", "circle", "document", "linear_gradient"):
@@ -56,99 +56,99 @@ class TestPresets:
 
 class TestRegistry:
     def test_builtin_shapes(self) -> None:
-        assert {"star", "polygon", "gear", "arrow"} <= set(svg.registry.shape.list())
-        star = svg.registry.shape.get("star")(50, 50, 40, fill="gold")
+        assert {"star", "polygon", "gear", "arrow"} <= set(vs.registry.shape.list())
+        star = vs.registry.shape.get("star")(50, 50, 40, fill="gold")
         assert len(star.points) == 10
         assert star.style["fill"] == "gold" and star.classes == ["role-shape"]
         assert builder.star.__name__ == "star"
         assert builder.star.__wrapped__ is not None  # type: ignore[attr-defined]
-        assert len(svg.registry.shape.get("polygon")(0, 0, 5, sides=5).points) == 5
-        assert len(svg.Polygon.regular(0, 0, 5).points) == 6
+        assert len(vs.registry.shape.get("polygon")(0, 0, 5, sides=5).points) == 5
+        assert len(vs.Polygon.regular(0, 0, 5).points) == 6
         assert len(builder.gear(0, 0, 10, teeth=8).points) == 32
         assert builder.arrow(0, 0, 10, 0).get("fill") == "none"
         assert builder.arrow(0, 0, 10, 0).classes == ["role-arrow-line"]
 
     def test_unthemed_plugin(self) -> None:
-        @svg.registry.shape(name="test-plain", role=None)
-        def plain(**kwargs: Any) -> svg.Rect:
-            return svg.Rect(0, 0, 1, 1, **kwargs)
+        @vs.registry.shape(name="test-plain", role=None)
+        def plain(**kwargs: Any) -> vs.Rect:
+            return vs.Rect(0, 0, 1, 1, **kwargs)
 
         try:
             assert plain(fill="red").get("fill") == "red" and plain().classes == []
         finally:
-            svg.registry.shape.unregister("test-plain")
+            vs.registry.shape.unregister("test-plain")
 
     def test_plugin_registration_and_validation(self) -> None:
-        @svg.registry.shape(name="test-bad")
-        def bad() -> svg.Element:
+        @vs.registry.shape(name="test-bad")
+        def bad() -> vs.Element:
             return "nope"  # type: ignore[return-value]
 
-        @svg.registry.shape(name="test-ok")
-        def ok(size: float, **kwargs: object) -> svg.Rect:
-            return svg.Rect.square(size, **kwargs)
+        @vs.registry.shape(name="test-ok")
+        def ok(size: float, **kwargs: object) -> vs.Rect:
+            return vs.Rect.square(size, **kwargs)
 
         try:
-            assert "test-ok" in svg.registry.shape.list() and len(svg.registry.shape.list()) >= 6
+            assert "test-ok" in vs.registry.shape.list() and len(vs.registry.shape.list()) >= 6
             assert ok(3).get("width") == 3
             with pytest.raises(TypeError):
                 bad()
             with pytest.raises(ValueError, match="already registered by .*ok; pass replace=True"):
-                svg.registry.shape(name="test-ok")(ok)
+                vs.registry.shape(name="test-ok")(ok)
             with pytest.raises(KeyError, match="unknown shape 'nothing'"):
-                svg.registry.shape.get("nothing")
+                vs.registry.shape.get("nothing")
         finally:
-            svg.registry.shape.unregister("test-ok")
-            svg.registry.shape.unregister("test-bad")
+            vs.registry.shape.unregister("test-ok")
+            vs.registry.shape.unregister("test-bad")
 
     def test_replace_builtin_and_restore(self) -> None:
-        original = svg.registry.shape.get("star")
+        original = vs.registry.shape.get("star")
         with pytest.raises(ValueError, match=r"star \(built in\)"):
-            svg.registry.shape(name="star")(svg.Rect.square)
+            vs.registry.shape(name="star")(vs.Rect.square)
 
-        @svg.registry.shape(name="star", replace=True)
-        def square_star(cx: float, cy: float, r: float, **kwargs: Any) -> svg.Rect:
-            return svg.Rect(cx - r, cy - r, 2 * r, 2 * r, **kwargs)
+        @vs.registry.shape(name="star", replace=True)
+        def square_star(cx: float, cy: float, r: float, **kwargs: Any) -> vs.Rect:
+            return vs.Rect(cx - r, cy - r, 2 * r, 2 * r, **kwargs)
 
         try:
-            assert svg.registry.shape.get("star")(0, 0, 1).tag == "rect"
+            assert vs.registry.shape.get("star")(0, 0, 1).tag == "rect"
         finally:
-            svg.registry.shape.unregister("star")
-        assert svg.registry.shape.get("star") is original
+            vs.registry.shape.unregister("star")
+        assert vs.registry.shape.get("star") is original
         with pytest.raises(KeyError, match="built in"):
-            svg.registry.shape.unregister("star")
+            vs.registry.shape.unregister("star")
 
     def test_unknown_kind(self) -> None:
         with pytest.raises(AttributeError, match="nope"):
-            svg.registry.nope.list()
+            vs.registry.nope.list()
 
 
 class TestDrawing:
     def test_drawing_decorator(self) -> None:
-        @svg.drawing(50, 40, id="pic")
-        def picture(doc: svg.Document, color: str, *, radius: float = 5) -> None:
-            doc.add(svg.Circle(25, 20, radius, fill=color))
+        @vs.drawing(50, 40, id="pic")
+        def picture(doc: vs.Document, color: str, *, radius: float = 5) -> None:
+            doc.add(vs.Circle(25, 20, radius, fill=color))
 
         doc = picture("red", radius=8)
-        assert isinstance(doc, svg.Document)
+        assert isinstance(doc, vs.Document)
         assert doc.root.id == "pic"
-        assert doc.root.find(svg.Circle).get("r") == 8  # type: ignore[union-attr]
+        assert doc.root.find(vs.Circle).get("r") == 8  # type: ignore[union-attr]
         assert picture.__name__ == "picture"
 
     def test_drawing_takes_size_or_nothing(self) -> None:
-        @svg.drawing(size=(30, 20))
-        def sized(doc: svg.Document) -> None:
+        @vs.drawing(size=(30, 20))
+        def sized(doc: vs.Document) -> None:
             doc.rect(0, 0, 5, 5)
 
-        @svg.drawing
-        def bare(doc: svg.Document, r: float = 4) -> None:
+        @vs.drawing
+        def bare(doc: vs.Document, r: float = 4) -> None:
             doc.circle(10, 10, r)
 
         assert str(sized().root.get("width")) == "30" and str(sized().root.get("height")) == "20"
         doc = bare(r=6)
-        assert isinstance(doc, svg.Document) and doc.root.get("width") is None
-        assert doc.root.find(svg.Circle).get("r") == 6  # type: ignore[union-attr]
+        assert isinstance(doc, vs.Document) and doc.root.get("width") is None
+        assert doc.root.find(vs.Circle).get("r") == 6  # type: ignore[union-attr]
         assert bare.__name__ == "bare"
         with pytest.raises(TypeError, match="either size= or width"):
-            svg.drawing(10, 10, size="a4")(lambda doc: None)()
+            vs.drawing(10, 10, size="a4")(lambda doc: None)()
 
 

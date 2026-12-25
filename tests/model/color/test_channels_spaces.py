@@ -7,7 +7,7 @@ import pickle
 import numpy as np
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 
 @pytest.mark.parametrize(("values", "space", "shape"), [
@@ -18,34 +18,34 @@ import svgwriter as svg
     (np.zeros((2, 3, 3)), "lab", (2, 3)),
 ])
 def test_one_class_for_every_shape(values, space, shape):
-    color = svg.Color(values, space)
-    assert type(color) is svg.Color
+    color = vs.Color(values, space)
+    assert type(color) is vs.Color
     assert color.shape == shape
     assert color.space == space
     assert color.channels.shape == (*shape, 3)
 
 
 def test_single_colors_keep_unclipped_channels():
-    p3 = svg.Color.from_string("color(display-p3 0 1 0)")
+    p3 = vs.Color.from_string("color(display-p3 0 1 0)")
     assert p3.channels.tolist() == [0.0, 1.0, 0.0]
     assert p3.hex == "#00ff00"
     assert not p3.in_gamut
 
 
 def test_iteration_gives_own_channels_and_alpha_only_when_set():
-    assert tuple(svg.Color(1, 0, 0)) == (1.0, 0.0, 0.0)
-    assert tuple(svg.Color(1, 0, 0, 0.5)) == (1.0, 0.0, 0.0, 0.5)
-    assert tuple(svg.Color([0.5, 0.1, 30], "oklch")) == (0.5, 0.1, 30.0)
-    assert np.asarray(svg.Color(1, 0, 0, 0.5)).tolist() == [1.0, 0.0, 0.0, 0.5]
+    assert tuple(vs.Color(1, 0, 0)) == (1.0, 0.0, 0.0)
+    assert tuple(vs.Color(1, 0, 0, 0.5)) == (1.0, 0.0, 0.0, 0.5)
+    assert tuple(vs.Color([0.5, 0.1, 30], "oklch")) == (0.5, 0.1, 30.0)
+    assert np.asarray(vs.Color(1, 0, 0, 0.5)).tolist() == [1.0, 0.0, 0.0, 0.5]
 
 
 def test_a_single_color_has_no_length():
     with pytest.raises(TypeError, match="a single color has no length"):
-        len(svg.Color(1, 0, 0))
+        len(vs.Color(1, 0, 0))
 
 
 def test_channels_by_name_and_index():
-    color = svg.Color([0.6, 0.1, 40], "oklch")
+    color = vs.Color([0.6, 0.1, 40], "oklch")
     assert color["l"] == 0.6
     assert color["hue"] == 40
     assert color[..., 1] == pytest.approx(0.1)
@@ -54,7 +54,7 @@ def test_channels_by_name_and_index():
 
 
 def test_single_colors_are_immutable():
-    color = svg.Color(1, 0, 0)
+    color = vs.Color(1, 0, 0)
     with pytest.raises(TypeError):
         color["r"] = 0.5
     with pytest.raises(ValueError):
@@ -62,12 +62,12 @@ def test_single_colors_are_immutable():
 
 
 @pytest.mark.parametrize(("first", "second", "equal"), [
-    (svg.Color.from_string("red"), svg.Color.from_string("color(srgb 1 0 0)"), True),
-    (svg.Color.from_string("red"), svg.Color.from_string("red").to("oklch"), False),
-    (svg.Color.from_string("red").to("srgb-linear").to("srgb"), svg.Color.from_string("red"), True),
-    (svg.Color(1, 0, 0), svg.Color(1, 0, 0, 1.0), True),
-    (svg.Color(1, 0, 0), svg.Color(1, 0, 0, 0.5), False),
-    (svg.Color(0.1, 0.2, 0.3), svg.Color(0.1 + 1e-12, 0.2, 0.3), True),
+    (vs.Color.from_string("red"), vs.Color.from_string("color(srgb 1 0 0)"), True),
+    (vs.Color.from_string("red"), vs.Color.from_string("red").to("oklch"), False),
+    (vs.Color.from_string("red").to("srgb-linear").to("srgb"), vs.Color.from_string("red"), True),
+    (vs.Color(1, 0, 0), vs.Color(1, 0, 0, 1.0), True),
+    (vs.Color(1, 0, 0), vs.Color(1, 0, 0, 0.5), False),
+    (vs.Color(0.1, 0.2, 0.3), vs.Color(0.1 + 1e-12, 0.2, 0.3), True),
 ])
 def test_equality_is_strict_on_space(first, second, equal):
     assert (first == second) is equal
@@ -76,46 +76,46 @@ def test_equality_is_strict_on_space(first, second, equal):
 
 
 def test_equality_with_text_parses_it():
-    assert svg.Color(1, 0, 0) == "red"
-    assert svg.Color(1, 0, 0) != "blue"
+    assert vs.Color(1, 0, 0) == "red"
+    assert vs.Color(1, 0, 0) != "blue"
 
 
 def test_array_equality_is_false_across_spaces():
-    colors = svg.Color(["red", "blue"])
+    colors = vs.Color(["red", "blue"])
     assert (colors == "red").tolist() == [True, False]
     assert (colors.to("oklch") == "red").tolist() == [False, False]
 
 
 def test_arrays_are_unhashable():
     with pytest.raises(TypeError):
-        hash(svg.Color(np.zeros((2, 3))))
+        hash(vs.Color(np.zeros((2, 3))))
 
 
 def test_repr_round_trips():
-    for color in (svg.Color.from_string("red"), svg.Color.from_string("#ff8000"), svg.Color([0.5, 0.1, 30], "oklch"),
-                  svg.Color([0.5, 0.1, 30], "oklch", alpha=0.25)):
-        assert eval(repr(color), {"Color": svg.Color}) == color
+    for color in (vs.Color.from_string("red"), vs.Color.from_string("#ff8000"), vs.Color([0.5, 0.1, 30], "oklch"),
+                  vs.Color([0.5, 0.1, 30], "oklch", alpha=0.25)):
+        assert eval(repr(color), {"Color": vs.Color}) == color
 
 
 def test_pickle_keeps_space_and_channels():
-    color = svg.Color([0.5, 0.1, 30], "oklch", alpha=0.25)
+    color = vs.Color([0.5, 0.1, 30], "oklch", alpha=0.25)
     assert pickle.loads(pickle.dumps(color)) == color
-    colors = svg.Color(np.zeros((2, 3)), "lab")
+    colors = vs.Color(np.zeros((2, 3)), "lab")
     assert (pickle.loads(pickle.dumps(colors)) == colors).all()
 
 
 def test_srgb_view_is_memoised():
-    color = svg.Color([0.7, 0.1, 30], "oklch")
+    color = vs.Color([0.7, 0.1, 30], "oklch")
     assert color.rgb is color.rgb
 
 
 @pytest.mark.parametrize("name", ["source", "icc", "with_icc", "coords"])
 def test_old_names_are_gone(name):
-    assert not hasattr(svg.Color(1, 0, 0), name)
+    assert not hasattr(vs.Color(1, 0, 0), name)
 
 
 def test_cmyk_has_four_channels():
-    ink = svg.Color([0, 0.8, 1, 0], space="cmyk")
+    ink = vs.Color([0, 0.8, 1, 0], space="cmyk")
     assert ink.space == "cmyk"
     assert ink.channels.tolist() == [0.0, 0.8, 1.0, 0.0]
     assert ink["k"] == 0.0
@@ -123,20 +123,20 @@ def test_cmyk_has_four_channels():
 
 def test_cmyk_channel_count_is_checked():
     with pytest.raises(ValueError, match=r"cmyk needs 4 channels \(5 with alpha\), got 3"):
-        svg.Color([0, 1, 1], space="cmyk")
+        vs.Color([0, 1, 1], space="cmyk")
 
 
 def test_device_cmyk_text_keeps_ink():
-    ink = svg.Color("device-cmyk(0% 80% 100% 0%)")
+    ink = vs.Color("device-cmyk(0% 80% 100% 0%)")
     assert ink.space == "cmyk"
     assert ink.channels.tolist() == [0.0, 0.8, 1.0, 0.0]
 
 
 def test_cross_space_arithmetic_raises():
     with pytest.raises(TypeError, match=r"cannot add a srgb color to a cmyk color; convert one first"):
-        svg.Color([0, 0, 0, 1], space="cmyk") + svg.Color.from_string("red")
+        vs.Color([0, 0, 0, 1], space="cmyk") + vs.Color.from_string("red")
 
 
 def test_unknown_icc_profile_without_fallback_raises():
     with pytest.raises(ValueError, match="icc-color names profile 'press', which is not loaded"):
-        svg.Color("icc-color(press, 0, 1)")
+        vs.Color("icc-color(press, 0, 1)")

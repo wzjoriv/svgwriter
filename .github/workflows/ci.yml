@@ -116,21 +116,21 @@ jobs:
       - name: Lint
         run: ruff check --output-format github
       - name: Element signatures match their attribute groups
-        run: python scripts/dev.py svgwriter signatures check
+        run: python scripts/dev.py vecscript signatures check
       - name: Stubs generate
         run: python scripts/dev.py stub generate
       - name: Stubs type-check clean
-        run: python scripts/dev.py svgwriter typing stubs
+        run: python scripts/dev.py vecscript typing stubs
       - name: Sources add no type errors over the baseline
-        run: python scripts/dev.py svgwriter typing sources
+        run: python scripts/dev.py vecscript typing sources
       - name: Tests add no type errors over the baseline
-        run: python scripts/dev.py svgwriter typing tests
+        run: python scripts/dev.py vecscript typing tests
       - name: Demos, tutorial, docs and scripts add no type errors over the baseline
-        run: python scripts/dev.py svgwriter typing user
+        run: python scripts/dev.py vecscript typing user
       - name: Notebooks match their scripts
         run: python scripts/dev.py notebooks check
       - name: Demo notebooks match their scripts
-        run: python scripts/dev.py svgwriter demo-notebooks check
+        run: python scripts/dev.py vecscript demo-notebooks check
       - name: Quick tests
         env:
           MARKERS: ${{ github.event_name == 'pull_request' && 'not slow' || '' }}
@@ -201,7 +201,7 @@ jobs:
       - name: Install
         run: uv pip install -e . "pytest>=7.0"
       - name: Import and render without extras
-        run: python -c "import svgwriter as svg; d = svg.Document(10, 10); d.rect(0, 0, 10, 10, fill='red'); assert d.rasterize().shape == (10, 10, 4)"
+        run: python -c "import vecscript as vs; d = vs.Document(10, 10); d.rect(0, 0, 10, 10, fill='red'); assert d.rasterize().shape == (10, 10, 4)"
       - name: Pure tests without skia and uharfbuzz (as in Pyodide)
         run: python -m pytest -q -p no:cacheprovider -p tests._no_native -m pure
 
@@ -230,7 +230,7 @@ jobs:
       - name: Browser for the preview end-to-end test
         run: playwright install chromium --with-deps
       - name: Tests with coverage
-        run: pytest -q -p no:cacheprovider -n auto --dist loadgroup --durations=25 --cov=svgwriter --cov-report=term-missing
+        run: pytest -q -p no:cacheprovider -n auto --dist loadgroup --durations=25 --cov=vecscript --cov-report=term-missing
 
   ffmpeg:
     if: >-
@@ -300,9 +300,9 @@ jobs:
         run: uv pip install -e ".[test]" playwright
       - name: Chromium
         run: playwright install chromium --with-deps
-      - name: svgwriter in Pyodide in Chromium
+      - name: vecscript in Pyodide in Chromium
         env:
-          SVGWRITER_PYODIDE_TESTS: "1"
+          VECSCRIPT_PYODIDE_TESTS: "1"
         run: pytest -q -p no:cacheprovider -rs tests/integration/test_pyodide_browser.py
 
   tools:
@@ -332,7 +332,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: |
-            ~/.cache/svgwriter-tools
+            ~/.cache/vecscript-tools
             ~/.cache/puppeteer
             ~/.npm
           key: tools-d2-${{ env.D2_VERSION }}-plantuml-${{ env.PLANTUML_VERSION }}-mmdc-${{ env.MERMAID_CLI_VERSION }}
@@ -348,7 +348,7 @@ jobs:
           sudo dot -c
       - name: D2 and PlantUML (pinned releases)
         run: |
-          tools="$HOME/.cache/svgwriter-tools"
+          tools="$HOME/.cache/vecscript-tools"
           mkdir -p "$tools" "$HOME/.local/bin"
           if [ ! -x "$tools/d2-v$D2_VERSION/bin/d2" ]; then
             curl -fsSL "https://github.com/terrastruct/d2/releases/download/v$D2_VERSION/d2-v$D2_VERSION-linux-amd64.tar.gz" | tar -xz -C "$tools"
@@ -369,8 +369,8 @@ jobs:
         run: uv pip install -e ".[test]" pytest-xdist
       - name: Every program is found
         run: |
-          svgwriter doctor
+          vecscript doctor
           for engine in dot neato fdp sfdp circo twopi; do echo 'graph { a -- b }' | "$engine" -Tsvg > /dev/null; done
-          python -c "import svgwriter as svg; c = svg.capabilities(); gone = [n for n in ('graphviz', 'd2', 'mermaid', 'plantuml', 'inkscape', 'latex', 'brotli', 'pyav') if not c[n].available]; assert not gone, gone"
+          python -c "import vecscript as vs; c = vs.capabilities(); gone = [n for n in ('graphviz', 'd2', 'mermaid', 'plantuml', 'inkscape', 'latex', 'brotli', 'pyav') if not c[n].available]; assert not gone, gone"
       - name: Real-program tests
         run: xvfb-run -a pytest -q -p no:cacheprovider -n auto --dist loadgroup -m tool -rs

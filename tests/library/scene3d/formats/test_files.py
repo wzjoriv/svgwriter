@@ -9,8 +9,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 
 from .models import colors, kept, mesh, normals, parts
 
@@ -242,12 +242,12 @@ def test_damaged_files_raise_value_errors(damaged: bytes) -> None:
 def test_unknown_content_and_names_raise() -> None:
     with pytest.raises(ValueError, match="can't tell the 3D format"):
         scene3d.load(b"\x01\x02 not a model")
-    with pytest.raises(svg.errors.UnknownNameError, match="mesh_format"):
+    with pytest.raises(vs.errors.UnknownNameError, match="mesh_format"):
         scene3d.load(b"", format="fbxx")
 
 
 def test_each_format_has_its_mime_type_and_is_told_from_its_content() -> None:
-    mimes = {name: svg.registry.mesh_format.get(name).mime for name in ("glb", "gltf", "obj", "stl", "ply", "off")}
+    mimes = {name: vs.registry.mesh_format.get(name).mime for name in ("glb", "gltf", "obj", "stl", "ply", "off")}
     assert mimes == {"glb": "model/gltf-binary", "gltf": "model/gltf+json", "obj": "model/obj", "stl": "model/stl",
                      "ply": "application/x-ply", "off": "application/x-off"}
     crate = scene3d.box()

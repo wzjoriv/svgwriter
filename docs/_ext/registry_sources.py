@@ -14,12 +14,12 @@ from docutils import nodes
 from docutils.parsers.rst import Directive
 
 ROOT = Path(__file__).resolve().parents[2]
-BLOB = "https://github.com/wzjoriv/svgwriter/blob/main/"
+BLOB = "https://github.com/wzjoriv/vecscript/blob/main/"
 
 
 def _file(module: str) -> str | None:
-    """The repository path of *module*, or None outside svgwriter."""
-    if not module.startswith("svgwriter"):
+    """The repository path of *module*, or None outside vecscript."""
+    if not module.startswith("vecscript"):
         return None
     found = getattr(importlib.import_module(module), "__file__", None)
     return Path(found).resolve().relative_to(ROOT).as_posix() if found else None
@@ -33,7 +33,7 @@ def _where(registry: Any, name: str, kinds: int) -> str:
     if inspect.isfunction(item) or isinstance(item, type):
         return item.__module__
     origin = registry.origins.get(name, "")
-    if kinds > 1 or not origin.startswith("svgwriter"):
+    if kinds > 1 or not origin.startswith("vecscript"):
         return type(item).__module__
     return origin
 
@@ -45,15 +45,15 @@ TAGS = ("components", "presets", "effects", "platform")
 def rows() -> list[tuple[str, str, int, list[tuple[str, int]]]]:
     """One row per registry, grouped by tag: its tag, kind, built-in count and the files defining them with
     their counts."""
-    import svgwriter as svg
+    import vecscript as vs
 
     out = []
     for tag in TAGS:
-        for kind in svg.registry.list(tag):
-            registry = getattr(svg.registry, kind)
+        for kind in vs.registry.list(tag):
+            registry = getattr(vs.registry, kind)
             names = [name for name in registry.list() if name not in registry.user]
             kinds = len({type(registry.get(name)) for name in names})
-            files = Counter(_file(_where(registry, name, kinds)) or "(outside svgwriter)" for name in names)
+            files = Counter(_file(_where(registry, name, kinds)) or "(outside vecscript)" for name in names)
             out.append((tag, kind, len(names), sorted(files.items())))
     return out
 
@@ -81,14 +81,14 @@ class RegistrySources(Directive):
         for tag, kind, count, files in rows():
             row = nodes.row()
             row += _cell(nodes.Text(tag))
-            row += _cell(nodes.literal("", f"svg.registry.{kind}"))
+            row += _cell(nodes.literal("", f"vs.registry.{kind}"))
             row += _cell(nodes.Text(str(count)))
             links: list[nodes.Node] = []
             for path, shown in files:
                 if links:
                     links.append(nodes.Text(", "))
                 label = nodes.literal("", path)
-                links.append(nodes.reference("", "", label, refuri=BLOB + path) if path.startswith("svgwriter") else label)
+                links.append(nodes.reference("", "", label, refuri=BLOB + path) if path.startswith("vecscript") else label)
                 if len(files) > 1:
                     links.append(nodes.Text(f" ({shown})"))
             row += _cell(*links)

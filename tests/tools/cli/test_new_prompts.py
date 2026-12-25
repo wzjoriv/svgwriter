@@ -7,11 +7,11 @@ from pathlib import Path
 import pytest
 from click.testing import CliRunner
 
-import svgwriter as svg
-from svgwriter.tools.cli import _project as project_commands
-from svgwriter.tools.cli import app, main
-from svgwriter.tools.cli._constants import CUSTOM_SIZE, KEEP_CHOICE
-from svgwriter.tools.cli._prompts import parse_size
+import vecscript as vs
+from vecscript.tools.cli import _project as project_commands
+from vecscript.tools.cli import app, main
+from vecscript.tools.cli._constants import CUSTOM_SIZE, KEEP_CHOICE
+from vecscript.tools.cli._prompts import parse_size
 
 WIDTH = "Width (a number or a length such as 50cm)"
 
@@ -63,7 +63,7 @@ def terminal(monkeypatch: pytest.MonkeyPatch, *, questionary: FakeQuestionary | 
 
 
 def sides(path: Path) -> list[str]:
-    return [str(side) for side in svg.Project.load(path).config.size]
+    return [str(side) for side in vs.Project.load(path).config.size]
 
 
 class TestArrowKeyPrompts:
@@ -75,7 +75,7 @@ class TestArrowKeyPrompts:
         result = runner.invoke(app, ["new"])
         assert result.exit_code == 0, result.output
         assert fake.asked == ["Project name", "Preset", "Drawing in a", "Theme", "Page size"]
-        project = svg.Project.load(tmp_path / "deck")
+        project = vs.Project.load(tmp_path / "deck")
         assert project.config.entry == "main.ipynb:slides" and project.config.size == "a4"
         assert 'extends = "dracula"' in (tmp_path / "deck" / "theme.toml").read_text(encoding="utf-8")
 
@@ -86,14 +86,14 @@ class TestArrowKeyPrompts:
         result = runner.invoke(app, ["new", "poster", "--preset", "poster", "--script", "--theme", "dracula",
                                      "--size", "a3"])
         assert result.exit_code == 0 and fake.asked == []
-        assert svg.Project.load(tmp_path / "poster").config.size == "a3"
+        assert vs.Project.load(tmp_path / "poster").config.size == "a3"
 
     def test_keeping_the_presets_own_changes_nothing(self, runner: CliRunner, tmp_path: Path,
                                                      monkeypatch: pytest.MonkeyPatch) -> None:
         fake = FakeQuestionary({"Preset": "poster", "Drawing in a": False, "Theme": KEEP_CHOICE, "Page size": KEEP_CHOICE})
         terminal(monkeypatch, questionary=fake)
         assert runner.invoke(app, ["new", "kept"]).exit_code == 0
-        assert svg.Project.load(tmp_path / "kept").config.size == "a4"
+        assert vs.Project.load(tmp_path / "kept").config.size == "a4"
         assert 'extends = "print"' in (tmp_path / "kept" / "theme.toml").read_text(encoding="utf-8")
 
     def test_custom_size_asks_width_and_height(self, runner: CliRunner, tmp_path: Path,
@@ -115,12 +115,12 @@ class TestNumberedMenu:
         terminal(monkeypatch)
         result = runner.invoke(app, ["new", "talk"], input="3\n")
         assert result.exit_code == 0 and " 3. " in result.output
-        assert svg.Project.load(tmp_path / "talk").config.entry == "main:slides"
+        assert vs.Project.load(tmp_path / "talk").config.entry == "main:slides"
 
     def test_enter_takes_the_first(self, runner: CliRunner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
         terminal(monkeypatch)
         assert runner.invoke(app, ["new", "first"], input="\n").exit_code == 0
-        assert (tmp_path / "first" / "svgwriter.toml").is_file()
+        assert (tmp_path / "first" / "vecscript.toml").is_file()
 
     def test_out_of_range_asks_again(self, runner: CliRunner, monkeypatch: pytest.MonkeyPatch) -> None:
         terminal(monkeypatch)
@@ -145,7 +145,7 @@ class TestWithoutATerminal:
     def test_defaults_and_no_prompt(self, runner: CliRunner, tmp_path: Path) -> None:
         result = runner.invoke(app, ["new", "quiet"], input="3\n")
         assert result.exit_code == 0 and "Preset" not in result.output
-        assert svg.Project.load(tmp_path / "quiet").config.entry == "main:build"
+        assert vs.Project.load(tmp_path / "quiet").config.entry == "main:build"
 
     def test_missing_name_is_an_error(self, runner: CliRunner) -> None:
         result = runner.invoke(app, ["new"])

@@ -1,4 +1,4 @@
-"""Sphinx configuration for the svgwriter docs: ``python scripts/dev.py docs`` or ``sphinx-build docs docs/_build/html``."""
+"""Sphinx configuration for the vecscript docs: ``python scripts/dev.py docs`` or ``sphinx-build docs docs/_build/html``."""
 
 import os
 import sys
@@ -8,17 +8,17 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "docs" / "_ext"))
 
-import svgwriter  # noqa: E402
+import vecscript  # noqa: E402
 
-project = "svgwriter"
+project = "vecscript"
 author = "Josue N Rivera"
 copyright = "2026, Josue N Rivera"
-release = svgwriter.__version__
+release = vecscript.__version__
 version = ".".join(release.split(".")[:2])
 
-DOCS_CHANNEL = os.environ.get("SVGWRITER_DOCS_CHANNEL", "dev")
-DOCS_BASE_URL = "https://wzjoriv.github.io/svgwriter"
-REPO_URL = "https://github.com/wzjoriv/svgwriter"
+DOCS_CHANNEL = os.environ.get("VECSCRIPT_DOCS_CHANNEL", "dev")
+DOCS_BASE_URL = "https://wzjoriv.github.io/vecscript"
+REPO_URL = "https://github.com/wzjoriv/vecscript"
 
 extensions = [
     "sphinx.ext.autodoc",

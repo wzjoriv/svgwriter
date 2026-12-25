@@ -3,7 +3,7 @@
 A product home page: a nav bar, a hero with gooey metaballs beside a headline and a button, three feature
 cards, a strip of numbers with a chart, two quotes with a closing call to action, and a footer. Every part is a
 layout (`VStack`, `HStack`, `Overlay`), so changing a word or a size moves everything under it. The circles
-drift on closed loops inside one group under `svg.filters.goo`, which blurs the group and sharpens its edge
+drift on closed loops inside one group under `vs.filters.goo`, which blurs the group and sharpens its edge
 again, so blobs that come close stretch a bridge, merge, and split apart. The page is written as a web page
 (HTML, with real links), a looping animated SVG and a GIF.
 """
@@ -12,7 +12,7 @@ again, so blobs that come close stretch a bridge, merge, and split apart. The pa
 from animations import drift
 from components import features, footer, glint, goo, hero_copy, nav, orbits, stats, testimonials
 
-import svgwriter as svg
+import vecscript as vs
 
 LOOP = 4.0
 """Seconds before the scene repeats at normal speed."""
@@ -51,7 +51,7 @@ BLOBS = (
 # cards, the buttons and the footer open `example.org` pages, and they dim or brighten on hover.
 
 # %%
-class HomePage(svg.video.Scene):
+class HomePage(vs.video.Scene):
     """A product home page whose hero has blobs merging and splitting around a large one."""
 
     width, height = WIDTH, HEIGHT
@@ -65,21 +65,21 @@ class HomePage(svg.video.Scene):
         self.duration = LOOP / speed
         super().__init__()
 
-    def build(self, doc: svg.Document) -> None:
+    def build(self, doc: vs.Document) -> None:
         doc.background = True
         inner = self.width - 2 * SIDE
         copy = hero_copy(self.headline, TAGLINE, self.action, href=SITE, learn="Read the docs")
-        hero = svg.Overlay(copy, width=self.width, height=HERO, align="left", padding=(0, SIDE))
-        body = svg.VStack(features("Everything in one flow", href=f"{SITE}/features", width=inner),
+        hero = vs.Overlay(copy, width=self.width, height=HERO, align="left", padding=(0, SIDE))
+        body = vs.VStack(features("Everything in one flow", href=f"{SITE}/features", width=inner),
                           stats(width=inner), testimonials(href=SITE, width=inner), gap=72, align="center")
-        page = svg.VStack(nav(self.brand, href=SITE, width=self.width), hero, body,
+        page = vs.VStack(nav(self.brand, href=SITE, width=self.width), hero, body,
                           footer(self.brand, href=SITE, width=inner, motto=TAGLINE), gap=64, align="center",
                           width=self.width)
         doc += page
         hero_box = hero.bbox
         cx, cy = hero_box.x + hero_box.width * 0.72, hero_box.y + hero_box.height / 2
         blobs = BLOBS[:self.count]
-        circles = [svg.circle(cx, cy, radius) for radius, *_ in blobs]
+        circles = [vs.circle(cx, cy, radius) for radius, *_ in blobs]
         palette = doc.theme.palette
         doc += orbits(circles[0], reach=2.3)
         doc += goo(circles, top=palette["secondary"], bottom=palette["primary"], span=(cy - 200, cy + 200),
@@ -94,24 +94,24 @@ class HomePage(svg.video.Scene):
 # %% [markdown]
 # The controls: how many blobs, how far they reach for each other (the goo filter's `melt`), how fast they
 # move, and the page's headline, button text and product name. The function bakes the scene into an animated
-# document, so `svgwriter preview` shows the form and plays the result, and `svg.explore` does the same in a
+# document, so `vecscript preview` shows the form and plays the result, and `vs.explore` does the same in a
 # notebook.
 
 # %%
-@svg.widgets.controls(
-    count=svg.widgets.Slider(1, len(BLOBS), label="blobs", integer=True),
-    melt=svg.widgets.Slider(4, 30, step=1, label="gooeyness"),
-    speed=svg.widgets.Slider(0.5, 3, step=0.25),
-    headline=svg.widgets.TextInput(),
-    action=svg.widgets.TextInput(label="button"),
-    brand=svg.widgets.TextInput(label="product"),
+@vs.widgets.controls(
+    count=vs.widgets.Slider(1, len(BLOBS), label="blobs", integer=True),
+    melt=vs.widgets.Slider(4, 30, step=1, label="gooeyness"),
+    speed=vs.widgets.Slider(0.5, 3, step=0.25),
+    headline=vs.widgets.TextInput(),
+    action=vs.widgets.TextInput(label="button"),
+    brand=vs.widgets.TextInput(label="product"),
 )
-def home_page(doc: svg.Document, *, count: int = 5, melt: float = MELT, speed: float = 1.0,
-              headline: str = HEADLINE, action: str = ACTION, brand: str = NAME) -> svg.Document:
+def home_page(doc: vs.Document, *, count: int = 5, melt: float = MELT, speed: float = 1.0,
+              headline: str = HEADLINE, action: str = ACTION, brand: str = NAME) -> vs.Document:
     """The home page for these controls, baked into an animated document."""
     return HomePage(count, melt, speed, headline, action, brand).bake()
 
 
 # %%
 if __name__ == "__main__":
-    print(*svg.Project.current().build(), sep="\n")
+    print(*vs.Project.current().build(), sep="\n")

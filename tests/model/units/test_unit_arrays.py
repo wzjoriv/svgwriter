@@ -5,12 +5,12 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter.errors import RelativeLengthError
-from svgwriter.model.units import Angle, Length
+import vecscript as vs
+from vecscript.errors import RelativeLengthError
+from vecscript.model.units import Angle, Length
 
-LENGTHS = [svg.px, svg.pt, svg.units.pc, svg.mm, svg.cm, svg.inch, svg.units.q, svg.units.m, svg.units.ft, svg.units.mi]
-ANGLES = [svg.deg, svg.rad, svg.units.grad, svg.turn]
+LENGTHS = [vs.px, vs.pt, vs.units.pc, vs.mm, vs.cm, vs.inch, vs.units.q, vs.units.m, vs.units.ft, vs.units.mi]
+ANGLES = [vs.deg, vs.rad, vs.units.grad, vs.turn]
 
 
 @pytest.mark.parametrize("unit", LENGTHS, ids=str)
@@ -31,7 +31,7 @@ def test_angle_arrays_are_degrees(unit):
         np.testing.assert_allclose(result, expected)
 
 
-@pytest.mark.parametrize("unit", [svg.em, svg.units.ex, svg.units.percent], ids=str)
+@pytest.mark.parametrize("unit", [vs.em, vs.units.ex, vs.units.percent], ids=str)
 def test_relative_units_refuse_arrays(unit):
     with pytest.raises(RelativeLengthError):
         unit([1, 2])
@@ -40,19 +40,19 @@ def test_relative_units_refuse_arrays(unit):
 
 
 def test_scalars_stay_quantities():
-    assert type(svg.mm(2)) is Length and type(2 * svg.mm) is Length and type(np.float64(2) * svg.mm) is Length
-    assert type(svg.deg(30)) is Angle and type(svg.deg(np.float64(30))) is Angle
-    assert svg.mm(2) + np.float64(96) == svg.mm(27.4) and type(svg.mm(2) + np.float64(96)) is Length
+    assert type(vs.mm(2)) is Length and type(2 * vs.mm) is Length and type(np.float64(2) * vs.mm) is Length
+    assert type(vs.deg(30)) is Angle and type(vs.deg(np.float64(30))) is Angle
+    assert vs.mm(2) + np.float64(96) == vs.mm(27.4) and type(vs.mm(2) + np.float64(96)) is Length
 
 
 def test_arrays_drive_points_batches_and_placement():
-    xs = svg.mm([0, 10, 20])
-    line = svg.Polyline(np.column_stack([xs, xs]))
+    xs = vs.mm([0, 10, 20])
+    line = vs.Polyline(np.column_stack([xs, xs]))
     np.testing.assert_allclose(line.points[:, 0], xs)
-    assert svg.Polygon(svg.inch([[0, 0], [1, 0], [0, 1]])).points[1, 0] == 96
-    dots = svg.batch.circles(xs, svg.mm([5, 5, 5]), 2).rotate(svg.deg([0, 90, 180]))
+    assert vs.Polygon(vs.inch([[0, 0], [1, 0], [0, 1]])).points[1, 0] == 96
+    dots = vs.batch.circles(xs, vs.mm([5, 5, 5]), 2).rotate(vs.deg([0, 90, 180]))
     assert dots.to_string().count("<circle") == 3
-    turned = svg.batch.circles([0], [0], 1).rotate(svg.turn([0.25]))
+    turned = vs.batch.circles([0], [0], 1).rotate(vs.turn([0.25]))
     assert 'transform="rotate(90)"' in turned.to_string() or "matrix(0 1 -1 0" in turned.to_string()
-    rect = svg.Rect(0, 0, 10, 10).place(svg.inch([1, 2]), at="top_left")
+    rect = vs.Rect(0, 0, 10, 10).place(vs.inch([1, 2]), at="top_left")
     assert (rect.bbox.x, rect.bbox.y) == pytest.approx((96, 192))

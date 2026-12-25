@@ -9,18 +9,18 @@ import typing
 
 import pytest
 
-import svgwriter as svg
-from svgwriter import Typeface
-from svgwriter._internal._pathbuilder import PathBuilder
-from svgwriter.model.attributes import PreserveAspectRatio
-from svgwriter.model.attributes.reference import IRI, FuncIRI
-from svgwriter.model.color import PaintRef, parse_color
-from svgwriter.model.pathdata import CenterArc, CurveTo, MoveTo
-from svgwriter.model.theme import Palette
-from svgwriter.model.transform import Point, Rotate
-from svgwriter.motion.video import Frame
-from svgwriter.ops import FaceMetrics, corners, frame_at_length
-from svgwriter.ops._text_ops import layout_glyphs
+import vecscript as vs
+from vecscript import Typeface
+from vecscript._internal._pathbuilder import PathBuilder
+from vecscript.model.attributes import PreserveAspectRatio
+from vecscript.model.attributes.reference import IRI, FuncIRI
+from vecscript.model.color import PaintRef, parse_color
+from vecscript.model.pathdata import CenterArc, CurveTo, MoveTo
+from vecscript.model.theme import Palette
+from vecscript.model.transform import Point, Rotate
+from vecscript.motion.video import Frame
+from vecscript.ops import FaceMetrics, corners, frame_at_length
+from vecscript.ops._text_ops import layout_glyphs
 
 # Objects that have no picture, and why. A new public class must preview or be listed here.
 SKIPPED = {
@@ -87,32 +87,32 @@ SKIPPED = {
 def _public_classes() -> dict[str, type]:
     """Every class a public module exports, except elements (which draw), errors, keywords and protocols."""
     found: dict[str, type] = {}
-    modules = [svg] + [importlib.import_module(info.name) for info in pkgutil.walk_packages(svg.__path__, "svgwriter.")
+    modules = [vs] + [importlib.import_module(info.name) for info in pkgutil.walk_packages(vs.__path__, "vecscript.")
                        if not any(part.startswith("_") for part in info.name.split(".")[1:])]
     for module in modules:
         for name in getattr(module, "__all__", ()):
             item = getattr(module, name, None)
-            if not inspect.isclass(item) or not item.__module__.startswith("svgwriter"):
+            if not inspect.isclass(item) or not item.__module__.startswith("vecscript"):
                 continue
-            if issubclass(item, (svg.Element, BaseException, enum.Enum)) or typing.Protocol in item.__mro__:
+            if issubclass(item, (vs.Element, BaseException, enum.Enum)) or typing.Protocol in item.__mro__:
                 continue
-            if item.__module__.startswith("svgwriter.tools.widgets") and module.__name__ != "svgwriter.tools.widgets":
+            if item.__module__.startswith("vecscript.tools.widgets") and module.__name__ != "vecscript.tools.widgets":
                 continue
             found.setdefault(f"{item.__module__}.{item.__qualname__}", item)
     return found
 
 
 def _previews(cls: type) -> bool:
-    """An SVG preview that can also be drawn (``_repr_svg_`` with ``__svgwriter__``), HTML, or a raster preview."""
+    """An SVG preview that can also be drawn (``_repr_svg_`` with ``__vecscript__``), HTML, or a raster preview."""
     if hasattr(cls, "_repr_svg_"):
-        return hasattr(cls, "__svgwriter__")
+        return hasattr(cls, "__vecscript__")
     return any(hasattr(cls, name) for name in ("_repr_html_", "_repr_png_", "_repr_jpeg_"))
 
 
 def test_every_public_class_previews_or_says_why_not():
     classes = _public_classes()
     missing = sorted(path for path, cls in classes.items() if cls.__name__ not in SKIPPED
-                     and not _previews(cls) and cls is not svg.Document)
+                     and not _previews(cls) and cls is not vs.Document)
     assert not missing, f"public classes without a preview (add one, or a reason to SKIPPED): {missing}"
 
 
@@ -124,15 +124,15 @@ def test_skip_list_names_real_classes_without_previews():
 
 
 def _objects() -> dict[str, object]:
-    dark = svg.themes.get("default").dark
-    words = svg.text("Hello world", x=0, y=20)
-    dot = svg.circle(10, 10, 5)
+    dark = vs.themes.get("default").dark
+    words = vs.text("Hello world", x=0, y=20)
+    dot = vs.circle(10, 10, 5)
     dot.animate.fade_in(1).pulse(begin=1)
-    dots = svg.batch.circles([10, 30], 10, 5)
+    dots = vs.batch.circles([10, 30], 10, 5)
     dots.animate.fade_in(1, stagger=0.5)
-    sunset = svg.registry.gradient.get("sunset")()
-    fonts = svg.FontBuilder()
-    fonts.glyph("o", svg.circle(300, -300, 250))
+    sunset = vs.registry.gradient.get("sunset")()
+    fonts = vs.FontBuilder()
+    fonts.glyph("o", vs.circle(300, -300, 250))
     objects = {
         "character": words[1],
         "character_range": words[2:7],
@@ -146,13 +146,13 @@ def _objects() -> dict[str, object]:
         "corner": corners("M0 0 L10 0 L10 10")[0],
         "motion": dot.animate,
         "batch_motion": dots.animate,
-        "event_start": svg.types.EventStart(svg.rect(0, 0, 10, 10, id="key"), "click", 0.25),
+        "event_start": vs.types.EventStart(vs.rect(0, 0, 10, 10, id="key"), "click", 0.25),
         "iri": IRI("#sunset", sunset),
         "iri_unresolved": IRI("#nowhere"),
         "func_iri": FuncIRI("#sunset", sunset),
         "paint_ref": PaintRef(FuncIRI("#sunset", sunset)),
         "paint_ref_unresolved": PaintRef(FuncIRI("#nowhere"), parse_color("teal")),
-        "guide": svg.Guide(10, 20, 30, label="edge"),
+        "guide": vs.Guide(10, 20, 30, label="edge"),
         "font_builder": fonts,
         "theme": dark,
         "palette": dark.palette,
@@ -160,40 +160,40 @@ def _objects() -> dict[str, object]:
         "fonts": dark.fonts,
         "typeface": Typeface("Arial"),
         "face": Typeface("Arial").faces[0],
-        "ease": svg.Ease("ease-in-out"),
-        "ease_overshoot": svg.Ease((0.3, -0.5, 0.7, 1.5)),
-        "ease_steps": svg.Ease(("steps", 4)),
+        "ease": vs.Ease("ease-in-out"),
+        "ease_overshoot": vs.Ease((0.3, -0.5, 0.7, 1.5)),
+        "ease_steps": vs.Ease(("steps", 4)),
         "point": Point(3, 4),
-        "path_node": svg.path("M0 0 C10 0 20 10 30 10 L40 10")[1],
+        "path_node": vs.path("M0 0 C10 0 20 10 30 10 L40 10")[1],
         "path_frame": frame_at_length("M0 0 C10 0 20 10 30 10", 12),
-        "decomposition": svg.Matrix.rotate(30).decompose(),
-        "transform": svg.Transform.from_string("rotate(20) scale(1.5)"),
+        "decomposition": vs.Matrix.rotate(30).decompose(),
+        "transform": vs.Transform.from_string("rotate(20) scale(1.5)"),
         "transform_op": Rotate(30),
-        "length": svg.mm(30),
-        "length_relative": svg.Length.from_string("50%"),
-        "length_unit": svg.cm,
-        "angle": svg.deg(120),
-        "angle_unit": svg.turn,
+        "length": vs.mm(30),
+        "length_relative": vs.Length.from_string("50%"),
+        "length_unit": vs.cm,
+        "angle": vs.deg(120),
+        "angle_unit": vs.turn,
         "path_builder": PathBuilder().move_to(0, 0).line_to(10, 10),
         "path_command": CurveTo(10, -10, 20, 10, 30, 0),
         "move_to": MoveTo(5, 5),
         "center_arc": CenterArc(0, 0, 10, 5, 0, 0, 180),
-        "page_size": svg.sizes.a4,
-        "view_box": svg.ViewBox(0, 0, 100, 50),
-        "color": svg.Color("teal"),
-        "matrix": svg.Matrix.rotate(30),
-        "path_data": svg.PathData("M0 0 L10 10"),
-        "bbox": svg.BBox(0, 0, 10, 5),
-        "filter": svg.filters.glow(),
-        "gradient": svg.registry.gradient.get("sunset")(),
-        "pattern": svg.registry.pattern.get("stripes")(),
-        "marker": svg.registry.marker.get("arrow")(),
-        "themes": svg.themes,
-        "footage": svg.video.Footage.from_array([[[0.2, 0.5, 0.8]] * 4] * 3, fps=1),
+        "page_size": vs.sizes.a4,
+        "view_box": vs.ViewBox(0, 0, 100, 50),
+        "color": vs.Color("teal"),
+        "matrix": vs.Matrix.rotate(30),
+        "path_data": vs.PathData("M0 0 L10 10"),
+        "bbox": vs.BBox(0, 0, 10, 5),
+        "filter": vs.filters.glow(),
+        "gradient": vs.registry.gradient.get("sunset")(),
+        "pattern": vs.registry.pattern.get("stripes")(),
+        "marker": vs.registry.marker.get("arrow")(),
+        "themes": vs.themes,
+        "footage": vs.video.Footage.from_array([[[0.2, 0.5, 0.8]] * 4] * 3, fps=1),
     }
     for name in ("animation", "converter", "effect", "event", "filter", "font", "gradient", "interaction",
                  "interpolator", "marker", "path_effect", "pattern", "shape", "size"):
-        objects[f"registry_{name}"] = getattr(svg.registry, name)
+        objects[f"registry_{name}"] = getattr(vs.registry, name)
     return objects
 
 
@@ -204,55 +204,55 @@ OBJECTS = _objects()
 def test_preview_is_svg_markup(name):
     markup = OBJECTS[name]._repr_svg_()
     assert markup.startswith("<svg")
-    assert svg.io.parse(markup).tag == "svg"
+    assert vs.io.parse(markup).tag == "svg"
 
 
 @pytest.mark.parametrize("name", list(OBJECTS))
 def test_add_draws_the_preview(name):
-    doc = svg.Document()
+    doc = vs.Document()
     added = doc.add(OBJECTS[name])
-    assert isinstance(added, svg.Element) and added.parent is doc.root
+    assert isinstance(added, vs.Element) and added.parent is doc.root
     assert not added.visual_bbox.empty
-    assert svg.Document.from_object(OBJECTS[name]).root.children
+    assert vs.Document.from_object(OBJECTS[name]).root.children
 
 
 def test_scene_adds_its_drawing():
-    class Still(svg.video.Scene):
+    class Still(vs.video.Scene):
         width, height, duration = 20, 10, 1.0
 
-        def build(self, doc: svg.Document) -> None:
+        def build(self, doc: vs.Document) -> None:
             doc.circle(10, 5, 4)
 
     scene = Still()
-    doc = svg.Document()
+    doc = vs.Document()
     group = doc.add(scene)
     assert any(child.tag == "circle" for child in group.iter())
 
 
 def test_definitions_draw_a_sample_when_added_and_stay_undrawn_when_defined():
-    doc = svg.Document(100, 100)
-    glow = svg.filters.glow()
+    doc = vs.Document(100, 100)
+    glow = vs.filters.glow()
     sample = doc.add(glow)
     assert glow.parent is sample
     assert any(child.get("filter") is not None for child in sample.iter() if child is not glow)
-    defined = svg.filters.glow()
+    defined = vs.filters.glow()
     doc.define(defined)
     assert defined.parent is doc.defs
 
 
 def test_definition_preview_scopes_its_ids():
-    markup = svg.filters.glow()._repr_svg_() or ""
+    markup = vs.filters.glow()._repr_svg_() or ""
     ids = re.findall(r'id="([^"]+)"', markup)
     assert ids and all(re.match(r"s[0-9a-f]{6}_", value) for value in ids)
 
 
 def test_registry_sheet_is_limited_and_names_the_rest():
-    markup = svg.registry.effect._repr_svg_()
-    assert f"and {len(svg.registry.effect.list()) - 36} more" in markup
+    markup = vs.registry.effect._repr_svg_()
+    assert f"and {len(vs.registry.effect.list()) - 36} more" in markup
 
 
 def test_theme_sheet_uses_the_theme_colors():
-    dark = svg.themes.get("default").dark
+    dark = vs.themes.get("default").dark
     markup = dark._repr_svg_().lower()
     assert dark.palette.background.hex.lower() in markup and dark.palette.primary.hex.lower() in markup
 
@@ -264,17 +264,17 @@ def test_palette_mapping_access_still_works():
 
 
 def test_png_preview():
-    assert svg.Ease("ease-out")._repr_png_().startswith(b"\x89PNG")
+    assert vs.Ease("ease-out")._repr_png_().startswith(b"\x89PNG")
 
 
 def test_font_registry_sheet_samples_each_registered_family():
-    from svgwriter._internal._presets import FONTS
     from tests.conftest import box_font
+    from vecscript._internal._presets import FONTS
 
     state = FONTS.state()
     try:
-        svg.registry.font(box_font("SvgwPreviewBox"))
-        markup = svg.registry.font._repr_svg_()
+        vs.registry.font(box_font("SvgwPreviewBox"))
+        markup = vs.registry.font._repr_svg_()
     finally:
         FONTS.restore(state)
     assert "SvgwPreviewBox" in markup and ">Aa<" in markup
@@ -286,8 +286,8 @@ def test_raw_frame_previews_as_png():
 
 
 def test_character_preview_highlights_only_its_characters():
-    words = svg.text("Hello", x=0, y=20)
-    group = words[1:3].__svgwriter__()
+    words = vs.text("Hello", x=0, y=20)
+    group = words[1:3].__vecscript__()
     marks = [node for node in group.iter() if node.tag == "rect"]
     assert len(marks) == 2
 
@@ -298,7 +298,7 @@ def test_unresolved_reference_says_so_and_shows_the_fallback():
 
 
 def test_motion_timeline_names_each_animated_attribute():
-    dot = svg.circle(10, 10, 5)
+    dot = vs.circle(10, 10, 5)
     dot.animate.fade_in(1).pulse(begin=1)
     markup = dot.animate._repr_svg_() or ""
     assert ">opacity<" in markup and ">transform<" in markup and "repeats" in markup

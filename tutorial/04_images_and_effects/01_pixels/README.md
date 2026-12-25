@@ -7,7 +7,7 @@ Run it from this folder with ``python pixels.py``, or open ``pixels.ipynb``.
 ```python
 import numpy as np
 
-import svgwriter as svg
+import vecscript as vs
 ```
 
 An `Image` shows a numpy array of colors: rows, then columns, then red, green and blue, each from 0 to 1.
@@ -20,9 +20,9 @@ value = np.sin(10 * x) + np.sin(10 * y + 2) + np.sin(10 * np.hypot(x - 0.5, y - 
 phase = (value - value.min()) / np.ptp(value)
 pixels = np.dstack([phase, 1 - phase, 0.5 + 0.5 * np.sin(6 * phase)])
 
-doc = svg.Document(400, 180)
+doc = vs.Document(400, 180)
 doc.rect(0, 0, 400, 180, fill="#111827")
-picture = svg.Image(pixels, 20, 20, 140, 140)
+picture = vs.Image(pixels, 20, 20, 140, 140)
 doc += picture.rotate(-6)
 doc
 ```
@@ -44,8 +44,8 @@ pixels, which can be moved and scaled like any element. Here a small copy of the
 
 ```python
 vector = doc.group(stroke="#f9fafb", stroke_width=3, fill="none")
-vector.add(svg.circle(240, 90, 50))
-vector.add(svg.paths.gear(240, 90, 32, teeth=12, fill="#f59e0b", stroke="none"))
+vector.add(vs.circle(240, 90, 50))
+vector.add(vs.paths.gear(240, 90, 32, teeth=12, fill="#f59e0b", stroke="none"))
 snapshot = vector.to_image()
 doc.add(snapshot).scale(0.4).right_of(vector, gap=24)
 doc
@@ -61,24 +61,24 @@ label is text turned into pixels on the tile's grid with `on_grid`, then laid ov
 
 ```python
 TILE = 96
-tile = svg.Image(pixels[:TILE, :TILE], 0, 0, TILE, TILE).pixels
+tile = vs.Image(pixels[:TILE, :TILE], 0, 0, TILE, TILE).pixels
 
-masked = tile & svg.circle(48, 48, 46)
-cut = tile - svg.paths.star(48, 48, 40, tips=5)
-label = svg.text("pixels", font_size=20, font_family="Arial, Helvetica, sans-serif", font_weight="bold",
+masked = tile & vs.circle(48, 48, 46)
+cut = tile - vs.paths.star(48, 48, 40, tips=5)
+label = vs.text("pixels", font_size=20, font_family="Arial, Helvetica, sans-serif", font_weight="bold",
                  fill="white")
 label.center = (TILE / 2, TILE / 2)
 labeled = tile.on_grid(label) | tile
 
 
 
-def row(*results: svg.Pixels) -> svg.Document:
+def row(*results: vs.Pixels) -> vs.Document:
     """Pixel results in a row on a dark strip: the first 12 units in from its corner, each next 12 units right."""
-    strip = svg.Document(len(results) * (TILE + 12) + 12, TILE + 24)
+    strip = vs.Document(len(results) * (TILE + 12) + 12, TILE + 24)
     frame = strip.rect(0, 0, strip.view_box.width, strip.view_box.height, fill="#111827")
     previous = None
     for result in results:
-        shown = strip.add(svg.Image(result))
+        shown = strip.add(vs.Image(result))
         if previous is None:
             shown.align(frame, "top_left", offset=(12, 12))
         else:
@@ -94,7 +94,7 @@ board
 <p align="center"><img src="outputs/09-1.png" alt="Figure 4 of Pixels" width="444"></p>
 
 `composite` mixes a color into every pixel with a blend mode: `"multiply"` darkens the tile towards amber,
-`"screen"` lightens it towards amber. The color can be a name, a hex string or an `svg.Color`.
+`"screen"` lightens it towards amber. The color can be a name, a hex string or an `vs.Color`.
 
 ```python
 amber = "#ffa633"

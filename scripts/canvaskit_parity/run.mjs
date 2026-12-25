@@ -1,6 +1,6 @@
-// Runs cases.py in Pyodide under Node with CanvasKit loaded through svgwriter's own loader; prints JSON lines.
+// Runs cases.py in Pyodide under Node with CanvasKit loaded through vecscript's own loader; prints JSON lines.
 // Browser APIs Node lacks (WebCodecs, the clipboard) come from browser_fakes.mjs; OUTPUT-RESULTS names them.
-// Usage: node [--experimental-wasm-jspi] run.mjs <node_modules with pyodide and canvaskit-wasm> <svgwriter checkout> [font files as JSON]
+// Usage: node [--experimental-wasm-jspi] run.mjs <node_modules with pyodide and canvaskit-wasm> <vecscript checkout> [font files as JSON]
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -40,7 +40,7 @@ import sys
 import micropip
 await micropip.install(["tomlkit", "click", "python-lcms2", "uharfbuzz", "fonttools"])
 sys.path[:0] = ["/checkout", "/harness"]
-from svgwriter._internal._backend._canvaskit import load
+from vecscript._internal._backend._canvaskit import load
 await load(${JSON.stringify(canvaskit)})
 import json
 import cases

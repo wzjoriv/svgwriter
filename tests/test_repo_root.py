@@ -8,7 +8,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {
     ".gitattributes", ".github", ".gitignore", "LICENSE", "README.md", "demos", "docs", "plugins",
-    "pyproject.toml", "scripts", "svgwriter", "tests", "tutorial",
+    "pyproject.toml", "scripts", "vecscript", "tests", "tutorial",
 }
 
 

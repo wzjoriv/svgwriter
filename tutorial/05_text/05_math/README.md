@@ -4,19 +4,19 @@ You will build: a card of famous formulas typeset from LaTeX, the same kind of f
 and MathML, and a formula sheet whose equations stay selectable text.
 
 Run it from this folder with ``python math_text.py``, or open ``math_text.ipynb``. For the best results install
-the math extra: ``pip install "pysvgwriter[math]"``.
+the math extra: ``pip install "vecscript[math]"``.
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 ```
 
-`svg.math.latex` typesets a LaTeX formula into a group of shapes you can color, scale and place like any
-other. `display=True` uses the larger display style, as for a formula on its own line. `svg.math.engines`
+`vs.math.latex` typesets a LaTeX formula into a group of shapes you can color, scale and place like any
+other. `display=True` uses the larger display style, as for a formula on its own line. `vs.math.engines`
 lists the typesetters found on this computer; the first one is used.
 
 ```python
-print(svg.math.engines)
-euler = svg.math.latex(r"e^{i\pi} + 1 = 0", display=True)
+print(vs.math.engines)
+euler = vs.math.latex(r"e^{i\pi} + 1 = 0", display=True)
 euler.scale(2)
 ```
 
@@ -36,8 +36,8 @@ FORMULAS = (
     (r"\sum_{n=1}^{\infty} \frac{1}{n^2} = \frac{\pi^2}{6}", "#1d4ed8"),
 )
 
-formulas = svg.Document()
-formulas += svg.VStack(*(svg.math.latex(source, display=True).update(fill=color).scale(2.1)
+formulas = vs.Document()
+formulas += vs.VStack(*(vs.math.latex(source, display=True).update(fill=color).scale(2.1)
                          for source, color in FORMULAS),
                        gap=30, padding=(24, 40), align="center", width=WIDTH, fill="#f8fafc", corner_radius=14)
 formulas
@@ -51,9 +51,9 @@ AsciiMath is quick to type: `sqrt`, `/` for fractions, `+-` for plus or minus. M
 pages and many tools exchange. Both give the same kind of equation.
 
 ```python
-quadratic = svg.math.asciimath("x = (-b +- sqrt(b^2 - 4ac))/(2a)", display=True)
-energy = svg.math.mathml("<math><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></math>")
-svg.HStack(quadratic.scale(1.6), energy.scale(1.6), gap=40, align="center")
+quadratic = vs.math.asciimath("x = (-b +- sqrt(b^2 - 4ac))/(2a)", display=True)
+energy = vs.math.mathml("<math><mi>E</mi><mo>=</mo><mi>m</mi><msup><mi>c</mi><mn>2</mn></msup></math>")
+vs.HStack(quadratic.scale(1.6), energy.scale(1.6), gap=40, align="center")
 ```
 
 <p align="center"><img src="outputs/07-1.svg" alt="Figure 3 of Math" width="265"></p>
@@ -64,7 +64,7 @@ AsciiMath can go into a LaTeX paper or a web page.
 ```python
 print(quadratic.notation, energy.notation)
 print(energy.to_latex())
-print(svg.math.asciimath("a/sqrt(b)").to_latex())
+print(vs.math.asciimath("a/sqrt(b)").to_latex())
 ```
 
 ```text
@@ -88,11 +88,11 @@ RULES = (
 )
 cells = []
 for name, source in RULES:
-    cells += [svg.text(name, font_size=16, fill="#475569", font_family=FONT),
-              svg.math.latex(source, display=True, as_text=True).scale(1.5)]
-table = svg.Grid(*cells, columns=2, gap=(18, 24), align="center", justify="start")
-sheet = svg.Document()
-sheet += svg.VStack(svg.text("Formula sheet", font_size=22, font_weight="bold", fill="#0f172a", font_family=FONT),
+    cells += [vs.text(name, font_size=16, fill="#475569", font_family=FONT),
+              vs.math.latex(source, display=True, as_text=True).scale(1.5)]
+table = vs.Grid(*cells, columns=2, gap=(18, 24), align="center", justify="start")
+sheet = vs.Document()
+sheet += vs.VStack(vs.text("Formula sheet", font_size=22, font_weight="bold", fill="#0f172a", font_family=FONT),
                     table, gap=18, padding=24, align="start", fill="white", corner_radius=12, stroke="#cbd5e1")
 sheet
 ```

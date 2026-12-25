@@ -4,7 +4,7 @@ import math
 
 import pytest
 
-from svgwriter.model.transform import (
+from vecscript.model.transform import (
     IDENTITY,
     Matrix,
     MatrixOp,
@@ -102,9 +102,9 @@ class TestPointArithmetic:
         assert (np.array([1.0, 1.0]) + np.asarray(p)).tolist() == [2.0, 3.0]
 
     def test_position_plus_offset(self) -> None:
-        import svgwriter as svg
+        import vecscript as vs
 
-        r = svg.rect(0, 0, 10, 10)
+        r = vs.rect(0, 0, 10, 10)
         assert r.position + (5, 0) == (10, 5)
 
     def test_bad_operand(self) -> None:
@@ -134,7 +134,7 @@ class TestPointAsVector:
     @pytest.mark.parametrize("vector", VECTORS)
     @pytest.mark.parametrize("turn", [0, 30, 90, -90, 180, 270, 405, "0.25turn", "1rad"])
     def test_rotate_matches_the_rotation_matrix(self, vector, turn) -> None:
-        from svgwriter.model.units import Angle
+        from vecscript.model.units import Angle
 
         degrees = Angle.from_string(turn).degrees
         about = Point(5, -3)
@@ -148,9 +148,9 @@ class TestPointAsVector:
         assert Point(10, 0).rotate(-90) == (0, -10)
 
     def test_rotate_turns_clockwise_on_screen_like_elements(self) -> None:
-        import svgwriter as svg
+        import vecscript as vs
 
-        dot = svg.circle(30, 10, 1).rotate(60, about=(10, 10))
+        dot = vs.circle(30, 10, 1).rotate(60, about=(10, 10))
         assert Point(30, 10).rotate(60, about=(10, 10)) == pytest.approx(dot.center)
 
     def test_the_origin_has_no_direction(self) -> None:
@@ -169,22 +169,22 @@ class TestPointAsVector:
 
 class TestReadableTransformText:
     def test_rotation_pivot_outside_element_uses_its_anchor(self) -> None:
-        import svgwriter as svg
+        import vecscript as vs
 
-        circle = svg.circle(50, 50, 10).translate(20, 0).rotate(45)
+        circle = vs.circle(50, 50, 10).translate(20, 0).rotate(45)
         assert 'transform="translate(20) rotate(45 50 50)"' in str(circle)
 
     def test_rotation_inside_element_stays_short(self) -> None:
-        import svgwriter as svg
+        import vecscript as vs
 
-        assert 'transform="rotate(30 5 5)"' in str(svg.rect(0, 0, 10, 10).rotate(30))
+        assert 'transform="rotate(30 5 5)"' in str(vs.rect(0, 0, 10, 10).rotate(30))
 
     def test_text_round_trips_to_same_matrix(self) -> None:
-        import svgwriter as svg
+        import vecscript as vs
 
-        circle = svg.circle(50, 50, 10).translate(20, 0).rotate(45)
-        again = svg.io.parse(f'<svg xmlns="http://www.w3.org/2000/svg">{circle}</svg>')[0]
-        assert svg.Transform.from_string(again.get("transform")).to_matrix().to_tuple() == pytest.approx(
+        circle = vs.circle(50, 50, 10).translate(20, 0).rotate(45)
+        again = vs.io.parse(f'<svg xmlns="http://www.w3.org/2000/svg">{circle}</svg>')[0]
+        assert vs.Transform.from_string(again.get("transform")).to_matrix().to_tuple() == pytest.approx(
             circle.matrix.to_tuple(), abs=1e-3)
 
 

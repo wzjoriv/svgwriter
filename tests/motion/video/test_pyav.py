@@ -1,4 +1,4 @@
-"""The PyAV video backend, against a stand-in ``av`` module (svgwriter does not depend on PyAV)."""
+"""The PyAV video backend, against a stand-in ``av`` module (vecscript does not depend on PyAV)."""
 
 from __future__ import annotations
 
@@ -14,8 +14,8 @@ from typing import Any
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter.motion.video._backends import decoder_for, encoder_for
+import vecscript as vs
+from vecscript.motion.video._backends import decoder_for, encoder_for
 
 FPS = 5
 
@@ -127,7 +127,7 @@ def _frames(count: int = 4, width: int = 5, height: int = 3, alpha: int = 255) -
 
 class TestWriting:
     def test_mp4_takes_the_first_encoder_the_build_has(self, av, tmp_path: Path) -> None:
-        target = svg.video.Footage.from_array(_frames(), fps=FPS).save(tmp_path / "clip.mp4", encoder="pyav")
+        target = vs.video.Footage.from_array(_frames(), fps=FPS).save(tmp_path / "clip.mp4", encoder="pyav")
         stream = av.written[0]
         assert target == tmp_path / "clip.mp4" and stream.codec == "h264" and stream.rate == FPS
         assert (stream.width, stream.height, stream.pix_fmt) == (6, 4, "yuv420p")
@@ -135,23 +135,23 @@ class TestWriting:
         assert stream.pictures[3][0, 0, 0] == 120
 
     def test_transparent_webm_keeps_alpha(self, av, tmp_path: Path) -> None:
-        svg.video.Footage.from_array(_frames(alpha=128), fps=FPS).save(tmp_path / "clip.webm", encoder="pyav")
+        vs.video.Footage.from_array(_frames(alpha=128), fps=FPS).save(tmp_path / "clip.webm", encoder="pyav")
         assert av.written[0].codec == "libvpx-vp9" and av.written[0].pix_fmt == "yuva420p"
 
     def test_ntsc_rates_stay_exact(self, av, tmp_path: Path) -> None:
-        svg.video.Footage.from_array(_frames(2), fps=30000 / 1001).save(tmp_path / "clip.mov", encoder="pyav")
+        vs.video.Footage.from_array(_frames(2), fps=30000 / 1001).save(tmp_path / "clip.mov", encoder="pyav")
         assert av.written[0].rate == Fraction(30000, 1001)
 
     def test_a_build_without_the_encoders(self, av, tmp_path: Path) -> None:
         av.codec.Codec = lambda name, mode: (_ for _ in ()).throw(ValueError(name))
         with pytest.raises(RuntimeError, match=r"PyAV's FFmpeg has none of the encoders for \.mp4"):
-            svg.video.Footage.from_array(_frames(), fps=FPS).save(tmp_path / "clip.mp4", encoder="pyav")
+            vs.video.Footage.from_array(_frames(), fps=FPS).save(tmp_path / "clip.mp4", encoder="pyav")
 
     def test_it_comes_after_ffmpeg(self, av, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-        monkeypatch.setenv("SVGWRITER_FFMPEG", str(tmp_path / "missing-ffmpeg"))
+        monkeypatch.setenv("VECSCRIPT_FFMPEG", str(tmp_path / "missing-ffmpeg"))
         assert encoder_for(Path("a.mp4")).name == "pyav" and decoder_for(Path("a.mkv")).name == "pyav"
         assert encoder_for(Path("a.gif")).name == "builtin"
-        doc = svg.Document(6, 4)
+        doc = vs.Document(6, 4)
         doc.rect(0, 0, 6, 4, fill="red").animate.fade_in(duration=0.4)
         footage = doc.to_video(fps=FPS, cache=False)
         assert av.written and footage.path is not None and footage.path.suffix == ".mp4"
@@ -162,7 +162,7 @@ class TestReading:
         made = _frames(6)
         path = tmp_path / "clip.mkv"
         path.write_bytes(_saved(made))
-        footage = svg.video.Footage(path, decoder="pyav")
+        footage = vs.video.Footage(path, decoder="pyav")
         assert (len(footage), footage.width, footage.height, footage.fps) == (6, 5, 3, FPS)
         assert np.array_equal(footage._array(5), made[5])
         assert [int(rgba[0, 0, 0]) for rgba in footage[3:5]._arrays()] == [120, 160]
@@ -171,5 +171,5 @@ class TestReading:
     def test_without_pyav(self, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
         monkeypatch.setitem(sys.modules, "av", None)
         (tmp_path / "clip.mkv").write_bytes(b"")
-        with pytest.raises(ImportError, match=r"pip install 'pysvgwriter\[video\]'"):
-            len(svg.video.Footage(tmp_path / "clip.mkv", decoder="pyav"))
+        with pytest.raises(ImportError, match=r"pip install 'vecscript\[video\]'"):
+            len(vs.video.Footage(tmp_path / "clip.mkv", decoder="pyav"))

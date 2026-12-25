@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.errors import ThemeError
-from svgwriter.model.theme.sheet import page_lengths
+import vecscript as vs
+from vecscript.errors import ThemeError
+from vecscript.model.theme.sheet import page_lengths
 
-LIGHT = svg.themes.get("default")
+LIGHT = vs.themes.get("default")
 
 
 @pytest.mark.parametrize(("expression", "expected"), [
@@ -31,7 +31,7 @@ def test_mixed_relative_units_are_an_error() -> None:
 
 def test_role_lengths_convert_to_page_units_in_mm_documents() -> None:
     theme = LIGHT.replace(roles={"line": {"stroke-width": "=0.5mm"}, "box": {"stroke-width": "1pt", "rx": "2mm"}})
-    doc = svg.Document(size="a6", theme=theme)
+    doc = vs.Document(size="a6", theme=theme)
     doc.line(0, 0, 10, 10).as_role("line")
     rect = doc.rect(10, 10, 50, 30).as_role("box")
     text = doc.to_string()
@@ -41,7 +41,7 @@ def test_role_lengths_convert_to_page_units_in_mm_documents() -> None:
 
 def test_role_lengths_convert_at_96_per_inch_elsewhere() -> None:
     theme = LIGHT.replace(roles={"line": {"stroke-width": "=3pt / 4"}, "text": {"font-size": "=1em * 1.2"}})
-    doc = svg.Document(100, 100, theme=theme)
+    doc = vs.Document(100, 100, theme=theme)
     doc.line(0, 0, 10, 10).as_role("line")
     doc.text("x", x=0, y=10).as_role("text")
     text = doc.to_string()
@@ -49,7 +49,7 @@ def test_role_lengths_convert_at_96_per_inch_elsewhere() -> None:
 
 
 def test_page_lengths_leave_quotes_px_and_relative_units() -> None:
-    root = svg.Document(size="a4").root
+    root = vs.Document(size="a4").root
     assert page_lengths("font-family:'5mm Sans';stroke-width:2px;font-size:1em", root) == (
         "font-family:'5mm Sans';stroke-width:2px;font-size:1em")
     assert page_lengths("stroke-dasharray:1cm 5mm", root) == "stroke-dasharray:10px 5px"

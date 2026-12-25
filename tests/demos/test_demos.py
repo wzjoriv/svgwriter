@@ -18,11 +18,11 @@ import numpy as np
 import pytest
 import tomlkit
 
-import svgwriter as svg
+import vecscript as vs
 from tests.conftest import wellformed
 
 DEMOS = Path(__file__).resolve().parents[2] / "demos"
-NAMES = sorted(path.name for path in DEMOS.iterdir() if (path / "svgwriter.toml").is_file())
+NAMES = sorted(path.name for path in DEMOS.iterdir() if (path / "vecscript.toml").is_file())
 QUICK = {"gif": {"fps": 2, "scale": 0.25}, "mp4": {"fps": 4}, "svg": {"fps": 4}, "pptx": {"fps": 4}}
 """Small frame rates and sizes, so the animated outputs stay quick to build."""
 MM_PER_POINT = 25.4 / 72
@@ -30,11 +30,11 @@ A4_MM = (210, 297)
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
-def _quick_copy(name: str, folder: Path) -> svg.Project:
+def _quick_copy(name: str, folder: Path) -> vs.Project:
     """The demo copied into *folder* with quick animation settings, and MP4 swapped for GIF without ffmpeg."""
     root = folder / name
     shutil.copytree(DEMOS / name, root, ignore=shutil.ignore_patterns("output", "__pycache__"))
-    manifest = root / "svgwriter.toml"
+    manifest = root / "vecscript.toml"
     document = tomlkit.parse(manifest.read_text(encoding="utf-8"))
     outputs = document["outputs"]
     formats = [str(format) for format in outputs["formats"]]
@@ -45,7 +45,7 @@ def _quick_copy(name: str, folder: Path) -> svg.Project:
         if format in formats and (format != "svg" or format in outputs):
             outputs[format] = {**dict(outputs.get(format, {})), **options}
     manifest.write_text(tomlkit.dumps(document), encoding="utf-8")
-    return svg.Project.load(root)
+    return vs.Project.load(root)
 
 
 OVERFLOWS: dict[str, list[str]] = {}
@@ -53,19 +53,19 @@ OVERFLOWS: dict[str, list[str]] = {}
 
 
 @pytest.fixture(scope="session")
-def built(tmp_path_factory: pytest.TempPathFactory) -> Callable[[str], tuple[svg.Project, list[Path]]]:
+def built(tmp_path_factory: pytest.TempPathFactory) -> Callable[[str], tuple[vs.Project, list[Path]]]:
     """Each demo's quick copy, built once with every format; the detail tests check these outputs."""
-    cache: dict[str, tuple[svg.Project, list[Path]]] = {}
+    cache: dict[str, tuple[vs.Project, list[Path]]] = {}
 
-    def build(name: str) -> tuple[svg.Project, list[Path]]:
+    def build(name: str) -> tuple[vs.Project, list[Path]]:
         if name not in cache:
             project = _quick_copy(name, tmp_path_factory.mktemp("demos"))
             with warnings.catch_warnings(record=True) as caught:
-                warnings.simplefilter("always", svg.errors.LayoutOverflowWarning)
+                warnings.simplefilter("always", vs.errors.LayoutOverflowWarning)
                 cache[name] = project, project.build()
-            OVERFLOWS[name] = [str(w.message) for w in caught if w.category is svg.errors.LayoutOverflowWarning]
+            OVERFLOWS[name] = [str(w.message) for w in caught if w.category is vs.errors.LayoutOverflowWarning]
             for other in caught:
-                if other.category is not svg.errors.LayoutOverflowWarning:
+                if other.category is not vs.errors.LayoutOverflowWarning:
                     warnings.warn_explicit(other.message, other.category, other.filename, other.lineno)
         return cache[name]
 
@@ -116,7 +116,7 @@ def _check(path: Path) -> None:
 
 @pytest.mark.slow
 @pytest.mark.parametrize("name", NAMES)
-def test_demo_builds(name: str, built: Callable[[str], tuple[svg.Project, list[Path]]]) -> None:
+def test_demo_builds(name: str, built: Callable[[str], tuple[vs.Project, list[Path]]]) -> None:
     project, written = built(name)
     expected = set(project.config.output_formats)
     assert {path.suffix.lstrip(".") for path in written} == expected
@@ -126,7 +126,7 @@ def test_demo_builds(name: str, built: Callable[[str], tuple[svg.Project, list[P
 
 @pytest.mark.slow
 @pytest.mark.parametrize("name", NAMES)
-def test_demo_layouts_fit(name: str, built: Callable[[str], tuple[svg.Project, list[Path]]]) -> None:
+def test_demo_layouts_fit(name: str, built: Callable[[str], tuple[vs.Project, list[Path]]]) -> None:
     built(name)
     assert OVERFLOWS[name] == []
 
@@ -145,7 +145,7 @@ def test_every_demo_has_a_readme_and_the_project_layout() -> None:
 
 
 @pytest.mark.slow
-def test_beach_cleanup_poster_is_true_a4_and_300_dpi(built: Callable[[str], tuple[svg.Project, list[Path]]]) -> None:
+def test_beach_cleanup_poster_is_true_a4_and_300_dpi(built: Callable[[str], tuple[vs.Project, list[Path]]]) -> None:
     _, written = built("beach-cleanup-poster")
     (pdf,), (png,) = _written(written, ".pdf"), _written(written, ".png")
     (width, height), = _pdf_pages_mm(pdf)
@@ -164,7 +164,7 @@ def test_beach_cleanup_poster_invitation_shows_its_details(tmp_path: Path) -> No
 
 @pytest.mark.slow
 def test_solar_system_lesson_writes_one_deck_with_a_quiz_trigger(
-    built: Callable[[str], tuple[svg.Project, list[Path]]],
+    built: Callable[[str], tuple[vs.Project, list[Path]]],
 ) -> None:
     pytest.importorskip("pptx")
     (deck,) = _written(built("solar-system-lesson")[1], ".pptx")
@@ -176,7 +176,7 @@ def test_solar_system_lesson_writes_one_deck_with_a_quiz_trigger(
 
 @pytest.mark.slow
 def test_animal_card_has_controls_flat_cards_a_sweep_and_a_table(
-    built: Callable[[str], tuple[svg.Project, list[Path]]], tmp_path: Path,
+    built: Callable[[str], tuple[vs.Project, list[Path]]], tmp_path: Path,
 ) -> None:
     _, written = built("animal-card")
     names = [path.name for path in _written(written, ".gif")]
@@ -195,9 +195,9 @@ def test_light_outputs_are_committed() -> None:
     """Each demo keeps its SVG, PDF, PNG and PPTX outputs in output/ so readers can open them."""
     light = {"svg", "pdf", "png", "pptx", "otf", "ttf", "woff", "woff2"}
     for name in NAMES:
-        formats = set(svg.Project.load(DEMOS / name).config.output_formats) & light
+        formats = set(vs.Project.load(DEMOS / name).config.output_formats) & light
         present = {path.suffix[1:] for path in (DEMOS / name / "output").glob("*")}
-        assert formats <= present, f"{name}: run `python scripts/dev.py svgwriter demo-outputs build`"
+        assert formats <= present, f"{name}: run `python scripts/dev.py vecscript demo-outputs build`"
 
 
 KEYBOARD_LAYOUTS = ("60%", "65%", "75%", "TKL", "full-size", "numpad", "ortholinear")
@@ -235,7 +235,7 @@ def test_keyboard_kit_legends_fit_their_caps(monkeypatch: pytest.MonkeyPatch, po
     monkeypatch.delitem(sys.modules, "components", raising=False)
     parts = importlib.import_module("components")
     Style, keycap = parts.Style, parts.keycap
-    ink = svg.Color("black")
+    ink = vs.Color("black")
     style = Style(size=54, radius=6, profile="high", font="sans-serif", weight=500, legend=24, position=position,
                   shifted=True, glow=None)
     for label, shift, width in (("1", "!", 1), ("Enter", "", 1), ("Backspace", "", 2), ("[", "{", 1)):
@@ -244,7 +244,7 @@ def test_keyboard_kit_legends_fit_their_caps(monkeypatch: pytest.MonkeyPatch, po
         face = cap.children[-1]
         frame = face.bbox
         assert not frame.empty and frame.height == pytest.approx(54 * (1 - 0.04 - 0.2))
-        for legend in (child for child in face.children if isinstance(child, svg.Text)):
+        for legend in (child for child in face.children if isinstance(child, vs.Text)):
             box = legend.bbox
             assert not box.empty
             assert box.x >= 0 and box.y >= 0, label
@@ -257,10 +257,10 @@ def test_keyboard_kit_legends_fit_their_caps(monkeypatch: pytest.MonkeyPatch, po
 def test_keyboard_kit_caps_fit_their_cells_at_any_key_gap(tmp_path: Path, gap: float) -> None:
     project = _quick_copy("keyboard-kit", tmp_path)
     with warnings.catch_warnings(record=True) as caught:
-        warnings.simplefilter("always", svg.errors.LayoutOverflowWarning)
+        warnings.simplefilter("always", vs.errors.LayoutOverflowWarning)
         for layout in KEYBOARD_LAYOUTS:
             project.build(["svg"], values={"layout": layout, "gap": gap, "shot": False})
-    assert [str(w.message) for w in caught if w.category is svg.errors.LayoutOverflowWarning] == []
+    assert [str(w.message) for w in caught if w.category is vs.errors.LayoutOverflowWarning] == []
 
 
 @pytest.mark.parametrize("path", sorted(DEMOS.glob("*/output/*.svg")), ids=lambda path: path.name)
@@ -287,7 +287,7 @@ def test_a_committed_picture_reopens_as_it_reads_as_plain_markup(path: Path) -> 
     text = path.read_text(encoding="utf-8")
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")  # components of the demo's own code open as plain groups here
-        rebuilt = svg.Document.from_string(text).rasterize()
-    plain = svg.Document.from_string(text, plain=True).rasterize()
+        rebuilt = vs.Document.from_string(text).rasterize()
+    plain = vs.Document.from_string(text, plain=True).rasterize()
     assert rebuilt.shape == plain.shape
     assert (np.abs(rebuilt - plain).max(axis=-1) > 0.1).mean() < 1e-3

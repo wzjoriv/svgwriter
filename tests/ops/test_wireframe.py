@@ -1,10 +1,10 @@
-import svgwriter as svg
+import vecscript as vs
 
 
 def _doc():
-    doc = svg.Document(width=120, height=60)
-    doc.rect(5, 5, 40, 30, fill="crimson", filter=svg.filters.drop_shadow(), opacity=0.5).as_role("box")
-    doc.add(svg.Image(svg.Pixels.from_array([[[0.0, 0.5, 0.5]] * 4] * 4), 60, 5, 20, 20))
+    doc = vs.Document(width=120, height=60)
+    doc.rect(5, 5, 40, 30, fill="crimson", filter=vs.filters.drop_shadow(), opacity=0.5).as_role("box")
+    doc.add(vs.Image(vs.Pixels.from_array([[[0.0, 0.5, 0.5]] * 4] * 4), 60, 5, 20, 20))
     doc.text("Hi", x=60, y=50, font_size=14).animate.fade_in()
     return doc
 
@@ -32,6 +32,6 @@ def test_bounds_add_dashed_boxes_beside_shapes():
 
 
 def test_default_width_scales_with_the_page():
-    page = svg.Document(size="a4")
+    page = vs.Document(size="a4")
     page.rect(10, 10, 50, 50)
     assert float(page.wireframe().root.find("rect").style["stroke-width"].rstrip("px")) < 1

@@ -5,7 +5,7 @@ You will build: a little house under a sunny sky, saved as an SVG file.
 Run it from this folder with ``python first_drawing.py``, or open ``first_drawing.ipynb``.
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 ```
 
 A `Document` is your canvas, here 320 units wide and 200 tall. `(0, 0)` is the top-left corner and y grows
@@ -14,7 +14,7 @@ ends with `doc` shows the picture.
 
 ```python
 WIDTH, HEIGHT = 320, 200
-doc = svg.Document(WIDTH, HEIGHT)
+doc = vs.Document(WIDTH, HEIGHT)
 sky = doc.rect(0, 0, WIDTH, HEIGHT, fill="lightskyblue")
 sun = doc.circle(260, 50, 30, fill="gold")
 doc.rect(0, 170, WIDTH, 30, fill="seagreen")
@@ -26,7 +26,7 @@ doc
 Keep a shape in a variable and you can change it later: the sky fades to white and the sun gets an orange rim.
 
 ```python
-sky.fill = svg.LinearGradient.vertical("lightskyblue", "white")
+sky.fill = vs.LinearGradient.vertical("lightskyblue", "white")
 sun.stroke = "orange"
 sun.stroke_width = 4
 doc

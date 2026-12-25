@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from svgwriter.formats.export._vector._pdf_functions import pdf_function
-from svgwriter.formats.export._vector._pdf_objects import Stream
+from vecscript.formats.export._vector._pdf_functions import pdf_function
+from vecscript.formats.export._vector._pdf_objects import Stream
 
 
 def _calculator(code: bytes, inputs: int, outputs: int) -> Stream:

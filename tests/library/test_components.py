@@ -1,4 +1,4 @@
-"""Function components, ``@svg.component`` on element classes (typed parameters, redraws), packages and browsing."""
+"""Function components, ``@vs.component`` on element classes (typed parameters, redraws), packages and browsing."""
 
 from __future__ import annotations
 
@@ -10,8 +10,8 @@ from typing import Any
 
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._component import COMPONENTS, MADE_BY, maker_of
+import vecscript as vs
+from vecscript._internal._component import COMPONENTS, MADE_BY, maker_of
 
 
 @pytest.fixture(autouse=True)
@@ -21,27 +21,27 @@ def _clean_registry() -> Iterator[None]:
     COMPONENTS.restore(state)
 
 
-def reopen(doc: svg.Document) -> tuple[svg.Document, list[str]]:
+def reopen(doc: vs.Document) -> tuple[vs.Document, list[str]]:
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
-        opened = svg.Document.from_string(doc.to_string())
-    return opened, [str(w.message) for w in caught if w.category is svg.errors.ComponentWarning]
+        opened = vs.Document.from_string(doc.to_string())
+    return opened, [str(w.message) for w in caught if w.category is vs.errors.ComponentWarning]
 
 
-def one(element: svg.Element) -> svg.Document:
-    doc = svg.Document(100, 40)
+def one(element: vs.Element) -> vs.Document:
+    doc = vs.Document(100, 40)
     doc.add(element)
     return doc
 
 
 class TestFunctionComponents:
     def test_round_trip(self) -> None:
-        @svg.component("test.badge")
-        def badge(text: str, color: str = "teal") -> svg.Group:
-            return svg.group(svg.rect(0, 0, 40, 16, fill=color), svg.text(text, x=4, y=12))
+        @vs.component("test.badge")
+        def badge(text: str, color: str = "teal") -> vs.Group:
+            return vs.group(vs.rect(0, 0, 40, 16, fill=color), vs.text(text, x=4, y=12))
 
         made = badge("New", color="red")
-        assert isinstance(made, svg.Group) and made[0].fill.name == "red"
+        assert isinstance(made, vs.Group) and made[0].fill.name == "red"
         doc = one(made)
         opened, notes = reopen(doc)
         assert not notes
@@ -51,25 +51,25 @@ class TestFunctionComponents:
         assert opened.to_string() == doc.to_string()
 
     def test_bare_decorator_uses_module_path(self) -> None:
-        @svg.component
-        def ring(r: float = 5) -> svg.Circle:
-            return svg.circle(0, 0, r)
+        @vs.component
+        def ring(r: float = 5) -> vs.Circle:
+            return vs.circle(0, 0, r)
 
         assert ring.name == f"{__name__}.{ring.__qualname__}"
         assert "test_bare_decorator_uses_module_path.&lt;locals&gt;.ring" in one(ring(3)).to_string()
 
     def test_edited_result_saves_plain(self) -> None:
-        @svg.component("test.dot")
-        def dot() -> svg.Group:
-            return svg.group(svg.circle(0, 0, 2))
+        @vs.component("test.dot")
+        def dot() -> vs.Group:
+            return vs.group(vs.circle(0, 0, 2))
 
         made = dot()
-        made.add(svg.rect(0, 0, 1, 1))
-        with pytest.warns(svg.errors.ComponentWarning, match="dot was edited after it was drawn"):
-            assert "svgwriter:" not in one(made).to_string()
+        made.add(vs.rect(0, 0, 1, 1))
+        with pytest.warns(vs.errors.ComponentWarning, match="dot was edited after it was drawn"):
+            assert "vecscript:" not in one(made).to_string()
 
     def test_must_return_an_element(self) -> None:
-        @svg.component("test.wrong")
+        @vs.component("test.wrong")
         def wrong() -> Any:
             return 3
 
@@ -77,50 +77,50 @@ class TestFunctionComponents:
             wrong()
 
     def test_name_taken_by_another_owner(self) -> None:
-        @svg.component("test.taken")
-        def first() -> svg.Group:
-            return svg.group()
+        @vs.component("test.taken")
+        def first() -> vs.Group:
+            return vs.group()
 
         with pytest.raises(ValueError, match="already registered.*pass replace=True"):
-            @svg.component("test.taken")
-            def second() -> svg.Group:
-                return svg.group()
+            @vs.component("test.taken")
+            def second() -> vs.Group:
+                return vs.group()
 
     @pytest.mark.parametrize("kind", ["function", "class"])
     def test_replace_takes_a_name_from_another_owner(self, kind: str) -> None:
-        @svg.component("test.taken")
-        def first() -> svg.Group:
-            return svg.group()
+        @vs.component("test.taken")
+        def first() -> vs.Group:
+            return vs.group()
 
         if kind == "function":
-            @svg.component("test.taken", replace=True)
-            def second() -> svg.Group:
-                return svg.group(svg.circle(0, 0, 1))
+            @vs.component("test.taken", replace=True)
+            def second() -> vs.Group:
+                return vs.group(vs.circle(0, 0, 1))
 
-            assert svg.registry.component.get("test.taken") is second
+            assert vs.registry.component.get("test.taken") is second
             assert second()[0].tag == "circle"
         else:
-            @svg.component("test.taken", replace=True)
-            class Second(svg.Group):
+            @vs.component("test.taken", replace=True)
+            class Second(vs.Group):
                 pass
 
-            assert svg.registry.component.get("test.taken") is Second
+            assert vs.registry.component.get("test.taken") is Second
 
     def test_plain_copy_drops_the_record(self) -> None:
-        @svg.component("test.plain")
-        def plain() -> svg.Group:
-            return svg.group(svg.circle(0, 0, 1))
+        @vs.component("test.plain")
+        def plain() -> vs.Group:
+            return vs.group(vs.circle(0, 0, 1))
 
         assert MADE_BY not in plain().plain().__dict__
 
 
 class TestClassDecorator:
     def test_renames_and_describes(self) -> None:
-        @svg.component("test.chip", category="labels", preview={"label": "a"})
-        class Chip(svg.Group):
+        @vs.component("test.chip", category="labels", preview={"label": "a"})
+        class Chip(vs.Group):
             def __init__(self, label: str) -> None:
                 super().__init__()
-                self.add(svg.text(label))
+                self.add(vs.text(label))
 
         assert f"{__name__}.Chip" not in COMPONENTS.list()
         assert COMPONENTS.get("test.chip") is Chip and COMPONENTS.category_of("test.chip") == "labels"
@@ -130,73 +130,73 @@ class TestClassDecorator:
         assert isinstance(preview, Chip) and preview[0].children == ["a"]
 
     def test_bare_decorator_on_a_class_lists_it_by_module_path(self) -> None:
-        @svg.component
-        class Tile(svg.Group):
+        @vs.component
+        class Tile(vs.Group):
             pass
 
         assert COMPONENTS.get(f"{Tile.__module__}.{Tile.__qualname__}") is Tile
 
     def test_only_element_classes(self) -> None:
         with pytest.raises(TypeError, match="element class"):
-            svg.component(int)
+            vs.component(int)
 
 
 class TestPackages:
     def entry_points(self, monkeypatch: pytest.MonkeyPatch, point: metadata.EntryPoint, load: Any) -> None:
         monkeypatch.setattr(metadata.EntryPoint, "load", lambda self: load())
         monkeypatch.setattr(metadata, "entry_points",
-                            lambda group=None: [point] if group == "svgwriter.component" else [])
+                            lambda group=None: [point] if group == "vecscript.component" else [])
         monkeypatch.setattr(COMPONENTS, "_plugins_loaded", False)
 
     def test_function_from_an_entry_point(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        def face(mood: str = "happy") -> svg.Group:
-            return svg.group(svg.circle(0, 0, 10), svg.text(mood))
+        def face(mood: str = "happy") -> vs.Group:
+            return vs.group(vs.circle(0, 0, 10), vs.text(mood))
 
-        self.entry_points(monkeypatch, metadata.EntryPoint("avatar.face", "avatar.parts:face", "svgwriter.component"),
+        self.entry_points(monkeypatch, metadata.EntryPoint("avatar.face", "avatar.parts:face", "vecscript.component"),
                           lambda: face)
-        assert "avatar.face" in svg.components.list()
-        made = svg.components.get("avatar.face")("sad")
+        assert "avatar.face" in vs.components.list()
+        made = vs.components.get("avatar.face")("sad")
         opened, notes = reopen(one(made))
         assert not notes and opened[0].__dict__[MADE_BY][0] is COMPONENTS.get("avatar.face")
 
     def test_unprefixed_name_is_skipped(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        self.entry_points(monkeypatch, metadata.EntryPoint("face", "avatar.parts:face", "svgwriter.component"),
-                          lambda: lambda: svg.group())
+        self.entry_points(monkeypatch, metadata.EntryPoint("face", "avatar.parts:face", "vecscript.component"),
+                          lambda: lambda: vs.group())
         with pytest.warns(RuntimeWarning, match="avatar.face"):
             names = COMPONENTS.list()
         assert "face" not in names
 
     def test_registered_names_need_the_prefix(self, monkeypatch: pytest.MonkeyPatch) -> None:
         def load() -> object:
-            @svg.component("face")
-            def face() -> svg.Group:
-                return svg.group()
+            @vs.component("face")
+            def face() -> vs.Group:
+                return vs.group()
 
             return face
 
-        self.entry_points(monkeypatch, metadata.EntryPoint("avatar.face", "avatar.parts:face", "svgwriter.component"),
+        self.entry_points(monkeypatch, metadata.EntryPoint("avatar.face", "avatar.parts:face", "vecscript.component"),
                           load)
         with pytest.warns(RuntimeWarning, match="avatar.<name>"):
             names = COMPONENTS.list()
         assert "face" not in names
 
     def test_missing_package_names_it(self) -> None:
-        @svg.component("nosuchpackage.face")
-        def face() -> svg.Group:
-            return svg.group(svg.circle(0, 0, 1))
+        @vs.component("nosuchpackage.face")
+        def face() -> vs.Group:
+            return vs.group(vs.circle(0, 0, 1))
 
         text = one(face()).to_string()
         COMPONENTS.unregister("nosuchpackage.face")
         with warnings.catch_warnings(record=True) as caught:
             warnings.simplefilter("always")
-            opened = svg.Document.from_string(text)
+            opened = vs.Document.from_string(text)
         notes = [str(w.message) for w in caught]
-        assert type(opened[0]) is svg.Group
+        assert type(opened[0]) is vs.Group
         assert notes == ["face comes from the nosuchpackage package, which isn't installed; opened as a plain Group. "
                          "Install the package that provides nosuchpackage and open the file again to get face back."]
 
     def test_script_class_says_to_run_it(self) -> None:
-        from svgwriter.formats.io._component import _missing
+        from vecscript.formats.io._component import _missing
 
         assert _missing("__main__.Badge", "a plain Group").startswith("Badge isn't defined; opened as a plain Group. "
                                                                      "Run the script")
@@ -204,59 +204,59 @@ class TestPackages:
 
 class TestBrowsing:
     def test_list_get_categories(self) -> None:
-        labels = set(svg.components.list("labels"))
+        labels = set(vs.components.list("labels"))
 
-        @svg.component("test.tag", category="labels")
-        def tag() -> svg.Group:
-            return svg.group(svg.rect(0, 0, 10, 4))
+        @vs.component("test.tag", category="labels")
+        def tag() -> vs.Group:
+            return vs.group(vs.rect(0, 0, 10, 4))
 
-        names = svg.components.list()
+        names = vs.components.list()
         assert names == sorted(names) and {"star", "vstack", "test.tag"} <= set(names)
-        assert set(svg.components.list("labels")) - labels == {"test.tag"}
-        assert "star" in svg.components.list("shapes") and "vstack" in svg.components.list("layout")
-        assert {"labels", "layout", "shapes"} <= set(svg.components.categories())
-        assert svg.components.get("test.tag") is tag
-        with pytest.raises(svg.errors.UnknownNameError):
-            svg.components.get("test.nope")
+        assert set(vs.components.list("labels")) - labels == {"test.tag"}
+        assert "star" in vs.components.list("shapes") and "vstack" in vs.components.list("layout")
+        assert {"labels", "layout", "shapes"} <= set(vs.components.categories())
+        assert vs.components.get("test.tag") is tag
+        with pytest.raises(vs.errors.UnknownNameError):
+            vs.components.get("test.nope")
 
     def test_swatches_draw_previews(self) -> None:
-        labels = len(svg.components.list("labels"))
+        labels = len(vs.components.list("labels"))
 
-        @svg.component("test.swatch", category="labels", preview=lambda: swatch(3))
-        def swatch(r: float) -> svg.Circle:
-            return svg.circle(0, 0, r, fill="red")
+        @vs.component("test.swatch", category="labels", preview=lambda: swatch(3))
+        def swatch(r: float) -> vs.Circle:
+            return vs.circle(0, 0, r, fill="red")
 
-        sheet = svg.components.swatches()
+        sheet = vs.components.swatches()
         text = sheet.to_string()
         assert sheet.width > 0 and f"labels ({labels + 1})" in text and "shapes (" in text and "test.swatch" in text
-        assert isinstance(COMPONENTS.preview("star"), svg.paths.Star)
-        assert isinstance(COMPONENTS.preview("vstack"), svg.VStack)
+        assert isinstance(COMPONENTS.preview("star"), vs.paths.Star)
+        assert isinstance(COMPONENTS.preview("vstack"), vs.VStack)
 
     def test_swatches_filter_like_list(self) -> None:
-        text = svg.components.swatches("mockups", tag="device").to_string()
+        text = vs.components.swatches("mockups", tag="device").to_string()
         assert "mockups (3)" in text and "shapes (" not in text
-        assert "layout (" in svg.components.swatches("layout").to_string()
+        assert "layout (" in vs.components.swatches("layout").to_string()
         with pytest.raises(ValueError, match=r"no component has category 'mockup'; did you mean 'mockups'\?"):
-            svg.components.swatches("mockup")
+            vs.components.swatches("mockup")
         with pytest.raises(ValueError, match="no component has category 'mockups' and tag 'nothing'"):
-            svg.components.swatches("mockups", tag="nothing")
+            vs.components.swatches("mockups", tag="nothing")
 
 
-@svg.component("test.gauge")
-class Gauge(svg.Group):
+@vs.component("test.gauge")
+class Gauge(vs.Group):
     value: float = 50
     width: float = 80
 
-    def draw(self) -> list[svg.Element]:
-        return [svg.rect(0, 0, self.width, 8, fill="#ddd"), svg.rect(0, 0, self.width * self.value / 100, 8)]
+    def draw(self) -> list[vs.Element]:
+        return [vs.rect(0, 0, self.width, 8, fill="#ddd"), vs.rect(0, 0, self.width * self.value / 100, 8)]
 
 
-@svg.component("test.label")
-class Label(svg.Group):
+@vs.component("test.label")
+class Label(vs.Group):
     text: str
 
-    def draw(self) -> svg.Text:
-        return svg.text(self.text)
+    def draw(self) -> vs.Text:
+        return vs.text(self.text)
 
 
 class TestRedraw:
@@ -287,26 +287,26 @@ class TestRedraw:
 
     def test_default_after_required_is_an_error(self) -> None:
         with pytest.raises(TypeError, match="without a default"):
-            @svg.component
-            class Bad(svg.Group):
+            @vs.component
+            class Bad(vs.Group):
                 a: int = 1
                 b: int  # pyright: ignore[reportGeneralTypeIssues]
 
 
-@svg.component("test.thumb")
-class Thumb(svg.Image):
+@vs.component("test.thumb")
+class Thumb(vs.Image):
     size: float = 16
 
     def draw(self) -> None:
         self.width = self.height = self.size
 
 
-@svg.component("test.pile")
-class Pile(svg.Cascade):
+@vs.component("test.pile")
+class Pile(vs.Cascade):
     count: int = 3
 
-    def draw(self) -> list[svg.Element]:
-        return [svg.rect(0, 0, 10, 14) for _ in range(self.count)]
+    def draw(self) -> list[vs.Element]:
+        return [vs.rect(0, 0, 10, 14) for _ in range(self.count)]
 
 
 class TestOtherElementClasses:
@@ -317,10 +317,10 @@ class TestOtherElementClasses:
         assert thumb.width == 20 and thumb.to_params() == {"size": 20}
 
     def test_drawing_children_into_an_image_is_an_error(self) -> None:
-        @svg.component("test.bad_image")
-        class Broken(svg.Image):
-            def draw(self) -> svg.Element:
-                return svg.circle(0, 0, 1)
+        @vs.component("test.bad_image")
+        class Broken(vs.Image):
+            def draw(self) -> vs.Element:
+                return vs.circle(0, 0, 1)
 
         with pytest.raises(TypeError, match="holds no children"):
             Broken()
@@ -334,23 +334,23 @@ class TestOtherElementClasses:
         assert not notes and type(opened[0]) is Pile and opened[0].count == 5
 
 
-class NotebookBadge(svg.Group):
+class NotebookBadge(vs.Group):
     def __init__(self, label: str, *, size: float = 24, **kwargs: Any) -> None:
         super().__init__(**kwargs)
-        self.add(svg.rect(0, 0, size, size, rx=4).as_role("box"))
-        self.add(svg.rect(4, 4, 8, 8, fill=svg.gradients.sunset(), filter=svg.filters.blur()))
-        self.add(svg.text(label, x=size / 2, y=size * 0.65, text_anchor="middle", style="font-weight: bold"))
+        self.add(vs.rect(0, 0, size, size, rx=4).as_role("box"))
+        self.add(vs.rect(4, 4, 8, 8, fill=vs.gradients.sunset(), filter=vs.filters.blur()))
+        self.add(vs.text(label, x=size / 2, y=size * 0.65, text_anchor="middle", style="font-weight: bold"))
 
 
-@pytest.mark.parametrize("theme", ["default", svg.themes.get("default").dark])
-def test_a_component_shown_in_a_notebook_reopens_as_itself(theme: str | svg.Theme) -> None:
+@pytest.mark.parametrize("theme", ["default", vs.themes.get("default").dark])
+def test_a_component_shown_in_a_notebook_reopens_as_itself(theme: str | vs.Theme) -> None:
     badge = NotebookBadge("A")
-    doc = svg.Document(60, 40, theme=theme)
+    doc = vs.Document(60, 40, theme=theme)
     doc.add(badge).translate(4, 4)
     for shown in (doc._repr_svg_(), badge._repr_svg_()):
         with warnings.catch_warnings():
             warnings.simplefilter("error")
-            again = svg.Document.from_string(shown)[-1]
+            again = vs.Document.from_string(shown)[-1]
         assert type(again) is NotebookBadge
 
 
@@ -364,7 +364,7 @@ def test_every_builtin_preview_paints(name: str) -> None:
     assert preview is not None, f"{name} has no working preview"
     box = preview.visual_bbox
     assert not box.empty and box.width > 0 and box.height > 0
-    def paints(node: svg.Element) -> bool:
+    def paints(node: vs.Element) -> bool:
         fill, stroke = node.computed("fill"), node.computed("stroke")
         return fill is None or str(fill) != "none" or (stroke is not None and str(stroke) != "none")
 
@@ -373,11 +373,11 @@ def test_every_builtin_preview_paints(name: str) -> None:
 
 
 def test_swatches_show_a_placeholder_for_components_without_a_preview() -> None:
-    @svg.component("test.needs_args")
-    def needs(size: float) -> svg.Rect:
-        return svg.rect(0, 0, size, size)
+    @vs.component("test.needs_args")
+    def needs(size: float) -> vs.Rect:
+        return vs.rect(0, 0, size, size)
 
-    assert "add preview=" in svg.components.swatches().to_string()
+    assert "add preview=" in vs.components.swatches().to_string()
 
 
 @pytest.mark.parametrize("name", _builtin_names())
@@ -392,51 +392,51 @@ def test_every_builtin_follows_the_editing_model(name: str) -> None:
         redraw()
     if names:
         assert str(getattr(item.parts, names[0]).opacity) == "0.5", f"{name}: part edit lost on redraw"
-    doc = svg.Document(400, 400)
+    doc = vs.Document(400, 400)
     doc.add(item)
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
-        opened = svg.Document.from_string(doc.to_string())[0]
-    assert not [w for w in caught if issubclass(w.category, svg.errors.ComponentWarning)], name
+        opened = vs.Document.from_string(doc.to_string())[0]
+    assert not [w for w in caught if issubclass(w.category, vs.errors.ComponentWarning)], name
     assert type(opened) is type(item), f"{name} reopened as {type(opened).__name__}"
     if names:
         assert str(getattr(opened.parts, names[0]).opacity) == "0.5", f"{name}: part edit lost on reopen"
     flat = item.plain()
-    holder = svg.Document(400, 400)
+    holder = vs.Document(400, 400)
     holder.add(flat)
     plain_text = holder.to_string()
-    assert "svgwriter:" not in re.sub(r'svgwriter:(?:theme|color-scheme)="[^"]*"', "", plain_text), \
+    assert "vecscript:" not in re.sub(r'vecscript:(?:theme|color-scheme)="[^"]*"', "", plain_text), \
         f"{name}: plain output keeps component data (only theme scope attributes may stay)"
-    assert plain_text == svg.Document.from_string(doc.to_string(), plain=True).to_string(), \
+    assert plain_text == vs.Document.from_string(doc.to_string(), plain=True).to_string(), \
         f"{name}: plain copy draws differently"
 
 
 def test_function_component_names_parts_by_returning_a_mapping() -> None:
-    @svg.component("test.tagged")
+    @vs.component("test.tagged")
     def tagged(text: str = "New") -> Any:
-        plate = svg.rect(0, 0, 60, 20, rx=10, fill="teal")
-        label = svg.text(text, fill="white")
+        plate = vs.rect(0, 0, 60, 20, rx=10, fill="teal")
+        label = vs.text(text, fill="white")
         label.center = plate.center
         return {"plate": plate, "label": label}
 
     made = tagged("Sale")
     assert list(made.parts) == ["plate", "label"] and len(made) == 2
     made.parts.plate.fill = "tomato"
-    doc = svg.Document(80, 30)
+    doc = vs.Document(80, 30)
     doc.add(made)
     with warnings.catch_warnings():
         warnings.simplefilter("error")
-        opened = svg.Document.from_string(doc.to_string())[0]
+        opened = vs.Document.from_string(doc.to_string())[0]
     assert str(opened.parts.plate.fill) == "tomato" and opened.parts.label.text_content == "Sale"
-    assert "svgwriter:" not in svg.Document(80, 30).add(made.plain()).to_string()
+    assert "vecscript:" not in vs.Document(80, 30).add(made.plain()).to_string()
 
 
 def test_parts_cannot_be_deleted_or_replaced() -> None:
-    chart = svg.charts.Bar([1, 2])
+    chart = vs.charts.Bar([1, 2])
     with pytest.raises(AttributeError, match="can't be deleted"):
         del chart.parts.x_axis
     with pytest.raises(AttributeError):
-        chart.parts.x_axis = svg.group()
+        chart.parts.x_axis = vs.group()
     with pytest.raises(AttributeError, match="no part 'legend'"):
         _ = chart.parts.legend
 
@@ -446,7 +446,7 @@ EXTRAS = {"stroke": "red", "opacity": 0.5, "id": "extra"}
 
 @pytest.mark.parametrize("name", _builtin_names())
 def test_every_builtin_keeps_extra_keywords(name: str) -> None:
-    from svgwriter.formats.io._component import _params_of, build
+    from vecscript.formats.io._component import _params_of, build
 
     sample = COMPONENTS.preview(name)
     assert sample is not None
@@ -455,12 +455,12 @@ def test_every_builtin_keeps_extra_keywords(name: str) -> None:
     assert params is not None, f"{name} records no parameters"
     item, left = build(maker, {**params, **EXTRAS})
     assert not set(left) & set(EXTRAS), f"{name} does not take {left}"
-    doc = svg.Document(400, 400)
+    doc = vs.Document(400, 400)
     doc.add(item)
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
-        opened = svg.Document.from_string(doc.to_string())[0]
-    assert not [w for w in caught if issubclass(w.category, svg.errors.ComponentWarning)], name
+        opened = vs.Document.from_string(doc.to_string())[0]
+    assert not [w for w in caught if issubclass(w.category, vs.errors.ComponentWarning)], name
     assert type(opened) is type(item), f"{name} reopened as {type(opened).__name__}"
     written = item.to_string()
     assert opened.to_string() == written and 'id="extra"' in written and "red" in written
@@ -468,36 +468,36 @@ def test_every_builtin_keeps_extra_keywords(name: str) -> None:
 
 class TestAttributeBrowsing:
     def test_class_names_and_registered_names_are_the_same_object(self) -> None:
-        components = svg.components
-        assert components.VStack is components.vstack is svg.VStack
-        assert components.Star is components.star is svg.paths.Star
+        components = vs.components
+        assert components.VStack is components.vstack is vs.VStack
+        assert components.Star is components.star is vs.paths.Star
         assert components.RegularPolygon is components.regular_polygon
-        assert components.Callout is svg.Callout
+        assert components.Callout is vs.Callout
 
     def test_dotted_names_nest(self) -> None:
-        @svg.component("mypkg.badge")
-        def badge() -> svg.Group:
-            return svg.group(svg.rect(0, 0, 4, 4))
+        @vs.component("mypkg.badge")
+        def badge() -> vs.Group:
+            return vs.group(vs.rect(0, 0, 4, 4))
 
-        assert svg.components.charts.bar is svg.components.charts.Bar is svg.charts.Bar
-        assert getattr(svg.components, "charts.bar") is svg.charts.Bar
-        assert svg.components.mypkg.badge is badge
-        assert "mypkg" in dir(svg.components) and "badge" in dir(svg.components.mypkg)
+        assert vs.components.charts.bar is vs.components.charts.Bar is vs.charts.Bar
+        assert getattr(vs.components, "charts.bar") is vs.charts.Bar
+        assert vs.components.mypkg.badge is badge
+        assert "mypkg" in dir(vs.components) and "badge" in dir(vs.components.mypkg)
 
     def test_dir_lists_names_class_names_and_prefixes(self) -> None:
-        names = dir(svg.components)
+        names = dir(vs.components)
         assert {"vstack", "VStack", "charts", "list", "swatches"} <= set(names)
-        assert {"bar", "Bar", "pie"} <= set(dir(svg.components.charts))
+        assert {"bar", "Bar", "pie"} <= set(dir(vs.components.charts))
 
     def test_unknown_names_suggest(self) -> None:
-        with pytest.raises(svg.errors.UnknownNameError, match="vstack"):
-            _ = svg.components.Vstak
-        with pytest.raises(svg.errors.UnknownNameError, match="charts.bar"):
-            _ = svg.components.charts.barr
+        with pytest.raises(vs.errors.UnknownNameError, match="vstack"):
+            _ = vs.components.Vstak
+        with pytest.raises(vs.errors.UnknownNameError, match="charts.bar"):
+            _ = vs.components.charts.barr
 
 
 def test_typed_names_match_the_builtins() -> None:
-    """The generated names in components.py list every built-in (run `dev.py svgwriter component-names write`)."""
+    """The generated names in components.py list every built-in (run `dev.py vecscript component-names write`)."""
     import re
     from pathlib import Path
 
@@ -511,7 +511,7 @@ def test_typed_names_match_the_builtins() -> None:
             expected.add(f"{prefix}.{spelled}" if prefix else spelled)
         if prefix:
             expected.add(prefix)
-    for path in (Path(svg.components.__file__),):
+    for path in (Path(vs.components.__file__),):
         text = path.read_text(encoding="utf-8")
         block = text[text.index("# -- built-in component names"):text.index("# -- end of built-in component names")]
         found: set[str] = set()
@@ -525,22 +525,22 @@ def test_typed_names_match_the_builtins() -> None:
             if field:
                 nested = len(field.group(1)) > 4
                 found.add(f"{group}.{field.group(2)}" if nested else field.group(2))
-        assert found == expected, f"{path.name} is stale: run python scripts/dev.py svgwriter component-names write"
+        assert found == expected, f"{path.name} is stale: run python scripts/dev.py vecscript component-names write"
 
 
 def test_paths_namespace_lists_only_shapes_and_browsing() -> None:
-    assert not {"COMPONENTS", "SHAPES", "OUTLINES", "Outline", "browsing", "describe_component"} & set(dir(svg.paths))
+    assert not {"COMPONENTS", "SHAPES", "OUTLINES", "Outline", "browsing", "describe_component"} & set(dir(vs.paths))
 
 
 class TestRenamedParameters:
     @pytest.mark.parametrize(("make", "message"), [
-        (lambda: svg.charts.ColorBar(ramp="viridis"), "ColorBar(ramp=) is now colormap="),  # pyright: ignore[reportCallIssue]
-        (lambda: svg.VStack(svg.rect(0, 0, 4, 4), radius=3), "VStack(radius=) is now corner_radius="),
-        (lambda: svg.Grid(columns=2, measure="visual"), "Grid(measure=) is now sizing="),
-        (lambda: svg.charts.Bar([1, 2], horizontal=True), "Bar(horizontal=True) is now direction='horizontal'"),  # pyright: ignore[reportCallIssue]
-        (lambda: svg.charts.Axis(log=True), "Axis(log=True) is now scale='log'"),  # pyright: ignore[reportCallIssue]
-        (lambda: svg.paths.RoundedRect(0, 0, 5, 5, radius=2), "RoundedRect(radius=) is now corner_radius="),
-        (lambda: svg.paths.Star(5, 5, 4, sides=5), "Star(sides=) is now points="),
+        (lambda: vs.charts.ColorBar(ramp="viridis"), "ColorBar(ramp=) is now colormap="),  # pyright: ignore[reportCallIssue]
+        (lambda: vs.VStack(vs.rect(0, 0, 4, 4), radius=3), "VStack(radius=) is now corner_radius="),
+        (lambda: vs.Grid(columns=2, measure="visual"), "Grid(measure=) is now sizing="),
+        (lambda: vs.charts.Bar([1, 2], horizontal=True), "Bar(horizontal=True) is now direction='horizontal'"),  # pyright: ignore[reportCallIssue]
+        (lambda: vs.charts.Axis(log=True), "Axis(log=True) is now scale='log'"),  # pyright: ignore[reportCallIssue]
+        (lambda: vs.paths.RoundedRect(0, 0, 5, 5, radius=2), "RoundedRect(radius=) is now corner_radius="),
+        (lambda: vs.paths.Star(5, 5, 4, sides=5), "Star(sides=) is now points="),
     ])
     def test_an_old_keyword_names_the_new_one(self, make: Any, message: str) -> None:
         with pytest.raises(TypeError) as caught:
@@ -548,33 +548,33 @@ class TestRenamedParameters:
         assert str(caught.value) == message
 
     def test_subclasses_and_function_components_check_too(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        class Wide(svg.charts.ColorBar):
+        class Wide(vs.charts.ColorBar):
             extra: int = 1
 
         with pytest.raises(TypeError, match=r"^Wide\(ramp=\) is now colormap=$"):
             Wide(ramp="viridis")  # pyright: ignore[reportCallIssue]
-        from svgwriter._internal import _component_state
+        from vecscript._internal import _component_state
 
-        def tag(text: str, tone: str = "teal") -> svg.Group:
-            return svg.group(svg.text(text, fill=tone))
+        def tag(text: str, tone: str = "teal") -> vs.Group:
+            return vs.group(vs.text(text, fill=tone))
 
-        tag.__module__ = "svgwriter.test"
+        tag.__module__ = "vecscript.test"
         monkeypatch.setitem(_component_state.RENAMED_PARAMETERS, tag.__qualname__, {"color": "tone"})
-        made = svg.component("test.tag")(tag)
+        made = vs.component("test.tag")(tag)
         with pytest.raises(TypeError, match=r"^tag\(color=\) is now tone=$"):
             made("New", color="red")  # pyright: ignore[reportCallIssue]
         assert made("New", tone="red").tag == "g"
 
     def test_unknown_keywords_suggest_the_components_own_parameters_first(self) -> None:
         with pytest.raises(TypeError, match="did you mean 'colormap'"):
-            svg.charts.ColorBar(colourmap="viridis")  # pyright: ignore[reportCallIssue]
+            vs.charts.ColorBar(colourmap="viridis")  # pyright: ignore[reportCallIssue]
         with pytest.raises(TypeError) as caught:
-            svg.charts.ColorBar(dark=True)  # pyright: ignore[reportCallIssue]
+            vs.charts.ColorBar(dark=True)  # pyright: ignore[reportCallIssue]
         assert "did you mean" not in str(caught.value)
 
 
-def _bar() -> tuple[svg.Document, Any]:
-    bar = svg.charts.Bar([3, 5, 2], labels=["a", "b", "c"])
+def _bar() -> tuple[vs.Document, Any]:
+    bar = vs.charts.Bar([3, 5, 2], labels=["a", "b", "c"])
     return one(bar), bar
 
 
@@ -582,7 +582,7 @@ def _component_warnings(run: Any) -> list[str]:
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
         run()
-    return [str(w.message) for w in caught if w.category is svg.errors.ComponentWarning]
+    return [str(w.message) for w in caught if w.category is vs.errors.ComponentWarning]
 
 
 class TestEditedDrawings:
@@ -595,7 +595,7 @@ class TestEditedDrawings:
         assert ".parts" in caught[0] and ".plain()" in caught[0] and "plain Group" in caught[0]
         opened, notes = reopen_text(texts[0])
         group = opened.root.children[-1]
-        assert type(group) is svg.Group and not notes
+        assert type(group) is vs.Group and not notes
         assert "green" in group.to_string()
 
     def test_redrawing_after_a_deep_edit_warns_once(self) -> None:
@@ -611,12 +611,12 @@ class TestEditedDrawings:
         assert not _component_warnings(lambda: setattr(bar, "data", [1, 2, 3]))
 
     def test_a_layout_component_warns_for_edited_children_only(self) -> None:
-        @svg.component("test.card")
-        class Card(svg.VStack):
+        @vs.component("test.card")
+        class Card(vs.VStack):
             title: str = "x"
 
-            def draw(self) -> list[svg.Element]:
-                return [svg.rect(0, 0, 10, 10), svg.text(self.title), svg.group(svg.circle(0, 0, 3))]
+            def draw(self) -> list[vs.Element]:
+                return [vs.rect(0, 0, 10, 10), vs.text(self.title), vs.group(vs.circle(0, 0, 3))]
 
         card = Card()
         doc = one(card)
@@ -645,7 +645,7 @@ class TestEditedDrawings:
 
         assert not _component_warnings(edit)
         opened, notes = reopen_text(doc.to_string())
-        assert type(opened.root.children[-1]) is svg.charts.Bar and not notes
+        assert type(opened.root.children[-1]) is vs.charts.Bar and not notes
 
     def test_a_copy_of_an_edited_component_still_warns(self) -> None:
         _, bar = _bar()
@@ -654,8 +654,8 @@ class TestEditedDrawings:
         assert len(_component_warnings(lambda: setattr(copy, "data", [1, 1, 1]))) == 1
 
 
-def reopen_text(text: str) -> tuple[svg.Document, list[str]]:
+def reopen_text(text: str) -> tuple[vs.Document, list[str]]:
     with warnings.catch_warnings(record=True) as caught:
         warnings.simplefilter("always")
-        opened = svg.Document.from_string(text)
-    return opened, [str(w.message) for w in caught if w.category is svg.errors.ComponentWarning]
+        opened = vs.Document.from_string(text)
+    return opened, [str(w.message) for w in caught if w.category is vs.errors.ComponentWarning]

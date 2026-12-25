@@ -6,11 +6,11 @@ as an SVG that plays in any browser.
 Run it from this folder with ``python per_frame.py``, or open ``per_frame.ipynb``.
 """
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # A per-frame animation is a function that sets up a shape for a given time; a scene runs it before every
-# frame. `@svg.registry.animation(per_frame=True)` gives it a name, so any shape can use it as
+# frame. `@vs.registry.animation(per_frame=True)` gives it a name, so any shape can use it as
 # `shape.animate.turn()`, beside the ready-made animations. `element.home` is the shape as it started.
 
 # %%
@@ -20,8 +20,8 @@ STEEL = "#64748b"
 BRASS = "#d97706"
 
 
-@svg.registry.animation(per_frame=True)
-def turn(element: svg.types.Drawable, seconds: float, *, speed: float = 90.0) -> None:
+@vs.registry.animation(per_frame=True)
+def turn(element: vs.types.Drawable, seconds: float, *, speed: float = 90.0) -> None:
     """Turn about the anchor at *speed* degrees per second."""
     element.matrix = element.home.matrix
     element.rotate(speed * seconds)
@@ -32,14 +32,14 @@ def turn(element: svg.types.Drawable, seconds: float, *, speed: float = 90.0) ->
 # `wiggle`. `step` still runs on every frame for anything else, here a clock showing the time.
 
 # %%
-class Workshop(svg.video.Scene):
+class Workshop(vs.video.Scene):
     width, height, fps, duration = 320, 180, 24, 2.0
 
-    def build(self, doc: svg.Document) -> None:
+    def build(self, doc: vs.Document) -> None:
         doc.rect(0, 0, self.width, self.height, fill=PAPER)
-        big = doc.add(svg.paths.gear(110, 90, 50, fill=STEEL))
+        big = doc.add(vs.paths.gear(110, 90, 50, fill=STEEL))
         big.animate.turn(speed=90)
-        small = doc.add(svg.paths.gear(185, 72, 28, fill=STEEL))
+        small = doc.add(vs.paths.gear(185, 72, 28, fill=STEEL))
         small.animate.turn(speed=-160)
         sign = doc.rect(244, 40, 32, 32, rx=6, fill=BRASS)
         sign.animate.wiggle(angle=12, period=0.4)

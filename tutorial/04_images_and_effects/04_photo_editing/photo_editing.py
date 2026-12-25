@@ -9,9 +9,9 @@ portrait of astronaut Eileen Collins and is in the public domain; see ``assets/C
 
 import numpy as np
 
-import svgwriter as svg
+import vecscript as vs
 
-astronaut = svg.Image.open("assets/astronaut.jpg")
+astronaut = vs.Image.open("assets/astronaut.jpg")
 
 # %% [markdown]
 # A small helper from [4.3 Photo colors](../03_photo_colors/photo_colors.py) puts pictures in a row, each
@@ -21,22 +21,22 @@ astronaut = svg.Image.open("assets/astronaut.jpg")
 LABEL = {"font_size": 12, "fill": "#334155", "font_family": "Arial, Helvetica, sans-serif"}
 
 
-def strip_of(pictures: dict[str, svg.Image], width: float, gap: float = 10) -> svg.Document:
+def strip_of(pictures: dict[str, vs.Image], width: float, gap: float = 10) -> vs.Document:
     """The pictures in a row, each scaled to *width* and named underneath, *gap* apart."""
-    doc = svg.Document()
-    doc += svg.HStack(*(svg.VStack(picture.clone().scale(width / picture.shape[1]), svg.text(name, **LABEL), gap=5,
+    doc = vs.Document()
+    doc += vs.HStack(*(vs.VStack(picture.clone().scale(width / picture.shape[1]), vs.text(name, **LABEL), gap=5,
                                    align="center") for name, picture in pictures.items()),
                       gap=gap, padding=gap, fill="#f8fafc")
     return doc
 
 
 # %% [markdown]
-# `svg.Color` holds one color or a whole grid of them. `astronaut.color` is the portrait as a `(600, 480)`
-# grid of colors: index it like a numpy array and each item is one `svg.Color`.
+# `vs.Color` holds one color or a whole grid of them. `astronaut.color` is the portrait as a `(600, 480)`
+# grid of colors: index it like a numpy array and each item is one `vs.Color`.
 
 # %%
 colors = astronaut.color
-one = svg.Color.from_string("tomato")
+one = vs.Color.from_string("tomato")
 print(one.shape, colors.shape, colors[0, 0], colors.mean())
 
 # %% [markdown]
@@ -51,7 +51,7 @@ print(one.shape, colors.shape, colors[0, 0], colors.mean())
 portrait = colors[40:490, 60:420].to("oklch")
 suit = (portrait["c"] > 0.09) & (np.abs((portrait["hue"] - 50 + 180) % 360 - 180) < 25)
 portrait[suit, 2] = 255
-blue_suit = svg.Image(portrait)
+blue_suit = vs.Image(portrait)
 blue_suit
 
 # %% [markdown]
@@ -69,24 +69,24 @@ print("all inside sRGB:", vivid.in_gamut.all())
 # color washes the whole portrait, and `multiply` darkens it like ink.
 
 # %%
-wash = svg.Color.from_string("#f97316").over(colors, opacity=0.35)
-inked = svg.Color.from_string("#93c5fd").blend(wash, "multiply")
+wash = vs.Color.from_string("#f97316").over(colors, opacity=0.35)
+inked = vs.Color.from_string("#93c5fd").blend(wash, "multiply")
 
 # %% [markdown]
 # A gradient takes a 1-D color array as its stops, and `gradient.at(t)` reads colors off it, so it works
 # as a color map: each pixel's lightness picks a color along the ramp.
 
 # %%
-ramp = svg.LinearGradient(svg.Color(["#0f172a", "#7c3aed", "#f97316", "#fde68a"]))
-false_color = svg.Image(ramp.at(colors.to("oklab")["l"]))
+ramp = vs.LinearGradient(vs.Color(["#0f172a", "#7c3aed", "#f97316", "#fde68a"]))
+false_color = vs.Image(ramp.at(colors.to("oklab")["l"]))
 
 # %% [markdown]
-# Units take arrays too: `svg.mm(...)` turns millimeters into pixels, here the tile width and gap of a strip
+# Units take arrays too: `vs.mm(...)` turns millimeters into pixels, here the tile width and gap of a strip
 # meant for print.
 
 # %%
-TILE, MARGIN = svg.mm(np.array([50.0, 4.0]))
-tiles = {"blue suit": blue_suit, "brighter": svg.Image(brighter), "washed": svg.Image(inked),
+TILE, MARGIN = vs.mm(np.array([50.0, 4.0]))
+tiles = {"blue suit": blue_suit, "brighter": vs.Image(brighter), "washed": vs.Image(inked),
          "false color": false_color}
 math = strip_of(tiles, TILE, MARGIN)
 math

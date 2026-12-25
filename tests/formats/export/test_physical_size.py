@@ -5,8 +5,8 @@ import re
 
 import pytest
 
-import svgwriter as svg
-from svgwriter import formats
+import vecscript as vs
+from vecscript import formats
 
 A4_PT = (595.28, 841.89)
 A4_EMU = (7560000, 10692000)
@@ -15,8 +15,8 @@ PX_PER_MM = 96 / 25.4
 BOX_MM = (20, 30, 50, 10)
 
 
-def a4() -> svg.Document:
-    doc = svg.Document(210 * svg.mm, 297 * svg.mm)
+def a4() -> vs.Document:
+    doc = vs.Document(210 * vs.mm, 297 * vs.mm)
     doc.rect(*BOX_MM, fill="red")
     return doc
 
@@ -31,11 +31,11 @@ def test_an_a4_document_is_an_a4_pdf_page():
 
 
 def test_a_letter_document_is_a_letter_pdf_page():
-    assert media_boxes(svg.Document(8.5 * svg.inch, 11 * svg.inch).export("pdf")) == [pytest.approx(LETTER_PT)]
+    assert media_boxes(vs.Document(8.5 * vs.inch, 11 * vs.inch).export("pdf")) == [pytest.approx(LETTER_PT)]
 
 
 def test_every_pdf_page_keeps_its_own_size_and_a_valid_xref_table():
-    data = svg.Document.export_all([a4(), svg.Document(8.5 * svg.inch, 11 * svg.inch), a4()], "pdf")
+    data = vs.Document.export_all([a4(), vs.Document(8.5 * vs.inch, 11 * vs.inch), a4()], "pdf")
     assert media_boxes(data) == [pytest.approx(A4_PT, abs=0.01), pytest.approx(LETTER_PT), pytest.approx(A4_PT, abs=0.01)]
     startxref = re.search(rb"startxref\s+(\d+)", data)
     assert startxref and int(startxref.group(1)) == data.rfind(b"\nxref") + 1
@@ -89,8 +89,8 @@ def test_a_foreign_tikz_centimeter_reads_as_its_user_units():
     assert doc[0].bbox.width == pytest.approx(96)
 
 
-def pixels() -> svg.Document:
-    doc = svg.Document(144, 72)
+def pixels() -> vs.Document:
+    doc = vs.Document(144, 72)
     doc.rect(0, 0, 72, 36, fill="red", stroke="black", stroke_width=2)
     return doc
 

@@ -1,7 +1,7 @@
 """
 A pytest plugin that runs the ``pure`` tests as Pyodide would: skia and uharfbuzz cannot be imported.
 
-Load it with ``pytest -p tests._no_native -m pure``. It blocks the imports before svgwriter loads and collects
+Load it with ``pytest -p tests._no_native -m pure``. It blocks the imports before vecscript loads and collects
 only the test files that mark themselves ``pure``, so files that need skia at import time are never opened.
 """
 

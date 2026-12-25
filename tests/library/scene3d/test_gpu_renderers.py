@@ -9,7 +9,7 @@ from typing import Any
 import numpy as np
 import pytest
 
-from svgwriter import scene3d
+from vecscript import scene3d
 
 WIDTH, HEIGHT = 160, 120
 
@@ -18,7 +18,7 @@ def _available(name: str) -> None:
     package = {"opengl": "moderngl", "open3d": "open3d"}[name]
     pytest.importorskip(package)
     if name == "opengl":
-        from svgwriter.library.scene3d.renderers._opengl import _context
+        from vecscript.library.scene3d.renderers._opengl import _context
 
         try:
             _context()

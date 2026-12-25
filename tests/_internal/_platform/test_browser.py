@@ -6,7 +6,7 @@ import types
 
 import pytest
 
-from svgwriter._internal._platform import (
+from vecscript._internal._platform import (
     available,
     can_wait,
     find_executable,
@@ -16,7 +16,7 @@ from svgwriter._internal._platform import (
     page_clipboard,
     wait,
 )
-from svgwriter.errors import ClipboardError
+from vecscript.errors import ClipboardError
 
 from .browser import Browser
 

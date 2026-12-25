@@ -12,71 +12,71 @@ from pathlib import Path
 import pytest
 import tomlkit
 
-import svgwriter as svg
-from svgwriter.__main__ import main
-from svgwriter._internal import _numbers
-from svgwriter._internal._ids import IdFactory
-from svgwriter._internal._registry import Registry, chainable
-from svgwriter._internal._sentinels import MISSING, MissingType
+import vecscript as vs
+from vecscript.__main__ import main
+from vecscript._internal import _numbers
+from vecscript._internal._ids import IdFactory
+from vecscript._internal._registry import Registry, chainable
+from vecscript._internal._sentinels import MISSING, MissingType
 
 from .conftest import ROOT, wellformed
 
 
 def test_metadata() -> None:
-    assert svg.__author__ == "Josue N Rivera"
-    assert svg.__version__.count(".") == 2
+    assert vs.__author__ == "Josue N Rivera"
+    assert vs.__version__.count(".") == 2
 
 
 def test_all_names_resolve() -> None:
-    for module_name in ("svgwriter", "svgwriter.model.elements", "svgwriter.formats.io", "svgwriter.model.attributes", "svgwriter.model.pathdata", "svgwriter.formats.export", "svgwriter.model.transform", "svgwriter.model.color", "svgwriter.library.paths", "svgwriter.model.theme", "svgwriter.model.elements.filters", "svgwriter.model.elements.structure", "svgwriter.model.elements.shapes", "svgwriter._aliases", "svgwriter.ops", "svgwriter.motion.video", "svgwriter.tools.cli", "svgwriter.library.registry", "svgwriter.tools.project", "svgwriter.tools.widgets"):
+    for module_name in ("vecscript", "vecscript.model.elements", "vecscript.formats.io", "vecscript.model.attributes", "vecscript.model.pathdata", "vecscript.formats.export", "vecscript.model.transform", "vecscript.model.color", "vecscript.library.paths", "vecscript.model.theme", "vecscript.model.elements.filters", "vecscript.model.elements.structure", "vecscript.model.elements.shapes", "vecscript._aliases", "vecscript.ops", "vecscript.motion.video", "vecscript.tools.cli", "vecscript.library.registry", "vecscript.tools.project", "vecscript.tools.widgets"):
         module = importlib.import_module(module_name)
         for name in module.__all__:
             assert getattr(module, name) is not None, f"{module_name}.{name}"
 
 
 def test_lazy_module_getattr() -> None:
-    import svgwriter.formats.io as io_pkg
+    import vecscript.formats.io as io_pkg
 
-    assert "latex" in dir(svg) and callable(svg.latex)
+    assert "latex" in dir(vs) and callable(vs.latex)
     assert callable(io_pkg.parse) and callable(io_pkg.parse_file)
     with pytest.raises(AttributeError):
-        _ = svg.does_not_exist  # type: ignore[attr-defined]
+        _ = vs.does_not_exist  # type: ignore[attr-defined]
     with pytest.raises(AttributeError):
         _ = io_pkg.nothing  # type: ignore[attr-defined]
 
 
 def _bare_import(check: str) -> str:
-    code = f"import sys; before = set(sys.modules); import svgwriter; {check}"
+    code = f"import sys; before = set(sys.modules); import vecscript; {check}"
     return subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True).stdout
 
 
 IMPORT_BUDGET = 360
-"""Ceiling on the non-standard-library modules ``import svgwriter`` loads (334 today: no numpy, text, animation,
+"""Ceiling on the non-standard-library modules ``import vecscript`` loads (334 today: no numpy, text, animation,
 layout or themes), so heavy imports do not creep back in. Standard-library modules are left out: which of them the
 interpreter loads at startup changes between Python versions."""
 
 
 def test_bare_import_skips_heavy_modules() -> None:
-    heavy = ("svgwriter.library.scene3d", "svgwriter.library.math", "svgwriter.library.charts", "svgwriter.ops",
-             "svgwriter.motion.video", "svgwriter.tools.widgets", "skia", "numpy", "svgwriter.model.elements.text",
-             "svgwriter.model.elements.animation", "svgwriter.model.elements._motion", "svgwriter.model.layout",
-             "svgwriter.model.theme", "svgwriter.model.batch", "svgwriter.types", "subprocess",
-             "svgwriter.library.geo", "osmnx", "geopandas", "pyproj", "shapely")
+    heavy = ("vecscript.library.scene3d", "vecscript.library.math", "vecscript.library.charts", "vecscript.ops",
+             "vecscript.motion.video", "vecscript.tools.widgets", "skia", "numpy", "vecscript.model.elements.text",
+             "vecscript.model.elements.animation", "vecscript.model.elements._motion", "vecscript.model.layout",
+             "vecscript.model.theme", "vecscript.model.batch", "vecscript.types", "subprocess",
+             "vecscript.library.geo", "osmnx", "geopandas", "pyproj", "shapely")
     assert _bare_import(f"print([name for name in {heavy!r} if name in sys.modules])").strip() == "[]"
 
 
 def test_parsing_loads_lazy_element_classes() -> None:
     text = ('<svg xmlns="http://www.w3.org/2000/svg"><text>a<tspan>b</tspan></text>'
             '<animateMotion><mpath/></animateMotion><set/><font-face/></svg>')
-    found = _bare_import(f"root = svgwriter.io.parse({text!r}); print([type(e).__name__ for e in root.iter()])")
+    found = _bare_import(f"root = vecscript.io.parse({text!r}); print([type(e).__name__ for e in root.iter()])")
     assert found.strip() == "['Svg', 'Text', 'TSpan', 'AnimateMotion', 'MPath', 'Set', 'FontFace']"
 
 
 def test_lazy_tags_name_every_lazy_class() -> None:
-    from svgwriter.model.elements.core._constants import LAZY_TAGS
+    from vecscript.model.elements.core._constants import LAZY_TAGS
 
     packages = tuple(set(LAZY_TAGS.values()))
-    lazy = {tag: cls.__module__.rpartition(".")[0] for tag, cls in svg.Element.registered().items()
+    lazy = {tag: cls.__module__.rpartition(".")[0] for tag, cls in vs.Element.registered().items()
             if cls.__module__.startswith(packages)}
     assert lazy == LAZY_TAGS
 
@@ -84,22 +84,22 @@ def test_lazy_tags_name_every_lazy_class() -> None:
 def test_import_budget() -> None:
     count = int(_bare_import("print(len([name for name in set(sys.modules) - before "
                              "if name.partition('.')[0] not in sys.stdlib_module_names]))"))
-    assert count <= IMPORT_BUDGET, f"import svgwriter loads {count} non-stdlib modules (budget {IMPORT_BUDGET})"
+    assert count <= IMPORT_BUDGET, f"import vecscript loads {count} non-stdlib modules (budget {IMPORT_BUDGET})"
 
 
 def test_lazy_names_listed_and_resolved() -> None:
     lazy = ("math", "scene3d", "charts", "geo", "graphs", "ops", "video", "Video", "renderers",
             "Typeface", "Project", "widgets", "path_effects", "control", "sweep")
-    assert set(lazy) <= set(dir(svg))
-    assert all(getattr(svg, name) is not None for name in lazy)
-    assert callable(svg.ops.wireframe) and callable(svg.ops.interpolate) and "union" in dir(svg.ops)
+    assert set(lazy) <= set(dir(vs))
+    assert all(getattr(vs, name) is not None for name in lazy)
+    assert callable(vs.ops.wireframe) and callable(vs.ops.interpolate) and "union" in dir(vs.ops)
 
 
 @pytest.mark.parametrize(("guess", "hint"), [("parse", "Document.from_string"), ("write", "doc.save"),
                                              ("export", "doc.export"), ("load", "Document.open")])
 def test_one_way_in_and_out_hints(guess: str, hint: str) -> None:
     with pytest.raises(AttributeError, match=hint):
-        getattr(svg, guess)
+        getattr(vs, guess)
 
 
 def test_sentinel() -> None:
@@ -133,17 +133,17 @@ def test_id_factory() -> None:
 
 
 DEVELOPER_EXTRAS = frozenset({"full", "test", "docs", "dev"})
-"""Extras for working on svgwriter, or bundles of the others; full leaves these out."""
+"""Extras for working on vecscript, or bundles of the others; full leaves these out."""
 
 def test_full_installs_every_user_extra() -> None:
     extras = tomlkit.parse((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["optional-dependencies"]
-    bundled = re.fullmatch(r"pysvgwriter\[(.+)\]", str(extras["full"][0]))
+    bundled = re.fullmatch(r"vecscript\[(.+)\]", str(extras["full"][0]))
     assert bundled is not None and len(extras["full"]) == 1
     assert sorted(bundled.group(1).split(",")) == sorted(set(extras) - DEVELOPER_EXTRAS)
 
 
 def test_py_typed_marker_ships() -> None:
-    assert (ROOT / "svgwriter" / "py.typed").exists()
+    assert (ROOT / "vecscript" / "py.typed").exists()
     assert "py.typed" in (ROOT / "pyproject.toml").read_text(encoding="utf-8")
 
 
@@ -159,7 +159,7 @@ class TestCli:
         out = capsys.readouterr().out
         assert "shape: circle ellipse line path polygon polyline rect" in out
 
-    @pytest.mark.parametrize("shape", svg.registry.shape.list())
+    @pytest.mark.parametrize("shape", vs.registry.shape.list())
     def test_draw(self, shape: str, capsys: pytest.CaptureFixture[str]) -> None:
         assert main(["draw", shape, "--size", "100"]) == 0
         wellformed(capsys.readouterr().out)
@@ -175,8 +175,8 @@ class TestCli:
         assert "polygon" in out and "svg" in out
 
     def test_module_entry_point(self) -> None:
-        result = subprocess.run([sys.executable, "-m", "svgwriter", "--version"], cwd=ROOT, capture_output=True, text=True, check=True)
-        assert svg.__version__ in result.stdout
+        result = subprocess.run([sys.executable, "-m", "vecscript", "--version"], cwd=ROOT, capture_output=True, text=True, check=True)
+        assert vs.__version__ in result.stdout
 
 
 EXAMPLES = sorted((ROOT / "tutorial").glob("*/*/*.py"))
@@ -205,7 +205,7 @@ def test_lesson_folder_holds_only_its_files(script: Path) -> None:
 def test_example_runs(script: Path, tmp_path: Path) -> None:
     if "needs ffmpeg" in script.read_text(encoding="utf-8") and shutil.which("ffmpeg") is None:
         pytest.skip("the lesson renders video, which needs ffmpeg")
-    env = {**os.environ, "PYTHONPATH": str(ROOT), "SVGWRITER_HEADLESS": "1"}
+    env = {**os.environ, "PYTHONPATH": str(ROOT), "VECSCRIPT_HEADLESS": "1"}
     work = tmp_path / script.parent.name
     shutil.copytree(script.parent, work, ignore=shutil.ignore_patterns("*.ipynb", "__pycache__"))
     result = subprocess.run([sys.executable, script.name], cwd=work, env=env, capture_output=True, text=True)
@@ -217,8 +217,8 @@ def test_example_runs(script: Path, tmp_path: Path) -> None:
 
 
 DOCTEST_MODULES = sorted(
-    info.name for info in pkgutil.walk_packages(svg.__path__, "svgwriter.")
-    if not info.name.startswith("svgwriter.__main__")
+    info.name for info in pkgutil.walk_packages(vs.__path__, "vecscript.")
+    if not info.name.startswith("vecscript.__main__")
 )
 
 
@@ -230,11 +230,11 @@ def test_docstring_examples(module_name: str) -> None:
     assert result.failed == 0
 
 
-@pytest.mark.parametrize(("name", "hint"), [("load", "svg.Document.open(path)"), ("open", "svg.Document.open(path)"),
-                                            ("read", "svg.Document.open(path)"), ("save", "doc.save(path)")])
+@pytest.mark.parametrize(("name", "hint"), [("load", "vs.Document.open(path)"), ("open", "vs.Document.open(path)"),
+                                            ("read", "vs.Document.open(path)"), ("save", "doc.save(path)")])
 def test_loader_guesses_say_what_to_write(name: str, hint: str) -> None:
     with pytest.raises(AttributeError, match=hint.replace("(", r"\(").replace(")", r"\)")):
-        getattr(svg, name)
+        getattr(vs, name)
 
 
 TOP_LEVEL = """
@@ -255,35 +255,35 @@ TOP_LEVEL = """
 
 
 def test_top_level_names_are_the_snapshot():
-    assert dir(svg) == sorted(TOP_LEVEL)
+    assert dir(vs) == sorted(TOP_LEVEL)
     for name in TOP_LEVEL:
-        assert getattr(svg, name) is not None
+        assert getattr(vs, name) is not None
 
 
 @pytest.mark.parametrize(("old", "new"), [
-    ("FeGaussianBlur", "svg.elements.FeGaussianBlur"), ("AnimateColor", "svg.Animate(attribute_name='fill'"), ("Metadata", "svg.elements.Metadata"), ("BlendMode", "svg.types.BlendMode"),
-    ("Scene", "svg.video.Scene"), ("Footage", "svg.video.Footage"), ("Catalogue", "svg.Catalog"),
-    ("Registry", "svg.registry.Registry"), ("Format", "svg.formats.Format"), ("color", "svg.Color"),
+    ("FeGaussianBlur", "vs.elements.FeGaussianBlur"), ("AnimateColor", "vs.Animate(attribute_name='fill'"), ("Metadata", "vs.elements.Metadata"), ("BlendMode", "vs.types.BlendMode"),
+    ("Scene", "vs.video.Scene"), ("Footage", "vs.video.Footage"), ("Catalogue", "vs.Catalog"),
+    ("Registry", "vs.registry.Registry"), ("Format", "vs.formats.Format"), ("color", "vs.Color"),
 ])
 def test_former_top_level_names_name_their_new_home(old, new):
     with pytest.raises(AttributeError, match=re.escape(new)):
-        getattr(svg, old)
+        getattr(vs, old)
 
 
 @pytest.mark.parametrize(("module", "old", "new"), [
-    ("colors", "Ramp", "svg.colors.Colormap"), ("colors", "ramps", "svg.colors.colormaps"),
-    ("registry", "ramp", "svg.registry.colormap"),
+    ("colors", "Ramp", "vs.colors.Colormap"), ("colors", "ramps", "vs.colors.colormaps"),
+    ("registry", "ramp", "vs.registry.colormap"),
 ])
 def test_former_ramp_names_name_the_colormap(module, old, new):
     with pytest.raises(AttributeError, match=re.escape(new)):
-        getattr(getattr(svg, module), old)
+        getattr(getattr(vs, module), old)
 
 
 def test_messages_name_the_current_spelling_without_history() -> None:
     import pathlib
     import re
 
-    root = pathlib.Path(svg.__file__).parent
+    root = pathlib.Path(vs.__file__).parent
     found = [f"{path.relative_to(root)}:{number}" for path in root.rglob("*.py")
              for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
              if re.search(r"\bformerly\b|\(the former ", line)]

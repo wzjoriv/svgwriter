@@ -1,0 +1,12 @@
+# The project: `vecscript build` writes every output below into output/, `vecscript preview` shows them live.
+[project]
+name = "{{ project_name }}"
+entry = "main:build"      # module:function that draws into a document of this size and theme
+size = [1000, 520]
+theme = "theme.toml"
+
+[outputs]
+formats = ["svg", "png", "pdf"]
+
+# `vecscript preview` settings go in a [preview] table: see the projects guide,
+# https://wzjoriv.github.io/vecscript/stable/guides/projects.html

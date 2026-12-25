@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 SIZE = 60
 INSIDE = (20, 20)
@@ -17,7 +17,7 @@ def _pixels(filter_value: str, *, extra: str = "", style: str = "") -> np.ndarra
     sheet = f"<style>{style}</style>" if style else ""
     markup = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{SIZE}" height="{SIZE}">{sheet}'
               f'<rect class="box" x="10" y="10" width="20" height="20" fill="red" {extra} filter="{filter_value}"/></svg>')
-    return svg.Document.from_string(markup).rasterize()
+    return vs.Document.from_string(markup).rasterize()
 
 
 def _same(found: np.ndarray, expected: list[float]) -> bool:
@@ -79,7 +79,7 @@ def test_a_missing_reference_still_hides_the_element() -> None:
 
 
 def test_svg_output_keeps_the_css() -> None:
-    doc = svg.Document(10, 10)
+    doc = vs.Document(10, 10)
     doc.rect(0, 0, 5, 5, filter="blur(1px)")
     doc.rasterize()
     assert 'filter="blur(1px)"' in doc.to_string()

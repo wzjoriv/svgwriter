@@ -1,7 +1,7 @@
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._raster_size import raster_size
+import vecscript as vs
+from vecscript._internal._raster_size import raster_size
 
 
 @pytest.mark.parametrize(("pixels", "size", "expected"), [
@@ -17,9 +17,9 @@ def test_one_int_is_the_longer_side(pixels, size, expected) -> None:
 
 
 def test_every_raster_output_reads_one_int_as_the_longer_side() -> None:
-    doc = svg.Document(200, 100)
+    doc = vs.Document(200, 100)
     doc.rect(0, 0, 200, 100, fill="red")
     assert doc.rasterize(pixels=400).shape == (200, 400, 4)
     assert doc.rasterize(pixels=100, padding=50).shape == (67, 100, 4)
-    assert svg.Pixels.decode(doc.export("png", pixels=40)).shape == (20, 40)
-    assert svg.rect(0, 0, 8, 4).rasterize(pixels=40).shape == (20, 40, 4)
+    assert vs.Pixels.decode(doc.export("png", pixels=40)).shape == (20, 40)
+    assert vs.rect(0, 0, 8, 4).rasterize(pixels=40).shape == (20, 40, 4)

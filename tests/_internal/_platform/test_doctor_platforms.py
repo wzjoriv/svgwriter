@@ -1,4 +1,4 @@
-"""``svgwriter doctor`` on systems this machine is not: distribution detection, hints and a missing toolbox."""
+"""``vecscript doctor`` on systems this machine is not: distribution detection, hints and a missing toolbox."""
 
 from __future__ import annotations
 
@@ -8,16 +8,16 @@ from pathlib import Path
 
 import pytest
 
-from svgwriter._internal import _platform
-from svgwriter._internal._platform import (
+from vecscript._internal import _platform
+from vecscript._internal._platform import (
     System,
     distro_system,
     install_hint,
     parse_os_release,
     system_packages_hint,
 )
-from svgwriter._internal._platform._constants import PYTHON_CAPABILITIES, TOOL_CAPABILITIES
-from svgwriter.tools.cli import main
+from vecscript._internal._platform._constants import PYTHON_CAPABILITIES, TOOL_CAPABILITIES
+from vecscript.tools.cli import main
 
 DISTROS = {
     "ubuntu": ("ID=ubuntu\nID_LIKE=debian\n", "apt"),
@@ -119,7 +119,7 @@ def faked(monkeypatch: pytest.MonkeyPatch) -> Iterator[object]:
             monkeypatch.setenv(variable, value or "")
         for tool in ("INKSCAPE", "DOT", "FFMPEG", "LATEX", "DVISVGM", "MMDC", "D2", "PLANTUML", "XCLIP",
                      "WL-COPY", "WL-PASTE"):
-            monkeypatch.delenv(f"SVGWRITER_{tool}", raising=False)
+            monkeypatch.delenv(f"VECSCRIPT_{tool}", raising=False)
 
     yield fake
     monkeypatch.undo()
@@ -191,7 +191,7 @@ def test_pyodide_has_no_clipboard(faked) -> None:
 
 
 def test_unreadable_os_release_falls_back(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
-    from svgwriter._internal._platform import _system
+    from vecscript._internal._platform import _system
 
     _system.system.cache_clear()
     monkeypatch.setattr(_system.sys, "platform", "linux")

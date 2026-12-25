@@ -4,7 +4,7 @@ import sys
 
 import pytest
 
-from svgwriter._internal._backend import BACKENDS
+from vecscript._internal._backend import BACKENDS
 
 pytestmark = pytest.mark.pure
 

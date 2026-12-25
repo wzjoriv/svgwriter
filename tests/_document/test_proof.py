@@ -3,12 +3,12 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter.formats.export._units import dpi_scale
+import vecscript as vs
+from vecscript.formats.export._units import dpi_scale
 
 
-def swatches() -> svg.Document:
-    doc = svg.Document("40mm", "20mm")
+def swatches() -> vs.Document:
+    doc = vs.Document("40mm", "20mm")
     doc.rect(0, 0, 20, 20, fill="#00ff00")
     doc.rect(20, 0, 20, 20, fill="#808080")
     return doc
@@ -52,5 +52,5 @@ def test_proof_rejects_unknown_intents(cmyk_press):
 
 
 def test_transparent_areas_are_paper(cmyk_press):
-    pixels = svg.Document(4, 4).proof(cmyk_press).rasterize()
+    pixels = vs.Document(4, 4).proof(cmyk_press).rasterize()
     assert np.allclose(pixels, 1.0, atol=0.01)

@@ -2,7 +2,7 @@ import warnings
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 from tests.formats.export.formats_drawing import formats_drawing, score
 
 ROUND_TRIP_LIMITS = {
@@ -23,15 +23,15 @@ def test_the_feature_drawing_survives_a_round_trip(drawing, tmp_path, format, li
     if format in OFFICE:
         pytest.importorskip(format)
     doc, reference = drawing
-    path = tmp_path / f"drawing{svg.formats.get(format).extensions[0]}"
+    path = tmp_path / f"drawing{vs.formats.get(format).extensions[0]}"
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         doc.save(path)
-        back = svg.Document.open(path)
+        back = vs.Document.open(path)
     assert score(reference, back.rasterize()) < limit
 
 
 def test_the_score_ignores_margins_and_resolution(drawing):
     doc, reference = drawing
     assert score(reference, doc.rasterize(scale=2, padding=20)) < 1.0
-    assert score(reference, svg.Document(10, 10).rasterize(background="black")) > 50
+    assert score(reference, vs.Document(10, 10).rasterize(background="black")) > 50

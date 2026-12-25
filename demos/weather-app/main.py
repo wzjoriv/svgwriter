@@ -2,9 +2,9 @@
 
 *Breezely*, a weather app concept: three phone screens (today, the week ahead and a rain radar), the next 24
 hours as a chart, and the region in 3D. The screens are layouts (`VStack`, `HStack`, `Grid`, `Overlay`) inside
-the built-in phone mockup (`svg.mockups.Phone`, dark); the icons come from the built-in catalog (`svg.icon`), filled,
-each named part colored by a theme role. The chart is a `svg.charts.Plot` with the rain on a second axis, and the 3D map is one `scene3d.surface` height field whose
-cells take a temperature color from a `svg.colors.Colormap`, keyed by a `svg.charts.ColorBar`, with the towns pinned on it by `View3D.project`. Rain
+the built-in phone mockup (`vs.mockups.Phone`, dark); the icons come from the built-in catalog (`vs.icon`), filled,
+each named part colored by a theme role. The chart is a `vs.charts.Plot` with the rain on a second axis, and the 3D map is one `scene3d.surface` height field whose
+cells take a temperature color from a `vs.colors.Colormap`, keyed by a `vs.charts.ColorBar`, with the towns pinned on it by `View3D.project`. Rain
 falls under the big icon and the radar's rain cells drift, on a seamless loop.
 """
 
@@ -14,7 +14,7 @@ import csv
 from animations import drift, fall
 from components import forecast, hourly_chart, phone, radar, scrubber, terrain, today
 
-import svgwriter as svg
+import vecscript as vs
 
 APP = "Breezely"
 PLACE = "Lawrence, Massachusetts"
@@ -29,13 +29,13 @@ GAP = 44
 """Room between the phones and between the panels."""
 LOOP = 2.0
 """Seconds before the scene repeats at normal speed."""
-COLORMAP = svg.colors.Colormap(["#3b4cc0", "#5aa5e6", "#9fe0c8", "#f6e27a", "#f39a4c", "#d9483b"])
+COLORMAP = vs.colors.Colormap(["#3b4cc0", "#5aa5e6", "#9fe0c8", "#f6e27a", "#f39a4c", "#d9483b"])
 """The temperature colors, cold to warm, of the range bars and the 3D map."""
 
 
 def rows(name: str) -> list[dict[str, str]]:
     """The rows of ``assets/data/<name>.csv``."""
-    with svg.Project.current().asset(f"data/{name}.csv").open(encoding="utf-8") as file:
+    with vs.Project.current().asset(f"data/{name}.csv").open(encoding="utf-8") as file:
         return list(csv.DictReader(file))
 
 
@@ -53,14 +53,14 @@ def places() -> dict[str, dict[str, str]]:
 # per-frame animations from `animations/`.
 
 # %%
-def panel(title: str, note: str, body: svg.Element, *, width: float) -> svg.VStack:
+def panel(title: str, note: str, body: vs.Element, *, width: float) -> vs.VStack:
     """A rounded card with a heading and a line under it above *body*."""
-    return svg.VStack(svg.text(title, font_size=22, font_weight="bold").as_role("heading"),
-                      svg.text(note, font_size=14).as_role("caption"), body, gap=8, width=width, padding=24,
+    return vs.VStack(vs.text(title, font_size=22, font_weight="bold").as_role("heading"),
+                      vs.text(note, font_size=14).as_role("caption"), body, gap=8, width=width, padding=24,
                       corner_radius=28, fill="panel")
 
 
-class WeatherApp(svg.video.Scene):
+class WeatherApp(vs.video.Scene):
     """The three screens in phones above the hourly chart and the 3D region, with rain falling and drifting."""
 
     width, height = WIDTH, 1500
@@ -72,7 +72,7 @@ class WeatherApp(svg.video.Scene):
         self.duration = LOOP / speed
         super().__init__()
 
-    def build(self, doc: svg.Document) -> None:
+    def build(self, doc: vs.Document) -> None:
         doc.color_scheme = "light"  # the sheet keeps its light side in dark viewers; the phones show the dark one
         doc.background = True
         info = places()[self.place]
@@ -80,11 +80,11 @@ class WeatherApp(svg.video.Scene):
         hours, days, towns = (rows(f"{folder}/{name}") for name in ("hourly", "daily", "towns"))
         roads, storms = rows(f"{folder}/roads"), rows(f"{folder}/cells")
         palette = doc.theme.palette
-        sky = svg.gradients.blend(palette["sky_top"], palette["sky_bottom"], angle=90)
+        sky = vs.gradients.blend(palette["sky_top"], palette["sky_bottom"], angle=90)
         now, streaks = today(info, hours, low=days[0]["low"], high=days[0]["high"], href=SITE)
         week = forecast(info, days, colormap=COLORMAP)
         region, cells = radar(info, towns, roads, storms)
-        phones = svg.HStack(phone(now, backdrop=sky), phone(week, backdrop=sky), phone(region, backdrop=sky),
+        phones = vs.HStack(phone(now, backdrop=sky), phone(week, backdrop=sky), phone(region, backdrop=sky),
                             gap=GAP, align="start")
         inner = self.width - 2 * SIDE
         half = (inner - GAP) / 2
@@ -94,18 +94,18 @@ class WeatherApp(svg.video.Scene):
         heat = COLORMAP.rescale(coast - lapse, coast + lapse * 0.18)
         view, marks = terrain(info, towns, colormap=heat, sea=palette["sea"], width=half - 48,
                               height=330)
-        charts = panel("Next 24 hours", "Temperature and rain each hour", svg.VStack(chart, chart.legend(direction="horizontal"), gap=10,
+        charts = panel("Next 24 hours", "Temperature and rain each hour", vs.VStack(chart, chart.legend(direction="horizontal"), gap=10,
                        align="center", width=half - 48), width=half)
         relief = panel("Across the region", info["terrain_note"],
-                       svg.VStack(svg.Group(view, *marks), svg.charts.ColorBar(heat, size=220, format="{:.0f}°"), gap=6,
+                       vs.VStack(vs.Group(view, *marks), vs.charts.ColorBar(heat, size=220, format="{:.0f}°"), gap=6,
                                   align="center", width=half - 48), width=half)
-        brand = svg.text(APP, font_size=34, font_weight="bold").as_role("title")
+        brand = vs.text(APP, font_size=34, font_weight="bold").as_role("title")
         brand.link(SITE, target="_top")
-        header = svg.HStack(svg.VStack(brand, svg.text("A weather app concept, drawn with svgwriter", font_size=16)
+        header = vs.HStack(vs.VStack(brand, vs.text("A weather app concept, drawn with vecscript", font_size=16)
                                        .as_role("caption"), gap=4),
-                            svg.Spacer(), svg.text("Today  ·  7 days  ·  Radar", font_size=16).as_role("caption"),
+                            vs.Spacer(), vs.text("Today  ·  7 days  ·  Radar", font_size=16).as_role("caption"),
                             width=inner, align="end")
-        page = svg.VStack(header, phones, svg.HStack(charts, relief, gap=GAP, align="stretch"), gap=40,
+        page = vs.VStack(header, phones, vs.HStack(charts, relief, gap=GAP, align="stretch"), gap=40,
                           align="center", width=self.width, padding=(40, SIDE))
         doc += page
         doc.height = page.bbox.bottom + 16
@@ -119,18 +119,18 @@ class WeatherApp(svg.video.Scene):
 
 # %% [markdown]
 # The controls: the place on the screens, how fast the rain falls and drifts, and whether it moves at all. The
-# function bakes the scene into an animated document, so `svgwriter preview` shows the form and plays the result,
-# and `svg.explore` does the same in a notebook. Then the radar's time line becomes a scrub
+# function bakes the scene into an animated document, so `vecscript preview` shows the form and plays the result,
+# and `vs.explore` does the same in a notebook. Then the radar's time line becomes a scrub
 # (`knob.interact.scrub(track)`): in the web page and the notebook the knob drags along the bar and snaps to the
 # quarter hours, moving the rain with it; the plain SVG jumps to a quarter hour clicked on the bar.
 
 # %%
-@svg.widgets.controls(
-    place=svg.widgets.Dropdown(list(PLACES)),
-    speed=svg.widgets.Slider(0.5, 2, step=0.25),
-    rain=svg.widgets.Toggle(label="moving rain"),
+@vs.widgets.controls(
+    place=vs.widgets.Dropdown(list(PLACES)),
+    speed=vs.widgets.Slider(0.5, 2, step=0.25),
+    rain=vs.widgets.Toggle(label="moving rain"),
 )
-def weather_app(doc: svg.Document, *, place: str = PLACE, speed: float = 1.0, rain: bool = True) -> svg.Document:
+def weather_app(doc: vs.Document, *, place: str = PLACE, speed: float = 1.0, rain: bool = True) -> vs.Document:
     """The sheet for these controls, baked into an animated document, with the radar's time line as a scrub."""
     scene = WeatherApp(place, speed, rain)
     sheet = scene.bake()
@@ -140,4 +140,4 @@ def weather_app(doc: svg.Document, *, place: str = PLACE, speed: float = 1.0, ra
 
 # %%
 if __name__ == "__main__":
-    print(*svg.Project.current().build(), sep="\n")
+    print(*vs.Project.current().build(), sep="\n")

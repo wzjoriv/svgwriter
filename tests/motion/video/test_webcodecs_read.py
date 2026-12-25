@@ -11,12 +11,12 @@ from typing import Any
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._codecs._chunks import VideoChunk
-from svgwriter._internal._codecs._mp4 import mux_mp4, vp9_configuration
-from svgwriter._internal._codecs._webm import mux_webm
-from svgwriter.motion.video._webcodecs_js import JsWebDecoders
-from svgwriter.motion.video._webcodecs_read import WebCodecsSource, install_decoders, web_decoders
+import vecscript as vs
+from vecscript._internal._codecs._chunks import VideoChunk
+from vecscript._internal._codecs._mp4 import mux_mp4, vp9_configuration
+from vecscript._internal._codecs._webm import mux_webm
+from vecscript.motion.video._webcodecs_js import JsWebDecoders
+from vecscript.motion.video._webcodecs_read import WebCodecsSource, install_decoders, web_decoders
 
 from .web_codecs import FakeBytes
 
@@ -130,13 +130,13 @@ class TestSource:
 
 class TestFootage:
     def test_footage_reads_through_webcodecs(self, decoders: FakeDecoders, clip: Path) -> None:
-        footage = svg.video.Footage(clip, decoder="webcodecs")
+        footage = vs.video.Footage(clip, decoder="webcodecs")
         assert len(footage) == 7 and footage.fps == FPS
-        assert footage._array(6).shape == (HEIGHT, WIDTH, 4) and isinstance(footage[6], svg.Image)
+        assert footage._array(6).shape == (HEIGHT, WIDTH, 4) and isinstance(footage[6], vs.Image)
 
     def test_in_the_browser_load_async_decodes_everything(self, pyodide, decoders: FakeDecoders,
                                                           clip: Path) -> None:
-        footage = svg.video.Footage(clip)
+        footage = vs.video.Footage(clip)
         with pytest.raises(RuntimeError, match=r"footage = await footage.load_async\(\) first"):
             footage._array(0)
         loaded = asyncio.run(footage.load_async())
@@ -148,15 +148,15 @@ class TestFootage:
     def test_with_promise_integration_frames_read_directly(self, pyodide, decoders: FakeDecoders,
                                                            clip: Path) -> None:
         pyodide.promise_integration = True
-        assert int(svg.video.Footage(clip)._array(2)[0, 0, 0]) == 30
+        assert int(vs.video.Footage(clip)._array(2)[0, 0, 0]) == 30
 
     def test_a_view_loads_only_its_frames(self, decoders: FakeDecoders, clip: Path) -> None:
-        loaded = asyncio.run(svg.video.Footage(clip, decoder="webcodecs")[1:6:2].load_async())
+        loaded = asyncio.run(vs.video.Footage(clip, decoder="webcodecs")[1:6:2].load_async())
         assert [int(rgba[0, 0, 0]) for rgba in loaded._arrays()] == [20, 40, 60] and loaded.path is None
 
     def test_in_the_browser_without_a_decoder(self, pyodide, clip: Path) -> None:
-        with pytest.raises(svg.errors.FFmpegNotFoundError, match="needs WebCodecs"):
-            len(svg.video.Footage(clip))
+        with pytest.raises(vs.errors.FFmpegNotFoundError, match="needs WebCodecs"):
+            len(vs.video.Footage(clip))
 
 
 class FakeVideoDecoder:

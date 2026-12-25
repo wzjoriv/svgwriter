@@ -6,7 +6,7 @@ and a clip.
 Run it from this folder with ``python paint.py``, or open ``paint.ipynb``.
 """
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # A gradient is a fill that blends colors. `LinearGradient.vertical` runs top to bottom: the sky goes from
@@ -15,10 +15,10 @@ import svgwriter as svg
 # %%
 WIDTH, HEIGHT = 480, 300
 MIDDLE = WIDTH / 2
-doc = svg.Document(WIDTH, HEIGHT)
+doc = vs.Document(WIDTH, HEIGHT)
 view = doc.group()
-sky = svg.LinearGradient.vertical("#7c3aed", "#fb7185", "#fde047")
-view.add(svg.rect(0, 0, WIDTH, 200, fill=sky))
+sky = vs.LinearGradient.vertical("#7c3aed", "#fb7185", "#fde047")
+view.add(vs.rect(0, 0, WIDTH, 200, fill=sky))
 doc
 
 # %% [markdown]
@@ -26,8 +26,8 @@ doc
 # center) to 1 (the edge): a sun glowing white in the middle.
 
 # %%
-sun = svg.RadialGradient(svg.Stop(0, "white"), svg.Stop(0.4, "#fef08a"), svg.Stop(1, "#f97316"))
-view.add(svg.circle(MIDDLE, 190, 50, fill=sun))
+sun = vs.RadialGradient(vs.Stop(0, "white"), vs.Stop(0.4, "#fef08a"), vs.Stop(1, "#f97316"))
+view.add(vs.circle(MIDDLE, 190, 50, fill=sun))
 doc
 
 # %% [markdown]
@@ -35,10 +35,10 @@ doc
 # document so a fill can use it. The sea is a blue rectangle with the waves laid over it.
 
 # %%
-wave = svg.path("M0 6 Q5 0 10 6 T20 6", fill="none", stroke="#bae6fd", stroke_width=1.5)
-waves = doc.define(svg.Pattern(wave, width=20, height=12, pattern_units="userSpaceOnUse"))
-view.add(svg.rect(0, 200, WIDTH, 100, fill="#0369a1"))
-view.add(svg.rect(0, 200, WIDTH, 100, fill=waves, opacity=0.6))
+wave = vs.path("M0 6 Q5 0 10 6 T20 6", fill="none", stroke="#bae6fd", stroke_width=1.5)
+waves = doc.define(vs.Pattern(wave, width=20, height=12, pattern_units="userSpaceOnUse"))
+view.add(vs.rect(0, 200, WIDTH, 100, fill="#0369a1"))
+view.add(vs.rect(0, 200, WIDTH, 100, fill=waves, opacity=0.6))
 doc
 
 # %% [markdown]
@@ -47,9 +47,9 @@ doc
 # reflection fading into the sea.
 
 # %%
-fade = svg.LinearGradient.vertical("white", "black")
-veil = doc.define(svg.Mask(svg.rect(MIDDLE - 50, 200, 100, 80, fill=fade)))
-view.add(svg.ellipse(MIDDLE, 200, 40, 80, fill="#fde68a", mask=veil))
+fade = vs.LinearGradient.vertical("white", "black")
+veil = doc.define(vs.Mask(vs.rect(MIDDLE - 50, 200, 100, 80, fill=fade)))
+view.add(vs.ellipse(MIDDLE, 200, 40, 80, fill="#fde68a", mask=veil))
 doc
 
 # %% [markdown]
@@ -57,7 +57,7 @@ doc
 # into a view through an oval window, and a thick dark ring makes the frame.
 
 # %%
-window = doc.define(svg.ClipPath(svg.ellipse(MIDDLE, HEIGHT / 2, 230, 140)))
+window = doc.define(vs.ClipPath(vs.ellipse(MIDDLE, HEIGHT / 2, 230, 140)))
 view.clip_path = window
 doc.ellipse(MIDDLE, HEIGHT / 2, 230, 140, fill="none", stroke="#1e293b", stroke_width=10)
 doc

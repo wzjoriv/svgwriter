@@ -1,13 +1,13 @@
 import numpy as np
 
-import svgwriter as svg
-from svgwriter.ops import rasterize_many
+import vecscript as vs
+from vecscript.ops import rasterize_many
 
 
 def _docs(count):
     docs = []
     for i in range(count):
-        doc = svg.Document(20, 10)
+        doc = vs.Document(20, 10)
         doc.rect(i, 0, 5, 10, fill="red")
         docs.append(doc)
     return docs
@@ -26,7 +26,7 @@ def test_uint8_output():
 
 
 def test_animated_export_with_processes():
-    doc = svg.Document(40, 20)
+    doc = vs.Document(40, 20)
     ball = doc.circle(4, 10, 4, fill="red")
-    ball.add(svg.Animate(attribute_name="cx", from_=4, to=36, dur=1))
+    ball.add(vs.Animate(attribute_name="cx", from_=4, to=36, dur=1))
     assert doc.export("gif", fps=4, processes=2) == doc.export("gif", fps=4)

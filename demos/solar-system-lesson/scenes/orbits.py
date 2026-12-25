@@ -3,7 +3,7 @@
 from components import Orrery
 from data import read_planets
 
-import svgwriter as svg
+import vecscript as vs
 
 from .base import LessonSlide
 
@@ -18,7 +18,7 @@ class Orbits3D(LessonSlide):
     title = "The planets in 3D"
     subtitle = "One flat plane, seen at a slant: distances on a square-root scale"
 
-    def draw(self, doc: svg.Document) -> None:
+    def draw(self, doc: vs.Document) -> None:
         below = (self.header.bottom + self.page.bottom) / 2
         self.orrery = Orrery(doc, read_planets(), x=self.page.center.x, y=below, width=self.page.width * 0.74,
                              labeled=LABELED)

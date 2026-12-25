@@ -8,13 +8,13 @@ from pathlib import Path
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.errors import ProjectError
+import vecscript as vs
+from vecscript.errors import ProjectError
 
 pytest.importorskip("fontTools")
 
 PAGES = """
-import svgwriter as svg
+import vecscript as vs
 
 
 def page(color):
@@ -24,8 +24,8 @@ def page(color):
     return draw
 
 
-font = svg.FontBuilder(family="Project Dots")
-font.icon("dot", svg.circle(0, 0, 10, fill="tomato"))
+font = vs.FontBuilder(family="Project Dots")
+font.icon("dot", vs.circle(0, 0, 10, fill="tomato"))
 outputs = {"sheet": page("navy"), "sticker-a": page("gold"), "sticker-b": page("teal"), "font": font}
 """
 
@@ -50,10 +50,10 @@ formats = ["otf", "woff", "svg"]
 """
 
 
-def _project(folder: Path, manifest: str = MANIFEST, main: str = PAGES) -> svg.Project:
-    (folder / "svgwriter.toml").write_text(manifest, encoding="utf-8")
+def _project(folder: Path, manifest: str = MANIFEST, main: str = PAGES) -> vs.Project:
+    (folder / "vecscript.toml").write_text(manifest, encoding="utf-8")
     (folder / "main.py").write_text(main, encoding="utf-8")
-    return svg.Project.load(folder)
+    return vs.Project.load(folder)
 
 
 def _png_size(path: Path) -> tuple[int, int]:
@@ -67,7 +67,7 @@ def test_each_page_is_written_in_its_own_formats_with_its_own_options(tmp_path: 
     assert written == ["pack-font.otf", "pack-font.svg", "pack-font.woff", "pack-sheet.pdf", "pack-sheet.svg",
                        "pack-sticker-a.png", "pack-sticker-b.png"]
     assert _png_size(tmp_path / "output" / "pack-sticker-a.png") == (64, 32)
-    assert len(svg.Document.open_all(tmp_path / "output" / "pack-sheet.pdf")) == 1
+    assert len(vs.Document.open_all(tmp_path / "output" / "pack-sheet.pdf")) == 1
 
 
 def test_the_font_is_the_builder_and_its_page_is_the_cheatsheet(tmp_path: Path) -> None:
@@ -109,19 +109,19 @@ def test_a_font_format_needs_a_font(tmp_path: Path) -> None:
     ('[outputs]\npages = 3\n', r"outputs\.pages is a table"),
 ])
 def test_bad_page_tables_name_the_key(tmp_path: Path, text: str, message: str) -> None:
-    (tmp_path / "svgwriter.toml").write_text(text, encoding="utf-8")
+    (tmp_path / "vecscript.toml").write_text(text, encoding="utf-8")
     with pytest.raises(ProjectError, match=message):
-        svg.Project.load(tmp_path)
+        vs.Project.load(tmp_path)
 
 
 NAMED_IDS = """
-import svgwriter as svg
+import vecscript as vs
 
 
 def icon(name):
     def draw(doc):
         doc.circle(12, 12, 8, id=name, fill="url(#shade)")
-        doc.define(svg.LinearGradient.horizontal("red", "blue", id="shade"))
+        doc.define(vs.LinearGradient.horizontal("red", "blue", id="shade"))
         return doc
     return draw
 

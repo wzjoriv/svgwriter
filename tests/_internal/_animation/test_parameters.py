@@ -3,13 +3,13 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._animation._parameters import Timeline, Track, blend, same, timeline_of, whole_number
+import vecscript as vs
+from vecscript._internal._animation._parameters import Timeline, Track, blend, same, timeline_of, whole_number
 
 
 def _track(name: str = "value", end: object = 10.0, begin: float = 0.0, dur: float = 1.0, **options: object
            ) -> Track:
-    return Track(name, end, begin, dur, svg.Ease(), **options)  # type: ignore[arg-type]
+    return Track(name, end, begin, dur, vs.Ease(), **options)  # type: ignore[arg-type]
 
 
 @pytest.mark.parametrize(("start", "end", "progress", "expected"), [
@@ -37,7 +37,7 @@ def test_blend_rounds_whole_numbers_only_when_asked() -> None:
 
 
 def test_blend_colors() -> None:
-    assert svg.Color(blend(svg.Color("#000000"), svg.Color("#ffffff"), 0.5)).hex in ("#808080", "#7f7f7f")
+    assert vs.Color(blend(vs.Color("#000000"), vs.Color("#ffffff"), 0.5)).hex in ("#808080", "#7f7f7f")
 
 
 def test_same_compares_arrays() -> None:
@@ -47,20 +47,20 @@ def test_same_compares_arrays() -> None:
 
 
 def test_whole_number_reads_the_annotation() -> None:
-    @svg.component("test.params.whole")
-    class Counter(svg.Group):
+    @vs.component("test.params.whole")
+    class Counter(vs.Group):
         count: int = 3
         size: float = 1.0
 
-        def draw(self) -> list[svg.Element]:
-            return [svg.circle(i * 10, 0, self.size) for i in range(self.count)]
+        def draw(self) -> list[vs.Element]:
+            return [vs.circle(i * 10, 0, self.size) for i in range(self.count)]
 
     try:
         assert whole_number(Counter, "count")
         assert not whole_number(Counter, "size")
         assert not whole_number(Counter, "missing")
     finally:
-        svg.registry.component.unregister("test.params.whole")
+        vs.registry.component.unregister("test.params.whole")
 
 
 def test_latest_begun_track_wins_and_starts_where_the_last_left_off() -> None:
@@ -91,7 +91,7 @@ def test_times_cover_each_track_and_release() -> None:
 
 
 def test_timeline_restarts_after_the_parameters_were_set() -> None:
-    meter = svg.charts.Bar([1, 2])
+    meter = vs.charts.Bar([1, 2])
     first = timeline_of(meter)
     first.shown = {"data": [1, 2]}
     assert timeline_of(meter) is first

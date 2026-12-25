@@ -6,8 +6,8 @@ the floor, and a hand of cards fanned out on an arc.
 Run it from this folder with ``python layout_3d.py``, or open ``layout_3d.ipynb``.
 """
 
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 
 # %% [markdown]
 # Layouts are groups that place their children from their sizes, as `HStack`, `VStack` and `Grid` do on
@@ -111,6 +111,6 @@ opened
 # %%
 if __name__ == "__main__":
     for name, view in (("chart", chart_view), ("hand", opened)):
-        doc = svg.Document(480, view.bbox.height)
+        doc = vs.Document(480, view.bbox.height)
         doc.add(view)
         doc.save(f"03_{name}.svg")

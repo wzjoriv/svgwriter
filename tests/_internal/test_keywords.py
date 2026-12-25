@@ -7,8 +7,8 @@ import inspect
 
 import pytest
 
-from svgwriter._internal import _component_state
-from svgwriter._internal._keywords import FFMPEG_DECODER, FFMPEG_ENCODER, renamed_keyword, renamed_keywords
+from vecscript._internal import _component_state
+from vecscript._internal._keywords import FFMPEG_DECODER, FFMPEG_ENCODER, renamed_keyword, renamed_keywords
 
 
 @renamed_keywords("make", FFMPEG_ENCODER)
@@ -30,9 +30,9 @@ def test_calls_without_old_keywords_pass_through() -> None:
 
 def test_the_old_keyword_names_the_new_spelling() -> None:
     with pytest.raises(TypeError, match=r"^make\(ffmpeg='/opt/ff'\) is now "
-                                        r"encoder=svg\.video\.backends\.ffmpeg\.configure\(executable='/opt/ff'\)$"):
+                                        r"encoder=vs\.video\.backends\.ffmpeg\.configure\(executable='/opt/ff'\)$"):
         make("a", ffmpeg="/opt/ff")  # pyright: ignore[reportCallIssue]
-    with pytest.raises(TypeError, match=r"^make\(ffmpeg=None\) is now encoder=svg\.video\.backends\.ffmpeg$"):
+    with pytest.raises(TypeError, match=r"^make\(ffmpeg=None\) is now encoder=vs\.video\.backends\.ffmpeg$"):
         make("a", ffmpeg=None)  # pyright: ignore[reportCallIssue]
 
 
@@ -51,7 +51,7 @@ def test_coroutine_functions_stay_coroutine_functions() -> None:
 
 def test_the_decoder_spelling() -> None:
     error = renamed_keyword("Footage", FFMPEG_DECODER, {"ffmpeg": "x"})
-    assert str(error) == "Footage(ffmpeg='x') is now decoder=svg.video.backends.ffmpeg.configure(executable='x')"
+    assert str(error) == "Footage(ffmpeg='x') is now decoder=vs.video.backends.ffmpeg.configure(executable='x')"
 
 
 def test_components_share_the_mechanism() -> None:

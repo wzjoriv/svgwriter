@@ -3,14 +3,14 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter.ops._filters._transfer import transfer_filter
+import vecscript as vs
+from vecscript.ops._filters._transfer import transfer_filter
 
 skia = pytest.importorskip("skia")
 
 
 def dark_ramp(primitive: str) -> np.ndarray:
-    doc = svg.Document.from_string(
+    doc = vs.Document.from_string(
         '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="64"><defs>'
         f'<filter id="f" primitiveUnits="objectBoundingBox" x="0" y="0" width="1" height="1">{primitive}</filter>'
         '<linearGradient id="g"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#404040"/>'
@@ -35,9 +35,9 @@ def test_linear_light_filters_keep_dark_shades(primitive):
     ('<feFuncG type="linear" slope=".5" intercept=".1"/>', [0.5, 0.35, 0.5]),
 ])
 def test_transfer_functions_follow_the_spec(functions, expected):
-    doc = svg.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg"><filter>'
+    doc = vs.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg"><filter>'
                                    f'<feComponentTransfer>{functions}</feComponentTransfer></filter></svg>')
-    color_filter = transfer_filter(doc.root.find(svg.elements.FeComponentTransfer))
+    color_filter = transfer_filter(doc.root.find(vs.elements.FeComponentTransfer))
     surface = skia.Surface.MakeRaster(skia.ImageInfo.Make(1, 1, skia.kRGBA_F32_ColorType, skia.kPremul_AlphaType))
     paint = skia.Paint(Color4f=skia.Color4f(0.5, 0.5, 0.5, 1.0))
     paint.setColorFilter(color_filter)
@@ -47,9 +47,9 @@ def test_transfer_functions_follow_the_spec(functions, expected):
 
 
 def test_transfer_keeps_alpha_unpremultiplied():
-    doc = svg.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg"><filter><feComponentTransfer>'
+    doc = vs.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg"><filter><feComponentTransfer>'
                                    '<feFuncR type="gamma" exponent="2"/></feComponentTransfer></filter></svg>')
-    color_filter = transfer_filter(doc.root.find(svg.elements.FeComponentTransfer))
+    color_filter = transfer_filter(doc.root.find(vs.elements.FeComponentTransfer))
     surface = skia.Surface.MakeRaster(skia.ImageInfo.Make(1, 1, skia.kRGBA_F32_ColorType, skia.kPremul_AlphaType))
     paint = skia.Paint(Color4f=skia.Color4f(0.5, 0.5, 0.5, 0.5))
     paint.setBlendMode(skia.BlendMode.kSrc)

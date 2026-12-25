@@ -7,34 +7,34 @@ import warnings
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._flat._flatten import flatten
+import vecscript as vs
+from vecscript._internal._flat._flatten import flatten
 
 SIZE = (100, 60)
 PRINT = ("pdf", "eps", "tikz")
 
 
-def _back(doc: svg.Document, fmt: str) -> svg.Document:
+def _back(doc: vs.Document, fmt: str) -> vs.Document:
     with warnings.catch_warnings():
-        warnings.simplefilter("ignore", svg.errors.ExportLossWarning)
+        warnings.simplefilter("ignore", vs.errors.ExportLossWarning)
         data = doc.export(fmt)
-    back = svg.formats.reader(fmt).read(data.encode() if isinstance(data, str) else data)
+    back = vs.formats.reader(fmt).read(data.encode() if isinstance(data, str) else data)
     return back[0] if isinstance(back, list) else back
 
 
-def _difference(doc: svg.Document, back: svg.Document) -> float:
+def _difference(doc: vs.Document, back: vs.Document) -> float:
     back.root.set("width", SIZE[0])
     back.root.set("height", SIZE[1])
     pictures = [page.rasterize(pixels=SIZE, background="white")[..., :3] for page in (doc, back)]
     return float(np.abs(pictures[0] - pictures[1]).mean())
 
 
-def _clipped_group() -> svg.Document:
-    doc = svg.Document(*SIZE)
-    group = doc.group(clip_path=svg.ClipPath(svg.circle(50, 30, 20)), transform="translate(5 0)")
+def _clipped_group() -> vs.Document:
+    doc = vs.Document(*SIZE)
+    group = doc.group(clip_path=vs.ClipPath(vs.circle(50, 30, 20)), transform="translate(5 0)")
     group.rect(0, 0, 100, 60, fill="crimson", stroke="black", stroke_width=4)
-    window = doc.add(svg.Svg(x=0, y=0, width=20, height=20, view_box="0 0 10 10"))
-    window.add(svg.circle(5, 5, 7, fill="navy"))
+    window = doc.add(vs.Svg(x=0, y=0, width=20, height=20, view_box="0 0 10 10"))
+    window.add(vs.circle(5, 5, 7, fill="navy"))
     return doc
 
 
@@ -52,8 +52,8 @@ def test_flattening_cuts_outlines_to_the_clips_of_their_groups() -> None:
 
 
 def test_native_clips_leave_outlines_whole_and_share_one_region_per_group() -> None:
-    doc = svg.Document(*SIZE)
-    group = doc.group(clip_path=svg.ClipPath(svg.circle(50, 30, 20)))
+    doc = vs.Document(*SIZE)
+    group = doc.group(clip_path=vs.ClipPath(vs.circle(50, 30, 20)))
     group.rect(0, 0, 50, 60, fill="red")
     group.rect(50, 0, 50, 60, fill="blue")
     scene = flatten(doc, native_clips=True)
@@ -70,7 +70,7 @@ def test_group_and_viewport_clips_survive(fmt: str) -> None:
 
 @pytest.mark.parametrize("fmt", PRINT)
 def test_text_covered_by_a_later_shape_stays_covered(fmt: str) -> None:
-    doc = svg.Document(*SIZE)
+    doc = vs.Document(*SIZE)
     doc.text("Hidden", x=10, y=35, font_size=20)
     doc.rect(0, 0, *SIZE, fill="white")
     assert _back(doc, fmt).rasterize(background="white")[..., :3].min() == 1.0
@@ -78,15 +78,15 @@ def test_text_covered_by_a_later_shape_stays_covered(fmt: str) -> None:
 
 @pytest.mark.parametrize("fmt", PRINT)
 def test_ink_colors_come_back_as_ink(fmt: str) -> None:
-    doc = svg.Document(*SIZE)
-    ink = svg.Color([0, 0.8, 0.9, 0], space="cmyk")
+    doc = vs.Document(*SIZE)
+    ink = vs.Color([0, 0.8, 0.9, 0], space="cmyk")
     doc.rect(10, 10, 80, 40, fill=ink)
     (path,) = [element for element in _back(doc, fmt).root.iter() if element.tag == "path"]
     assert path.get("fill") == ink
 
 
 def test_eps_keeps_the_dash_offset_and_the_text_outline() -> None:
-    doc = svg.Document(*SIZE)
+    doc = vs.Document(*SIZE)
     doc.line(5, 10, 95, 10, stroke="black", stroke_width=4, stroke_dasharray="8 4", stroke_dashoffset=3)
     doc.text("Out", x=10, y=50, font_size=30, font_family="Helvetica", fill="yellow", stroke="black",
              stroke_width=1.5)
@@ -100,7 +100,7 @@ def test_eps_keeps_the_dash_offset_and_the_text_outline() -> None:
 
 @pytest.mark.parametrize("fmt", ["pdf", "eps"])
 def test_the_title_comes_back(fmt: str) -> None:
-    doc = svg.Document(*SIZE)
+    doc = vs.Document(*SIZE)
     doc.accessible_title("Café (draft) 日本")
     doc.rect(0, 0, 10, 10)
     back = _back(doc, fmt)
@@ -108,10 +108,10 @@ def test_the_title_comes_back(fmt: str) -> None:
 
 
 def test_pdf_writes_the_description_as_its_subject_and_an_explicit_title_wins() -> None:
-    doc = svg.Document(*SIZE)
+    doc = vs.Document(*SIZE)
     doc.accessible_title("From the drawing")
     doc.accessible_description("What it shows")
-    back = svg.formats.reader("pdf").read(doc.export("pdf", title="Given"))
-    assert isinstance(back, svg.Document)
+    back = vs.formats.reader("pdf").read(doc.export("pdf", title="Given"))
+    assert isinstance(back, vs.Document)
     texts = {element.tag: element.text_content for element in back.root.iter() if element.tag in ("title", "desc")}
     assert texts == {"title": "Given", "desc": "What it shows"}

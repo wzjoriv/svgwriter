@@ -1,0 +1,13 @@
+# The project: `vecscript build` writes every output below into output/, `vecscript preview` shows them live.
+[project]
+name = "{{ project_name }}"
+entry = "main:icons"      # a dict of page functions: one icon each, named by its key
+size = [24, 24]           # the icon grid
+theme = "theme.toml"
+
+[outputs]
+formats = ["svg", "sprite", "png"]   # each icon, the sprite of all of them, and PNG previews
+png = { sizes = [96] }               # one PNG per icon, 96 pixels wide
+
+# `vecscript preview` settings go in a [preview] table: see the projects guide,
+# https://wzjoriv.github.io/vecscript/stable/guides/projects.html

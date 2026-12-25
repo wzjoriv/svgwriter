@@ -4,16 +4,16 @@ import json
 
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal import _platform
-from svgwriter._internal._platform import (
+import vecscript as vs
+from vecscript._internal import _platform
+from vecscript._internal._platform import (
     System,
     distro_system,
     install_hint,
     parse_os_release,
     system_packages_hint,
 )
-from svgwriter.tools.cli import main
+from vecscript.tools.cli import main
 
 RELEASES = {
     "debian": ('ID=debian\nPRETTY_NAME="Debian GNU/Linux 13 (trixie)"\n', "apt", "sudo apt install"),
@@ -67,7 +67,7 @@ def test_desktop_hints(family: str, manager: str, expected: str) -> None:
 def test_pyodide_has_no_programs_and_python_hints_use_pip() -> None:
     pyodide = System("pyodide", None, "Pyodide", None, None)
     assert install_hint("graphviz", pyodide).startswith("not available in Pyodide")
-    assert install_hint("ipywidgets", pyodide) == "pip install 'pysvgwriter[widget]'"
+    assert install_hint("ipywidgets", pyodide) == "pip install 'vecscript[widget]'"
     assert install_hint("skia", pyodide) == "not available in Pyodide; drawing goes through CanvasKit there, fetched on first use"
     assert install_hint("lcms2", pyodide) == "pip install python-lcms2"
 
@@ -78,8 +78,8 @@ def test_mermaid_hint_installs_node_then_the_cli() -> None:
 
 
 def test_capabilities_summary() -> None:
-    found = svg.capabilities()
-    assert found is svg.capabilities()
+    found = vs.capabilities()
+    assert found is vs.capabilities()
     assert found["skia"].available and found["skia"].version
     assert {"harfbuzz", "lcms2", "ffmpeg", "latex", "mermaid", "graphviz", "inkscape", "ipywidgets",
             "fonttools"} <= set(found)
@@ -91,7 +91,7 @@ def test_capabilities_summary() -> None:
 def test_executables_follow_the_environment(monkeypatch: pytest.MonkeyPatch, tmp_path) -> None:
     program = tmp_path / "dot.exe"
     program.write_bytes(b"")
-    monkeypatch.setenv("SVGWRITER_DOT", str(program))
+    monkeypatch.setenv("VECSCRIPT_DOT", str(program))
     assert _platform.find_executable("dot") == str(program) and _platform.available("graphviz")
 
 
@@ -110,7 +110,7 @@ def test_inkscape_is_found_in_its_install_folder_when_not_on_path(
     program.parent.mkdir(parents=True)
     program.write_text("")
     program.chmod(0o755)
-    monkeypatch.delenv("SVGWRITER_INKSCAPE", raising=False)
+    monkeypatch.delenv("VECSCRIPT_INKSCAPE", raising=False)
     monkeypatch.setenv(variable, str(tmp_path))
     monkeypatch.setenv("USERPROFILE", str(tmp_path))
     monkeypatch.setattr(_platform._capabilities.shutil, "which", lambda name: None)
@@ -140,11 +140,11 @@ def test_doctor_table_and_json(capsys: pytest.CaptureFixture[str]) -> None:
 
 def test_cache_and_temp_dirs() -> None:
     assert _platform.temp_dir().is_dir()
-    assert "svgwriter" in str(_platform.cache_dir())
+    assert "vecscript" in str(_platform.cache_dir())
 
 
 def test_an_override_that_does_not_exist_is_not_found(tmp_path, monkeypatch) -> None:
-    from svgwriter._internal._platform import find_executable
+    from vecscript._internal._platform import find_executable
 
-    monkeypatch.setenv("SVGWRITER_FFMPEG", str(tmp_path / "missing"))
+    monkeypatch.setenv("VECSCRIPT_FFMPEG", str(tmp_path / "missing"))
     assert find_executable("ffmpeg") is None

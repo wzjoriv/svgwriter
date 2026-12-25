@@ -7,8 +7,8 @@ from functools import cache
 
 import numpy as np
 
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 
 FRAME = (1280, 720)
 """Size of the picture, in pixels."""
@@ -88,9 +88,9 @@ class Stage:
         self.view = scene3d.View3D(world, camera, width=FRAME[0], height=FRAME[1], seam=0.75)
         self.world = world
 
-    def planks(self) -> svg.Group:
+    def planks(self) -> vs.Group:
         """The seams between the table's planks, running left to right, broken where the mat covers them."""
-        seams = svg.Group(opacity=0.35)
+        seams = vs.Group(opacity=0.35)
         width, depth, _ = TABLE
         far, near = -depth / 2 + TABLE_SHIFT, depth / 2 + TABLE_SHIFT
         z = far + PLANK
@@ -110,7 +110,7 @@ class Stage:
         """The world *points* projected, for a polygon or polyline in the picture."""
         return [(float(p[0]), float(p[1])) for p in (self.at(point) for point in points)]
 
-    def decal(self, item: svg.Element, width: float, height: float, where: Placement) -> svg.Element:
+    def decal(self, item: vs.Element, width: float, height: float, where: Placement) -> vs.Element:
         """*item*, drawn in a *width* by *height* box, mapped onto the rectangle *where*.
 
         The map is the affine one that matches the rectangle's center and the midpoints of its edges: close to
@@ -121,9 +121,9 @@ class Stage:
         u = (self.at(where.center + a) - self.at(where.center - a)) / width
         v = (self.at(where.center + d) - self.at(where.center - d)) / height
         origin = middle - u * width / 2 - v * height / 2
-        return item.apply(svg.Matrix(u[0], u[1], v[0], v[1], origin[0], origin[1]))
+        return item.apply(vs.Matrix(u[0], u[1], v[0], v[1], origin[0], origin[1]))
 
-    def shadow(self, where: Placement, *, darkness: float = 0.4) -> svg.Group:
+    def shadow(self, where: Placement, *, darkness: float = 0.4) -> vs.Group:
         """The shadow of the rectangle *where* on the mat: tight under a card that lies on it, larger, fainter
         and farther off as the card rises.
 
@@ -133,7 +133,7 @@ class Stage:
         lift = max(float(where.center[1]) - MAT_TOP, 0.0)
         middle = vec(where.center[0] + lift * 0.18, MAT_TOP, where.center[2] + lift * 0.3)
         flat_center = vec(where.center[0], MAT_TOP, where.center[2])
-        shade = svg.Group()
+        shade = vs.Group()
         for layer in range(SHADOW_LAYERS):
             grow = 1.0 + (0.015 + lift * 0.3) * (SHADOW_LAYERS - layer) / SHADOW_LAYERS
             footprint = [middle + (vec(corner[0], MAT_TOP, corner[2]) - flat_center) * grow

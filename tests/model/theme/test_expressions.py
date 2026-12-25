@@ -4,19 +4,19 @@ from pathlib import Path
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.errors import ThemeError
-from svgwriter.model.theme import Palette
-from svgwriter.model.theme._constants import MAX_EXPRESSION_DEPTH, MAX_EXPRESSION_LENGTH, MAX_REFERENCE_DEPTH
-from svgwriter.model.theme._expression import evaluate, is_expression
+import vecscript as vs
+from vecscript.errors import ThemeError
+from vecscript.model.theme import Palette
+from vecscript.model.theme._constants import MAX_EXPRESSION_DEPTH, MAX_EXPRESSION_LENGTH, MAX_REFERENCE_DEPTH
+from vecscript.model.theme._expression import evaluate, is_expression
 
 pytestmark = pytest.mark.pure
 
-LIGHT = svg.themes.get("default")
+LIGHT = vs.themes.get("default")
 SIZES = {"fonts.sizes.text": 14.0, "fonts.sizes.caption": 11.0}
 
 
-def palette_value(expression: str) -> svg.Color:
+def palette_value(expression: str) -> vs.Color:
     return Palette({**LIGHT.palette.sources, "x": "=" + expression}).x
 
 
@@ -34,25 +34,25 @@ def value(expression: str) -> object:
 
 class TestColors:
     @pytest.mark.parametrize(("expression", "expected"), [
-        ("lighten(#204060, 0.2)", svg.Color.from_string("#204060").lighten(0.2)),
-        ("darken(navy, 0.5)", svg.Color.from_string("navy").darken(0.5)),
-        ("tint(#0f766e, 0.3)", svg.Color.from_string("#0f766e").tint(0.3)),
-        ("shade(#0f766e, 0.3)", svg.Color.from_string("#0f766e").shade(0.3)),
-        ("mix(red, blue)", svg.Color.from_string("red").mix("blue")),
-        ("mix(red, blue, 0.25, 'oklch')", svg.Color.from_string("red").mix("blue", 0.25, space="oklch")),
-        ('mix(red, blue, 0.25, "oklab")', svg.Color.from_string("red").mix("blue", 0.25, space="oklab")),
-        ("alpha(oklch(62.8% 0.2577 29.23), 0.5)", svg.Color.from_string("oklch(62.8% 0.2577 29.23)").with_alpha(0.5)),
-        ("saturate(hsl(200, 40%, 50%), 0.3)", svg.Color.from_string("hsl(200, 40%, 50%)").saturate(0.3)),
-        ("desaturate(rgb(200 30 30 / 0.5), 0.3)", svg.Color.from_string("rgb(200 30 30 / 0.5)").desaturate(0.3)),
-        ("hue_rotate(#ff0000, 120)", svg.Color.from_string("#ff0000").hue_rotate(120)),
-        ("complement(teal)", svg.Color.from_string("teal").complement()),
-        ("grayscale(color(display-p3 1 0 0))", svg.Color.from_string("color(display-p3 1 0 0)").grayscale()),
-        ("invert(device-cmyk(0 1 1 0))", svg.Color.from_string("device-cmyk(0 1 1 0)").invert()),
-        ("readable(#fbbf24)", svg.Color.from_string("#fbbf24").readable()),
-        ("readable(#fbbf24, '#1f2933', white)", svg.Color.from_string("#fbbf24").readable("#1f2933", "white")),
-        ("if(is_dark(#111111), white, black)", svg.Color.from_string("white")),
+        ("lighten(#204060, 0.2)", vs.Color.from_string("#204060").lighten(0.2)),
+        ("darken(navy, 0.5)", vs.Color.from_string("navy").darken(0.5)),
+        ("tint(#0f766e, 0.3)", vs.Color.from_string("#0f766e").tint(0.3)),
+        ("shade(#0f766e, 0.3)", vs.Color.from_string("#0f766e").shade(0.3)),
+        ("mix(red, blue)", vs.Color.from_string("red").mix("blue")),
+        ("mix(red, blue, 0.25, 'oklch')", vs.Color.from_string("red").mix("blue", 0.25, space="oklch")),
+        ('mix(red, blue, 0.25, "oklab")', vs.Color.from_string("red").mix("blue", 0.25, space="oklab")),
+        ("alpha(oklch(62.8% 0.2577 29.23), 0.5)", vs.Color.from_string("oklch(62.8% 0.2577 29.23)").with_alpha(0.5)),
+        ("saturate(hsl(200, 40%, 50%), 0.3)", vs.Color.from_string("hsl(200, 40%, 50%)").saturate(0.3)),
+        ("desaturate(rgb(200 30 30 / 0.5), 0.3)", vs.Color.from_string("rgb(200 30 30 / 0.5)").desaturate(0.3)),
+        ("hue_rotate(#ff0000, 120)", vs.Color.from_string("#ff0000").hue_rotate(120)),
+        ("complement(teal)", vs.Color.from_string("teal").complement()),
+        ("grayscale(color(display-p3 1 0 0))", vs.Color.from_string("color(display-p3 1 0 0)").grayscale()),
+        ("invert(device-cmyk(0 1 1 0))", vs.Color.from_string("device-cmyk(0 1 1 0)").invert()),
+        ("readable(#fbbf24)", vs.Color.from_string("#fbbf24").readable()),
+        ("readable(#fbbf24, '#1f2933', white)", vs.Color.from_string("#fbbf24").readable("#1f2933", "white")),
+        ("if(is_dark(#111111), white, black)", vs.Color.from_string("white")),
     ])
-    def test_functions(self, expression: str, expected: svg.Color) -> None:
+    def test_functions(self, expression: str, expected: vs.Color) -> None:
         assert palette_value(expression) == expected
 
     def test_references_follow_their_source(self) -> None:
@@ -60,12 +60,12 @@ class TestColors:
                            "edge": "= mix({palette.ink}, {palette.paper}, 0.6, 'oklab')"})
         assert palette.label.hex == "#ffffff"
         assert palette.replace(ink="#fde68a").label.hex == "#000000"
-        assert palette.edge == svg.Color.from_string("#0f766e").mix("white", 0.6, space="oklab")
+        assert palette.edge == vs.Color.from_string("#0f766e").mix("white", 0.6, space="oklab")
 
     def test_builtin_derived_entries(self) -> None:
         sources = LIGHT.palette.sources
         assert sources["on_primary"] == "=readable({palette.primary}, {palette.background}, {palette.foreground})"
-        assert LIGHT.palette.on_primary.hex == "#ffffff" and svg.themes.get("default").dark.palette.on_primary.hex == "#042f2e"
+        assert LIGHT.palette.on_primary.hex == "#ffffff" and vs.themes.get("default").dark.palette.on_primary.hex == "#042f2e"
         assert LIGHT.palette.border == LIGHT.palette.foreground.mix(LIGHT.palette.background, 0.7)
         assert LIGHT.palette.shadow == LIGHT.palette.foreground.with_alpha(0.2)
 
@@ -165,7 +165,7 @@ class TestHostileInput:
             role_value(text, "stroke-width")
         toml = f"[roles.probe]\nstroke-width = '''={text}'''\n"
         with pytest.raises(ThemeError, match=f"roles.probe.stroke-width: .*{message}"):
-            svg.Theme.from_toml(toml)
+            vs.Theme.from_toml(toml)
 
     @pytest.mark.parametrize("text", [h[0] for h in HOSTILE if "{" not in h[0]])
     def test_without_mark_is_inert_text(self, text: str) -> None:
@@ -244,8 +244,8 @@ def test_errors_name_the_file(tmp_path: Path) -> None:
     path = tmp_path / "bad.toml"
     path.write_text('[palette]\naccent = "=lighten({palette.primary}, 5)"\n', encoding="utf-8")
     with pytest.raises(ThemeError, match=r"bad\.toml: palette\.accent: lighten\(\): argument 2"):
-        svg.Theme.open(path)
+        vs.Theme.open(path)
 
 
 def test_hue_shift_of_older_theme_files_still_reads() -> None:
-    assert palette_value("hue_shift(#ff0000, 120)") == svg.Color.from_string("#ff0000").hue_rotate(120)
+    assert palette_value("hue_shift(#ff0000, 120)") == vs.Color.from_string("#ff0000").hue_rotate(120)

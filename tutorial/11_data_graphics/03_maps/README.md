@@ -7,7 +7,7 @@ Run it from this folder with ``python maps.py``, or open ``maps.ipynb``. Nothing
 is plain data. Shapely and geopandas shapes work the same way when you have them.
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 ```
 
 GeoJSON describes places with coordinates: a `Polygon` is an area (its second ring is a hole), a
@@ -19,9 +19,9 @@ ISLAND = [[0, 0], [3, -0.4], [5.5, 0.6], [6, 2.6], [4.4, 4.2], [1.6, 3.8], [-0.3
 LAKE = [[2.2, 1.6], [3.2, 1.4], [3.5, 2.2], [2.6, 2.6], [2.2, 1.6]]
 island = {"type": "Feature", "id": "island", "properties": {"name": "Pebble Island"},
           "geometry": {"type": "Polygon", "coordinates": [ISLAND, LAKE]}}
-shape = svg.geo.draw(island, scale=60)
+shape = vs.geo.draw(island, scale=60)
 shape.update(fill="#bbf7d0", stroke="#15803d", stroke_width=2)
-svg.Document.from_object(shape)
+vs.Document.from_object(shape)
 ```
 
 <p align="center"><img src="outputs/03-1.svg" alt="Figure 1 of Maps" width="380"></p>
@@ -48,11 +48,11 @@ the page, goes behind everything with `to_back`.
 
 ```python
 FONT = "Arial, Helvetica, sans-serif"
-world = svg.Document()
+world = vs.Document()
 world.add(shape)
-world.add(svg.geo.draw(river, scale=60)).update(fill="none", stroke="#0284c7", stroke_width=3,
+world.add(vs.geo.draw(river, scale=60)).update(fill="none", stroke="#0284c7", stroke_width=3,
                                                  stroke_linecap="round")
-places = world.add(svg.geo.draw(towns, scale=60, radius=5))
+places = world.add(vs.geo.draw(towns, scale=60, radius=5))
 for town in places:
     town.update(fill="#b91c1c", stroke="white", stroke_width=1.5)
     name = world.text(town.label, font_size=12, fill="#1f2937", font_family=FONT)
@@ -71,13 +71,13 @@ the towns again.
 
 ```python
 world.save("03_map.svg")
-town_map = svg.Document()
+town_map = vs.Document()
 for feature in towns["features"]:
-    town_map.add(svg.geo.draw(feature, scale=60))
+    town_map.add(vs.geo.draw(feature, scale=60))
 town_map.save("03_towns.geojson", scale=60)
-back = svg.Document.open("03_towns.geojson")
+back = vs.Document.open("03_towns.geojson")
 print([town.label for town in back])
-print(svg.geo.features(town_map, scale=60)["features"][0]["geometry"])
+print(vs.geo.features(town_map, scale=60)["features"][0]["geometry"])
 ```
 
 ```text
@@ -85,14 +85,14 @@ print(svg.geo.features(town_map, scale=60)["features"][0]["geometry"])
 {'type': 'Point', 'coordinates': [2.0, 3.5]}
 ```
 
-`draw` keeps the coordinates as they are. `svg.geo.Map` projects longitude and latitude onto the page
+`draw` keeps the coordinates as they are. `vs.geo.Map` projects longitude and latitude onto the page
 instead, so distances come out true, and stacks land, water and places in layers styled by the theme.
 `add_layer(..., role=)` picks the look of data that has no map tags (the first layer also sets the region
 shown), `marker` puts a named dot on a place, and the scale bar measures the real distance. The Maps guide
 draws real towns from OpenStreetMap the same way.
 
 ```python
-atlas = svg.geo.Map(width=420, padding=24)
+atlas = vs.geo.Map(width=420, padding=24)
 atlas.add_layer(island, role="map.park")
 atlas.add_layer(river, role="map.waterway")
 for town in towns["features"]:

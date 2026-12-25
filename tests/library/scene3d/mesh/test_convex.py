@@ -3,10 +3,10 @@
 import numpy as np
 import pytest
 
-from svgwriter import scene3d
-from svgwriter._internal._typography._bundled import BUNDLED_FAMILY as FONT
-from svgwriter.library.scene3d._outlines import caps, nest
-from svgwriter.library.scene3d.mesh._convex import convex_pieces, flat_corners
+from vecscript import scene3d
+from vecscript._internal._typography._bundled import BUNDLED_FAMILY as FONT
+from vecscript.library.scene3d._outlines import caps, nest
+from vecscript.library.scene3d.mesh._convex import convex_pieces, flat_corners
 
 pytestmark = pytest.mark.pure
 

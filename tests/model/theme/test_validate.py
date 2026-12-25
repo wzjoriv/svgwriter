@@ -2,13 +2,13 @@ from __future__ import annotations
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.errors import ThemeError
+import vecscript as vs
+from vecscript.errors import ThemeError
 
-LIGHT = svg.themes.get("default")
+LIGHT = vs.themes.get("default")
 
 
-def _role(**properties: object) -> svg.Theme:
+def _role(**properties: object) -> vs.Theme:
     return LIGHT.replace(roles={"x": {k.replace("_", "-"): v for k, v in properties.items()}})
 
 
@@ -25,7 +25,7 @@ class TestSafeValues:
 
     def test_toml_values_are_checked(self) -> None:
         with pytest.raises(ThemeError, match="not a safe CSS value"):
-            svg.Theme.from_toml('[roles.box]\nfont-family = "a} svg{display:none"\n')
+            vs.Theme.from_toml('[roles.box]\nfont-family = "a} svg{display:none"\n')
 
     def test_quoted_families_still_work(self) -> None:
         assert str(_role(font_family="Georgia, 'Times New Roman', serif").style("x")) == (
@@ -54,7 +54,7 @@ class TestPaints:
 
     def test_toml_colors_are_checked(self) -> None:
         with pytest.raises(ThemeError, match="'#ff' is not a color"):
-            svg.Theme.from_toml('[roles.box]\nfill = "#ff"\n')
+            vs.Theme.from_toml('[roles.box]\nfill = "#ff"\n')
 
 
 class TestPropertyNames:
@@ -64,7 +64,7 @@ class TestPropertyNames:
 
     def test_toml_typos_are_reported(self) -> None:
         with pytest.raises(ThemeError, match="unknown property 'strok'"):
-            svg.Theme.from_toml('[roles.box]\nstrok = "red"\n')
+            vs.Theme.from_toml('[roles.box]\nstrok = "red"\n')
 
     def test_role_geometry_and_presentation_properties_pass(self) -> None:
         assert _role(rx=4, paint_order="stroke", stroke_linecap="round").attributes("x") == {"rx": 4}

@@ -12,7 +12,7 @@ from Python frame by frame (lesson 3).
 
 import math
 
-import svgwriter as svg
+import vecscript as vs
 
 # %% [markdown]
 # The colors and the size of the title card. The ring is tipped by `TILT` degrees and is `SQUASH` times as
@@ -48,8 +48,8 @@ def half_ring(front: bool) -> str:
 # its own half: `front=True` while the moon is nearer us (the lower half), `front=False` on the far half.
 
 # %%
-@svg.registry.animation(per_frame=True)
-def orbit(element: svg.types.Drawable, seconds: float, *, front: bool = True, period: float = 4.0) -> None:
+@vs.registry.animation(per_frame=True)
+def orbit(element: vs.types.Drawable, seconds: float, *, front: bool = True, period: float = 4.0) -> None:
     """Circle round the planet, one turn per *period*, shown only on the near or the far half."""
     angle = 2 * math.pi * seconds / period
     element.matrix = element.home.matrix
@@ -65,24 +65,24 @@ def orbit(element: svg.types.Drawable, seconds: float, *, front: bool = True, pe
 # star wobbles with the built-in `wiggle`.
 
 # %%
-class Title(svg.video.Scene):
+class Title(vs.video.Scene):
     width, height, fps, duration = WIDTH, HEIGHT, 12, 4.0
 
-    def build(self, doc: svg.Document) -> None:
+    def build(self, doc: vs.Document) -> None:
         doc.rect(0, 0, WIDTH, HEIGHT, fill=SPACE)
         for index in range(40):
             x, y = (index * 137) % WIDTH, (index * 71 + index * index * 7) % HEIGHT
             if 196 < x < 392 and 70 < y < 150:  # keep the sky behind the words clear
                 continue
             doc.circle(x, y, 0.6 + index % 3 * 0.4, fill=TEXT, opacity=0.35 + index % 3 * 0.2)
-        halo = svg.RadialGradient(svg.Stop(0.55, "#7c3aed", stop_opacity=0.35), svg.Stop(1, "#7c3aed", stop_opacity=0))
+        halo = vs.RadialGradient(vs.Stop(0.55, "#7c3aed", stop_opacity=0.35), vs.Stop(1, "#7c3aed", stop_opacity=0))
         doc.circle(*CENTER, PLANET_R * 1.6, fill=halo)
-        moon = svg.RadialGradient(svg.Stop(0, "white"), svg.Stop(1, "#94a3b8"), cx=0.35, cy=0.3)
+        moon = vs.RadialGradient(vs.Stop(0, "white"), vs.Stop(1, "#94a3b8"), cx=0.35, cy=0.3)
         bands = []
         for front in (False, True):
             if front:
-                glow = svg.RadialGradient(svg.Stop(0, "#c4b5fd"), svg.Stop(0.55, "#7c3aed"),
-                                          svg.Stop(1, "#3b0764"), cx=0.35, cy=0.3, r=0.85)
+                glow = vs.RadialGradient(vs.Stop(0, "#c4b5fd"), vs.Stop(0.55, "#7c3aed"),
+                                          vs.Stop(1, "#3b0764"), cx=0.35, cy=0.3, r=0.85)
                 doc.circle(*CENTER, PLANET_R, fill=glow)
             color = GOLD if front else "#b7954a"
             for width, opacity in ((10, 0.25), (3, 1)):
@@ -98,7 +98,7 @@ class Title(svg.video.Scene):
                             letter_spacing=0.5)
         subtitle.below(title, gap=10, align="left")
         subtitle.animate.fade_in(0.6, begin=1.9)
-        star = doc.add(svg.paths.star(364, 42, 10, 4.5, fill=GOLD))
+        star = doc.add(vs.paths.star(364, 42, 10, 4.5, fill=GOLD))
         star.animate.wiggle(angle=15, period=0.5)
 
 

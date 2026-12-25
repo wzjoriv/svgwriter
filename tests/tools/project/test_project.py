@@ -7,9 +7,9 @@ from pathlib import Path
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.errors import ProjectError
+import vecscript as vs
 from tests.conftest import wellformed
+from vecscript.errors import ProjectError
 
 PNG_SIZE = slice(16, 24)
 
@@ -29,7 +29,7 @@ def check_output(path: Path) -> None:
     elif suffix == ".png":
         assert min(png_size(path)) > 0
     elif suffix == ".pdf":
-        assert path.read_bytes().startswith(b"%PDF") and svg.Document.open_all(path)
+        assert path.read_bytes().startswith(b"%PDF") and vs.Document.open_all(path)
     elif suffix == ".gif":
         assert path.read_bytes()[:6] == b"GIF89a"
     elif suffix == ".pptx":
@@ -38,10 +38,10 @@ def check_output(path: Path) -> None:
 
 
 GROWING_SCENE = """
-import svgwriter as svg
+import vecscript as vs
 
 
-class Grow(svg.video.Scene):
+class Grow(vs.video.Scene):
     duration = 1.0
 
     def build(self, doc):
@@ -59,31 +59,31 @@ outputs = [Grow]
 
 class TestPresets:
     def test_theme_file_is_applied(self, tmp_path: Path) -> None:
-        project = svg.Project.new(tmp_path / "themed")
+        project = vs.Project.new(tmp_path / "themed")
         (project.root / "theme.toml").write_text('extends = "dracula"\n[palette]\nprimary = "#123456"\n', encoding="utf-8")
         text = project.build(["svg"])[0].read_text(encoding="utf-8")
         assert "#123456" in text.lower()
 
     def test_theme_applies_to_scenes_made_on_import(self, tmp_path: Path) -> None:
-        project = svg.Project.new(tmp_path / "swept")
+        project = vs.Project.new(tmp_path / "swept")
         (project.root / "theme.toml").write_text('extends = "dracula"\n[roles.felt]\nfill = "#123456"\n', encoding="utf-8")
         (project.root / "main.py").write_text(
-            "import svgwriter as svg\n"
+            "import vecscript as vs\n"
             "def page(doc, size=10):\n    doc.rect(0, 0, size, size).as_role('felt')\n"
-            "sweep = svg.sweep(page, size=(10, 20), duration=0.5, fps=4)\n"
+            "sweep = vs.sweep(page, size=(10, 20), duration=0.5, fps=4)\n"
             "build = [page, sweep]\n", encoding="utf-8")
         written = project.build(["svg"])
         assert all("#123456" in path.read_text(encoding="utf-8").lower() for path in written)
 
     def test_custom_palette_colors_reach_scenes_while_they_are_written(self, tmp_path: Path) -> None:
-        project = svg.Project.new(tmp_path / "custom")
+        project = vs.Project.new(tmp_path / "custom")
         (project.root / "theme.toml").write_text('extends = "default"\n[palette]\nbar_track = "#123456"\n',
                                                  encoding="utf-8")
         (project.root / "main.py").write_text(
-            "import svgwriter as svg\n"
+            "import vecscript as vs\n"
             "def page(doc, size=10):\n"
-            "    doc.rect(0, 0, size, size, fill=svg.Theme.current().palette.bar_track)\n"
-            "sweep = svg.sweep(page, size=(10, 20), duration=0.5, fps=4)\n"
+            "    doc.rect(0, 0, size, size, fill=vs.Theme.current().palette.bar_track)\n"
+            "sweep = vs.sweep(page, size=(10, 20), duration=0.5, fps=4)\n"
             "build = [page, sweep]\n", encoding="utf-8")
         written = project.build(["svg", "gif"])
         assert len(written) == 4
@@ -92,13 +92,13 @@ class TestPresets:
     def test_fonts_are_registered(self, tmp_path: Path) -> None:
         from tests.conftest import box_font
 
-        project = svg.Project.new(tmp_path / "typed")
+        project = vs.Project.new(tmp_path / "typed")
         (project.root / "assets" / "fonts" / "box.ttf").write_bytes(box_font("ProjectBoxTest"))
         project.build(["svg"])
-        assert "ProjectBoxTest" in svg.registry.font
+        assert "ProjectBoxTest" in vs.registry.font
 
     def test_rebuild_sees_edits(self, tmp_path: Path) -> None:
-        project = svg.Project.new(tmp_path / "edit")
+        project = vs.Project.new(tmp_path / "edit")
         first = project.build(["svg"])[0].read_text(encoding="utf-8")
         main = project.root / "main.py"
         main.write_text(main.read_text(encoding="utf-8").replace("Edit main.py", "Changed text"), encoding="utf-8")
@@ -106,11 +106,11 @@ class TestPresets:
         assert "Changed text" not in first and "Changed text" in second
 
     def test_each_format_builds_its_scene_afresh(self, tmp_path: Path) -> None:
-        project = svg.Project.new(tmp_path / "fresh")
+        project = vs.Project.new(tmp_path / "fresh")
         (project.root / "main.py").write_text(GROWING_SCENE, encoding="utf-8")
-        manifest = project.root / "svgwriter.toml"
+        manifest = project.root / "vecscript.toml"
         manifest.write_text(manifest.read_text(encoding="utf-8").replace('"main:build"', '"main:outputs"'), encoding="utf-8")
-        project = svg.Project.load(project.root)
+        project = vs.Project.load(project.root)
         alone = project.build(["svg"])[0].read_text(encoding="utf-8")
         project.build(["gif", "svg"])
         assert (project.root / "output" / "fresh.svg").read_text(encoding="utf-8") == alone
@@ -118,44 +118,44 @@ class TestPresets:
     def test_register_preset_extends(self, tmp_path: Path) -> None:
         folder = tmp_path / "badge-preset"
         folder.mkdir()
-        (folder / "svgwriter.toml").write_text('[project]\nname = "{{ project_name }}"\nsize = "icon"\n'
+        (folder / "vecscript.toml").write_text('[project]\nname = "{{ project_name }}"\nsize = "icon"\n'
                                                '[outputs]\nformats = ["svg"]\n', encoding="utf-8")
-        svg.registry.project_preset.register(svg.Project.Preset("badge", "A square icon", folder, extends="blank"))
+        vs.registry.project_preset.register(vs.Project.Preset("badge", "A square icon", folder, extends="blank"))
         try:
-            assert "badge" in svg.Project.presets.list()
-            project = svg.Project.new(tmp_path / "logo", preset="badge")
+            assert "badge" in vs.Project.presets.list()
+            project = vs.Project.new(tmp_path / "logo", preset="badge")
             assert (project.root / "components" / "title_block.py").is_file()
             assert [path.name for path in project.build()] == ["logo.svg"]
         finally:
-            svg.registry.project_preset.unregister("badge")
+            vs.registry.project_preset.unregister("badge")
 
 
 class TestConfig:
-    def test_svgwriter_toml_wins_over_pyproject(self, tmp_path: Path) -> None:
-        (tmp_path / "svgwriter.toml").write_text('[project]\nname = "own"\n', encoding="utf-8")
-        (tmp_path / "pyproject.toml").write_text('[tool.svgwriter.project]\nname = "table"\n', encoding="utf-8")
-        assert svg.Project.load(tmp_path).name == "own"
+    def test_vecscript_toml_wins_over_pyproject(self, tmp_path: Path) -> None:
+        (tmp_path / "vecscript.toml").write_text('[project]\nname = "own"\n', encoding="utf-8")
+        (tmp_path / "pyproject.toml").write_text('[tool.vecscript.project]\nname = "table"\n', encoding="utf-8")
+        assert vs.Project.load(tmp_path).name == "own"
 
     def test_pyproject_table(self, tmp_path: Path) -> None:
-        (tmp_path / "pyproject.toml").write_text('[project]\nname = "pkg"\n[tool.svgwriter.project]\nname = "table"\n'
-                                                 'size = "letter"\n[tool.svgwriter.outputs]\nformats = ["pdf"]\n',
+        (tmp_path / "pyproject.toml").write_text('[project]\nname = "pkg"\n[tool.vecscript.project]\nname = "table"\n'
+                                                 'size = "letter"\n[tool.vecscript.outputs]\nformats = ["pdf"]\n',
                                                  encoding="utf-8")
         nested = tmp_path / "nested"
         nested.mkdir()
-        project = svg.Project.load(nested)
+        project = vs.Project.load(nested)
         assert project.name == "table" and project.config.size == "letter" and project.config.formats == ("pdf",)
         assert project.root == tmp_path.resolve()
 
     def test_pyproject_without_table_is_skipped(self, tmp_path: Path) -> None:
-        (tmp_path / "svgwriter.toml").write_text('[project]\nname = "outer"\n', encoding="utf-8")
+        (tmp_path / "vecscript.toml").write_text('[project]\nname = "outer"\n', encoding="utf-8")
         inner = tmp_path / "inner"
         inner.mkdir()
         (inner / "pyproject.toml").write_text('[project]\nname = "pkg"\n', encoding="utf-8")
-        assert svg.Project.load(inner).name == "outer"
+        assert vs.Project.load(inner).name == "outer"
 
     def test_no_manifest(self, tmp_path: Path) -> None:
-        with pytest.raises(ProjectError, match="svgwriter new"):
-            svg.Project.load(tmp_path)
+        with pytest.raises(ProjectError, match="vecscript new"):
+            vs.Project.load(tmp_path)
 
     @pytest.mark.parametrize(("text", "message"), [
         ('[project]\nentyr = "main:build"\n', r"unknown key project\.'entyr'"),
@@ -164,28 +164,28 @@ class TestConfig:
         ('[project]\nsize = "a44"\n', "did you mean 'a4'"),
         ('[project]\nsize = 3\n', "project.size is a size name"),
         ('[colors]\n', "unknown key 'colors'"),
-        ('[project\n', "svgwriter.toml"),
+        ('[project\n', "vecscript.toml"),
     ])
     def test_bad_manifest_names_file_and_key(self, tmp_path: Path, text: str, message: str) -> None:
-        (tmp_path / "svgwriter.toml").write_text(text, encoding="utf-8")
+        (tmp_path / "vecscript.toml").write_text(text, encoding="utf-8")
         with pytest.raises(ProjectError, match=message) as raised:
-            svg.Project.load(tmp_path)
-        assert "svgwriter.toml" in str(raised.value)
+            vs.Project.load(tmp_path)
+        assert "vecscript.toml" in str(raised.value)
 
 
 class TestErrors:
     def test_unknown_preset_lists_presets(self, tmp_path: Path) -> None:
         with pytest.raises(ProjectError, match="did you mean 'poster'.*blank, poster, slides, animation"):
-            svg.Project.new(tmp_path / "x", preset="postr")
+            vs.Project.new(tmp_path / "x", preset="postr")
 
     def test_folder_must_be_new(self, tmp_path: Path) -> None:
         (tmp_path / "taken").mkdir()
         (tmp_path / "taken" / "file.txt").write_text("x", encoding="utf-8")
         with pytest.raises(ProjectError, match="not empty"):
-            svg.Project.new(tmp_path / "taken")
+            vs.Project.new(tmp_path / "taken")
 
     def test_missing_entry_module_and_object(self, tmp_path: Path) -> None:
-        project = svg.Project.new(tmp_path / "broken")
+        project = vs.Project.new(tmp_path / "broken")
         (project.root / "main.py").unlink()
         with pytest.raises(ProjectError, match="no module 'main'"):
             project.build()
@@ -202,26 +202,26 @@ class TestErrors:
         elsewhere.__file__ = str(tmp_path / "other" / "main.py")
         elsewhere.build = lambda doc: doc  # type: ignore[attr-defined]
         monkeypatch.setitem(sys.modules, "main", elsewhere)
-        project = svg.Project.new(tmp_path / "broken")
+        project = vs.Project.new(tmp_path / "broken")
         (project.root / "main.py").unlink()
         with pytest.raises(ProjectError, match="no module 'main'"):
             project.build()
         assert sys.modules["main"] is elsewhere
 
     def test_entry_of_the_wrong_kind(self, tmp_path: Path) -> None:
-        project = svg.Project.new(tmp_path / "odd")
+        project = vs.Project.new(tmp_path / "odd")
         (project.root / "main.py").write_text("build = 42\n", encoding="utf-8")
         with pytest.raises(ProjectError, match="gives int"):
             project.build()
 
     def test_import_errors_inside_the_project_surface(self, tmp_path: Path) -> None:
-        project = svg.Project.new(tmp_path / "deps")
+        project = vs.Project.new(tmp_path / "deps")
         (project.root / "main.py").write_text("import not_installed_module_xyz\n", encoding="utf-8")
         with pytest.raises(ModuleNotFoundError, match="not_installed_module_xyz"):
             project.build()
 
     def test_missing_theme_file(self, tmp_path: Path) -> None:
-        project = svg.Project.new(tmp_path / "plain")
+        project = vs.Project.new(tmp_path / "plain")
         (project.root / "theme.toml").unlink()
         with pytest.raises(ProjectError, match="no file 'theme.toml'"):
             project.build()
@@ -234,10 +234,10 @@ NOTEBOOK = importlib.util.find_spec("nbclient") is not None and importlib.util.f
 @pytest.mark.skipif(not NOTEBOOK, reason="needs the notebook extra (nbclient, ipykernel)")
 class TestNotebook:
     def test_cli_build_runs_the_notebook(self, tmp_path: Path) -> None:
-        project = svg.Project.new(tmp_path / "nb", notebook=True)
+        project = vs.Project.new(tmp_path / "nb", notebook=True)
         assert project.config.entry == "main.ipynb:build" and not (project.root / "main.py").exists()
         cells = json.loads((project.root / "main.ipynb").read_text(encoding="utf-8"))["cells"]
-        assert cells[-1]["source"] == "project = svg.Project.load()\nproject.preview()"
+        assert cells[-1]["source"] == "project = vs.Project.load()\nproject.preview()"
         assert not any('__name__ == "__main__"' in cell["source"] for cell in cells)
         written = project.build()
         assert [path.name for path in written] == ["nb.svg", "nb.png"]
@@ -248,7 +248,7 @@ class TestNotebook:
         import nbformat
         from nbclient import NotebookClient
 
-        project = svg.Project.new(tmp_path / "scene", preset="animation", notebook=True)
+        project = vs.Project.new(tmp_path / "scene", preset="animation", notebook=True)
         notebook = nbformat.read(project.root / "main.ipynb", as_version=4)
         NotebookClient(notebook, timeout=300, resources={"metadata": {"path": str(project.root)}}).execute()
         html = notebook.cells[-1].outputs[0]["data"]["text/html"]
@@ -257,7 +257,7 @@ class TestNotebook:
 
 class TestPreview:
     def test_preview_html(self, tmp_path: Path) -> None:
-        shown = svg.Project.new(tmp_path / "card", preset="poster").preview(["svg", "pdf"])
+        shown = vs.Project.new(tmp_path / "card", preset="poster").preview(["svg", "pdf"])
         html = shown._repr_html_()
         assert [path.name for path in shown.paths] == ["card.svg", "card.pdf"]
         assert html.count("<img") == 2 and "card.pdf" in html and "Preview of 2 files" in repr(shown)
@@ -268,9 +268,9 @@ class TestPreview:
         import time
         import urllib.request
 
-        from svgwriter.tools.project._server import LiveProject, LiveServer
+        from vecscript.tools.project._server import LiveProject, LiveServer
 
-        project = svg.Project.new(tmp_path / "live")
+        project = vs.Project.new(tmp_path / "live")
         server = LiveServer(LiveProject(project.root), 0)
         thread = threading.Thread(target=server.serve, kwargs={"open_browser": False}, daemon=True)
         thread.start()
@@ -300,13 +300,13 @@ class TestPreview:
 class TestCli:
     def test_new_build_presets(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
                                capsys: pytest.CaptureFixture[str]) -> None:
-        from svgwriter.tools.cli import main
+        from vecscript.tools.cli import main
 
         monkeypatch.chdir(tmp_path)
         assert main(["presets"]) == 0
         assert "poster" in capsys.readouterr().out
         assert main(["new", "flyer", "--preset", "poster"]) == 0
-        assert "svgwriter preview" in capsys.readouterr().out
+        assert "vecscript preview" in capsys.readouterr().out
         assert main(["build", "--path", "flyer", "--format", "svg"]) == 0
         assert capsys.readouterr().out.strip().endswith("flyer.svg")
         assert main(["new", "flyer", "--preset", "poster"]) == 2
@@ -314,17 +314,17 @@ class TestCli:
 
     def test_build_outside_a_project(self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
                                      capsys: pytest.CaptureFixture[str]) -> None:
-        from svgwriter.tools.cli import main
+        from vecscript.tools.cli import main
 
         monkeypatch.chdir(tmp_path)
         assert main(["build"]) == 2
-        assert "no svgwriter.toml" in capsys.readouterr().err
+        assert "no vecscript.toml" in capsys.readouterr().err
 
 
 def test_the_old_ffmpeg_output_option_names_encoder(tmp_path: Path) -> None:
-    from svgwriter.tools.project._build import _write_scene
+    from vecscript.tools.project._build import _write_scene
 
-    class Still(svg.video.Scene):
+    class Still(vs.video.Scene):
         width, height, duration = 4, 4, 0.5
 
     with pytest.raises(ProjectError, match='ffmpeg is now encoder = "ffmpeg"'):

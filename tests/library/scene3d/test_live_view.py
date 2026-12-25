@@ -4,8 +4,8 @@ import warnings
 
 import pytest
 
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 
 SIZE = 120.0
 
@@ -14,10 +14,10 @@ def _camera() -> scene3d.PerspectiveCamera:
     return scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25, distance=6)
 
 
-def _scene() -> tuple[scene3d.World, scene3d.Mesh, svg.Document, scene3d.View3D]:
+def _scene() -> tuple[scene3d.World, scene3d.Mesh, vs.Document, scene3d.View3D]:
     world = scene3d.World(ground=0)
     crate = world.add(scene3d.box(material=scene3d.Lambert("tomato"))).translate(0, 0.5, 0)
-    doc = svg.Document(SIZE, SIZE)
+    doc = vs.Document(SIZE, SIZE)
     view = doc.add(scene3d.View3D(world, _camera(), width=SIZE, height=SIZE))
     return world, crate, doc, view
 
@@ -28,9 +28,9 @@ def _counting() -> list[int]:
 
     def draw(job: scene3d.renderers.RenderJob) -> scene3d.renderers.RenderResult:
         calls.append(len(job.world.children))
-        return scene3d.renderers.RenderResult([svg.rect(0, 0, job.width, job.height)])
+        return scene3d.renderers.RenderResult([vs.rect(0, 0, job.width, job.height)])
 
-    svg.registry.renderer3d(draw, name="zz-count")
+    vs.registry.renderer3d(draw, name="zz-count")
     return calls
 
 
@@ -43,14 +43,14 @@ def test_a_view_is_drawn_when_first_read_not_when_made() -> None:
         assert calls == []
         assert len(view) == 1 and calls == [1]
     finally:
-        svg.registry.renderer3d.unregister("zz-count")
+        vs.registry.renderer3d.unregister("zz-count")
 
 
 def test_an_unchanged_world_is_drawn_once() -> None:
     _, _, doc, view = _scene()
     drawn = list(view.faces)
     first = doc.to_string()
-    doc.add(svg.text("label").below(view))
+    doc.add(vs.text("label").below(view))
     assert doc.to_string() != first
     assert all(now is before for now, before in zip(view.faces, drawn, strict=True))
 
@@ -99,15 +99,15 @@ def test_measures_follow_the_world() -> None:
 def test_edits_to_the_faces_last_until_the_world_changes() -> None:
     _, crate, doc, view = _scene()
     view.faces[0].fill = "lime"
-    with pytest.warns(svg.errors.ComponentWarning, match="saved as plain SVG"):
+    with pytest.warns(vs.errors.ComponentWarning, match="saved as plain SVG"):
         assert "lime" in doc.to_string()
     crate.rotate_y(10)
-    with pytest.warns(svg.errors.ComponentWarning, match="replaces those edits"):
+    with pytest.warns(vs.errors.ComponentWarning, match="replaces those edits"):
         assert "lime" not in doc.to_string()
 
 
 def test_a_view_in_a_dark_document_tells_its_theme_repaint_from_an_edit() -> None:
-    doc = svg.Document(SIZE, SIZE, color_scheme="dark")
+    doc = vs.Document(SIZE, SIZE, color_scheme="dark")
     view = doc.add(scene3d.View3D(scene3d.box(material=scene3d.Flat("background")), _camera(), width=SIZE,
                                   height=SIZE))
     with warnings.catch_warnings():
@@ -115,7 +115,7 @@ def test_a_view_in_a_dark_document_tells_its_theme_repaint_from_an_edit() -> Non
         doc.to_string()
         doc.to_string()
     view.faces[0].fill = "lime"
-    with pytest.warns(svg.errors.ComponentWarning, match="saved as plain SVG"):
+    with pytest.warns(vs.errors.ComponentWarning, match="saved as plain SVG"):
         assert "lime" in doc.to_string()
 
 
@@ -123,7 +123,7 @@ def test_a_redraw_that_drops_edits_warns_once() -> None:
     _, crate, _, view = _scene()
     view.faces[0].fill = "lime"
     crate.rotate_y(10)
-    with pytest.warns(svg.errors.ComponentWarning, match=r"view\.plain\(\)"):
+    with pytest.warns(vs.errors.ComponentWarning, match=r"view\.plain\(\)"):
         _ = view.bbox
     crate.rotate_y(10)
     with warnings.catch_warnings():
@@ -147,9 +147,9 @@ def test_a_plain_copy_keeps_its_edits_when_the_world_changes() -> None:
     frozen = view.plain()
     crate.rotate_y(10)
     with warnings.catch_warnings():
-        warnings.simplefilter("ignore", svg.errors.ComponentWarning)
+        warnings.simplefilter("ignore", vs.errors.ComponentWarning)
         _ = view.faces
-    assert type(frozen) is svg.Group and "lime" in frozen.to_string()
+    assert type(frozen) is vs.Group and "lime" in frozen.to_string()
 
 
 def test_restyled_edge_lines_are_no_edit_and_keep_their_style_across_redraws() -> None:
@@ -224,10 +224,10 @@ def test_a_copy_of_a_view_with_edge_lines_has_its_own_lines() -> None:
 
 
 def test_a_changed_world_still_follows_the_document_theme() -> None:
-    dark = svg.themes.default.dark.palette["accent"].hex.lower()
+    dark = vs.themes.default.dark.palette["accent"].hex.lower()
     world = scene3d.World()
     crate = world.add(scene3d.box(material=scene3d.Flat("accent")))
-    doc = svg.Document(SIZE, SIZE, color_scheme="dark")
+    doc = vs.Document(SIZE, SIZE, color_scheme="dark")
     doc.add(scene3d.View3D(world, _camera(), width=SIZE, height=SIZE))
     assert dark in doc.to_string().lower()
     crate.rotate_y(25)
@@ -236,7 +236,7 @@ def test_a_changed_world_still_follows_the_document_theme() -> None:
 
 def test_a_reopened_view_shows_changes_to_its_world() -> None:
     _, _, doc, _ = _scene()
-    opened = svg.Document.from_string(doc.to_string())
+    opened = vs.Document.from_string(doc.to_string())
     view = opened.root[-1]
     assert isinstance(view, scene3d.View3D)
     before = opened.to_string()
@@ -255,22 +255,22 @@ def test_a_world_that_grows_past_the_limit_switches_to_raster_once() -> None:
         assert view.renderer == "raster"
         world.children[0].translate(0.1, 0, 0)
         assert view.renderer == "raster"
-    assert len([w for w in caught if w.category is svg.errors.ExportLossWarning]) == 1
+    assert len([w for w in caught if w.category is vs.errors.ExportLossWarning]) == 1
 
 
 def test_view_sizes_take_lengths() -> None:
     view = scene3d.View3D(scene3d.box(), _camera(), width="2in", height="1in", seam="0.5px", background="white")
-    assert view.bbox == svg.BBox(0, 0, 192, 96)
+    assert view.bbox == vs.BBox(0, 0, 192, 96)
     with pytest.raises(ValueError, match="absolute unit"):
         scene3d.View3D(scene3d.box(), _camera(), width="50%")
 
 
 def test_a_copy_in_a_dark_document_paints_its_own_world() -> None:
-    dark = svg.themes.default.dark.palette["accent"].hex.lower()
+    dark = vs.themes.default.dark.palette["accent"].hex.lower()
     world = scene3d.World()
     crate = world.add(scene3d.box(material=scene3d.Flat("accent")))
     view = scene3d.View3D(world, _camera(), width=SIZE, height=SIZE)
-    doc = svg.Document(SIZE, SIZE, color_scheme="dark")
+    doc = vs.Document(SIZE, SIZE, color_scheme="dark")
     copy = doc.add(view.clone())
     drawn = [str(face.d) for face in copy.faces]
     crate.translate(1, 0, 0)
@@ -283,5 +283,5 @@ def test_a_model_read_from_a_file_copies_with_its_source() -> None:
     part = scene3d.load(scene3d.box().export("obj"))
     twin = part.clone()
     assert twin.source is not None and twin.source.format == "obj"
-    model = svg.Model3D(part, width=SIZE, height=SIZE)
+    model = vs.Model3D(part, width=SIZE, height=SIZE)
     assert model.clone().world.source is not None

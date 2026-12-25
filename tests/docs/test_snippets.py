@@ -9,7 +9,7 @@ from typing import Any
 import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
-OPTIONAL_EXTRA = "pip install pysvgwriter["
+OPTIONAL_EXTRA = "pip install vecscript["
 """Error text of a feature whose optional extra is missing; such blocks are skipped, not failed."""
 BROWSER_ONLY = frozenset({"micropip", "js", "pyodide"})
 """Modules only a Pyodide page has; blocks importing them are skipped here (tests/integration/test_pyodide_browser.py
@@ -27,7 +27,7 @@ def _load(path: Path, name: str):
     return module
 
 
-tool = _load(ROOT / "scripts" / "svgwriter_tools" / "_snippets.py", "_svgwriter_snippets_run")
+tool = _load(ROOT / "scripts" / "vecscript_tools" / "_snippets.py", "_vecscript_snippets_run")
 PAGES = sorted(
     page for page in [*(ROOT / "docs").rglob("*.md"), ROOT / "README.md"]
     if not set(page.relative_to(ROOT).parts[1:2]) & set(GENERATED) and "_build" not in page.parts
@@ -73,7 +73,7 @@ def test_python_blocks_run(page: Path) -> None:
 
 @pytest.mark.parametrize("page", _params(GUIDES))
 def test_drawing_blocks_end_with_what_they_show(page: Path) -> None:
-    """A block that draws ends as a notebook cell that shows it: ``doc``, ``doc.show()``, ``svg.show(a, b)``.
+    """A block that draws ends as a notebook cell that shows it: ``doc``, ``doc.show()``, ``vs.show(a, b)``.
 
     A fragment that draws nothing worth showing says so on its fence: ```` ```python no-picture ````.
     """
@@ -88,8 +88,8 @@ def test_drawing_blocks_end_with_what_they_show(page: Path) -> None:
 
 def test_a_block_shows_what_a_notebook_cell_would() -> None:
     cells = tool.render_blocks([
-        "import svgwriter as svg\nprint('before')\nsvg.circle(0, 0, 5).show()\nprint('after')\n3 * 7",
-        "doc = svg.Document(20, 20)\ndoc.rect(0, 0, 5, 5)",
+        "import vecscript as vs\nprint('before')\nvs.circle(0, 0, 5).show()\nprint('after')\n3 * 7",
+        "doc = vs.Document(20, 20)\ndoc.rect(0, 0, 5, 5)",
         "doc",
         "doc.view_box;",
     ], "test", check=True)
@@ -113,7 +113,7 @@ def test_top_level_await() -> None:
 
 def test_a_value_with_only_a_png_shows_it() -> None:
     cells = tool.render_blocks([
-        "import svgwriter as svg\nframe = svg.Document(4, 3).snapshot(0)\nclass Shot:\n"
+        "import vecscript as vs\nframe = vs.Document(4, 3).snapshot(0)\nclass Shot:\n"
         "    def _repr_png_(self):\n        return frame.export('png')\nShot()"], "test")
     picture = cells[0].outputs[0]
     assert picture.kind == "svg" and 'width="4" height="3"' in picture.value and "image/png;base64," in picture.value
@@ -130,12 +130,12 @@ def test_fence_words_come_with_each_block() -> None:
 
 
 def test_a_saved_path_shows_nothing() -> None:
-    cells = tool.render_blocks(["import svgwriter as svg\nprint('saved')\nsvg.Document(10, 10).save('a.svg')"], "test")
+    cells = tool.render_blocks(["import vecscript as vs\nprint('saved')\nvs.Document(10, 10).save('a.svg')"], "test")
     assert cells[0].outputs == [tool.Output("text", "saved")]
 
 
 def test_a_check_without_drawing_finds_the_same_blocks() -> None:
-    blocks = ["import svgwriter as svg\ndoc = svg.Document(20, 20)\ndoc.rect(0, 0, 5, 5)", "doc.circle(5, 5, 2)\ndoc",
+    blocks = ["import vecscript as vs\ndoc = vs.Document(20, 20)\ndoc.rect(0, 0, 5, 5)", "doc.circle(5, 5, 2)\ndoc",
               "print('hi')\ndoc.show()"]
     cells = tool.render_blocks(blocks, "test", check=True, draw=False)
     assert [cell.unshown for cell in cells.values()] == [["doc"], [], []]

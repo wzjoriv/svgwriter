@@ -2,11 +2,11 @@ from __future__ import annotations
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 
 def _hop(ease):
-    return svg.Animate(attribute_name="y", values=[0, 40, 0], dur=1, ease=ease)
+    return vs.Animate(attribute_name="y", values=[0, 40, 0], dur=1, ease=ease)
 
 
 def test_one_spline_per_interval():
@@ -17,7 +17,7 @@ def test_one_spline_per_interval():
 
 
 def test_given_key_times_are_kept():
-    hop = svg.Animate(attribute_name="y", values=[0, 40, 0], key_times=[0, 0.3, 1], dur=1, ease=["ease-out", "ease-in"])
+    hop = vs.Animate(attribute_name="y", values=[0, 40, 0], key_times=[0, 0.3, 1], dur=1, ease=["ease-out", "ease-in"])
     assert hop.get("keyTimes") == "0;0.3;1"
 
 
@@ -30,7 +30,7 @@ def test_all_linear_leaves_the_animation_linear():
 
 
 def test_from_to_is_one_interval():
-    slide = svg.Animate(attribute_name="x", from_=0, to=9, dur=1, ease=["ease-in"])
+    slide = vs.Animate(attribute_name="x", from_=0, to=9, dur=1, ease=["ease-in"])
     assert slide.get("keySplines") == "0.42 0 1 1"
 
 
@@ -45,9 +45,9 @@ def test_bad_lists_say_why(ease, message):
 
 
 def test_plays_each_interval_along_its_curve():
-    doc = svg.Document(50, 50)
+    doc = vs.Document(50, 50)
     dot = doc.circle(25, 0, 4, id="dot")
-    dot.add(svg.Animate(attribute_name="cy", values=[0, 40, 0], dur=2, ease=["ease-in", "ease-out"]))
+    dot.add(vs.Animate(attribute_name="cy", values=[0, 40, 0], dur=2, ease=["ease-in", "ease-out"]))
     early = float(doc.snapshot(0.5).root.get_element_by_id("dot").get("cy"))
     late = float(doc.snapshot(1.5).root.get_element_by_id("dot").get("cy"))
     assert 0 < early < 20 and 0 < late < 20

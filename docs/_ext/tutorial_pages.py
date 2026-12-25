@@ -19,7 +19,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "tutorial"
 TARGET = "tutorial"
-REPO = "https://github.com/wzjoriv/svgwriter"
+REPO = "https://github.com/wzjoriv/vecscript"
 BRANCH = "main"
 OVERVIEW_TITLE = "Course overview"
 PICTURE = re.compile(r'<p align="center">\s*<img src="([^"]+)" alt="([^"]*)"(?: width="(\d+)")?\s*/?>\s*</p>')

@@ -9,15 +9,15 @@ public domain (CC0); see ``assets/CREDITS.md``.
 ```python
 import numpy as np
 
-import svgwriter as svg
+import vecscript as vs
 ```
 
 `Image.open` reads a JPEG or PNG into pixels. Both photos are 800 pixels wide, so their pixel grids line up
 with an 800-unit document. An image shows itself, like any element.
 
 ```python
-city = svg.Image.open("assets/tokyo.jpg")
-mountain = svg.Image.open("assets/fuji.jpg")
+city = vs.Image.open("assets/tokyo.jpg")
+mountain = vs.Image.open("assets/fuji.jpg")
 ROWS, COLUMNS = city.shape
 print(city.shape, mountain.shape)
 city
@@ -36,12 +36,12 @@ text, centered on the photo, so the city shows only through the letters.
 
 ```python
 FONT = "Arial, Helvetica, sans-serif"
-word = svg.text("TOKYO", font_size=200, font_family=FONT, font_weight="bold")
+word = vs.text("TOKYO", font_size=200, font_family=FONT, font_weight="bold")
 word.center = city.center
 
-filled = svg.Document(COLUMNS, ROWS)
+filled = vs.Document(COLUMNS, ROWS)
 filled.rect(0, 0, COLUMNS, ROWS, fill="#0b1020")
-filled += svg.Image(city.pixels & word)
+filled += vs.Image(city.pixels & word)
 filled
 ```
 
@@ -53,11 +53,11 @@ filled
 the holes. The mountain photo is a little taller, so only its top rows, as many as the city has, are kept.
 
 ```python
-sky = svg.Image(mountain.to_array(alpha=True)[:ROWS]).pixels
-title = svg.text("FUJI", font_size=210, font_family=FONT, font_weight="bold")
+sky = vs.Image(mountain.to_array(alpha=True)[:ROWS]).pixels
+title = vs.text("FUJI", font_size=210, font_family=FONT, font_weight="bold")
 title.bottom_center = city.bottom_center - (0, 36)
-poster = svg.Document(COLUMNS, ROWS)
-poster += svg.Image((sky - title) | city.pixels)
+poster = vs.Document(COLUMNS, ROWS)
+poster += vs.Image((sky - title) | city.pixels)
 poster
 ```
 
@@ -72,9 +72,9 @@ name or hex, and lies under every pixel.
 ```python
 gray = mountain.to_array().mean(axis=2, keepdims=True)
 gray = (gray - gray.min()) / np.ptp(gray)
-duotone = svg.Image(np.repeat(gray, 3, axis=2)).pixels.composite("#ff8c73", "multiply").composite("#1f1a59", "screen")
-print_ = svg.Document(*mountain.shape[::-1])
-print_ += svg.Image(duotone)
+duotone = vs.Image(np.repeat(gray, 3, axis=2)).pixels.composite("#ff8c73", "multiply").composite("#1f1a59", "screen")
+print_ = vs.Document(*mountain.shape[::-1])
+print_ += vs.Image(duotone)
 print_
 ```
 
@@ -95,9 +95,9 @@ dark = 1 - np.clip((light - low) / (high - low), 0, 1)
 rows, columns = dark.shape
 y, x = (np.mgrid[0:rows, 0:columns] + 0.5) * STEP
 
-halftone = svg.Document(columns * STEP, rows * STEP)
+halftone = vs.Document(columns * STEP, rows * STEP)
 halftone.rect(0, 0, columns * STEP, rows * STEP, fill="white")
-halftone.add(svg.batch.circles(x.ravel(), y.ravel(), 0.6 * STEP * np.sqrt(dark).ravel(), fill="#1e293b"))
+halftone.add(vs.batch.circles(x.ravel(), y.ravel(), 0.6 * STEP * np.sqrt(dark).ravel(), fill="#1e293b"))
 print(len(halftone[-1]), "circles")
 halftone
 ```

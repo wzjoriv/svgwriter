@@ -4,10 +4,10 @@ import math
 
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._pathbuilder import PathBuilder
-from svgwriter.errors import PathSyntaxError
-from svgwriter.model.pathdata import (
+import vecscript as vs
+from vecscript._internal._pathbuilder import PathBuilder
+from vecscript.errors import PathSyntaxError
+from vecscript.model.pathdata import (
     ArcTo,
     BBox,
     ClosePath,
@@ -23,7 +23,7 @@ from svgwriter.model.pathdata import (
     endpoint_to_center,
     parse_path,
 )
-from svgwriter.model.transform import Point
+from vecscript.model.transform import Point
 
 ALL_COMMANDS = "M10,20 l5-5 h3 v.5.5 C1 2 3 4 5 6 s1 1 2 2 Q1 1 2 2 t3 3 a5 5 30 1 0 10 10 z m1 1 2 2 L4 4 H1 V2 c1 1 1 1 1 1 S1 1 1 1 q1 1 1 1 T1 1 A1 1 0 0 1 3 3 Z"
 
@@ -108,7 +108,7 @@ def test_bbox_is_exact(d: str, expected: tuple[float, float, float, float]) -> N
 def test_bbox_matches_dense_samples() -> None:
     data = PathData("M3 4 C40 -30 -20 60 50 10 Q90 -40 70 30 A20 35 30 1 0 10 40 Z")
     box = data.bbox
-    dense = svg.path(str(data)).exact_bbox
+    dense = vs.path(str(data)).exact_bbox
     assert not box.empty
     assert (box.x, box.y, box.width, box.height) == pytest.approx(tuple(dense), abs=1e-3)
 
@@ -131,7 +131,7 @@ def test_arc_radius_scaling_and_degenerate() -> None:
 
 
 def test_circle_bbox_via_path() -> None:
-    bbox = svg.path().circle(50, 50, 10).d.bbox
+    bbox = vs.path().circle(50, 50, 10).d.bbox
     assert not bbox.empty
     assert (bbox.x, bbox.y, bbox.width, bbox.height) == pytest.approx((40, 40, 20, 20), abs=0.1)
 
@@ -145,11 +145,11 @@ def test_builder_chaining_and_relative() -> None:
 
 
 def test_path_regular_polygon() -> None:
-    d = svg.path().regular_polygon(0, 0, 10, 4).d
+    d = vs.path().regular_polygon(0, 0, 10, 4).d
     assert len(d) == 5
     assert d[0].end_point(Point(0, 0), Point(0, 0)) == pytest.approx(Point(0, -10))
     with pytest.raises(ValueError):
-        svg.path().regular_polygon(0, 0, 1, 2)
+        vs.path().regular_polygon(0, 0, 1, 2)
 
 
 def test_pathdata_sequence_protocol() -> None:
@@ -162,16 +162,16 @@ def test_pathdata_sequence_protocol() -> None:
 
 class TestFluentPath:
     def test_chain(self) -> None:
-        p = svg.path(stroke="red").move_to(110, 90).line_to(120, 90).curve_to(1, 2, 3, 4, 5, 6).close()
+        p = vs.path(stroke="red").move_to(110, 90).line_to(120, 90).curve_to(1, 2, 3, 4, 5, 6).close()
         assert str(p.d) == "M110 90 L120 90 C1 2 3 4 5 6 Z" and p.get("stroke") is not None
 
     def test_every_command(self) -> None:
-        p = (svg.Path().move_to(0, 0).horizontal_to(5).vertical_to(5, relative=True).smooth_curve_to(1, 1, 2, 2)
+        p = (vs.Path().move_to(0, 0).horizontal_to(5).vertical_to(5, relative=True).smooth_curve_to(1, 1, 2, 2)
              .quad_to(1, 1, 2, 2).smooth_quad_to(3, 3).arc_to(2, 1, 9, 9, rotation=30, large=True, clockwise=False))
         assert str(p.d) == "M0 0 H5 v5 S1 1 2 2 Q1 1 2 2 T3 3 A2 1 30 1 0 9 9"
 
     def test_extends_existing_data(self) -> None:
-        assert str(svg.Path("M0 0").line_to(1, 1).d) == "M0 0 L1 1"
+        assert str(vs.Path("M0 0").line_to(1, 1).d) == "M0 0 L1 1"
 
 
 class TestNodes:
@@ -184,7 +184,7 @@ class TestNodes:
         assert PathData("m1 1 l2 0").nodes.tolist() == [[1, 1], [3, 1]]
 
     def test_broadcast_edits(self) -> None:
-        p = svg.Path("M0 0 L10 0 L10 10")
+        p = vs.Path("M0 0 L10 0 L10 10")
         p.nodes = p.nodes * [2, 1]
         p.nodes = p.nodes + 1
         p.nodes = p.nodes + [[0, 0], [0, 0], [5, 5]]
@@ -192,20 +192,20 @@ class TestNodes:
 
     def test_shape_mismatch(self) -> None:
         with pytest.raises(ValueError, match=r"\(2, 2\)"):
-            svg.Path("M0 0 L1 1").nodes = [[0, 0]]
+            vs.Path("M0 0 L1 1").nodes = [[0, 0]]
 
     def test_empty(self) -> None:
-        assert svg.Path().nodes.shape == (0, 2)
+        assert vs.Path().nodes.shape == (0, 2)
 
 
 def test_a_parsed_path_in_error_keeps_the_commands_before_the_error():
-    doc = svg.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0 h25 a25,25 0 6 0 -25,25 z"/>'
+    doc = vs.Document.from_string('<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0 h25 a25,25 0 6 0 -25,25 z"/>'
                                    '<path d="M0 0 a25,25 0 1125,25 z"/></svg>')
     bad, compact = doc.root[0], doc.root[1]
     assert str(bad.d) == "M0 0 h25" and len(compact.d) == 3
     doc.rasterize()  # draws instead of raising
     with pytest.raises(PathSyntaxError):
-        svg.Path("M0 0 a25,25 0 6 0 -25,25")
+        vs.Path("M0 0 a25,25 0 6 0 -25,25")
 
 
 @pytest.mark.parametrize(("spelled", "name"), [("centre", "center"), ("middle", "center"), ("top_centre", "top_center"),
@@ -213,10 +213,10 @@ def test_a_parsed_path_in_error_keeps_the_commands_before_the_error():
 def test_center_and_middle_read_as_center(spelled, name):
     box = BBox(0, 0, 4, 2)
     assert box.point(spelled) == box.point(name)
-    rect = svg.rect(0, 0, 4, 2)
+    rect = vs.rect(0, 0, 4, 2)
     rect.anchor = spelled
     assert rect.anchor == box.point(name)
-    assert svg.rect(0, 0, 4, 2).fit((8, 8), at=spelled).bbox == svg.rect(0, 0, 4, 2).fit((8, 8), at=name).bbox
+    assert vs.rect(0, 0, 4, 2).fit((8, 8), at=spelled).bbox == vs.rect(0, 0, 4, 2).fit((8, 8), at=name).bbox
 
 
 def test_normalize_is_kept_and_a_moved_path_is_already_normal() -> None:
@@ -225,6 +225,6 @@ def test_normalize_is_kept_and_a_moved_path_is_already_normal() -> None:
     assert data.normalize() is normal
     assert normal.normalize() is normal
     assert normal == PathData(str(normal)).normalize()
-    moved = data.transformed(svg.Matrix.translate(3, 4))
+    moved = data.transformed(vs.Matrix.translate(3, 4))
     assert moved.normalize() is moved
-    assert moved == normal.transformed(svg.Matrix.translate(3, 4))
+    assert moved == normal.transformed(vs.Matrix.translate(3, 4))

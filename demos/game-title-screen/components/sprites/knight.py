@@ -1,6 +1,6 @@
 """The hero: a pixel knight holding a banner, idling with a fluttering plume and a waving banner."""
 
-import svgwriter as svg
+import vecscript as vs
 
 from ..pixels import sprite
 
@@ -62,13 +62,13 @@ ARMOR = {"K": "#1b1626", "H": "#f2f5fa", "S": "#b9c3d3", "s": "#75819a", "G": "#
          "C": "#3f4fa3", "c": "#2b3672", "P": "#e0505c", "p": "#9c2a3c"}
 
 
-def knight(banner: str = "#c0392b") -> svg.Group:
+def knight(banner: str = "#c0392b") -> vs.Group:
     """The knight with a *banner* of that color, its plume and banner flipping between two frames."""
-    cloth = svg.Color(banner)
+    cloth = vs.Color(banner)
     palette = {**ARMOR, "B": cloth.hex, "b": cloth.darken(0.25).hex, "E": ARMOR["G"]}
-    hero = svg.Group(sprite(BODY, palette, cell=CELL))
+    hero = vs.Group(sprite(BODY, palette, cell=CELL))
     for index, rows in enumerate(FRAMES):
-        frame = svg.Group(sprite(rows, palette, cell=CELL))
+        frame = vs.Group(sprite(rows, palette, cell=CELL))
         frame.animate.flip(frame=index, frames=len(FRAMES), duration=FLUTTER * len(FRAMES))
         hero += frame
     return hero

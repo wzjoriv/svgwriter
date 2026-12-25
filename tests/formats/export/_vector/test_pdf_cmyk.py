@@ -7,8 +7,8 @@ import numpy as np
 import pytest
 from lcms2 import Profile
 
-import svgwriter as svg
-from svgwriter.formats.export._vector._pdf_objects import (
+import vecscript as vs
+from vecscript.formats.export._vector._pdf_objects import (
     Name,
     Stream,
     _content,
@@ -23,13 +23,13 @@ ImageFile = pytest.importorskip("PIL.Image")
 BLUE = "#5a6f99"
 
 
-def poster() -> svg.Document:
-    doc = svg.Document("80mm", "40mm")
+def poster() -> vs.Document:
+    doc = vs.Document("80mm", "40mm")
     doc.rect(0, 0, 20, 20, fill=BLUE, stroke="#cc3300", stroke_width=1)
     doc.text("Print me", x=2, y=32, font_size=6, fill="#226622")
-    doc.rect(25, 0, 30, 20, fill=svg.LinearGradient(svg.Stop(0, "white"), svg.Stop(1, "navy")))
-    link = doc.add(svg.A(href="https://example.com"))
-    link.add(svg.Rect(60, 0, 10, 10, fill="gold"))
+    doc.rect(25, 0, 30, 20, fill=vs.LinearGradient(vs.Stop(0, "white"), vs.Stop(1, "navy")))
+    link = doc.add(vs.A(href="https://example.com"))
+    link.add(vs.Rect(60, 0, 10, 10, fill="gold"))
     return doc
 
 
@@ -75,15 +75,15 @@ def test_solid_colors_become_ink(cmyk_press):
 
 
 def test_ink_reads_back_as_the_same_color(cmyk_press):
-    doc = svg.Document(10, 10)
+    doc = vs.Document(10, 10)
     doc.rect(0, 0, 10, 10, fill=BLUE)
     ink = [v for v in operators(doc.export("pdf", icc=cmyk_press))["k"] if any(v)][0]
     back = Profile.from_bytes(cmyk_press).transform(np.array(ink, float), Profile.srgb(), intent="relative", normalized=True)
-    assert back.tolist() == pytest.approx(list(svg.colors.as_color(BLUE).rgb), abs=0.03)
+    assert back.tolist() == pytest.approx(list(vs.colors.as_color(BLUE).rgb), abs=0.03)
 
 
 def test_pure_black_prints_as_black_ink_only(cmyk_press):
-    doc = svg.Document(10, 10)
+    doc = vs.Document(10, 10)
     doc.rect(0, 0, 10, 10, fill="black")
     ink = operators(doc.export("pdf", icc=cmyk_press))["k"]
     assert [0.0, 0.0, 0.0, 1.0] in ink
@@ -96,7 +96,7 @@ def test_text_links_boxes_and_intent_are_kept(cmyk_press):
     assert b"/S /GTS_PDFX" in data and b"/OutputIntents [" in data
     ops = operators(data)
     assert "Tj" in ops or "TJ" in ops
-    texts = [e for e in svg.formats.reader("pdf").read(data).root.iter() if e.tag == "text"]
+    texts = [e for e in vs.formats.reader("pdf").read(data).root.iter() if e.tag == "text"]
     assert texts and texts[0].get("fill") != "#000000"
 
 
@@ -109,10 +109,10 @@ def test_gradients_are_separated(cmyk_press):
 
 @pytest.mark.parametrize("spread", ["reflect", "repeat"])
 def test_reflecting_and_repeating_gradients_are_separated(cmyk_press, spread):
-    doc = svg.Document(60, 60)
-    doc.rect(0, 0, 60, 60, fill=svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue"), x2=0.3,
+    doc = vs.Document(60, 60)
+    doc.rect(0, 0, 60, 60, fill=vs.LinearGradient(vs.Stop(0, "red"), vs.Stop(1, "blue"), x2=0.3,
                                                    spread_method=spread))
-    doc.circle(30, 30, 20, fill=svg.RadialGradient(svg.Stop(0, "gold"), svg.Stop(1, "teal"), r=0.2,
+    doc.circle(30, 30, 20, fill=vs.RadialGradient(vs.Stop(0, "gold"), vs.Stop(1, "teal"), r=0.2,
                                                    spread_method=spread))
     data = doc.export("pdf", icc=cmyk_press)
     assert b"/DeviceRGB" not in data and b"/ICCBased" not in data
@@ -123,23 +123,23 @@ def test_reflecting_and_repeating_gradients_are_separated(cmyk_press, spread):
 
 
 def test_screen_pdf_unrolls_reflecting_gradients_into_shadings_that_read_back():
-    doc = svg.Document(60, 60)
-    doc.rect(0, 0, 60, 60, fill=svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue"), x2=0.3,
+    doc = vs.Document(60, 60)
+    doc.rect(0, 0, 60, 60, fill=vs.LinearGradient(vs.Stop(0, "red"), vs.Stop(1, "blue"), x2=0.3,
                                                    spread_method="reflect"))
     data = doc.export("pdf")
     assert b"/FunctionType 4" not in data and b"/ShadingType 2" in data
-    back = svg.formats.reader("pdf").read(data)
-    assert isinstance(back, svg.Document)
+    back = vs.formats.reader("pdf").read(data)
+    assert isinstance(back, vs.Document)
     assert any(element.tag == "linearGradient" for element in back.root.iter())
     original, again = (page.rasterize(pixels=(60, 60), background="white")[..., :3] for page in (doc, back))
     assert np.abs(original - again).mean() < 0.01
 
 
 def test_images_become_four_channel_cmyk(cmyk_press):
-    doc = svg.Document(40, 20)
+    doc = vs.Document(40, 20)
     rng = np.random.default_rng(1)
-    doc.add(svg.Image(rng.random((4, 5, 3)), 0, 0, 20, 20))
-    doc.add(svg.Image(rng.random((4, 5, 4)), 20, 0, 20, 20))
+    doc.add(vs.Image(rng.random((4, 5, 3)), 0, 0, 20, 20))
+    doc.add(vs.Image(rng.random((4, 5, 4)), 20, 0, 20, 20))
     found = images(doc.export("pdf", icc=cmyk_press))
     color = [s for s in found if s.info["ColorSpace"] != "DeviceGray"]
     assert len(color) == 2 and all(s.info["ColorSpace"] == "DeviceCMYK" for s in color)
@@ -148,9 +148,9 @@ def test_images_become_four_channel_cmyk(cmyk_press):
 
 
 def test_masks_hold_no_ink(cmyk_press):
-    doc = svg.Document(100, 100)
-    mask = svg.Mask()
-    mask.add(svg.Rect(0, 0, 50, 100, fill="white"))
+    doc = vs.Document(100, 100)
+    mask = vs.Mask()
+    mask.add(vs.Rect(0, 0, 50, 100, fill="white"))
     doc.rect(0, 0, 100, 100, fill="red", mask=mask)
     data = doc.export("pdf", icc=cmyk_press)
     objects = _objects(data)
@@ -159,7 +159,7 @@ def test_masks_hold_no_ink(cmyk_press):
 
 
 def test_intent_is_used_for_the_conversion(cmyk_press):
-    doc = svg.Document(10, 10)
+    doc = vs.Document(10, 10)
     doc.rect(0, 0, 10, 10, fill="#00ff00")
     press = Profile.from_bytes(cmyk_press)
     for intent, name, bpc in [(None, "relative", True), ("absolute_colorimetric", "absolute", False),
@@ -177,7 +177,7 @@ def test_srgb_keeps_rgb_pages(cmyk_press):
 
 
 def test_multipage_files_are_separated(cmyk_press):
-    data = svg.Document.export_all([poster(), poster()], "pdf", icc=cmyk_press)
+    data = vs.Document.export_all([poster(), poster()], "pdf", icc=cmyk_press)
     assert data.count(b"/Type /Page\n") == 2 and "rg" not in operators(data)
     check_xref(data)
 
@@ -190,15 +190,15 @@ def cmyk_jpeg(profile: bytes | None = None) -> bytes:
     return out.getvalue()
 
 
-def opened(tmp_path, data: bytes, name: str = "photo.jpg") -> svg.Image:
+def opened(tmp_path, data: bytes, name: str = "photo.jpg") -> vs.Image:
     path = tmp_path / name
     path.write_bytes(data)
-    return svg.Image.open(path)
+    return vs.Image.open(path)
 
 
 def test_cmyk_jpeg_keeps_its_ink(tmp_path, cmyk_press):
     jpeg = cmyk_jpeg()
-    doc = svg.Document(20, 20)
+    doc = vs.Document(20, 20)
     doc.add(opened(tmp_path, jpeg))
     (image,) = images(doc.export("pdf", icc=cmyk_press))
     assert image.raw == jpeg and image.info["Filter"] == "DCTDecode" and image.info["ColorSpace"] == "DeviceCMYK"
@@ -211,7 +211,7 @@ def test_cmyk_jpeg_from_another_press_keeps_its_profile(tmp_path, cmyk_press):
     other = Profile.from_bytes(cmyk_press)
     other.description = "Another press"
     jpeg = cmyk_jpeg(other.to_bytes())
-    doc = svg.Document(20, 20)
+    doc = vs.Document(20, 20)
     doc.add(opened(tmp_path, jpeg))
     (image,) = images(doc.export("pdf", icc=cmyk_press))
     space = image.info["ColorSpace"]
@@ -221,7 +221,7 @@ def test_cmyk_jpeg_from_another_press_keeps_its_profile(tmp_path, cmyk_press):
 def test_edited_jpeg_is_separated_again(tmp_path, cmyk_press):
     picture = opened(tmp_path, cmyk_jpeg())
     picture.color = picture.color.darken(1.0)
-    doc = svg.Document(20, 20)
+    doc = vs.Document(20, 20)
     doc.add(picture)
     (image,) = images(doc.export("pdf", icc=cmyk_press))
     assert image.info["Filter"] == "FlateDecode" and image.info["ColorSpace"] == "DeviceCMYK"
@@ -231,7 +231,7 @@ def test_rgb_jpeg_is_separated_from_its_own_profile(tmp_path, cmyk_press):
     p3 = Profile.get("Display P3")
     out = io.BytesIO()
     ImageFile.new("RGB", (8, 8), (0, 200, 0)).save(out, "jpeg", quality=100, icc_profile=p3.to_bytes())
-    doc = svg.Document(20, 20)
+    doc = vs.Document(20, 20)
     doc.add(opened(tmp_path, out.getvalue()))
     (image,) = images(doc.export("pdf", icc=cmyk_press))
     device = np.asarray(ImageFile.open(io.BytesIO(out.getvalue())))[:1, :1]

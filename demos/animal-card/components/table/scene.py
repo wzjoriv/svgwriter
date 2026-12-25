@@ -12,15 +12,15 @@ from typing import NamedTuple
 import numpy as np
 from animations import table as timeline
 
-import svgwriter as svg
+import vecscript as vs
 
 from .hands import opponent_hand, player_hand
 from .mat import ZONES, markings, zone
 from .stage import CARD, DECK, FRAME, MAT_TOP, Placement, Stage, stage, vec
 
-ROOM = svg.LinearGradient(svg.Stop(0, "#0b1020"), svg.Stop(1, "#26324d"), x1=0, y1=0, x2=0, y2=1)
+ROOM = vs.LinearGradient(vs.Stop(0, "#0b1020"), vs.Stop(1, "#26324d"), x1=0, y1=0, x2=0, y2=1)
 """The dark room behind the table."""
-LAMP = svg.RadialGradient(svg.Stop(0.55, "#000000", 0), svg.Stop(1, "#000000", 0.55), cx=0.5, cy=0.42, r=0.75)
+LAMP = vs.RadialGradient(vs.Stop(0.55, "#000000", 0), vs.Stop(1, "#000000", 0.55), cx=0.5, cy=0.42, r=0.75)
 """The lamp over the table: the light falls off towards the corners of the picture."""
 ARC = 0.45
 """How high a dealt card rises at the middle of its flight."""
@@ -45,7 +45,7 @@ class Hands(NamedTuple):
     discards: tuple[str, str]
 
 
-Art = Callable[[str], svg.Element]
+Art = Callable[[str], vs.Element]
 """Gives a fresh copy of a card's drawing: an animal's front by name, or the back for ``"back"``."""
 
 
@@ -65,18 +65,18 @@ def _turned(where: Placement, turn: float, rise: float) -> tuple[Placement, Plac
 
 
 def _card(view: Stage, art: Art, animal: str, where: Placement, *, turn: float, rise: float, width: float,
-          height: float, glint: svg.Element | None = None) -> svg.Group:
+          height: float, glint: vs.Element | None = None) -> vs.Group:
     """One card with its shadow: its back and front both kept, the side facing down not displayed."""
     back_at, front_at, face_up = _turned(where, turn, rise)
     shadow = view.shadow(Placement(where.center + vec(0, rise, 0), where.across, where.down, where.size))
     back = view.decal(art("back"), width, height, back_at)
     front_art = art(animal)
     if glint is not None:
-        front_art = svg.Group(front_art, glint)
+        front_art = vs.Group(front_art, glint)
     front = view.decal(front_art, width, height, front_at)
     back.set("display", "none" if face_up else "inline")
     front.set("display", "inline" if face_up else "none")
-    return svg.Group(shadow, back, front)
+    return vs.Group(shadow, back, front)
 
 
 def _flight(start: Placement, end: Placement, share: float) -> Placement:
@@ -89,14 +89,14 @@ def _flight(start: Placement, end: Placement, share: float) -> Placement:
 
 
 def table_scene(t: float, art: Art, deals: Sequence[Deal], hands: Hands, *, width: float, height: float,
-                glint: Callable[[float], svg.Element]) -> svg.Group:
+                glint: Callable[[float], vs.Element]) -> vs.Group:
     """The table at *t* seconds into the loop; card drawings come from *art*, each *width* by *height*.
 
     *glint* gives the band of light at a share of the way across a card, for the active card.
     """
     decks = (ZONES["deck"], (-ZONES["deck"][0], -ZONES["deck"][1]))
     view = stage(decks)
-    picture = svg.Group(svg.rect(0, 0, *FRAME, fill=ROOM), view.view.copy())
+    picture = vs.Group(vs.rect(0, 0, *FRAME, fill=ROOM), view.view.copy())
     picture.add(view.planks())
     picture.add(markings(view))
     for opponent in (False, True):
@@ -123,6 +123,6 @@ def table_scene(t: float, art: Art, deals: Sequence[Deal], hands: Hands, *, widt
         card.opacity = shown if t < timeline.FIRST_DEAL else 1.0
         card.set("display", "none" if waiting or shown == 0 else "inline")
         picture.add(card)
-    picture.add(svg.rect(0, 0, *FRAME, fill=LAMP))
+    picture.add(vs.rect(0, 0, *FRAME, fill=LAMP))
     picture.add(player_hand([art(name) for name in hands.player], width, height))
-    return picture.clip(svg.rect(0, 0, *FRAME))
+    return picture.clip(vs.rect(0, 0, *FRAME))

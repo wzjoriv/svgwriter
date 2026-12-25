@@ -4,13 +4,13 @@ from __future__ import annotations
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.errors import ThemeError
-from svgwriter.model.theme._cycles import CycleError
-from svgwriter.model.theme._schema import check_typed, read_schema
-from svgwriter.model.theme.fonts import Fonts
+import vecscript as vs
+from vecscript.errors import ThemeError
+from vecscript.model.theme._cycles import CycleError
+from vecscript.model.theme._schema import check_typed, read_schema
+from vecscript.model.theme.fonts import Fonts
 
-DEFAULT = svg.themes.get("default")
+DEFAULT = vs.themes.get("default")
 
 
 def _values(text: str) -> float:
@@ -46,9 +46,9 @@ class TestResolution:
         with pytest.raises(ThemeError, match="code.radius"):
             DEFAULT.dimension("code.radiuss")
 
-    @pytest.mark.parametrize("name", svg.themes.list())
+    @pytest.mark.parametrize("name", vs.themes.list())
     def test_sides_keep_the_dimensions(self, name: str) -> None:
-        theme = svg.themes.get(name)
+        theme = vs.themes.get(name)
         for side in (theme.dark, theme.light):
             if side is not None:
                 assert dict(side.dimensions) == dict(theme.dimensions)
@@ -57,7 +57,7 @@ class TestResolution:
         soft = DEFAULT.replace(name="soft", dimensions={"radius": "3mm", "code.padding": "={dimensions.gap} * 2"})
         text = soft.to_toml()
         assert "[dimensions]" in text
-        again = svg.Theme.from_toml(text)
+        again = vs.Theme.from_toml(text)
         assert dict(again.dimensions) == dict(soft.dimensions)
         assert "[dimensions]" not in DEFAULT.replace(name="plain").to_toml()
 
@@ -127,7 +127,7 @@ class TestKinds:
 
 class TestKeys:
     def test_keys_show_written_value_and_origin(self) -> None:
-        row = svg.themes.paper.keys("dimensions.code.radius")[0]
+        row = vs.themes.paper.keys("dimensions.code.radius")[0]
         assert (row.written, row.value, row.origin, row.kind) == ("={dimensions.radius} - 2", 6, "library/code",
                                                                   "length")
         assert row.is_formula and row.note
@@ -157,7 +157,7 @@ class TestCheck:
         path = tmp_path / "brand.toml"
         path.write_text('[palette]\nprimary = "#ff"\naccent = "{palette.primary}"\n'
                         '[dimensions]\nradiuss = 3\nradius = -1\n', encoding="utf-8")
-        found = [str(problem) for problem in svg.Theme.check(path)]
+        found = [str(problem) for problem in vs.Theme.check(path)]
         assert "palette.primary: invalid hex color: '#ff'" in found
         assert "palette.accent: uses palette.primary, which has an error" in found
         assert any(line.startswith("dimensions.radiuss: unknown key; did you mean 'radius'") for line in found)
@@ -166,24 +166,24 @@ class TestCheck:
     def test_a_role_problem_names_the_property_path_once(self, tmp_path) -> None:
         path = tmp_path / "brand.toml"
         path.write_text('[roles.box]\nfil = "red"\n', encoding="utf-8")
-        (problem,) = svg.Theme.check(path)
+        (problem,) = vs.Theme.check(path)
         assert problem.key == "roles.box.fil"
         assert str(problem) == "roles.box.fil: unknown property 'fil'; did you mean 'fill' or 'filter'?"
 
     def test_a_good_file_has_no_problems(self, tmp_path) -> None:
         path = tmp_path / "soft.toml"
         DEFAULT.replace(name="soft", dimensions={"radius": 14}).save(path)
-        assert svg.Theme.check(path) == []
+        assert vs.Theme.check(path) == []
 
     def test_bad_toml(self, tmp_path) -> None:
         path = tmp_path / "broken.toml"
         path.write_text("[palette\n", encoding="utf-8")
-        assert len(svg.Theme.check(path)) == 1
+        assert len(vs.Theme.check(path)) == 1
 
     def test_package_keys_are_refused(self, tmp_path) -> None:
         path = tmp_path / "brand.toml"
         path.write_text('[schema.dimensions]\nradius = {kind = "length"}\n', encoding="utf-8")
-        assert any("only the built-in theme files use it" in str(problem) for problem in svg.Theme.check(path))
+        assert any("only the built-in theme files use it" in str(problem) for problem in vs.Theme.check(path))
 
 
 class TestBuiltinFiles:
@@ -195,13 +195,13 @@ class TestBuiltinFiles:
         ("one", "One Dark", "One Light"), ("print", "Default Dark", "Print"),
     ])
     def test_side_labels(self, name: str, dark: str, light: str) -> None:
-        theme = svg.themes.get(name)
+        theme = vs.themes.get(name)
         assert (theme.dark.label, theme.light.label) == (dark, light)
         assert theme.side("dark") is theme.dark and theme.side("light") is theme.light
 
-    @pytest.mark.parametrize("name", svg.themes.list())
+    @pytest.mark.parametrize("name", vs.themes.list())
     def test_every_family_has_a_label_and_both_sides(self, name: str) -> None:
-        theme = svg.themes.get(name)
+        theme = vs.themes.get(name)
         assert theme.label
         assert not theme.side("light").is_dark
         assert theme.side("dark").is_dark

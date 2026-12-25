@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from svgwriter._internal._platform import Watchdog, kill_tree, open_tree, run_tree
+from vecscript._internal._platform import Watchdog, kill_tree, open_tree, run_tree
 
 SPAWNER = ("import subprocess, sys, time; "
            "child = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)']); "
@@ -67,8 +67,8 @@ def test_watchdog_fires_only_while_fed():
 
 
 def test_hung_ffmpeg_is_stopped(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    from svgwriter.errors import FFmpegError
-    from svgwriter.motion.video import _sources
+    from vecscript.errors import FFmpegError
+    from vecscript.motion.video import _sources
 
     script = tmp_path / "hang.py"
     script.write_text("import time; time.sleep(60)\n", encoding="utf-8")
@@ -83,8 +83,8 @@ def test_hung_ffmpeg_is_stopped(tmp_path: Path, monkeypatch: pytest.MonkeyPatch)
     video.write_bytes(b"")
     monkeypatch.setattr(_sources, "PROBE_TIMEOUT", 0.5)
     started = time.monotonic()
-    import svgwriter as svg
+    import vecscript as vs
 
     with pytest.raises(FFmpegError, match="was stopped"):
-        len(svg.video.Footage(video, decoder=svg.video.backends.ffmpeg.configure(executable=str(fake))))
+        len(vs.video.Footage(video, decoder=vs.video.backends.ffmpeg.configure(executable=str(fake))))
     assert time.monotonic() - started < 20

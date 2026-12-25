@@ -8,9 +8,9 @@ import lcms2
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._color._icc_embedded import embedded_profile
-from svgwriter.model.elements.structure import Pixels
+import vecscript as vs
+from vecscript._internal._color._icc_embedded import embedded_profile
+from vecscript.model.elements.structure import Pixels
 
 SWATCH = (40, 150, 60)
 
@@ -25,7 +25,7 @@ def expected(profile: bytes, values: tuple[int, ...]) -> np.ndarray:
 
 
 def png_with_profile(profile: bytes) -> bytes:
-    png = svg.Image(np.tile(np.array(SWATCH, np.uint8), (4, 4, 1))).encode("png")
+    png = vs.Image(np.tile(np.array(SWATCH, np.uint8), (4, 4, 1))).encode("png")
     body = b"adobe\x00\x00" + zlib.compress(profile)
     chunk = struct.pack(">I", len(body)) + b"iCCP" + body + struct.pack(">I", zlib.crc32(b"iCCP" + body))
     header_end = 8 + 25
@@ -33,7 +33,7 @@ def png_with_profile(profile: bytes) -> bytes:
 
 
 def jpeg_with_profile(profile: bytes) -> bytes:
-    jpeg = svg.Image(np.tile(np.array(SWATCH, np.uint8), (4, 4, 1))).encode("jpeg")
+    jpeg = vs.Image(np.tile(np.array(SWATCH, np.uint8), (4, 4, 1))).encode("jpeg")
     body = b"ICC_PROFILE\x00\x01\x01" + profile
     return jpeg[:2] + b"\xff\xe2" + struct.pack(">H", len(body) + 2) + body + jpeg[2:]
 
@@ -42,9 +42,9 @@ def data_uri(data: bytes, kind: str = "application/vnd.iccprofile") -> str:
     return f"data:{kind};base64," + base64.b64encode(data).decode("ascii")
 
 
-def icc_page(fill: str) -> svg.Document:
-    doc = svg.Document(4, 4)
-    doc.add(svg.elements.ColorProfile("adobe", data_uri(adobe()), rendering_intent="relative-colorimetric"))
+def icc_page(fill: str) -> vs.Document:
+    doc = vs.Document(4, 4)
+    doc.add(vs.elements.ColorProfile("adobe", data_uri(adobe()), rendering_intent="relative-colorimetric"))
     doc.rect(0, 0, 4, 4, fill=fill)
     return doc
 
@@ -53,7 +53,7 @@ def test_png_and_jpeg_profiles_are_found() -> None:
     profile = adobe()
     assert embedded_profile(png_with_profile(profile)) == profile
     assert embedded_profile(jpeg_with_profile(profile)) == profile
-    assert embedded_profile(svg.Image(np.zeros((2, 2, 3))).encode("png")) is None
+    assert embedded_profile(vs.Image(np.zeros((2, 2, 3))).encode("png")) is None
 
 
 def test_icc_color_converts_through_named_profile() -> None:
@@ -62,10 +62,10 @@ def test_icc_color_converts_through_named_profile() -> None:
 
 
 def test_image_profile_by_url_reference() -> None:
-    plain = svg.Image(np.tile(np.array(SWATCH, np.uint8), (4, 4, 1))).encode("png")
+    plain = vs.Image(np.tile(np.array(SWATCH, np.uint8), (4, 4, 1))).encode("png")
     doc = icc_page("none")
     doc.root.children[0].set("id", "adobe-profile")
-    doc.add(svg.Image(data_uri(plain, "image/png"), 0, 0, 4, 4, color_profile="url(#adobe-profile)"))
+    doc.add(vs.Image(data_uri(plain, "image/png"), 0, 0, 4, 4, color_profile="url(#adobe-profile)"))
     assert np.allclose(doc.rasterize()[2, 2, :3], expected(adobe(), SWATCH), atol=0.02)
 
 
@@ -79,7 +79,7 @@ def test_wrong_component_count_uses_fallback() -> None:
 
 
 def test_color_with_icc_integrates() -> None:
-    color = svg.Color.from_string("black icc-color(adobe, 0.157, 0.588, 0.235)")
+    color = vs.Color.from_string("black icc-color(adobe, 0.157, 0.588, 0.235)")
     pixel = icc_page(color).rasterize()[2, 2, :3]
     assert np.allclose(pixel, expected(adobe(), SWATCH), atol=0.02)
 
@@ -91,20 +91,20 @@ def test_embedded_png_profile_is_applied() -> None:
 
 
 def test_image_color_profile_property(tmp_path) -> None:
-    plain = svg.Image(np.tile(np.array(SWATCH, np.uint8), (4, 4, 1))).encode("png")
+    plain = vs.Image(np.tile(np.array(SWATCH, np.uint8), (4, 4, 1))).encode("png")
     (tmp_path / "swatch.png").write_bytes(plain)
     (tmp_path / "adobe.icc").write_bytes(adobe())
-    doc = svg.Document(4, 4)
-    doc.add(svg.elements.ColorProfile("adobe", "adobe.icc"))
-    doc.add(svg.Image("swatch.png", 0, 0, 4, 4, color_profile="adobe"))
+    doc = vs.Document(4, 4)
+    doc.add(vs.elements.ColorProfile("adobe", "adobe.icc"))
+    doc.add(vs.Image("swatch.png", 0, 0, 4, 4, color_profile="adobe"))
     doc.save(tmp_path / "page.svg")
-    pixel = svg.Document.open(tmp_path / "page.svg").rasterize()[2, 2, :3]
+    pixel = vs.Document.open(tmp_path / "page.svg").rasterize()[2, 2, :3]
     assert np.allclose(pixel, expected(adobe(), SWATCH), atol=0.02)
 
 
 def test_image_srgb_profile_ignores_embedded() -> None:
-    doc = svg.Document(4, 4)
-    doc.add(svg.Image(data_uri(png_with_profile(adobe()), "image/png"), 0, 0, 4, 4, color_profile="sRGB"))
+    doc = vs.Document(4, 4)
+    doc.add(vs.Image(data_uri(png_with_profile(adobe()), "image/png"), 0, 0, 4, 4, color_profile="sRGB"))
     assert np.allclose(doc.rasterize()[2, 2, :3], np.array(SWATCH) / 255, atol=0.01)
 
 

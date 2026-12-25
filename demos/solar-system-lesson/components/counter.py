@@ -1,6 +1,6 @@
 """A mechanical counter: one wheel of digits per place, rolling like an odometer."""
 
-import svgwriter as svg
+import vecscript as vs
 
 
 class Counter:
@@ -14,16 +14,16 @@ class Counter:
     def __init__(self, *, places: int, size: float) -> None:
         self.size = size
         width = size * 0.62
-        self.group = svg.Group()
+        self.group = vs.Group()
         self.wheels = []
         for place in range(places):
-            wheel = svg.Group()
+            wheel = vs.Group()
             for digit in range(11):
-                wheel += svg.text(str(digit % 10), x=width * (places - 0.5 - place), y=size * (0.8 + digit),
+                wheel += vs.text(str(digit % 10), x=width * (places - 0.5 - place), y=size * (0.8 + digit),
                                   font_size=size, text_anchor="middle").as_role("title")
             self.group += wheel
             self.wheels.append(wheel)
-        self.group.clip(svg.rect(0, 0, width * places, size))
+        self.group.clip(vs.rect(0, 0, width * places, size))
 
     def show(self, value: float) -> None:
         """Turn the wheels to *value*; fractions roll the lowest wheel part of the way."""
@@ -32,4 +32,4 @@ class Counter:
             position = value // unit % 10
             below = value % unit
             position += min(max(below - (unit - 1), 0.0), 1.0) if place else value % 1
-            wheel.matrix = svg.Matrix.translate(0, -position * self.size)
+            wheel.matrix = vs.Matrix.translate(0, -position * self.size)

@@ -1,7 +1,7 @@
 """Every documented object's docstring example that makes a drawing gets a picture in the API reference.
 
 A picture comes under an example when it keeps the drawing in a name (or ends with it); an example that
-builds a drawing only as part of an expression (``svg.patterns.hatch(gap=3).get("width")``) shows none.
+builds a drawing only as part of an expression (``vs.patterns.hatch(gap=3).get("width")``) shows none.
 Objects are resolved from the reference pages' ``automodule``, ``autoclass`` and ``autofunction`` directives.
 """
 
@@ -22,12 +22,12 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 REFERENCE = ROOT / "docs" / "reference"
-PACKAGE = ROOT / "svgwriter"
+PACKAGE = ROOT / "vecscript"
 LIBRARY = PACKAGE / "library"
 DIRECTIVE = re.compile(r"^\.\. (automodule|autoclass|autofunction)::\s+(\S+)[ \t]*\n((?:[ \t]+:.*\n)*)", re.M)
 
 QUERIES: dict[str, str] = {
-    "svgwriter.ops.interpolate": "its example ends in the TypeError it shows, which stops the block before any picture",
+    "vecscript.ops.interpolate": "its example ends in the TypeError it shows, which stops the block before any picture",
 }
 """Documented objects whose examples build a drawing without it being worth a picture, each with the reason,
 keyed by the qualified name the reference page documents."""
@@ -42,7 +42,7 @@ def _load(path: Path, name: str):
     return module
 
 
-tool = _load(ROOT / "scripts" / "svgwriter_tools" / "_snippets.py", "_svgwriter_snippets_pictures")
+tool = _load(ROOT / "scripts" / "vecscript_tools" / "_snippets.py", "_vecscript_snippets_pictures")
 PAGES = sorted(REFERENCE.glob("*.md"))
 
 
@@ -106,9 +106,9 @@ def _watching(made: dict[str, list[Any]]) -> Iterator[None]:
 
     An object counts for a block when the block's own code called into the library to get it (a preset, a
     component, a chart, a library shape). Primitives the example builds only to measure, convert or
-    serialize them (``svg.rect(0, 0, 4, 3).bbox``) are queries and need no picture.
+    serialize them (``vs.rect(0, 0, 4, 3).bbox``) are queries and need no picture.
     """
-    import svgwriter as svg
+    import vecscript as vs
 
     def watch(cls: type) -> None:
         original = cls.__init__
@@ -127,8 +127,8 @@ def _watching(made: dict[str, list[Any]]) -> Iterator[None]:
         patched.append((cls, original))
 
     patched: list[tuple[type, Any]] = []
-    watch(svg.Element)
-    watch(svg.Document)
+    watch(vs.Element)
+    watch(vs.Document)
     try:
         yield
     finally:
@@ -137,9 +137,9 @@ def _watching(made: dict[str, list[Any]]) -> Iterator[None]:
 
 
 def _drawable(value: Any) -> bool:
-    import svgwriter as svg
+    import vecscript as vs
 
-    if isinstance(value, svg.Document):
+    if isinstance(value, vs.Document):
         return True
     try:
         return value._draws_something()
@@ -166,15 +166,15 @@ def test_examples_that_draw_show_it(page: Path) -> None:
     missing = [line for name, value in _documented(page).items() if name not in QUERIES
                for line in _unpictured(name, value)]
     assert not missing, ("examples that build a drawing without naming it, so the reference shows no picture; "
-                         "keep it in a name (`pattern = svg.patterns.hatch(gap=3)`):\n" + "\n".join(missing))
+                         "keep it in a name (`pattern = vs.patterns.hatch(gap=3)`):\n" + "\n".join(missing))
 
 
 def test_a_named_drawing_gets_a_picture_and_an_unnamed_one_does_not() -> None:
     def pictured(*blocks: str) -> bool:
         made: dict[str, list[Any]] = {}
         with _watching(made):
-            shown = tool.render_examples(["import svgwriter as svg", *blocks], "probe")
+            shown = tool.render_examples(["import vecscript as vs", *blocks], "probe")
         return 1 in shown and any(_drawable(item) for item in made.get("probe[1]", []))
 
-    assert pictured("pattern = svg.patterns.hatch(gap=3)\npattern.get('width')")
-    assert not pictured("svg.patterns.hatch(gap=3).get('width')")
+    assert pictured("pattern = vs.patterns.hatch(gap=3)\npattern.get('width')")
+    assert not pictured("vs.patterns.hatch(gap=3).get('width')")

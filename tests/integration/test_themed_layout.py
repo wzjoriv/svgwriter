@@ -4,7 +4,7 @@ import io
 
 import pytest
 
-import svgwriter as svg
+import vecscript as vs
 
 from .conftest import card
 
@@ -23,22 +23,22 @@ def test_stacked_text_is_measured_with_the_theme_role_size():
     doc, stack = card()
     title = stack[0]
     themed = doc.theme.replace(fonts={"sizes": {"title": 48}})
-    small = svg.io.parse(doc.to_string()).find(svg.Rect)
+    small = vs.io.parse(doc.to_string()).find(vs.Rect)
     doc.theme = themed
-    large = svg.io.parse(doc.to_string()).find(svg.Rect)
+    large = vs.io.parse(doc.to_string()).find(vs.Rect)
     assert title.get("font-size") is None
     assert float(large.get("height")) > float(small.get("height"))
 
 
 def test_text_without_a_font_size_stacks_at_the_default_size():
-    a, b = svg.text("one"), svg.text("two")
-    svg.VStack(a, b, gap=2)
+    a, b = vs.text("one"), vs.text("two")
+    vs.VStack(a, b, gap=2)
     a_box, b_box = a.bbox, b.bbox
     assert not a_box.empty and not b_box.empty
     assert b_box.y > a_box.y + a_box.height
 
 
-@pytest.mark.parametrize("theme", [svg.themes.get("default").dark, svg.themes.get("print")])
+@pytest.mark.parametrize("theme", [vs.themes.get("default").dark, vs.themes.get("print")])
 def test_theme_switch_restyles_without_moving_shapes(theme):
     doc, stack = card()
     bar = stack[2]
@@ -50,16 +50,16 @@ def test_theme_switch_restyles_without_moving_shapes(theme):
     assert bar.bbox.x == before.x
 
 
-@pytest.mark.parametrize("theme", [svg.themes.get("default").dark, svg.themes.get("print")])
+@pytest.mark.parametrize("theme", [vs.themes.get("default").dark, vs.themes.get("print")])
 def test_exports_place_the_laid_out_shapes_alike(theme):
     pptx = pytest.importorskip("pptx")
-    doc = svg.Document(200, 100, theme=theme)
-    first, second = svg.rect(0, 0, 40, 10).as_role("success"), svg.rect(0, 0, 20, 10).as_role("shape")
-    stack = svg.HStack(first, second, gap=10, padding=5, fill="surface").translate(20, 30)
+    doc = vs.Document(200, 100, theme=theme)
+    first, second = vs.rect(0, 0, 40, 10).as_role("success"), vs.rect(0, 0, 20, 10).as_role("shape")
+    stack = vs.HStack(first, second, gap=10, padding=5, fill="surface").translate(20, 30)
     doc += stack
     expected = [20.0, 30.0, 80.0, 20.0, 25.0, 35.0, 40.0, 10.0, 75.0, 35.0, 20.0, 10.0]
 
-    pdf = svg.Document.from_string(doc.export("pdf"), "pdf")
+    pdf = vs.Document.from_string(doc.export("pdf"), "pdf")
     boxes = [path.bbox for path in pdf.root.iter("path")]
     assert [v for b in boxes for v in (b.x, b.y, b.width, b.height)] == pytest.approx(expected)
 
@@ -80,7 +80,7 @@ def test_bounds_before_output_agree_with_the_output():
     height = title.bbox.height
     doc.theme = doc.theme.replace(fonts={"sizes": {"title": 48}})
     assert title.bbox.height > height
-    written = svg.io.parse(doc.to_string()).find(svg.Rect)
+    written = vs.io.parse(doc.to_string()).find(vs.Rect)
     box = stack.box.bbox
     assert not box.empty
     assert (float(written.get("width")), float(written.get("height"))) == pytest.approx((box.width, box.height), abs=1e-3)

@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pytest
 
-from svgwriter.model.attributes import (
+from vecscript.model.attributes import (
     IRI,
     Align,
     Attr,
@@ -17,8 +17,8 @@ from svgwriter.model.attributes import (
     py_name,
     svg_name,
 )
-from svgwriter.model.attributes.names import CAMEL_CASE_ATTRIBUTES
-from svgwriter.model.units import Length, Unit, mm, percent, px
+from vecscript.model.attributes.names import CAMEL_CASE_ATTRIBUTES
+from vecscript.model.units import Length, Unit, mm, percent, px
 
 pytestmark = pytest.mark.pure
 
@@ -159,9 +159,9 @@ class TestStyle:
         assert str(Style({name: value})) == expected
 
     def test_px_only_in_style_not_attributes(self) -> None:
-        import svgwriter as svg
+        import vecscript as vs
 
-        text = svg.text("Hi", font_size=44)
+        text = vs.text("Hi", font_size=44)
         assert 'font-size="44"' in text.to_string()
         assert 'style="font-size:44px"' in text.as_role("title").to_string()
 
@@ -214,7 +214,7 @@ class TestFormatValue:
 
 
 def test_attr_descriptor_on_class_returns_itself() -> None:
-    from svgwriter import Rect
+    from vecscript import Rect
 
     assert isinstance(Rect.x, Attr)
     assert Rect.x.key == "x"

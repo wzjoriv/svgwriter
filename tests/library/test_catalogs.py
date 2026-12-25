@@ -5,18 +5,18 @@ import warnings
 import numpy as np
 import pytest
 
-import svgwriter as svg
-from svgwriter._internal._presets import BROWSING
+import vecscript as vs
 from tests.conftest import wellformed
+from vecscript._internal._presets import BROWSING
 
-CATALOGS = {"pattern": svg.patterns, "filter": svg.filters, "gradient": svg.gradients, "marker": svg.markers,
-              "effect": svg.effects}
+CATALOGS = {"pattern": vs.patterns, "filter": vs.filters, "gradient": vs.gradients, "marker": vs.markers,
+              "effect": vs.effects}
 ENTRIES = [(kind, name) for kind, module in CATALOGS.items() for name in module.__all__
            if name not in BROWSING]
 
 
-def _drawing(kind: str, name: str) -> svg.Document:
-    doc = svg.Document(160, 60)
+def _drawing(kind: str, name: str) -> vs.Document:
+    doc = vs.Document(160, 60)
     preset = getattr(CATALOGS[kind], name)
     if kind in ("pattern", "gradient"):
         doc.rect(10, 10, 140, 40, fill=preset())
@@ -37,8 +37,8 @@ def _drawing(kind: str, name: str) -> svg.Document:
 @pytest.mark.parametrize(("kind", "name"), ENTRIES)
 class TestEveryPreset:
     def test_listed_and_named(self, kind: str, name: str) -> None:
-        assert name in getattr(svg.registry, kind).list()
-        assert getattr(CATALOGS[kind], name) is getattr(svg.registry, kind).get(name)
+        assert name in getattr(vs.registry, kind).list()
+        assert getattr(CATALOGS[kind], name) is getattr(vs.registry, kind).get(name)
 
     def test_writes_wellformed_svg(self, kind: str, name: str) -> None:
         wellformed(_drawing(kind, name).to_string())
@@ -58,44 +58,44 @@ class TestEveryPreset:
 class TestCatalogs:
     def test_unknown_name_suggests(self) -> None:
         with pytest.raises(AttributeError, match="did you mean 'stripes'"):
-            svg.patterns.stripe  # noqa: B018
+            vs.patterns.stripe  # noqa: B018
 
     def test_user_presets_join_their_catalog(self) -> None:
-        @svg.registry.pattern
-        def tiles(size: float = 4) -> svg.Pattern:
-            return svg.Pattern(svg.rect(0, 0, size, size / 2), width=size, height=size)
+        @vs.registry.pattern
+        def tiles(size: float = 4) -> vs.Pattern:
+            return vs.Pattern(vs.rect(0, 0, size, size / 2), width=size, height=size)
 
         try:
-            assert svg.patterns.tiles is tiles and "tiles" in dir(svg.patterns)
+            assert vs.patterns.tiles is tiles and "tiles" in dir(vs.patterns)
         finally:
-            svg.registry.pattern.unregister("tiles")
-        assert "tiles" not in dir(svg.patterns)
+            vs.registry.pattern.unregister("tiles")
+        assert "tiles" not in dir(vs.patterns)
 
     def test_replacing_a_builtin_answers_with_the_replacement(self) -> None:
-        @svg.registry.filter(name="blur", replace=True)
-        def sharp() -> svg.Filter:
-            return svg.Filter()
+        @vs.registry.filter(name="blur", replace=True)
+        def sharp() -> vs.Filter:
+            return vs.Filter()
 
         try:
-            assert svg.filters.blur is sharp
+            assert vs.filters.blur is sharp
         finally:
-            svg.registry.filter.unregister("blur")
-        assert svg.filters.blur is not sharp
+            vs.registry.filter.unregister("blur")
+        assert vs.filters.blur is not sharp
 
     @pytest.mark.parametrize("kind", ["pattern", "filter", "gradient", "marker"])
     def test_wrong_return_type_fails_loudly(self, kind: str) -> None:
-        decorator = getattr(svg.registry, kind)
+        decorator = getattr(vs.registry, kind)
 
         @decorator(name="broken")
-        def broken() -> svg.Element:
-            return svg.circle(0, 0, 1)
+        def broken() -> vs.Element:
+            return vs.circle(0, 0, 1)
 
         try:
             with pytest.raises(TypeError, match=f"{kind} 'broken' returned Circle"):
                 broken()
         finally:
-            getattr(svg.registry, kind).unregister("broken")
+            getattr(vs.registry, kind).unregister("broken")
 
     def test_taken_name_names_the_owner(self) -> None:
         with pytest.raises(ValueError, match="built in"):
-            svg.registry.marker(name="arrow")(lambda: svg.Marker())
+            vs.registry.marker(name="arrow")(lambda: vs.Marker())

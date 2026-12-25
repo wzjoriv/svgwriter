@@ -19,7 +19,7 @@ def _load(path: Path, name: str):
 
 pytest.importorskip("docutils")
 pytest.importorskip("sphinx")
-tool = _load(ROOT / "scripts" / "svgwriter_tools" / "_snippets.py", "_svgwriter_snippets_test")
+tool = _load(ROOT / "scripts" / "vecscript_tools" / "_snippets.py", "_vecscript_snippets_test")
 ext = _load(ROOT / "docs" / "_ext" / "snippet_images.py", "_snippet_images_test")
 
 
@@ -27,8 +27,8 @@ def _draw(code: str) -> str:
     return tool.render_blocks([code], "test")[0].outputs[0].value
 
 
-HOVER = "import svgwriter as svg\ndoc = svg.Document(100, 100)\nr = doc.rect(10, 10, 50, 50, fill='teal')\nr.interact.hover(fill='red')\ndoc"
-STATIC = "import svgwriter as svg\ndoc = svg.Document(100, 100)\ndoc.rect(10, 10, 50, 50, fill='teal')\ndoc"
+HOVER = "import vecscript as vs\ndoc = vs.Document(100, 100)\nr = doc.rect(10, 10, 50, 50, fill='teal')\nr.interact.hover(fill='red')\ndoc"
+STATIC = "import vecscript as vs\ndoc = vs.Document(100, 100)\ndoc.rect(10, 10, 50, 50, fill='teal')\ndoc"
 
 
 def test_detects_interactive_pictures() -> None:

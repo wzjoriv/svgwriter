@@ -5,11 +5,11 @@ import numpy as np
 import pytest
 from lxml import etree
 
-import svgwriter as svg
+import vecscript as vs
 
 docx = pytest.importorskip("docx")
 WP = "{http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing}"
-READ = svg.formats.reader("docx").read
+READ = vs.formats.reader("docx").read
 
 
 def _saved(word):
@@ -19,7 +19,7 @@ def _saved(word):
 
 
 def _png(color="red"):
-    doc = svg.Document(30, 15)
+    doc = vs.Document(30, 15)
     doc.rect(0, 0, 30, 15, fill=color)
     return io.BytesIO(doc.export("png"))
 
@@ -79,9 +79,9 @@ def test_quotes_lists_and_links_take_text_roles():
     texts = _texts(READ(_saved(word)))
     assert [t.classes for t in texts] == [["role-quote"], ["role-list"], ["role-body"]]
     linked = texts[2].children[1]
-    assert isinstance(linked, svg.A)
+    assert isinstance(linked, vs.A)
     assert texts[2].text_content == "see here" and linked.href == "https://x.org"
-    assert [child.classes for child in linked.children if isinstance(child, svg.Element)] == [["role-link"]]
+    assert [child.classes for child in linked.children if isinstance(child, vs.Element)] == [["role-link"]]
 
 
 def test_pictures_keep_their_place_in_the_flow():
@@ -106,10 +106,10 @@ def test_a_line_break_starts_a_new_line():
 
 
 def _drawing():
-    doc = svg.Document(200, 100)
+    doc = vs.Document(200, 100)
     doc.rect(10, 10, 80, 40, fill=(1, 0, 0, 0.5), stroke="navy", stroke_width=4)
-    doc.circle(150, 30, 20, fill=svg.LinearGradient.horizontal("red", "blue"))
-    doc.add(svg.Image(np.ones((4, 4, 3)) * [0, 1, 0], 120, 60, 40, 30))
+    doc.circle(150, 30, 20, fill=vs.LinearGradient.horizontal("red", "blue"))
+    doc.add(vs.Image(np.ones((4, 4, 3)) * [0, 1, 0], 120, 60, 40, 30))
     doc.text("Hi & bye", x=20, y=90, font_size=14, fill="purple", font_weight="bold")
     return doc
 
@@ -137,7 +137,7 @@ def test_export_round_trip():
 
 
 def test_rotated_text_turns_its_box():
-    doc = svg.Document(100, 100)
+    doc = vs.Document(100, 100)
     doc.text("turn", x=50, y=50, font_size=12).rotate(90, about=(50, 50))
     body = etree.fromstring(zipfile.ZipFile(io.BytesIO(doc.export("docx"))).read("word/document.xml"))
     assert body.find(".//{*}xfrm").get("rot") == str(90 * 60000)
@@ -195,7 +195,7 @@ def test_shape_theme_colors_resolve_from_the_theme():
 
 def test_shape_theme_colors_follow_luminance_tint_and_shade():
     def fill_of(change):
-        return svg.Color.from_string(str(_fill(_themed(
+        return vs.Color.from_string(str(_fill(_themed(
             fill=f'<a:solidFill><a:schemeClr val="accent1">{change}</a:schemeClr></a:solidFill>'))[0]))
 
     plain = fill_of("")
@@ -228,9 +228,9 @@ def test_run_theme_colors_resolve_with_tint_and_shade():
 
 
 def test_export_kerns_text_unless_font_kerning_is_none():
-    doc = svg.Document(width=400, height=200)
-    doc.add(svg.Text("AVATAR", x=10, y=50, font_size=30))
-    doc.add(svg.Text("To Ty", x=10, y=120, font_size=30, style="font-kerning: none"))
+    doc = vs.Document(width=400, height=200)
+    doc.add(vs.Text("AVATAR", x=10, y=50, font_size=30))
+    doc.add(vs.Text("To Ty", x=10, y=120, font_size=30, style="font-kerning: none"))
     with zipfile.ZipFile(io.BytesIO(doc.export("docx"))) as package:
         body = etree.fromstring(package.read("word/document.xml"))
     w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"

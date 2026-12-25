@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-import svgwriter as svg
-from svgwriter.errors import ThemeError
+import vecscript as vs
+from vecscript.errors import ThemeError
 
 pytestmark = pytest.mark.pure
 
-LIGHT = svg.themes.get("default")
+LIGHT = vs.themes.get("default")
 
 
 def test_effect_by_name_or_table() -> None:
@@ -36,7 +36,7 @@ def test_effect_by_name_or_table() -> None:
     ({"box": {"fill": {"gradient": "theme", "pattern": "dots"}}}, "a paint table names one preset"),
     ({"box": {"fill": {"gradient": "theme", "angel": 90}}}, "has no option 'angel'; did you mean 'angle'"),
     ({"box": {"fill": {"gradient": "theme", "start": [1, 2]}}}, "unsupported option value"),
-    ({"box": {"fill": svg.circle(0, 0, 1)}}, "a gradient or a pattern, not <circle>"),
+    ({"box": {"fill": vs.circle(0, 0, 1)}}, "a gradient or a pattern, not <circle>"),
 ])
 def test_bad_specs_name_the_role(roles: dict, message: str) -> None:
     with pytest.raises(ThemeError, match=message.replace("(", r"\(").replace("{", r"\{").replace("}", r"\}")):
@@ -51,7 +51,7 @@ def test_bad_specs_name_the_role(roles: dict, message: str) -> None:
 ])
 def test_reserved_keys_cannot_be_child_roles(text: str, where: str, example: str) -> None:
     with pytest.raises(ThemeError) as caught:
-        svg.Theme.from_toml(text)
+        vs.Theme.from_toml(text)
     message = str(caught.value)
     assert message.startswith(f"{where}: this table has no ") and "so it looks like a child role" in message
     assert f"like {example}." in message
@@ -71,12 +71,12 @@ def test_paints_become_role_urls() -> None:
 
 
 def test_paint_element_in_python() -> None:
-    paint = svg.LinearGradient(svg.Stop(0, "red"), svg.Stop(1, "blue"))
+    paint = vs.LinearGradient(vs.Stop(0, "red"), vs.Stop(1, "blue"))
     assert LIGHT.replace(roles={"tile": {"fill": paint}}).style("tile")["fill"] == "url(#role-tile-fill)"
 
 
 def test_hover_styles_reject_effects_and_paints() -> None:
-    from svgwriter.model.theme.sheet import themed_properties
+    from vecscript.model.theme.sheet import themed_properties
 
     with pytest.raises(ThemeError, match="belongs in a theme role"):
         themed_properties(LIGHT, "hover", {"effect": "{palette.x}"})
@@ -106,7 +106,7 @@ fill = "{palette.accent}"
 
 
 def test_toml_reads_effects_paints_motion_and_states() -> None:
-    theme = svg.Theme.from_toml(TOML.replace(", animate = false", ""))
+    theme = vs.Theme.from_toml(TOML.replace(", animate = false", ""))
     assert dict(theme.effect("tile")) == {"name": "drop_shadow", "blur": 4}
     assert theme.style("tile")["fill"] == "url(#role-tile-fill)"
     assert theme.style("tile.hover")["fill"] == theme.palette.accent
@@ -115,12 +115,12 @@ def test_toml_reads_effects_paints_motion_and_states() -> None:
 
 def test_toml_round_trip_keeps_comments() -> None:
     text = TOML.replace(", animate = false", "")
-    theme = svg.Theme.from_toml(text)
+    theme = vs.Theme.from_toml(text)
     assert theme.to_toml() == text
     edited = theme.replace(motion={"stagger": 0.1}, roles={"tile": {"effect": "none"}}).to_toml()
     assert "duration = 0.5   # snappy" in edited and "stagger = 0.1" in edited
     assert 'effect = "none"' in edited and "fill = {gradient = \"theme\", angle = 90}   # soft" in edited
-    assert svg.Theme.from_toml(edited).effect("tile") is None
+    assert vs.Theme.from_toml(edited).effect("tile") is None
 
 
 def test_toml_writes_new_specs_as_inline_tables() -> None:
@@ -128,17 +128,17 @@ def test_toml_writes_new_specs_as_inline_tables() -> None:
                                                   "stroke": {"pattern": "dots"}}})
     text = theme.to_toml()
     assert 'effect = {name = "drop_shadow", blur = 2}' in text and 'stroke = {pattern = "dots"}' in text
-    assert svg.Theme.from_toml(text) == theme
+    assert vs.Theme.from_toml(text) == theme
 
 
 def test_toml_bool_options_and_unknown_motion_keys() -> None:
-    theme = svg.Theme.from_toml(TOML.replace('name = "drop_shadow", blur = 4', 'name = "neon"'))
+    theme = vs.Theme.from_toml(TOML.replace('name = "drop_shadow", blur = 4', 'name = "neon"'))
     assert dict(theme.effect("tile")) == {"name": "neon", "animate": False}
     with pytest.raises(ThemeError, match="motion: unknown key 'stager'; did you mean 'stagger'"):
-        svg.Theme.from_toml("[motion]\nstager = 1\n")
+        vs.Theme.from_toml("[motion]\nstager = 1\n")
 
 
 def test_paint_elements_cannot_be_saved() -> None:
-    theme = LIGHT.replace(name="x", roles={"tile": {"fill": svg.RadialGradient(svg.Stop(0, "red"))}})
+    theme = LIGHT.replace(name="x", roles={"tile": {"fill": vs.RadialGradient(vs.Stop(0, "red"))}})
     with pytest.raises(ThemeError, match="cannot be written to a theme file"):
         theme.to_toml()
