@@ -471,6 +471,42 @@ property came from and the chain of roles merged, for finding where a value is s
 names is inherited too; `"effect": "none"` on the child drops it. State roles (below) do not inherit: their
 rules apply over the role's own rule.
 
+### Roles in code
+
+`theme.roles` holds every role, and dots walk the nested names the way they walk
+[palette groups](#palette-groups): `people.roles.man.head` is the role `man.head`, as is
+`people.roles["man.head"]`. A role reads its look in that theme, inherited values included: `fill`, `stroke`,
+`style`, `effect`, `path_effect` and `attributes`, with `source` for what the theme gives it as written and
+`name` for its dotted name. A name that is not a Python word, such as `chart.series.1`, reads by key.
+
+`as_role` takes a role as it takes its name, and so does every parameter that takes a role name: a layout's
+`fill`, `stroke` and `shadow`, `Document(background=)`, the `role=` of markers, patterns, filters and
+`svg.ops.text_width`, and the theme's own `style`, `resolve` and `to_css`. A role stands for its name, so the
+element follows the theme in effect where it is drawn, whichever theme the role was read from: a role read from
+`paper` marks a card that a `default` document draws in `default`'s look, and the look changes with
+`doc.theme`. A theme that lacks the role raises, as for the name.
+
+A name the theme lacks raises with the closest names: `people.roles.man.haed` raises an `AttributeError`
+that suggests `man.head`. A parent written with only child roles,
+like `chart` of the standard roles, leads to its roles but has no look of its own.
+
+```python
+import svgwriter as svg
+
+people = svg.themes.get("default").replace(roles={
+    "man": {"stroke": "{palette.foreground}", "stroke-width": 2, "fill": "none",
+            "head": {"fill": "{palette.surface}"}},
+})
+head = people.roles.man.head
+print(head.name, head.fill, head.stroke)      # man.head #f4f6f8 #1f2933
+doc = svg.Document(160, 80, theme=people)
+face = doc.circle(40, 40, 24).as_role(head)
+note = doc.add(svg.VStack(svg.text("Hi").as_role(people.roles.caption), padding=6,
+                          fill=people.roles.surface, stroke=people.roles.man))
+note.right_of(face, gap=12)
+doc
+```
+
 ## Role states
 
 A role named `<role>.hover`, `<role>.active` or `<role>.focus` styles the elements of `<role>` in that state, as a
