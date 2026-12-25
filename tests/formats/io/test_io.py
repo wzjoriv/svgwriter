@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 import vecscript as vs
+from tests.conftest import SVG_NS, wellformed
 from vecscript.errors import SvgParseError
 from vecscript.formats.io import (
     SerializeOptions,
@@ -18,7 +19,6 @@ from vecscript.formats.io import (
     write_many_async,
 )
 from vecscript.model.elements import UnknownElement
-from tests.conftest import SVG_NS, wellformed
 
 
 def sample() -> vs.Svg:

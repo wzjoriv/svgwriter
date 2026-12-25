@@ -5,8 +5,8 @@ import math
 import pytest
 
 import vecscript as vs
-from vecscript import paths as builder
 from tests.conftest import wellformed
+from vecscript import paths as builder
 
 
 def valid(element: vs.Path) -> None:

@@ -5,6 +5,7 @@ import math
 import pytest
 
 import vecscript as vs
+from tests.conftest import roundtrip, wellformed
 from vecscript.model.elements.filters import (
     BlendMode,
     Channel,
@@ -41,7 +42,6 @@ from vecscript.model.elements.filters import (
     TransferType,
     TurbulenceType,
 )
-from tests.conftest import roundtrip, wellformed
 
 
 def test_primitive_inputs_chain_by_result() -> None:

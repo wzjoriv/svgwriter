@@ -3,10 +3,10 @@ import warnings
 import pytest
 
 import vecscript as vs
+from tests.conftest import box_font
 from vecscript._internal._presets import FONTS
 from vecscript._internal._presets._fonts import FontPresets
 from vecscript._internal._typography._bundled import BUNDLED_FAMILY, BUNDLED_FILES
-from tests.conftest import box_font
 
 PLUGIN = "from pathlib import Path\n\ndef pack():\n    return [Path(__file__).with_name('pack')]\n"
 

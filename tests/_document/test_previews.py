@@ -268,8 +268,8 @@ def test_png_preview():
 
 
 def test_font_registry_sheet_samples_each_registered_family():
-    from vecscript._internal._presets import FONTS
     from tests.conftest import box_font
+    from vecscript._internal._presets import FONTS
 
     state = FONTS.state()
     try:

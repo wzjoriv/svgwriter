@@ -8,8 +8,8 @@ import numpy as np
 import pytest
 
 import vecscript as vs
-from vecscript.library.charts._scale import format_tick, nice_ticks
 from tests.library.charts._helpers import texts
+from vecscript.library.charts._scale import format_tick, nice_ticks
 
 SERIES = {"North": [4, 7, 5], "South": [6, 3, 8]}
 LABELS = ["Q1", "Q2", "Q3"]

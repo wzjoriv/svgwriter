@@ -6,9 +6,9 @@ import re
 import pytest
 
 import vecscript as vs
+from tests.conftest import roundtrip, wellformed
 from vecscript import _aliases as aliases
 from vecscript.model.elements import Element, ElementFactory, GraphicsContainer
-from tests.conftest import roundtrip, wellformed
 
 SHORTCUTS_PLACED = {
     "rect": ((0, 0, 4, 4), {"rx": 1}, vs.Rect),

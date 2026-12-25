@@ -9,8 +9,8 @@ import numpy as np
 import pytest
 
 import vecscript as vs
-from vecscript.errors import ExportLossWarning
 from tests.formats import _roundtrip as rt
+from vecscript.errors import ExportLossWarning
 
 from .decks import deck_bytes
 

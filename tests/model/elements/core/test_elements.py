@@ -5,13 +5,13 @@ from typing import Any
 import pytest
 
 import vecscript as vs
+from tests.conftest import SVG_NS, make, roundtrip, wellformed
 from vecscript.model.attributes import Style
 from vecscript.model.color import Color, PaintKeyword, PaintRef
 from vecscript.model.elements import Category, ContentModel, Element, UnknownElement
 from vecscript.model.pathdata import BBox, PathData
 from vecscript.model.transform import Transform
 from vecscript.model.units import Length
-from tests.conftest import SVG_NS, make, roundtrip, wellformed
 
 
 def test_every_svg11_element_is_registered() -> None:

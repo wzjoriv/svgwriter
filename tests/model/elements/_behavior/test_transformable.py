@@ -5,8 +5,8 @@ import math
 import pytest
 
 import vecscript as vs
-from vecscript import Matrix, Transform
 from tests.conftest import make
+from vecscript import Matrix, Transform
 
 
 def close(p, q, tol=1e-9) -> bool:

@@ -8,8 +8,8 @@ from pathlib import Path
 import pytest
 
 import vecscript as vs
-from vecscript.errors import ProjectError
 from tests.conftest import wellformed
+from vecscript.errors import ProjectError
 
 PNG_SIZE = slice(16, 24)
 

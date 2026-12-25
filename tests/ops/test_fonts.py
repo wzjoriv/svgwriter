@@ -5,9 +5,9 @@ import pytest
 import skia
 
 import vecscript as vs
+from tests.conftest import box_font
 from vecscript._internal._typography import _fonts, _shaping
 from vecscript.model.theme.plain import theme_family
-from tests.conftest import box_font
 
 
 def test_registered_font_drives_layout_and_outlines():

@@ -4,9 +4,6 @@ import pytest
 
 import vecscript as vs
 import vecscript.ops.measure as measure
-from vecscript.model.elements.shapes._circle import Circle
-from vecscript.model.elements.shapes._rect import Rect
-from vecscript.model.layout._layout import Layout
 from tests.model.layout.test_layout_cache import (
     edit_add_child,
     edit_attribute_dict,
@@ -20,6 +17,9 @@ from tests.model.layout.test_layout_cache import (
     edit_width,
     keyboard,
 )
+from vecscript.model.elements.shapes._circle import Circle
+from vecscript.model.elements.shapes._rect import Rect
+from vecscript.model.layout._layout import Layout
 
 BOXES = ("bbox", "local_bbox", "visual_bbox", "exact_bbox")
 

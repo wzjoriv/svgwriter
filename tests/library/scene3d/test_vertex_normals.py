@@ -9,8 +9,8 @@ import numpy as np
 import pytest
 
 import vecscript as vs
-from vecscript import scene3d
 from tests.library.scene3d.formats.models import mesh, normals
+from vecscript import scene3d
 
 ROUND = {"sphere": scene3d.sphere, "cylinder": scene3d.cylinder, "cone": scene3d.cone, "torus": scene3d.torus,
          "capsule": scene3d.capsule}

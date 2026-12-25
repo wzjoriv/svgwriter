@@ -14,10 +14,10 @@ from pathlib import Path
 import pytest
 
 import vecscript as vs
-from vecscript._internal._platform import kill_tree
-from vecscript.tools.show import LiveTab
 from tests.integration.test_preview_browser import _Budget, _free_port, _launch, _wait_for_server
 from tests.tools.project.test_preview import TWO
+from vecscript._internal._platform import kill_tree
+from vecscript.tools.show import LiveTab
 
 pytestmark = pytest.mark.slow
 

@@ -9,13 +9,13 @@ import numpy as np
 import pytest
 
 import vecscript as vs
+from tests.conftest import box_font
+from tests.library.fonts.test_variable_axes import _flex
 from vecscript._internal._backend import active
 from vecscript._internal._backend._canvaskit._tables import read_tables, tag_number
 from vecscript._internal._backend._canvaskit._text import NO_FONTS
 from vecscript._internal._presets import FONTS
 from vecscript._internal._typography._bundled import BUNDLED_FAMILY
-from tests.conftest import box_font
-from tests.library.fonts.test_variable_axes import _flex
 
 FAMILY = "SvgwCanvasKitBox"
 

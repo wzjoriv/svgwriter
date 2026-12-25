@@ -4,8 +4,8 @@ import warnings
 import pytest
 
 import vecscript as vs
-from vecscript._internal._presets import FONTS
 from tests.conftest import box_font
+from vecscript._internal._presets import FONTS
 
 
 @pytest.fixture

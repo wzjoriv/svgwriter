@@ -6,8 +6,8 @@ import numpy as np
 import pytest
 
 import vecscript as vs
-from vecscript._internal._presets import BROWSING
 from tests.conftest import wellformed
+from vecscript._internal._presets import BROWSING
 
 CATALOGS = {"pattern": vs.patterns, "filter": vs.filters, "gradient": vs.gradients, "marker": vs.markers,
               "effect": vs.effects}

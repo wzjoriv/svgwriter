@@ -2,12 +2,12 @@
 
 import pytest
 
+from tests.conftest import box_font
 from vecscript._internal._typography import _outlines
 from vecscript._internal._typography._fonts import font_for
 from vecscript._internal._typography._outlines import glyph_outline
 from vecscript.model.pathdata import PathData
 from vecscript.ops import from_skia
-from tests.conftest import box_font
 
 
 def _edges(outline: object) -> tuple[float, float, float, float]:

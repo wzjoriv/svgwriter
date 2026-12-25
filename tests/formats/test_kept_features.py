@@ -10,9 +10,9 @@ import numpy as np
 import pytest
 
 import vecscript as vs
+from tests.formats.export.formats_drawing import score
 from vecscript._internal._codecs._tiff import decode_tiff, encode_tiff
 from vecscript._internal._constants import PX_PER_INCH
-from tests.formats.export.formats_drawing import score
 
 from . import _roundtrip as rt
 

@@ -15,10 +15,10 @@ import pytest
 import tomlkit
 
 import vecscript as vs
-from vecscript.tools.cli import main
-from vecscript.tools.project import presets
 from tests.conftest import wellformed
 from tests.ops.test_typeface import _font
+from vecscript.tools.cli import main
+from vecscript.tools.project import presets
 
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 QUICK = {"gif": {"fps": 2, "scale": 0.25}}

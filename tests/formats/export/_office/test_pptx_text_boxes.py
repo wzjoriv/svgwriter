@@ -12,11 +12,11 @@ from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN  # noqa: E402
 from pptx.oxml import parse_xml  # noqa: E402
 from pptx.util import Emu, Inches, Pt  # noqa: E402
 
+from tests.formats.export._office.decks import deck_bytes  # noqa: E402
 from vecscript.formats.export._office._constants import A_NS, THEME_RELATIONSHIP  # noqa: E402
 from vecscript.formats.export._office._pptx_paragraphs import plain_paragraphs  # noqa: E402
 from vecscript.formats.export._office._pptx_text import PptxText  # noqa: E402
 from vecscript.formats.export._office._pptx_textbox import ascent_share  # noqa: E402
-from tests.formats.export._office.decks import deck_bytes  # noqa: E402
 
 LONG = "A long paragraph that should wrap inside its box rather than run off the edge of the slide."
 

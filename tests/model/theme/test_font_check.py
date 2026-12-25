@@ -5,9 +5,9 @@ import warnings
 import pytest
 
 import vecscript as vs
+from tests.conftest import box_font
 from vecscript._internal._presets import FONTS
 from vecscript.model.theme import _font_check
-from tests.conftest import box_font
 
 
 @pytest.fixture(autouse=True)
