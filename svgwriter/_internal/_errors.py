@@ -10,6 +10,7 @@ __all__ = [
     "ClipboardError",
     "ComponentWarning",
     "DiagramToolError",
+    "DuplicateIdWarning",
     "ExportLossWarning",
     "FFmpegError",
     "FFmpegNotFoundError",
@@ -325,6 +326,28 @@ class ComponentWarning(UserWarning):
     ...     doc = svg.Document.from_string(text)
     >>> type(doc[0]).__name__, caught[0].category.__name__
     ('Group', 'ComponentWarning')
+    """
+
+    __module__ = "svgwriter.errors"
+
+
+class DuplicateIdWarning(UserWarning):
+    """An added element carries an id that another element of the document already holds.
+
+    The file then holds the id twice, and ``#id`` references and ``get_element_by_id`` find the first. A copy
+    (``el.copy()``) gets a fresh id by itself; elements made with ``id=`` keep theirs as given.
+
+    Examples
+    --------
+    >>> import warnings
+    >>> import svgwriter as svg
+    >>> doc = svg.Document(20, 20)
+    >>> _ = doc.rect(0, 0, 5, 5, id="tile")
+    >>> with warnings.catch_warnings(record=True) as caught:
+    ...     warnings.simplefilter("always")
+    ...     _ = doc.circle(10, 10, 4, id="tile")
+    >>> caught[0].category.__name__, str(caught[0].message)
+    ('DuplicateIdWarning', "id 'tile' is already held by a <rect>, so the document holds it twice and #tile finds the first; give the <circle> another id")
     """
 
     __module__ = "svgwriter.errors"
