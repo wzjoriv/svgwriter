@@ -1,5 +1,7 @@
 # svgwriter
 
+> **svgwriter is now [vecscript](https://pypi.org/project/vecscript/).** This is the last pysvgwriter release. New work ships as `pip install vecscript` (`import vecscript as vs`), at [github.com/wzjoriv/vecscript](https://github.com/wzjoriv/vecscript). Files saved by svgwriter open in vecscript unchanged.
+
 [![Tests](https://github.com/wzjoriv/svgwriter/actions/workflows/ci.yml/badge.svg)](https://github.com/wzjoriv/svgwriter/actions/workflows/ci.yml)
 [![Docs](https://github.com/wzjoriv/svgwriter/actions/workflows/docs.yml/badge.svg)](https://wzjoriv.github.io/svgwriter)
 [![PyPI](https://img.shields.io/pypi/v/pysvgwriter)](https://pypi.org/project/pysvgwriter/)
