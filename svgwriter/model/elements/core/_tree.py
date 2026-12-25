@@ -247,6 +247,38 @@ def _rename_copies(subtree: Element, root: Element, index: dict[str, Element] | 
     rename_ids(subtree, flagged, taken, root=root, suffixes=suffixes)
 
 
+def _warn_shared_ids(subtree: Element, root: Element, index: dict[str, Element] | None) -> None:
+    """Warn for each id set by hand in the just-placed *subtree* that an element outside it already holds.
+
+    *index* is *root*'s id index from before the subtree was placed, or None; it is made again (the subtree
+    included) only when the subtree carries such an id, and later appends keep it current.
+    """
+    inside: set[int] | None = None
+    for node in subtree.iter() if subtree.children else (subtree,):
+        if node._auto_id or "id" not in node.attributes:
+            continue
+        if index is None:
+            index = id_index(root, rebuild=True)
+            if index is None:
+                return
+        key = str(node.attributes["id"])
+        held = index.get(key)
+        if held is None or held is node:
+            continue
+        if inside is None:
+            inside = {id(child) for child in subtree.iter()}
+        if id(held) in inside or held.root is not root:
+            continue
+        import warnings
+
+        from ...._internal._errors import DuplicateIdWarning
+        from ...._internal._losses import outside_stacklevel
+
+        warnings.warn(f"id {key!r} is already held by a <{held.tag}>, so the document holds it twice and #{key} "
+                      f"finds the first; give the <{node.tag}> another id", DuplicateIdWarning,
+                      stacklevel=outside_stacklevel())
+
+
 def _top_child(subtree: Element, node: Element) -> Element:
     """The child of *subtree* that holds *node*, or *node* when it is *subtree*."""
     while node.parent is not None and node.parent is not subtree and node is not subtree:
@@ -573,6 +605,7 @@ class TreeEditing(_Host):
             return
         index = id_index(root)
         _rename_copies(subtree, root, index)
+        _warn_shared_ids(subtree, root, index)
         _unnumber(subtree, root)
         note_ids(root, id_index(root), subtree.iter())
         for element in subtree.iter():

@@ -86,8 +86,9 @@ def pictured_models(document: Document, view3d: View3DExport, scale: float | Non
         picture = twin.to_image(scale=FALLBACK_DPI / 96 if scale is None else scale)
         picture.attributes[MODEL_ATTRIBUTE] = str(number)
         _carry_names(twin, picture)
-        parent.insert(parent.children.index(twin), picture)
+        place = parent.children.index(twin)
         parent.remove(twin)
+        parent.insert(place, picture)
     return copy, [model for _, model in models]
 
 

@@ -1,4 +1,7 @@
 import re
+import warnings
+
+import pytest
 
 import svgwriter as svg
 
@@ -132,3 +135,24 @@ def test_a_copy_with_its_own_style_sheet_keeps_its_look():
     sheet, rect = second.find("style"), second.find("rect")
     assert isinstance(sheet, svg.StyleTag) and sheet.css == "#a-2{fill:blue}"
     assert rect is not None and rect.id == "a-2"
+
+
+def test_an_added_id_another_element_holds_warns():
+    doc = svg.Document(20, 20)
+    doc.rect(0, 0, 5, 5, id="tile")
+    with pytest.warns(svg.errors.DuplicateIdWarning, match=r"id 'tile' is already held by a <rect>.*<circle>"):
+        doc.circle(10, 10, 4, id="tile")
+    with pytest.warns(svg.errors.DuplicateIdWarning):
+        doc.group().add(svg.io.parse('<g><rect id="tile" width="1" height="1"/></g>'))
+
+
+def test_moves_copies_and_fresh_ids_do_not_warn():
+    doc = svg.Document(20, 20)
+    with warnings.catch_warnings():
+        warnings.simplefilter("error", svg.errors.DuplicateIdWarning)
+        tile = doc.rect(0, 0, 5, 5, id="tile")
+        doc.group().add(tile)
+        doc.add(tile.copy())
+        doc.circle(1, 1, 1, id="other")
+        doc.add(svg.io.parse('<g id="pair"><rect id="inner" width="1" height="1"/></g>'))
+    assert sorted(node.id for node in doc.root.iter() if node.id) == ["inner", "other", "pair", "tile", "tile-2"]
