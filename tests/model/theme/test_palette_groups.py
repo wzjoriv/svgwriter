@@ -67,9 +67,9 @@ def test_references_expressions_and_roles(theme: svg.Theme) -> None:
 def test_role_paints_take_bare_palette_names(theme: svg.Theme) -> None:
     named = theme.replace(roles={"band": {"fill": "tiger.shade", "stroke": "tiger", "color": "ink"}})
     assert named.style("band")["fill"] == theme.palette["tiger.shade"]
-    assert named.style("band")["stroke"] == theme.palette["tiger.base"] and named.style("band")["color"].hex == "#222222"
+    assert named.style("band")["stroke"] == theme.palette["tiger.base"] and named.style("band")["color"] == svg.Color("#222222")
     darker = named.replace(palette={"tiger": {"shade": "black"}})
-    assert darker.style("band")["fill"].hex == "#000000"
+    assert darker.style("band")["fill"] == svg.Color("black")
     assert svg.Theme.from_toml(named.to_toml()).style("band") == named.style("band")
 
 
