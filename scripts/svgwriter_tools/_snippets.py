@@ -391,8 +391,9 @@ def _picture(value: Any) -> str | None:
     if not (isinstance(value, (svg.Document, svg.Element, svg.PathData))
             or isinstance(value, Pictured) and type(value).__module__.startswith("svgwriter.library")):
         return None
+    shown: Any = value
     try:
-        return value._repr_svg_()
+        return shown._repr_svg_()
     except Exception:  # noqa: BLE001 - a snippet object that cannot be drawn just gets no picture
         return None
 
