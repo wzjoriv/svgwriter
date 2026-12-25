@@ -13,7 +13,7 @@ from ._math import world_length
 from .world import Node
 
 if TYPE_CHECKING:
-    from ...types import ColorLike
+    from ...types import ColorLike, LengthLike
     from .camera import Camera
     from .mesh import Mesh
 
@@ -32,11 +32,14 @@ class Label3D(Node):
     ----------
     text : str
         The words, one line.
-    size : float, optional
+    size : float or length, optional
         The font size in world units. Defaults to 0.25.
     color : color, optional
         The text color: any color, or a palette name of the theme (followed like a material's).
         Defaults to ``"foreground"``, the theme's text color.
+    segments, tolerance : optional
+        How finely curves of the letters are cut, as for :func:`~svgwriter.scene3d.extrude`: *segments*
+        straight pieces per curve (8 by default), or as many as keep within *tolerance* of the curve.
     face_camera : bool, optional
         Turn to face the camera (keeping the node's position and scale). Defaults to True.
     on_top : bool, optional
@@ -79,18 +82,22 @@ class Label3D(Node):
     True
     """
 
-    def __init__(self, text: str, *, size: float = LABEL_SIZE, color: ColorLike = LABEL_COLOR,
-                 face_camera: bool = True, on_top: bool = False, name: str | None = None, visible: bool = True,
+    def __init__(self, text: str, *, size: LengthLike = LABEL_SIZE, color: ColorLike = LABEL_COLOR,
+                 face_camera: bool = True, on_top: bool = False, segments: int | None = None,
+                 tolerance: LengthLike | None = None, name: str | None = None, visible: bool = True,
                  **properties: Any) -> None:
         from ...model.elements import Text
         from ._outlines import caps, nest, outline_contours
         from .materials import Flat
         from .mesh import Mesh
 
-        if not size > 0:
+        height = world_length(size, "label size")
+        if not height > 0:
             raise ValueError(f"a label's size is positive, got {size}")
         super().__init__(name=name, visible=visible)
-        pieces = nest(outline_contours(Text(str(text), font_size=world_length(size, "label size"), **properties).outline()))
+        fine = None if tolerance is None else world_length(tolerance, "tolerance")
+        pieces = nest(outline_contours(Text(str(text), font_size=height, **properties).outline(), segments=segments,
+                                       tolerance=fine))
         if not pieces:
             raise ValueError(f"the label {text!r} draws nothing")
         flat = np.concatenate([contour for outer, holes in pieces for contour in (outer, *holes)])
@@ -105,8 +112,9 @@ class Label3D(Node):
         middle = (flat.max(axis=0) + flat.min(axis=0)) / 2
         vertices = np.column_stack([flat - middle, np.zeros(len(flat))]) + 0.0
         self._text = str(text)
-        self._size = world_length(size, "label size")
+        self._size = height
         self._font = dict(properties)
+        self._curves = {key: value for key, value in (("segments", segments), ("tolerance", fine)) if value is not None}
         self._mesh: Mesh = Mesh(vertices, faces, material=Flat(color, double_sided=True, render_order=LABEL_ORDER))
         self.face_camera = bool(face_camera)
         self.on_top = bool(on_top)
@@ -161,6 +169,18 @@ class Label3D(Node):
         {'font_weight': 'bold'}
         """
         return dict(self._font)
+
+    @property
+    def curves(self) -> dict[str, float]:
+        """How finely the letters' curves were cut: ``segments`` or ``tolerance`` as given, empty for the default.
+
+        Examples
+        --------
+        >>> from svgwriter import scene3d
+        >>> scene3d.Label3D("Mars", tolerance=0.001).curves, scene3d.Label3D("Mars").curves
+        ({'tolerance': 0.001}, {})
+        """
+        return dict(self._curves)
 
     @property
     def vertices(self) -> np.ndarray:

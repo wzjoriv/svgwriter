@@ -27,7 +27,8 @@ class Point3D(NamedTuple):
     """A 3D point that is also a vector.
 
     A named tuple, so it unpacks and compares as ``(x, y, z)``. Arithmetic is element-wise like numpy:
-    ``+`` and ``-`` take another point or triple, ``*`` and ``/`` a number or triple; ``abs(p)`` is the
+    ``+`` and ``-`` take another point or triple, whose coordinates may be lengths (``("1cm", 0, 0)``), and ``*``
+    and ``/`` a plain number or triple of them; ``abs(p)`` is the
     length.
 
     Parameters
@@ -50,17 +51,17 @@ class Point3D(NamedTuple):
     z: float
 
     def __add__(self, other: object) -> Point3D:  # type: ignore[override]
-        ox, oy, oz = _triple(other)
+        ox, oy, oz = _offset(other)
         return Point3D(self.x + ox, self.y + oy, self.z + oz)
 
     __radd__ = __add__
 
     def __sub__(self, other: object) -> Point3D:
-        ox, oy, oz = _triple(other)
+        ox, oy, oz = _offset(other)
         return Point3D(self.x - ox, self.y - oy, self.z - oz)
 
     def __rsub__(self, other: object) -> Point3D:
-        ox, oy, oz = _triple(other)
+        ox, oy, oz = _offset(other)
         return Point3D(ox - self.x, oy - self.y, oz - self.z)
 
     def __mul__(self, other: object) -> Point3D:  # type: ignore[override]
@@ -448,14 +449,32 @@ def _places(where: tuple[str | float, ...]) -> tuple[float, float, float]:
 
 
 def _triple(value: object) -> tuple[float, float, float]:
-    """A number broadcast to ``(v, v, v)`` or any three-item sequence, as floats."""
-    if isinstance(value, (int, float)):
-        return float(value), float(value), float(value)
+    """A plain number broadcast to ``(v, v, v)`` or a three-item sequence of them, as floats (factors: no units)."""
+    from ._math import plain_number
+
+    hint = "a point scales by plain numbers"
+    if not isinstance(value, (tuple, list)) and not hasattr(value, "__array__"):
+        number = plain_number(value, "a factor", hint)
+        return number, number, number
     try:
         x, y, z = value  # type: ignore[misc]
-        return float(x), float(y), float(z)
     except (TypeError, ValueError):
         raise TypeError(f"expected a number or an (x, y, z) triple, got {value!r}") from None
+    return plain_number(x, "a factor", hint), plain_number(y, "a factor", hint), plain_number(z, "a factor", hint)
+
+
+def _offset(value: object) -> tuple[float, float, float]:
+    """A number broadcast to ``(v, v, v)`` or a three-item sequence, as floats; lengths with units convert."""
+    from ._math import world_length
+
+    if not isinstance(value, (tuple, list)) and not hasattr(value, "__array__"):
+        number = world_length(value, "offset")  # type: ignore[arg-type]
+        return number, number, number
+    try:
+        x, y, z = value  # type: ignore[misc]
+    except (TypeError, ValueError):
+        raise TypeError(f"expected a number or an (x, y, z) triple, got {value!r}") from None
+    return world_length(x, "offset"), world_length(y, "offset"), world_length(z, "offset")
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

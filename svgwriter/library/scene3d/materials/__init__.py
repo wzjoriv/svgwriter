@@ -19,6 +19,7 @@ from ...._internal._pictured import Pictured
 from ...._internal._presets import MATERIALS
 from ....model.color import Color
 from ....model.theme.theme import THEMES, active_theme, note_theme_read
+from .._changes import changed
 from .._constants import AMBIENT, DEFAULT_COLOR
 
 if TYPE_CHECKING:
@@ -88,6 +89,10 @@ class Material(Pictured):
         self.opacity: float = float(opacity)
         self.double_sided = double_sided
         self.render_order: int = int(render_order)
+
+    def __setattr__(self, name: str, value: Any) -> None:
+        object.__setattr__(self, name, value)
+        changed(self)
 
     def __svgwriter__(self) -> Any:
         """A sphere and a box in this material (``doc.add(material)``, notebook display)."""

@@ -26,11 +26,11 @@ from ._constants import (
     FIT_MARGIN,
     FIT_STEPS,
 )
-from ._math import as_point_3d, frame_at, world_length
+from ._math import as_degrees, as_point_3d, frame_at, world_length
 from .world import Node, mesh_points
 
 if TYPE_CHECKING:
-    from ...types import Point3DLike
+    from ...types import AngleLike, LengthLike, Point3DLike
 
 __all__ = ["Camera", "OrthographicCamera", "PerspectiveCamera"]
 
@@ -50,7 +50,7 @@ class Camera(Node):
         The point it looks at. Defaults to the origin.
     up : (float, float, float), optional
         The direction that shows as up in the picture. Defaults to y up.
-    near, far : float, optional
+    near, far : float or length, optional
         Nearest and farthest distance drawn. Default to 0.1 and 1000.
     name : str, optional
         A name to find the camera by. Defaults to None.
@@ -63,13 +63,14 @@ class Camera(Node):
     """
 
     def __init__(self, *, position: Point3DLike = _FRONT, target: Point3DLike = (0.0, 0.0, 0.0),
-                 up: Point3DLike = DEFAULT_UP, near: float = DEFAULT_NEAR, far: float = DEFAULT_FAR,
+                 up: Point3DLike = DEFAULT_UP, near: LengthLike = DEFAULT_NEAR, far: LengthLike = DEFAULT_FAR,
                  name: str | None = None) -> None:
         super().__init__(name=name)
-        if not 0 < near < far:
+        closest, farthest = world_length(near, "near distance"), world_length(far, "far distance")
+        if not 0 < closest < farthest:
             raise ValueError(f"a camera needs 0 < near < far, got near={near}, far={far}")
-        self.near: float = float(near)
-        self.far: float = float(far)
+        self.near: float = closest
+        self.far: float = farthest
         self.up: tuple[float, ...] = tuple(float(v) for v in as_point_3d(up, "up direction"))
         self.translate(*(float(v) for v in as_point_3d(position, "position")))
         self.look_at(target, up=self.up)
@@ -121,18 +122,18 @@ class Camera(Node):
         self._target = (float(point[0]) + 0.0, float(point[1]) + 0.0, float(point[2]) + 0.0)
 
     @chainable
-    def orbit(self, *, azimuth: float = 0.0, elevation: float = 0.0, distance: float | None = None,
+    def orbit(self, *, azimuth: AngleLike = 0.0, elevation: AngleLike = 0.0, distance: LengthLike | None = None,
               target: Point3DLike | None = None) -> None:
         """Stand on a sphere around the target and look at it; return ``self``.
 
         Parameters
         ----------
-        azimuth : float, optional
+        azimuth : float or angle, optional
             Degrees around the vertical axis: 0 looks from the front (+z), 90 from the right (+x).
             Defaults to 0.
-        elevation : float, optional
+        elevation : float or angle, optional
             Degrees above the horizontal plane (negative looks from below). Defaults to 0.
-        distance : float, optional
+        distance : float or length, optional
             Distance from the target. Defaults to None, which keeps the current distance.
         target : (float, float, float), optional
             The point to circle. Defaults to None, which keeps :attr:`target`.
@@ -152,7 +153,7 @@ class Camera(Node):
         radius = float(np.linalg.norm(np.asarray(self.position) - center)) if distance is None else world_length(distance, "distance")
         if not radius > EPSILON:
             raise ValueError(f"orbit needs a positive distance, got {radius}")
-        turn, rise = math.radians(azimuth), math.radians(elevation)
+        turn, rise = math.radians(as_degrees(azimuth, "azimuth")), math.radians(as_degrees(elevation, "elevation"))
         offset = radius * np.array([math.cos(rise) * math.sin(turn), math.sin(rise), math.cos(rise) * math.cos(turn)])
         eye = np.round(center + offset, 12) + 0.0
         self.t = Matrix3D.translate(*(float(v) for v in eye))
@@ -266,15 +267,15 @@ class PerspectiveCamera(Camera):
 
     Parameters
     ----------
-    fov : float, optional
-        Vertical field of view in degrees. Defaults to 50.
+    fov : float or angle, optional
+        Vertical field of view in degrees, or an angle (``svg.Angle(0.15, "turn")``). Defaults to 50.
     position : (float, float, float), optional
         Where the camera stands. Defaults to ``(0, 0, 5)``.
     target : (float, float, float), optional
         The point it looks at. Defaults to the origin.
     up : (float, float, float), optional
         The direction that shows as up. Defaults to y up.
-    near, far : float, optional
+    near, far : float or length, optional
         Nearest and farthest distance drawn. Default to 0.1 and 1000.
     name : str, optional
         A name to find the camera by. Defaults to None.
@@ -293,12 +294,13 @@ class PerspectiveCamera(Camera):
     [[1.0, 0.0], [0.5, 0.0]]
     """
 
-    def __init__(self, *, fov: float = DEFAULT_FOV, position: Point3DLike = _FRONT,
-                 target: Point3DLike = (0.0, 0.0, 0.0), up: Point3DLike = DEFAULT_UP, near: float = DEFAULT_NEAR,
-                 far: float = DEFAULT_FAR, name: str | None = None) -> None:
-        if not 0 < fov < 180:
+    def __init__(self, *, fov: AngleLike = DEFAULT_FOV, position: Point3DLike = _FRONT,
+                 target: Point3DLike = (0.0, 0.0, 0.0), up: Point3DLike = DEFAULT_UP, near: LengthLike = DEFAULT_NEAR,
+                 far: LengthLike = DEFAULT_FAR, name: str | None = None) -> None:
+        degrees = as_degrees(fov, "fov")
+        if not 0 < degrees < 180:
             raise ValueError(f"fov is in degrees between 0 and 180, got {fov}")
-        self.fov: float = float(fov)
+        self.fov: float = degrees
         super().__init__(position=position, target=target, up=up, near=near, far=far, name=name)
 
     def _fit_distance(self, across: np.ndarray, rise: np.ndarray, ahead: np.ndarray, aspect: float,
@@ -324,7 +326,7 @@ class OrthographicCamera(Camera):
 
     Parameters
     ----------
-    height : float, optional
+    height : float or length, optional
         World units shown from the bottom to the top of the view. Defaults to 4.
     position : (float, float, float), optional
         Where the camera stands. Defaults to ``(0, 0, 5)``.
@@ -332,7 +334,7 @@ class OrthographicCamera(Camera):
         The point it looks at. Defaults to the origin.
     up : (float, float, float), optional
         The direction that shows as up. Defaults to y up.
-    near, far : float, optional
+    near, far : float or length, optional
         Nearest and farthest distance drawn. Default to 0.1 and 1000.
     name : str, optional
         A name to find the camera by. Defaults to None.
@@ -349,12 +351,13 @@ class OrthographicCamera(Camera):
     10.0
     """
 
-    def __init__(self, *, height: float = DEFAULT_ORTHOGRAPHIC_HEIGHT, position: Point3DLike = _FRONT,
-                 target: Point3DLike = (0.0, 0.0, 0.0), up: Point3DLike = DEFAULT_UP, near: float = DEFAULT_NEAR,
-                 far: float = DEFAULT_FAR, name: str | None = None) -> None:
-        if not height > 0:
+    def __init__(self, *, height: LengthLike = DEFAULT_ORTHOGRAPHIC_HEIGHT, position: Point3DLike = _FRONT,
+                 target: Point3DLike = (0.0, 0.0, 0.0), up: Point3DLike = DEFAULT_UP, near: LengthLike = DEFAULT_NEAR,
+                 far: LengthLike = DEFAULT_FAR, name: str | None = None) -> None:
+        shown = world_length(height, "camera height")
+        if not shown > 0:
             raise ValueError(f"an orthographic camera needs a positive height, got {height}")
-        self.height: float = float(height)
+        self.height: float = shown
         super().__init__(position=position, target=target, up=up, near=near, far=far, name=name)
 
     def _fit_distance(self, across: np.ndarray, rise: np.ndarray, ahead: np.ndarray, aspect: float,

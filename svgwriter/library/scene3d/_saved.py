@@ -218,7 +218,8 @@ def node_data(node: Node, materials: list[Material]) -> dict[str, Any]:
     if kind == "label":
         data["label"] = {"text": node.text, "size": node.size, "color": value_data(node.color),  # type: ignore[attr-defined]
                          "face_camera": node.face_camera, "on_top": node.on_top,  # type: ignore[attr-defined]
-                         "font": {key: value_data(value) for key, value in node.font.items()}}  # type: ignore[attr-defined]
+                         "font": {key: value_data(value) for key, value in node.font.items()},  # type: ignore[attr-defined]
+                         **node.curves}  # type: ignore[attr-defined]
     if kind == "mesh":
         material = node.material  # type: ignore[attr-defined]
         index = next((i for i, seen in enumerate(materials) if seen is material), None)

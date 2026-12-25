@@ -90,6 +90,7 @@ __all__ = [
     "SPHERE_SEGMENTS",
     "STACK_AXIS",
     "START",
+    "UNTRACKED_FIELDS",
 ]
 
 DEFAULT_COLOR: Final = "#5b8def"
@@ -286,3 +287,6 @@ HIDDEN_EDGE_DASH: Final = (3.0, 2.0)
 """Dash and gap lengths of hidden edge lines, in user units of the view."""
 HIDDEN_EDGE_OPACITY: Final = 0.45
 """Opacity of hidden edge lines."""
+
+UNTRACKED_FIELDS: Final = frozenset({"parent", "children", "_source", "_pieces"})
+"""Node fields that are links, caches or bookkeeping, not what the node is: writing them is no change."""

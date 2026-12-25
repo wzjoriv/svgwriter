@@ -82,12 +82,13 @@ card.text("Still life with a table", x=240, y=330, font_size=20, fill="#292524",
 card
 
 # %% [markdown]
-# The view is flat SVG now: `view.faces` lists its face paths, and a view renders once, when made. To see
-# the scene from another side, move the camera and make a new view.
+# The view is flat SVG now: `view.faces` lists its face paths. It draws the world as it is when shown or
+# saved, so moving `camera` would turn the card's view too. To see the scene from another side and keep the
+# card as it is, look through a copy of the camera.
 
 # %%
-camera.orbit(azimuth=-60)
-scene3d.View3D(world, camera, width=440, height=280, background="#fafaf9")
+side = camera.clone().orbit(azimuth=-60)
+scene3d.View3D(world, side, width=440, height=280, background="#fafaf9")
 
 # %% [markdown]
 # Save the card. Next: [8.2 Cameras, materials and labels](../02_cameras_and_labels/cameras_and_labels.py) looks

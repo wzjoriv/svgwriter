@@ -4,16 +4,14 @@ The transform methods of 3D nodes: moves, turns, scales and mirrors about a pivo
 
 from __future__ import annotations
 
-from numbers import Real
 from typing import TYPE_CHECKING
 
 import numpy as np
 
 from ..._internal._registry import chainable
 from ...model.transform.matrix3d import Matrix3D
-from ...model.units import Angle
 from ._constants import DEFAULT_UP
-from ._math import as_matrix_3d, as_point_3d, frame_at, world_length
+from ._math import as_degrees, as_matrix_3d, as_point_3d, frame_at, plain_number, world_length
 
 if TYPE_CHECKING:
     from ...model.transform.matrix3d import Matrix3D as _Matrix3D
@@ -176,7 +174,7 @@ class NodeMoves:
         Parameters
         ----------
         sx : float
-            Factor along x.
+            Factor along x, a plain number (a length raises: move by lengths with :meth:`translate`).
         sy, sz : float, optional
             Factors along y and z. Default to *sx*.
         about : str or (float, float, float), optional
@@ -192,7 +190,8 @@ class NodeMoves:
         >>> scene3d.box().scale(2, about="bottom_center").bbox.bottom
         -0.5
         """
-        self._compose(Matrix3D.scale(sx, sx if sy is None else sy, sx if sz is None else sz), local, about)
+        x = _factor(sx)
+        self._compose(Matrix3D.scale(x, x if sy is None else _factor(sy), x if sz is None else _factor(sz)), local, about)
 
     @chainable
     def flip_x(self, *, about: Pivot3D | None = None, local: bool = False) -> None:
@@ -343,8 +342,12 @@ class NodeMoves:
         return box.point(about)
 
 
+def _factor(value: float) -> float:
+    return plain_number(value, "a scale factor", "move by lengths with translate(), or size a primitive with lengths")
+
+
 def _degrees(value: AngleLike) -> float:
-    return float(value) if isinstance(value, Real) else Angle.from_string(value).degrees
+    return as_degrees(value, "a turn")
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

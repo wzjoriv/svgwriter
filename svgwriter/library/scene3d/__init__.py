@@ -23,7 +23,8 @@ Flat, Lambert, Material
     (``list()``, ``get(name)``, ``swatches()``) are in ``scene3d.materials``.
 View3D
     The rendered element: paths per face (``renderer="vector"``) or one picture (``renderer="raster"``),
-    with optional edge lines (``edges=``) and ``silhouette()``.
+    with optional edge lines (``edges=``) and ``silhouette()``. It draws when first written, measured or
+    shown, and again after its world, camera or materials change.
 Stack3D, Grid3D, Arc3D, Layout3D
     Groups that place their children from their boxes: a line, rows and columns, a fan or a circle.
 BBox3D, Point3D
