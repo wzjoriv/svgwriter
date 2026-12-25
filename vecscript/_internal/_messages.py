@@ -7,7 +7,7 @@ from __future__ import annotations
 import difflib
 from collections.abc import Iterable
 
-from ._constants import SUGGESTIONS
+from ._constants import SUGGESTION_CUTOFF, SUGGESTION_DEPTH_SHARE, SUGGESTIONS
 
 __all__ = ["UnknownValueError", "count", "one_of", "suggest"]
 
@@ -36,8 +36,15 @@ def suggest(name: str, choices: Iterable[str], *, n: int = SUGGESTIONS) -> str:
     "; did you mean 'tomato'?"
     >>> suggest("xyz", ["tomato"])
     ''
+
+    Dotted names compare by what follows the part they share, so a shared group adds no likeness:
+
+    >>> suggest("chart.axs", ["chart.axis", "chart.band", "chart.value"])
+    "; did you mean 'chart.axis'?"
     """
-    close = difflib.get_close_matches(name, list(choices), n=n)
+    scored = sorted(((-_likeness(name, choice), index, choice) for index, choice in enumerate(dict.fromkeys(choices))
+                     if choice != name), key=lambda entry: entry[:2])
+    close = [choice for score, _, choice in scored if -score >= SUGGESTION_CUTOFF][:n]
     return f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
 
 
@@ -107,3 +114,19 @@ class UnknownValueError(ValueError):
 
     def __str__(self) -> str:
         return f"{self.args[0]}{suggest(self.name, self.choices, n=1) or self.otherwise}"
+
+
+def _likeness(name: str, choice: str) -> float:
+    """How alike *name* and *choice* are (0-1), past the dotted groups they share. A group *name* extends is
+    close; names of unequal depth compare their last parts (``labl`` and ``map.label``), a little less alike."""
+    shared = 0
+    for part, other in zip(name.split("."), choice.split("."), strict=False):
+        if part != other:
+            break
+        shared += len(part) + 1
+    if shared and shared > len(choice):
+        return SUGGESTION_DEPTH_SHARE
+    mine, theirs = name[shared:].split("."), choice[shared:].split(".")
+    depth = min(len(mine), len(theirs))
+    likeness = difflib.SequenceMatcher(None, ".".join(mine[-depth:]), ".".join(theirs[-depth:])).ratio()
+    return likeness if len(mine) == len(theirs) else likeness * SUGGESTION_DEPTH_SHARE
