@@ -8,10 +8,11 @@ import math
 from typing import TYPE_CHECKING, Any, Literal
 
 from ..._internal._component import component
-from ..._internal._roles import as_role_name, themed_role
+from ..._internal._roles import themed_role
 from ...model.elements import Element, Group
 from ...model.elements.shapes import Circle, Line, Path, Rect
 from ...model.elements.text import Text
+from ...model.theme.roles import as_role_name
 from ._constants import FURNITURE_LIGHT_ROLE, FURNITURE_ROLE, NICE_STEPS, PANEL_ROLE, TEXT_ROLE
 
 if TYPE_CHECKING:

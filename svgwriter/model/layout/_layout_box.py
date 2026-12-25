@@ -8,7 +8,6 @@ from collections.abc import Sequence
 from typing import TYPE_CHECKING, Any, TypeGuard
 
 from ..._internal._constants import ANIMATION_TAGS, ELEVATION_ROLES, ROLE_CLASS_PREFIX
-from ..._internal._roles import as_role_name
 from ..._internal._theme_frames import BOX_THEME, THEMED
 from ..elements import Path, Rect
 from ..elements.core import Element
@@ -157,6 +156,8 @@ class LayoutBox(LayoutSizing):
         style_border(border, options, theme)
 
     def _set_box(self, name: str, value: Any) -> None:
+        from ..theme.roles import as_role_name
+
         value = as_role_name(value)
         box = {key: item for key, item in self._box_options.items() if key != name}
         if value is not None:

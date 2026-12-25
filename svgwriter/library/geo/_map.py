@@ -9,8 +9,9 @@ from typing import TYPE_CHECKING, Any
 
 import numpy as np
 
-from ..._internal._roles import as_role_name, themed_role
+from ..._internal._roles import themed_role
 from ...model.elements.structure import Layer
+from ...model.theme.roles import as_role_name
 from ._constants import (
     BACKGROUND_ROLE,
     LABEL_PROPERTY,

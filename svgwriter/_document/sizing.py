@@ -9,7 +9,6 @@ from contextlib import contextmanager
 from typing import TYPE_CHECKING, TypeVar
 
 from .._internal._constants import NON_CONTENT, PAGE_BACKGROUND_KEY, PAGE_BACKGROUND_ROLE, ROLE_CLASS_PREFIX
-from .._internal._roles import as_role_name
 from .._internal._typing import Self
 from ..model.elements.core import Element
 from ..model.pathdata.data import BBox
@@ -202,7 +201,7 @@ class Sizing:
                 rect.remove()
                 self._spare = rect
             return
-        from ..model.theme.roles import Role
+        from ..model.theme.roles import Role, as_role_name
 
         role = (PAGE_BACKGROUND_ROLE if value is True else as_role_name(value)
                 if isinstance(value, Role) or self._is_role(value) else None)

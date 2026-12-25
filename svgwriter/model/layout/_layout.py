@@ -11,7 +11,6 @@ from ..._internal._component import keeps_constructor
 from ..._internal._component_behavior import parts as _parts
 from ..._internal._constants import ROLE_FILTER_KEY
 from ..._internal._parts import SAME, unscoped
-from ..._internal._roles import as_role_name
 from ..elements import Group, Path, Rect
 from ..elements.core import Element
 from ._constants import VISUAL
@@ -155,6 +154,8 @@ class Layout(LayoutBounds):
         parts: Mapping[str, Mapping[str, Any]] | None = None,
         **kwargs: Any,
     ) -> None:
+        from ..theme.roles import as_role_name
+
         MADE[0] = True
         self.sizing = sizing
         box: dict[str, Any] = {"fill": as_role_name(fill), "stroke": as_role_name(stroke),

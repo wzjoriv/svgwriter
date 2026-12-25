@@ -223,7 +223,8 @@ class StyleMethods(_Host):
         >>> svg.circle(0, 0, 4).as_role(svg.themes.default.roles.arrow.head).classes
         ['role-arrow-head']
         """
-        from ...._internal._roles import as_role_name, drop_default_role
+        from ...._internal._roles import drop_default_role
+        from ...theme.roles import as_role_name
         from ...theme.theme import Theme, check_roles
 
         given = [as_role_name(role) for role in roles]

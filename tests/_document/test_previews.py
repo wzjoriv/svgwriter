@@ -37,6 +37,7 @@ SKIPPED = {
     "Quantity": "a product or ratio of units (area, speed) has no shape; its text repr is the value",
     "Format": "a file format description; nothing to draw",
     "ThemeData": "a theme's tables of your own: text, numbers and lengths with no look; its repr lists them",
+    "Roles": "every role of a theme: the theme previews them on its swatch sheet, and each Role its own look",
     "Projection": "a map's CRS, extent and page size as numbers; the map it belongs to previews it",
     "MeshFormat": "a 3D model file format; nothing to draw (the models it reads preview as meshes)",
     "Glb": "a 3D model file format; nothing to draw (the models it reads preview as meshes)",

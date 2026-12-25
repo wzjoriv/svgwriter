@@ -6,7 +6,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator, Mapping
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, TypeVar, overload
 
 from ..._internal._pictured import Pictured
 from ...errors import ThemeError
@@ -19,7 +19,9 @@ if TYPE_CHECKING:
     from ..color.color import Color
     from .theme import Theme
 
-__all__ = ["Role", "Roles"]
+__all__ = ["Role", "Roles", "as_role_name"]
+
+T = TypeVar("T")
 
 
 class Roles(Mapping[str, "Role"]):
@@ -87,7 +89,7 @@ class Roles(Mapping[str, "Role"]):
     def __getattr__(self, name: str) -> Role:
         if name.startswith("_"):
             raise AttributeError(name)
-        return _node(self._theme, name)
+        return Role._node(self._theme, name)
 
     def __contains__(self, name: object) -> bool:
         return (name.name if isinstance(name, Role) else name) in self._theme._roles
@@ -156,9 +158,9 @@ class Role(Pictured):
         return resolved_role_picture(self._theme.resolve(self._name))
 
     def __init__(self, theme: Theme, name: str) -> None:
-        if name not in theme._roles and name not in _groups(theme):
+        if name not in theme._roles and name not in Role._groups(theme):
             raise ThemeError(f"theme {theme.name!r} has no role {name!r}"
-                             f"{role_hint(name, dict.fromkeys([*theme._roles, *sorted(_groups(theme))]))}")
+                             f"{role_hint(name, dict.fromkeys([*theme._roles, *sorted(Role._groups(theme))]))}")
         self._theme = theme
         self._name = name
 
@@ -259,7 +261,7 @@ class Role(Pictured):
     def __getattr__(self, name: str) -> Role:
         if name.startswith("_"):
             raise AttributeError(name)
-        return _node(self._theme, f"{self._name}.{name}")
+        return Role._node(self._theme, f"{self._name}.{name}")
 
     def __eq__(self, other: object) -> bool:
         if not isinstance(other, Role):
@@ -272,6 +274,23 @@ class Role(Pictured):
     def __repr__(self) -> str:
         return f"Role({self._name!r}, theme={self._theme.name!r})"
 
+    @staticmethod
+    def _node(theme: Theme, name: str) -> Role:
+        """The role or group *name* of *theme*, for attribute access: AttributeError when it has neither."""
+        try:
+            return Role(theme, name)
+        except ThemeError as error:
+            raise AttributeError(str(error)) from None
+
+    @staticmethod
+    def _groups(theme: Theme) -> frozenset[str]:
+        """The dotted prefixes of *theme*'s role names (``chart``, ``chart.series`` of ``chart.series.1``), cached."""
+        found = theme._role_groups
+        if found is None:
+            found = dotted_tables(theme._roles)
+            object.__setattr__(theme, "_role_groups", found)
+        return found
+
     def _check(self) -> str:
         """The name, when the theme has a role of it rather than only roles below it."""
         theme = self._theme
@@ -282,18 +301,28 @@ class Role(Pictured):
         return self._name
 
 
-def _node(theme: Theme, name: str) -> Role:
-    """The role or group *name* of *theme*, for attribute access: AttributeError when it has neither."""
-    try:
-        return Role(theme, name)
-    except ThemeError as error:
-        raise AttributeError(str(error)) from None
+@overload
+def as_role_name(value: Role) -> str: ...
+@overload
+def as_role_name(value: T) -> T: ...
+def as_role_name(value: object) -> object:
+    """The role name *value* stands for: a :class:`~svgwriter.model.theme.Role`'s name, anything else as given.
 
+    Every parameter that takes a role name takes a role object through this, so a role read from one theme
+    marks elements by name and they follow the theme in effect where they are.
 
-def _groups(theme: Theme) -> frozenset[str]:
-    """The dotted prefixes of *theme*'s role names (``chart`` and ``chart.series`` of ``chart.series.1``), cached."""
-    found = theme._role_groups
-    if found is None:
-        found = dotted_tables(theme._roles)
-        object.__setattr__(theme, "_role_groups", found)
-    return found
+    Raises
+    ------
+    ThemeError
+        If *value* is a group of roles rather than a role.
+
+    Examples
+    --------
+    >>> import svgwriter as svg
+    >>> from svgwriter.model.theme.roles import as_role_name
+    >>> as_role_name(svg.themes.default.roles.chart.axis), as_role_name("box"), as_role_name(None)
+    ('chart.axis', 'box', None)
+    """
+    if type(value) is str or value is None:
+        return value
+    return value._check() if isinstance(value, Role) else value

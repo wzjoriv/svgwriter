@@ -5,46 +5,16 @@ Theme roles for library drawings: role names by family, the role class plus call
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
-from typing import TYPE_CHECKING, TypeVar, overload
+from typing import TYPE_CHECKING, TypeVar
 
 if TYPE_CHECKING:
     from ..model.elements.core import Element
-    from ..model.theme.roles import Role
     from ..model.theme.theme import Theme
     from ..types import RoleLike
 
-__all__ = ["as_role_name", "default_role", "drop_default_role", "role_name", "themed_role", "with_role"]
+__all__ = ["default_role", "drop_default_role", "role_name", "themed_role", "with_role"]
 
 E = TypeVar("E", bound="Element")
-T = TypeVar("T")
-
-
-@overload
-def as_role_name(value: Role) -> str: ...
-@overload
-def as_role_name(value: T) -> T: ...
-def as_role_name(value: object) -> object:
-    """The role name *value* stands for: a :class:`~svgwriter.model.theme.Role`'s name, anything else as given.
-
-    Every parameter that takes a role name takes a role object through this, so a role read from one theme
-    marks elements by name and they follow the theme in effect where they are.
-
-    Raises
-    ------
-    ThemeError
-        If *value* is a group of roles rather than a role.
-
-    Examples
-    --------
-    >>> import svgwriter as svg
-    >>> as_role_name(svg.themes.default.roles.chart.axis), as_role_name("box"), as_role_name(None)
-    ('chart.axis', 'box', None)
-    """
-    if type(value) is str or value is None:
-        return value
-    from ..model.theme.roles import Role
-
-    return value._check() if isinstance(value, Role) else value
 
 
 def role_name(family: str, part: str | None = None) -> str:
@@ -68,7 +38,6 @@ def with_role(element: E, role: RoleLike | None, given: Iterable[str], fallback:
 
     if role is None:
         return element
-    role = as_role_name(role)
     names = {svg_name(key) for key in given} & PRESENTATION_ATTRIBUTES
     style = element.style
     for name in sorted(names):

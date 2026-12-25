@@ -15,7 +15,6 @@ from ..._internal._generation import bump
 from ..._internal._messages import suggest
 from ..._internal._pictured import Pictured
 from ..._internal._registry import Catalog, Registry
-from ..._internal._roles import as_role_name
 from ..._internal._theme_frames import (
     BOX_THEME,
     BUILDING,
@@ -63,7 +62,7 @@ from ._validate import renamed_role, role_hint
 from .data import ThemeData
 from .fonts import Fonts
 from .palette import Palette
-from .roles import Roles
+from .roles import Roles, as_role_name
 
 if TYPE_CHECKING:
     from ...types import FontStyle, FontWeight, PaletteSource, RoleLike, RoleSource, StyleLike
