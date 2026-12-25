@@ -34,6 +34,7 @@ from ._mockup import FitMode, Mockup, Option, device_size, role, sample
 
 if TYPE_CHECKING:
     from ...model.units.sizes import PageSize
+    from ...types import RoleLike
 
 __all__ = ["Phone", "PhoneShape", "home_indicator", "lens", "status_bar"]
 
@@ -155,7 +156,7 @@ class Phone(Mockup):
     corner_radius : float, optional
         Corner radius of the screen; the body's is this plus the bezel. Defaults to None: 13% of the screen's
         shorter side (11% for a camera hole or a flip phone, 5% for a foldable).
-    shadow : str or float, optional
+    shadow : str, Role or float, optional
         A theme elevation token (``"card"``, ``"raised"``, ``"overlay"``) or an elevation level. Defaults to None.
     **kwargs
         Attributes of the phone's group; ``color_scheme="dark"`` draws a dark body and light status bar text,
@@ -215,7 +216,7 @@ class Phone(Mockup):
 
     def __init__(self, content: Element | None = None, size: str | PageSize | tuple[float, float] | None = None, *,
                  shape: PhoneShape | None = "island", status: bool | str = True, fit: FitMode = "contain",
-                 corner_radius: float | None = None, shadow: str | float | None = None,
+                 corner_radius: float | None = None, shadow: RoleLike | float | None = None,
                  parts: Mapping[str, Mapping[str, Any]] | None = None, **kwargs: Any) -> None:
         self._preset(shape=shape, status=status)
         super().__init__(content, size, fit=fit, corner_radius=corner_radius, shadow=shadow, parts=parts, **kwargs)

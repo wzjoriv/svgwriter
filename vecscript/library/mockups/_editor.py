@@ -31,7 +31,7 @@ from ._window import Chrome, Windowed
 
 if TYPE_CHECKING:
     from ...model.units.sizes import PageSize
-    from ...types import TextAnchor
+    from ...types import RoleLike, TextAnchor
 
 __all__ = ["Editor"]
 
@@ -198,7 +198,7 @@ class Editor(Windowed):
         ``"none"``.
     corner_radius : float, optional
         Corner radius of the window. Defaults to 10.
-    shadow : str or float, optional
+    shadow : str, Role or float, optional
         A theme elevation token or an elevation level. Defaults to None.
     **kwargs
         Attributes of the editor's group; ``color_scheme="dark"`` draws a dark editor, and the code's roles and
@@ -258,7 +258,7 @@ class Editor(Windowed):
                  files: Sequence[str] | None = None, activity: bool = False, language: str | None = None,
                  line_numbers: bool = True, highlight: int | Collection[int] | None = None,
                  status: bool | str | Sequence[str] = True, title: str | None = None, chrome: Chrome = "mac",
-                 fit: FitMode = "none", corner_radius: float = WINDOW_RADIUS, shadow: str | float | None = None,
+                 fit: FitMode = "none", corner_radius: float = WINDOW_RADIUS, shadow: RoleLike | float | None = None,
                  parts: Mapping[str, Mapping[str, Any]] | None = None, **kwargs: Any) -> None:
         self._preset(tabs=tabs, files=files, activity=activity, language=language, line_numbers=line_numbers,
                      highlight=highlight, status=status, title=title, chrome=chrome)
