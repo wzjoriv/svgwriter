@@ -43,10 +43,10 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage      = "https://github.com/wzjoriv/svgwriter"
-Repository    = "https://github.com/wzjoriv/svgwriter"
-Documentation = "https://wzjoriv.github.io/svgwriter"
-"Bug Tracker" = "https://github.com/wzjoriv/svgwriter/issues"
+Homepage      = "https://github.com/wzjoriv/vecscript"
+Repository    = "https://github.com/wzjoriv/vecscript"
+Documentation = "https://wzjoriv.github.io/vecscript"
+"Bug Tracker" = "https://github.com/wzjoriv/vecscript/issues"
 
 [project.optional-dependencies]
 office = [
