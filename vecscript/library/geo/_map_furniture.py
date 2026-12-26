@@ -170,6 +170,9 @@ class FurnitureMixin:
         self._layer("Furniture").add(element)
         dx = margin if "left" in at else -margin if "right" in at else 0.0
         dy = margin if "top" in at else -margin if "bottom" in at else 0.0
+        credit = self.__dict__.get("_credit_text")
+        if "bottom" in at and "right" in at and credit is not None and credit.parent is not None:
+            dy -= credit.bbox.height
         element.align(BBox(0, 0, self.projection.width, self.projection.height), at, offset=(dx, dy))
         return element
 

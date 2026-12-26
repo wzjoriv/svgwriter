@@ -6,82 +6,54 @@ kind of feature in its own layer, colored by the theme. It takes what map tools 
 and GeoJSON. Routes, markers, contour lines, hill shading, a scale bar, a north arrow, a legend and the data's
 credits go on top. Everything stays editable SVG, and the layers open as layers in Inkscape and PDF readers.
 Maps need `pip install "vecscript[geo]"` for data from OpenStreetMap and for projections other than
-vecscript's own ([extras](../start/extras.md)).
+vecscript's own ([extras](../start/extras.md)). The data can come from other providers too
+([Other map providers](#other-map-providers)).
 
 ## A town from OpenStreetMap
 
 `vs.geo.place` looks a place up in OpenStreetMap and fetches its water, green areas, streets and buildings
 through osmnx, the square `dist` meters around it:
 
-```py
-import vecscript as vs
-
-town = vs.geo.place("Heidelberg, Germany", dist=900, width=600)
-town.scale_bar()
-town.north_arrow()
-town
-```
-
-The map credits "© OpenStreetMap contributors" in its bottom right corner, as OpenStreetMap's license asks;
-`attribution="..."` adds your own sources after it. That example reads from the network, so the rest of this
-page draws a made-up town instead. Its data has the shapes osmnx gives: a networkx street graph whose nodes
-have `x` and `y`, and GeoDataFrames whose columns are OpenStreetMap tags.
-
 ```python
-import geopandas as gpd
-import networkx as nx
-from shapely.geometry import LineString, Polygon, box
-
 import vecscript as vs
 
-LON, LAT = 8.69, 49.41
-
-
-def spot(east, north):
-    """The place `east` and `north` meters from the town's middle, as longitude and latitude."""
-    return LON + east / 72_430, LAT + north / 111_320
-
-
-blocks = range(-450, 451, 150)
-streets = nx.MultiDiGraph(crs="EPSG:4326")
-for east in blocks:
-    for north in blocks:
-        streets.add_node((east, north), x=spot(east, north)[0], y=spot(east, north)[1])
-for east, north in list(streets.nodes):
-    for step in ((150, 0), (0, 150)):
-        end = (east + step[0], north + step[1])
-        if end in streets:
-            kind = "primary" if north == 0 == step[1] else "secondary" if east == 0 == step[0] else "residential"
-            streets.add_edge((east, north), end, highway=kind)
-
-houses = gpd.GeoDataFrame(
-    crs="EPSG:4326",
-    geometry=[box(*spot(east + 20 + 60 * i, north + 20 + 60 * j), *spot(east + 60 + 60 * i, north + 65 + 60 * j))
-              for east in blocks[:-1] for north in blocks[:-1] if (east, north) != (150, 150)
-              for i in range(2) for j in range(2)]).assign(building="yes")
-nature = gpd.GeoDataFrame(
-    {"natural": ["water", None, None], "waterway": [None, "river", None], "leisure": [None, None, "park"],
-     "name": ["Mill Pond", "Mill Brook", "Town Park"]}, crs="EPSG:4326",
-    geometry=[Polygon([spot(190, 190), spot(280, 180), spot(270, 270), spot(180, 260)]),
-              LineString([spot(-600, 380), spot(-200, 330), spot(100, 400), spot(600, 340)]),
-              box(*spot(150, 150), *spot(300, 300))])
+lawrence = vs.geo.place("Lawrence, Massachusetts", dist=400, network="walk", width=600)
+lawrence.scale_bar()
+lawrence.north_arrow()
+lawrence
 ```
+
+That is downtown Lawrence, Massachusetts: the North Canal and its mills, Campagnone Common, and the Merrimack
+River in the corner. `network="walk"` asks for every street and path a walker can take (`"drive"`, `"bike"`
+and `"all"`, the default, are the others). The map credits "© OpenStreetMap contributors" in its bottom right
+corner, as OpenStreetMap's license asks; `attribution="..."` adds your own sources after it.
+
+The first time a place is asked for, the data comes from the network; it is kept in vecscript's cache, so the
+same call later reads the disk and works offline (`cache=False` fetches it again). vecscript ships this request
+of Lawrence in its cache already, so this page draws it without a network.
 
 ## Draw the data
 
-Hand the map the data. Each kind of feature goes into its own layer, stacked the way maps are (land use,
-water, roads, buildings) whatever order the data comes in. Roads are drawn by class, as wide as they are on the
-ground (or the theme's width, if that is wider), each on a darker edge:
+`vs.geo.fetch` gives the data `place` draws, without the map: a street graph and GeoDataFrames, with the shapes
+osmnx gives (a networkx graph whose nodes have `x` and `y` and whose edges have `highway`, `name`, `length` and
+`geometry`; GeoDataFrames whose columns are OpenStreetMap tags). Hand a map the data. Each kind of feature goes
+into its own layer, stacked the way maps are (land use, water, roads, buildings) whatever order the data comes
+in. Roads are drawn by class, as wide as they are on the ground (or the theme's width, if that is wider), each on
+a darker edge:
 
 ```python
-m = vs.geo.Map(nature, streets, houses, width=560)
+import vecscript as vs
+
+town = vs.geo.fetch("Lawrence, Massachusetts", dist=400, network="walk")
+m = vs.geo.Map(town.buildings, town.streets, town.water, town.green, bounds=town.bounds, width=560)
 m
 ```
 
-The region shown is the data's, unless you give `bounds=(west, south, east, north)` or `center=(lon, lat)`
-with `dist=` in meters. `width=` and `height=` set the page size; give one and the other follows the region,
-give both and the map fills the page, showing more land on the longer side. `padding=` keeps the region clear of
-the edges, and `m.layers` holds the layers by name.
+`vs.geo.Map(*town)` draws every layer the data has, and `vs.geo.place(...)` is that map in one call. The region
+shown is the data's (streets run on past the square asked for), unless you give `bounds=(west, south, east,
+north)`, here the square fetched, or `center=(lon, lat)` with `dist=` in meters. `width=` and `height=` set the page size; give one and the other follows the region, give both and the
+map fills the page, showing more land on the longer side. `padding=` keeps the region clear of the edges, and
+`m.layers` holds the layers by name.
 
 `m.add(data)` draws more data into the map later; `m.add_layer(data, label=, role=, crs=, keep=)` names the
 layer, styles every feature with one theme role, says which CRS data without one is in, and chooses the
@@ -89,19 +61,34 @@ properties kept as `data-*` attributes (the `name` property also becomes the ele
 
 ## Routes, places and labels
 
-`m.route(waypoints)` draws a line through longitude and latitude pairs on a light halo; `m.marker(point,
-"name")` puts a dot with its name beside it. `m.to_page((lon, lat))` gives the map position of any place, so
-you can place your own elements relative to the map:
+`m.route(waypoints)` draws a line through longitude and latitude pairs on a light halo. With
+`along=True` it follows the streets the map drew instead: each waypoint snaps to the nearest corner of the
+street graph and the route takes the shortest way between them, along each street's curve (`along=graph`
+follows another street graph). `m.marker(point, "name")` puts a dot with its name beside it, and
+`m.to_page((lon, lat))` gives the map position of any place, so you can place your own elements relative to
+the map. Here the places come from the data, found by their names:
 
 ```python
-walk = m.route([spot(-400, -400), spot(-450, 0), spot(0, 0), spot(150, 150)], label="Walk")
-station = m.marker(spot(-400, -400), "Station")
-note = m.add(vs.text("fish here", font_size=10, font_style="italic"))
-note.top_center = m.to_page(spot(230, 175))
+def middle(features, name):
+    """A point inside the feature called `name`, as longitude and latitude."""
+    point = features[features["name"] == name].geometry.iloc[0].representative_point()
+    return point.x, point.y
+
+
+church = middle(town.buildings, "Saint Mary of the Assumption Church")
+hall = middle(town.buildings, "Lawrence City Hall")
+mill = middle(town.buildings, "Pacific Mills Lofts Building 1")
+walk = m.route([church, hall, mill], along=True, label="Walk")
+for place, name in ((church, "St. Mary's"), (hall, "City Hall"), (mill, "Pacific Mills")):
+    m.marker(place, name)
+canal = m.add(vs.text("North Canal", font_size=10, font_style="italic"))
+canal.bottom_center = m.to_page(middle(town.water, "North Canal"))
 m
 ```
 
-`m.from_page(point)` goes back from the page to longitude and latitude. Both take `crs=` for coordinates in
+Without `along=` the route would cut straight across the blocks. A waypoint the graph cannot reach from the one
+before it (across a one-way street, or on a piece of the graph cut off from the rest) raises an error naming
+both. `m.from_page(point)` goes back from the page to longitude and latitude. Both take `crs=` for coordinates in
 another system, and arrays of shape `(N, 2)` for many points at once.
 
 ## Scale bar, north arrow, legend
@@ -109,7 +96,7 @@ another system, and arrays of shape `(N, 2)` for many points at once.
 ```python
 m.scale_bar(at="bottom_right")
 m.north_arrow()
-m.legend()
+m.legend(at="bottom_left")
 m
 ```
 
@@ -117,23 +104,24 @@ The scale bar is a round distance near a quarter of the map's width, measured at
 (`length=` in meters to choose, `units="imperial"` for feet and miles). The north arrow turns when north is not
 straight up in the map's projection. The legend lists each kind of feature drawn and each named route;
 `names={"map.building": "Houses", "map.road.minor": None}` renames or leaves out entries. Each one takes `at=`,
-the corner it sits in (`"bottom_left"`, `"top_right"`, ...); here the scale bar leaves its usual bottom left
-corner to the station. They are components too, to build and place
+the corner it sits in (`"bottom_left"`, `"top_right"`, ...); here the legend leaves its usual top left corner to
+St. Mary's and takes the scale bar's bottom left, and the scale bar sits above the credit in the bottom right. They are components too, to build and place
 yourself: `vs.geo.ScaleBar(500, "m", size=120)`, `vs.geo.NorthArrow(angle=12)`,
 `vs.geo.Legend([("Water", "map.water", "area")])`.
 
 ## Terrain
 
 An elevation grid (a 2D array of heights, row 0 along the north edge, and the box it spans) becomes hill
-shading and contour lines, reprojected so they line up with every other layer:
+shading and contour lines, reprojected so they line up with every other layer. Here a made-up hill rises over
+the town's box:
 
 ```python
 import numpy as np
 
 rows, columns = np.mgrid[-1:1:80j, -1:1:80j]
 heights = 180 + 70 * np.exp(-4 * ((columns + 0.4) ** 2 + (rows - 0.3) ** 2)) + 20 * columns
-area = (*spot(-600, -600), *spot(600, 600))
-hills = vs.geo.Map(nature, streets, houses, width=560)
+area = town.bounds
+hills = vs.geo.Map(*town, bounds=area, width=560)
 hills.hillshade(heights, area, exaggeration=3)
 hills.contours(heights, area, levels=12)
 hills
@@ -154,7 +142,7 @@ geopandas reprojects into it:
 
 ```python
 print(m.crs)
-print(houses.to_crs(m.crs).total_bounds.round())
+print(town.buildings.to_crs(m.crs).total_bounds.round())
 ```
 
 Data that names no CRS (shapely geometries, GeoJSON) is taken as longitude and latitude, as GeoJSON is;
@@ -204,3 +192,37 @@ width = 640
 their own coordinates, drawn by `vs.geo.draw` ([Python objects](python-objects.md#maps-and-geometry)). A map is
 a [layer](documents.md#layers) of its own holding the kinds of features as sublayers, so Inkscape lists them in
 its Layers panel, a PDF lists the map as one layer and DXF files keep the nesting in each layer's name.
+
+## Other map providers
+
+`vs.geo.place` and `vs.geo.fetch` get their data from a map provider, `provider="osm"` (OpenStreetMap through
+osmnx) unless you name another; `vs.geo.providers` lists them. A provider is a `vs.geo.MapProvider` subclass
+with the credit its data needs and a `download` method that turns a place, or a point and a distance, into a
+`vs.geo.MapData`: a street graph and GeoDataFrames of water, green areas and buildings, in longitude and
+latitude. Register it and maps can use it; vecscript caches what it downloads and credits it on every map:
+
+```python
+import geopandas as gpd
+from shapely.geometry import box
+
+
+@vs.registry.map_provider(name="survey")
+class Survey(vs.geo.MapProvider):
+    attribution = "© City survey"
+
+    def download(self, query, *, dist, layers, network):
+        lon, lat = query
+        footprint = box(lon - 0.0004, lat - 0.0003, lon + 0.0004, lat + 0.0003)
+        houses = gpd.GeoDataFrame({"building": ["yes"], "name": ["Town hall"]}, geometry=[footprint],
+                                  crs="EPSG:4326")
+        return vs.geo.MapData(tuple(houses.total_bounds), center=query, dist=dist, buildings=houses)
+
+
+survey = vs.geo.place(hall, dist=100, provider="survey", cache=False, width=200)
+survey
+```
+
+The tags are OpenStreetMap's keys and values (`highway=residential`, `building=yes`, `natural=water`,
+`leisure=park`, `name`), whichever provider the data comes from: the map's roles read them, so a provider whose
+data says things another way translates at the boundary, in `download`. A provider with basemap tiles names
+their URL template in `tiles`.

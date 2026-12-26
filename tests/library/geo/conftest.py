@@ -61,3 +61,13 @@ def nature():
     return gpd.GeoDataFrame({"natural": ["water", None, None], "waterway": [None, "river", None],
                              "leisure": [None, None, "park"], "name": ["Mill Pond", "Mill Brook", "Town Park"],
                              "geometry": [pond, river, park]}, crs="EPSG:4326")
+
+
+@pytest.fixture(autouse=True)
+def map_cache(tmp_path, monkeypatch):
+    """The map data cache in a temporary folder, so tests never touch the user's cache; the shipped seeds stay."""
+    from vecscript.library.geo import _map_cache
+
+    folder = tmp_path / "map-cache"
+    monkeypatch.setattr(_map_cache, "cache_path", lambda provider, key: folder / provider / f"{key}.json")
+    return folder
