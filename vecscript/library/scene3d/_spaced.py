@@ -42,6 +42,7 @@ class SpacedPoint3D(Point3D):
     """
 
     _space: Any
+    _empty: bool = False
 
     def __repr__(self) -> str:
         return f"Point3D(x={self.x!r}, y={self.y!r}, z={self.z!r})"
@@ -121,12 +122,12 @@ class SpacedBBox3D(BBox3D):
     _space: Any
 
     def __repr__(self) -> str:
-        if self._empty:
+        if self.empty:
             return f"BBox3D.empty_at({self.x!r}, {self.y!r}, {self.z!r})"
         return BBox3D.__repr__(self).replace(type(self).__name__, "BBox3D", 1)
 
     def __reduce__(self) -> Any:
-        if self._empty:
+        if self.empty:
             return BBox3D.empty_at, (self.x, self.y, self.z)
         return BBox3D, tuple(self)
 
@@ -210,7 +211,7 @@ def spaced_box(box: BBox3D, space: Node | None) -> BBox3D:
     marked = SpacedBBox3D(*box)
     marked._space = weakref.ref(space)
     if box.empty:
-        marked._empty = True  # type: ignore[misc]
+        marked._empty = True
     return marked
 
 
