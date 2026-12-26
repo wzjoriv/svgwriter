@@ -660,7 +660,7 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
     reopen it (``_opens_from_attributes``, Inkscape's stars and arcs) needs none. One that differs only
     because a layout component around it sizes it is kept when that layout checks out with it.
     """
-    from ...model.theme.theme import document_theme, scope_theme
+    from ...model.theme.theme import document_theme, scope_theme, scoped_side
 
     notes: set[str] = set()
     component_ids = {id(node) for node in found}
@@ -687,7 +687,7 @@ def save_data(found: list[Element], precision: int) -> dict[int, list[tuple[str,
         if not opening:
             opening.append(_opening_theme(document_theme(element.root)))
         scope = scope_theme(element)
-        target = opening[0] if scope is None else _opening_scope(scope)
+        target = scoped_side(element, opening[0] if scope is None else _opening_scope(scope))
         try:
             written = _written(element, precision)
             original = canonical(written)

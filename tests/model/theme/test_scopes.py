@@ -257,3 +257,41 @@ def test_shown_theme_follows_scopes_then_the_document_then_the_theme_in_effect()
     doc.color_scheme = "auto"
     assert doc.root.shown_theme is vs.themes.get("paper").side("light")
     assert leaf.theme is None and leaf.color_scheme == "auto"
+
+
+def test_a_component_draws_in_the_side_a_scope_around_it_shows() -> None:
+    seen: list[str] = []
+
+    @vs.component("test.side_probe")
+    class Probe(vs.Group):
+        size: float = 4
+
+        def draw(self) -> vs.Element:
+            seen.append(vs.Theme.current().label)
+            return vs.rect(0, 0, self.size, self.size)
+
+    try:
+        doc = vs.Document(theme="sketch")
+        panel = doc.group(color_scheme="dark")
+        probe = panel.add(Probe())
+        probe.size = 6
+        seen.clear()
+        doc.to_string()
+        assert seen and set(seen) == {probe.shown_theme.label} == {"Default Dark"}
+        panel.color_scheme = "light"
+        doc.to_string()
+        assert seen[-1] == probe.shown_theme.label == "Sketch"
+    finally:
+        vs.registry.component.unregister("test.side_probe")
+
+
+def test_a_dark_scoped_mockup_measures_in_the_theme_it_shows_and_reopens_as_drawn() -> None:
+    doc = vs.Document(theme="sketch")
+    terminal = doc.add(vs.mockups.Terminal(color_scheme="dark"))
+    alone = vs.Document(theme="default", color_scheme="dark").add(vs.mockups.Terminal())
+    assert terminal.shown_theme.label == "Default Dark"
+    assert terminal.bbox == alone.bbox
+    text = doc.to_string()
+    assert 'vecscript:component="mockups.terminal"' in text
+    reopened = next(iter(vs.Document.from_string(text).find_all(vs.mockups.Terminal)))
+    assert reopened.bbox == terminal.bbox
