@@ -19,7 +19,7 @@ from ._constants import (
 )
 from ._selectors import compile_selector, matches_selector
 from .names import CSS_PROPERTIES, PRESENTATION_ATTRIBUTES
-from .rules import Rule, RuleSet, forget_rules, rule_set, rules_of
+from .rules import Rule, RuleSet, forget_rules, rule_set, rules_for, rules_of
 from .style import Style
 
 if TYPE_CHECKING:
@@ -84,7 +84,8 @@ def css_declarations(element: Element, rules: Iterable[Rule]) -> dict[str, str]:
     element : Element
         The element to style.
     rules : iterable of Rule
-        Candidate rules, as from `rules_of`.
+        Candidate rules, as from `rules_of`; an element in a theme scope adds its scope's role rules
+        (:func:`~vecscript.model.attributes.rules.rules_for`).
 
     Returns
     -------
@@ -101,7 +102,7 @@ def css_declarations(element: Element, rules: Iterable[Rule]) -> dict[str, str]:
     >>> css_declarations(rect, rules)
     {'fill': 'blue'}
     """
-    return dict(_declarations(element, rule_set(rules)))
+    return dict(_declarations(element, rules_for(element, rules)))
 
 
 _NONE: Final[dict[str, str]] = {}
@@ -138,6 +139,22 @@ def _declarations(element: Element, rules: RuleSet) -> dict[str, str]:
     return found
 
 
+def _specified(element: Element, name: str, rules: RuleSet) -> object | None:
+    """:func:`specified` with the rules that style *element* already chosen."""
+    raw = element.attributes.get("style")
+    if isinstance(raw, Style) and "_" not in name:
+        if name in raw:
+            return str(raw[name])
+    elif raw is not None:
+        inline = _inline(element)
+        if name in inline:
+            return inline[name]
+    sheet = _declarations(element, rules)
+    if name in sheet:
+        return sheet[name]
+    return element.attributes.get(name)
+
+
 def _text(value: object) -> str | None:
     return None if value is None else str(value)
 
@@ -169,7 +186,8 @@ def specified(element: Element, name: str, rules: Iterable[Rule] | None = None) 
     name : str
         CSS property name, such as ``"fill"``.
     rules : iterable of Rule, optional
-        Style rules to consult; collected from the element's document when omitted. Defaults to None.
+        Style rules of the element's tree; collected from its document when omitted. An element in a theme scope
+        adds its scope's role rules (:func:`~vecscript.model.attributes.rules.rules_for`). Defaults to None.
 
     Returns
     -------
@@ -189,20 +207,7 @@ def specified(element: Element, name: str, rules: Iterable[Rule] | None = None) 
     >>> specified(vs.Rect(0, 0, 1, 1), "fill") is None
     True
     """
-    raw = element.attributes.get("style")
-    if isinstance(raw, Style) and "_" not in name:
-        if name in raw:
-            return str(raw[name])
-    elif raw is not None:
-        inline = _inline(element)
-        if name in inline:
-            return inline[name]
-    if rules is None:
-        rules = rules_of(element.root)
-    sheet = _declarations(element, rule_set(rules))
-    if name in sheet:
-        return sheet[name]
-    return element.attributes.get(name)
+    return _specified(element, name, rules_for(element, rules))
 
 
 def computed(element: Element, name: str, default: object = None, rules: Iterable[Rule] | None = None) -> object:
@@ -221,7 +226,9 @@ def computed(element: Element, name: str, default: object = None, rules: Iterabl
     default : object, optional
         Returned when no value applies. Defaults to None.
     rules : iterable of Rule, optional
-        Style rules to consult; collected from the element's document when omitted. Defaults to None.
+        Style rules of the element's tree; collected from its document when omitted. Each element walked adds the
+        role rules of the theme scope it is in (:func:`~vecscript.model.attributes.rules.rules_for`), so a value
+        inherited from outside a scope keeps the document's styles. Defaults to None.
 
     Returns
     -------
@@ -243,22 +250,25 @@ def computed(element: Element, name: str, default: object = None, rules: Iterabl
     >>> computed(rect, "opacity", "1")
     '1'
     """
-    rules = rules_of(element.root) if rules is None else rule_set(rules)
+    tree = rules_of(element.root) if rules is None else rule_set(rules)
     marker = generation()
     visited: list[dict[str, object]] = []
     found: object = _UNSET
+    positional = tree.positional
     node: Element | None = element
     while node is not None:
+        own = rules_for(node, tree)
         memo = node.__dict__.get(COMPUTED_MEMO)
-        if memo is None or memo[0] is not marker or memo[1] is not rules:
-            memo = (marker, rules, {})
+        if memo is None or memo[0] is not marker or memo[1] is not own:
+            memo = (marker, own, {})
             object.__setattr__(node, COMPUTED_MEMO, memo)
         values = memo[2]
         found = values.get(name, _UNSET)
         if found is not _UNSET:
             break
         visited.append(values)
-        value = specified(node, name, rules)
+        positional = positional or own.positional
+        value = _specified(node, name, own)
         if value is not None and str(value).strip() != "inherit":
             found = value
             break
@@ -268,7 +278,7 @@ def computed(element: Element, name: str, default: object = None, rules: Iterabl
         node = node.parent
     if found is _UNSET:
         found = None
-    if not rules.positional:
+    if not positional:
         for values in visited:
             values[name] = found
     return default if found is None else found
@@ -308,7 +318,7 @@ def resolve_styles(root: Element, *, keep_css: bool = False) -> None:
     """
     rules = rules_of(root)
     for element in root.iter():
-        values = {**_declarations(element, rules), **_inline(element)}
+        values = {**_declarations(element, rules_for(element, rules)), **_inline(element)}
         if "marker" in values:
             shorthand = values.pop("marker")
             values = {**dict.fromkeys(MARKER_LONGHANDS, shorthand), **values}

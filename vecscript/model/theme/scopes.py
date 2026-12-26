@@ -18,7 +18,7 @@ from contextvars import ContextVar
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from ..._internal._constants import ROLE_CLASS_PREFIX, SCOPE_SCHEME_KEY, SCOPE_THEME_KEY
+from ..._internal._constants import ROLE_CLASS_PREFIX, SCOPE_SCHEME_KEY, SCOPE_SPECIFICITY, SCOPE_THEME_KEY
 from ..._internal._messages import suggest
 from ...errors import ThemeError
 from ._constants import (
@@ -26,14 +26,14 @@ from ._constants import (
     DOCUMENT_SCHEME_KEY,
     SCOPE_CLASS_PREFIX,
     SCOPE_ROLE,
-    SCOPE_SPECIFICITY,
 )
 from .theme import Theme, role_state, theme_for, themes
 
 if TYPE_CHECKING:
     from ..elements.core import Element
 
-__all__ = ["SCOPE_MARKER", "Scope", "element_theme", "find_scopes", "note_scope", "release_scopes", "scope_marks", "scope_roles", "set_scheme",
+__all__ = ["SCOPE_MARKER", "Scope", "element_theme", "find_scopes", "note_scope", "release_scopes", "scope_marks", "scope_roles", "scopes_marked",
+           "set_scheme",
            "set_theme", "shown_theme"]
 
 SCOPE_MARKER = "/* theme scopes */"
@@ -47,7 +47,22 @@ _SEEN = [False]
 
 def note_scope() -> None:
     """Record that an element now has a theme or color scheme of its own (set, or read from a file)."""
+    from ..attributes.rules import note_scopes
+
     _SEEN[0] = True
+    note_scopes()
+
+
+def scopes_marked() -> bool:
+    """Whether a tree's scopes are marked for writing here (:func:`scope_marks`): its theme sheet styles them.
+
+    Examples
+    --------
+    >>> from vecscript.model.theme.scopes import scopes_marked
+    >>> scopes_marked()
+    False
+    """
+    return _MARKED.get()
 
 
 @dataclass(eq=False)
@@ -122,15 +137,20 @@ def set_theme(element: Element, value: Theme | str | None) -> None:
 
 
 def set_scheme(element: Element, value: str | None) -> None:
-    """Show *element*'s subtree in the ``"light"`` or ``"dark"`` side; ``"auto"`` or None follows what is around it."""
+    """Show *element*'s subtree in the ``"light"`` or ``"dark"`` side; ``"auto"`` or None follows what is around it.
+    Its components follow."""
+    from .theme import follow_theme
+
     if value is None or value == COLOR_SCHEMES[0]:
         element.attributes.pop(SCOPE_SCHEME_KEY, None)
+        follow_theme(element)
         return
     if value not in COLOR_SCHEMES:
         raise ValueError(f"color_scheme must be one of {', '.join(map(repr, COLOR_SCHEMES))}, got {value!r}"
                          f"{suggest(str(value), COLOR_SCHEMES)}")
     element.attributes[SCOPE_SCHEME_KEY] = value
     note_scope()
+    follow_theme(element)
 
 
 def shown_theme(theme: Theme, scheme: str | None) -> tuple[Theme, bool]:

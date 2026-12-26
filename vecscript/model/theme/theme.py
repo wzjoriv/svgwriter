@@ -72,7 +72,8 @@ if TYPE_CHECKING:
 
 __all__ = ["THEMES", "themes", "ResolvedRole", "Theme", "active_theme", "apply_effect", "block_scopes", "build_for", "check_roles",
            "document_theme", "drawing", "follow_theme", "forget_redraw", "motion_defaults", "motion_of", "note_theme_read", "remember_definition", "remember_effect",
-           "remember_redraw", "role_font", "role_state", "scope_theme", "set_document_scheme", "set_document_theme", "styling", "theme_for",
+           "remember_redraw", "role_font", "role_state", "scope_theme", "scoped_side", "set_document_scheme", "set_document_theme", "styled_side", "styling",
+           "theme_for",
            "theme_probe"]
 
 
@@ -1283,6 +1284,59 @@ def scope_theme(element: Element) -> Theme | None:
     return None
 
 
+def scoped_side(element: Element, theme: Theme) -> Theme:
+    """*theme* on the side the nearest :attr:`~vecscript.Element.color_scheme` around *element* shows, else as it is;
+    ``"auto"`` gives the light side.
+
+    Examples
+    --------
+    >>> import vecscript as vs
+    >>> from vecscript.model.theme.theme import scoped_side
+    >>> panel = vs.group(vs.rect(0, 0, 1, 1), color_scheme="dark")
+    >>> scoped_side(panel[0], vs.themes.get("paper")).label, scoped_side(panel, vs.themes.get("paper").side("dark")).label
+    ('Noir', 'Noir')
+    """
+    from ..._internal._constants import SCOPE_SCHEME_KEY
+    from .scopes import shown_theme
+
+    node: Element | None = element
+    while node is not None:
+        side = node.attributes.get(SCOPE_SCHEME_KEY)
+        if side:
+            return shown_theme(theme, str(side))[0]
+        node = node.parent
+    return theme
+
+
+def styled_side(element: Element) -> Theme:
+    """The theme side *element* is styled, measured and drawn in: the theme in effect for it (:func:`theme_for`) on
+    the side the nearest :attr:`~vecscript.Element.color_scheme` around it shows (:func:`scoped_side`).
+
+    A document-wide :attr:`~vecscript.Document.color_scheme` is left out: it repaints the output when the document is
+    written. Looking it up does not count as reading the theme.
+
+    Parameters
+    ----------
+    element : Element
+        The element.
+
+    Returns
+    -------
+    Theme
+        The side.
+
+    Examples
+    --------
+    >>> import vecscript as vs
+    >>> from vecscript.model.theme.theme import styled_side
+    >>> doc = vs.Document(theme="sketch")
+    >>> panel = doc.group(vs.rect(0, 0, 1, 1), color_scheme="dark")
+    >>> styled_side(panel[0]).label, styled_side(doc.root).label
+    ('Default Dark', 'Sketch')
+    """
+    return scoped_side(element, _theme_for(element))
+
+
 def document_theme(root: Element) -> Theme | None:
     """The theme of the document whose root is *root*, or None for a tree outside any document."""
     record = root.__dict__.get(DOCUMENT_THEME_KEY)
@@ -1348,12 +1402,14 @@ def _theme_for(element: Element) -> Theme:
 
 @contextmanager
 def drawing(element: Element) -> Generator[Theme, None, None]:
-    """Draw *element* in the theme in effect for it for the block: :meth:`Theme.current` gives that theme.
+    """Draw *element* in the theme in effect for it for the block: :meth:`Theme.current` gives that theme, on the side
+    a :attr:`~vecscript.Element.color_scheme` around it shows, so what a component measures matches what it is shown
+    in (a document's own scheme is applied when it is written).
 
     When the block read the theme, *element* remembers it, and :func:`follow_theme` draws it again once the theme
     in effect for it changes.
     """
-    with styling(element) as theme, theme_probe() as read:
+    with styling(element, styled_side(element)) as theme, theme_probe() as read:
         yield theme
     if read[0]:
         element.__dict__[DRAWN_THEME] = theme
@@ -1363,9 +1419,9 @@ def drawing(element: Element) -> Generator[Theme, None, None]:
 
 
 @contextmanager
-def styling(element: Element) -> Generator[Theme, None, None]:
-    """Style *element* in the theme in effect for it (:func:`theme_for`) for the block: :meth:`Theme.current` gives
-    that theme, and what the block builds follows it.
+def styling(element: Element, theme: Theme | None = None) -> Generator[Theme, None, None]:
+    """Style *element* in the theme in effect for it (:func:`theme_for`), or *theme*, for the block:
+    :meth:`Theme.current` gives that theme, and what the block builds follows it.
 
     Examples
     --------
@@ -1377,7 +1433,7 @@ def styling(element: Element) -> Generator[Theme, None, None]:
     ...     vs.Theme.current().name
     'paper'
     """
-    theme = _theme_for(element)
+    theme = _theme_for(element) if theme is None else theme
     outer = FRAMES.get()
     FRAMES.set((*outer, Frame(theme, drawing=True)))
     try:
@@ -1437,7 +1493,7 @@ def follow_theme(subtree: Element) -> None:
         drawn = element.__dict__.get(DRAWN_THEME)
         if drawn is None:
             continue
-        now = theme_for(element)
+        now = styled_side(element)
         if now is drawn or now == drawn or edited(element):
             continue
         redraw = getattr(element, "redraw", None)
