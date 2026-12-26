@@ -19,10 +19,9 @@ from ._projection import Projection, fit_projection, square_region
 if TYPE_CHECKING:
     from ...model.theme.theme import Theme
 
-__all__ = ["Source", "attribution_text", "credits_of", "projection_for", "is_geographic", "source_of"]
+__all__ = ["Source", "attribution_text", "credit_of", "projection_for", "is_geographic", "source_of"]
 
 Box = tuple[float, float, float, float]
-_CREDITS = {"osm": OSM_CREDIT}
 _EDGE_SAMPLES = 9
 
 
@@ -61,7 +60,7 @@ class Source:
     features: list[Feature]
     graph: Any
     crs: str
-    osm: bool
+    credit: str | None
     label: str | None = None
     role: str | None = None
 
@@ -77,9 +76,9 @@ def source_of(item: object, *, crs: Any = None, label: str | None = None, role: 
     """
     declared = crs_text(crs) or crs_of(item)
     if is_street_graph(item):
-        return Source([], item, declared or LONLAT, is_osm(item), label, role)
+        return Source([], item, declared or LONLAT, credit_of(item), label, role)
     if is_map_data(item):
-        return Source(read_features(item, keep), None, declared or LONLAT, is_osm(item), label, role)
+        return Source(read_features(item, keep), None, declared or LONLAT, credit_of(item), label, role)
     raise TypeError(f"a map draws geographic data (GeoDataFrame, street graph, shapely geometry, GeoJSON), "
                     f"not {type(item).__name__}")
 
@@ -111,9 +110,14 @@ def projection_for(sources: list[Source], *, crs: str | None, bounds: Box | None
     return fit_projection(crs, region, width, height, padding, theme.dimension("map.width"))
 
 
-def credits_of(keys: Sequence[str]) -> list[str]:
-    """The credit texts of the data sources named by *keys* (``"osm"``)."""
-    return [_CREDITS[key] for key in keys if key in _CREDITS]
+def credit_of(item: object) -> str | None:
+    """The credit *item* needs: the one its provider marked on it (``graph["attribution"]``, ``attrs["attribution"]``),
+    else "© OpenStreetMap contributors" for data osmnx made, else None."""
+    graph = getattr(item, "graph", None)
+    marks = graph if isinstance(graph, dict) else getattr(item, "attrs", None)
+    if isinstance(marks, dict) and isinstance(marks.get("attribution"), str) and marks["attribution"]:
+        return marks["attribution"]
+    return OSM_CREDIT if is_osm(item) else None
 
 
 def attribution_text(credits: list[str], extra: str | bool | None) -> str | None:

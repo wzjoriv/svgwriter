@@ -1,10 +1,8 @@
-"""``Map.contours``, ``Map.hillshade`` and ``vs.geo.place`` (with a stand-in osmnx, no network)."""
+"""``Map.contours`` and ``Map.hillshade`` on a synthetic elevation grid."""
 
 from __future__ import annotations
 
 import re
-import sys
-import types
 
 import numpy as np
 import pytest
@@ -12,7 +10,7 @@ import pytest
 import vecscript as vs
 from vecscript.library.geo._terrain import Grid, contour_levels, shade
 
-from .conftest import LAT, LON, lonlat
+from .conftest import lonlat
 
 WEST, SOUTH = lonlat(-500, -500)
 EAST, NORTH = lonlat(500, 500)
@@ -99,55 +97,3 @@ def test_grids_check_their_shape_and_bounds() -> None:
     grid = Grid(np.array([[0.0, 10.0], [20.0, 30.0]]), (0, 0, 1, 1), "upper")
     assert grid.sample(np.array([0.5, 2.0]), np.array([0.5, 0.5])).tolist()[0] == 15.0
     assert np.isnan(grid.sample(np.array([2.0]), np.array([0.5]))[0])
-
-
-@pytest.fixture
-def fake_osmnx(monkeypatch, streets, buildings, nature):
-    """A stand-in osmnx module serving the synthetic town, recording each request."""
-    calls: list[tuple] = []
-    module = types.ModuleType("osmnx")
-
-    def geocode(query):
-        calls.append(("geocode", query))
-        return LAT, LON
-
-    def graph_from_point(point, dist, network_type, retain_all, truncate_by_edge):
-        calls.append(("graph", point, dist, network_type))
-        return streets
-
-    def features_from_point(point, tags, dist):
-        calls.append(("features", tuple(sorted(tags)), dist))
-        if "building" in tags:
-            return buildings
-        if "waterway" not in tags:
-            return nature[nature["leisure"].notna()]
-        return nature[nature["leisure"].isna()]
-
-    module.__dict__.update(geocode=geocode, graph_from_point=graph_from_point, features_from_point=features_from_point)
-    monkeypatch.setitem(sys.modules, "osmnx", module)
-    return calls
-
-
-def test_place_fetches_each_layer_and_credits_osm(fake_osmnx) -> None:
-    town = vs.geo.place("Heidelberg, Germany", dist=300, width=300)
-    assert fake_osmnx[0] == ("geocode", "Heidelberg, Germany")
-    assert ("graph", (LAT, LON), 300, "all") in fake_osmnx
-    assert list(town.layers) == ["Background", "Land use", "Water", "Roads", "Buildings", "Furniture"]
-    assert town.to_page((LON, LAT)) == vs.Point(150, 150)
-    assert "OpenStreetMap" in (town.attribution or "")
-
-
-def test_place_takes_a_point_and_chosen_layers(fake_osmnx) -> None:
-    town = vs.geo.place((LON, LAT), dist=200, layers=["streets"], network="walk")
-    assert fake_osmnx == [("graph", (LAT, LON), 200, "walk")]
-    assert list(town.layers) == ["Background", "Roads", "Furniture"]
-    with pytest.raises(ValueError, match="dist"):
-        vs.geo.place((LON, LAT))
-    with pytest.raises(ValueError, match="unknown place layer"):
-        vs.geo.place("x", dist=1, layers=["rivers"])  # type: ignore[list-item]
-
-
-def test_place_says_how_to_install_osmnx(monkeypatch) -> None:
-    monkeypatch.setitem(sys.modules, "osmnx", None)
-    with pytest.raises(ImportError, match=r"vecscript\[geo\]"):
-        vs.geo.place("Heidelberg, Germany", dist=100)

@@ -64,6 +64,7 @@ SKIPPED = {
     "ElementFactory": "builds elements; the elements preview",
     "Event": "an event name mapping; the event registry lists them",
     "Converter": "a conversion plug-in; the converter registry lists them",
+    "MapProvider": "a map data source plug-in; the map_provider registry lists them",
     "Project": "project tooling with its own gallery preview",
     "ProjectConfig": "project settings; nothing to draw",
     "Preset": "a project template; nothing to draw",

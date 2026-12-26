@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any
 
 from ..._internal._constants import DEFAULT_PRECISION
 from ..._internal._pictured import Pictured
+from ..._internal._references import reference_text
 from ._constants import FUNC_IRI_RE
 
 if TYPE_CHECKING:
@@ -17,19 +18,24 @@ if TYPE_CHECKING:
 __all__ = ["IRI", "FuncIRI", "parse_func_iri"]
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, eq=False)
 class IRI:
     """A plain IRI, local (``#id``) or external.
 
     ``element`` is the referenced element when the IRI was made from one; it
     lets documents put unplaced definitions into ``<defs>`` automatically.
 
+    Two references are equal when they stand for the same reference text: the referenced element's
+    current id, where a definition counts as the equal one a document put in its place, and a document's
+    copy of a definition shared with another document as that definition. So a reference made before its
+    element was renamed, or merged with an equal one, equals one made after.
+
     Parameters
     ----------
     target : str
         The reference text, such as ``"#grad"`` or ``"image.svg#icon"``.
     element : Element, optional
-        The referenced element, if known; ignored when comparing. Defaults to None.
+        The referenced element, if known. Defaults to None.
 
     See Also
     --------
@@ -37,13 +43,28 @@ class IRI:
 
     Examples
     --------
+    >>> import vecscript as vs
     >>> from vecscript.model.attributes import IRI
     >>> str(IRI.local("grad"))
     '#grad'
+    >>> glow = vs.LinearGradient(id="glow")
+    >>> before = glow.iri
+    >>> glow.id = "shine"
+    >>> before == glow.iri, before == IRI.local("shine")
+    (True, True)
     """
 
     target: str
-    element: Element | None = field(default=None, compare=False, repr=False)
+    element: Element | None = field(default=None, repr=False)
+
+    def __eq__(self, other: object) -> bool:
+        if type(other) is not type(self):
+            return NotImplemented
+        assert isinstance(other, IRI)
+        return reference_text(self.target, self.element) == reference_text(other.target, other.element)
+
+    def __hash__(self) -> int:
+        return hash((type(self), self.target.partition("#")[0]))
 
     def __vecscript__(self) -> Any:
         """The referenced element, or a dashed placeholder when it is not known (``doc.add(iri)``, notebook display)."""
@@ -134,7 +155,7 @@ class IRI:
         return self.svg_value()
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, eq=False)
 class FuncIRI(IRI):
     """A functional IRI, ``url(...)``, as used by paint and filter.
 

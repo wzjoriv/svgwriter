@@ -98,6 +98,7 @@ access stays flat (`vs.registry.gradient`). The Guide column links to the sectio
 | Registry | An entry is | Shows up in | Guide |
 | --- | --- | --- | --- |
 | `vs.registry.format` | an `vs.formats.Format` subclass (the class line registers it) | `doc.save("x.ext")`, `Document.open`, `vs.formats` | [Your own formats](../guides/export.md#your-own-formats) |
+| `vs.registry.map_provider` | a `vs.geo.MapProvider` subclass: a source of map data with its `attribution` and `download` (`@vs.registry.map_provider(name=)`); the built-in `osm` (OpenStreetMap through osmnx) | `vs.geo.place(query, provider=)`, `vs.geo.fetch(query, provider=)`, `vs.geo.providers` | [Other map providers](../guides/maps.md#other-map-providers) |
 | `vs.registry.mesh_format` | an `vs.scene3d.MeshFormat` subclass: a 3D model file format with its extensions, `recognizes`, `read` and `write` (`@vs.registry.mesh_format(name=)`); the built-in `glb`, `gltf`, `obj`, `stl`, `ply` and `off` | `vs.scene3d.load(path)`, `node.save(path)`, `node.export(name)`, `vs.scene3d.formats` | [Model files](../guides/3d.md#model-files) |
 | `vs.registry.converter` | an `vs.formats.Converter` subclass, for Python objects you don't own | `doc.add(obj)`, `vs.Document.from_object(obj)`, `doc.to_object(name)`, `doc.draw_on(target)`, `vs.converters` | [Your own classes](../guides/python-objects.md#your-own-classes) |
 | `vs.registry.renderer` | `f(document, seconds)` returning PNG bytes or an RGBA array | `vecscript animate --renderer`, `vs.renderers` | [Renderers](../guides/extending/formats.md#renderers) |

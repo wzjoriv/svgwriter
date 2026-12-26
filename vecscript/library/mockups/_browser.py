@@ -30,6 +30,7 @@ from ._mockup import FitMode, Mockup, Option, role, sample
 
 if TYPE_CHECKING:
     from ...model.units.sizes import PageSize
+    from ...types import RoleLike
 
 __all__ = ["Browser", "shortened"]
 
@@ -161,7 +162,7 @@ class Browser(Mockup):
         How the content is scaled to the page area. Defaults to ``"contain"``.
     corner_radius : float, optional
         Corner radius of the window. Defaults to 12.
-    shadow : str or float, optional
+    shadow : str, Role or float, optional
         A theme elevation token or an elevation level. Defaults to None.
     **kwargs
         Attributes of the window's group; ``color_scheme="dark"`` draws a dark window, and the page's roles and
@@ -216,7 +217,7 @@ class Browser(Mockup):
 
     def __init__(self, content: Element | None = None, size: str | PageSize | tuple[float, float] = "desktop", *,
                  address: str | None = None, tabs: Sequence[str] | None = None, fit: FitMode = "contain",
-                 corner_radius: float = BROWSER_RADIUS, shadow: str | float | None = None,
+                 corner_radius: float = BROWSER_RADIUS, shadow: RoleLike | float | None = None,
                  parts: Mapping[str, Mapping[str, Any]] | None = None, **kwargs: Any) -> None:
         self._preset(address=address, tabs=tabs)
         super().__init__(content, size, fit=fit, corner_radius=corner_radius, shadow=shadow, parts=parts, **kwargs)

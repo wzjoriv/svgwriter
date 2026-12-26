@@ -25,6 +25,7 @@ CATALOGS: dict[str, Callable[[], Any]] = {
     "event": lambda: vs.events,
     "font": lambda: vs.fonts,
     "interpolator": lambda: vs.interpolators,
+    "map_provider": lambda: vs.geo.providers,
     "material": lambda: vs.scene3d.materials,
     "mesh_format": lambda: vs.scene3d.formats,
     "shape3d": lambda: vs.shapes3d,
@@ -54,7 +55,7 @@ CATALOGS: dict[str, Callable[[], Any]] = {
 
 
 NO_PICTURE = frozenset({"clipboard_format", "color_space", "converter", "event", "format", "interaction",
-                        "interpolator", "mesh_format", "project_preset", "renderer", "video_backend"})
+                        "interpolator", "map_provider", "mesh_format", "project_preset", "renderer", "video_backend"})
 """Kinds whose entries are not drawable: their catalog sheet shows names only."""
 
 

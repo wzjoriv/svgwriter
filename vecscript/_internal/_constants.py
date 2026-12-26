@@ -64,6 +64,7 @@ __all__ = [
     "LAZY_SHAPES",
     "MATERIAL_LIBRARY",
     "MESH_FORMAT_LIBRARY",
+    "MAP_PROVIDER_LIBRARY",
     "RENDERER_3D_LIBRARY",
     "OPS_PROVIDERS",
     "SHAPE_3D_LIBRARY",
@@ -977,6 +978,8 @@ FONT_LIBRARY: Final = "vecscript.ops.typeface"
 MATERIAL_LIBRARY: Final = "vecscript.library.scene3d.materials"
 MESH_FORMAT_LIBRARY: Final = "vecscript.library.scene3d.formats"
 """The module that registers the built-in 3D model file formats of ``vs.registry.mesh_format``."""
+MAP_PROVIDER_LIBRARY: Final = "vecscript.library.geo._osm_provider"
+"""The module that registers the built-in map data provider of ``vs.registry.map_provider``."""
 RENDERER_3D_LIBRARY: Final = "vecscript.library.scene3d.renderers"
 """The module that registers the built-in 3D renderers of ``vs.registry.renderer3d``."""
 OPS_PROVIDERS: Final = MappingProxyType({"boolean": "vecscript.ops.boolean", "offset": "vecscript.ops.offset",
@@ -1021,6 +1024,9 @@ FOLLOWERS: Final = "_followers"
 """Where a parentless element keeps the elements that join its parent right after it (isolated text layers)."""
 MARKER_STROKES: Final = 5.0
 """Width of a marker in stroke widths when none is given (the presets' and an element's made into one)."""
+SAME_DEFINITION: Final = "_same_definition"
+"""On a definition taken as another: the equal one already in a document that stands in for it, or the source of a
+document's copy of a definition shared with another document. References to either compare equal."""
 DEFINITION_KEY: Final = "_definition_key"
 """On a definition: what it draws, so one equal definition already in a document stands in for it (an icon's symbol)."""
 LINK_WRAPPER: Final = "_link_wrapper"

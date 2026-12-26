@@ -17,6 +17,7 @@ from ._window import Chrome, Windowed
 
 if TYPE_CHECKING:
     from ...model.units.sizes import PageSize
+    from ...types import RoleLike
 
 __all__ = ["Terminal"]
 
@@ -74,7 +75,7 @@ class Terminal(Windowed):
         ``"none"``.
     corner_radius : float, optional
         Corner radius of the window. Defaults to 10.
-    shadow : str or float, optional
+    shadow : str, Role or float, optional
         A theme elevation token or an elevation level. Defaults to None.
     **kwargs
         Attributes of the terminal's group; ``color_scheme="auto"`` follows the theme around it instead of the
@@ -121,7 +122,7 @@ class Terminal(Windowed):
     def __init__(self, content: str | Element | None = None,
                  size: str | PageSize | tuple[float, float] | None = None, *, title: str | None = None,
                  prompt: str = "$ ", cursor: bool = True, font_size: float | None = None, chrome: Chrome = "mac",
-                 fit: FitMode = "none", corner_radius: float = WINDOW_RADIUS, shadow: str | float | None = None,
+                 fit: FitMode = "none", corner_radius: float = WINDOW_RADIUS, shadow: RoleLike | float | None = None,
                  parts: Mapping[str, Mapping[str, Any]] | None = None, **kwargs: Any) -> None:
         self._preset(title=title, prompt=prompt, cursor=cursor, font_size=font_size, chrome=chrome)
         super().__init__(content, size, fit=fit, corner_radius=corner_radius, shadow=shadow, parts=parts,  # type: ignore[arg-type]

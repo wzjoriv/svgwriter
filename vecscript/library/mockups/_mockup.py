@@ -5,7 +5,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Iterator, Mapping
-from typing import Any, ClassVar, Generic, Literal, TypeVar, overload
+from typing import TYPE_CHECKING, Any, ClassVar, Generic, Literal, TypeVar, overload
 
 from ..._internal._boxes import measured_box
 from ..._internal._constants import ELEVATION_ROLES
@@ -19,14 +19,18 @@ from ...model.pathdata.data import BBox
 from ...model.units.sizes import PageSize, resolve_size
 from ._constants import CONTENT, FITS, PART, SCREEN
 
+if TYPE_CHECKING:
+    from ...types import RoleLike
+
 __all__ = ["FitMode", "Mockup", "Option", "ScreenSize", "Shadow", "content_size", "device_size", "role", "sample"]
 
 FitMode = Literal["contain", "cover", "fill", "none"]
 """How content is scaled to a mockup's screen (see :attr:`Mockup.content_fit`)."""
 ScreenSize = "str | PageSize | tuple[float, float]"
 """A screen size: a name from ``vs.sizes``, a :class:`~vecscript.PageSize` or a width and height in user units."""
-Shadow = "str | float | None"
-"""A mockup's shadow: an elevation token of the theme (``"card"``, ``"raised"``, ``"overlay"``) or a level."""
+Shadow = "RoleLike | float | None"
+"""A mockup's shadow: an elevation role of the theme (``"card"``, ``"raised"``, ``"overlay"``, or its :class:`~vecscript.Role`) or a
+level."""
 T = TypeVar("T")
 _MISSING: Any = object()
 _LAYOUT_ONLY = ("padding", "width", "height", "min_width", "max_width", "min_height", "max_height", "aspect_ratio")
@@ -78,6 +82,9 @@ def _check_fit(mockup: Mockup, value: Any) -> FitMode:
 
 
 def _check_shadow(mockup: Mockup, value: Any) -> str | float | None:
+    from ...model.theme.roles import as_role_name
+
+    value = as_role_name(value)
     if value is None or isinstance(value, str) and value in ELEVATION_ROLES:
         return value  # type: ignore[no-any-return]
     if isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0:
@@ -168,9 +175,9 @@ class Mockup(Layout):
         or kept at its size at the top left (:attr:`content_fit`). Defaults to ``"contain"``.
     corner_radius : float, optional
         Corner radius of the screen or the window. Defaults to None: the mockup's own default.
-    shadow : str or float, optional
-        How high the mockup floats over the page: a theme elevation token (``"card"``, ``"raised"``,
-        ``"overlay"``, as for a layout's box, restyled by the theme) or an elevation level (1 for a card, 3 for an
+    shadow : str, Role or float, optional
+        How high the mockup floats over the page: a theme elevation role (``"card"``, ``"raised"``,
+        ``"overlay"`` or its :class:`~vecscript.Role`, as for a layout's box, restyled by the theme) or an elevation level (1 for a card, 3 for an
         overlay). Defaults to None, no shadow.
     parts : mapping, optional
         Attribute edits per named part (``{"bezel": {"opacity": 0.5}}``), as a saved mockup records them; None
@@ -239,7 +246,7 @@ class Mockup(Layout):
         _check_shadow, "The shadow: a theme elevation token, a level, or None for none.")
 
     def __init__(self, content: Element | None = None, size: str | PageSize | tuple[float, float] | None = None, *,
-                 fit: FitMode = "contain", corner_radius: float | None = None, shadow: str | float | None = None,
+                 fit: FitMode = "contain", corner_radius: float | None = None, shadow: RoleLike | float | None = None,
                  parts: Mapping[str, Mapping[str, Any]] | None = None, **kwargs: Any) -> None:
         for name in _LAYOUT_ONLY:
             if name in kwargs:

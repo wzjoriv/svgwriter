@@ -27,6 +27,7 @@ from ._phone import _check_status, home_indicator, lens, status_bar
 
 if TYPE_CHECKING:
     from ...model.units.sizes import PageSize
+    from ...types import RoleLike
 
 __all__ = ["Laptop", "Tablet"]
 
@@ -53,7 +54,7 @@ class Tablet(Mockup):
         How the content is scaled to the screen. Defaults to ``"contain"``.
     corner_radius : float, optional
         Corner radius of the screen. Defaults to None, 3% of the screen's shorter side.
-    shadow : str or float, optional
+    shadow : str, Role or float, optional
         A theme elevation token or an elevation level. Defaults to None.
     **kwargs
         Attributes of the tablet's group; ``color_scheme="dark"`` draws a dark body and light status text, and
@@ -92,7 +93,7 @@ class Tablet(Mockup):
 
     def __init__(self, content: Element | None = None, size: str | PageSize | tuple[float, float] = "tablet", *,
                  status: bool | str = True, fit: FitMode = "contain", corner_radius: float | None = None,
-                 shadow: str | float | None = None, parts: Mapping[str, Mapping[str, Any]] | None = None,
+                 shadow: RoleLike | float | None = None, parts: Mapping[str, Mapping[str, Any]] | None = None,
                  **kwargs: Any) -> None:
         self._preset(status=status)
         super().__init__(content, size, fit=fit, corner_radius=corner_radius, shadow=shadow, parts=parts, **kwargs)
@@ -154,7 +155,7 @@ class Laptop(Mockup):
         How the content is scaled to the screen. Defaults to ``"contain"``.
     corner_radius : float, optional
         Corner radius of the screen. Defaults to 0, square corners.
-    shadow : str or float, optional
+    shadow : str, Role or float, optional
         A theme elevation token or an elevation level. Defaults to None.
     **kwargs
         Attributes of the laptop's group; ``color_scheme="dark"`` draws a dark body, and the content's roles and
@@ -192,7 +193,7 @@ class Laptop(Mockup):
     _screen_name: ClassVar[str] = "a laptop screen"
 
     def __init__(self, content: Element | None = None, size: str | PageSize | tuple[float, float] = "laptop", *,
-                 fit: FitMode = "contain", corner_radius: float = 0, shadow: str | float | None = None,
+                 fit: FitMode = "contain", corner_radius: float = 0, shadow: RoleLike | float | None = None,
                  parts: Mapping[str, Mapping[str, Any]] | None = None, **kwargs: Any) -> None:
         super().__init__(content, size, fit=fit, corner_radius=corner_radius, shadow=shadow, parts=parts, **kwargs)
 
