@@ -497,7 +497,13 @@
 <h1>Formats, detection and the clipboard<a class="headerlink" href="#formats-detection-and-the-clipboard" title="Link to this heading">¶</a></h1>
 <p>Files, uploads, drag and drop and the clipboard all move the same thing: bytes in some format. vecscript
 handles them with one pipeline, so a format written once (built in or from a package) is opened, saved,
-recognized, uploaded, copied and pasted the same way.</p>
+recognized, uploaded, copied and pasted the same way:</p>
+<ul class="simple">
+<li><p><strong>out:</strong> a document → the format’s <code class="docutils literal notranslate"><span class="pre">write</span></code> → bytes → a file, a download, or the clipboard’s <em>slots</em> (the
+named places a clipboard keeps each version of one copy);</p></li>
+<li><p><strong>in:</strong> bytes from a file, an upload or a slot → recognition picks the format → its <code class="docutils literal notranslate"><span class="pre">read</span></code> → a document or an
+image.</p></li>
+</ul>
 <section id="one-format-everywhere">
 <h2>One format, everywhere<a class="headerlink" href="#one-format-everywhere" title="Link to this heading">¶</a></h2>
 <p>A <a class="reference internal" href="../reference/formats.html#vecscript.formats.Format" title="vecscript.formats.Format"><code class="xref py py-class docutils literal notranslate"><span class="pre">Format</span></code></a> is the only place that knows a file format. Its class line declares what
@@ -519,8 +525,8 @@ the rest of vecscript needs to find it:</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mime=</span></code>, <code class="docutils literal notranslate"><span class="pre">mimes=</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">vs.formats.get(mime=&quot;image/png&quot;)</span></code>, the clipboard, uploads, the preview servers’ <code class="docutils literal notranslate"><span class="pre">Content-Type</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recognizes(data)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">vs.formats.detect</span></code>, opening a file with no or the wrong extension, pasting shared slots</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">recognizes(data)</span></code>, <code class="docutils literal notranslate"><span class="pre">priority=</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vs.formats.detect</span></code>: opening a file with no or the wrong extension, pasting a slot several formats share</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">write</span></code>, <code class="docutils literal notranslate"><span class="pre">read</span></code></p></td>
 <td><p>every way out and every way in</p></td>
@@ -528,13 +534,13 @@ the rest of vecscript needs to find it:</p>
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">mime</span></code> is the type the format is known by; <code class="docutils literal notranslate"><span class="pre">mimes</span></code> lists aliases (<code class="docutils literal notranslate"><span class="pre">image/x-icon</span></code> for ICO,
-<code class="docutils literal notranslate"><span class="pre">image/x-inkscape-svg</span></code> for SVG), found the same way.</p>
+<p><code class="docutils literal notranslate"><span class="pre">mime</span></code> is the type the format is known by; <code class="docutils literal notranslate"><span class="pre">mimes</span></code> is every type it answers to, <code class="docutils literal notranslate"><span class="pre">mime</span></code> first, so an alias
+(<code class="docutils literal notranslate"><span class="pre">image/x-icon</span></code> for ICO, <code class="docutils literal notranslate"><span class="pre">image/x-inkscape-svg</span></code> for SVG) finds it too.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
 <span class="n">png</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mime</span><span class="o">=</span><span class="s2">"image/png"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">png</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">png</span><span class="o">.</span><span class="n">mimes</span><span class="p">)</span>  <span class="c1"># png ('image/png', 'image/apng')</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mime</span><span class="o">=</span><span class="s2">"image/x-icon"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># ico</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">png</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">png</span><span class="o">.</span><span class="n">mimes</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mime</span><span class="o">=</span><span class="s2">"image/x-icon"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>png ('image/png', 'image/apng')
@@ -545,22 +551,27 @@ ico
 <section id="recognition">
 <h2>Recognition<a class="headerlink" href="#recognition" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">vs.formats.detect(data,</span> <span class="pre">*,</span> <span class="pre">name=None,</span> <span class="pre">mime=None)</span></code> answers which format some bytes are, weighing three clues
-in order of trust, or returns None; <code class="docutils literal notranslate"><span class="pre">vs.formats.identify</span></code> makes the same choice and raises instead:</p>
+in order of trust:</p>
 <ol class="arabic simple">
 <li><p><strong>The content.</strong> Every readable format is asked <code class="docutils literal notranslate"><span class="pre">recognizes(data)</span></code>, highest <code class="docutils literal notranslate"><span class="pre">priority</span></code> first, so a binary
 signature (PNG, PDF, ZIP) beats markup, and markup beats the loose heuristics of diagram languages.</p></li>
 <li><p><strong>The MIME type</strong>, when the bytes came with one (a clipboard slot, an upload, an HTTP response).</p></li>
 <li><p><strong>The extension</strong> of <em>name</em>, when the bytes came from a file.</p></li>
 </ol>
-<p>Content wins because it is the hardest to get wrong: a file renamed from <code class="docutils literal notranslate"><span class="pre">.png</span></code> to <code class="docutils literal notranslate"><span class="pre">.jpg</span></code>, an upload labelled
-<code class="docutils literal notranslate"><span class="pre">application/octet-stream</span></code>, or a <code class="docutils literal notranslate"><span class="pre">.json</span></code> that holds an Excalidraw scene rather than GeoJSON all still open as
-what they are. <code class="docutils literal notranslate"><span class="pre">vs.Document.open</span></code> follows the extension when the content agrees or says nothing, and warns
-when the content belongs to another format.</p>
+<p>The first clue that names a readable format decides, so when the content says nothing, the MIME type wins over
+the extension. Plain text is never recognized from content, since any bytes could be text: it needs
+<code class="docutils literal notranslate"><span class="pre">mime=&quot;text/plain&quot;</span></code>, a <code class="docutils literal notranslate"><span class="pre">.txt</span></code> name or <code class="docutils literal notranslate"><span class="pre">format=&quot;text&quot;</span></code>.</p>
+<p>Content goes first because it is the hardest to get wrong: a file renamed from <code class="docutils literal notranslate"><span class="pre">.png</span></code> to <code class="docutils literal notranslate"><span class="pre">.jpg</span></code>, an upload
+labelled <code class="docutils literal notranslate"><span class="pre">application/octet-stream</span></code>, or a <code class="docutils literal notranslate"><span class="pre">.json</span></code> that holds an Excalidraw scene rather than GeoJSON all still
+open as what they are. <code class="docutils literal notranslate"><span class="pre">vs.Document.open</span></code> follows the extension when the content agrees or says nothing, and
+warns when the content belongs to another format.</p>
+<p>When no clue names a format, <code class="docutils literal notranslate"><span class="pre">detect</span></code> returns None and <code class="docutils literal notranslate"><span class="pre">vs.formats.identify</span></code>, the same choice for code that
+expects an answer, raises <a class="reference internal" href="../reference/errors.html#vecscript.errors.UnknownNameError" title="vecscript.errors.UnknownNameError"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnknownNameError</span></code></a> listing the formats <code class="docutils literal notranslate"><span class="pre">format=</span></code> accepts.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
 <span class="n">data</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"png"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"photo.jpg"</span><span class="p">,</span> <span class="n">mime</span><span class="o">=</span><span class="s2">"image/jpeg"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># png</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="sa">b</span><span class="s2">"plain words"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"notes.md"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># markdown</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"photo.jpg"</span><span class="p">,</span> <span class="n">mime</span><span class="o">=</span><span class="s2">"image/jpeg"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="sa">b</span><span class="s2">"plain words"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"notes.md"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
@@ -572,22 +583,29 @@ markdown
 <a class="reference internal image-reference" href="../_images/development-formats-and-clipboard-1-0.svg"><img alt="What the code above draws" src="../_images/development-formats-and-clipboard-1-0.svg" style="width: 160px;" />
 </a>
 </figure>
-<p>The same call serves <code class="docutils literal notranslate"><span class="pre">vs.Document.open</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.Document.from_string</span></code>, pasting, files dropped on a preview
-and files picked in a browser page.</p>
+<p>The PNG bytes open as PNG whatever their name and label say; the words carry no signature, so the <code class="docutils literal notranslate"><span class="pre">.md</span></code>
+extension decides. The same call serves <code class="docutils literal notranslate"><span class="pre">vs.Document.open</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.Document.from_string</span></code>, pasting, files dropped
+on a preview and files picked in a browser page.</p>
 </section>
 <section id="the-clipboard-is-transport">
 <h2>The clipboard is transport<a class="headerlink" href="#the-clipboard-is-transport" title="Link to this heading">¶</a></h2>
-<p>A clipboard holds several representations of one copy, each in a <em>slot</em> whose name depends on the system:
-PNG is <code class="docutils literal notranslate"><span class="pre">PNG</span></code> and <code class="docutils literal notranslate"><span class="pre">CF_DIBV5</span></code> on Windows, <code class="docutils literal notranslate"><span class="pre">public.png</span></code> on macOS and <code class="docutils literal notranslate"><span class="pre">image/png</span></code> on Linux and in the browser. A
-<a class="reference internal" href="../reference/clipboard.html#vecscript.tools.clipboard.ClipboardFormat" title="vecscript.tools.clipboard.ClipboardFormat"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClipboardFormat</span></code></a> entry records only that transport: the MIME type, the slot
-names per system, a <code class="docutils literal notranslate"><span class="pre">rank</span></code> (richest first) and <code class="docutils literal notranslate"><span class="pre">platforms</span></code>, the systems <code class="docutils literal notranslate"><span class="pre">copy</span></code> writes it on by default.</p>
-<p>Copying runs each entry’s writer and puts the bytes in its slots. Pasting goes the other way: slot, then MIME
-type, then the Format (or the entry’s own reader), then <code class="docutils literal notranslate"><span class="pre">read</span></code>. A slot several entries share, like the
-plain-text slot Excalidraw and draw.io data travel in, is listed under the highest-ranked entry, and its
-bytes are recognized as above, so plain text stays text and a copied diagram comes back as a drawing.</p>
+<p>A clipboard holds several versions of one copy, each in a slot whose name depends on the system: PNG is <code class="docutils literal notranslate"><span class="pre">PNG</span></code>
+and <code class="docutils literal notranslate"><span class="pre">CF_DIBV5</span></code> on Windows, <code class="docutils literal notranslate"><span class="pre">public.png</span></code> on macOS and <code class="docutils literal notranslate"><span class="pre">image/png</span></code> on Linux and in the browser. The Format
+already knows how to write and read the bytes; the clipboard only needs to know where they go.</p>
+<p>So a format with a MIME type copies and pastes with no extra code, a package’s format included: it travels in
+the slot named by its MIME type. A <a class="reference internal" href="../reference/clipboard.html#vecscript.tools.clipboard.ClipboardFormat" title="vecscript.tools.clipboard.ClipboardFormat"><code class="xref py py-class docutils literal notranslate"><span class="pre">ClipboardFormat</span></code></a> entry adds what a
+system needs beyond that: the slot names per system, a <code class="docutils literal notranslate"><span class="pre">rank</span></code> and <code class="docutils literal notranslate"><span class="pre">platforms</span></code>, the systems <code class="docutils literal notranslate"><span class="pre">copy</span></code> writes it on
+by default. The rank orders entries from the one that keeps the most (editable vectors) through pictures to
+plain text, and pasting converts the highest-ranked version that can become what you ask for.</p>
+<ul class="simple">
+<li><p><strong>Copying</strong> writes each chosen format and puts its bytes in its slots.</p></li>
+<li><p><strong>Pasting</strong> reads the slots on offer, maps each to its format by MIME type, and reads the richest one. Some
+applications put their own data in the plain-text slot (Excalidraw and draw.io do); its bytes go through
+recognition, so plain text stays text and a copied diagram comes back as a drawing.</p></li>
+</ul>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"image/png"</span><span class="p">,</span> <span class="s2">"text/plain"</span><span class="p">])</span>
 <span class="n">clip</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">clip</span><span class="p">))</span>  <span class="c1"># ['image/png', 'text/plain']</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">clip</span><span class="p">))</span>
 <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Image</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -597,8 +615,10 @@ bytes are recognized as above, so plain text stays text and a copied diagram com
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/development-formats-and-clipboard-2-0.svg" />
 </figure>
-<p>A format with a MIME type travels under that type even with no entry, so a package’s format copies and
-pastes on its own; an entry adds what the system needs beyond it.</p>
+<p>This block uses the system clipboard, so it replaces what you had copied. <code class="docutils literal notranslate"><span class="pre">text/plain</span></code> carries the drawing’s
+SVG markup, which a text editor shows and vecscript reads back. <code class="docutils literal notranslate"><span class="pre">paste()</span></code> returns a
+<a class="reference internal" href="../reference/clipboard.html#vecscript.tools.clipboard.Clip" title="vecscript.tools.clipboard.Clip"><code class="xref py py-class docutils literal notranslate"><span class="pre">Clip</span></code></a>: every format on offer, read only when asked, by <code class="docutils literal notranslate"><span class="pre">clip[mime]</span></code> for the
+raw bytes or <code class="docutils literal notranslate"><span class="pre">clip.to(type)</span></code> for the richest version that converts.</p>
 <section id="three-kinds-of-entries">
 <h3>Three kinds of entries<a class="headerlink" href="#three-kinds-of-entries" title="Link to this heading">¶</a></h3>
 <div class="table-wrapper colwidths-auto docutils container">
@@ -615,17 +635,17 @@ pastes on its own; an entry adds what the system needs beyond it.</p>
 <td><p>slot names only; the Format writes and reads</p></td>
 </tr>
 <tr class="row-odd"><td><p>The same data in another envelope</p></td>
-<td><p>Excalidraw’s <code class="docutils literal notranslate"><span class="pre">{&quot;type&quot;:</span> <span class="pre">&quot;excalidraw/clipboard&quot;,</span> <span class="pre">...}</span></code> around its scene; draw.io’s URL-encoded model; Inkscape’s SVG slot</p></td>
+<td><p>Excalidraw’s JSON around its scene<br>draw.io’s URL-encoded model<br>Inkscape’s SVG slot</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">format=</span></code> (the Format’s MIME type), <code class="docutils literal notranslate"><span class="pre">options=</span></code> for its writer, <code class="docutils literal notranslate"><span class="pre">wrap=</span></code> and <code class="docutils literal notranslate"><span class="pre">unwrap=</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>Content with no file format</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">text/html</span></code> (an <code class="docutils literal notranslate"><span class="pre">&lt;img&gt;</span></code> for mail), <code class="docutils literal notranslate"><span class="pre">text/plain</span></code>, the Office drawing data</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">text/html</span></code> (an <code class="docutils literal notranslate"><span class="pre">&lt;img&gt;</span></code> for mail)<br><code class="docutils literal notranslate"><span class="pre">text/plain</span></code><br>the Office drawing data</p></td>
 <td><p>its own <code class="docutils literal notranslate"><span class="pre">write=</span></code> and <code class="docutils literal notranslate"><span class="pre">read=</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>The second kind keeps the conversion in one place: the clipboard variant reuses the Format’s writer and reader
+<p>The second kind keeps the conversion in one place: the clipboard version reuses the Format’s writer and reader
 and only changes the wrapping. <a class="reference internal" href="../guides/extending/formats.html#the-clipboard"><span class="std std-ref">Formats of your own</span></a> builds all
 three on one example format.</p>
 </section>
