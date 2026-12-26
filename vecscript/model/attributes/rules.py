@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import TYPE_CHECKING
 
-from ..._internal._constants import SCOPE_SCHEME_KEY, SCOPE_THEME_KEY
+from ..._internal._constants import SCOPE_SCHEME_KEY, SCOPE_SPECIFICITY, SCOPE_THEME_KEY
 from ..._internal._generation import FROZEN_RULES as _FROZEN
 from ..._internal._generation import bump, frozen_rules, generation
 from ._constants import (
@@ -465,7 +465,6 @@ def _scoped_set(base: RuleSet, look: Theme) -> _ScopedSet:
     kept = _SCOPED_SETS.get(key)
     if kept is not None and kept[0] is base and kept[1] is look:
         return kept[2]
-    from ..theme._constants import SCOPE_SPECIFICITY
     from ..theme.sheet import role_rules
 
     scoped = [Rule(rule.selector, (ids, classes + SCOPE_SPECIFICITY, types), rule.order, rule.declarations)

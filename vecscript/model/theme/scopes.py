@@ -18,7 +18,7 @@ from contextvars import ContextVar
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from ..._internal._constants import ROLE_CLASS_PREFIX, SCOPE_SCHEME_KEY, SCOPE_THEME_KEY
+from ..._internal._constants import ROLE_CLASS_PREFIX, SCOPE_SCHEME_KEY, SCOPE_SPECIFICITY, SCOPE_THEME_KEY
 from ..._internal._messages import suggest
 from ...errors import ThemeError
 from ._constants import (
@@ -26,7 +26,6 @@ from ._constants import (
     DOCUMENT_SCHEME_KEY,
     SCOPE_CLASS_PREFIX,
     SCOPE_ROLE,
-    SCOPE_SPECIFICITY,
 )
 from .theme import Theme, role_state, theme_for, themes
 

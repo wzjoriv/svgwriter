@@ -104,7 +104,6 @@ __all__ = [
     "SCHEMES",
     "SCOPE_CLASS_PREFIX",
     "SCOPE_ROLE",
-    "SCOPE_SPECIFICITY",
     "SHEET_THEME_NAME",
     "SIDE_KEYS",
     "STYLE_ID",
@@ -185,9 +184,6 @@ LIGHT_HOSTS: Final = ("body.vscode-light", 'body[data-jp-theme-light="true"]')
 COLOR_SCHEMES: Final = ("auto", "light", "dark")
 """``color_scheme`` of documents and elements: follow what is in effect (the viewer, where the format can), or
 always one side."""
-SCOPE_SPECIFICITY: Final = 2
-"""How many times a scope's class repeats in its rules, so they outrank every document-wide role rule (the
-notebook host rules included, which carry a type and a class)."""
 FILE_FONT_KEYS: Final = frozenset({"family", "monospace", "sizes", "weights", "scale"})
 FONT_TABLES: Final = ("sizes", "weights", "scale")
 ROLE_STATES: Final = ("hover", "active", "focus")

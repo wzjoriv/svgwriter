@@ -377,6 +377,7 @@ __all__ = [
     "SPECIMEN_TEXT",
     "SPREAD_PERIODS_MAX",
     "SRGB_GAMMA",
+    "SCOPE_SPECIFICITY",
     "SRGB_LINEAR_SLOPE",
     "SRGB_OFFSET",
     "SRGB_THRESHOLD",
@@ -944,6 +945,9 @@ ANIMATED_DEFAULTS: Final = {
 }
 RENDER_LANGUAGE: Final = "en"
 FEATURE_PREFIX: Final = "http://www.w3.org/TR/SVG11/feature#"
+SCOPE_SPECIFICITY: Final = 2
+"""How many times a scope's class repeats in its rules, so they outrank every document-wide role rule (the
+notebook host rules included, which carry a type and a class)."""
 SUGGESTIONS: Final = 3
 MEMBER_HINTS: Final = {"text": "text_content"}
 """Names people reach for, mapped to the member that does the job; the unknown-attribute message names it."""
