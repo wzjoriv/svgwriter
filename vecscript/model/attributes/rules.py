@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING
 
 from ..._internal._constants import SCOPE_SCHEME_KEY, SCOPE_SPECIFICITY, SCOPE_THEME_KEY
 from ..._internal._generation import FROZEN_RULES as _FROZEN
-from ..._internal._generation import bump, frozen_rules, generation
+from ..._internal._generation import bump, frozen_rules, shape_generation
 from ._constants import (
     AT_BLOCK_RE,
     CLASS_KEY,
@@ -149,6 +149,9 @@ class RuleSet(list[Rule]):
     positional : bool
         Whether a selector of the set tests an element's place among its siblings (``:first-child``, ``+``
         or ``~``).
+    matched : dict
+        The declarations matched for an element's tag, id, classes and tested attributes, when every rule that can
+        match it tests only the element itself, so other elements alike share them.
 
     See Also
     --------
@@ -177,6 +180,7 @@ class RuleSet(list[Rule]):
                 combinator in SIBLING_COMBINATORS for combinator in selector.combinators)
         self.attribute_names = tuple(sorted(names))
         self.positional = positional
+        self.matched: dict[tuple[str | None, ...], dict[str, str]] = {}
 
     def candidates(self, tag: str, ident: str | None, classes: Iterable[str]) -> list[Candidate]:
         """The rules that can match an element, by its tag, id and classes, in set order.
@@ -302,7 +306,7 @@ def rules_of(root: Element) -> RuleSet:
     known = cache.get(id(root)) if cache is not None else None
     if known is not None and known[0] is root:
         return known[1]
-    marker, attached = generation(), root.__dict__.get(ROOT_RULES)
+    marker, attached = shape_generation(), root.__dict__.get(ROOT_RULES)
     if attached is None and root.tag != "svg":
         attached = _loose_rules()
     kept = root.__dict__.get(RULES_KEPT)
@@ -402,7 +406,7 @@ def _collect(root: Element, by_class: dict[str, list[Rule]]) -> RuleSet:
 def _look(element: Element) -> Theme | None:
     """The side whose role rules style *element* by its nearest scope, or None for its tree's own rules; kept on each
     element walked until the tree changes; while a tree is written its theme sheet styles the scopes instead."""
-    marker = generation()
+    marker = shape_generation()
     kept = element.__dict__.get(SCOPE_LOOK)
     if kept is not None and kept[0] is marker:
         return kept[1]  # type: ignore[no-any-return]

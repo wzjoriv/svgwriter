@@ -15,8 +15,8 @@ from ._units import world_length
 if TYPE_CHECKING:
     from ...types import AngleLike, ArrayLike, Point3DLike
 
-__all__ = ["as_degrees", "as_matrix_3d", "as_point_3d", "face_normals", "frame_at", "plain_number", "transform_normals",
-           "transform_points", "unit", "view_frame"]
+__all__ = ["as_degrees", "as_matrix_3d", "as_point_3d", "columns", "face_normals", "frame_at", "plain_number",
+           "transform_normals", "transform_points", "unit", "view_frame"]
 
 
 def as_degrees(value: AngleLike, what: str = "angle") -> float:
@@ -117,6 +117,23 @@ def unit(vector: np.ndarray) -> np.ndarray:
     """
     length = np.linalg.norm(vector, axis=-1, keepdims=True)
     return np.divide(vector, length, out=np.zeros_like(vector), where=length > EPSILON)
+
+
+def columns(*values: np.ndarray) -> np.ndarray:
+    """Float arrays ``(N,)`` side by side as the columns of one ``(N, K)`` array, as ``np.stack(values, axis=-1)``
+    makes them, without its overhead on the one-point arrays a projected point is.
+
+    Examples
+    --------
+    >>> import numpy as np
+    >>> from vecscript.library.scene3d._math import columns
+    >>> columns(np.array([1.0, 2.0]), np.array([3.0, 4.0])).tolist()
+    [[1.0, 3.0], [2.0, 4.0]]
+    """
+    joined = np.empty((len(values[0]), len(values)))
+    for index, value in enumerate(values):
+        joined[:, index] = value
+    return joined
 
 
 def transform_points(matrix: np.ndarray, points: np.ndarray) -> np.ndarray:

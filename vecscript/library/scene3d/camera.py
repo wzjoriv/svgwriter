@@ -26,7 +26,7 @@ from ._constants import (
     FIT_STEPS,
 )
 from ._kept import LengthField, moves
-from ._math import as_degrees, as_point_3d, frame_at
+from ._math import as_degrees, as_point_3d, columns, frame_at
 from ._units import kept, world_length
 from .world import Node, mesh_points
 
@@ -327,7 +327,7 @@ class PerspectiveCamera(Camera):
     def project(self, points: np.ndarray, aspect: float) -> np.ndarray:
         focal = 1.0 / math.tan(math.radians(self.fov) / 2)
         depth = np.maximum(-points[:, 2], EPSILON)
-        return np.stack([focal * points[:, 0] / depth / aspect, focal * points[:, 1] / depth], axis=-1)
+        return columns(focal * points[:, 0] / depth / aspect, focal * points[:, 1] / depth)
 
 
 class OrthographicCamera(Camera):
@@ -384,7 +384,7 @@ class OrthographicCamera(Camera):
 
     def project(self, points: np.ndarray, aspect: float) -> np.ndarray:
         half = self.height / 2
-        return np.stack([points[:, 0] / (half * aspect), points[:, 1] / half], axis=-1)
+        return columns(points[:, 0] / (half * aspect), points[:, 1] / half)
 
 
 from ..._internal._namespace import public_dir as _public_dir  # noqa: E402

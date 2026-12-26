@@ -26,7 +26,7 @@ from ._constants import (
 )
 from ._math import as_degrees, as_point_3d, transform_points
 from ._previews import swatch
-from ._units import inside, page_length
+from ._units import inside, page_length, reading_unit
 from ._view_drawing import (
     automatic,
     drawn_state,
@@ -620,13 +620,25 @@ class View3D(Group):
         """
         from .render import to_viewport
 
-        settle_camera(self._camera, self._world)
         across, down = self._size
         with inside(self._world):
             spot = as_point_3d(point)
-        eye = transform_points(np.linalg.inv(np.asarray(self._camera.world_matrix)), spot[None])
+        eye = transform_points(self._eye_matrix(), spot[None])
         x, y = to_viewport(eye, self._camera, across / down, across, down)[0]
         return self.matrix.map(float(x), float(y))
+
+    def _eye_matrix(self) -> np.ndarray:
+        """The map from world to camera coordinates, with the camera settled into the world; kept until a 3D object
+        changes or another unit is read."""
+        camera, world = self._camera, self._world
+        fields = vars(self)
+        kept = fields.get("_eye")
+        if kept is not None and kept[0] == count() and kept[1] is camera and kept[2] is world and kept[3] == reading_unit():
+            return kept[4]  # type: ignore[no-any-return]
+        settle_camera(camera, world)
+        matrix = np.linalg.inv(np.asarray(camera.world_matrix))
+        fields["_eye"] = (count(), camera, world, reading_unit(), matrix)
+        return matrix
 
     def __vecscript_model3d__(self, view3d: View3DExport) -> dict[str, Any] | None:
         """The 3D model Office and HTML exports write in place of the drawing, or None to keep the drawing.

@@ -284,6 +284,7 @@ __all__ = [
     "MOTION_HELPERS",
     "MOUSE_OUT",
     "MOUSE_OVER",
+    "MOVED_ATTRIBUTES",
     "MPL_CLOSE",
     "MPL_CURVE3",
     "MPL_CURVE4",
@@ -494,8 +495,10 @@ CONNECTOR_CURVED: Final = 1
 CONNECTOR_LABEL: Final = "_connector_label"
 """The instance field holding a connector's label, an element of the same parent."""
 COMPUTED_MEMO: Final = "_computed_memo"
-"""The instance field holding an element's computed style values by property, with the tree generation and rule set
-they hold for."""
+"""The instance field holding an element's computed style values by property, with the shape generation and rule set
+they hold for: a move leaves them valid, so the transform attributes it writes are never kept."""
+MOVED_ATTRIBUTES: Final = frozenset({"transform", "gradientTransform", "patternTransform"})
+"""The attributes a move writes while the shape generation stays (:func:`~vecscript._internal._generation.moved`)."""
 FOLLOW_KEY: Final = "_follow_key_seen"
 """The instance field holding what a follower was last drawn from."""
 FOLLOW_LOST: Final = "_follow_lost"

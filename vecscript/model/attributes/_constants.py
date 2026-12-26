@@ -14,6 +14,7 @@ __all__ = [
     "FIRST_CHILD",
     "ID_KEY",
     "INLINE_CACHE_SIZE",
+    "MATCHED_CACHE_SIZE",
     "RULE_SET_CACHE_SIZE",
     "SELECTOR_CACHE_SIZE",
     "SHEET_CACHE_SIZE",
@@ -124,5 +125,7 @@ SHEET_CACHE_SIZE: Final = 256
 RULE_SET_CACHE_SIZE: Final = 64
 INLINE_CACHE_SIZE: Final = 4096
 """Bounds of the caches of compiled selectors, parsed sheets, indexed rule sets and parsed inline styles."""
+MATCHED_CACHE_SIZE: Final = 4096
+"""Most declaration sets a rule set keeps for the elements its selectors match by their own attributes alone."""
 STYLE_MEMO: Final = "_style_memo"
 """Element attribute holding its last matched declarations, with the key they are valid for."""

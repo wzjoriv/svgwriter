@@ -5,6 +5,7 @@ Parallel curves: an outline moved sideways by a fixed distance, with corners joi
 from __future__ import annotations
 
 import math
+from functools import cache
 from typing import TYPE_CHECKING, Any
 
 import numpy as np
@@ -98,9 +99,18 @@ def _polyline(segments: list[Segment], step: float) -> np.ndarray:
 
 def _area(segments: list[Segment]) -> float:
     """Signed area of a closed contour: positive when it turns clockwise on screen (y pointing down)."""
-    points = np.concatenate([_bezier(segment, np.linspace(0.0, 1.0, OFFSET_AREA_SAMPLES)) for segment in segments])
+    steps = _area_steps()
+    points = np.concatenate([_bezier(segment, steps) for segment in segments])
     x, y = points[:, 0], points[:, 1]
     return float(np.dot(x, np.roll(y, -1)) - np.dot(np.roll(x, -1), y)) / 2
+
+
+@cache
+def _area_steps() -> np.ndarray:
+    """The Bézier parameters :func:`_area` samples each segment at, made once and read-only."""
+    steps = np.linspace(0.0, 1.0, OFFSET_AREA_SAMPLES)
+    steps.flags.writeable = False
+    return steps
 
 
 def _reversed(segments: list[Segment]) -> list[Segment]:

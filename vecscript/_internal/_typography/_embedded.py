@@ -19,7 +19,7 @@ from typing import TYPE_CHECKING, Any
 
 from .._backend import lazy_backend
 from .._constants import FONT_CACHE
-from .._generation import generation
+from .._generation import shape_generation
 from ._font_constants import (
     BASE64_MARKER,
     DATA_URI,
@@ -163,7 +163,7 @@ def _unpacked(blob: bytes) -> bytes | None:
 
 def _faces(root: Element) -> DocumentFaces:
     """The faces of *root*'s style sheets, read again only once the tree has changed."""
-    marker = generation()
+    marker = shape_generation()
     kept = root.__dict__.get(FACES_KEPT)
     if kept is not None and kept[0] is marker:
         return kept[1]

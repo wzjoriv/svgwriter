@@ -90,9 +90,20 @@ def _local_names(root: Path) -> set[str]:
     return names
 
 
-def _inside(module: object, root: Path) -> bool:
+def _inside(module: object, root: Path, folders: dict[str, Path]) -> bool:
+    """Whether *module*'s file is in *root*; *folders* keeps each folder resolved once, as a file in one only
+    resolves elsewhere when it is a link itself."""
     file = getattr(module, "__file__", None)
-    return bool(file) and Path(file).resolve().is_relative_to(root)
+    if not file:
+        return False
+    path = Path(file)
+    if path.is_symlink():
+        return path.resolve().is_relative_to(root)
+    folder = str(path.parent)
+    real = folders.get(folder)
+    if real is None:
+        real = folders[folder] = path.parent.resolve()
+    return (real / path.name).is_relative_to(root)
 
 
 @contextmanager
@@ -128,8 +139,9 @@ def project_scope(root: Path, entry: str | None = None) -> Generator[None, None,
     finally:
         sys.dont_write_bytecode = writes_bytecode
         sys.path.remove(str(root))
+        folders: dict[str, Path] = {}
         for name, module in list(sys.modules.items()):
-            if _inside(module, root):
+            if _inside(module, root, folders):
                 del sys.modules[name]
         sys.modules.update(shadowed)
         for registry, state in presets:
