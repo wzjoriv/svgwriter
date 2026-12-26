@@ -31,7 +31,7 @@ print(vs.formats.get(mime="image/x-icon").name)  # ico
 ## Recognition
 
 `vs.formats.detect(data, *, name=None, mime=None)` answers which format some bytes are, weighing three clues
-in order of trust:
+in order of trust, or returns None; `vs.formats.identify` makes the same choice and raises instead:
 
 1. **The content.** Every readable format is asked `recognizes(data)`, highest `priority` first, so a binary
    signature (PNG, PDF, ZIP) beats markup, and markup beats the loose heuristics of diagram languages.
@@ -47,8 +47,8 @@ when the content belongs to another format.
 doc = vs.Document(40, 20)
 doc.rect(0, 0, 40, 20, fill="teal")
 data = doc.export("png")
-print(vs.formats.detect(data, name="photo.jpg", mime="image/jpeg").name)  # png
-print(vs.formats.detect(b"plain words", name="notes.md").name)  # markdown
+print(vs.formats.identify(data, name="photo.jpg", mime="image/jpeg").name)  # png
+print(vs.formats.identify(b"plain words", name="notes.md").name)  # markdown
 doc
 ```
 

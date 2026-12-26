@@ -87,7 +87,7 @@ doc.fit_to_content(padding=10)
 
 ```python
 sheet = vs.Document()
-for x, ease in enumerate(["linear", "ease-in", "ease-out", (0.3, -0.5, 0.7, 1.5)]):
+for x, ease in enumerate(("linear", "ease-in", "ease-out", (0.3, -0.5, 0.7, 1.5))):
     sheet.add(vs.Ease(ease)).translate(150 * x, 0)
 sheet.fit_to_content(padding=10)
 ```

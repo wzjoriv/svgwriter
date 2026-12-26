@@ -496,7 +496,7 @@
           <section id="formats">
 <h1>Formats<a class="headerlink" href="#formats" title="Link to this heading">¶</a></h1>
 <p><code class="docutils literal notranslate"><span class="pre">vs.formats</span></code> is the catalog of file formats: <code class="docutils literal notranslate"><span class="pre">list()</span></code>, <code class="docutils literal notranslate"><span class="pre">get(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">find(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">writer(path)</span></code>,
-<code class="docutils literal notranslate"><span class="pre">reader(path)</span></code>, <code class="docutils literal notranslate"><span class="pre">writers()</span></code>, <code class="docutils literal notranslate"><span class="pre">readers()</span></code> and <code class="docutils literal notranslate"><span class="pre">detect(data)</span></code> are the methods of the
+<code class="docutils literal notranslate"><span class="pre">reader(path)</span></code>, <code class="docutils literal notranslate"><span class="pre">writers()</span></code>, <code class="docutils literal notranslate"><span class="pre">readers()</span></code>, <code class="docutils literal notranslate"><span class="pre">detect(data)</span></code> and <code class="docutils literal notranslate"><span class="pre">identify(data)</span></code> are the methods of the
 <code class="docutils literal notranslate"><span class="pre">FormatRegistry</span></code> below. Subclassing <code class="docutils literal notranslate"><span class="pre">Format</span></code> adds a format; see
 <a class="reference internal" href="../guides/extending/formats.html"><span class="std std-doc">Formats, converters and renderers</span></a> and the <a class="reference internal" href="../guides/export.html"><span class="std std-doc">Export guide</span></a>.</p>
 <dl class="py class">
@@ -1015,6 +1015,13 @@ that lies; <em>mime</em> (a clipboard slot, an upload’s <code class="docutils 
 <dd class="field-even"><p><em>Format or None</em> – The format, or None when nothing recognizes the content and neither hint names a readable format.</p>
 </dd>
 </dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#vecscript.formats.FormatRegistry.identify" title="vecscript.formats.FormatRegistry.identify"><code class="xref py py-obj docutils literal notranslate"><span class="pre">identify</span></code></a></dt><dd><p>The same choice, raising instead of returning None.</p>
+</dd>
+</dl>
+</div>
 <p class="rubric">Notes</p>
 <p>Formats are asked in descending <a class="reference internal" href="#vecscript.formats.Format.priority" title="vecscript.formats.Format.priority"><code class="xref py py-attr docutils literal notranslate"><span class="pre">priority</span></code></a>, then registration order, so a binary
 signature wins over a text heuristic. Plain text is never recognized from content: read it with
@@ -1027,6 +1034,41 @@ signature wins over a text heuristic. Plain text is never recognized from conten
 <span class="go">True</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="sa">b</span><span class="s2">"just words"</span><span class="p">,</span> <span class="n">mime</span><span class="o">=</span><span class="s2">"text/plain"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="sa">b</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"a.txt"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
 <span class="go">('text', 'text')</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vecscript.formats.FormatRegistry.identify">
+<span class="sig-name descname"><span class="pre">identify</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><span class="pre">bytes</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/os.html#os.PathLike" title="(in Python v3.15)"><span class="pre">PathLike</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mime</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#vecscript.formats.Format" title="vecscript.formats._format.Format"><span class="pre">Format</span></a></span></span><a class="reference internal" href="../_modules/vecscript/formats/_format.html#FormatRegistry.identify"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.formats.FormatRegistry.identify" title="Link to this definition">¶</a></dt>
+<dd><p>The readable format of <em>data</em>, like <a class="reference internal" href="#vecscript.formats.FormatRegistry.detect" title="vecscript.formats.FormatRegistry.detect"><code class="xref py py-meth docutils literal notranslate"><span class="pre">detect()</span></code></a>, but raising when there is none.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a>) – The contents.</p></li>
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>path-like</em><em>, </em><em>optional</em>) – The file name or path the data came with. Defaults to None.</p></li>
+<li><p><strong>mime</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The MIME type the data came with. Defaults to None.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>Format</em> – The format.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="errors.html#vecscript.errors.UnknownNameError" title="vecscript.errors.UnknownNameError"><strong>UnknownNameError</strong></a> – If nothing recognizes the content and neither hint names a readable format; the message says what
+    the data looks like and lists the readers.</p>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#vecscript.formats.FormatRegistry.detect" title="vecscript.formats.FormatRegistry.detect"><code class="xref py py-obj docutils literal notranslate"><span class="pre">detect</span></code></a></dt><dd><p>The same choice, returning None when there is no format.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="sa">b</span><span class="s2">"%PDF-1.7"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="sa">b</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"a.txt"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>
+<span class="go">('pdf', 'text')</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1131,6 +1173,7 @@ signature wins over a text heuristic. Plain text is never recognized from conten
 <li><a class="reference internal" href="#vecscript.formats.FormatRegistry.get"><code class="docutils literal notranslate"><span class="pre">FormatRegistry.get()</span></code></a></li>
 <li><a class="reference internal" href="#vecscript.formats.FormatRegistry.find"><code class="docutils literal notranslate"><span class="pre">FormatRegistry.find()</span></code></a></li>
 <li><a class="reference internal" href="#vecscript.formats.FormatRegistry.detect"><code class="docutils literal notranslate"><span class="pre">FormatRegistry.detect()</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.formats.FormatRegistry.identify"><code class="docutils literal notranslate"><span class="pre">FormatRegistry.identify()</span></code></a></li>
 </ul>
 </li>
 </ul>

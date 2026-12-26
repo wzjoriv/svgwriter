@@ -551,7 +551,7 @@ snappy = vs.themes.get("default").replace(motion={"duration": 0.4, "easing": "ea
 doc = vs.Document(200, 60, theme=snappy)
 row = doc.group(*(vs.circle(30 + 35 * i, 30, 12).as_role("dot") for i in range(5)))
 row.animate.stagger("fade_in")                 # 0.4 s each, 0.1 s apart, easing out
-print(snappy.motion["duration"], row.children[1].children[0].get("begin"))
+print(snappy.motion["duration"], row[1].find_all(vs.Animate)[0].get("begin"))
 doc
 ```
 

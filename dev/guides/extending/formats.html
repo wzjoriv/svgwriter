@@ -683,8 +683,8 @@ Excalidraw. Readable formats are asked in descending <code class="docutils liter
 100):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"badge.shapes.json"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
 <span class="nb">open</span><span class="p">(</span><span class="s2">"copy.json"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"copy.json"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># shapes</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="sa">b</span><span class="s1">'{"type": "excalidraw", "elements": []}'</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"copy.json"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># excalidraw</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"copy.json"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># shapes</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="sa">b</span><span class="s1">'{"type": "excalidraw", "elements": []}'</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"copy.json"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># excalidraw</span>
 <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"copy.json"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -696,10 +696,10 @@ excalidraw
 <a class="reference internal image-reference" href="../../_images/guides-extending-formats-3-0.svg"><img alt="What the code above draws" src="../../_images/guides-extending-formats-3-0.svg" style="width: 160px;" />
 </a>
 </figure>
-<p><code class="docutils literal notranslate"><span class="pre">detect(data,</span> <span class="pre">name=,</span> <span class="pre">mime=)</span></code> weighs the content first, then the MIME type, then the extension. The MIME type
-finds the format too:</p>
+<p><code class="docutils literal notranslate"><span class="pre">identify(data,</span> <span class="pre">name=,</span> <span class="pre">mime=)</span></code> weighs the content first, then the MIME type, then the extension, and raises
+when none of them decides (<code class="docutils literal notranslate"><span class="pre">vs.formats.detect</span></code> returns None instead). The MIME type finds the format too:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">mime</span><span class="o">=</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># shapes</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="sa">b</span><span class="s2">"</span><span class="si">{}</span><span class="s2">"</span><span class="p">,</span> <span class="n">mime</span><span class="o">=</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># shapes</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="sa">b</span><span class="s2">"</span><span class="si">{}</span><span class="s2">"</span><span class="p">,</span> <span class="n">mime</span><span class="o">=</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">)</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># shapes</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>shapes
@@ -733,10 +733,10 @@ Windows, macOS and Linux, a <code class="docutils literal notranslate"><span cla
 The built-in SVG, PNG, JPEG, TIFF, GIF, WebP, PDF and EMF entries are this kind:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">clipboard_format</span><span class="p">(</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">,</span> <span class="n">windows</span><span class="o">=</span><span class="p">(</span><span class="s2">"Example Shapes"</span><span class="p">,),</span>
                               <span class="n">macos</span><span class="o">=</span><span class="p">(</span><span class="s2">"com.example.shapes"</span><span class="p">,),</span> <span class="n">platforms</span><span class="o">=</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">known</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">)</span><span class="o">.</span><span class="n">target</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>  <span class="c1"># shapes</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">known</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"application/vnd.example.shapes+json"</span><span class="p">)</span><span class="o">.</span><span class="n">target</span><span class="p">)</span>  <span class="c1"># &lt;format shapes .shapes.json (read/write)&gt;</span>
 </pre></div>
 </div>
-<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>shapes
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;format shapes .shapes.json (read/write)&gt;
 </pre></div>
 </div>
 <p><strong>The same data in another envelope.</strong> Some applications put a format on the clipboard wrapped differently
@@ -926,7 +926,7 @@ renderer of your own or to post-process each one:</p>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>True
 </pre></div>
 </div>
-<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function flat at 0x7f5622cceca0&gt;
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function flat at 0x7fd585092ca0&gt;
 </pre></div>
 </div>
 <p>Packages ship renderers through the <code class="docutils literal notranslate"><span class="pre">vecscript.renderer</span></code> entry-point group (see <a class="reference internal" href="packages.html"><span class="doc">Write an extension</span></a>).</p>

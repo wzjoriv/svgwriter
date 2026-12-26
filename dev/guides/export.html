@@ -1101,7 +1101,7 @@ the header for text (an <code class="docutils literal notranslate"><span class="
 G-code commands; TikZ; the first keyword of Mermaid, DOT and PlantUML). So the extension is a hint, not a
 requirement:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">data</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"pdf"</span><span class="p">)</span>
-<span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">detect</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>                         <span class="c1"># 'pdf'; None when nothing recognizes the data</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">identify</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">name</span>                       <span class="c1"># 'pdf'; raises when nothing recognizes the data</span>
 <span class="n">again</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>                <span class="c1"># no format needed for bytes or text</span>
 <span class="n">chart</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"flowchart LR</span><span class="se">\n</span><span class="s2">  A --&gt; B"</span><span class="p">)</span>   <span class="c1"># Mermaid, from its first keyword</span>
 <span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">again</span><span class="p">,</span> <span class="n">chart</span><span class="p">)</span>
@@ -1121,8 +1121,8 @@ extension’s format.</p></li>
 a <code class="docutils literal notranslate"><span class="pre">UserWarning</span></code> naming both, since a renamed file is more likely than content that lies.</p></li>
 </ol>
 <p><code class="docutils literal notranslate"><span class="pre">Document.from_string(data)</span></code> without a format detects the same way and reads unrecognized markup as SVG,
-so SVG parse errors stay as they were; other unrecognized text raises. <code class="docutils literal notranslate"><span class="pre">vs.formats.detect(data)</span></code> returns the
-format, or <code class="docutils literal notranslate"><span class="pre">None</span></code> when nothing recognizes the content.</p>
+so SVG parse errors stay as they were; other unrecognized text raises. <code class="docutils literal notranslate"><span class="pre">vs.formats.identify(data)</span></code> returns the
+format and raises when nothing recognizes the content; <code class="docutils literal notranslate"><span class="pre">vs.formats.detect(data)</span></code> returns <code class="docutils literal notranslate"><span class="pre">None</span></code> instead.</p>
 <p>Formats are asked by <code class="docutils literal notranslate"><span class="pre">priority</span></code>, highest first: binary signatures (100); markup and structured text
 (SVG, HTML, Excalidraw, draw.io, DXF: 80); TikZ (60); Mermaid, DOT, PlantUML, HPGL and G-code (40); D2 (-10, a weak
 heuristic: only shape and <code class="docutils literal notranslate"><span class="pre">-&gt;</span></code> connection lines); Markdown (-100, a <code class="docutils literal notranslate"><span class="pre">#</span></code> heading first, the fallback when
