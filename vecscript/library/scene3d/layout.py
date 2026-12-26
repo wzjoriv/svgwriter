@@ -55,7 +55,7 @@ def _extent(child: Node) -> tuple[np.ndarray, np.ndarray]:
     when it has none."""
     points = mesh_points(child, np.eye(4))
     if points is None:
-        origin = np.asarray(child.position, dtype=float)
+        origin = child._origin()
         return origin, origin
     return points.min(axis=0), points.max(axis=0)
 

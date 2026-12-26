@@ -25,16 +25,22 @@ __all__ = ["NodeMoves"]
 class NodeMoves:
     """Transforms of a 3D node: each changes :attr:`t` in place and returns the node, as on 2D elements.
 
-    Turns, scales and mirrors pivot on the node's origin (its :attr:`position`) unless ``about=`` names a
-    point of the node's box (``"bottom_center"``) or gives a point in the parent's coordinates (the node's
+    Turns, scales and mirrors pivot on the node's :attr:`anchor` (its origin unless set) unless ``about=`` names
+    a point of the node's box (``"bottom_center"``) or gives a point in the parent's coordinates (the node's
     own with ``local=True``).
     """
 
     t: _Matrix3D
+    _anchor: str | tuple[float, float, float] | None
 
     if TYPE_CHECKING:
         @property
         def position(self) -> Point3D: ...
+
+        @property
+        def anchor(self) -> Point3D: ...
+
+        def _origin(self) -> np.ndarray: ...
 
         @property
         def bbox(self) -> BBox3D: ...
@@ -73,7 +79,7 @@ class NodeMoves:
             Angle (numbers are degrees).
         about : str or (float, float, float), optional
             Pivot: a point name of the node's box (see :meth:`BBox3D.point <vecscript.scene3d.BBox3D.point>`)
-            or a point in the parent's coordinates (the node's own with *local*). Defaults to the node's origin.
+            or a point in the parent's coordinates (the node's own with *local*). Defaults to the node's :attr:`anchor`.
         local : bool, optional
             Turn about the node's own x axis. Defaults to False.
 
@@ -97,7 +103,7 @@ class NodeMoves:
         degrees : float or Angle
             Angle (numbers are degrees).
         about : str or (float, float, float), optional
-            Pivot, as for :meth:`rotate_x`. Defaults to the node's origin.
+            Pivot, as for :meth:`rotate_x`. Defaults to the node's :attr:`anchor`.
         local : bool, optional
             Turn about the node's own y axis. Defaults to False.
 
@@ -126,7 +132,7 @@ class NodeMoves:
         degrees : float or Angle
             Angle (numbers are degrees).
         about : str or (float, float, float), optional
-            Pivot, as for :meth:`rotate_x`. Defaults to the node's origin.
+            Pivot, as for :meth:`rotate_x`. Defaults to the node's :attr:`anchor`.
         local : bool, optional
             Turn about the node's own z axis. Defaults to False.
 
@@ -150,7 +156,7 @@ class NodeMoves:
         degrees : float or Angle
             Angle (numbers are degrees); counter-clockwise looking down the axis towards the origin.
         about : str or (float, float, float), optional
-            Pivot, as for :meth:`rotate_x`. Defaults to the node's origin.
+            Pivot, as for :meth:`rotate_x`. Defaults to the node's :attr:`anchor`.
         local : bool, optional
             Read the axis in the node's own frame. Defaults to False.
 
@@ -179,7 +185,7 @@ class NodeMoves:
         sy, sz : float, optional
             Factors along y and z. Default to *sx*.
         about : str or (float, float, float), optional
-            Fixed point, as for :meth:`rotate_x`. Defaults to the node's origin.
+            Fixed point, as for :meth:`rotate_x`. Defaults to the node's :attr:`anchor`.
         local : bool, optional
             Scale along the node's own axes. Defaults to False.
 
@@ -201,7 +207,7 @@ class NodeMoves:
         Parameters
         ----------
         about : str or (float, float, float), optional
-            A point on the mirror, as for :meth:`rotate_x`. Defaults to the node's origin.
+            A point on the mirror, as for :meth:`rotate_x`. Defaults to the node's :attr:`anchor`.
         local : bool, optional
             Mirror along the node's own x axis. Defaults to False.
 
@@ -224,7 +230,7 @@ class NodeMoves:
         Parameters
         ----------
         about : str or (float, float, float), optional
-            A point on the mirror, as for :meth:`rotate_x`. Defaults to the node's origin.
+            A point on the mirror, as for :meth:`rotate_x`. Defaults to the node's :attr:`anchor`.
         local : bool, optional
             Mirror along the node's own y axis. Defaults to False.
 
@@ -243,7 +249,7 @@ class NodeMoves:
         Parameters
         ----------
         about : str or (float, float, float), optional
-            A point on the mirror, as for :meth:`rotate_x`. Defaults to the node's origin.
+            A point on the mirror, as for :meth:`rotate_x`. Defaults to the node's :attr:`anchor`.
         local : bool, optional
             Mirror along the node's own z axis. Defaults to False.
 
@@ -316,14 +322,14 @@ class NodeMoves:
         >>> node.position, node.t.values[10]
         (Point3D(x=0.0, y=0.0, z=5.0), 1.0)
         """
-        frame = frame_at(np.asarray(self.position), as_point_3d(target, "target"), as_point_3d(up, "up direction"))
+        frame = frame_at(self._origin(), as_point_3d(target, "target"), as_point_3d(up, "up direction"))
         self.t = Matrix3D.from_array(frame)
 
     def _compose(self, op: Matrix3D, local: bool, about: Pivot3D | None) -> None:
-        """Compose *op* about the pivot: the origin, a named point of the box or a given point."""
+        """Compose *op* about the pivot: *about* when given, else the :attr:`anchor` (the origin unless set)."""
         if local:
-            if about is not None:
-                x, y, z = self._pivot(about, local=True)
+            if about is not None or self._anchor is not None:
+                x, y, z = self.anchor if about is None else self._pivot(about, local=True)
                 op = Matrix3D.translate(x, y, z) @ op @ Matrix3D.translate(-x, -y, -z)
             self.t = self.t @ op
             return

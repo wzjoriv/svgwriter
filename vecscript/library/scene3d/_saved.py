@@ -185,7 +185,7 @@ def node_data(node: Node, materials: list[Material]) -> dict[str, Any]:
     -------
     dict
         The node's kind, name, visibility, transform (left out when it is the identity), its unit (when it sets
-        one other than a world's default, pixels), its own settings (a camera's lens, a layout's options) and its
+        one other than a world's default, pixels), its anchor when set, its own settings (a camera's lens, a layout's options) and its
         children.
 
     Raises
@@ -215,6 +215,8 @@ def node_data(node: Node, materials: list[Material]) -> dict[str, Any]:
         data["t"] = list(node.t.values)
     if node.unit is not None and not (kind == "world" and node.unit == DEFAULT_UNIT):
         data["unit"] = node.unit
+    if node._anchor is not None:
+        data["anchor"] = node._anchor if isinstance(node._anchor, str) else list(node._anchor)
     if kind == "world" and node.background is not None:  # type: ignore[attr-defined]
         data["background"] = value_data(node.background)  # type: ignore[attr-defined]
     if kind == "world" and node.ground is not None:  # type: ignore[attr-defined]
@@ -331,6 +333,8 @@ def read_node(data: dict[str, Any], materials: list[Material]) -> Node:
     node.t = Matrix3D(tuple(data.get("t", _IDENTITY)))
     if "unit" in data and cls.__name__ != "World":
         node._unit = unit_name(data["unit"])
+    if "anchor" in data:
+        node.anchor = data["anchor"]
     for child in data.get("children", ()):
         node.add(read_node(child, materials))
     return node

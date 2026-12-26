@@ -32,7 +32,8 @@ WINNERS = [
 # The stage: the steps in a `Stack3D` row standing on one line (`align="start"`), and a ring of small lamps
 # around them with `Arc3D` and `span=360`. A medal ball rests on each step: added to the step, it moves
 # wherever the layout puts the step. The stack centers itself on the origin, so its bottom is below it;
-# rather than lift the steps, the floor and the lamps go down to meet them.
+# rather than lift the steps, the floor and the lamps go down to meet them: assigning a node's `bottom`
+# moves it up or down until its lowest point is there, like `bottom` on a 2D shape.
 
 # %%
 def stage() -> scene3d.World:
@@ -42,11 +43,11 @@ def stage() -> scene3d.World:
     for name, _, height, medal in WINNERS:
         step = steps.add(scene3d.box(1, height, 1, name=name, material=scene3d.Lambert("#e2e8f0")))
         step.add(scene3d.sphere(0.2, segments=20, rings=10, material=scene3d.Lambert(medal))).translate(0, height / 2 + 0.2, 0)
-    floor = steps.bbox.bottom
-    world.add(scene3d.plane(7, 7, material=scene3d.Lambert("#1e293b", double_sided=True))).translate(0, floor, 0)
-    lamps = scene3d.Arc3D(*(scene3d.sphere(0.08, segments=8, rings=4, material=scene3d.Flat("#fde68a"))
-                            for _ in range(16)), radius=2.6, span=360)
-    world.add(lamps).translate(0, floor + 0.08, 0)
+    floor = world.add(scene3d.plane(7, 7, material=scene3d.Lambert("#1e293b", double_sided=True)))
+    floor.bottom = steps.bottom
+    lamps = world.add(scene3d.Arc3D(*(scene3d.sphere(0.08, segments=8, rings=4, material=scene3d.Flat("#fde68a"))
+                                      for _ in range(16)), radius=2.6, span=360))
+    lamps.bottom = steps.bottom
     return world
 
 

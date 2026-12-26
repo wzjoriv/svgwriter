@@ -105,6 +105,8 @@ __all__ = [
     "STACK_AXIS",
     "START",
     "UNTRACKED_FIELDS",
+    "ORIGIN_POINT",
+    "EDGE_NAMES",
 ]
 
 DEFAULT_COLOR: Final = "#5b8def"
@@ -296,6 +298,10 @@ ANCHOR_AXES: Final = ("horizontal", "vertical", "depth")
 """What each axis of a point name is called in messages."""
 CENTER_WORDS: Final = frozenset({"center", "centre", "middle"})
 """Words of a point name that mean the middle of an axis."""
+ORIGIN_POINT: Final = "origin"
+"""The anchor name of a node's own origin, what :attr:`Node.anchor` is when not set."""
+EDGE_NAMES: Final = ("left", "right", "bottom", "top", "back", "front")
+"""The six sides of a box, low then high end of x, y and z: a node's edge attributes."""
 
 VIEW_DIRECTIONS: Final = {"front": ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0)), "back": ((-1.0, 0.0, 0.0), (0.0, 1.0, 0.0)),
                           "top": ((1.0, 0.0, 0.0), (0.0, 0.0, -1.0)), "bottom": ((1.0, 0.0, 0.0), (0.0, 0.0, 1.0)),

@@ -21,10 +21,12 @@ from ._constants import DEFAULT_UNIT, UNTRACKED_FIELDS
 from ._files import NodeFiles
 from ._math import transform_points
 from ._moves import NodeMoves
+from ._node_points import NodePoints
 from ._node_units import NodeUnits
 from ._placement import NodePlacement
+from ._spaced import spaced_box
 from ._units import unit_name
-from .bbox import BBox3D, Point3D
+from .bbox import BBox3D
 from .ground import Ground
 
 if TYPE_CHECKING:
@@ -37,15 +39,16 @@ __all__ = ["Group3D", "Node", "World", "mesh_points", "placed"]
 N = TypeVar("N", bound="Node")
 
 
-class Node(NodeUnits, NodeMoves, NodePlacement, NodeFiles, Pictured):
+class Node(NodePoints, NodeUnits, NodeMoves, NodePlacement, NodeFiles, Pictured):
     """Anything placed in a 3D world: a transform :attr:`t` relative to its parent, and children.
 
     The transform and placement methods change the node in place and return it, like those of 2D elements:
     ``translate``, ``rotate_x``/``y``/``z``, ``rotate3d``, ``scale``, ``flip_x``/``y``/``z``, ``apply``,
     ``reset``, ``look_at``, ``place``, ``align``, ``right_of``, ``left_of``, ``above``, ``below``,
-    ``in_front_of`` and ``behind``. Turns, scales and mirrors pivot on the node's own origin
-    (:attr:`position`), so a moved box spins where it stands, or on ``about=``: a point name of its
-    :attr:`bbox` or a point.
+    ``in_front_of`` and ``behind``. Turns, scales and mirrors pivot on the node's :attr:`anchor` (its own
+    origin unless set), so a moved box spins where it stands, or on ``about=``: a point name of its
+    :attr:`bbox` or a point. The six edges (``top``, ``left``...) and 27 named points (``top_center``...) of
+    its box read and assign like those of a 2D element: ``lamp.bottom_center = crate.top_center``.
 
     Parameters
     ----------
@@ -253,7 +256,7 @@ class Node(NodeUnits, NodeMoves, NodePlacement, NodeFiles, Pictured):
         """
         slot = None if self.parent is None else self.parent._slot(self)
         placed = np.eye(4) if slot is None else slot
-        return _box(mesh_points(self, placed), placed @ self._to_parent())
+        return spaced_box(_box(mesh_points(self, placed), placed @ self._to_parent()), self.parent)
 
     @property
     def world_bbox(self) -> BBox3D:
@@ -283,7 +286,10 @@ class Node(NodeUnits, NodeMoves, NodePlacement, NodeFiles, Pictured):
         slot = parent._slot(self)
         base = np.asarray(parent.world_matrix)
         placed = base if slot is None else base @ slot
-        return _box(mesh_points(self, placed), placed @ self._to_parent())
+        root = parent
+        while root.parent is not None:
+            root = root.parent
+        return spaced_box(_box(mesh_points(self, placed), placed @ self._to_parent()), root)
 
     def _local_bbox(self) -> BBox3D:
         """The box in the node's own coordinates, before its transform."""
@@ -345,38 +351,6 @@ class Node(NodeUnits, NodeMoves, NodePlacement, NodeFiles, Pictured):
         if slots is None:
             return None
         return next(slot for each, slot in zip(self.children, slots, strict=True) if each is child)
-
-    @property
-    def position(self) -> Point3D:
-        """Where the node's origin sits in its parent's coordinates.
-
-        Examples
-        --------
-        >>> from vecscript import scene3d
-        >>> scene3d.Node().translate(2, 0, -1).position
-        Point3D(x=2.0, y=0.0, z=-1.0)
-        """
-        values = self.t.values
-        return Point3D(values[3] + 0.0, values[7] + 0.0, values[11] + 0.0)
-
-    @property
-    def world_position(self) -> Point3D:
-        """Where the node's origin sits in the world, after every ancestor's transform and layout.
-
-        See Also
-        --------
-        position : The same point in the parent's coordinates.
-        world_bbox : The node's box in the world.
-
-        Examples
-        --------
-        >>> from vecscript import scene3d
-        >>> outer = scene3d.Group3D().translate(1, 0, 0)
-        >>> outer.add(scene3d.Node().translate(0, 2, 0)).world_position
-        Point3D(x=1.0, y=2.0, z=0.0)
-        """
-        values = self.world_matrix.values
-        return Point3D(values[3] + 0.0, values[7] + 0.0, values[11] + 0.0)
 
 
 class Group3D(Node):

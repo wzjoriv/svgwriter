@@ -26,6 +26,7 @@ from .._math import (
 from ..materials import Material, as_material
 from ..world import Node
 from ._smooth import smooth_normals
+from ._winding import MeshNormals
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -39,7 +40,7 @@ if TYPE_CHECKING:
 __all__ = ["Mesh"]
 
 
-class Mesh(Node):
+class Mesh(MeshNormals, Node):
     """A surface made of flat polygons, painted with a material.
 
     Faces list vertex indices counter-clockwise as seen from outside; that side is the front, and
@@ -358,7 +359,8 @@ class Mesh(Node):
 
     @property
     def centroid(self) -> Point3D:
-        """The middle of the mesh's mass: of its volume when :attr:`closed`, else of its surface.
+        """The middle of the mesh's mass: of its volume when :attr:`closed`, else of its surface, in the mesh's own
+        coordinates (assigning it to another node's point converts it, as for :attr:`bbox` points).
 
         Examples
         --------
@@ -366,6 +368,7 @@ class Mesh(Node):
         >>> [round(v, 6) + 0.0 for v in scene3d.cone(1, 2).centroid]
         [0.0, -0.5, 0.0]
         """
+        from .._spaced import spaced_point
         from ..bbox import Point3D
         from ._measures import surface_centroid, volume_and_centroid
 
@@ -375,7 +378,7 @@ class Mesh(Node):
             point = volume_and_centroid(mesh._vertices, found.triangles)[1]
         else:
             point = surface_centroid(mesh._vertices, found.triangles, mesh.face_normals[found.owners])
-        return Point3D(*(float(value) + 0.0 for value in point))
+        return spaced_point(Point3D(*(float(value) + 0.0 for value in point)), self)
 
     def section(self, normal: str | Point3DLike = "y", at: LengthLike = 0.0) -> Path:
         """The outline where a plane cuts the mesh, as a flat path: a cross-section.
