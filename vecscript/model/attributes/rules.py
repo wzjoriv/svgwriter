@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from typing import TYPE_CHECKING
 
+from ..._internal._constants import SCOPE_SCHEME_KEY, SCOPE_THEME_KEY
 from ..._internal._generation import FROZEN_RULES as _FROZEN
 from ..._internal._generation import bump, frozen_rules, generation
 from ._constants import (
@@ -24,6 +25,8 @@ from ._constants import (
     RULE_RE,
     RULE_SET_CACHE_SIZE,
     RULES_KEPT,
+    SCOPE_LOOK,
+    SCOPED_SET_CACHE_SIZE,
     SHEET_CACHE_SIZE,
     SIBLING_COMBINATORS,
     TAG_KEY,
@@ -33,8 +36,10 @@ from ._selectors import Selector, compile_selector, specificity
 
 if TYPE_CHECKING:
     from ..elements.core import Element
+    from ..theme.theme import Theme
 
-__all__ = ["Rule", "RuleSet", "forget_rules", "frozen_rules", "parse_css", "rule_set", "rules_of", "set_class_rules"]
+__all__ = ["Rule", "RuleSet", "forget_rules", "frozen_rules", "parse_css", "note_scopes", "rule_set", "rules_for", "rules_of",
+           "set_class_rules"]
 
 
 @dataclass(frozen=True)
@@ -311,6 +316,65 @@ def rules_of(root: Element) -> RuleSet:
     return shared
 
 
+def rules_for(element: Element, rules: Iterable[Rule] | None = None) -> RuleSet:
+    """The rules that style *element*: its tree's rules, with the role rules of the theme side its nearest scope
+    shows.
+
+    An element inside a scope (an :attr:`~vecscript.Element.theme` or :attr:`~vecscript.Element.color_scheme` of
+    its own or of an ancestor) takes its roles from the side that scope shows, as the written file does: the scope's
+    role rules outrank the document's. Outside any scope, and in a scope that shows the document's own theme, these
+    are the tree's rules (:func:`rules_of`). A document-wide :attr:`~vecscript.Document.color_scheme` is applied
+    when the document is written, so it does not change them.
+
+    Parameters
+    ----------
+    element : Element
+        The element to style.
+    rules : iterable of Rule, optional
+        The rules of its tree. Defaults to None, which collects them from its root.
+
+    Returns
+    -------
+    RuleSet
+        The indexed rules; the same set for every element shown in the same side of the same tree.
+
+    See Also
+    --------
+    rules_of : The rules of a whole tree.
+
+    Examples
+    --------
+    >>> import vecscript as vs
+    >>> from vecscript.model.attributes.rules import rules_for, rules_of
+    >>> doc = vs.Document(theme="sketch")
+    >>> plain = doc.text("a", x=0, y=10).as_role("caption")
+    >>> dark = doc.group(vs.text("b", x=0, y=30).as_role("caption"), color_scheme="dark")[0]
+    >>> rules_for(plain) is rules_of(doc.root), rules_for(dark) is rules_of(doc.root)
+    (True, False)
+    >>> plain.computed("font-family") == dark.computed("font-family")
+    False
+    """
+    base = rules_of(element.root) if rules is None else rule_set(rules)
+    if not _SCOPED[0]:
+        return base
+    if isinstance(base, _ScopedSet):
+        base = base.tree
+    look = _look(element)
+    return base if look is None else _scoped_set(base, look)
+
+
+def note_scopes() -> None:
+    """Record that an element of some tree has a theme or color scheme of its own, so :func:`rules_for` looks for
+    scopes from now on.
+
+    Examples
+    --------
+    >>> from vecscript.model.attributes.rules import note_scopes
+    >>> note_scopes()
+    """
+    _SCOPED[0] = True
+
+
 def _loose_rules() -> dict[str, list[Rule]]:
     """The role rules of the theme in effect, for a tree that is not in a document."""
     from ..theme.sheet import role_rules
@@ -333,6 +397,85 @@ def _collect(root: Element, by_class: dict[str, list[Rule]]) -> RuleSet:
     for css in sheets:
         rules.extend(_parse_css(css, len(rules)))
     return rule_set(rules)
+
+
+def _look(element: Element) -> Theme | None:
+    """The side whose role rules style *element* by its nearest scope, or None for its tree's own rules; kept on each
+    element walked until the tree changes; while a tree is written its theme sheet styles the scopes instead."""
+    marker = generation()
+    kept = element.__dict__.get(SCOPE_LOOK)
+    if kept is not None and kept[0] is marker:
+        return kept[1]  # type: ignore[no-any-return]
+    from ..theme.scopes import scopes_marked
+
+    if scopes_marked():
+        return None
+    walked: list[Element] = []
+    found: Theme | None = None
+    node: Element | None = element
+    while node is not None:
+        kept = node.__dict__.get(SCOPE_LOOK)
+        if kept is not None and kept[0] is marker:
+            found = kept[1]
+            break
+        walked.append(node)
+        attributes = node.attributes
+        if SCOPE_THEME_KEY in attributes or attributes.get(SCOPE_SCHEME_KEY):
+            found = _scope_look(node)
+            break
+        node = node.parent
+    for node in walked:
+        node.__dict__[SCOPE_LOOK] = (marker, found)
+    return found
+
+
+def _scope_look(scope: Element) -> Theme | None:
+    """The side *scope* shows (:func:`~vecscript.model.theme.theme.styled_side`), or None when its tree's attached
+    role rules are that side's already, or its tree has none."""
+    from ..theme.sheet import role_rules
+    from ..theme.theme import styled_side
+
+    root = scope.root
+    attached = root.__dict__.get(ROOT_RULES)
+    if attached is None and root.tag != "svg":
+        attached = _loose_rules()
+    if not attached:
+        return None
+    look = styled_side(scope)
+    return None if role_rules(look) is attached else look
+
+
+_SCOPED: list[bool] = [False]
+"""Whether any element has had a theme or color scheme of its own: until then, :func:`rules_for` skips the search."""
+_SCOPED_SETS: dict[tuple[int, int], tuple[RuleSet, Theme, _ScopedSet]] = {}
+"""Rule sets with a side's role rules added, by the ids of the tree's set and the side, which are kept with them."""
+
+
+class _ScopedSet(RuleSet):
+    """A tree's rules with a scope's role rules added; *tree* is the tree's own set."""
+
+    def __init__(self, rules: Iterable[Rule], tree: RuleSet) -> None:
+        super().__init__(rules)
+        self.tree = tree
+
+
+def _scoped_set(base: RuleSet, look: Theme) -> _ScopedSet:
+    """*base* with the role rules of *look*, each as specific as its rule in a written scope."""
+    key = (id(base), id(look))
+    kept = _SCOPED_SETS.get(key)
+    if kept is not None and kept[0] is base and kept[1] is look:
+        return kept[2]
+    from ..theme._constants import SCOPE_SPECIFICITY
+    from ..theme.sheet import role_rules
+
+    scoped = [Rule(rule.selector, (ids, classes + SCOPE_SPECIFICITY, types), rule.order, rule.declarations)
+              for group in role_rules(look).values() for rule in group
+              for ids, classes, types in (rule.specificity,)]
+    made = _ScopedSet([*base, *scoped], base)
+    if len(_SCOPED_SETS) >= SCOPED_SET_CACHE_SIZE:
+        _SCOPED_SETS.clear()
+    _SCOPED_SETS[key] = (base, look, made)
+    return made
 
 
 def _imported(css: str, source: str | None, depth: int = 0) -> str:

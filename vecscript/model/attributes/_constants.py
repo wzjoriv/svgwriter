@@ -22,6 +22,8 @@ __all__ = [
     "UNIVERSAL_KEY",
     "ROOT_RULES",
     "RULES_KEPT",
+    "SCOPE_LOOK",
+    "SCOPED_SET_CACHE_SIZE",
     "ANGLE_ATTRIBUTES",
     "LENGTH_ATTRIBUTES",
     "AT_BLOCK_RE",
@@ -66,6 +68,11 @@ ROOT_RULES: Final = "_class_rules"
 """Root attribute holding style rules by class name that apply as if they led the first ``<style>`` (a theme)."""
 RULES_KEPT: Final = "_rules_kept"
 """Instance field keeping a tree's collected rules: ``(generation, class rules, RuleSet)``."""
+SCOPE_LOOK: Final = "_scope_look"
+"""Instance field keeping the theme side whose role rules style an element, by its nearest scope:
+``(generation, Theme or None)``, None when the document's own rules do."""
+SCOPED_SET_CACHE_SIZE: Final = 64
+"""Bound of the cache of rule sets with a scope's role rules added."""
 
 CSS_DIMENSION_RE: Final = re.compile(r"^\s*([+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?)([A-Za-z]+)\s*$")
 

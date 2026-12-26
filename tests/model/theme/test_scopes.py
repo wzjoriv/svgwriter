@@ -295,3 +295,67 @@ def test_a_dark_scoped_mockup_measures_in_the_theme_it_shows_and_reopens_as_draw
     assert 'vecscript:component="mockups.terminal"' in text
     reopened = next(iter(vs.Document.from_string(text).find_all(vs.mockups.Terminal)))
     assert reopened.bbox == terminal.bbox
+
+
+def _scoped_captions() -> tuple[vs.Document, dict[str, vs.Element]]:
+    doc = vs.Document(120, 120, theme="sketch")
+    outside = doc.text("a", x=0, y=10).as_role("caption")
+    panel = doc.group(color_scheme="dark")
+    dark = panel.add(vs.text("b", x=0, y=30).as_role("caption"))
+    card = panel.add(vs.group(color_scheme="light"))
+    light = card.add(vs.text("c", x=0, y=50).as_role("caption"))
+    chip = card.add(vs.group(color_scheme="dark"))
+    inner = chip.add(vs.text("d", x=0, y=70).as_role("caption"))
+    themed = doc.group(theme="dracula").add(vs.text("e", x=0, y=90).as_role("caption"))
+    for name, element in (("outside", outside), ("dark", dark), ("light", light), ("inner", inner), ("themed", themed)):
+        element.id = name
+    return doc, {"outside": outside, "dark": dark, "light": light, "inner": inner, "themed": themed}
+
+
+def _caption_alone(theme: str, scheme: str | None) -> vs.Element:
+    return vs.Document(120, 120, theme=theme, color_scheme=scheme).text("b", x=0, y=30).as_role("caption")
+
+
+def test_computed_styles_come_from_the_side_the_nearest_scope_shows() -> None:
+    _, found = _scoped_captions()
+    family = {name: element.computed("font-family") for name, element in found.items()}
+    assert family["outside"] == family["light"] == _caption_alone("sketch", None).computed("font-family")
+    assert family["dark"] == family["inner"] == _caption_alone("default", "dark").computed("font-family")
+    assert family["themed"] == _caption_alone("dracula", None).computed("font-family")
+    assert found["dark"].bbox == _caption_alone("default", "dark").bbox
+
+
+def test_computed_styles_match_the_written_file_in_and_out_of_scopes() -> None:
+    doc, found = _scoped_captions()
+    written = vs.io.parse(doc.to_string())
+    for name, element in found.items():
+        reopened = written.get_element_by_id(name)
+        assert reopened is not None
+        for prop in ("font-family", "font-size", "fill"):
+            assert element.computed(prop) == reopened.computed(prop), (name, prop)
+
+
+def test_outside_any_scope_the_tree_rules_style_the_element() -> None:
+    from vecscript.model.attributes.rules import rules_for, rules_of
+
+    doc, found = _scoped_captions()
+    assert rules_for(found["outside"]) is rules_of(doc.root)
+    assert rules_for(found["light"]) is rules_of(doc.root)
+    assert rules_for(found["dark"]) is rules_for(found["inner"]) is not rules_of(doc.root)
+
+
+def test_a_value_inherited_from_outside_a_scope_keeps_the_document_styles() -> None:
+    doc = vs.Document(60, 60, theme="sketch")
+    outer = doc.group().as_role("caption")
+    plain = outer.add(vs.group(color_scheme="dark")).add(vs.text("x", x=0, y=20))
+    assert plain.computed("font-family") == outer.computed("font-family") == \
+        _caption_alone("sketch", None).computed("font-family")
+
+
+def test_a_scope_change_restyles_what_is_inside() -> None:
+    doc, found = _scoped_captions()
+    panel = found["dark"].parent
+    assert panel is not None
+    panel.color_scheme = None
+    assert found["dark"].computed("font-family") == found["outside"].computed("font-family")
+    assert found["inner"].computed("font-family") == _caption_alone("default", "dark").computed("font-family")
