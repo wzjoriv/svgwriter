@@ -52,6 +52,10 @@ class _MeshFormat(vs.scene3d.MeshFormat):
     extensions = (".zz3d",)
 
 
+class _MapProvider(vs.geo.MapProvider):
+    attribution = "test"
+
+
 def _renderer_3d(job: Any) -> Any:
     return vs.scene3d.renderers.RenderResult([vs.rect(0, 0, job.width, job.height)])
 
@@ -61,6 +65,7 @@ ENTRIES: dict[str, Any] = {
     "filter": _definition, "gradient": _definition, "marker": _definition, "effect": _effect,
     "interaction": _interaction, "path_effect": _path_effect, "converter": _Converter,
     "shape3d": _shape_3d, "material": _material, "mesh_format": _MeshFormat, "renderer3d": _renderer_3d,
+    "map_provider": _MapProvider,
 }
 """A sample entry per decorator kind (sizes, fonts, events and interpolators register differently)."""
 

@@ -19,6 +19,7 @@ from .._constants import (
     LAZY_MARKERS,
     LAZY_PATTERNS,
     LAZY_SHAPES,
+    MAP_PROVIDER_LIBRARY,
     MATERIAL_LIBRARY,
     MESH_FORMAT_LIBRARY,
     PATH_EFFECT_LIBRARY,
@@ -61,6 +62,7 @@ __all__ = [
     "PATH_EFFECTS",
     "PathEffectPresets",
     "InteractionPresets",
+    "MAP_PROVIDERS",
     "MARKERS",
     "MATERIALS",
     "MESH_FORMATS",
@@ -111,6 +113,8 @@ MATERIALS: Final[Registry[Callable[..., Any]]] = Registry("material", lambda: im
 """3D materials by name (``flat``, ``lambert``): classes, or functions, returning a material."""
 MESH_FORMATS: Final[Registry[type]] = Registry("mesh_format", lambda: importlib.import_module(MESH_FORMAT_LIBRARY))
 """3D model file formats by name (``glb``, ``obj``, ``stl``): :class:`~vecscript.scene3d.MeshFormat` subclasses."""
+MAP_PROVIDERS: Final[Registry[type]] = Registry("map_provider", lambda: importlib.import_module(MAP_PROVIDER_LIBRARY))
+"""Map data providers by name (``osm``): :class:`~vecscript.geo.MapProvider` subclasses."""
 RENDERERS3D: Final[Registry[Callable[..., Any]]] = Registry("renderer3d", lambda: importlib.import_module(RENDERER_3D_LIBRARY))
 """3D renderers by name (``vector``, ``raster``): functions turning a view's render job into its children."""
 KINDS: Final[dict[str, Registry[Any]]] = {
@@ -118,4 +122,5 @@ KINDS: Final[dict[str, Registry[Any]]] = {
     "filter": FILTERS, "gradient": GRADIENTS, "marker": MARKERS, "effect": EFFECTS,
     "interaction": INTERACTIONS, "path_effect": PATH_EFFECTS, "interpolator": INTERPOLATORS,
     "font": FONTS, "event": EVENTS, "converter": CONVERTERS, "shape3d": SHAPES3D, "material": MATERIALS,
-    "mesh_format": MESH_FORMATS, "renderer3d": RENDERERS3D}
+    "mesh_format": MESH_FORMATS, "renderer3d": RENDERERS3D,
+    "map_provider": MAP_PROVIDERS}
