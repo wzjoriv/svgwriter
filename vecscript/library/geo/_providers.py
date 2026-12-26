@@ -74,6 +74,47 @@ class MapData(Pictured):
             if layer is not None:
                 yield layer
 
+    def find(self, name: str) -> tuple[float, float]:
+        """Where the feature called *name* is: a point on it, as ``(longitude, latitude)``.
+
+        Buildings come first, then green areas, water and streets, by their ``name`` tag. The point is inside
+        an area (a building, a park), halfway along a line (a canal, a street, all its pieces together), so a
+        marker or a route's waypoint lands on the feature.
+
+        Parameters
+        ----------
+        name : str
+            The feature's name: exactly, else ignoring case, else a part of one name only (``"City Hall"``
+            finds ``"Lawrence City Hall"``).
+
+        Returns
+        -------
+        (float, float)
+            Longitude and latitude, ready for :meth:`Map.marker`, :meth:`Map.route` and :meth:`Map.to_page`.
+
+        Raises
+        ------
+        UnknownNameError
+            If no feature has the name (the error offers the closest names), or it is a part of several names.
+
+        Examples
+        --------
+        >>> import vecscript as vs
+        >>> town = vs.geo.fetch("Lawrence, Massachusetts", dist=400, network="walk")
+        >>> hall = town.find("City Hall")
+        >>> [round(value, 3) for value in hall]
+        [-71.16, 42.708]
+        >>> town.find("Lawrense City Hall")
+        Traceback (most recent call last):
+        ...
+        vecscript.errors.UnknownNameError: nothing in the map data is called 'Lawrense City Hall'; did you mean 'Lawrence City Hall'?
+        """
+        from ._find import find_named, frame_names, named_point, street_names
+
+        layers = (self.buildings, self.green, self.water)
+        named = [pair for frame in layers for pair in frame_names(frame)]
+        return named_point(find_named(name, [*named, *street_names(self.streets)], "the map data"))
+
     def __vecscript__(self) -> Any:
         from ._map import Map
 

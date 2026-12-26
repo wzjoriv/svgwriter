@@ -19,13 +19,52 @@ def test_a_straight_route_joins_the_waypoints() -> None:
 
 def test_a_route_along_the_streets_passes_through_the_path_nodes(streets) -> None:
     m = vs.geo.Map(streets, width=300)
-    walk = m.route([lonlat(-190, 10), lonlat(5, 190)], along=streets)
-    line = _line(walk)
-    for node in (1, 2, 4):
-        assert _passes(line, _node(m, streets, node))
-    assert not _passes(line, _node(m, streets, 3))
-    np.testing.assert_allclose(line[0], _node(m, streets, 1), atol=0.01)
-    np.testing.assert_allclose(line[-1], _node(m, streets, 4), atol=0.01)
+    line = _line(m.route([lonlat(-190, 10), lonlat(5, 120)], along=streets))
+    assert _passes(line, _node(m, streets, 2))
+    for node in (1, 3, 4):
+        assert not _passes(line, _node(m, streets, node))
+
+
+def test_a_route_reaches_each_waypoint_by_the_nearest_street_point(streets) -> None:
+    m = vs.geo.Map(streets, width=300)
+    start, end = lonlat(-100, 20), lonlat(15, 100)
+    line = _line(m.route([start, end], along=streets))
+    np.testing.assert_allclose(line[0], m.to_page(start), atol=0.01)
+    np.testing.assert_allclose(line[1], m.to_page(lonlat(-100, 0)), atol=0.01)
+    np.testing.assert_allclose(line[-2], m.to_page(lonlat(0, 100)), atol=0.01)
+    np.testing.assert_allclose(line[-1], m.to_page(end), atol=0.01)
+
+
+def test_a_waypoint_on_the_street_needs_no_spur(streets) -> None:
+    m = vs.geo.Map(streets, width=300)
+    line = _line(m.route([lonlat(-100, 0), lonlat(100, 0)], along=streets))
+    np.testing.assert_allclose(line, m.to_page(np.array([lonlat(-100, 0), lonlat(0, 0), lonlat(100, 0)])),
+                               atol=0.01)
+
+
+def test_a_middle_waypoint_is_reached_out_and_back(streets) -> None:
+    m = vs.geo.Map(streets, width=300)
+    middle = lonlat(100, -10)
+    line = _line(m.route([lonlat(-100, 0), middle, lonlat(-50, 0)], along=streets))
+    assert _passes(line, np.asarray(m.to_page(middle), dtype=float))
+    np.testing.assert_allclose(line[-1], m.to_page(lonlat(-50, 0)), atol=0.01)
+
+
+def test_two_waypoints_on_one_street_join_along_it(streets) -> None:
+    m = vs.geo.Map(streets, width=300)
+    line = _line(m.route([lonlat(-150, 0), lonlat(-50, 0)], along=streets))
+    np.testing.assert_allclose(line, m.to_page(np.array([lonlat(-150, 0), lonlat(-50, 0)])), atol=0.01)
+
+
+def test_a_split_one_way_street_keeps_its_direction(streets) -> None:
+    m = vs.geo.Map(streets, width=300)
+    on_service = lonlat(100, 100)
+    line = _line(m.route([lonlat(150, 0), on_service], along=streets))
+    assert _passes(line, _node(m, streets, 4))
+    np.testing.assert_allclose(line[-1], m.to_page(on_service), atol=0.01)
+    back = _line(m.route([on_service, lonlat(-5, 190)], along=streets))
+    for node in (3, 2):
+        assert _passes(back, _node(m, streets, node))
 
 
 def test_along_true_follows_the_graph_the_map_drew(streets) -> None:
@@ -117,3 +156,13 @@ def _node(m: vs.geo.Map, graph, node) -> np.ndarray:
 
 def _passes(line: np.ndarray, point: np.ndarray) -> bool:
     return bool(np.min(np.hypot(*(line - point).T)) < 0.01)
+
+
+def test_the_legend_keeps_clear_of_markers(streets) -> None:
+    m = vs.geo.Map(streets, width=300)
+    m.route([lonlat(-200, 0), lonlat(0, 0)], label="Walk")
+    top_left = m.from_page((20, 20))
+    m.marker((float(top_left[0]), float(top_left[1])), "Here")
+    legend = m.legend()
+    assert legend.bbox.y > m.height / 2 and legend.bbox.x < m.width / 2
+    assert m.legend(at="top_right").bbox.x > m.width / 2

@@ -106,10 +106,11 @@ class PlacesMixin:
               halo: bool = True) -> Group:
         """A route through waypoints, drawn over the map in the ``map.route`` role on a light halo.
 
-        Straight lines join the waypoints, unless `along` gives a street graph: then each waypoint snaps to the
-        graph's nearest node and consecutive waypoints join by the shortest path through the graph, by the
-        edges' ``length`` in meters and in the directions the graph allows, drawn along each edge's
-        ``geometry`` where it has one, so the route follows the streets.
+        Straight lines join the waypoints, unless `along` gives a street graph: then each waypoint meets the
+        nearest point of the nearest street, and consecutive ones join by the shortest path through the graph,
+        by the edges' ``length`` in meters and in the directions the graph allows, drawn along each edge's
+        ``geometry`` where it has one, so the route follows the streets. A waypoint off the street joins it by
+        a short straight piece, so the route reaches every waypoint.
 
         Parameters
         ----------
@@ -159,11 +160,11 @@ class PlacesMixin:
 
         >>> town = vs.geo.fetch("Lawrence, Massachusetts", dist=400, network="walk")
         >>> m = vs.geo.Map(*town, bounds=town.bounds, width=400)
-        >>> named = town.buildings.set_index("name").geometry
-        >>> ends = [named[name].representative_point().coords[0]
-        ...         for name in ("Lawrence City Hall", "Lawrence Public Library")]
-        >>> len(m.route(ends, along=True)[-1].points) > 2
-        True
+        >>> ends = [town.find("City Hall"), town.find("Public Library")]
+        >>> line = m.route(ends, along=True)[-1].points
+        >>> start = m.to_page(ends[0])
+        >>> len(line) > 2, tuple(line[0]) == (round(start.x, 2), round(start.y, 2))
+        (True, True)
         """
         from ...model.elements.shapes import Polyline
         from ...model.elements.structure import Group

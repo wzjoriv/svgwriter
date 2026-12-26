@@ -62,27 +62,24 @@ properties kept as `data-*` attributes (the `name` property also becomes the ele
 ## Routes, places and labels
 
 `m.route(waypoints)` draws a line through longitude and latitude pairs on a light halo. With
-`along=True` it follows the streets the map drew instead: each waypoint snaps to the nearest corner of the
-street graph and the route takes the shortest way between them, along each street's curve (`along=graph`
-follows another street graph). `m.marker(point, "name")` puts a dot with its name beside it, and
-`m.to_page((lon, lat))` gives the map position of any place, so you can place your own elements relative to
-the map. Here the places come from the data, found by their names:
+`along=True` it follows the streets the map drew instead: each waypoint meets the street nearest it, and the
+route takes the shortest way between those points along each street's curve, with a short straight piece from
+the street to a waypoint that is off it, so the line reaches every marker (`along=graph` follows another street
+graph). `m.marker(point, "name")` puts a dot with its name beside it, and `m.to_page((lon, lat))` gives the
+map position of any place, so you can place your own elements relative to the map. `town.find(name)` gives a
+point on the feature of that name, as longitude and latitude: inside a building or park, halfway along a canal
+or street. A part of a name does when it is a part of no other name, and a misspelled one raises an error
+offering the closest names:
 
 ```python
-def middle(features, name):
-    """A point inside the feature called `name`, as longitude and latitude."""
-    point = features[features["name"] == name].geometry.iloc[0].representative_point()
-    return point.x, point.y
-
-
-church = middle(town.buildings, "Saint Mary of the Assumption Church")
-hall = middle(town.buildings, "Lawrence City Hall")
-mill = middle(town.buildings, "Pacific Mills Lofts Building 1")
+church = town.find("Saint Mary of the Assumption Church")
+hall = town.find("City Hall")
+mill = town.find("Pacific Mills Lofts Building 1")
 walk = m.route([church, hall, mill], along=True, label="Walk")
 for place, name in ((church, "St. Mary's"), (hall, "City Hall"), (mill, "Pacific Mills")):
     m.marker(place, name)
 canal = m.add(vs.text("North Canal", font_size=10, font_style="italic"))
-canal.bottom_center = m.to_page(middle(town.water, "North Canal"))
+canal.bottom_center = m.to_page(town.find("North Canal"))
 m
 ```
 
@@ -96,7 +93,7 @@ another system, and arrays of shape `(N, 2)` for many points at once.
 ```python
 m.scale_bar(at="bottom_right")
 m.north_arrow()
-m.legend(at="bottom_left")
+m.legend()
 m
 ```
 
@@ -104,8 +101,10 @@ The scale bar is a round distance near a quarter of the map's width, measured at
 (`length=` in meters to choose, `units="imperial"` for feet and miles). The north arrow turns when north is not
 straight up in the map's projection. The legend lists each kind of feature drawn and each named route;
 `names={"map.building": "Houses", "map.road.minor": None}` renames or leaves out entries. Each one takes `at=`,
-the corner it sits in (`"bottom_left"`, `"top_right"`, ...); here the legend leaves its usual top left corner to
-St. Mary's and takes the scale bar's bottom left, and the scale bar sits above the credit in the bottom right. They are components too, to build and place
+the corner it sits in (`"bottom_left"`, `"top_right"`, ...). The scale bar sits above the credit in the bottom
+right here. The legend, given no corner, takes the first of top left, bottom left, top right and bottom right
+where it covers the least of the markers and the other furniture, then of the routes: draw it last, after the
+markers, and it keeps clear of them (here St. Mary's has the top left, so it goes bottom left). They are components too, to build and place
 yourself: `vs.geo.ScaleBar(500, "m", size=120)`, `vs.geo.NorthArrow(angle=12)`,
 `vs.geo.Legend([("Water", "map.water", "area")])`.
 

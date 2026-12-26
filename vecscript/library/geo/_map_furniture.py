@@ -7,6 +7,8 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import TYPE_CHECKING, Any, cast
 
+import numpy as np
+
 from ..._internal._roles import themed_role
 from ._constants import ATTRIBUTION_ROLE, LEGEND_NAMES, MARKER_ROLE, ROUTE_ROLE
 from ._furniture import Legend, NorthArrow, ScaleBar, Units, nice_distance
@@ -22,6 +24,7 @@ __all__ = ["FurnitureMixin"]
 _LINES = ("map.waterway", "map.road.major", "map.road.secondary", "map.road.minor", "map.road.path", "map.railway",
           "map.contour", ROUTE_ROLE)
 _BAR_SHARE = 0.25
+_LEGEND_CORNERS = ("top_left", "bottom_left", "top_right", "bottom_right")
 
 
 class FurnitureMixin:
@@ -32,6 +35,9 @@ class FurnitureMixin:
         _roles: list[str]
         _routes: list[str]
         _extra_credit: str | bool | None
+
+        @property
+        def layers(self) -> dict[str, Layer]: ...
 
         def _layer(self, name: str, rank_role: str | None = None) -> Layer: ...
         def _credit(self) -> None: ...
@@ -122,7 +128,7 @@ class FurnitureMixin:
         angle = round(self.projection.north_angle, 6) + 0.0
         return self._place_furniture(NorthArrow(size, angle=angle), at)
 
-    def legend(self, *, names: Mapping[str, str | None] | None = None, at: str = "top_left") -> Legend:
+    def legend(self, *, names: Mapping[str, str | None] | None = None, at: str | None = None) -> Legend:
         """A key to what the map draws: each kind of feature drawn, then each named route.
 
         Parameters
@@ -130,7 +136,9 @@ class FurnitureMixin:
         names : mapping of str to str or None, optional
             Other names for roles (``{"map.building": "Houses"}``); None leaves a role out. Defaults to None.
         at : str, optional
-            Where it sits, as in :meth:`scale_bar`. Defaults to ``"top_left"``.
+            Where it sits, as in :meth:`scale_bar`. Defaults to None: the first corner of top left, bottom
+            left, top right and bottom right where it covers the least of the markers, routes and the other
+            furniture.
 
         Returns
         -------
@@ -160,14 +168,38 @@ class FurnitureMixin:
         entries.extend((label, ROUTE_ROLE, "line") for label in self._routes)
         if not entries:
             raise ValueError("the map draws nothing a legend lists yet: add data or named routes first")
-        return self._place_furniture(Legend(entries), at)
+        legend = self._layer("Furniture").add(Legend(entries))
+        return self._align_furniture(legend, self._free_corner(legend) if at is None else at)
+
+    def _free_corner(self, element: Any) -> str:
+        """The corner where *element* covers the least of the map's markers and furniture, then of its routes."""
+        from ...model.elements.core import Element
+
+        layers = self.layers
+        boxes = [child.bbox for name in ("Markers", "Furniture") if name in layers for child in layers[name].children
+                 if child is not element and isinstance(child, Element)]
+        lines = [np.asarray(line.points, dtype=float) for line in
+                 (layers["Routes"].find_all("polyline") if "Routes" in layers else [])]
+        route = np.concatenate(lines) if lines else np.empty((0, 2))
+
+        def cover(corner: str) -> tuple[float, int]:
+            x, y, width, height = self._align_furniture(element, corner).bbox
+            area = sum(max(0.0, min(x + width, bx + bw) - max(x, bx)) * max(0.0, min(y + height, by + bh) - max(y, by))
+                       for bx, by, bw, bh in boxes)
+            inside = (route[:, 0] >= x) & (route[:, 0] <= x + width) & (route[:, 1] >= y) & (route[:, 1] <= y + height)
+            return round(area, 6), int(inside.sum())
+
+        return min(_LEGEND_CORNERS, key=cover)
 
     def _place_furniture(self, element: Any, at: str) -> Any:
+        self._layer("Furniture").add(element)
+        return self._align_furniture(element, at)
+
+    def _align_furniture(self, element: Any, at: str) -> Any:
         from ...model.pathdata import BBox
         from ...model.theme.theme import theme_for
 
         margin = theme_for(cast("Element", self)).dimension("map.margin")
-        self._layer("Furniture").add(element)
         dx = margin if "left" in at else -margin if "right" in at else 0.0
         dy = margin if "top" in at else -margin if "bottom" in at else 0.0
         credit = self.__dict__.get("_credit_text")
