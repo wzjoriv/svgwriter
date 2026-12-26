@@ -91,6 +91,7 @@ doc.fit_to_content(padding=40)
 default, is 1280 x 800). `address=` fills the address field: an `https://` address shows a lock and drops the
 scheme, and the host is drawn darker than the path. `tabs=` lists the open tabs, the first one active; without
 it the window buttons move into the toolbar. `corner_radius=` rounds the window's corners (12 by default).
+The page area is at least 248 wide, or 164 with tabs, so the toolbar fits.
 
 ```python
 page = vs.VStack(

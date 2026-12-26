@@ -110,7 +110,7 @@ class Theming:
                       applied(self._theme, self.root, scheme), hover_sheet(self.root, shown)):
                     settle(self.root)
                     in_order()
-                    with plain_fonts(self.root), self._sized():
+                    with plain_fonts(self.root), self._sized(), self._targeted():
                         yield
             finally:
                 if shown is not self._theme:

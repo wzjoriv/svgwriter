@@ -60,6 +60,7 @@ def title_screen(doc: vs.Document, *, title: str = "Ember Keep", first: str = "f
     """Draw the scene, the title with an effect on each word, the menu with the knight, and the prompt."""
     width, height = doc.view_box.width - 2 * INSET, doc.view_box.height - 2 * INSET
     doc.background = True
+    doc.link_target = "_top"
     grass = snap(height * GRASS, 4)
     doc += scene(width, height, grass).translate(INSET, INSET)
     window = ui.menu(MENU)
@@ -72,7 +73,7 @@ def title_screen(doc: vs.Document, *, title: str = "Ember Keep", first: str = "f
     knight.place(knight.bbox.center.x, frame.y + grass + 4, at="bottom_center")
     doc += vs.text("v0.9.3").as_role("caption").place(frame.bottom_left + (24, -18), at="bottom_left")
     credit = vs.text("made with vecscript").as_role("caption").place(frame.bottom_right + (-24, -18), at="bottom_right")
-    doc += vs.A(credit, href=PROJECT_URL, target="_top")
+    doc += vs.A(credit, href=PROJECT_URL)
     return doc
 
 

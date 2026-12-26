@@ -219,3 +219,10 @@ def test_frame_is_still_free_for_other_roles():
     theme = vs.themes.get("default").replace(name="photos", roles={"frame.photo": {"stroke": "gold"}})
     assert str(theme.style("frame.photo")["stroke"]) == "gold"
     assert "mockup.bezel" in theme.roles
+
+
+@pytest.mark.parametrize("tabs, narrowest", [(None, 248), (["Home"], 164)])
+def test_browser_narrower_than_its_toolbar_names_the_minimum(tabs: list[str] | None, narrowest: int) -> None:
+    assert vs.mockups.Browser(size=(narrowest, 100), tabs=tabs).screen.width == narrowest
+    with pytest.raises(ValueError, match=rf"at least {narrowest} wide to fit its toolbar"):
+        vs.mockups.Browser(size=(narrowest - 1, 100), tabs=tabs)

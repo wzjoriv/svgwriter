@@ -15,7 +15,7 @@ def card(title: str, words: str, symbol: str, *, href: str, width: float) -> vs.
     body = vs.VStack(icon, vs.text(title, font_size=24, font_weight="bold").as_role("heading"),
                       vs.TextBlock(words, font_size=17, line_height=1.5).as_role("text"),
                       gap=14, width=width, height=232, padding=28, corner_radius=20, fill="card")
-    body.link(href, target="_top")
+    body.link(href)
     body.interact.hover(opacity=0.85)
     return body
 

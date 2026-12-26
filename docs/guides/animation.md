@@ -412,7 +412,7 @@ returns the motion so calls chain:
 
 ```python
 @vs.registry.animation
-def rise(motion: vs.types.Motion, *, height: float = 8, duration: float = 1, begin: float = 0,
+def my_rise(motion: vs.types.Motion, *, height: float = 8, duration: float = 1, begin: float = 0,
         ease: vs.types.EaseLike | None = None) -> vs.types.Motion:
     """Rise by *height* and come back down."""
     half = duration / 2
@@ -422,13 +422,13 @@ def rise(motion: vs.types.Motion, *, height: float = 8, duration: float = 1, beg
 
 stage = vs.Document(100, 100)
 dot = stage.circle(20, 40, 6, fill="teal")
-dot.animate.pipe(rise, height=12).fade_out(begin=1)   # typed: editors complete and check the options
-dot.animate.rise(begin=2)                              # by name, like the built-in presets
+dot.animate.pipe(my_rise, height=12).fade_out(begin=1)   # typed: editors complete and check the options
+dot.animate.my_rise(begin=2)                              # by name, like the built-in presets
 row = stage.group()
 row += [vs.circle(20 + 20 * index, 80, 6, fill="tomato") for index in range(4)]
-row.animate.stagger("rise", step=0.2, height=6)
+row.animate.stagger("my_rise", step=0.2, height=6)
 print(vs.registry.animation.list()[-1])
-vs.registry.animation.unregister("rise")
+vs.registry.animation.unregister("my_rise")
 stage.snapshot(0.5)       # the dot at the top of its rise, the row part-way through its stagger
 ```
 
@@ -441,14 +441,14 @@ from typing import Any
 
 
 @vs.registry.animation
-def flash(motion: vs.types.Motion, *, color: vs.types.ColorLike, **timing: Any) -> vs.types.Motion:
+def my_flash(motion: vs.types.Motion, *, color: vs.types.ColorLike, **timing: Any) -> vs.types.Motion:
     """Turn the fill to *color*; duration, begin and ease are the caller's or the theme's."""
     return motion.tween("fill", motion.element.get("fill") or "black", color, **timing)
 
 
 spot = vs.circle(10, 10, 6, fill="teal")
-spot.animate.flash(color="gold", begin=1)
-vs.registry.animation.unregister("flash")
+spot.animate.my_flash(color="gold", begin=1)
+vs.registry.animation.unregister("my_flash")
 spot
 ```
 

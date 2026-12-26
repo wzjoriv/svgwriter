@@ -147,6 +147,35 @@ class Access:
         self.root.sort(key, reverse=reverse)
         return self
 
+    def iter(self, tag: str | None = None, *, max_depth: float = float("inf")) -> Iterator[Element]:
+        """The root and every element under it, depth-first: :meth:`Element.iter <vecscript.Element.iter>` on the root.
+
+        Looping over the document itself (``for element in doc``) goes over the top-level content only.
+
+        Parameters
+        ----------
+        tag : str, optional
+            Keep only elements with this tag. Defaults to None, every element.
+        max_depth : float, optional
+            How many levels under the root to visit. Defaults to all of them.
+
+        Returns
+        -------
+        iterator of Element
+            The elements in document order.
+
+        Examples
+        --------
+        >>> import vecscript as vs
+        >>> doc = vs.Document(10, 10)
+        >>> _ = doc.group().circle(5, 5, 2)
+        >>> [element.tag for element in doc.iter()]
+        ['svg', 'g', 'circle']
+        >>> [element.r for element in doc.iter("circle")]
+        [2.0]
+        """
+        return self.root.iter(tag, max_depth=max_depth)
+
     def get_element_by_id(self, element_id: str) -> Element | None:
         """Find an element anywhere in the tree by its id.
 

@@ -960,7 +960,7 @@ SUGGESTION_DEPTH_SHARE: Final = 0.8
 """The share of its likeness a dotted name keeps for each level of depth it differs by (``labl`` and ``map.label``)."""
 MEMBER_HINTS: Final = {"text": "text_content"}
 """Names people reach for, mapped to the member that does the job; the unknown-attribute message names it."""
-METHOD_HINTS: Final = {"move_to": "place", "move": "place", "set_position": "place", "move_by": "translate"}
+METHOD_HINTS: Final = {"move_to": "place", "move": "translate", "set_position": "place", "move_by": "translate"}
 """Method names people reach for on elements, mapped to the method that does it; the unknown-attribute message names it."""
 LIST_ALL_NAMES: Final = 12
 """A registry with at most this many names lists them all in its unknown-name message; a larger one lists this

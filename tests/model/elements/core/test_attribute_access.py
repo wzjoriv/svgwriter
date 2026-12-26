@@ -212,3 +212,18 @@ def test_a_users_own_subclass_may_still_override_its_methods() -> None:
 def test_a_negative_size_or_radius_is_refused(make, message: str) -> None:
     with pytest.raises(ValueError, match=message):
         make()
+
+
+def test_move_points_at_translate() -> None:
+    with pytest.raises(AttributeError, match=r"no method 'move'; use translate\(\.\.\.\)"):
+        vs.rect(0, 0, 1, 1).move(5, 5)  # type: ignore[attr-defined]
+
+
+@pytest.mark.parametrize("value", ["blur(2px) drop-shadow(0 0 1px rgb(0 0 0))", "url(#a) sepia(1)", "var(--f)"])
+def test_css_filter_values_are_written_as_given(value: str) -> None:
+    assert vs.rect(0, 0, 1, 1, filter=value).get("filter") == value
+
+
+def test_unknown_css_filter_function_suggests() -> None:
+    with pytest.raises(ValueError, match=r"'blurr' is not a CSS filter function; did you mean 'blur'\?"):
+        vs.rect(0, 0, 1, 1, filter="blurr(2px)")

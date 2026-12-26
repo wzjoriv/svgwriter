@@ -77,6 +77,9 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
         role, another role by name (``"surface"``) or read from a theme (``theme.roles.surface``), or a color
         or paint. It follows the page when it is resized.
         Defaults to None, no background.
+    link_target : str, optional
+        Where a browser opens the document's links that name no ``target`` of their own (:attr:`link_target`),
+        such as ``"_top"`` for an SVG embedded in a page. Defaults to None.
     **kwargs
         Forwarded to :class:`~vecscript.model.elements.Svg`.
 
@@ -122,7 +125,8 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
 
     def __init__(self, width: LengthLike | None = None, height: LengthLike | None = None, *,
                  size: str | PageSize | tuple[LengthLike, LengthLike] | None = None, root: Svg | None = None, theme: Theme | str | None = None,
-                 color_scheme: str | None = None, background: bool | PaintLike | Role = None, **kwargs: Any) -> None:
+                 color_scheme: str | None = None, background: bool | PaintLike | Role = None,
+                 link_target: str | None = None, **kwargs: Any) -> None:
         from .model.theme.plain import release_plain
         from .model.theme.scopes import release_scopes
         from .model.theme.sheet import release_role_filters, sheet_theme
@@ -142,6 +146,8 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
             release_scopes(root)
             release_role_filters(root)
         self.root: Svg = root
+        if link_target is not None:
+            self.link_target = link_target
         chosen = Theme.of(theme) if theme is not None else sheet_theme(root)
         self.theme = chosen or Theme.current()
         if chosen is None:

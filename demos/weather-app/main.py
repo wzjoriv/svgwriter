@@ -75,6 +75,7 @@ class WeatherApp(vs.video.Scene):
     def build(self, doc: vs.Document) -> None:
         doc.color_scheme = "light"  # the sheet keeps its light side in dark viewers; the phones show the dark one
         doc.background = True
+        doc.link_target = "_top"
         info = places()[self.place]
         folder = info["slug"]
         hours, days, towns = (rows(f"{folder}/{name}") for name in ("hourly", "daily", "towns"))
@@ -100,7 +101,7 @@ class WeatherApp(vs.video.Scene):
                        vs.VStack(vs.Group(view, *marks), vs.charts.ColorBar(heat, size=220, format="{:.0f}°"), gap=6,
                                   align="center", width=half - 48), width=half)
         brand = vs.text(APP, font_size=34, font_weight="bold").as_role("title")
-        brand.link(SITE, target="_top")
+        brand.link(SITE)
         header = vs.HStack(vs.VStack(brand, vs.text("A weather app concept, drawn with vecscript", font_size=16)
                                        .as_role("caption"), gap=4),
                             vs.Spacer(), vs.text("Today  ·  7 days  ·  Radar", font_size=16).as_role("caption"),

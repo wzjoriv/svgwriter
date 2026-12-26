@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Any, cast, overload
 from ...._internal._constants import INKSCAPE_LABEL
 from ...._internal._generation import _CURRENT, _SHAPES
 from ...._internal._ids import next_id
-from ...._internal._messages import suggest
+from ...._internal._messages import UnknownValueError, one_of, suggest
 from ...._internal._numbers import is_real
 from ...._internal._page import page_length, page_unit
 from ...._internal._registry import chainable
@@ -123,8 +123,12 @@ def _definition_preset(key: str, text: str) -> Any:
     ------
     UnknownNameError
         If *text* is a bare name but no registered marker or filter; the message suggests names.
+    UnknownValueError
+        If a filter value calls a function that is not a CSS filter function.
     """
     word = text.strip()
+    if key == "filter" and "(" in word:
+        _check_filter_functions(word)
     if not word or "(" in word or word.lower() in {"none", "inherit", "initial", "unset"}:
         return text
     from ...._internal._presets import FILTERS, MARKERS
@@ -137,6 +141,24 @@ def _definition_preset(key: str, text: str) -> Any:
     if registry is MARKERS:
         object.__setattr__(preset, FOLLOWS_STROKE, True)
     return preset
+
+
+def _check_filter_functions(text: str) -> None:
+    """Raise ``UnknownValueError`` when *text*, a CSS filter value, calls a function CSS filters do not have."""
+    from ...theme._constants import CSS_FILTER_FUNCTIONS
+
+    known = sorted(CSS_FILTER_FUNCTIONS)
+    depth, start = 0, 0
+    for index, character in enumerate(text):
+        if character == "(":
+            words = text[start:index].split()
+            name = words[-1].lower() if words else ""
+            if depth == 0 and name not in {*known, "url", "var"}:
+                raise UnknownValueError(f"filter={text!r}: {name!r} is not a CSS filter function", name, known,
+                                        f"; use {one_of(known)} or url(#id)")
+            depth += 1
+        elif character == ")":
+            depth, start = depth - 1, index + 1
 
 
 def _stroke_color(element: Element) -> Color | None:

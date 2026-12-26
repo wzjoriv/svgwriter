@@ -16,12 +16,12 @@ import vecscript as vs
 
 
 @vs.registry.animation
-def rise(motion: vs.types.Motion, *, height: float = 8, duration: float = 1) -> vs.types.Motion:
+def my_rise(motion: vs.types.Motion, *, height: float = 8, duration: float = 1) -> vs.types.Motion:
     return motion.translate(0, -height, duration=duration / 2).translate(0, height, duration=duration / 2, begin=duration / 2)
 
 
 dot = vs.circle(10, 10, 4)
-dot.animate.rise(height=2).fade_out(begin=1)
+dot.animate.my_rise(height=2).fade_out(begin=1)
 dot
 ```
 
@@ -45,8 +45,8 @@ class Drifting(vs.video.Scene):
 
 
 print(Drifting().bake().snapshot(1.0).root.find_all(vs.Circle)[0].bbox.x)   # moved 30 to the right
-print({"rise", "drift", "fade_in", "wiggle"} <= set(vs.registry.animation.list()))
-vs.registry.animation.unregister("rise")
+print({"my_rise", "drift", "fade_in", "wiggle"} <= set(vs.registry.animation.list()))
+vs.registry.animation.unregister("my_rise")
 vs.registry.animation.unregister("drift")
 ```
 

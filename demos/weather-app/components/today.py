@@ -41,7 +41,7 @@ def today(info: dict[str, str], hours: list[dict[str, str]], *, low: str, high: 
     inner = width - 40
     now = hours[0]
     place = vs.text(info["city"], font_size=26, font_weight="bold").as_role("screen.text")
-    place.link(href, target="_top")
+    place.link(href)
     hero = icon(now["condition"], HERO)
     streaks = []
     if now["condition"] in ("rain", "storm"):

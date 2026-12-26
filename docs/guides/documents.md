@@ -91,7 +91,7 @@ print("logo" in doc)
 print(doc.find_all(vs.Circle)[0].cx, len(doc.find_all("rect")))   # the first circle; every rect
 for element in doc:
     print(element.tag)
-for element in doc.root.iter("circle"):     # walk the whole tree
+for element in doc.iter("circle"):          # walk the whole tree, as doc.root.iter does
     print(element.cx)
 doc
 ```
@@ -459,6 +459,10 @@ To link an element that is already drawn, call `el.link(href, target=None)`. It 
 `A` that takes its place and returns the element, so it chains. `href` is a URL, `"#id"` or another
 element (given an id if it has none), and `target="_blank"` opens a URL in a new browser tab. Linking again
 updates the same `A`, and `el.unlink()` puts the element back.
+
+In an SVG embedded in a web page a link opens inside the embed. `vs.Document(link_target="_top")` (or
+`doc.link_target = "_top"`) gives every link without a `target` of its own that one when the document is
+written, so it opens in the whole window; `#id` links are left as they are.
 
 ```python
 button = doc.rect(10, 80, 60, 15, fill="gold").link("https://example.com", target="_blank")
