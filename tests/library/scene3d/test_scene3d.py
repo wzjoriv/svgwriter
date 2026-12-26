@@ -310,3 +310,38 @@ def test_a_world_light_stays_put_as_the_camera_turns() -> None:
     assert scene3d.View3D.from_params(params).to_string() == saved.to_string()
     with pytest.raises(ValueError, match="light direction"):
         scene3d.View3D(ball, _orbit(), light=(1, 0))  # type: ignore[arg-type]
+
+
+@pytest.mark.parametrize("camera", [scene3d.PerspectiveCamera(fov=40), scene3d.OrthographicCamera(height=4)],
+                         ids=["perspective", "orthographic"])
+def test_project_points_equals_project(camera):
+    camera.orbit(azimuth=33, elevation=27, distance=7, target=(0.1, 0.2, -0.3))
+    view = scene3d.View3D(scene3d.box(), camera, width=317, height=211)
+    view.translate(13.7, -4.1).rotate(17).scale(1.3)
+    points = np.random.default_rng(0).normal(size=(500, 3)) * 3
+
+    spots = view.project_points(points)
+
+    assert spots.shape == (500, 2)
+    assert np.array_equal(spots, np.array([view.project(point) for point in points]))
+    assert np.array_equal(view.project_points(points.tolist()), spots)
+
+
+def test_project_points_reads_lengths_in_the_world_unit():
+    world = scene3d.World(unit="mm")
+    world.add(scene3d.box(10, 10, 10))
+    view = scene3d.View3D(world, scene3d.PerspectiveCamera().orbit(distance=100), width=200, height=100)
+    points = [("2cm", 0, "0.5in"), (20, 0, 12.7), np.array([1.0, 2.0, 3.0])]
+
+    assert np.array_equal(view.project_points(points), np.array([view.project(point) for point in points]))
+
+
+def test_project_points_takes_no_points_or_rejects_what_is_not_points():
+    view = scene3d.View3D(scene3d.box(), scene3d.PerspectiveCamera())
+
+    assert view.project_points([]).shape == (0, 2)
+    rejected: tuple[Any, ...] = ((1, 2, 3), [(1, 2)], np.zeros((2, 4)), "abc", 5)
+    for wrong in rejected:
+        with pytest.raises(ValueError, match="3D point"):
+            view.project_points(wrong)
+

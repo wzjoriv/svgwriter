@@ -1,7 +1,7 @@
 """The stage: the table and the play mat in 3D, the camera looking down on them at a slant, and the projection that
 maps a flat drawing (a card, a label, a zone outline) onto any spot of that world so it stays vector."""
 
-from collections.abc import Iterable, Sequence
+from collections.abc import Sequence
 from dataclasses import dataclass
 from functools import cache
 
@@ -101,14 +101,9 @@ class Stage:
             z += PLANK
         return seams
 
-    def at(self, point: Iterable[float]) -> Vector:
-        """Where the world *point* shows in the picture."""
-        projected = self.view.project(tuple(float(value) for value in point))
-        return vec(projected.x, projected.y)
-
-    def outline(self, points: Iterable[Iterable[float]]) -> list[tuple[float, float]]:
+    def outline(self, points: Sequence[Vector]) -> np.ndarray:
         """The world *points* projected, for a polygon or polyline in the picture."""
-        return [(float(p[0]), float(p[1])) for p in (self.at(point) for point in points)]
+        return self.view.project_points(points)
 
     def decal(self, item: vs.Element, width: float, height: float, where: Placement) -> vs.Element:
         """*item*, drawn in a *width* by *height* box, mapped onto the rectangle *where*.
@@ -117,9 +112,10 @@ class Stage:
         the perspective one for a rectangle as small as a card, and it keeps the drawing vector.
         """
         a, d = where.across * where.size[0] / 2, where.down * where.size[1] / 2
-        middle = self.at(where.center)
-        u = (self.at(where.center + a) - self.at(where.center - a)) / width
-        v = (self.at(where.center + d) - self.at(where.center - d)) / height
+        c = where.center
+        middle, right, left, bottom, top = self.outline([c, c + a, c - a, c + d, c - d])
+        u = (right - left) / width
+        v = (bottom - top) / height
         origin = middle - u * width / 2 - v * height / 2
         return item.apply(vs.Matrix(u[0], u[1], v[0], v[1], origin[0], origin[1]))
 

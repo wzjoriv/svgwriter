@@ -52,9 +52,9 @@ class Orrery:
         self.sun.filter = vs.filters.glow(10, color=doc.theme.palette["primary"])
         for planet in planets:
             radius = distance(planet.au)
-            points = [self.sun.project((radius * math.cos(a), 0, radius * math.sin(a)))
-                      for a in np.linspace(0, 2 * math.pi, RING_POINTS, endpoint=False)]
-            rings += vs.polygon([(p.x, p.y) for p in points]).as_role("orbit")
+            points = self.sun.project_points([(radius * math.cos(a), 0, radius * math.sin(a))
+                                              for a in np.linspace(0, 2 * math.pi, RING_POINTS, endpoint=False)])
+            rings += vs.polygon(points).as_role("orbit")
         doc += self.sun
         self.center = self.sun.project((0, 0, 0))
         lit = self.sun.project(SUNWARD)
@@ -79,11 +79,14 @@ class Orrery:
     def show(self, seconds: float) -> None:
         """Turn every planet to where it is after *seconds*."""
         toward = np.array(self.camera.position) / np.linalg.norm(self.camera.position)
-        for planet, ball, label in zip(self.planets, self.bodies, self.labels, strict=True):
+        places = []
+        for planet in self.planets:
             radius = distance(planet.au)
             angle = math.radians(EARTH_TURN * seconds / planet.au ** 1.5)
-            where = np.array([radius * math.cos(angle), 0.0, -radius * math.sin(angle)])
-            point = self.sun.project(tuple(where))
+            places.append(np.array([radius * math.cos(angle), 0.0, -radius * math.sin(angle)]))
+        spots = self.sun.project_points(places)
+        for planet, ball, label, where, spot in zip(self.planets, self.bodies, self.labels, places, spots, strict=True):
+            point = vs.Point(float(spot[0]), float(spot[1]))
             frame = planet.radius * SIZE * 2.4 * self.scale
             sunward = math.degrees(math.atan2(self.center.y - point.y, self.center.x - point.x) - self.lit_angle)
             ball.matrix = vs.Matrix.translate(point.x, point.y) @ vs.Matrix.rotate(sunward) \

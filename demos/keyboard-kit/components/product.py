@@ -111,19 +111,20 @@ def product_shot(layout: str, colors: Callable[[dict[str, str]], tuple[vs.Color,
     view = scene3d.View3D(world, camera, width=FRAME, height=FRAME, seam=0.75)
     placed = np.asarray(board.world_matrix)
 
-    def at(x: float, y: float, z: float) -> np.ndarray:
-        return np.array(view.project(tuple((placed @ (x, y, z, 1.0))[:3])))
+    def on_page(points: list[tuple[float, float, float]]) -> np.ndarray:
+        return view.project_points([(placed @ (*point, 1.0))[:3] for point in points])
 
     def decal(item: vs.Element, center: tuple[float, float, float], size: tuple[float, float]) -> vs.Element:
         (cx, cy, cz), (w, d) = center, size
-        origin = at(cx - w / 2, cy, cz - d / 2)
-        u = (at(cx + w / 2, cy, cz - d / 2) - origin) / (w * PX)
-        v = (at(cx - w / 2, cy, cz + d / 2) - origin) / (d * PX)
+        origin, right, bottom = on_page([(cx - w / 2, cy, cz - d / 2), (cx + w / 2, cy, cz - d / 2),
+                                         (cx - w / 2, cy, cz + d / 2)])
+        u = (right - origin) / (w * PX)
+        v = (bottom - origin) / (d * PX)
         return item.apply(vs.Matrix(u[0], u[1], v[0], v[1], origin[0], origin[1]))
 
     shot = vs.Group()
     outline = [(x * case_w / 2, -DEPTH, z * case_d / 2 - strip / 2) for x, z in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-    footprint = [at(*corner) for corner in outline]
+    footprint = on_page(outline)
     spread = view.bbox.width
     shadow = vs.polygon([tuple(point + (0, spread * 0.008)) for point in footprint], fill="black", opacity=0.3)
     shadow.filter = vs.filters.blur(spread * 0.012)
