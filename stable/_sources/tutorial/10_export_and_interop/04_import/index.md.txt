@@ -1,6 +1,6 @@
 # 10.4 Import
 
-**Files:** [`import_files.ipynb`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/10_export_and_interop/04_import/import_files.ipynb) · [`import_files.py`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/10_export_and_interop/04_import/import_files.py) · [the lesson folder](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/10_export_and_interop/04_import)
+**Files:** [`import_files.ipynb`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/10_export_and_interop/04_import/import_files.ipynb) · [`import_files.py`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/10_export_and_interop/04_import/import_files.py) · [the lesson folder](https://github.com/wzjoriv/vecscript/tree/main/tutorial/10_export_and_interop/04_import)
 
 You will build: a café sign made in Inkscape, opened, edited by the names its author gave it and saved again,
 with an icon pasted in from SVG text, then printed to PDF and read back.
@@ -9,14 +9,14 @@ Run it from this folder with ``python import_files.py``, or open ``import_files.
 in ``assets/``.
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 ```
 
 `Document.open` reads a file made elsewhere. `assets/sign.svg` was laid out in Inkscape, in millimeters,
 with three layers. It opens as an ordinary document.
 
 ```python
-sign = svg.Document.open("assets/sign.svg")
+sign = vs.Document.open("assets/sign.svg")
 print(list(sign.layers))
 sign
 ```
@@ -59,7 +59,7 @@ CUP = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
      stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="M4 8h12v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h2a3 3 0 0 1 0 6h-2"/>
   <path d="M8 2v3M12 2v3"/></svg>"""
-cup = svg.Document.from_string(CUP)
+cup = vs.Document.from_string(CUP)
 icon = sign.add(cup).scale(0.6)
 icon.align(sign["Board"], "top_left", offset=(6, 6))
 sign
@@ -76,9 +76,9 @@ a PDF, as a printer would get it, and read it back beside the edited drawing.
 
 ```python
 sign.save("04_sign.pdf")
-proof = svg.Document.open("04_sign.pdf", page=0)
+proof = vs.Document.open("04_sign.pdf", page=0)
 print(len(proof.root.find_all("text")), "text elements came back")
-svg.show(sign, proof)
+vs.show(sign, proof)
 ```
 
 ```text

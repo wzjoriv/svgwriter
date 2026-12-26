@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Architecture - svgwriter</title>
+        <title>Architecture - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.52.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/development/architecture.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/development/architecture.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/development/architecture.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/development/architecture.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -493,7 +493,7 @@
 <h1>Architecture<a class="headerlink" href="#architecture" title="Link to this heading">¶</a></h1>
 <section id="package-map">
 <h2>Package map<a class="headerlink" href="#package-map" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter/</span></code> holds the public face (<code class="docutils literal notranslate"><span class="pre">__init__</span></code>, <code class="docutils literal notranslate"><span class="pre">document</span></code>, <code class="docutils literal notranslate"><span class="pre">errors</span></code>, <code class="docutils literal notranslate"><span class="pre">aliases</span></code>, <code class="docutils literal notranslate"><span class="pre">types</span></code>) and these
+<p><code class="docutils literal notranslate"><span class="pre">vecscript/</span></code> holds the public face (<code class="docutils literal notranslate"><span class="pre">__init__</span></code>, <code class="docutils literal notranslate"><span class="pre">document</span></code>, <code class="docutils literal notranslate"><span class="pre">errors</span></code>, <code class="docutils literal notranslate"><span class="pre">aliases</span></code>, <code class="docutils literal notranslate"><span class="pre">types</span></code>) and these
 subpackages:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -519,7 +519,7 @@ subpackages:</p>
 <td><p>Animation, scenes and video.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tools/</span></code></p></td>
-<td><p>The command line (<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">svgwriter</span></code>), projects, widgets, the clipboard, <code class="docutils literal notranslate"><span class="pre">show</span></code> and host detection.</p></td>
+<td><p>The command line (<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">vecscript</span></code>), projects, widgets, the clipboard, <code class="docutils literal notranslate"><span class="pre">show</span></code> and host detection.</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">_document/</span></code></p></td>
 <td><p>The <code class="docutils literal notranslate"><span class="pre">Document</span></code> implementation split by concern (building, access, sizing, output, theming, typography, converters); <code class="docutils literal notranslate"><span class="pre">document.py</span></code> is its public face.</p></td>
@@ -531,56 +531,56 @@ subpackages:</p>
 </table>
 </div>
 <p><strong>Boundary rule.</strong> A module or package whose name starts with <code class="docutils literal notranslate"><span class="pre">_</span></code> is private to the package that holds
-it: only that package and its descendants import it. <code class="docutils literal notranslate"><span class="pre">svgwriter._internal</span></code> is the one exception. Each
+it: only that package and its descendants import it. <code class="docutils literal notranslate"><span class="pre">vecscript._internal</span></code> is the one exception. Each
 subpackage can then be reorganized without breaking another. <code class="docutils literal notranslate"><span class="pre">tests/test_boundaries.py</span></code> enforces it.</p>
-<p><strong>Lazy imports.</strong> <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">svgwriter</span></code> loads the element model and the document only. Heavy namespaces
-(<code class="docutils literal notranslate"><span class="pre">svg.ops</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.charts</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.geo</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.graphs</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.math</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.path_effects</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.scene3d</span></code>,
-<code class="docutils literal notranslate"><span class="pre">svg.video</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.clipboard</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.widgets</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.icons</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.mockups</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.ui</span></code>) and a few names (<code class="docutils literal notranslate"><span class="pre">svg.Project</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.video.Scene</span></code>,
-<code class="docutils literal notranslate"><span class="pre">svg.Typeface</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code>) are imported on first use through the module <code class="docutils literal notranslate"><span class="pre">__getattr__</span></code> in
-<code class="docutils literal notranslate"><span class="pre">svgwriter/__init__.py</span></code> (<code class="docutils literal notranslate"><span class="pre">_LAZY</span></code>); <code class="docutils literal notranslate"><span class="pre">svg.scene3d</span></code> does the same for its own modules. A new heavy namespace
+<p><strong>Lazy imports.</strong> <code class="docutils literal notranslate"><span class="pre">import</span> <span class="pre">vecscript</span></code> loads the element model and the document only. Heavy namespaces
+(<code class="docutils literal notranslate"><span class="pre">vs.ops</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.charts</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.geo</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.graphs</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.math</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.path_effects</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.scene3d</span></code>,
+<code class="docutils literal notranslate"><span class="pre">vs.video</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.clipboard</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.widgets</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.icons</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.mockups</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.ui</span></code>) and a few names (<code class="docutils literal notranslate"><span class="pre">vs.Project</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.video.Scene</span></code>,
+<code class="docutils literal notranslate"><span class="pre">vs.Typeface</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.latex</span></code>) are imported on first use through the module <code class="docutils literal notranslate"><span class="pre">__getattr__</span></code> in
+<code class="docutils literal notranslate"><span class="pre">vecscript/__init__.py</span></code> (<code class="docutils literal notranslate"><span class="pre">_LAZY</span></code>); <code class="docutils literal notranslate"><span class="pre">vs.scene3d</span></code> does the same for its own modules. A new heavy namespace
 goes there, not in a top-level import.</p>
 </section>
 <section id="registries">
 <h2>Registries<a class="headerlink" href="#registries" title="Link to this heading">¶</a></h2>
 <p>Every extension point is one generic <code class="docutils literal notranslate"><span class="pre">Registry</span></code>: <code class="docutils literal notranslate"><span class="pre">register</span></code> (decorator or call), <code class="docutils literal notranslate"><span class="pre">get</span></code>, <code class="docutils literal notranslate"><span class="pre">find</span></code>, <code class="docutils literal notranslate"><span class="pre">list</span></code>,
 “did you mean” errors on unknown names, and plugins loaded lazily from the entry-point group
-<code class="docutils literal notranslate"><span class="pre">svgwriter.&lt;kind&gt;</span></code>. Each kind is reached as <code class="docutils literal notranslate"><span class="pre">svg.registry.&lt;kind&gt;</span></code>: effect, filter, path_effect, animation
+<code class="docutils literal notranslate"><span class="pre">vecscript.&lt;kind&gt;</span></code>. Each kind is reached as <code class="docutils literal notranslate"><span class="pre">vs.registry.&lt;kind&gt;</span></code>: effect, filter, path_effect, animation
 (keyframe and per-frame), shape, size, pattern, gradient, marker, interaction, interpolator, font, event,
 converter, format, theme, renderer, project_preset, component, callout, material, shape3d, renderer3d, color_space,
 profile, clipboard_format.</p>
 <p>A third-party package registers through its entry points the same way the built-ins register, so both are
-looked up identically. The plural catalogs (<code class="docutils literal notranslate"><span class="pre">svg.filters</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.effects</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>, as
-<code class="docutils literal notranslate"><span class="pre">svg.Catalog</span></code>) are for browsing what the registries hold. Presets appear on elements as namespaces:
+looked up identically. The plural catalogs (<code class="docutils literal notranslate"><span class="pre">vs.filters</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.effects</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.themes</span></code>, as
+<code class="docutils literal notranslate"><span class="pre">vs.Catalog</span></code>) are for browsing what the registries hold. Presets appear on elements as namespaces:
 <code class="docutils literal notranslate"><span class="pre">el.animate.&lt;name&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">el.interact.&lt;name&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">el.effect.&lt;name&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">el.path_effect.&lt;name&gt;</span></code>.</p>
 </section>
 <section id="components">
 <h2>Components<a class="headerlink" href="#components" title="Link to this heading">¶</a></h2>
-<p>Every subclass of an element class defined outside svgwriter is indexed by its import path when the class is
+<p>Every subclass of an element class defined outside vecscript is indexed by its import path when the class is
 defined (<code class="docutils literal notranslate"><span class="pre">Element.__init_subclass__</span></code>) and records its constructor arguments, so it saves and reopens as itself,
-unlisted; <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> also registers it in <code class="docutils literal notranslate"><span class="pre">svg.registry.component</span></code> (listed, browsable) under its module
+unlisted; <code class="docutils literal notranslate"><span class="pre">&#64;vs.component</span></code> also registers it in <code class="docutils literal notranslate"><span class="pre">vs.registry.component</span></code> (listed, browsable) under its module
 path or a short name, and gives it typed parameters, <code class="docutils literal notranslate"><span class="pre">draw()</span></code> and a redraw on set
 (<code class="docutils literal notranslate"><span class="pre">_internal/_component.py</span></code>, <code class="docutils literal notranslate"><span class="pre">_internal/_component_behavior.py</span></code>). The SVG writer (<code class="docutils literal notranslate"><span class="pre">formats/io/_component.py</span></code>) turns each one into plain SVG plus
-<code class="docutils literal notranslate"><span class="pre">svgwriter:component</span></code>, <code class="docutils literal notranslate"><span class="pre">bases</span></code>, <code class="docutils literal notranslate"><span class="pre">params</span></code> and <code class="docutils literal notranslate"><span class="pre">hash</span></code> attributes, after rebuilding the object from the arguments
+<code class="docutils literal notranslate"><span class="pre">vecscript:component</span></code>, <code class="docutils literal notranslate"><span class="pre">bases</span></code>, <code class="docutils literal notranslate"><span class="pre">params</span></code> and <code class="docutils literal notranslate"><span class="pre">hash</span></code> attributes, after rebuilding the object from the arguments
 and comparing the canonical form of both drawings; the parser rebuilds each one from the registry or the class index (never by
 importing a module named in the file), checks the fingerprint and the rebuilt drawing, and otherwise keeps
 the plain elements. Layout pins, grid spans and cascade turns travel with the children through <code class="docutils literal notranslate"><span class="pre">CHILD_STATES</span></code>; format natives
-attach to a class through <code class="docutils literal notranslate"><span class="pre">svg.registry.component.native</span></code>, ready for exporters that write native objects.</p>
+attach to a class through <code class="docutils literal notranslate"><span class="pre">vs.registry.component.native</span></code>, ready for exporters that write native objects.</p>
 </section>
 <section id="formats-and-converters">
 <h2>Formats and converters<a class="headerlink" href="#formats-and-converters" title="Link to this heading">¶</a></h2>
 <p>A <strong>format</strong> is a file format: a <code class="docutils literal notranslate"><span class="pre">Format</span></code> subclass declares its name and extensions and how it reads and
-writes a <code class="docutils literal notranslate"><span class="pre">Document</span></code>, and registers in <code class="docutils literal notranslate"><span class="pre">svg.registry.format</span></code> (<code class="docutils literal notranslate"><span class="pre">FORMATS</span></code>). <code class="docutils literal notranslate"><span class="pre">doc.save(path)</span></code> picks the format
+writes a <code class="docutils literal notranslate"><span class="pre">Document</span></code>, and registers in <code class="docutils literal notranslate"><span class="pre">vs.registry.format</span></code> (<code class="docutils literal notranslate"><span class="pre">FORMATS</span></code>). <code class="docutils literal notranslate"><span class="pre">doc.save(path)</span></code> picks the format
 from the extension or by sniffing the content. A <strong>converter</strong> moves between a <code class="docutils literal notranslate"><span class="pre">Document</span></code> and a foreign
 Python object (a numpy array, a matplotlib figure, a PIL image, a skia picture, a shapely geometry):
-<code class="docutils literal notranslate"><span class="pre">doc.to_object(kind)</span></code> and <code class="docutils literal notranslate"><span class="pre">Document.from_object(obj)</span></code> go through <code class="docutils literal notranslate"><span class="pre">svg.registry.converter</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">doc.to_object(kind)</span></code> and <code class="docutils literal notranslate"><span class="pre">Document.from_object(obj)</span></code> go through <code class="docutils literal notranslate"><span class="pre">vs.registry.converter</span></code>.</p>
 </section>
 <section id="the-layout-pass">
 <h2>The layout pass<a class="headerlink" href="#the-layout-pass" title="Link to this heading">¶</a></h2>
 <p>Layout groups (<code class="docutils literal notranslate"><span class="pre">VStack</span></code>, <code class="docutils literal notranslate"><span class="pre">HStack</span></code>, <code class="docutils literal notranslate"><span class="pre">Grid</span></code>, <code class="docutils literal notranslate"><span class="pre">Overlay</span></code>, <code class="docutils literal notranslate"><span class="pre">TextBlock</span></code>) are plain <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> elements that move their
 children from measured boxes. Arranging is lazy: changing a child, the gap or the size means the group is
 laid out again the next time it is measured or written. The output is ordinary groups with transforms, so
-every exporter keeps the layout. <code class="docutils literal notranslate"><span class="pre">svg.ops.settle(root)</span></code> arranges once; the context manager
-<code class="docutils literal notranslate"><span class="pre">svg.ops.settled(root)</span></code> holds the arrangement while you read boxes.</p>
+every exporter keeps the layout. <code class="docutils literal notranslate"><span class="pre">vs.ops.settle(root)</span></code> arranges once; the context manager
+<code class="docutils literal notranslate"><span class="pre">vs.ops.settled(root)</span></code> holds the arrangement while you read boxes.</p>
 </section>
 <section id="themes-and-roles">
 <h2>Themes and roles<a class="headerlink" href="#themes-and-roles" title="Link to this heading">¶</a></h2>
@@ -588,14 +588,14 @@ every exporter keeps the layout. <code class="docutils literal notranslate"><spa
 sources (mappings, functions, <code class="docutils literal notranslate"><span class="pre">{section.name}</span></code> references and expressions) are resolved into styles in
 <code class="docutils literal notranslate"><span class="pre">model/theme/_resolve.py</span></code>, and the document writes one CSS rule per role in use, so the SVG stays
 restylable. Preset shapes carry a role, with attributes the caller passed explicitly kept ahead of it
-(<code class="docutils literal notranslate"><span class="pre">_internal/_roles.py</span></code>). Themes register in <code class="docutils literal notranslate"><span class="pre">svg.registry.theme</span></code> and read from or write to TOML and CSS.</p>
+(<code class="docutils literal notranslate"><span class="pre">_internal/_roles.py</span></code>). Themes register in <code class="docutils literal notranslate"><span class="pre">vs.registry.theme</span></code> and read from or write to TOML and CSS.</p>
 </section>
 <section id="rendering">
 <h2>Rendering<a class="headerlink" href="#rendering" title="Link to this heading">¶</a></h2>
 <p>Rendering goes through a drawing backend (<code class="docutils literal notranslate"><span class="pre">_internal/_backend</span></code>): skia, a required dependency everywhere but
 Pyodide, or CanvasKit in the browser, where skia-python has no build; both speak skia-python’s names, so the
-drawing code is one. <code class="docutils literal notranslate"><span class="pre">svg.ops.rasterize</span></code> and <code class="docutils literal notranslate"><span class="pre">el.rasterize()</span></code> return
-float32 straight-alpha RGBA arrays in 0 to 1, and <code class="docutils literal notranslate"><span class="pre">svg.ops.encode</span></code> writes PNG, JPEG or WebP. skia’s SVG
+drawing code is one. <code class="docutils literal notranslate"><span class="pre">vs.ops.rasterize</span></code> and <code class="docutils literal notranslate"><span class="pre">el.rasterize()</span></code> return
+float32 straight-alpha RGBA arrays in 0 to 1, and <code class="docutils literal notranslate"><span class="pre">vs.ops.encode</span></code> writes PNG, JPEG or WebP. skia’s SVG
 loader draws no text or images and ignores <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code>, so the render copy bakes CSS into attributes,
 replaces each <code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code> with outline paths and paints embedded images itself in paint order.</p>
 </section>
@@ -685,15 +685,15 @@ attribute groups between <code class="docutils literal notranslate"><span class=
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=8a7e390f"></script>
+</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=416ed1e6"></script>
-    <script src="../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../_static/navigation.js?v=6ccee884"></script>
+    <script src="../_static/replay.js?v=6d11a48d"></script>
+    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

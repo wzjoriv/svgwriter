@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="212" height="70.4" viewBox="-8 -8 212 70.4" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="sf4942d_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sf4942d_role-surface { fill:#f4f6f8;stroke:none }
-.sf4942d_role-lettering { fill:#1f2933 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="212" height="70.4" viewBox="-8 -8 212 70.4" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s8ee963_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s8ee963_role-surface { fill:#f4f6f8;stroke:none }
+.s8ee963_role-lettering { fill:#1f2933 }</style>
   <g>
-    <path d="M0 8 A8 8 0 0 1 8 0 L172 0 A8 8 0 0 1 180 8 L180 19.04 L196 27.2 L180 35.36 L180 46.4 A8 8 0 0 1 172 54.4 L8 54.4 A8 8 0 0 1 0 46.4 Z" class="sf4942d_role-surface" fill="#f4f6f8" stroke="none"/>
+    <path d="M0 8 A8 8 0 0 1 8 0 L172 0 A8 8 0 0 1 180 8 L180 19.04 L196 27.2 L180 35.36 L180 46.4 A8 8 0 0 1 172 54.4 L8 54.4 A8 8 0 0 1 0 46.4 Z" class="s8ee963_role-surface" fill="#f4f6f8" stroke="none"/>
     <g transform="translate(8 8)">
       <text><tspan x="0" y="15.1469">A longer remark that</tspan><tspan x="0" y="34.3469">needs two lines</tspan></text>
     </g>

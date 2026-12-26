@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>See your drawing - svgwriter</title>
+        <title>See your drawing - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.52.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/show.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/guides/show.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/show.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/guides/show.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -496,20 +496,20 @@ that show where every shape really is.</p>
 <section id="showing-a-drawing">
 <span id="show-a-document-or-an-element"></span><h2>Show a document or an element<a class="headerlink" href="#showing-a-drawing" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">doc.show()</span></code> shows a document now, and <code class="docutils literal notranslate"><span class="pre">element.show()</span></code> any element, component, chart or preset alone in a
-page fitted to it. <code class="docutils literal notranslate"><span class="pre">svg.show(a,</span> <span class="pre">b,</span> <span class="pre">c)</span></code> puts several side by side, and takes anything a document can add too:
+page fitted to it. <code class="docutils literal notranslate"><span class="pre">vs.show(a,</span> <span class="pre">b,</span> <span class="pre">c)</span></code> puts several side by side, and takes anything a document can add too:
 figures, numpy arrays, images, colors, themes.
 In a notebook a drawing at the end of a cell shows without any call; <code class="docutils literal notranslate"><span class="pre">show()</span></code> is for pictures from the
 middle of a cell, from a loop, or from a script.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>                                   <span class="c1"># a notebook cell's output, or the live tab of a script</span>
 
 <span class="k">for</span> <span class="n">radius</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">):</span>
-    <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>   <span class="c1"># one picture per loop step</span>
+    <span class="n">vs</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">radius</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>   <span class="c1"># one picture per loop step</span>
 
-<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]))</span>     <span class="c1"># side by side</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">vs</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">]))</span>     <span class="c1"># side by side</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -523,7 +523,7 @@ middle of a cell, from a loop, or from a script.</p>
 <p>A row that would grow wider than 960 user units wraps into a grid, each column as wide as its widest
 picture. <code class="docutils literal notranslate"><span class="pre">columns=</span></code> sets how many pictures go in each row:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">colors</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"tomato"</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">,</span> <span class="s2">"teal"</span><span class="p">,</span> <span class="s2">"steelblue"</span><span class="p">,</span> <span class="s2">"orchid"</span><span class="p">,</span> <span class="s2">"slategray"</span><span class="p">]</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">)</span> <span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">colors</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">)</span> <span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">colors</span><span class="p">),</span> <span class="n">columns</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -557,7 +557,7 @@ animation. For controls beside the picture, see <a class="reference internal" hr
 </section>
 <section id="seeing-objects-in-notebooks">
 <h2>Seeing objects in notebooks<a class="headerlink" href="#seeing-objects-in-notebooks" title="Link to this heading">¶</a></h2>
-<p>In Jupyter, documents display as SVG (<code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code>) and PNG (<code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code>). Every svgwriter object shows a picture when it is the last line of a notebook cell, and <code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code>
+<p>In Jupyter, documents display as SVG (<code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code>) and PNG (<code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code>). Every vecscript object shows a picture when it is the last line of a notebook cell, and <code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code>
 draws the same picture, so a sheet of previews is one loop away:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -570,7 +570,7 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Color</span></code>, <code class="docutils literal notranslate"><span class="pre">Palette</span></code></p></td>
 <td><p>a swatch; a chip, name and hex for every color</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Theme</span></code> (<code class="docutils literal notranslate"><span class="pre">svg.themes.get(&quot;default&quot;).dark</span></code>)</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Theme</span></code> (<code class="docutils literal notranslate"><span class="pre">vs.themes.get(&quot;default&quot;).dark</span></code>)</p></td>
 <td><p>its palette and a sample of each role, on its own background</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Typeface</span></code>, a font <code class="docutils literal notranslate"><span class="pre">Face</span></code>, theme <code class="docutils literal notranslate"><span class="pre">Fonts</span></code></p></td>
@@ -579,10 +579,10 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Ease</span></code></p></td>
 <td><p>the curve over time, with its name</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Length</span></code>, unit factories (<code class="docutils literal notranslate"><span class="pre">svg.mm</span></code>)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Length</span></code>, unit factories (<code class="docutils literal notranslate"><span class="pre">vs.mm</span></code>)</p></td>
 <td><p>a ruler of that length</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Angle</span></code>, unit factories (<code class="docutils literal notranslate"><span class="pre">svg.deg</span></code>)</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Angle</span></code>, unit factories (<code class="docutils literal notranslate"><span class="pre">vs.deg</span></code>)</p></td>
 <td><p>an arc through the angle</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Point</span></code>, <code class="docutils literal notranslate"><span class="pre">BBox</span></code>, <code class="docutils literal notranslate"><span class="pre">ViewBox</span></code>, <code class="docutils literal notranslate"><span class="pre">PageSize</span></code></p></td>
@@ -600,23 +600,23 @@ draws the same picture, so a sheet of previews is one loop away:</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Scene</span></code></p></td>
 <td><p>the baked animation (or the drawing)</p></td>
 </tr>
-<tr class="row-odd"><td><p>registries and catalogs (<code class="docutils literal notranslate"><span class="pre">svg.registry.effect</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.themes</span></code>)</p></td>
+<tr class="row-odd"><td><p>registries and catalogs (<code class="docutils literal notranslate"><span class="pre">vs.registry.effect</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.themes</span></code>)</p></td>
 <td><p>a sheet: each name under a sample, 36 at most</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">dark</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">dark</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">fit_to_content</span><span class="p">(</span><span class="n">padding</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-show-3-0.svg" />
 </figure>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sheet</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">ease</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">([</span><span class="s2">"linear"</span><span class="p">,</span> <span class="s2">"ease-in"</span><span class="p">,</span> <span class="s2">"ease-out"</span><span class="p">,</span> <span class="p">(</span><span class="mf">0.3</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)]):</span>
-    <span class="n">sheet</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Ease</span><span class="p">(</span><span class="n">ease</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">150</span> <span class="o">*</span> <span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="n">sheet</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Ease</span><span class="p">(</span><span class="n">ease</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">150</span> <span class="o">*</span> <span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 <span class="n">sheet</span><span class="o">.</span><span class="n">fit_to_content</span><span class="p">(</span><span class="n">padding</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -634,11 +634,11 @@ characters of a text).</p>
 masks or opacity, images as their box, text at its real size. <code class="docutils literal notranslate"><span class="pre">bounds=True</span></code> adds each shape’s bounding
 box, dashed, which helps when something lands in the wrong place; <code class="docutils literal notranslate"><span class="pre">stroke=</span></code> and <code class="docutils literal notranslate"><span class="pre">stroke_width=</span></code> set the
 outline. The original is not changed.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">drop_shadow</span><span class="p">())</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">drop_shadow</span><span class="p">())</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">140</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">20</span><span class="p">)</span>
 <span class="n">wire</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">wireframe</span><span class="p">(</span><span class="n">bounds</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>        <span class="c1"># the original is unchanged</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">wire</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">wire</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -659,7 +659,7 @@ outline. The original is not changed.</p>
 <td><p>pass the drawings</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TypeError:</span> <span class="pre">show()</span> <span class="pre">draws</span> <span class="pre">documents,</span> <span class="pre">elements,</span> <span class="pre">components,</span> <span class="pre">charts</span> <span class="pre">and</span> <span class="pre">other</span> <span class="pre">objects</span> <span class="pre">with</span> <span class="pre">a</span> <span class="pre">picture;</span> <span class="pre">got</span> <span class="pre">list</span></code></p></td>
-<td><p>unpack a list: <code class="docutils literal notranslate"><span class="pre">svg.show(*items)</span></code></p></td>
+<td><p>unpack a list: <code class="docutils literal notranslate"><span class="pre">vs.show(*items)</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">show(columns=)</span> <span class="pre">takes</span> <span class="pre">1</span> <span class="pre">or</span> <span class="pre">more</span> <span class="pre">pictures</span> <span class="pre">per</span> <span class="pre">row,</span> <span class="pre">got</span> <span class="pre">0</span></code></p></td>
 <td><p>one or more</p></td>
@@ -745,15 +745,15 @@ outline. The original is not changed.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=8a7e390f"></script>
+</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=416ed1e6"></script>
-    <script src="../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../_static/navigation.js?v=6ccee884"></script>
+    <script src="../_static/replay.js?v=6d11a48d"></script>
+    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

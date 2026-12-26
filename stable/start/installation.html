@@ -3,11 +3,11 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Optional extras" href="extras.html"><link rel="prev" title="svgwriter" href="../index.html">
+<link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Optional extras" href="extras.html"><link rel="prev" title="vecscript" href="../index.html">
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Installation - svgwriter</title>
+        <title>Installation - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.52.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/start/installation.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/start/installation.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/start/installation.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/start/installation.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -495,28 +495,28 @@
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-0">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>pysvgwriter
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span>vecscript
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-1">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>pysvgwriter
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span>vecscript
 </pre></div>
 </div>
 </div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">add</span></code> adds svgwriter to a uv project; outside a project, use <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pysvgwriter</span></code>.</p>
-<p>The package installs as <code class="docutils literal notranslate"><span class="pre">pysvgwriter</span></code> and imports as <code class="docutils literal notranslate"><span class="pre">svgwriter</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<p><code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">add</span></code> adds vecscript to a uv project; outside a project, use <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">vecscript</span></code>.</p>
+<p>The package installs as <code class="docutils literal notranslate"><span class="pre">vecscript</span></code> and imports as <code class="docutils literal notranslate"><span class="pre">vecscript</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 </pre></div>
 </div>
-<p>svgwriter needs Python 3.10 or newer; everything else it needs installs with it. (The core
+<p>vecscript needs Python 3.10 or newer; everything else it needs installs with it. (The core
 dependencies are skia-python for drawing and text (everywhere but the browser, see <a class="reference internal" href="#pyodide-in-the-browser">Pyodide</a>), numpy, uharfbuzz for text shaping, tomlkit, click and
 python-lcms2 for color profiles.)
 Nothing else is needed at runtime.</p>
-<p>Optional extras add libraries for one area each (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[office]&quot;</span></code>); <a class="reference internal" href="extras.html"><span class="doc">Optional extras</span></a> has
+<p>Optional extras add libraries for one area each (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;vecscript[office]&quot;</span></code>); <a class="reference internal" href="extras.html"><span class="doc">Optional extras</span></a> has
 the install commands and what works in the browser:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -530,10 +530,10 @@ the install commands and what works in the browser:</p>
 <td><p>3D worlds drawn as vector SVG, or as one picture by the raster renderer</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">cli</span></code></p></td>
-<td><p>arrow-key prompts in <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code></p></td>
+<td><p>arrow-key prompts in <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">new</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">clipboard</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.clipboard</span></code> on macOS</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vs.clipboard</span></code> on macOS</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">code</span></code></p></td>
 <td><p>syntax highlighting in code blocks</p></td>
@@ -548,7 +548,7 @@ the install commands and what works in the browser:</p>
 <td><p>networkx, igraph and rustworkx graphs</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">math</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.latex</span></code> without TeX</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vs.latex</span></code> without TeX</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">notebook</span></code></p></td>
 <td><p>notebook projects</p></td>
@@ -563,7 +563,7 @@ the install commands and what works in the browser:</p>
 <td><p>MP4, WebM, MOV and MKV video without the ffmpeg program (PyAV)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">widget</span></code></p></td>
-<td><p>notebook panels (<code class="docutils literal notranslate"><span class="pre">svg.explore</span></code>)</p></td>
+<td><p>notebook panels (<code class="docutils literal notranslate"><span class="pre">vs.explore</span></code>)</p></td>
 </tr>
 </tbody>
 </table>
@@ -573,47 +573,47 @@ the install commands and what works in the browser:</p>
 <input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
 <label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-2">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[full]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"vecscript[full]"</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
 <label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-3">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[full]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"vecscript[full]"</span>
 </pre></div>
 </div>
 </div>
 </div>
-<p>Optional external programs, found on <code class="docutils literal notranslate"><span class="pre">PATH</span></code> or through <code class="docutils literal notranslate"><span class="pre">SVGWRITER_&lt;NAME&gt;</span></code> (for example
-<code class="docutils literal notranslate"><span class="pre">SVGWRITER_FFMPEG=/opt/ffmpeg/bin/ffmpeg</span></code>). Inkscape is also found in its standard install folder
+<p>Optional external programs, found on <code class="docutils literal notranslate"><span class="pre">PATH</span></code> or through <code class="docutils literal notranslate"><span class="pre">VECSCRIPT_&lt;NAME&gt;</span></code> (for example
+<code class="docutils literal notranslate"><span class="pre">VECSCRIPT_FFMPEG=/opt/ffmpeg/bin/ffmpeg</span></code>). Inkscape is also found in its standard install folder
 (Program Files, <code class="docutils literal notranslate"><span class="pre">/Applications</span></code>, flatpak or snap) and Graphviz in Program Files when they are not on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>:</p>
 <ul class="simple">
 <li><p><strong>ffmpeg</strong> for <a class="reference internal" href="../guides/scenes-and-video.html"><span class="doc">video export</span></a>. Without it (or the <code class="docutils literal notranslate"><span class="pre">av</span></code> package, below),
 <code class="docutils literal notranslate"><span class="pre">to_video()</span></code> and saving as MP4, WebM or MOV raise <code class="docutils literal notranslate"><span class="pre">FFmpegNotFoundError</span></code> before doing any work; GIF, APNG
 and PNG frames have built-in encoders.</p></li>
-<li><p><strong>LaTeX</strong> with <strong>dvisvgm</strong> for <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code> with real TeX (otherwise Ziamath or matplotlib’s mathtext).</p></li>
+<li><p><strong>LaTeX</strong> with <strong>dvisvgm</strong> for <code class="docutils literal notranslate"><span class="pre">vs.latex</span></code> with real TeX (otherwise Ziamath or matplotlib’s mathtext).</p></li>
 <li><p><strong>Graphviz</strong> (<code class="docutils literal notranslate"><span class="pre">dot</span></code>), the <strong>Mermaid CLI</strong> (<code class="docutils literal notranslate"><span class="pre">mmdc</span></code>), <strong>PlantUML</strong> and <strong>D2</strong> for diagram files.</p></li>
 </ul>
-<p>Without the ffmpeg program, the <code class="docutils literal notranslate"><span class="pre">video</span></code> extra (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[video]&quot;</span></code>, PyAV) writes and reads MP4, WebM, MOV and MKV video in
-Python; svgwriter uses it when ffmpeg is missing (<a class="reference internal" href="../guides/scenes-and-video.html#choosing-a-video-backend"><span class="std std-ref">Choosing a video backend</span></a>).</p>
+<p>Without the ffmpeg program, the <code class="docutils literal notranslate"><span class="pre">video</span></code> extra (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;vecscript[video]&quot;</span></code>, PyAV) writes and reads MP4, WebM, MOV and MKV video in
+Python; vecscript uses it when ffmpeg is missing (<a class="reference internal" href="../guides/scenes-and-video.html#choosing-a-video-backend"><span class="std std-ref">Choosing a video backend</span></a>).</p>
 <section id="the-command-line-on-its-own">
 <h2>The command line on its own<a class="headerlink" href="#the-command-line-on-its-own" title="Link to this heading">¶</a></h2>
-<p>To use the <code class="docutils literal notranslate"><span class="pre">svgwriter</span></code> command without adding svgwriter to a Python environment, install it as a
+<p>To use the <code class="docutils literal notranslate"><span class="pre">vecscript</span></code> command without adding vecscript to a Python environment, install it as a
 standalone tool:</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
 <label aria-controls="sd-tab-item-4-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-4">
 pipx</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pipx<span class="w"> </span>install<span class="w"> </span>pysvgwriter
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pipx<span class="w"> </span>install<span class="w"> </span>vecscript
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
 <label aria-controls="sd-tab-item-5-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-5">
 uvx</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>pysvgwriter
-<span class="gp">$ </span>uvx<span class="w"> </span>--from<span class="w"> </span>pysvgwriter<span class="w"> </span>svgwriter<span class="w"> </span>doctor<span class="w">   </span><span class="c1"># or run once without installing</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>vecscript
+<span class="gp">$ </span>uvx<span class="w"> </span>--from<span class="w"> </span>vecscript<span class="w"> </span>vecscript<span class="w"> </span>doctor<span class="w">   </span><span class="c1"># or run once without installing</span>
 </pre></div>
 </div>
 </div>
@@ -621,7 +621,7 @@ uvx</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
 </section>
 <section id="check-a-machine">
 <h2>Check a machine<a class="headerlink" href="#check-a-machine" title="Link to this heading">¶</a></h2>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>doctor
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>vecscript<span class="w"> </span>doctor
 </pre></div>
 </div>
 <p>prints what is installed, what is missing and the command that adds each missing piece on this OS,
@@ -630,7 +630,7 @@ plus the installed font families and what <code class="docutils literal notransl
 </section>
 <section id="per-operating-system">
 <h2>Per operating system<a class="headerlink" href="#per-operating-system" title="Link to this heading">¶</a></h2>
-<p>svgwriter draws text with the system’s fonts, so the fonts installed decide what <code class="docutils literal notranslate"><span class="pre">sans-serif</span></code>, emoji,
+<p>vecscript draws text with the system’s fonts, so the fonts installed decide what <code class="docutils literal notranslate"><span class="pre">sans-serif</span></code>, emoji,
 Devanagari, Arabic or CJK text looks like. Each generic family tries common faces in order (Arial,
 Helvetica, Liberation Sans, Arimo, DejaVu Sans, Noto Sans for <code class="docutils literal notranslate"><span class="pre">sans-serif</span></code>), and characters a font
 lacks fall back to any installed font that has them. For text that must look the same on every
@@ -702,20 +702,20 @@ Arial and Times faces.</p>
 </div>
 <section id="alpine-and-other-musl-distributions">
 <h3>Alpine and other musl distributions<a class="headerlink" href="#alpine-and-other-musl-distributions" title="Link to this heading">¶</a></h3>
-<p>Unsupported: skia-python ships no musllinux wheels, so svgwriter cannot be installed there until it
+<p>Unsupported: skia-python ships no musllinux wheels, so vecscript cannot be installed there until it
 does. Use a glibc-based image (<code class="docutils literal notranslate"><span class="pre">debian:stable-slim</span></code>, <code class="docutils literal notranslate"><span class="pre">python:3.13-slim</span></code>).</p>
 </section>
 <section id="pyodide-in-the-browser">
 <h3>Pyodide (in the browser)<a class="headerlink" href="#pyodide-in-the-browser" title="Link to this heading">¶</a></h3>
-<p>svgwriter runs in <a class="reference external" href="https://pyodide.org/">Pyodide</a> 314 or newer, on a web page. Install it with micropip,
+<p>vecscript runs in <a class="reference external" href="https://pyodide.org/">Pyodide</a> 314 or newer, on a web page. Install it with micropip,
 which brings its dependencies along (numpy from Pyodide, uharfbuzz and python-lcms2 as browser wheels):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">micropip</span>
-<span class="k">await</span> <span class="n">micropip</span><span class="o">.</span><span class="n">install</span><span class="p">(</span><span class="s2">"pysvgwriter"</span><span class="p">)</span>
+<span class="k">await</span> <span class="n">micropip</span><span class="o">.</span><span class="n">install</span><span class="p">(</span><span class="s2">"vecscript"</span><span class="p">)</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 </pre></div>
 </div>
-<p>skia-python has no browser build, so there svgwriter draws through
+<p>skia-python has no browser build, so there vecscript draws through
 <a class="reference external" href="https://skia.org/docs/user/modules/canvaskit/">CanvasKit</a>, Skia compiled for the web. It is fetched from
 jsDelivr (a few megabytes) the first time something is drawn into pixels, not on import; building and saving
 SVG never needs it.</p>
@@ -734,7 +734,7 @@ SVG never needs it.</p>
 <td><p>yes, through CanvasKit</p></td>
 </tr>
 <tr class="row-even"><td><p>Text: measuring, layout, drawing into pixels</p></td>
-<td><p>yes, with the bundled font and fonts loaded with <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">svg.fonts.fetch(url)</span></code> (<a class="reference internal" href="../guides/text.html"><span class="doc">Text</span></a>); there are no installed fonts</p></td>
+<td><p>yes, with the bundled font and fonts loaded with <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">vs.fonts.fetch(url)</span></code> (<a class="reference internal" href="../guides/text.html"><span class="doc">Text</span></a>); there are no installed fonts</p></td>
 </tr>
 <tr class="row-odd"><td><p>Video: MP4 and WebM</p></td>
 <td><p>yes, with <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">doc.save_async(&quot;clip.webm&quot;)</span></code>, through the browser’s WebCodecs encoder</p></td>
@@ -742,23 +742,23 @@ SVG never needs it.</p>
 <tr class="row-even"><td><p>Video: GIF, APNG, numbered PNG frames, animated SVG</p></td>
 <td><p>yes</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.clipboard.copy</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vs.clipboard.copy</span></code></p></td>
 <td><p>yes, from a click or key press (PNG, HTML, text, and SVG where the browser takes it)</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.clipboard.paste</span></code></p></td>
-<td><p>with <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">svg.clipboard.paste_async()</span></code>; the browser may ask the user to allow it first (<a class="reference internal" href="../guides/clipboard.html"><span class="doc">Copy and paste through the clipboard</span></a>)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vs.clipboard.paste</span></code></p></td>
+<td><p>with <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">vs.clipboard.paste_async()</span></code>; the browser may ask the user to allow it first (<a class="reference internal" href="../guides/clipboard.html"><span class="doc">Copy and paste through the clipboard</span></a>)</p></td>
 </tr>
 <tr class="row-odd"><td><p>PDF export</p></td>
 <td><p>no: save SVG, PNG or JPEG instead</p></td>
 </tr>
-<tr class="row-even"><td><p>External programs (ffmpeg, LaTeX, Graphviz, the Mermaid CLI, Inkscape), the <code class="docutils literal notranslate"><span class="pre">svgwriter</span></code> command</p></td>
+<tr class="row-even"><td><p>External programs (ffmpeg, LaTeX, Graphviz, the Mermaid CLI, Inkscape), the <code class="docutils literal notranslate"><span class="pre">vecscript</span></code> command</p></td>
 <td><p>no</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <p>A few steps wait for the page: fetching CanvasKit, encoding MP4 or WebM, and pasting. The asynchronous calls
-(<code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">doc.save_async(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">svg.clipboard.paste_async()</span></code>) work in every browser; after the first
+(<code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">doc.save_async(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">vs.clipboard.paste_async()</span></code>) work in every browser; after the first
 <code class="docutils literal notranslate"><span class="pre">save_async</span></code> of a picture, <code class="docutils literal notranslate"><span class="pre">rasterize()</span></code> and <code class="docutils literal notranslate"><span class="pre">save()</span></code> draw synchronously too. Code run with
 <code class="docutils literal notranslate"><span class="pre">pyodide.runPythonAsync</span></code> in a browser with JavaScript Promise Integration (current Chrome and Edge) can also
 use the synchronous calls for all of these, and CanvasKit is then fetched on the first drawing by itself.
@@ -846,15 +846,15 @@ offers.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=8a7e390f"></script>
+</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=416ed1e6"></script>
-    <script src="../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../_static/navigation.js?v=6ccee884"></script>
+    <script src="../_static/replay.js?v=6d11a48d"></script>
+    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

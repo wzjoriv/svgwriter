@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="84.8425" viewBox="-8 -8 116.7236 49.5156" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="se873c0_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.se873c0_role-lettering { fill:#1f2933 }</style>
-  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;baseline&quot;}" svgwriter:hash="9589acefb1a296c9">
-    <text font-size="12" transform="translate(0 27.1582)" class="se873c0_role-lettering" fill="#1f2933">Pricing</text>
-    <text font-size="30" transform="translate(40.6797 27.1582)" class="se873c0_role-lettering" fill="#1f2933">Plan</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="84.8425" viewBox="-8 -8 116.7236 49.5156" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="sea6303_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.sea6303_role-lettering { fill:#1f2933 }</style>
+  <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;baseline&quot;}" vecscript:hash="9589acefb1a296c9">
+    <text font-size="12" transform="translate(0 27.1582)" class="sea6303_role-lettering" fill="#1f2933">Pricing</text>
+    <text font-size="30" transform="translate(40.6797 27.1582)" class="sea6303_role-lettering" fill="#1f2933">Plan</text>
   </g>
 </svg>

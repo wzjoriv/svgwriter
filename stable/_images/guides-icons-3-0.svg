@@ -1,42 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="179.1764" height="36.5" viewBox="0 0 179.1764 36.5" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="179.1764" height="36.5" viewBox="0 0 179.1764 36.5" version="1.1">
   <defs>
-    <symbol id="s559568_icon-shapes-heart" viewBox="0 0 24 24">
+    <symbol id="sc47a05_icon-shapes-heart" viewBox="0 0 24 24">
       <path d="M12 7.59 C11.46 4.71 9.84 3.45 7.5 3.45 C4.98 3.45 3 5.61 3 7.95 C3 12.99 8.4 16.59 12 20.55 C15.6 16.59 21 12.99 21 7.95 C21 5.61 19.02 3.45 16.5 3.45 C14.16 3.45 12.54 4.71 12 7.59 Z"/>
     </symbol>
-    <symbol id="s559568_icon-shapes-star" viewBox="0 0 24 24">
+    <symbol id="sc47a05_icon-shapes-star" viewBox="0 0 24 24">
       <path d="M12 3 L14.8655 8.806 L21.2728 9.7371 L16.6364 14.2565 L17.7309 20.6379 L12 17.625 L6.2691 20.6379 L7.3636 14.2565 L2.7272 9.7371 L9.1345 8.806 Z"/>
     </symbol>
-    <symbol id="s559568_icon-shapes-gear" viewBox="0 0 24 24">
+    <symbol id="sc47a05_icon-shapes-gear" viewBox="0 0 24 24">
       <path d="M21.5 12 L21.3175 13.8534 L19.4603 15.0902 L18.7141 16.4862 L18.7175 18.7175 L17.2779 19.899 L15.0902 19.4603 L13.5754 19.9198 L12 21.5 L10.1466 21.3175 L8.9098 19.4603 L7.5138 18.7141 L5.2825 18.7175 L4.101 17.2779 L4.5397 15.0902 L4.0802 13.5754 L2.5 12 L2.6825 10.1466 L4.5397 8.9098 L5.2859 7.5138 L5.2825 5.2825 L6.7221 4.101 L8.9098 4.5397 L10.4246 4.0802 L12 2.5 L13.8534 2.6825 L15.0902 4.5397 L16.4862 5.2859 L18.7175 5.2825 L19.899 6.7221 L19.4603 8.9098 L19.9198 10.4246 Z"/>
     </symbol>
-    <symbol id="s559568_icon-shapes-spiral" viewBox="0 0 24 24">
+    <symbol id="sc47a05_icon-shapes-spiral" viewBox="0 0 24 24">
       <path d="M12.5 12 C12.7989 12.2761 12.7456 13.0511 12 13.35 C11.2544 13.6489 10.0989 13.215 9.8 12 C9.5011 10.785 10.3155 9.2489 12 8.95 C13.6845 8.6511 15.6011 9.8461 15.9 12 C16.1989 14.1539 14.6234 16.4511 12 16.75 C9.3766 17.0489 6.6989 15.0928 6.4 12 C6.1011 8.9072 8.4378 5.8489 12 5.55 C15.5622 5.2511 19.0011 7.9683 19.3 12 C19.5989 16.0317 16.5011 19.8511 12 20.15 C7.4989 20.4489 3.2989 16.9706 3 12"/>
     </symbol>
-    <symbol id="s559568_icon-shapes-wave" viewBox="0 0 24 24">
+    <symbol id="sc47a05_icon-shapes-wave" viewBox="0 0 24 24">
       <path d="M2 12 C4.1221 7.3333 4.8779 7.3333 7 12 C9.1221 16.6667 9.8779 16.6667 12 12 C14.1221 7.3333 14.8779 7.3333 17 12 C19.1221 16.6667 19.8779 16.6667 22 12"/>
     </symbol>
-    <symbol id="s559568_icon-shapes-arrow" viewBox="0 0 24 24">
+    <symbol id="sc47a05_icon-shapes-arrow" viewBox="0 0 24 24">
       <path d="M3 12 L21 12 M14.9378 15.5 L21 12 M14.9378 8.5 L21 12"/>
     </symbol>
   </defs>
-  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;padding&quot;:6,&quot;gap&quot;:5}" svgwriter:hash="d929615ccb3e226a">
-    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#0f766e" transform="translate(3.6667 3.1417)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;shapes.heart&quot;,&quot;size&quot;:28,&quot;color&quot;:&quot;#0f766e&quot;}" svgwriter:hash="010f845543c518b3">
-      <use width="28" height="28" xlink:href="#s559568_icon-shapes-heart"/>
+  <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;padding&quot;:6,&quot;gap&quot;:5}" vecscript:hash="d929615ccb3e226a">
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#0f766e" transform="translate(3.6667 3.1417)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;shapes.heart&quot;,&quot;size&quot;:28,&quot;color&quot;:&quot;#0f766e&quot;}" vecscript:hash="010f845543c518b3">
+      <use width="28" height="28" xlink:href="#sc47a05_icon-shapes-heart"/>
     </g>
-    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#0f766e" transform="translate(32.3183 3.6667)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;shapes.star&quot;,&quot;size&quot;:28,&quot;color&quot;:&quot;#0f766e&quot;}" svgwriter:hash="010f845543c518b3">
-      <use width="28" height="28" xlink:href="#s559568_icon-shapes-star"/>
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#0f766e" transform="translate(32.3183 3.6667)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;shapes.star&quot;,&quot;size&quot;:28,&quot;color&quot;:&quot;#0f766e&quot;}" vecscript:hash="010f845543c518b3">
+      <use width="28" height="28" xlink:href="#sc47a05_icon-shapes-star"/>
     </g>
-    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#0f766e" transform="translate(61.5532 4.25)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;shapes.gear&quot;,&quot;size&quot;:28,&quot;color&quot;:&quot;#0f766e&quot;}" svgwriter:hash="010f845543c518b3">
-      <use width="28" height="28" xlink:href="#s559568_icon-shapes-gear"/>
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#0f766e" transform="translate(61.5532 4.25)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;shapes.gear&quot;,&quot;size&quot;:28,&quot;color&quot;:&quot;#0f766e&quot;}" vecscript:hash="010f845543c518b3">
+      <use width="28" height="28" xlink:href="#sc47a05_icon-shapes-gear"/>
     </g>
-    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#0f766e" transform="translate(90.4699 0.7178)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;shapes.spiral&quot;,&quot;size&quot;:28,&quot;color&quot;:&quot;#0f766e&quot;}" svgwriter:hash="010f845543c518b3">
-      <use width="28" height="28" xlink:href="#s559568_icon-shapes-spiral"/>
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#0f766e" transform="translate(90.4699 0.7178)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;shapes.spiral&quot;,&quot;size&quot;:28,&quot;color&quot;:&quot;#0f766e&quot;}" vecscript:hash="010f845543c518b3">
+      <use width="28" height="28" xlink:href="#sc47a05_icon-shapes-spiral"/>
     </g>
-    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#0f766e" transform="translate(118.0097 -2.75)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;shapes.wave&quot;,&quot;size&quot;:28,&quot;color&quot;:&quot;#0f766e&quot;}" svgwriter:hash="010f845543c518b3">
-      <use width="28" height="28" xlink:href="#s559568_icon-shapes-wave"/>
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#0f766e" transform="translate(118.0097 -2.75)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;shapes.wave&quot;,&quot;size&quot;:28,&quot;color&quot;:&quot;#0f766e&quot;}" vecscript:hash="010f845543c518b3">
+      <use width="28" height="28" xlink:href="#sc47a05_icon-shapes-wave"/>
     </g>
-    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#0f766e" transform="translate(147.5097 -2.75)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;shapes.arrow&quot;,&quot;size&quot;:28,&quot;color&quot;:&quot;#0f766e&quot;}" svgwriter:hash="010f845543c518b3">
-      <use width="28" height="28" xlink:href="#s559568_icon-shapes-arrow"/>
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#0f766e" transform="translate(147.5097 -2.75)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;shapes.arrow&quot;,&quot;size&quot;:28,&quot;color&quot;:&quot;#0f766e&quot;}" vecscript:hash="010f845543c518b3">
+      <use width="28" height="28" xlink:href="#sc47a05_icon-shapes-arrow"/>
     </g>
   </g>
 </svg>

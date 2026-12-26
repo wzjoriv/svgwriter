@@ -1,38 +1,38 @@
 # Preset catalogs
 
 Ready-made patterns, gradients, filters, markers, effects, interactions, path effects and icons ([Icons guide](../guides/icons.md)); see the [Presets guide](../guides/presets.md)
-for pictures of each. `@svg.registry.pattern`, `filter`, `gradient`, `marker` and `effect` (documented
-under [Composite shapes and effects](paths.md)) add your own to these catalogs' registries; `@svg.registry.interpolator` adds how two values blend.
+for pictures of each. `@vs.registry.pattern`, `filter`, `gradient`, `marker` and `effect` (documented
+under [Composite shapes and effects](paths.md)) add your own to these catalogs' registries; `@vs.registry.interpolator` adds how two values blend.
 
 ```{eval-rst}
-.. automodule:: svgwriter.library.patterns
+.. automodule:: vecscript.library.patterns
    :members:
 
-.. automodule:: svgwriter.library.gradients
+.. automodule:: vecscript.library.gradients
    :members:
 
-.. automodule:: svgwriter.library.filters
+.. automodule:: vecscript.library.filters
    :members:
 
-.. automodule:: svgwriter.library.markers
+.. automodule:: vecscript.library.markers
    :members:
 
-.. automodule:: svgwriter.library.colors
+.. automodule:: vecscript.library.colors
    :members:
 
-.. automodule:: svgwriter.library.effects
+.. automodule:: vecscript.library.effects
    :members:
 
-.. automodule:: svgwriter.library.interpolators
+.. automodule:: vecscript.library.interpolators
    :members:
 
-.. automodule:: svgwriter.library.interactions
+.. automodule:: vecscript.library.interactions
    :members:
 
-.. automodule:: svgwriter.library.path_effects
+.. automodule:: vecscript.library.path_effects
    :members:
 
-.. automodule:: svgwriter.library.icons
+.. automodule:: vecscript.library.icons
    :members:
 ```
 

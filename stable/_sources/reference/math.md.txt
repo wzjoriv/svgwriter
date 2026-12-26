@@ -1,9 +1,9 @@
 # Equations
 
-LaTeX, MathML and AsciiMath typeset as equation groups (`svg.math`; `svg.latex` is `svg.math.latex`);
+LaTeX, MathML and AsciiMath typeset as equation groups (`vs.math`; `vs.latex` is `vs.math.latex`);
 see [Equations](../guides/equations.md).
 
 ```{eval-rst}
-.. automodule:: svgwriter.library.math
+.. automodule:: vecscript.library.math
    :members:
 ```

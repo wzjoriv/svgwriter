@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="60" viewBox="0 0 200 60" version="1.1">
-  <style id="s13536d_svgwriter-theme" type="text/css">.s13536d_role-shape { fill:#0f766e;stroke:none }</style>
+  <style id="s39198f_vecscript-theme" type="text/css">.s39198f_role-shape { fill:#0f766e;stroke:none }</style>
   <defs>
-    <polygon id="s13536d_polygon1" points="0,-20 5.8779,-8.0902 19.0211,-6.1803 9.5106,3.0902 11.7557,16.1803 0,10 -11.7557,16.1803 -9.5106,3.0902 -19.0211,-6.1803 -5.8779,-8.0902" class="s13536d_role-shape" style="fill:inherit;stroke:inherit" fill="inherit" stroke="inherit"/>
+    <polygon id="s39198f_polygon1" points="0,-20 5.8779,-8.0902 19.0211,-6.1803 9.5106,3.0902 11.7557,16.1803 0,10 -11.7557,16.1803 -9.5106,3.0902 -19.0211,-6.1803 -5.8779,-8.0902" class="s39198f_role-shape" style="fill:inherit;stroke:inherit" fill="inherit" stroke="inherit"/>
   </defs>
-  <use xlink:href="#s13536d_polygon1" transform="translate(30 31.9098)" style="fill:gold" class="s13536d_role-shape" fill="gold" stroke="none"/>
-  <use xlink:href="#s13536d_polygon1" transform="translate(88.0423 31.9098)" style="fill:tomato" class="s13536d_role-shape" fill="tomato" stroke="none"/>
-  <use xlink:href="#s13536d_polygon1" transform="translate(146.0845 31.9098)" style="fill:teal" class="s13536d_role-shape" fill="teal" stroke="none"/>
+  <use xlink:href="#s39198f_polygon1" transform="translate(30 31.9098)" style="fill:gold" class="s39198f_role-shape" fill="gold" stroke="none"/>
+  <use xlink:href="#s39198f_polygon1" transform="translate(88.0423 31.9098)" style="fill:tomato" class="s39198f_role-shape" fill="tomato" stroke="none"/>
+  <use xlink:href="#s39198f_polygon1" transform="translate(146.0845 31.9098)" style="fill:teal" class="s39198f_role-shape" fill="teal" stroke="none"/>
 </svg>

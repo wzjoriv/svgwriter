@@ -1,15 +1,15 @@
 # Charts
 
-`svg.charts` draws bar, line, area, scatter, histogram, pie and donut charts as ordinary SVG: rectangles,
+`vs.charts` draws bar, line, area, scatter, histogram, pie and donut charts as ordinary SVG: rectangles,
 paths and real `<text>`, so labels stay selectable and every exporter sees shapes. A `Plot` puts several
 of them on shared axes, with a second value axis, reference lines and notes. Each chart is a
 [component](components.md): set a parameter and it draws again, save it and the file opens as the chart.
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 
-chart = svg.charts.Bar({"Q1": 12, "Q2": 18, "Q3": 9, "Q4": 15}, values=True, y_label="Orders")
-doc = svg.Document(380, 240)
+chart = vs.charts.Bar({"Q1": 12, "Q2": 18, "Q3": 9, "Q4": 15}, values=True, y_label="Orders")
+doc = vs.Document(380, 240)
 doc.add(chart).translate(10, 10)
 doc.save("orders.svg")
 
@@ -37,31 +37,31 @@ on each bar, point or slice. A scatter's axes are both value axes, so it takes `
 category names:
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 
-langs = svg.charts.Bar({"Python": 51, "JavaScript": 62, "TypeScript": 38, "Rust": 13}, direction="horizontal",
+langs = vs.charts.Bar({"Python": 51, "JavaScript": 62, "TypeScript": 38, "Rust": 13}, direction="horizontal",
                        values=True, height=160)
 langs
 ```
 
 ```python
 import numpy as np
-import svgwriter as svg
+import vecscript as vs
 
 months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
 visits = {"web": [3, 5, 4, 7, 6, 8], "app": [2, 3, 5, 4, 6, 7]}
 rng = np.random.default_rng(0)
 
 charts = [
-    svg.charts.Bar(visits, labels=months, stacked=True),
-    svg.charts.Line(visits, labels=months, markers=True),
-    svg.charts.Area(visits, labels=months, stacked=True),
-    svg.charts.Scatter(rng.normal(size=300), rng.normal(size=300), color=rng.random(300)),
-    svg.charts.Histogram(rng.normal(170, 8, 2000), bins=20, x_label="cm"),
-    svg.charts.Donut({"Done": 7, "Open": 3}, caption="70%"),
+    vs.charts.Bar(visits, labels=months, stacked=True),
+    vs.charts.Line(visits, labels=months, markers=True),
+    vs.charts.Area(visits, labels=months, stacked=True),
+    vs.charts.Scatter(rng.normal(size=300), rng.normal(size=300), color=rng.random(300)),
+    vs.charts.Histogram(rng.normal(170, 8, 2000), bins=20, x_label="cm"),
+    vs.charts.Donut({"Done": 7, "Open": 3}, caption="70%"),
 ]
-board = svg.Grid(*charts, columns=3, gap=16)
-doc = svg.Document(1130, 490)
+board = vs.Grid(*charts, columns=3, gap=16)
+doc = vs.Document(1130, 490)
 doc.add(board).translate(10, 10)
 doc
 ```
@@ -76,19 +76,19 @@ Charts read the shapes data usually comes in:
 - a 2-D array or a list of lists: one series per row;
 - a pandas Series (one series over its index) or DataFrame (one series per column over its index).
 
-pandas is not needed by svgwriter; when you pass pandas objects the chart keeps them as plain lists, with the
+pandas is not needed by vecscript; when you pass pandas objects the chart keeps them as plain lists, with the
 index as `labels`, so saved files open without pandas.
 
 ```python
 import importlib.util
 
-import svgwriter as svg
+import vecscript as vs
 
 if importlib.util.find_spec("pandas"):
     import pandas as pd
 
     sales = pd.DataFrame({"north": [4, 7, 5], "south": [6, 3, 8]}, index=["Q1", "Q2", "Q3"])
-    chart = svg.charts.Bar(sales)
+    chart = vs.charts.Bar(sales)
     print(chart.labels, chart.series_names())   # ['Q1', 'Q2', 'Q3'] ['north', 'south']
     chart.show()
 ```
@@ -100,44 +100,44 @@ with the ends rounded out to a tick. Bar and area charts always include zero; bi
 (`25k`, `1.5M`). A log axis puts ticks on powers of ten. Category labels too wide to sit side by side
 slant, and the plot makes room for them; labels too close to read, level or slanted, are thinned to every
 n-th category. `label_every=` sets the step yourself (`label_every=3` labels every third hour), on `Bar`,
-`Line`, `Area`, a category `Scatter`, a `Plot` and `svg.charts.Axis`.
+`Line`, `Area`, a category `Scatter`, a `Plot` and `vs.charts.Axis`.
 
-`svg.charts.Axis` draws an axis on its own, for diagrams of your own. It takes a `(low, high)` domain or a
+`vs.charts.Axis` draws an axis on its own, for diagrams of your own. It takes a `(low, high)` domain or a
 list of category labels, a `size`, a `side` (`"bottom"`, `"left"`, `"top"` or `"right"`), `grid=` (the length
 of grid lines across the plot), `baseline=False` to leave out the axis line and `nice=False` to keep the ends
 exactly at the domain:
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 
-axis = svg.charts.Axis((0, 87), size=240, label="Count")
+axis = vs.charts.Axis((0, 87), size=240, label="Count")
 print([label.text_content for label in axis.find_all("text")][:3])   # ['0', '20', '40']
-log = svg.charts.Axis((1, 5000), scale="log", side="left", size=160)
-svg.show(axis, log)
+log = vs.charts.Axis((1, 5000), scale="log", side="left", size=160)
+vs.show(axis, log)
 ```
 
 ## Several kinds on one plot
 
-`svg.charts.Plot` draws layers on one pair of axes: bars with a line over them, dots with a fitted line,
+`vs.charts.Plot` draws layers on one pair of axes: bars with a line over them, dots with a fitted line,
 areas behind a line. Pass the charts you already know; the plot takes the union of their values on each
 axis, draws the axes once and every layer on them in order (first at the bottom). Later layers take the
 next theme colors, and `plot.legend()` shows each series with its own swatch:
 
 ```python
 import numpy as np
-import svgwriter as svg
+import vecscript as vs
 
 rng = np.random.default_rng(0)
 x = np.linspace(0, 10, 40)
 y = 2 * x + 1 + rng.normal(0, 2, 40)
 
-plot = svg.charts.Plot(
-    svg.charts.Scatter(x, y, name="trials"),
-    svg.charts.Line({"fit": 2 * x + 1}, x=x),
+plot = vs.charts.Plot(
+    vs.charts.Scatter(x, y, name="trials"),
+    vs.charts.Line({"fit": 2 * x + 1}, x=x),
     x_label="Dose", y_label="Response",
 )
-doc = svg.Document(400, 270)
-doc.add(svg.VStack(plot, plot.legend(direction="horizontal"), gap=6)).translate(10, 10)
+doc = vs.Document(400, 270)
+doc.add(vs.VStack(plot, plot.legend(direction="horizontal"), gap=6)).translate(10, 10)
 doc
 ```
 
@@ -159,13 +159,13 @@ lists draws on its own again, and `plot.clone()` copies the layers with it.
 of different size over the same categories or times:
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 
 months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
-orders = svg.charts.Bar({"orders": [420, 510, 480, 620, 590, 700]}, labels=months)
-rate = svg.charts.Line({"conversion": [0.021, 0.024, 0.022, 0.03, 0.028, 0.033]}, labels=months,
+orders = vs.charts.Bar({"orders": [420, 510, 480, 620, 590, 700]}, labels=months)
+rate = vs.charts.Line({"conversion": [0.021, 0.024, 0.022, 0.03, 0.028, 0.033]}, labels=months,
                        markers=True)
-plot = svg.charts.Plot(orders, rate, right=rate, y_label="Orders", right_label="Conversion",
+plot = vs.charts.Plot(orders, rate, right=rate, y_label="Orders", right_label="Conversion",
                        right_format="{:.1%}")
 plot
 ```
@@ -179,14 +179,14 @@ Three layers point things out: `Rule` is a dashed reference line at an `x=` or `
 (`x="Mar"`). Their values join the axis ranges, so a target line above the data stays in view:
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 
 months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun"]
-plot = svg.charts.Plot(
-    svg.charts.Band(y=(40, 60), label="normal"),
-    svg.charts.Line({"visits": [38, 52, 47, 81, 58, 55]}, labels=months, markers=True),
-    svg.charts.Rule(y=75, label="target"),
-    svg.charts.Note("campaign", x="Apr", y=81, offset=(-50, -10)),
+plot = vs.charts.Plot(
+    vs.charts.Band(y=(40, 60), label="normal"),
+    vs.charts.Line({"visits": [38, 52, 47, 81, 58, 55]}, labels=months, markers=True),
+    vs.charts.Rule(y=75, label="target"),
+    vs.charts.Note("campaign", x="Apr", y=81, offset=(-50, -10)),
 )
 plot
 ```
@@ -209,12 +209,12 @@ datetimes too:
 import datetime as dt
 
 import numpy as np
-import svgwriter as svg
+import vecscript as vs
 
 days = [dt.date(2026, 1, 5) + dt.timedelta(weeks=week) for week in range(20)]
 price = 20 + np.cumsum(np.random.default_rng(1).normal(0.3, 1, 20))
-plot = svg.charts.Plot(svg.charts.Line({"price": price}, x=days),
-                       svg.charts.Rule(x=dt.date(2026, 3, 2), label="launch"), y_label="USD")
+plot = vs.charts.Plot(vs.charts.Line({"price": price}, x=days),
+                       vs.charts.Rule(x=dt.date(2026, 3, 2), label="launch"), y_label="USD")
 plot
 ```
 
@@ -222,51 +222,51 @@ Log axes work in every chart with axes (`value_scale=`, `x_scale=`, `y_scale=`) 
 
 ## Small multiples
 
-`svg.charts.share(*charts)` returns plots of copies of the charts on one value range (rounded out to
+`vs.charts.share(*charts)` returns plots of copies of the charts on one value range (rounded out to
 ticks), so panels side by side compare at a glance; lay them out with any [layout](layout.md). A shared
 category axis shows every panel's labels in first-seen order, so a category sits in the same place on each
 panel. `x=False` or `y=False` keeps that axis per panel:
 
 ```python
 import numpy as np
-import svgwriter as svg
+import vecscript as vs
 
 rng = np.random.default_rng(3)
-panels = svg.charts.share(*(
-    svg.charts.Plot(svg.charts.Scatter(*rng.normal(center, spread, (2, 30))), svg.charts.Rule(y=5),
+panels = vs.charts.share(*(
+    vs.charts.Plot(vs.charts.Scatter(*rng.normal(center, spread, (2, 30))), vs.charts.Rule(y=5),
                     width=180, height=150, x_label=name)
     for name, center, spread in (("North", 5, 1), ("South", 8, 3), ("East", 3, 0.5))
 ))
-doc = svg.Document(600, 180)
-doc.add(svg.Grid(*panels, columns=3, gap=10)).translate(10, 10)
+doc = vs.Document(600, 180)
+doc.add(vs.Grid(*panels, columns=3, gap=10)).translate(10, 10)
 doc
 ```
 
 ## Legends, titles and layouts
 
 A chart has a plain size, so it lines up in stacks and grids. `chart.legend()` returns a legend with the
-chart's series names in the same colors, and `svg.charts.Title` a title with an optional subtitle:
+chart's series names in the same colors, and `vs.charts.Title` a title with an optional subtitle:
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 
-line = svg.charts.Line({"web": [3, 5, 4, 7, 6, 8], "app": [2, 3, 5, 4, 6, 7]},
+line = vs.charts.Line({"web": [3, 5, 4, 7, 6, 8], "app": [2, 3, 5, 4, 6, 7]},
                        labels=["Jan", "Feb", "Mar", "Apr", "May", "Jun"])
-board = svg.VStack(svg.charts.Title("Visits", subtitle="Web and app, 2026"),
-                   svg.HStack(line, line.legend(), gap=12, align="center"), gap=10)
-doc = svg.Document(500, 300)
+board = vs.VStack(vs.charts.Title("Visits", subtitle="Web and app, 2026"),
+                   vs.HStack(line, line.legend(), gap=12, align="center"), gap=10)
+doc = vs.Document(500, 300)
 doc.add(board).translate(16, 16)
 doc
 ```
 
 `legend(direction="horizontal")` puts the entries in a row; a pie's legend names its slices. A line chart's
-legend shows lines and a scatter's dots; `svg.charts.Legend(names, swatch="square")` builds one by hand, with
+legend shows lines and a scatter's dots; `vs.charts.Legend(names, swatch="square")` builds one by hand, with
 `"square"`, `"line"` or `"dot"` swatches (one for all, or one per entry). `Title(..., width=, text_align=)`
 lines the title up across a width: `"start"`, `"middle"` or `"end"`.
 
 ### Color bars
 
-`svg.charts.ColorBar` is the key of a [colormap](colors.md#colormaps): a bar of its colors with tick
+`vs.charts.ColorBar` is the key of a [colormap](colors.md#colormaps): a bar of its colors with tick
 labels at the values they stand for, for a heat map, a scatter colored by values or a map. It takes a colormap, a
 registered colormap's name (`"viridis"`) or a list of colors, and `domain=` for the values at its ends (the colormap's
 own stops by default); `direction="vertical"` stands it up with the labels to its right, `size=` is its
@@ -275,16 +275,16 @@ values gives its own bar with `chart.colorbar()`:
 
 ```python
 import numpy as np
-import svgwriter as svg
+import vecscript as vs
 
-heat = svg.colors.Colormap(["#3b4cc0", "#f6e27a", "#d9483b"], stops=[-10, 10, 30])
+heat = vs.colors.Colormap(["#3b4cc0", "#f6e27a", "#d9483b"], stops=[-10, 10, 30])
 rng = np.random.default_rng(3)
 x, y = rng.normal(size=(2, 400))
-scatter = svg.charts.Scatter(x, y, color=10 + 8 * x, colormap=heat)
-board = svg.VStack(svg.HStack(scatter, scatter.colorbar(direction="vertical", size=160, format="{:.0f}°"),
+scatter = vs.charts.Scatter(x, y, color=10 + 8 * x, colormap=heat)
+board = vs.VStack(vs.HStack(scatter, scatter.colorbar(direction="vertical", size=160, format="{:.0f}°"),
                               gap=12, align="center"),
-                   svg.charts.ColorBar(heat, size=260, label="Temperature (°C)"), gap=16)
-doc = svg.Document(480, 340)
+                   vs.charts.ColorBar(heat, size=260, label="Temperature (°C)"), gap=16)
+doc = vs.Document(480, 340)
 doc.add(board).translate(16, 16)
 doc
 ```
@@ -297,7 +297,7 @@ A chart stays live while you change it two ways. Its **parameters** (`chart.data
 redraw and saved with the file:
 
 ```python
-chart = svg.charts.Bar([4, 7, 5], labels=["a", "b", "c"])
+chart = vs.charts.Bar([4, 7, 5], labels=["a", "b", "c"])
 chart.parts.y_axis.opacity = 0.4        # a quieter axis
 chart.parts.series.translate(0, -2)
 chart.data = [6, 3, 8]                  # redrawn; both edits stay
@@ -334,11 +334,11 @@ then lighter `primary` and `secondary`. `highlight=` shows one bar, slice or ser
 the accent color and grays the rest; `colors=` sets your own series colors instead of the theme's.
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 
-doc = svg.Document(380, 240, background=True)
-doc.add(svg.charts.Bar({"Q1": 12, "Q2": 18, "Q3": 9}, highlight="Q2", values=True)).translate(10, 10)
-doc.theme = svg.themes.get("default").dark      # the same chart, dark
+doc = vs.Document(380, 240, background=True)
+doc.add(vs.charts.Bar({"Q1": 12, "Q2": 18, "Q3": 9}, highlight="Q2", values=True)).translate(10, 10)
+doc.theme = vs.themes.get("default").dark      # the same chart, dark
 doc
 ```
 
@@ -349,11 +349,11 @@ series, so ten thousand points build in about 25 ms and write in about a third o
 
 ```python
 import numpy as np
-import svgwriter as svg
+import vecscript as vs
 
 rng = np.random.default_rng(0)
 x, y = rng.normal(size=(2, 10_000))
-chart = svg.charts.Scatter(x, y, color=np.hypot(x, y), colormap="plasma")
+chart = vs.charts.Scatter(x, y, color=np.hypot(x, y), colormap="plasma")
 chart
 ```
 

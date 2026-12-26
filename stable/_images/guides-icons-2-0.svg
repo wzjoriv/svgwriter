@@ -1,24 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="112" height="40" viewBox="0 0 112 40" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="112" height="40" viewBox="0 0 112 40" version="1.1">
   <defs>
-    <symbol id="s55e045_icon-weather-sun" viewBox="0 0 24 24">
+    <symbol id="s01f65c_icon-weather-sun" viewBox="0 0 24 24">
       <path d="M19.5 12 L21.5 12 M17.3 17.3 L18.72 18.72 M12 19.5 L12 21.5 M6.7 17.3 L5.28 18.72 M4.5 12 L2.5 12 M6.7 6.7 L5.28 5.28 M12 4.5 L12 2.5 M17.3 6.7 L18.72 5.28"/>
       <path d="M16 12 A4 4 0 0 1 8 12 A4 4 0 0 1 16 12 Z"/>
     </symbol>
-    <symbol id="s55e045_icon-weather-moon" viewBox="0 0 24 24">
+    <symbol id="s01f65c_icon-weather-moon" viewBox="0 0 24 24">
       <path d="M19.89 13.88 A8.5 8.5 0 1 1 10.93 4.02 A7 7 0 0 0 19.89 13.88 Z"/>
     </symbol>
-    <symbol id="s55e045_icon-ui-contrast" viewBox="0 0 24 24">
+    <symbol id="s01f65c_icon-ui-contrast" viewBox="0 0 24 24">
       <path d="M21 12 A9 9 0 0 1 3 12 A9 9 0 0 1 21 12"/>
       <path d="M12 3 a9 9 0 0 1 0 18 Z" fill="currentColor"/>
     </symbol>
   </defs>
-  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#b45309" transform="translate(4 4)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;weather.sun&quot;,&quot;size&quot;:32,&quot;color&quot;:&quot;#b45309&quot;}" svgwriter:hash="41aa1806ebdebbe8">
-    <use width="32" height="32" xlink:href="#s55e045_icon-weather-sun"/>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#b45309" transform="translate(4 4)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;weather.sun&quot;,&quot;size&quot;:32,&quot;color&quot;:&quot;#b45309&quot;}" vecscript:hash="41aa1806ebdebbe8">
+    <use width="32" height="32" xlink:href="#s01f65c_icon-weather-sun"/>
   </g>
-  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#4338ca" transform="translate(34.6631 3.3195)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;weather.moon&quot;,&quot;size&quot;:32,&quot;color&quot;:&quot;#4338ca&quot;}" svgwriter:hash="41aa1806ebdebbe8">
-    <use width="32" height="32" xlink:href="#s55e045_icon-weather-moon"/>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#4338ca" transform="translate(34.6631 3.3195)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;weather.moon&quot;,&quot;size&quot;:32,&quot;color&quot;:&quot;#4338ca&quot;}" vecscript:hash="41aa1806ebdebbe8">
+    <use width="32" height="32" xlink:href="#s01f65c_icon-weather-moon"/>
   </g>
-  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#1f2937" transform="translate(63.1831 4)" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.contrast&quot;,&quot;size&quot;:32,&quot;color&quot;:&quot;#1f2937&quot;}" svgwriter:hash="41aa1806ebdebbe8">
-    <use width="32" height="32" xlink:href="#s55e045_icon-ui-contrast"/>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#1f2937" transform="translate(63.1831 4)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;ui.contrast&quot;,&quot;size&quot;:32,&quot;color&quot;:&quot;#1f2937&quot;}" vecscript:hash="41aa1806ebdebbe8">
+    <use width="32" height="32" xlink:href="#s01f65c_icon-ui-contrast"/>
   </g>
 </svg>

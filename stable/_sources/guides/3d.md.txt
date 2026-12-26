@@ -1,12 +1,12 @@
 # 3D scenes
 
-`svg.scene3d` draws 3D scenes as real vector SVG: a world of meshes, seen through a camera, becomes a
+`vs.scene3d` draws 3D scenes as real vector SVG: a world of meshes, seen through a camera, becomes a
 group with one `<path>` per visible face. The result places, aligns, scales and exports like any
 other element, to SVG, PNG, PDF and every other format.
 
 ```python
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 
 world = scene3d.World(background="#f4f1ea")
 floor = world.add(scene3d.plane(6, 6, material=scene3d.Lambert("#c9c3b5", double_sided=True)))
@@ -19,7 +19,7 @@ middle = (crate.bbox.center + ball.bbox.center) * 0.5
 camera = scene3d.PerspectiveCamera(fov=40).orbit(azimuth=30, elevation=25, distance=8,
                                                  target=middle)
 
-doc = svg.Document(640, 420)
+doc = vs.Document(640, 420)
 doc.add(scene3d.View3D(world, camera, width=640, height=420))
 doc.save("scene.svg")
 doc
@@ -28,7 +28,7 @@ doc
 Nodes move against each other's boxes with the same words as flat elements (`place`, `right_of`, ...;
 see [Boxes, points and placement](#boxes-points-and-placement)), so a scene needs few coordinates.
 
-Install the extra with `pip install "pysvgwriter[3d]"`; it brings numpy and pillow, and the libraries of the optional
+Install the extra with `pip install "vecscript[3d]"`; it brings numpy and pillow, and the libraries of the optional
 `"opengl"` and `"open3d"` renderers where they install. Every class and
 option is in the {doc}`3D reference <../reference/scene3d>`. Module 8 of the course, {doc}`3D <../tutorial/08_3d/index>`, builds
 scenes step by step, from a first still life to a podium the camera circles.
@@ -38,13 +38,14 @@ scenes step by step, from a first still life to a podium the camera circles.
 The world is right-handed with **y up**: x to the right, y up, z towards a viewer standing in front.
 The page is y down; the flip happens inside the view, so you never write it.
 
-- `scene3d.World(background=None)` is the root. `world.add(node)` adds a node and returns it, so you can
+- `scene3d.World(unit="px", background=None)` is the root; its `unit` is what plain numbers in it mean (see
+  [Units](#units)). `world.add(node)` adds a node and returns it, so you can
   go on moving it (`world.add(a, b)` adds several and returns a list); `world["name"]` finds a node by name
   anywhere below (a `KeyError` names the node it searched), and `world.walk()` visits every node.
 - `scene3d.Group3D()` holds nodes that move, turn and hide together. Every node takes `name=` and
   `visible=`: `node.visible = False` leaves it and everything under it out of views and boxes, and
   `node.remove()` takes it out of its parent.
-- Every node keeps its transform as `node.t`, a 4x4 `svg.Matrix3D` (the same type flat elements use for
+- Every node keeps its transform as `node.t`, a 4x4 `vs.Matrix3D` (the same type flat elements use for
   their 3D transforms). The transform methods change the node and return it: `translate(dx, dy, dz)`,
   `rotate_x`, `rotate_y`, `rotate_z`, `rotate3d(x, y, z, degrees)`, `scale(sx, sy, sz)`,
   `apply(matrix)`, `reset()` and `look_at(target)`. Turns and scales pivot on the node's origin; pass
@@ -101,16 +102,16 @@ box on the origin like the other primitives. Each curve becomes `segments=8` str
 pieces than small ones.
 
 ```python
-key = scene3d.extrude(svg.rect(-0.5, -0.5, 1, 1, rx=0.15), depth=0.4).rotate_x(-90)  # lying on the floor
+key = scene3d.extrude(vs.rect(-0.5, -0.5, 1, 1, rx=0.15), depth=0.4).rotate_x(-90)  # lying on the floor
 gable = scene3d.extrude([(-1, 0), (1, 0), (0, 0.6)], depth=2)
 frame = scene3d.extrude("M0 0 H4 V4 H0 Z M1 1 H3 V3 H1 Z", depth=0.5)  # a square, square hole
-svg.show(key, gable, frame)
+vs.show(key, gable, frame)
 ```
 
 `scene3d.text("Hello", depth=0.2, size=1, **font)` is words as a solid: the letters' outlines pushed
 along z, reading along +x, their box centered on the origin (`center=False` puts the start of the
-baseline there instead, as for `svg.Text`). `size` is the font size in world units; font attributes
-(`font_family=`, `font_weight=`...) are those of `svg.Text`.
+baseline there instead, as for `vs.Text`). `size` is the font size in world units; font attributes
+(`font_family=`, `font_weight=`...) are those of `vs.Text`.
 
 ```python
 title = scene3d.text("3D", depth=0.3, size=1.2, font_weight="bold", material=scene3d.Lambert("accent"))
@@ -129,16 +130,8 @@ pair.add(scene3d.arrow(crate.bbox.center_right, ball.bbox.center_left, material=
 pair
 ```
 
-Sizes take lengths as well as numbers: `scene3d.box("2cm")` and `node.translate("5mm", 0, 0)` read
-them in CSS pixels, the page's user unit, so a view drawn at scale 1 shows them at their real size. So do
-every other distance in the world (points and offsets, vertex coordinates, layout gaps, camera distances,
-`near`, `far` and an orthographic `height`, label sizes, the ground's height) and the view's own `width`,
-`height` and `seam`. Relative units (`%`, `em`) raise, since a world has nothing to measure them against,
-and so do lengths given as scale factors: `node.scale(2)` takes a plain number. Angles (`rotate_y`, `orbit`,
-`fov`, `crease`) take numbers of degrees or `svg.Angle` values.
-
-They are also in `svg.registry.shape3d` (`svg.shapes3d.list()` lists them); register your own with
-`@svg.registry.shape3d`, remove it with `svg.registry.shape3d.unregister(name)`. Packages ship these through the `svgwriter.shape3d` entry-point group (see [Write an extension](extending/packages.md)).
+They are also in `vs.registry.shape3d` (`vs.shapes3d.list()` lists them); register your own with
+`@vs.registry.shape3d`, remove it with `vs.registry.shape3d.unregister(name)`. Packages ship these through the `vecscript.shape3d` entry-point group (see [Write an extension](extending/packages.md)).
 `mesh.transformed(matrix)` returns a copy with a matrix baked into its vertices.
 
 Round surfaces carry vertex normals, the direction the surface faces at each corner, so renderers that
@@ -152,6 +145,41 @@ capsule are smooth; boxes, prisms and pyramids are flat. Normals from a model fi
 dome = scene3d.Mesh(scene3d.sphere().vertices, scene3d.sphere().faces, shading="smooth")
 pebble = scene3d.Mesh(scene3d.box().vertices, scene3d.box().faces, shading="smooth", crease=100)  # no sharp edges
 dome.shading, len(pebble.vertices)  # ('smooth', 8)
+```
+
+### Units
+
+A world measures in CSS pixels, the page's user unit, unless told otherwise: `scene3d.World(unit="mm")`
+makes its plain numbers millimetres (also `"cm"`, `"in"`, `"pt"`, `"pc"`, `"Q"` and `"m"`). Lengths with a
+unit, such as `"2cm"` or `vs.mm(5)`, convert into the world's unit wherever a distance goes: sizes of
+shapes, moves (`translate("5mm", 0, 0)`), points and pivots, vertex coordinates, layout gaps, label sizes,
+camera distances (`near`, `far`, an orthographic `height`, `orbit(distance=)`) and the ground's height. A
+node made before it joins a world keeps the lengths it was given and converts them when it does; until then
+it reads them in pixels. Relative units (`%`, `em`) raise, since a world has nothing to measure them
+against, and so do lengths given as scale factors: `node.scale(2)` takes a plain number. Angles
+(`rotate_y`, `orbit`, `fov`, `crease`) take numbers of degrees or `vs.Angle` values.
+
+```python
+desk = scene3d.World(unit="mm", ground=0)
+plate = desk.add(scene3d.box(160, 6, "10cm", material="slate")).translate(0, 3, 0)
+mug = desk.add(scene3d.cylinder(radius=40, height="9.5cm", material="clay")).above(plate)
+pen = scene3d.capsule(radius="4mm", height=120, material="plastic").rotate_z(90)
+desk.add(pen).left_of(mug, gap="1cm", align="bottom")
+desk
+```
+
+A node moved into a world of another unit keeps its size: it takes its old unit along as `node.unit`, and
+views scale it into the new world's. `scene3d.Group3D(unit="mm")` sets a unit by hand, for a part drawn
+in millimetres inside a world in centimetres, and `scene3d.load(path, unit="m")` does it for a model file.
+A camera outside the world measures in the unit of the world a view draws with it. The view itself is on
+the page: its `width`, `height` and `seam` are user units of the page, or lengths. A perspective view looks
+the same in any unit; an orthographic camera shows `height` world units over the view's height, so a
+camera and a view of the same height draw at full size, and one twice the view's draws at half size:
+
+```python
+camera = scene3d.OrthographicCamera(height="12cm").orbit(azimuth=30, elevation=25, distance="50cm",
+                                                        target=plate.bbox.center)
+scene3d.View3D(desk, camera, width="12cm", height="12cm")   # millimetres on the page as millimetres on the desk
 ```
 
 ### Measuring and cutting
@@ -177,13 +205,13 @@ Two cuts turn a mesh into flat 2D paths in the mesh's coordinates, ready to draw
 ```python
 plan = scene3d.torus(1, 0.25).section("y", 0)
 footprint = scene3d.cone(1, 2).projection("top")
-svg.show(plan, footprint)
+vs.show(plan, footprint)
 ```
 
 ## Layout in 3D
 
-Layouts are groups that place their children from their boxes, the 3D side of `svg.HStack`,
-`svg.VStack` and `svg.Grid`. They take the same `gap=` and `align=` (`"start"`, `"center"`, `"end"`;
+Layouts are groups that place their children from their boxes, the 3D side of `vs.HStack`,
+`vs.VStack` and `vs.Grid`. They take the same `gap=` and `align=` (`"start"`, `"center"`, `"end"`;
 there is no `"stretch"`, since meshes are not resized) and center what they hold on their own origin, as
 the primitives do. They arrange again whenever they are drawn, so adding, removing or scaling a child, or
 setting `layout.gap`, moves the others. Where a layout puts a child comes on top of the child's own
@@ -202,8 +230,8 @@ transform: a child can still turn or rise in its slot, and `node.bbox` reports w
   `align=` picks the part of each node that sits on the radius: its inner side, middle or outer side.
 
 ```python
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 
 world = scene3d.World(background="#f4f1ea")
 world.add(scene3d.plane(8, 8, material=scene3d.Lambert("#c9c3b5", double_sided=True)))
@@ -213,7 +241,7 @@ row.translate(0, 0.6, -1.5)
 ring = world.add(scene3d.Arc3D(*(scene3d.sphere(0.25, material=scene3d.Lambert("#5b8def")) for _ in range(8)),
                                radius=1.6, span=360)).translate(0, 0.25, 1)
 camera = scene3d.PerspectiveCamera(fov=40).orbit(azimuth=25, elevation=30, distance=10, target=(0, 0.3, 0))
-doc = svg.Document(640, 420)
+doc = vs.Document(640, 420)
 doc.add(scene3d.View3D(world, camera, width=640, height=420))
 doc
 ```
@@ -305,7 +333,7 @@ world
   direction towards the light (a planet lit from the Sun's side however the camera circles it).
 
 Ready-made finishes are Lambert or Flat materials with fitting colors and shadows, by name
-(`material="clay"`) or as functions in `svg.scene3d.materials` that take a color and any of the
+(`material="clay"`) or as functions in `vs.scene3d.materials` that take a color and any of the
 material's options: `clay`, `plastic` (the theme's accent, deep shadows), `paper` (both sides drawn), `chalk`,
 `rubber`, `slate`, `glass` and `ghost` (see-through, both sides drawn) and `silhouette` (one flat color, the
 theme's text color).
@@ -321,8 +349,8 @@ Colors may be palette names (`"accent"`): a view paints them with the theme of t
 written in, so a view made in a `Scene.build`, or before a dark document's theme is in effect, still takes
 that document's colors. Both take `opacity=`,
 `double_sided=` and `render_order=` (which of two coplanar faces shows, see below). Meshes accept a material or the name of a registered one (`material="flat"`; a misspelled name raises
-`svg.errors.UnknownNameError` with the closest ones), and
-`@svg.registry.material` adds your own (`svg.scene3d.materials.list()` lists them, `svg.registry.material.unregister(name)` removes one). Packages ship these through the `svgwriter.material` entry-point group (see [Write an extension](extending/packages.md)).
+`vs.errors.UnknownNameError` with the closest ones), and
+`@vs.registry.material` adds your own (`vs.scene3d.materials.list()` lists them, `vs.registry.material.unregister(name)` removes one). Packages ship these through the `vecscript.material` entry-point group (see [Write an extension](extending/packages.md)).
 
 ## Cameras and the view
 
@@ -336,11 +364,16 @@ that document's colors. Both take `opacity=`,
   centers them and comes as close as it can (an orthographic one takes the smallest `height`) while keeping
   `margin` of the view empty on each side. Pick the direction with `orbit`, then let `fit_to` find the
   distance; `View3D(..., fit=True)` does it once, when the view is made, for the whole world (or `fit=node` for some
-  of it).
+  of it), so later orbits and zooms stay as you leave them. `view.fit()` (or `view.fit(nodes)`) frames the
+  world again on demand, after it grew or moved; it moves the camera, so other views through it follow.
 - `scene3d.View3D(world, camera, width=, height=)` draws the world when it is first written, measured or
   shown, and again after the world, the camera or a material changes, so moving things after making the
   view shows in it (`width` and `height` default to 400 by 300, numbers in user units or lengths such as
-  `"8cm"`); a copy (`view.clone()`) keeps its own copy of the world as it was; `background=` paints behind the world instead of the world's own background. It is a group the
+  `"8cm"`). Edits to the face paths (`view.faces[3].fill = "red"`) last until that next drawing, which
+  replaces them with a `ComponentWarning`: color the mesh (`face_colors=`) or its material instead, or keep
+  the drawing as plain SVG with `view.plain()`. Until then an edited view keeps its colors in a document of
+  another theme and saves as plain SVG, as edited components do. Restyling `view.edges` is no edit: the
+  edge lines keep their stroke across redraws. A copy (`view.clone()`) keeps its own copy of the world as it was; `background=` paints behind the world instead of the world's own background. It is a group the
   size of the view, with the background (if any) as its first child and the faces after it; `view.faces` lists the
   face paths. It places like any element: `view.place(x, y, at="top_left")` and `view.align(...)` move
   what it measures (the whole view with a background, the faces it shows without one), and
@@ -354,16 +387,16 @@ ball = world.add(scene3d.sphere(0.3, material=scene3d.Lambert("gold")))
 ball.place(table.bbox.top_center + (0.5, 0.8, 0))               # hovering over the table
 camera = scene3d.PerspectiveCamera(fov=40).orbit(azimuth=25, elevation=25, distance=9,
                                                  target=table.bbox.center)
-doc = svg.Document(640, 420)
+doc = vs.Document(640, 420)
 view = doc.add(scene3d.View3D(world, camera, width=640, height=420))
 top = view.project(ball.world_bbox.top_center)                 # where the ball's top shows on the page
-doc.add(svg.text("gold", x=top.x, y=top.y - 6, text_anchor="middle"))
+doc.add(vs.text("gold", x=top.x, y=top.y - 6, text_anchor="middle"))
 doc
 ```
 
 ```python
 iso = scene3d.OrthographicCamera().orbit(azimuth=45, elevation=35.264)
-doc = svg.Document(400, 300)
+doc = vs.Document(400, 300)
 doc.add(scene3d.View3D(world, iso, width=400, height=300, fit=True))
 doc
 ```
@@ -398,7 +431,7 @@ world = scene3d.World(ground=scene3d.Ground(shadow="contact"))
 world.add(scene3d.plane(5, 4, material=scene3d.Lambert("#ddd")))
 world.add(scene3d.sphere(0.6, material=scene3d.Lambert("tomato"))).translate(0, 0.9, 0)
 camera = scene3d.PerspectiveCamera(fov=40).orbit(azimuth=30, elevation=30, distance=6)
-doc = svg.Document(400, 300)
+doc = vs.Document(400, 300)
 doc.add(scene3d.View3D(world, camera, width=400, height=300, light=(0.5, 1, 0.4)))
 doc
 ```
@@ -433,7 +466,7 @@ crossing = scene3d.World()
 crossing.add(scene3d.box(2, 1, 1, material=scene3d.Lambert("tomato"))).rotate_y(20)
 crossing.add(scene3d.box(1, 2, 1, material=scene3d.Lambert("#5b8def"))).rotate_x(30)
 camera = scene3d.PerspectiveCamera().orbit(azimuth=35, elevation=25, distance=5)
-doc = svg.Document(400, 300)
+doc = vs.Document(400, 300)
 doc.add(scene3d.View3D(crossing, camera, width=400, height=300))
 doc
 ```
@@ -453,7 +486,7 @@ hall
 ## Model files
 
 `node.save(path)` writes any node and everything below it to a 3D model file, as seen from its parent: a
-mesh, a group or a whole world. glTF 2.0 (`.glb`, `.gltf`) keeps the node tree and the svgwriter
+mesh, a group or a whole world. glTF 2.0 (`.glb`, `.gltf`) keeps the node tree and the vecscript
 materials (other programs read their base colors); Wavefront OBJ keeps each mesh as a named part and
 writes its colors to a `.mtl` beside it; STL and PLY merge the meshes into one, with face colors where the
 parts differ in color. `node.export(name)` gives the bytes instead, and `ascii=True` writes text STL and
@@ -469,7 +502,9 @@ ring = scene3d.torus().export("stl", ascii=True)
 several parts gives a `Group3D` of them, with their names and, for glTF, the whole node tree and
 transforms. The extension picks the format, else the content does (bytes work too); `format=` names it.
 Colors come along as materials or face colors and normals as `vertex_normals`; `material=` paints every
-mesh one way instead.
+mesh one way instead. A file's numbers are plain numbers in the unit of the world the model joins, unless
+`unit=` names theirs: glTF files are in metres (`unit="m"`), and STL, OBJ, PLY and OFF files say nothing,
+most often millimetres (`unit="mm"`). With it the model keeps its real size in a world of any unit.
 
 ```python
 shelf = scene3d.World()
@@ -490,7 +525,7 @@ room.translate(0, 1, 0)
 room.source  # None: a save now writes the model afresh
 ```
 
-More formats register in `svg.registry.mesh_format` (`scene3d.formats.list()` lists them): subclass
+More formats register in `vs.registry.mesh_format` (`scene3d.formats.list()` lists them): subclass
 `scene3d.MeshFormat` with its `extensions` (and `mime`, its MIME type), and `recognizes(data)`,
 `read(data, files=)` and `write(node, name=)` as the format allows.
 
@@ -498,7 +533,7 @@ More formats register in `svg.registry.mesh_format` (`scene3d.formats.list()` li
 import numpy as np
 
 
-@svg.registry.mesh_format(name="points")
+@vs.registry.mesh_format(name="points")
 class PointCloud(scene3d.MeshFormat):
     extensions = (".xyz",)
     binary = False
@@ -509,12 +544,12 @@ class PointCloud(scene3d.MeshFormat):
 
 
 triangle = scene3d.load(b"0 0 0  1 0 0  0 1 0", format="points")
-svg.registry.mesh_format.unregister("points")
+vs.registry.mesh_format.unregister("points")
 ```
 
 ## Models on the page
 
-`svg.Model3D(source)` puts a 3D model on the page: a model file (anything `scene3d.load` reads), its bytes,
+`vs.Model3D(source)` puts a 3D model on the page: a model file (anything `scene3d.load` reads), its bytes,
 or any node. It draws like a `View3D`, as vector faces in SVG, PNG and PDF; without a `camera` it looks
 from above and to the right and frames the whole model. Where the format can hold a model, it stays one:
 
@@ -525,9 +560,9 @@ from above and to the right and frames the whole model. Where the format can hol
   it was read from. Reading the deck or document back gives a `Model3D` again, seen the same way.
 
 ```python
-page = svg.Document(660, 300)
-crate = page.add(svg.Model3D("crate.obj", width=300, height=260))
-ring = page.add(svg.Model3D(scene3d.torus(material=scene3d.Lambert("#5b8def")), width=300, height=260))
+page = vs.Document(660, 300)
+crate = page.add(vs.Model3D("crate.obj", width=300, height=260))
+ring = page.add(vs.Model3D(scene3d.torus(material=scene3d.Lambert("#5b8def")), width=300, height=260))
 ring.right_of(crate, gap=40)
 page.text("Drag either one in the page", font_size=14).below(crate, gap=8, align="left")
 page.save("models.html")
@@ -542,7 +577,7 @@ model as well with `view3d="model"`.
 
 ```python
 side_view = scene3d.PerspectiveCamera(fov=40).orbit(azimuth=-30, elevation=20, distance=4)
-side = svg.Model3D("crate.obj", camera=side_view, width=300, height=260)
+side = vs.Model3D("crate.obj", camera=side_view, width=300, height=260)
 side.save("crate-again.glb")
 deck = page.export("pptx", view3d="model")
 side
@@ -583,7 +618,7 @@ shelf = scene3d.World()
 crate = shelf.add(scene3d.box(material=scene3d.Lambert("tomato")))
 ball = shelf.add(scene3d.sphere(0.4, material=scene3d.Lambert("gold"))).above(crate)
 camera = scene3d.PerspectiveCamera(fov=40).orbit(azimuth=30, elevation=20, distance=6)
-doc = svg.Document(400, 300)
+doc = vs.Document(400, 300)
 view = doc.add(scene3d.View3D(shelf, camera, width=400, height=300, fit=True))
 doc.add(view.silhouette(ball).update(fill="none", stroke="crimson", stroke_width=2))
 doc
@@ -597,7 +632,7 @@ frame shows the world as `step` left it. Start each frame from `node.reset()` so
 afresh rather than added up:
 
 ```python
-class Turntable(svg.video.Scene):
+class Turntable(vs.video.Scene):
     width, height, fps, duration = 320, 240, 12, 4.0
     loop = True
 
@@ -616,7 +651,7 @@ class Turntable(svg.video.Scene):
 
 turntable = Turntable()
 # turntable.save("turntable.gif")    # or .mp4; .svg bakes the frames into SMIL
-svg.show(turntable.snapshot(0.5), turntable.snapshot(1.5))
+vs.show(turntable.snapshot(0.5), turntable.snapshot(1.5))
 ```
 
 Turning only the camera (`camera.orbit(azimuth=...)` in `step`) keeps the faces the exact visibility
@@ -632,7 +667,7 @@ A view hands its world, camera and options to a renderer, which makes the view's
 
 - `renderer="vector"` is the one described above: a path per visible face, sharp at any zoom and editable
   in other programs.
-- `renderer="raster"` draws the faces as one picture (an `svg.Image`) with a depth buffer: at every
+- `renderer="raster"` draws the faces as one picture (an `vs.Image`) with a depth buffer: at every
   pixel the nearest face wins, so faces that pass through each other cut cleanly at any angle, and the
   time grows with the size of the picture more than with the number of faces. Materials light it the same
   way; meshes with vertex normals (from files) are shaded smoothly across their faces. See-through faces
@@ -652,7 +687,7 @@ view
 ```
 
 With `renderer=None` (the default) a view picks for you: vector up to `max_vector_faces` faces (20,000 by
-default), raster above. The switch is never silent: it warns once with an `svg.errors.ExportLossWarning`
+default), raster above. The switch is never silent: it warns once with an `vs.errors.ExportLossWarning`
 (`View3D: 48,000 faces, drawn as raster; pass renderer="vector" to keep paths`). Name a renderer, or
 raise `max_vector_faces=`, to keep paths. `view.renderer` says which one drew a view, and a saved view
 keeps the renderer it was given.
@@ -666,20 +701,20 @@ The raster renderer needs only numpy, so it also runs in the browser. Measured o
 10,000-face sphere takes about 0.35 s at 800 by 600 pixels (vector: about 3 s), a 100,000-face sphere
 about 1.5 s at 1920 by 1080.
 
-Renderers are registered in `svg.registry.renderer3d` and listed in `svg.scene3d.renderers`. A renderer
+Renderers are registered in `vs.registry.renderer3d` and listed in `vs.scene3d.renderers`. A renderer
 of your own is a function that takes a `RenderJob` (the world, camera, size, options and `dpi`) and returns a
 `RenderResult` (the children, painted over the view's background, plus attributes for the view's group):
 
 ```python
-@svg.registry.renderer3d(name="frame")
+@vs.registry.renderer3d(name="frame")
 def frame(job: scene3d.renderers.RenderJob) -> scene3d.renderers.RenderResult:
-    return scene3d.renderers.RenderResult([svg.rect(0, 0, job.width, job.height, fill="none", stroke="black")])
+    return scene3d.renderers.RenderResult([vs.rect(0, 0, job.width, job.height, fill="none", stroke="black")])
 
 view = scene3d.View3D(world, camera, renderer="frame")
 view
 ```
 
-Packages add renderers through the `svgwriter.renderer3d` entry-point group.
+Packages add renderers through the `vecscript.renderer3d` entry-point group.
 
 ## Saving and reopening
 
@@ -689,15 +724,15 @@ its options (`visibility`, `hidden`, `seam`, `renderer`) next to the face paths,
 
 ```python
 doc.save("scene.svg")
-view = svg.Document.open("scene.svg")[0]
+view = vs.Document.open("scene.svg")[0]
 before = view.clone()
 view.camera.orbit(azimuth=120)
-svg.show(before, view)
+vs.show(before, view)
 ```
 
 The face paths stay ordinary paths, so other programs show the drawing unchanged. Large meshes are
 stored compressed; a 32 by 16 sphere adds about 5 kB to a 38 kB file. A view edited by another program
 opens as a plain group of the paths it shows, with a `ComponentWarning`. Materials are saved by their
-registered name, so a material class of your own needs `@svg.registry.material` to be saved this way. Smooth
+registered name, so a material class of your own needs `@vs.registry.material` to be saved this way. Smooth
 shading worked out from the faces is saved as its crease angle and worked out again on opening; normals
 given as `vertex_normals=` are saved as they are.

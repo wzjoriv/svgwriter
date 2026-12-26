@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="141.6058" viewBox="-8.5 -8.5 137 97" version="1.1">
-  <style id="s327daa_svgwriter-theme" type="text/css">.s327daa_role-pattern { fill:#0f766e;stroke:none }</style>
+  <style id="s05b3b7_vecscript-theme" type="text/css">.s05b3b7_role-pattern { fill:#0f766e;stroke:none }</style>
   <g>
-    <pattern id="s327daa_pattern1" x="0" y="0" width="20" height="12" patternUnits="userSpaceOnUse">
-      <polygon points="0.5,0.5 19.5,0.5 19.5,5.5 0.5,5.5" fill="#0f766e" class="s327daa_role-pattern" stroke="none"/>
-      <polygon points="-9.5,6.5 9.5,6.5 9.5,11.5 -9.5,11.5" fill="#0f766e" class="s327daa_role-pattern" stroke="none"/>
-      <polygon points="10.5,6.5 29.5,6.5 29.5,11.5 10.5,11.5" fill="#0f766e" class="s327daa_role-pattern" stroke="none"/>
+    <pattern id="s05b3b7_pattern1" x="0" y="0" width="20" height="12" patternUnits="userSpaceOnUse">
+      <polygon points="0.5,0.5 19.5,0.5 19.5,5.5 0.5,5.5" fill="#0f766e" class="s05b3b7_role-pattern" stroke="none"/>
+      <polygon points="-9.5,6.5 9.5,6.5 9.5,11.5 -9.5,11.5" fill="#0f766e" class="s05b3b7_role-pattern" stroke="none"/>
+      <polygon points="10.5,6.5 29.5,6.5 29.5,11.5 10.5,11.5" fill="#0f766e" class="s05b3b7_role-pattern" stroke="none"/>
     </pattern>
-    <rect x="0" y="0" width="120" height="80" fill="url(#s327daa_pattern1) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+    <rect x="0" y="0" width="120" height="80" fill="url(#s05b3b7_pattern1) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
   </g>
 </svg>

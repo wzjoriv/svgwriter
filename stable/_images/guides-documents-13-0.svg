@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="300" height="120" viewBox="0 0 300 120" version="1.1">
-  <style type="text/css">.s3a2168_filtered-1{filter:url(#s3a2168_filter1)}</style>
-  <style id="s3a2168_svgwriter-theme" type="text/css">.s3a2168_role-background { fill:#282a36;stroke:none }
-.s3a2168_role-title { fill:#bd93f9;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }</style>
+  <style type="text/css">.s185d7a_filtered-1{filter:url(#s185d7a_filter1)}</style>
+  <style id="s185d7a_vecscript-theme" type="text/css">.s185d7a_role-background { fill:#282a36;stroke:none }
+.s185d7a_role-title { fill:#bd93f9;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }</style>
   <defs>
-    <filter id="s3a2168_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s3a2168_feGaussianBlur1" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur1-out"/>
-      <feFlood id="s3a2168_feFlood1" flood-color="#bd93f9" flood-opacity="0.35" result="feFlood1-out"/>
-      <feComposite id="s3a2168_feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
+    <filter id="s185d7a_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s185d7a_feGaussianBlur1" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur1-out"/>
+      <feFlood id="s185d7a_feFlood1" flood-color="#bd93f9" flood-opacity="0.35" result="feFlood1-out"/>
+      <feComposite id="s185d7a_feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
   </defs>
-  <rect x="0" y="0" width="300" height="120" rx="12" data-svgwriter-background="true" class="s3a2168_role-background" fill="#282a36" stroke="none"/>
-  <text style="font-size:20px" class="s3a2168_role-title s3a2168_filtered-1" transform="translate(94.6777 65.127)" fill="#bd93f9" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="20px" font-weight="700">Night mode</text>
+  <rect x="0" y="0" width="300" height="120" rx="12" data-vecscript-background="true" class="s185d7a_role-background" fill="#282a36" stroke="none"/>
+  <text style="font-size:20px" class="s185d7a_role-title s185d7a_filtered-1" transform="translate(94.6777 65.127)" fill="#bd93f9" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="20px" font-weight="700">Night mode</text>
 </svg>

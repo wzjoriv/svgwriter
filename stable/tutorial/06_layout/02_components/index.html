@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>6.2 Components - svgwriter</title>
+        <title>6.2 Components - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../../../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.52.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/06_layout/02_components/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/06_layout/02_components/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/06_layout/02_components/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/06_layout/02_components/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,35 +491,35 @@
         <article role="main" id="furo-main-content">
           <section id="components">
 <span id="62-components"></span><h1>6.2 Components<a class="headerlink" href="#components" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/06_layout/02_components/components.ipynb"><code class="docutils literal notranslate"><span class="pre">components.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/06_layout/02_components/components.py"><code class="docutils literal notranslate"><span class="pre">components.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/06_layout/02_components">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/06_layout/02_components/components.ipynb"><code class="docutils literal notranslate"><span class="pre">components.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/06_layout/02_components/components.py"><code class="docutils literal notranslate"><span class="pre">components.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/06_layout/02_components">the lesson folder</a></p>
 <p>You will build: a dial of your own as a component class that redraws when you change it, saved to a file
 and opened again as the same class, a label made by a function component, plus objects from your own code
 that draw themselves.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">components.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">components.ipynb</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 </pre></div>
 </div>
-<p>Make your own shape with <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> on a <code class="docutils literal notranslate"><span class="pre">svg.Group</span></code> subclass. The annotated class attributes are
+<p>Make your own shape with <code class="docutils literal notranslate"><span class="pre">&#64;vs.component</span></code> on a <code class="docutils literal notranslate"><span class="pre">vs.Group</span></code> subclass. The annotated class attributes are
 its parameters, and <code class="docutils literal notranslate"><span class="pre">draw()</span></code> returns the pieces, here by name: <code class="docutils literal notranslate"><span class="pre">ring</span></code>, <code class="docutils literal notranslate"><span class="pre">arc</span></code> and <code class="docutils literal notranslate"><span class="pre">label</span></code>. The colored
 arc is a dashed ring: one dash as long as <em>value</em> of the ring’s length, then a gap for the rest.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">FONT</span> <span class="o">=</span> <span class="s2">"Arial, Helvetica, sans-serif"</span>
 <span class="n">RING</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="mi">42</span>  <span class="c1"># the length of a ring of radius 42</span>
 
 
-<span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"tutorial.dial"</span><span class="p">,</span> <span class="n">preview</span><span class="o">=</span><span class="p">{</span><span class="s2">"value"</span><span class="p">:</span> <span class="mf">0.72</span><span class="p">})</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Dial</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">):</span>
+<span class="nd">@vs</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"tutorial.dial"</span><span class="p">,</span> <span class="n">preview</span><span class="o">=</span><span class="p">{</span><span class="s2">"value"</span><span class="p">:</span> <span class="mf">0.72</span><span class="p">})</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Dial</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Group</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""A round dial showing *value* from 0 to 1."""</span>
 
     <span class="n">value</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span>
     <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"#0ea5e9"</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">]:</span>
-        <span class="n">ring</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
-        <span class="n">arc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">draw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">vs</span><span class="o">.</span><span class="n">Element</span><span class="p">]:</span>
+        <span class="n">ring</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+        <span class="n">arc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">color</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>
                          <span class="n">stroke_dasharray</span><span class="o">=</span><span class="p">(</span><span class="n">RING</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">RING</span><span class="p">),</span> <span class="n">transform</span><span class="o">=</span><span class="s2">"rotate(-90 50 50)"</span><span class="p">)</span>
-        <span class="n">label</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0f172a"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">)</span>
+        <span class="n">label</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="si">:</span><span class="s2">.0%</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0f172a"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">)</span>
         <span class="n">label</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">ring</span><span class="o">.</span><span class="n">center</span>
         <span class="k">return</span> <span class="p">{</span><span class="s2">"ring"</span><span class="p">:</span> <span class="n">ring</span><span class="p">,</span> <span class="s2">"arc"</span><span class="p">:</span> <span class="n">arc</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">:</span> <span class="n">label</span><span class="p">}</span>
 
@@ -540,8 +540,8 @@ through every redraw: here the label turns bold, then the value changes.</p>
 <a class="reference internal image-reference" href="../../../_images/05-120.svg"><img alt="Figure 2 of Components" class="align-center" src="../../../_images/05-120.svg" style="width: 200px;" />
 </a>
 <p>Use it like any shape: put a few in a row, add the row to a document and save the file.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"default"</span><span class="p">)</span>
-<span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">Dial</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">((</span><span class="mf">0.25</span><span class="p">,</span> <span class="s2">"#f43f5e"</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.6</span><span class="p">,</span> <span class="s2">"#f59e0b"</span><span class="p">),</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"default"</span><span class="p">)</span>
+<span class="n">row</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">Dial</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="n">color</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">((</span><span class="mf">0.25</span><span class="p">,</span> <span class="s2">"#f43f5e"</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.6</span><span class="p">,</span> <span class="s2">"#f59e0b"</span><span class="p">),</span>
                                                                  <span class="p">(</span><span class="mf">0.9</span><span class="p">,</span> <span class="s2">"#10b981"</span><span class="p">))),</span>
                  <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f8fafc"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
@@ -553,7 +553,7 @@ through every redraw: here the label turns bold, then the value changes.</p>
 </a>
 <p>Open the file again: the dials come back as <code class="docutils literal notranslate"><span class="pre">Dial</span></code> objects, with their values, not a pile of circles.
 Every other program sees an ordinary SVG group.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">opened</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"02_dials.svg"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">opened</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"02_dials.svg"</span><span class="p">)</span>
 <span class="n">dials</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">opened</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">slots</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">([</span><span class="nb">type</span><span class="p">(</span><span class="n">element</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">dials</span><span class="p">],</span> <span class="n">dials</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
 </pre></div>
@@ -567,29 +567,29 @@ by the next redraw, so take a plain copy first: <code class="docutils literal no
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">flat</span> <span class="o">=</span> <span class="n">dials</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">plain</span><span class="p">()</span>
 <span class="k">del</span> <span class="n">flat</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>            <span class="c1"># drop the gray ring, for good</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">flat</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">flat</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">([</span><span class="nb">type</span><span class="p">(</span><span class="n">element</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"02_dials.svg"</span><span class="p">,</span> <span class="n">plain</span><span class="o">=</span><span class="kc">True</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">([</span><span class="nb">type</span><span class="p">(</span><span class="n">element</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"02_dials.svg"</span><span class="p">,</span> <span class="n">plain</span><span class="o">=</span><span class="kc">True</span><span class="p">)])</span>
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Group 2
 ['Group']
 </pre></div>
 </div>
-<p>A function can be a component too. <code class="docutils literal notranslate"><span class="pre">&#64;svg.component</span></code> records each call, so the file keeps the arguments
+<p>A function can be a component too. <code class="docutils literal notranslate"><span class="pre">&#64;vs.component</span></code> records each call, so the file keeps the arguments
 and opening it calls the function again. The name in quotes is what the file saves. Returning a mapping
 names the pieces, so the label gets <code class="docutils literal notranslate"><span class="pre">parts</span></code> like the dial.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"tutorial.tag"</span><span class="p">,</span> <span class="n">preview</span><span class="o">=</span><span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Draft"</span><span class="p">})</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">tag</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"#6366f1"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">Element</span><span class="p">]:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@vs</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"tutorial.tag"</span><span class="p">,</span> <span class="n">preview</span><span class="o">=</span><span class="p">{</span><span class="s2">"text"</span><span class="p">:</span> <span class="s2">"Draft"</span><span class="p">})</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">tag</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"#6366f1"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">vs</span><span class="o">.</span><span class="n">Element</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""A rounded label."""</span>
-    <span class="n">pill</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
-    <span class="n">words</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">)</span>
+    <span class="n">pill</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
+    <span class="n">words</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">)</span>
     <span class="n">words</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">pill</span><span class="o">.</span><span class="n">center</span>
     <span class="k">return</span> <span class="p">{</span><span class="s2">"pill"</span><span class="p">:</span> <span class="n">pill</span><span class="p">,</span> <span class="s2">"words"</span><span class="p">:</span> <span class="n">words</span><span class="p">}</span>
 
 
 <span class="n">shipped</span> <span class="o">=</span> <span class="n">tag</span><span class="p">(</span><span class="s2">"Shipped"</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#10b981"</span><span class="p">)</span>
 <span class="n">shipped</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">pill</span><span class="o">.</span><span class="n">stroke</span> <span class="o">=</span> <span class="s2">"#065f46"</span>
-<span class="n">tags</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"default"</span><span class="p">)</span>
-<span class="n">tags</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">tag</span><span class="p">(</span><span class="s2">"Draft"</span><span class="p">),</span> <span class="n">shipped</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">6</span><span class="p">))</span>
+<span class="n">tags</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"default"</span><span class="p">)</span>
+<span class="n">tags</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">tag</span><span class="p">(</span><span class="s2">"Draft"</span><span class="p">),</span> <span class="n">shipped</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">6</span><span class="p">))</span>
 <span class="n">tags</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"02_tags.svg"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">open</span><span class="p">(</span><span class="s2">"02_tags.svg"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s1">'"tutorial.tag"'</span><span class="p">),</span> <span class="s2">"tags saved with their arguments"</span><span class="p">)</span>
 <span class="n">tags</span>
@@ -600,7 +600,7 @@ names the pieces, so the label gets <code class="docutils literal notranslate"><
 </div>
 <a class="reference internal image-reference" href="../../../_images/13-19.svg"><img alt="Figure 4 of Components" class="align-center" src="../../../_images/13-19.svg" style="width: 213px;" />
 </a>
-<p>Your own classes can also draw themselves without subclassing: a <code class="docutils literal notranslate"><span class="pre">__svgwriter__</span></code> method returns what to
+<p>Your own classes can also draw themselves without subclassing: a <code class="docutils literal notranslate"><span class="pre">__vecscript__</span></code> method returns what to
 draw, and <code class="docutils literal notranslate"><span class="pre">add</span></code> accepts the object.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Thermometer</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A thermometer reading *degrees* from 0 to 40."""</span>
@@ -608,11 +608,11 @@ draw, and <code class="docutils literal notranslate"><span class="pre">add</span
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">degrees</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">degrees</span> <span class="o">=</span> <span class="n">degrees</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">__vecscript__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">vs</span><span class="o">.</span><span class="n">Group</span><span class="p">:</span>
         <span class="n">level</span> <span class="o">=</span> <span class="mi">80</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">degrees</span> <span class="o">/</span> <span class="mi">40</span>
-        <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">),</span>
-                         <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">90</span> <span class="o">-</span> <span class="n">level</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#ef4444"</span><span class="p">),</span>
-                         <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">96</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#ef4444"</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">vs</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">),</span>
+                         <span class="n">vs</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">14</span><span class="p">,</span> <span class="mi">90</span> <span class="o">-</span> <span class="n">level</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">level</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#ef4444"</span><span class="p">),</span>
+                         <span class="n">vs</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">96</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#ef4444"</span><span class="p">))</span>
 </pre></div>
 </div>
 <p>Objects that show themselves in Jupyter with <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code> or <code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code> work too, and so does a plain
@@ -629,10 +629,10 @@ numpy array of colors. The last item is a dial taken from the opened file. A row
 <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">mgrid</span><span class="p">[</span><span class="mi">0</span><span class="p">:</span><span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">:</span><span class="mi">64</span><span class="p">]</span> <span class="o">/</span> <span class="mi">63</span>
 <span class="n">heat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">dstack</span><span class="p">([</span><span class="n">u</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">u</span> <span class="o">*</span> <span class="n">v</span><span class="p">])</span>
 
-<span class="n">board</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"default"</span><span class="p">)</span>
+<span class="n">board</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="s2">"default"</span><span class="p">)</span>
 <span class="n">picture</span> <span class="o">=</span> <span class="n">board</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">heat</span><span class="p">)</span>
 <span class="n">picture</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span>
-<span class="n">board</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">Thermometer</span><span class="p">(</span><span class="mi">28</span><span class="p">),</span> <span class="n">Swatch</span><span class="p">(),</span> <span class="n">picture</span><span class="p">,</span> <span class="n">dials</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">clone</span><span class="p">(),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
+<span class="n">board</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">Thermometer</span><span class="p">(</span><span class="mi">28</span><span class="p">),</span> <span class="n">Swatch</span><span class="p">(),</span> <span class="n">picture</span><span class="p">,</span> <span class="n">dials</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">clone</span><span class="p">(),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
                      <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f8fafc"</span><span class="p">))</span>
 <span class="n">board</span>
 </pre></div>
@@ -695,15 +695,15 @@ gradients once and reuses them.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=8a7e390f"></script>
+</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=416ed1e6"></script>
-    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../../../_static/navigation.js?v=6ccee884"></script>
+    <script src="../../../_static/replay.js?v=6d11a48d"></script>
+    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../../../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

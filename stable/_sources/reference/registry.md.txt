@@ -1,27 +1,27 @@
 # Registries
 
-Everything svgwriter looks up by name lives in a registry under `svg.registry.<kind>`.
+Everything vecscript looks up by name lives in a registry under `vs.registry.<kind>`.
 {doc}`../development/registries` lists every registry, what one entry is and where it shows up; the
 {doc}`extending guides <../guides/extending/index>` walk through writing entries and shipping them in a package.
 
 ## The shared API
 
 Every registry is a `Registry`: `name=` and `replace=` on registering, then `list()`, `get(name)` and
-`unregister(name)`. An unknown name raises `svg.errors.UnknownNameError` with the closest names.
+`unregister(name)`. An unknown name raises `vs.errors.UnknownNameError` with the closest names.
 
 ```{eval-rst}
-.. autoclass:: svgwriter.registry.Registry
+.. autoclass:: vecscript.registry.Registry
    :members: register, list, get, find, unregister
 
-.. autoclass:: svgwriter.Catalog
+.. autoclass:: vecscript.Catalog
    :members: list, get, find
 
-.. automodule:: svgwriter.library.registry
+.. automodule:: vecscript.library.registry
    :members:
 
-.. autoclass:: svgwriter.model.color._registry.SpaceRegistry
+.. autoclass:: vecscript.model.color._registry.SpaceRegistry
    :members: __call__, add
 
-.. autoclass:: svgwriter.model.color._registry.ProfileRegistry
+.. autoclass:: vecscript.model.color._registry.ProfileRegistry
    :members: __call__, add
 ```

@@ -20,20 +20,20 @@ operations like any other element.
 | `wave` | `wave(x, y, width, *, amplitude, wavelength, kind="sine")` | `Path` |
 
 `doc.paths` reaches the same shapes and adds the result where the document is building: `doc.paths.heart(...)`
-is `doc.add(svg.paths.heart(...))`, and every group has it too (`group.paths.star(...)`). Shape classes
+is `doc.add(vs.paths.heart(...))`, and every group has it too (`group.paths.star(...)`). Shape classes
 and shapes you register appear there as well, and editors see each shape's arguments and result.
 
 ```python
-import svgwriter as svg
-from svgwriter import paths
+import vecscript as vs
+from vecscript import paths
 
-doc = svg.Document(240, 120)
+doc = vs.Document(240, 120)
 doc.paths.callout(10, 10, 120, 50, tail=(40, 100), fill="white", stroke="black")
 doc.paths.heart(180, 40, 50, fill="crimson")
 doc.paths.wave(10, 100, 220, amplitude=6, wavelength=40, stroke="steelblue")
 hexagon = paths.regular_polygon(180, 85, 14, 6, corner_radius=3, fill="gold")
 cutout = hexagon - paths.cross(180, 85, 14)
-svg.show(doc, hexagon, cutout)
+vs.show(doc, hexagon, cutout)
 ```
 
 `rounded_rect` takes one `radius` for every corner or four, `(top_left, top_right, bottom_right,
@@ -41,9 +41,9 @@ bottom_left)`; radii that do not fit shrink together, as CSS `border-radius` doe
 pill.
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 
-doc = svg.Document(200, 60)
+doc = vs.Document(200, 60)
 card = doc.paths.rounded_rect(10, 10, 80, 40, corner_radius=8, fill="white", stroke="black")
 tab = doc.paths.rounded_rect(110, 10, 80, 40, corner_radius=(12, 12, 0, 0), fill="steelblue")
 pill = doc.paths.rounded_rect(10, 52, 180, 6, corner_radius=100, fill="gold")
@@ -67,10 +67,10 @@ path or polygon, so every export format draws it. `paths.star(..., parametric=Tr
 `paths.regular_polygon(..., parametric=True)` return a `Star`. Angles are in degrees.
 
 ```python
-import svgwriter as svg
-from svgwriter import paths
+import vecscript as vs
+from vecscript import paths
 
-doc = svg.Document(200, 100)
+doc = vs.Document(200, 100)
 star = doc.paths.Star(50, 50, 30, 12, tips=5, fill="gold")
 hexagon = doc.paths.regular_polygon(150, 50, 25, 6, parametric=True, fill="teal")
 wheel = doc.paths.Gear(150, 50, 12, teeth=8, fill="slategray")
@@ -94,42 +94,42 @@ element).
 
 ## Your own presets
 
-A shape preset is a function that returns an element. Decorating it with `@svg.registry.shape`
-registers it under the function's name (or `name=`) beside the built-in shapes (the list behind `svgwriter shapes`), and checks at call time
+A shape preset is a function that returns an element. Decorating it with `@vs.registry.shape`
+registers it under the function's name (or `name=`) beside the built-in shapes (the list behind `vecscript shapes`), and checks at call time
 that it really returns an element. A taken name raises `ValueError` naming the function that owns it,
-built-in shapes included; `replace=True` replaces one on purpose. `svg.registry.shape(role="shape")`
+built-in shapes included; `replace=True` replaces one on purpose. `vs.registry.shape(role="shape")`
 gives the built elements a theme role; `role=None` leaves them unthemed.
 
 ```python
 from typing import Any
 
-import svgwriter as svg
+import vecscript as vs
 
 
-@svg.registry.shape
-def badge(cx: float, cy: float, r: float, **kwargs: Any) -> svg.Group:
-    ring = svg.Circle(cx, cy, r, fill="none", stroke="black")
-    dot = svg.Circle(cx, cy, r / 3, **kwargs)
-    return svg.Group(ring, dot)
+@vs.registry.shape
+def badge(cx: float, cy: float, r: float, **kwargs: Any) -> vs.Group:
+    ring = vs.Circle(cx, cy, r, fill="none", stroke="black")
+    dot = vs.Circle(cx, cy, r / 3, **kwargs)
+    return vs.Group(ring, dot)
 
 
-print("badge" in svg.registry.shape.list(), badge(10, 10, 6, fill="gold").tag)
-make = svg.registry.shape.get("badge")
-svg.registry.shape.unregister("badge")
+print("badge" in vs.registry.shape.list(), badge(10, 10, 6, fill="gold").tag)
+make = vs.registry.shape.get("badge")
+vs.registry.shape.unregister("badge")
 ```
 
 Follow the conventions of the built-in presets so yours feel the same: position and size as
 positional arguments, options as keyword-only arguments, and style attributes passed through
-`**kwargs` to the element. A package can publish presets by defining them with `svg.registry.shape` in a
-module; importing that module registers them. `svg.registry.shape.get(name)` then looks a preset up by
-name, and `svg.registry.shape.list()` lists everything available. Animation presets work the same way
+`**kwargs` to the element. A package can publish presets by defining them with `vs.registry.shape` in a
+module; importing that module registers them. `vs.registry.shape.get(name)` then looks a preset up by
+name, and `vs.registry.shape.list()` lists everything available. Animation presets work the same way
 (see the [animation guide](../guides/animation.md)), and so do patterns, filters, gradients, markers and
 effects (see the [Presets guide](../guides/presets.md)).
 
 ## Preset functions
 
 ```{eval-rst}
-.. automodule:: svgwriter.library.paths
+.. automodule:: vecscript.library.paths
    :members:
 ```
 

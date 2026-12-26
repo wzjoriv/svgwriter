@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Working with Inkscape files - svgwriter</title>
+        <title>Working with Inkscape files - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.52.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/inkscape.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/guides/inkscape.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/inkscape.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/guides/inkscape.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -493,11 +493,11 @@
 <h1>Working with Inkscape files<a class="headerlink" href="#working-with-inkscape-files" title="Link to this heading">¶</a></h1>
 <p>Drawings saved by Inkscape open as ordinary documents and save back with everything Inkscape stores
 alongside the SVG: layers, object names, editable stars and arcs, connectors, guides, path effects and
-export settings. Layers, guides, connectors and names are general svgwriter features that every document
+export settings. Layers, guides, connectors and names are general vecscript features that every document
 has (<a class="reference internal" href="documents.html#layers"><span class="std std-ref">Layers</span></a>, <a class="reference internal" href="documents.html#guides"><span class="std std-ref">Guides</span></a>, <a class="reference internal" href="documents.html#connectors"><span class="std std-ref">Connectors</span></a>);
 SVG files store them the way Inkscape does. The <code class="docutils literal notranslate"><span class="pre">inkscape:</span></code> and <code class="docutils literal notranslate"><span class="pre">sodipodi:</span></code> attributes keep their prefixes, declared once on the
-root, so the file reads the same in Inkscape after svgwriter has edited it.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+root, so the file reads the same in Inkscape after vecscript has edited it.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
 <span class="n">INKSCAPE_FILE</span> <span class="o">=</span> <span class="s2">"""&lt;svg xmlns="http://www.w3.org/2000/svg" width="200mm" height="100mm" viewBox="0 0 200 100"</span>
 <span class="s2">     xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"</span>
@@ -516,10 +516,10 @@ root, so the file reads the same in Inkscape after svgwriter has edited it.</p>
 <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"drawing.svg"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">handle</span><span class="p">:</span>
     <span class="n">handle</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">INKSCAPE_FILE</span><span class="p">)</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"drawing.svg"</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"drawing.svg"</span><span class="p">)</span>
 <span class="n">doc</span><span class="p">[</span><span class="s2">"Logo"</span><span class="p">]</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span>                 <span class="c1"># found by its Inkscape label</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">layers</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">guides</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-<span class="n">shapes</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="s2">"Shapes"</span><span class="p">]</span>          <span class="c1"># an svg.Layer: name, visible and locked</span>
+<span class="n">shapes</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="s2">"Shapes"</span><span class="p">]</span>          <span class="c1"># an vs.Layer: name, visible and locked</span>
 <span class="n">shapes</span><span class="o">.</span><span class="n">locked</span> <span class="o">=</span> <span class="kc">True</span>                   <span class="c1"># sodipodi:insensitive, as Inkscape's lock</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"drawing.svg"</span><span class="p">)</span>                <span class="c1"># still an Inkscape drawing</span>
 <span class="n">doc</span>
@@ -536,9 +536,9 @@ root, so the file reads the same in Inkscape after svgwriter has edited it.</p>
 <p>Inkscape names objects with <code class="docutils literal notranslate"><span class="pre">inkscape:label</span></code> (the name in its Objects panel). <code class="docutils literal notranslate"><span class="pre">element.label</span></code> reads and
 sets it, and <code class="docutils literal notranslate"><span class="pre">doc[&quot;name&quot;]</span></code> looks for an id first and then for a label, so names chosen in Inkscape work
 in code. A label shared by several elements raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code>; give those elements ids instead.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 <span class="n">sun</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
 <span class="n">sun</span><span class="o">.</span><span class="n">label</span> <span class="o">=</span> <span class="s2">"Sun"</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="p">[</span><span class="s2">"Sun"</span><span class="p">]</span> <span class="ow">is</span> <span class="n">sun</span><span class="p">,</span> <span class="s2">"Sun"</span> <span class="ow">in</span> <span class="n">doc</span><span class="p">)</span>
@@ -556,13 +556,13 @@ in code. A label shared by several elements raises <code class="docutils literal
 <section id="rotation-centers">
 <h2>Rotation centers<a class="headerlink" href="#rotation-centers" title="Link to this heading">¶</a></h2>
 <p>When an object’s rotation center was moved in Inkscape (<code class="docutils literal notranslate"><span class="pre">inkscape:transform-center-x</span></code> and <code class="docutils literal notranslate"><span class="pre">-y</span></code>), it
-becomes the element’s <a class="reference internal" href="../reference/elements.html#svgwriter.model.elements.Transformable.anchor" title="svgwriter.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>, so <code class="docutils literal notranslate"><span class="pre">rotate</span></code>, <code class="docutils literal notranslate"><span class="pre">scale</span></code> and
+becomes the element’s <a class="reference internal" href="../reference/elements.html#vecscript.model.elements.Transformable.anchor" title="vecscript.model.elements.Transformable.anchor"><code class="xref py py-attr docutils literal notranslate"><span class="pre">anchor</span></code></a>, so <code class="docutils literal notranslate"><span class="pre">rotate</span></code>, <code class="docutils literal notranslate"><span class="pre">scale</span></code> and
 animations turn around the same point. Writing an Inkscape document stores the anchor back for Inkscape.
 Inkscape keeps the center as an offset from the middle of the bounding box, in user units with y pointing
-up; svgwriter converts both ways.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+up; vecscript converts both ways.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 <span class="k">with</span> <span class="n">doc</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s2">"Parts"</span><span class="p">):</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#ccc"</span><span class="p">)</span>                <span class="c1"># the arm before it turns, as a ghost</span>
     <span class="n">arm</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">50</span><span class="p">))</span>     <span class="c1"># pivot on the left edge</span>
@@ -581,14 +581,14 @@ up; svgwriter converts both ways.</p>
 <section id="stars-polygons-and-arcs">
 <h2>Stars, polygons and arcs<a class="headerlink" href="#stars-polygons-and-arcs" title="Link to this heading">¶</a></h2>
 <p>Inkscape draws stars, polygons, ellipses and pie slices as paths with their parameters alongside
-(<code class="docutils literal notranslate"><span class="pre">sodipodi:type=&quot;star&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;arc&quot;</span></code>). These are svgwriter’s own
+(<code class="docutils literal notranslate"><span class="pre">sodipodi:type=&quot;star&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;arc&quot;</span></code>). These are vecscript’s own
 <a class="reference internal" href="../reference/paths.html#shapes-that-keep-their-parameters"><span class="std std-ref">shapes that keep their parameters</span></a>: opening a
-file reads them as <code class="docutils literal notranslate"><span class="pre">svg.paths.Star</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.paths.Arc</span></code>, the way layers open as <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code> and connectors as
-<code class="docutils literal notranslate"><span class="pre">svg.Connector</span></code>, and the parameters are saved back so they stay editable with Inkscape’s tools.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+file reads them as <code class="docutils literal notranslate"><span class="pre">vs.paths.Star</span></code> and <code class="docutils literal notranslate"><span class="pre">vs.paths.Arc</span></code>, the way layers open as <code class="docutils literal notranslate"><span class="pre">vs.Layer</span></code> and connectors as
+<code class="docutils literal notranslate"><span class="pre">vs.Connector</span></code>, and the parameters are saved back so they stay editable with Inkscape’s tools.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"drawing.svg"</span><span class="p">)</span>
-<span class="n">star</span> <span class="o">=</span> <span class="n">doc</span><span class="p">[</span><span class="s2">"Logo"</span><span class="p">]</span>                      <span class="c1"># a svg.paths.Star</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"drawing.svg"</span><span class="p">)</span>
+<span class="n">star</span> <span class="o">=</span> <span class="n">doc</span><span class="p">[</span><span class="s2">"Logo"</span><span class="p">]</span>                      <span class="c1"># a vs.paths.Star</span>
 <span class="n">star</span><span class="o">.</span><span class="n">tips</span> <span class="o">=</span> <span class="mi">6</span>                          <span class="c1"># redrawn, still an Inkscape star</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"drawing.svg"</span><span class="p">)</span>
 <span class="n">doc</span>
@@ -597,21 +597,21 @@ file reads them as <code class="docutils literal notranslate"><span class="pre">
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-inkscape-3-0.svg" />
 </figure>
-<p>A path that carries the parameters but was built some other way (<code class="docutils literal notranslate"><span class="pre">svg.Path(...,</span> <span class="pre">attributes={&quot;sodipodi:type&quot;:</span> <span class="pre">&quot;star&quot;,</span> <span class="pre">...})</span></code>, or parsed by another tool) becomes one with <code class="docutils literal notranslate"><span class="pre">svg.paths.parametric(path)</span></code>.</p>
+<p>A path that carries the parameters but was built some other way (<code class="docutils literal notranslate"><span class="pre">vs.Path(...,</span> <span class="pre">attributes={&quot;sodipodi:type&quot;:</span> <span class="pre">&quot;star&quot;,</span> <span class="pre">...})</span></code>, or parsed by another tool) becomes one with <code class="docutils literal notranslate"><span class="pre">vs.paths.parametric(path)</span></code>.</p>
 </section>
 <section id="export-hints">
 <h2>Export hints<a class="headerlink" href="#export-hints" title="Link to this heading">¶</a></h2>
 <p>Export hints are what Inkscape alone remembers about exporting. An
-<a class="reference internal" href="../reference/export.html#svgwriter.formats.inkscape.ExportHints" title="svgwriter.formats.inkscape.ExportHints"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExportHints</span></code></a> holds three: <code class="docutils literal notranslate"><span class="pre">dpi</span></code>, the bitmap resolution
+<a class="reference internal" href="../reference/export.html#vecscript.formats.inkscape.ExportHints" title="vecscript.formats.inkscape.ExportHints"><code class="xref py py-class docutils literal notranslate"><span class="pre">ExportHints</span></code></a> holds three: <code class="docutils literal notranslate"><span class="pre">dpi</span></code>, the bitmap resolution
 (<code class="docutils literal notranslate"><span class="pre">inkscape:export-xdpi</span></code>); <code class="docutils literal notranslate"><span class="pre">filename</span></code>, where Inkscape last exported; and <code class="docutils literal notranslate"><span class="pre">units</span></code>, the unit its rulers show.
 <code class="docutils literal notranslate"><span class="pre">export_hints(doc)</span></code> reads them and <code class="docutils literal notranslate"><span class="pre">set_export_hints(doc,</span> <span class="pre">hints)</span></code> stores them; they live in
-<code class="docutils literal notranslate"><span class="pre">svgwriter.formats.inkscape</span></code>, with the other Inkscape-only settings. Raster exports
+<code class="docutils literal notranslate"><span class="pre">vecscript.formats.inkscape</span></code>, with the other Inkscape-only settings. Raster exports
 (<code class="docutils literal notranslate"><span class="pre">doc.save(&quot;a.png&quot;)</span></code>, JPEG, WebP, BMP) use the stored resolution when no <code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">dpi</span></code> or <code class="docutils literal notranslate"><span class="pre">pixels</span></code> is
 given.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.formats.inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExportHints</span><span class="p">,</span> <span class="n">export_hints</span><span class="p">,</span> <span class="n">set_export_hints</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">vecscript.formats.inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExportHints</span><span class="p">,</span> <span class="n">export_hints</span><span class="p">,</span> <span class="n">set_export_hints</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"seagreen"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"200 x 100 px"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
 <span class="n">set_export_hints</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">ExportHints</span><span class="p">(</span><span class="n">dpi</span><span class="o">=</span><span class="mi">192</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"mm"</span><span class="p">))</span>
@@ -631,19 +631,19 @@ given.</p>
 <section id="kept-as-they-are">
 <h2>Kept as they are<a class="headerlink" href="#kept-as-they-are" title="Link to this heading">¶</a></h2>
 <p>Path effects (<code class="docutils literal notranslate"><span class="pre">inkscape:path-effect</span></code>, <code class="docutils literal notranslate"><span class="pre">inkscape:original-d</span></code> and the <code class="docutils literal notranslate"><span class="pre">&lt;inkscape:path-effect&gt;</span></code> definitions),
-<code class="docutils literal notranslate"><span class="pre">sodipodi:namedview</span></code> settings (<code class="docutils literal notranslate"><span class="pre">svgwriter.formats.inkscape.namedview(doc.root)</span></code> returns the element), metadata (<code class="docutils literal notranslate"><span class="pre">rdf:</span></code>, <code class="docutils literal notranslate"><span class="pre">cc:</span></code>, <code class="docutils literal notranslate"><span class="pre">dc:</span></code>) and attributes of any other namespace are
-kept untouched, with the prefixes the file declared. svgwriter draws a path effect’s result (<code class="docutils literal notranslate"><span class="pre">d</span></code>), which is
+<code class="docutils literal notranslate"><span class="pre">sodipodi:namedview</span></code> settings (<code class="docutils literal notranslate"><span class="pre">vecscript.formats.inkscape.namedview(doc.root)</span></code> returns the element), metadata (<code class="docutils literal notranslate"><span class="pre">rdf:</span></code>, <code class="docutils literal notranslate"><span class="pre">cc:</span></code>, <code class="docutils literal notranslate"><span class="pre">dc:</span></code>) and attributes of any other namespace are
+kept untouched, with the prefixes the file declared. vecscript draws a path effect’s result (<code class="docutils literal notranslate"><span class="pre">d</span></code>), which is
 what Inkscape saved.</p>
 </section>
-<section id="svgwriter-inside-other-apps">
-<h2>svgwriter inside other apps<a class="headerlink" href="#svgwriter-inside-other-apps" title="Link to this heading">¶</a></h2>
-<p>svgwriter also runs inside drawing applications, so code, themes and exporters are a menu item away. Each
+<section id="vecscript-inside-other-apps">
+<h2>vecscript inside other apps<a class="headerlink" href="#vecscript-inside-other-apps" title="Link to this heading">¶</a></h2>
+<p>vecscript also runs inside drawing applications, so code, themes and exporters are a menu item away. Each
 app gets a thin adapter that speaks its extension protocol; the actions themselves live in
-<a class="reference internal" href="../reference/host.html#module-svgwriter.tools.host" title="svgwriter.tools.host"><code class="xref py py-mod docutils literal notranslate"><span class="pre">svgwriter.tools.host</span></code></a>, the same for every app: load the drawing the app hands over, run code on it,
-save it through svgwriter, apply a theme, and give the drawing back, with errors worded for the app’s
-error dialog (<a class="reference internal" href="../reference/errors.html#svgwriter.errors.HostError" title="svgwriter.errors.HostError"><code class="xref py py-class docutils literal notranslate"><span class="pre">HostError</span></code></a>). Inkscape is the first app; others can follow with
+<a class="reference internal" href="../reference/host.html#module-vecscript.tools.host" title="vecscript.tools.host"><code class="xref py py-mod docutils literal notranslate"><span class="pre">vecscript.tools.host</span></code></a>, the same for every app: load the drawing the app hands over, run code on it,
+save it through vecscript, apply a theme, and give the drawing back, with errors worded for the app’s
+error dialog (<a class="reference internal" href="../reference/errors.html#vecscript.errors.HostError" title="vecscript.errors.HostError"><code class="xref py py-class docutils literal notranslate"><span class="pre">HostError</span></code></a>). Inkscape is the first app; others can follow with
 an adapter of their own.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">host</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">vecscript.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">host</span>
 
 <span class="n">doc</span> <span class="o">=</span> <span class="n">host</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="sa">b</span><span class="s1">'&lt;svg xmlns="http://www.w3.org/2000/svg" width="100" height="50"&gt;&lt;rect id="box" width="40" height="20"/&gt;&lt;/svg&gt;'</span><span class="p">)</span>
 <span class="n">host</span><span class="o">.</span><span class="n">run_code</span><span class="p">(</span><span class="s1">'doc["box"].rotate(10)</span><span class="se">\n</span><span class="s1">doc.circle(70, 25, 10, fill="gold")'</span><span class="p">,</span> <span class="n">doc</span><span class="p">,</span> <span class="n">host</span><span class="o">.</span><span class="n">selected</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="p">[</span><span class="s2">"box"</span><span class="p">]))</span>
@@ -660,45 +660,45 @@ an adapter of their own.</p>
 read by <code class="docutils literal notranslate"><span class="pre">host.parse_options</span></code>), <code class="docutils literal notranslate"><span class="pre">host.write(doc)</span></code> gives the drawing back to the app as SVG bytes on standard
 output, and <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">host.reported_warnings():</span></code> collects warnings such as a missing font family and lists each
 once at the end, for the app’s message box. <a class="reference internal" href="../reference/host.html"><span class="doc">Other apps</span></a> documents each function.</p>
-<section id="apps-that-run-svgwriter-as-a-program">
-<h3>Apps that run svgwriter as a program<a class="headerlink" href="#apps-that-run-svgwriter-as-a-program" title="Link to this heading">¶</a></h3>
-<p>An app whose own Python cannot hold svgwriter (an editor, Krita, GIMP) runs the user’s Python instead:
-<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">svgwriter</span> <span class="pre">run</span> <span class="pre">SCRIPT</span> <span class="pre">--json</span></code>, with the script as a file or on standard input (<code class="docutils literal notranslate"><span class="pre">-</span></code>). The
+<section id="apps-that-run-vecscript-as-a-program">
+<h3>Apps that run vecscript as a program<a class="headerlink" href="#apps-that-run-vecscript-as-a-program" title="Link to this heading">¶</a></h3>
+<p>An app whose own Python cannot hold vecscript (an editor, Krita, GIMP) runs the user’s Python instead:
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">vecscript</span> <span class="pre">run</span> <span class="pre">SCRIPT</span> <span class="pre">--json</span></code>, with the script as a file or on standard input (<code class="docutils literal notranslate"><span class="pre">-</span></code>). The
 command runs the script, takes its <code class="docutils literal notranslate"><span class="pre">doc</span></code> (or <code class="docutils literal notranslate"><span class="pre">SCRIPT:NAME</span></code>, or the last picture it showed), and prints
 one JSON object: on success <code class="docutils literal notranslate"><span class="pre">{&quot;ok&quot;:</span> <span class="pre">true,</span> <span class="pre">&quot;outputs&quot;:</span> <span class="pre">[...],</span> <span class="pre">&quot;warnings&quot;:</span> <span class="pre">[...]}</span></code> with the SVG in
 <code class="docutils literal notranslate"><span class="pre">outputs[0][&quot;data&quot;]</span></code>, otherwise <code class="docutils literal notranslate"><span class="pre">{&quot;ok&quot;:</span> <span class="pre">false,</span> <span class="pre">&quot;error&quot;:</span> <span class="pre">{&quot;type&quot;,</span> <span class="pre">&quot;message&quot;,</span> <span class="pre">&quot;file&quot;,</span> <span class="pre">&quot;line&quot;,</span> <span class="pre">&quot;column&quot;,</span> <span class="pre">&quot;traceback&quot;}}</span></code> with the line and column in the user’s script, ready to mark in the editor. Add <code class="docutils literal notranslate"><span class="pre">-o</span> <span class="pre">drawing.png</span></code> (or <code class="docutils literal notranslate"><span class="pre">-f</span> <span class="pre">png</span></code>) for another format, and <code class="docutils literal notranslate"><span class="pre">--watch</span></code> to get a new report each time the file is
 saved. <a class="reference internal" href="../development/cli.html#run"><span class="std std-ref">The command line reference</span></a> lists every key and exit status.</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>svgwriter<span class="w"> </span>run<span class="w"> </span>card.py<span class="w"> </span>--json<span class="w"> </span>-f<span class="w"> </span>png
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>vecscript<span class="w"> </span>run<span class="w"> </span>card.py<span class="w"> </span>--json<span class="w"> </span>-f<span class="w"> </span>png
 </pre></div>
 </div>
 </section>
 <section id="inkscape">
 <h3>Inkscape<a class="headerlink" href="#inkscape" title="Link to this heading">¶</a></h3>
 <p>The <code class="docutils literal notranslate"><span class="pre">plugins/inkscape</span></code> folder of the repository (also attached to each release as
-<code class="docutils literal notranslate"><span class="pre">svgwriter-inkscape.zip</span></code>) adds four effects under <strong>Extensions &gt; svgwriter</strong>:</p>
+<code class="docutils literal notranslate"><span class="pre">vecscript-inkscape.zip</span></code>) adds four effects under <strong>Extensions &gt; vecscript</strong>:</p>
 <ul class="simple">
-<li><p><strong>Run svgwriter Code</strong> runs Python on the open drawing: <code class="docutils literal notranslate"><span class="pre">doc</span></code> is the drawing as a <code class="docutils literal notranslate"><span class="pre">Document</span></code>, <code class="docutils literal notranslate"><span class="pre">svg</span></code> the
-module, <code class="docutils literal notranslate"><span class="pre">selection</span></code> the selected objects. Write ordinary svgwriter code, such as
+<li><p><strong>Run vecscript Code</strong> runs Python on the open drawing: <code class="docutils literal notranslate"><span class="pre">doc</span></code> is the drawing as a <code class="docutils literal notranslate"><span class="pre">Document</span></code>, <code class="docutils literal notranslate"><span class="pre">vs</span></code> the
+module, <code class="docutils literal notranslate"><span class="pre">selection</span></code> the selected objects. Write ordinary vecscript code, such as
 <code class="docutils literal notranslate"><span class="pre">doc[&quot;title&quot;].animate.typewriter(duration=2)</span></code>, loops and functions; the result appears on the canvas, and
 Live preview shows it before you apply it. Errors appear with the failing line. The box runs Python with
 your permissions, so run only code you trust.</p></li>
-<li><p><strong>Save with svgwriter</strong> saves the drawing to any format svgwriter writes: PDF, PNG, JPEG, WebP, GIF,
+<li><p><strong>Save with vecscript</strong> saves the drawing to any format vecscript writes: PDF, PNG, JPEG, WebP, GIF,
 TIFF, video, HTML, PowerPoint (with animations), Word, Excel, TikZ, EPS, DXF, HPGL, G-code, icons or
 Excalidraw.</p></li>
-<li><p><strong>Apply svgwriter Theme</strong> styles objects that carry svgwriter roles with a built-in theme (its light or dark
+<li><p><strong>Apply vecscript Theme</strong> styles objects that carry vecscript roles with a built-in theme (its light or dark
 side, or following the viewer) or a <code class="docutils literal notranslate"><span class="pre">theme.toml</span></code>, and can give the selection a role first.</p></li>
-<li><p><strong>Insert svgwriter Icon</strong> adds one of the built-in icons (<a class="reference internal" href="icons.html"><span class="doc">Icons</span></a>) in a chosen size and color,
+<li><p><strong>Insert vecscript Icon</strong> adds one of the built-in icons (<a class="reference internal" href="icons.html"><span class="doc">Icons</span></a>) in a chosen size and color,
 centered on the selection or the page.</p></li>
 </ul>
 <p>Animations added from the code box are stored as SMIL in the drawing: Inkscape shows the first frame,
 keeps them when it saves, and the exporters play them (PowerPoint, GIF, HTML, APNG). Text is measured with
-svgwriter’s font fallback, so generic families (<code class="docutils literal notranslate"><span class="pre">sans-serif</span></code>, <code class="docutils literal notranslate"><span class="pre">serif</span></code>, <code class="docutils literal notranslate"><span class="pre">monospace</span></code>) resolve to fonts
+vecscript’s font fallback, so generic families (<code class="docutils literal notranslate"><span class="pre">sans-serif</span></code>, <code class="docutils literal notranslate"><span class="pre">serif</span></code>, <code class="docutils literal notranslate"><span class="pre">monospace</span></code>) resolve to fonts
 installed on Windows, macOS or Linux, and a missing family falls back with a warning rather than an error.</p>
 <p>To install, copy the folder’s <code class="docutils literal notranslate"><span class="pre">.inx</span></code> and <code class="docutils literal notranslate"><span class="pre">.py</span></code> files into a folder inside Inkscape’s user extensions
 folder (shown under <strong>Edit &gt; Preferences &gt; System</strong>) and restart Inkscape. The extensions need a Python
-with svgwriter: either set Inkscape’s <code class="docutils literal notranslate"><span class="pre">python-interpreter</span></code> preference to one, or set the
-<code class="docutils literal notranslate"><span class="pre">SVGWRITER_PYTHON</span></code> environment variable so only the svgwriter extensions use it
-(<code class="docutils literal notranslate"><span class="pre">host.interpreter()</span></code> prints the Python svgwriter runs in). The folder’s <code class="docutils literal notranslate"><span class="pre">README.md</span></code> has the details for
+with vecscript: either set Inkscape’s <code class="docutils literal notranslate"><span class="pre">python-interpreter</span></code> preference to one, or set the
+<code class="docutils literal notranslate"><span class="pre">VECSCRIPT_PYTHON</span></code> environment variable so only the vecscript extensions use it
+(<code class="docutils literal notranslate"><span class="pre">host.interpreter()</span></code> prints the Python vecscript runs in). The folder’s <code class="docutils literal notranslate"><span class="pre">README.md</span></code> has the details for
 each system.</p>
 </section>
 </section>
@@ -765,8 +765,8 @@ each system.</p>
 <li><a class="reference internal" href="#stars-polygons-and-arcs">Stars, polygons and arcs</a></li>
 <li><a class="reference internal" href="#export-hints">Export hints</a></li>
 <li><a class="reference internal" href="#kept-as-they-are">Kept as they are</a></li>
-<li><a class="reference internal" href="#svgwriter-inside-other-apps">svgwriter inside other apps</a><ul>
-<li><a class="reference internal" href="#apps-that-run-svgwriter-as-a-program">Apps that run svgwriter as a program</a></li>
+<li><a class="reference internal" href="#vecscript-inside-other-apps">vecscript inside other apps</a><ul>
+<li><a class="reference internal" href="#apps-that-run-vecscript-as-a-program">Apps that run vecscript as a program</a></li>
 <li><a class="reference internal" href="#inkscape">Inkscape</a></li>
 </ul>
 </li>
@@ -781,15 +781,15 @@ each system.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=8a7e390f"></script>
+</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=416ed1e6"></script>
-    <script src="../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../_static/navigation.js?v=6ccee884"></script>
+    <script src="../_static/replay.js?v=6d11a48d"></script>
+    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

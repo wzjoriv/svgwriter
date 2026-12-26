@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Optional extras - svgwriter</title>
+        <title>Optional extras - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.52.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/start/extras.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/start/extras.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/start/extras.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/start/extras.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,10 +491,10 @@
         <article role="main" id="furo-main-content">
           <section id="optional-extras">
 <h1>Optional extras<a class="headerlink" href="#optional-extras" title="Link to this heading">¶</a></h1>
-<p>The core of svgwriter installs with everything it needs. Extras add the libraries for one area each;
-install several at once with a comma, <code class="docutils literal notranslate"><span class="pre">&quot;pysvgwriter[office,plot]&quot;</span></code>. A feature whose extra is missing raises an
-error naming the command that adds it, and <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">doctor</span></code> lists what is installed (<a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>).</p>
-<p>svgwriter runs in Pyodide, in the browser (<a class="reference internal" href="installation.html"><span class="doc">Installation</span></a> says what works there and how to install it
+<p>The core of vecscript installs with everything it needs. Extras add the libraries for one area each;
+install several at once with a comma, <code class="docutils literal notranslate"><span class="pre">&quot;vecscript[office,plot]&quot;</span></code>. A feature whose extra is missing raises an
+error naming the command that adds it, and <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">doctor</span></code> lists what is installed (<a class="reference internal" href="installation.html"><span class="doc">Installation</span></a>).</p>
+<p>vecscript runs in Pyodide, in the browser (<a class="reference internal" href="installation.html"><span class="doc">Installation</span></a> says what works there and how to install it
 with micropip). Extras marked <strong>Not in Pyodide</strong> need something the browser cannot provide.</p>
 <ul>
 <li><p><strong>full</strong>: every extra below at once, for a machine that should have every feature. <strong>Not in Pyodide</strong>: it includes extras the browser cannot install; in Pyodide, add the extras you need one by one.</p>
@@ -502,14 +502,14 @@ with micropip). Extras marked <strong>Not in Pyodide</strong> need something the
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-0">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[full]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"vecscript[full]"</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-1">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[full]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"vecscript[full]"</span>
 </pre></div>
 </div>
 </div>
@@ -526,71 +526,71 @@ raster renderers work, the other two do not.</p>
 <input checked="checked" id="sd-tab-item-2" name="sd-tab-set-1" type="radio">
 <label aria-controls="sd-tab-item-2-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-2">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-2-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[3d]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"vecscript[3d]"</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-3" name="sd-tab-set-1" type="radio">
 <label aria-controls="sd-tab-item-3-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-3">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-3-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[3d]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"vecscript[3d]"</span>
 </pre></div>
 </div>
 </div>
 </div>
 </li>
-<li><p><strong>clipboard</strong>: <code class="docutils literal notranslate"><span class="pre">svg.clipboard</span></code> on macOS, through pyobjc’s Cocoa bindings (<a class="reference internal" href="../guides/clipboard.html"><span class="doc">Copy and paste through the clipboard</span></a>). Windows needs nothing extra, and Linux uses the <code class="docutils literal notranslate"><span class="pre">wl-clipboard</span></code> or <code class="docutils literal notranslate"><span class="pre">xclip</span></code> program; on those systems the extra installs nothing.
+<li><p><strong>clipboard</strong>: <code class="docutils literal notranslate"><span class="pre">vs.clipboard</span></code> on macOS, through pyobjc’s Cocoa bindings (<a class="reference internal" href="../guides/clipboard.html"><span class="doc">Copy and paste through the clipboard</span></a>). Windows needs nothing extra, and Linux uses the <code class="docutils literal notranslate"><span class="pre">wl-clipboard</span></code> or <code class="docutils literal notranslate"><span class="pre">xclip</span></code> program; on those systems the extra installs nothing.
 In Pyodide the page’s clipboard needs nothing extra: copy from a click or key press, and paste with
-<code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">svg.clipboard.paste_async()</span></code>, which the browser may ask the user to allow.</p>
+<code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">vs.clipboard.paste_async()</span></code>, which the browser may ask the user to allow.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-4" name="sd-tab-set-2" type="radio">
 <label aria-controls="sd-tab-item-4-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-4">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-4-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[clipboard]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"vecscript[clipboard]"</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-5" name="sd-tab-set-2" type="radio">
 <label aria-controls="sd-tab-item-5-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-5">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-5-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[clipboard]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"vecscript[clipboard]"</span>
 </pre></div>
 </div>
 </div>
 </div>
 </li>
-<li><p><strong>cli</strong>: arrow-key prompts in <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code> (preset, script or notebook, theme, page size) through <a class="reference external" href="https://questionary.readthedocs.io/">questionary</a>. Without it, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code> asks with a numbered menu.
+<li><p><strong>cli</strong>: arrow-key prompts in <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">new</span></code> (preset, script or notebook, theme, page size) through <a class="reference external" href="https://questionary.readthedocs.io/">questionary</a>. Without it, <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">new</span></code> asks with a numbered menu.
 <strong>Not in Pyodide</strong>: no terminal.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-6" name="sd-tab-set-3" type="radio">
 <label aria-controls="sd-tab-item-6-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-6">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-6-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[cli]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"vecscript[cli]"</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-7" name="sd-tab-set-3" type="radio">
 <label aria-controls="sd-tab-item-7-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-7">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-7-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[cli]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"vecscript[cli]"</span>
 </pre></div>
 </div>
 </div>
 </div>
 </li>
-<li><p><strong>code</strong>: syntax highlighting for <code class="docutils literal notranslate"><span class="pre">svg.CodeBlock</span></code> and the editor mockup (<a class="reference internal" href="../guides/mockups.html"><span class="doc">Device and window mockups</span></a>), through <a class="reference external" href="https://pygments.org/">Pygments</a>. Without it code is drawn plain, with a warning.</p>
+<li><p><strong>code</strong>: syntax highlighting for <code class="docutils literal notranslate"><span class="pre">vs.CodeBlock</span></code> and the editor mockup (<a class="reference internal" href="../guides/mockups.html"><span class="doc">Device and window mockups</span></a>), through <a class="reference external" href="https://pygments.org/">Pygments</a>. Without it code is drawn plain, with a warning.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-8" name="sd-tab-set-4" type="radio">
 <label aria-controls="sd-tab-item-8-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-8">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-8-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[code]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"vecscript[code]"</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-9" name="sd-tab-set-4" type="radio">
 <label aria-controls="sd-tab-item-9-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-9">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-9-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[code]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"vecscript[code]"</span>
 </pre></div>
 </div>
 </div>
@@ -601,24 +601,24 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-9-content">
 <input checked="checked" id="sd-tab-item-10" name="sd-tab-set-5" type="radio">
 <label aria-controls="sd-tab-item-10-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-10">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-10-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[fonts]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"vecscript[fonts]"</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-11" name="sd-tab-set-5" type="radio">
 <label aria-controls="sd-tab-item-11-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-11">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-11-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[fonts]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"vecscript[fonts]"</span>
 </pre></div>
 </div>
 </div>
 </div>
 </li>
-<li><p><strong>geo</strong>: maps (<a class="reference internal" href="../guides/maps.html"><span class="std std-doc">Maps</span></a>): <code class="docutils literal notranslate"><span class="pre">svg.geo.place(&quot;Heidelberg,</span> <span class="pre">Germany&quot;,</span> <span class="pre">dist=900)</span></code> fetches a town from
+<li><p><strong>geo</strong>: maps (<a class="reference internal" href="../guides/maps.html"><span class="std std-doc">Maps</span></a>): <code class="docutils literal notranslate"><span class="pre">vs.geo.place(&quot;Heidelberg,</span> <span class="pre">Germany&quot;,</span> <span class="pre">dist=900)</span></code> fetches a town from
 OpenStreetMap through <a class="reference external" href="https://osmnx.readthedocs.io/">osmnx</a>, which also brings geopandas; projections between
 coordinate systems through <a class="reference external" href="https://pyproj4.github.io/pyproj/">pyproj</a>, contour lines through
 <a class="reference external" href="https://contourpy.readthedocs.io/">contourpy</a>, and <code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;shapely&quot;)</span></code> through
-<a class="reference external" href="https://shapely.readthedocs.io/">shapely</a>. GeoJSON, WKT and maps of lon / lat data in svgwriter’s own local
+<a class="reference external" href="https://shapely.readthedocs.io/">shapely</a>. GeoJSON, WKT and maps of lon / lat data in vecscript’s own local
 projection need nothing extra.
 <strong>Not in Pyodide</strong>: osmnx downloads through <code class="docutils literal notranslate"><span class="pre">requests</span></code>, which cannot open connections from a browser page;
 shapely, pyproj and contourpy have Pyodide builds, so maps of data you already have work there.</p>
@@ -626,14 +626,14 @@ shapely, pyproj and contourpy have Pyodide builds, so maps of data you already h
 <input checked="checked" id="sd-tab-item-12" name="sd-tab-set-6" type="radio">
 <label aria-controls="sd-tab-item-12-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-12">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-12-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[geo]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"vecscript[geo]"</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-13" name="sd-tab-set-6" type="radio">
 <label aria-controls="sd-tab-item-13-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-13">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-13-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[geo]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"vecscript[geo]"</span>
 </pre></div>
 </div>
 </div>
@@ -645,51 +645,51 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-13-content">
 <input checked="checked" id="sd-tab-item-14" name="sd-tab-set-7" type="radio">
 <label aria-controls="sd-tab-item-14-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-14">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-14-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[graph]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"vecscript[graph]"</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-15" name="sd-tab-set-7" type="radio">
 <label aria-controls="sd-tab-item-15-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-15">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-15-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[graph]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"vecscript[graph]"</span>
 </pre></div>
 </div>
 </div>
 </div>
 </li>
-<li><p><strong>math</strong>: <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code> without a TeX install, through ziamath.</p>
+<li><p><strong>math</strong>: <code class="docutils literal notranslate"><span class="pre">vs.latex</span></code> without a TeX install, through ziamath.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-16" name="sd-tab-set-8" type="radio">
 <label aria-controls="sd-tab-item-16-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-16">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-16-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[math]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"vecscript[math]"</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-17" name="sd-tab-set-8" type="radio">
 <label aria-controls="sd-tab-item-17-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-17">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-17-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[math]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"vecscript[math]"</span>
 </pre></div>
 </div>
 </div>
 </div>
 </li>
-<li><p><strong>notebook</strong>: projects whose drawing is a notebook (<code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">--notebook</span></code>), run through nbclient and ipykernel (<a class="reference internal" href="../guides/projects.html"><span class="doc">Projects: a folder per design</span></a>).
+<li><p><strong>notebook</strong>: projects whose drawing is a notebook (<code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">new</span> <span class="pre">--notebook</span></code>), run through nbclient and ipykernel (<a class="reference internal" href="../guides/projects.html"><span class="doc">Projects: a folder per design</span></a>).
 <strong>Not in Pyodide</strong>: it starts a kernel as a separate process.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-18" name="sd-tab-set-9" type="radio">
 <label aria-controls="sd-tab-item-18-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-18">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-18-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[notebook]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"vecscript[notebook]"</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-19" name="sd-tab-set-9" type="radio">
 <label aria-controls="sd-tab-item-19-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-19">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-19-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[notebook]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"vecscript[notebook]"</span>
 </pre></div>
 </div>
 </div>
@@ -700,32 +700,32 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-19-content">
 <input checked="checked" id="sd-tab-item-20" name="sd-tab-set-10" type="radio">
 <label aria-controls="sd-tab-item-20-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-20">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-20-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[office]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"vecscript[office]"</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-21" name="sd-tab-set-10" type="radio">
 <label aria-controls="sd-tab-item-21-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-21">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-21-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[office]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"vecscript[office]"</span>
 </pre></div>
 </div>
 </div>
 </div>
 </li>
-<li><p><strong>plot</strong>: matplotlib figures as SVG (<code class="docutils literal notranslate"><span class="pre">doc.add(figure)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.draw_on(axes)</span></code>), matplotlib’s mathtext for <code class="docutils literal notranslate"><span class="pre">svg.latex</span></code>, and <a class="reference external" href="https://ziaplot.readthedocs.io/">ziaplot</a> plots as editable elements (<code class="docutils literal notranslate"><span class="pre">doc.add(plot)</span></code>).</p>
+<li><p><strong>plot</strong>: matplotlib figures as SVG (<code class="docutils literal notranslate"><span class="pre">doc.add(figure)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.draw_on(axes)</span></code>), matplotlib’s mathtext for <code class="docutils literal notranslate"><span class="pre">vs.latex</span></code>, and <a class="reference external" href="https://ziaplot.readthedocs.io/">ziaplot</a> plots as editable elements (<code class="docutils literal notranslate"><span class="pre">doc.add(plot)</span></code>).</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-22" name="sd-tab-set-11" type="radio">
 <label aria-controls="sd-tab-item-22-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-22">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-22-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[plot]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"vecscript[plot]"</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-23" name="sd-tab-set-11" type="radio">
 <label aria-controls="sd-tab-item-23-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-23">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-23-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[plot]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"vecscript[plot]"</span>
 </pre></div>
 </div>
 </div>
@@ -737,32 +737,32 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-23-content">
 <input checked="checked" id="sd-tab-item-24" name="sd-tab-set-12" type="radio">
 <label aria-controls="sd-tab-item-24-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-24">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-24-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[video]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"vecscript[video]"</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-25" name="sd-tab-set-12" type="radio">
 <label aria-controls="sd-tab-item-25-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-25">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-25-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[video]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"vecscript[video]"</span>
 </pre></div>
 </div>
 </div>
 </div>
 </li>
-<li><p><strong>widget</strong>: <a class="reference internal" href="../guides/widgets.html"><span class="doc">notebook panels</span></a> (<code class="docutils literal notranslate"><span class="pre">svg.explore</span></code>) through ipywidgets. Controls, sweeps and the controls of <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code> work without it.</p>
+<li><p><strong>widget</strong>: <a class="reference internal" href="../guides/widgets.html"><span class="doc">notebook panels</span></a> (<code class="docutils literal notranslate"><span class="pre">vs.explore</span></code>) through ipywidgets. Controls, sweeps and the controls of <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">preview</span></code> work without it.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-26" name="sd-tab-set-13" type="radio">
 <label aria-controls="sd-tab-item-26-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-26">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-26-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[widget]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"vecscript[widget]"</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-27" name="sd-tab-set-13" type="radio">
 <label aria-controls="sd-tab-item-27-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-27">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-27-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[widget]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"vecscript[widget]"</span>
 </pre></div>
 </div>
 </div>
@@ -820,15 +820,15 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-27-content">
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=8a7e390f"></script>
+</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=416ed1e6"></script>
-    <script src="../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../_static/navigation.js?v=6ccee884"></script>
+    <script src="../_static/replay.js?v=6d11a48d"></script>
+    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

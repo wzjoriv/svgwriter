@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>3.3 Color spaces and profiles - svgwriter</title>
+        <title>3.3 Color spaces and profiles - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../../../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.52.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/03_color_and_style/03_color_spaces/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/03_color_and_style/03_color_spaces/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/03_color_and_style/03_color_spaces/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/03_color_and_style/03_color_spaces/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,20 +491,20 @@
         <article role="main" id="furo-main-content">
           <section id="color-spaces-and-profiles">
 <span id="33-color-spaces-and-profiles"></span><h1>3.3 Color spaces and profiles<a class="headerlink" href="#color-spaces-and-profiles" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/03_color_and_style/03_color_spaces/color_spaces.ipynb"><code class="docutils literal notranslate"><span class="pre">color_spaces.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/03_color_and_style/03_color_spaces/color_spaces.py"><code class="docutils literal notranslate"><span class="pre">color_spaces.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/03_color_and_style/03_color_spaces">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/03_color_and_style/03_color_spaces/color_spaces.ipynb"><code class="docutils literal notranslate"><span class="pre">color_spaces.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/03_color_and_style/03_color_spaces/color_spaces.py"><code class="docutils literal notranslate"><span class="pre">color_spaces.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/03_color_and_style/03_color_spaces">the lesson folder</a></p>
 <p>You will build: a gamut card that shows a screen color too vivid for most screens brought into range, and
 bright screen colors beside how a printing press would show them, plus a color space of your own.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">color_spaces.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">color_spaces.ipynb</span></code>.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 </pre></div>
 </div>
 <p>A color space is a way of writing a color as numbers: sRGB as red, green and blue, OKLCH as lightness,
-chroma and hue, CMYK as four inks. <code class="docutils literal notranslate"><span class="pre">svg.colors.spaces</span></code> lists every space svgwriter knows, and <code class="docutils literal notranslate"><span class="pre">get</span></code> tells you
+chroma and hue, CMYK as four inks. <code class="docutils literal notranslate"><span class="pre">vs.colors.spaces</span></code> lists every space vecscript knows, and <code class="docutils literal notranslate"><span class="pre">get</span></code> tells you
 a space’s channels.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">spaces</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">spaces</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"oklch"</span><span class="p">)</span><span class="o">.</span><span class="n">channels</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">spaces</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">spaces</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"oklch"</span><span class="p">)</span><span class="o">.</span><span class="n">channels</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>['srgb', 'srgb-linear', 'display-p3', 'a98-rgb', 'rec2020', 'lab', 'oklab', 'xyz-d65', 'xyz-d50', 'hsl', 'hwb', 'lch', 'oklch', 'cmyk']
@@ -515,11 +515,11 @@ a space’s channels.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">FONT</span> <span class="o">=</span> <span class="s2">"Arial, Helvetica, sans-serif"</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">swatch</span><span class="p">(</span><span class="n">color</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">swatch</span><span class="p">(</span><span class="n">color</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">Color</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">vs</span><span class="o">.</span><span class="n">VStack</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A rounded chip of *color* with *label* and its hex value under it."""</span>
-    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">84</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">56</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">),</span>
-                      <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#334155"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">),</span>
-                      <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">color</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#64748b"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">),</span>
+    <span class="k">return</span> <span class="n">vs</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">84</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">56</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">),</span>
+                      <span class="n">vs</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#334155"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">),</span>
+                      <span class="n">vs</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">color</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#64748b"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">),</span>
                       <span class="n">gap</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -527,11 +527,11 @@ a space’s channels.</p>
 P3, the wider space of newer phones and laptops. The color keeps its own space and exact numbers, and
 <code class="docutils literal notranslate"><span class="pre">in_gamut</span></code> says it does not fit sRGB. Its <code class="docutils literal notranslate"><span class="pre">hex</span></code> simply clips each channel; <code class="docutils literal notranslate"><span class="pre">to_gamut()</span></code> instead lowers the
 chroma until it fits, which keeps the hue and lightness.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">green</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"color(display-p3 0 1 0)"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">green</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="s2">"color(display-p3 0 1 0)"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">green</span><span class="o">.</span><span class="n">space</span><span class="p">,</span> <span class="n">green</span><span class="o">.</span><span class="n">in_gamut</span><span class="p">,</span> <span class="n">green</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"oklch"</span><span class="p">))</span>
 <span class="n">fitted</span> <span class="o">=</span> <span class="n">green</span><span class="o">.</span><span class="n">to_gamut</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">fitted</span><span class="o">.</span><span class="n">to_css</span><span class="p">(</span><span class="s2">"display-p3"</span><span class="p">),</span> <span class="n">fitted</span><span class="o">.</span><span class="n">in_gamut</span><span class="p">)</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">swatch</span><span class="p">(</span><span class="n">green</span><span class="p">,</span> <span class="s2">"clipped"</span><span class="p">),</span> <span class="n">swatch</span><span class="p">(</span><span class="n">fitted</span><span class="p">,</span> <span class="s2">"to_gamut()"</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">swatch</span><span class="p">(</span><span class="n">green</span><span class="p">,</span> <span class="s2">"clipped"</span><span class="p">),</span> <span class="n">swatch</span><span class="p">(</span><span class="n">fitted</span><span class="p">,</span> <span class="s2">"to_gamut()"</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>display-p3 False oklch(0.8488 0.3685 145.645)
@@ -543,11 +543,11 @@ color(display-p3 0.4515 0.9712 0.3319) True
 <p>Print uses ink, not light. <code class="docutils literal notranslate"><span class="pre">to(&quot;cmyk&quot;)</span></code> gives the cyan, magenta, yellow and black amounts, and the color’s
 <code class="docutils literal notranslate"><span class="pre">hex</span></code> is then a preview of the printed ink. Bright screen colors come out duller on paper: the press cannot
 reach them.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">screen</span> <span class="o">=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">dodgerblue</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">gold</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">orangered</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">magenta</span><span class="p">]</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">screen</span> <span class="o">=</span> <span class="p">[</span><span class="n">vs</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">dodgerblue</span><span class="p">,</span> <span class="n">vs</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">gold</span><span class="p">,</span> <span class="n">vs</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">orangered</span><span class="p">,</span> <span class="n">vs</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">magenta</span><span class="p">]</span>
 <span class="n">inks</span> <span class="o">=</span> <span class="p">[</span><span class="n">color</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"cmyk"</span><span class="p">)</span> <span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">screen</span><span class="p">]</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">inks</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
-<span class="n">pairs</span> <span class="o">=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">swatch</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="s2">"screen"</span><span class="p">),</span> <span class="n">swatch</span><span class="p">(</span><span class="n">ink</span><span class="p">,</span> <span class="s2">"press"</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span> <span class="k">for</span> <span class="n">color</span><span class="p">,</span> <span class="n">ink</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">screen</span><span class="p">,</span> <span class="n">inks</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
-<span class="n">press</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="o">*</span><span class="n">pairs</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
+<span class="n">pairs</span> <span class="o">=</span> <span class="p">[</span><span class="n">vs</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">swatch</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="s2">"screen"</span><span class="p">),</span> <span class="n">swatch</span><span class="p">(</span><span class="n">ink</span><span class="p">,</span> <span class="s2">"press"</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span> <span class="k">for</span> <span class="n">color</span><span class="p">,</span> <span class="n">ink</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">screen</span><span class="p">,</span> <span class="n">inks</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+<span class="n">press</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="o">*</span><span class="n">pairs</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">16</span><span class="p">)</span>
 <span class="n">press</span>
 </pre></div>
 </div>
@@ -556,11 +556,11 @@ reach them.</p>
 </div>
 <a class="reference internal image-reference" href="../../../_images/09-112.svg"><img alt="Figure 2 of Color spaces and profiles" class="align-center" src="../../../_images/09-112.svg" style="width: 400px;" />
 </a>
-<p>A press is described by an ICC profile. <code class="docutils literal notranslate"><span class="pre">svg.colors.profiles</span></code> lists the ones registered by name, and
-<code class="docutils literal notranslate"><span class="pre">to(profile=...)</span></code> converts through one. <code class="docutils literal notranslate"><span class="pre">svg.registry.profile(&quot;press&quot;,</span> <span class="pre">&quot;press.icc&quot;)</span></code> adds the profile your
+<p>A press is described by an ICC profile. <code class="docutils literal notranslate"><span class="pre">vs.colors.profiles</span></code> lists the ones registered by name, and
+<code class="docutils literal notranslate"><span class="pre">to(profile=...)</span></code> converts through one. <code class="docutils literal notranslate"><span class="pre">vs.registry.profile(&quot;press&quot;,</span> <span class="pre">&quot;press.icc&quot;)</span></code> adds the profile your
 printer gives you, and every <code class="docutils literal notranslate"><span class="pre">profile=</span></code> then takes its name.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">profiles</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
-<span class="n">proof</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">orangered</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">profile</span><span class="o">=</span><span class="s2">"coated-cmyk"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">profiles</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
+<span class="n">proof</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">orangered</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">profile</span><span class="o">=</span><span class="s2">"coated-cmyk"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">proof</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -570,7 +570,7 @@ printer gives you, and every <code class="docutils literal notranslate"><span cl
 </div>
 <section id="a-color-space-of-your-own">
 <h2>A color space of your own<a class="headerlink" href="#a-color-space-of-your-own" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">svg.registry.color_space</span></code> adds a space by saying how it converts to and from CIE XYZ, the space every
+<p><code class="docutils literal notranslate"><span class="pre">vs.registry.color_space</span></code> adds a space by saying how it converts to and from CIE XYZ, the space every
 other one passes through. Here YCbCr, the brightness-plus-two-color-differences space of JPEG and video. The
 functions take whole arrays, so one call converts a whole image.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">YCC</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([[</span><span class="mf">0.299</span><span class="p">,</span> <span class="mf">0.587</span><span class="p">,</span> <span class="mf">0.114</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mf">0.169</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.331</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.419</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.081</span><span class="p">]])</span>
@@ -578,15 +578,15 @@ functions take whole arrays, so one call converts a whole image.</p>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">ycc_to_xyz</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""YCbCr channels to CIE XYZ."""</span>
-    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">convert_array</span><span class="p">(</span><span class="n">values</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">YCC</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="s2">"srgb"</span><span class="p">,</span> <span class="s2">"xyz"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">vs</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">convert_array</span><span class="p">(</span><span class="n">values</span> <span class="o">@</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">inv</span><span class="p">(</span><span class="n">YCC</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">,</span> <span class="s2">"srgb"</span><span class="p">,</span> <span class="s2">"xyz"</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">xyz_to_ycc</span><span class="p">(</span><span class="n">values</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""CIE XYZ to YCbCr channels."""</span>
-    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">convert_array</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="s2">"xyz"</span><span class="p">,</span> <span class="s2">"srgb"</span><span class="p">)</span> <span class="o">@</span> <span class="n">YCC</span><span class="o">.</span><span class="n">T</span>
+    <span class="k">return</span> <span class="n">vs</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">convert_array</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="s2">"xyz"</span><span class="p">,</span> <span class="s2">"srgb"</span><span class="p">)</span> <span class="o">@</span> <span class="n">YCC</span><span class="o">.</span><span class="n">T</span>
 
 
-<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">color_space</span><span class="p">(</span><span class="s2">"ycc"</span><span class="p">,</span> <span class="n">to_xyz</span><span class="o">=</span><span class="n">ycc_to_xyz</span><span class="p">,</span> <span class="n">from_xyz</span><span class="o">=</span><span class="n">xyz_to_ycc</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="p">(</span><span class="s2">"y"</span><span class="p">,</span> <span class="s2">"cb"</span><span class="p">,</span> <span class="s2">"cr"</span><span class="p">),</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">color_space</span><span class="p">(</span><span class="s2">"ycc"</span><span class="p">,</span> <span class="n">to_xyz</span><span class="o">=</span><span class="n">ycc_to_xyz</span><span class="p">,</span> <span class="n">from_xyz</span><span class="o">=</span><span class="n">xyz_to_ycc</span><span class="p">,</span> <span class="n">channels</span><span class="o">=</span><span class="p">(</span><span class="s2">"y"</span><span class="p">,</span> <span class="s2">"cb"</span><span class="p">,</span> <span class="s2">"cr"</span><span class="p">),</span>
                          <span class="n">ranges</span><span class="o">=</span><span class="p">[(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)])</span>
 </pre></div>
 </div>
@@ -594,17 +594,17 @@ functions take whole arrays, so one call converts a whole image.</p>
 </a>
 <p>The name now works anywhere a space does. Holding brightness <code class="docutils literal notranslate"><span class="pre">y</span></code> fixed and stepping the red difference <code class="docutils literal notranslate"><span class="pre">cr</span></code>
 gives a row of colors that differ only in their red-green balance.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">steps</span> <span class="o">=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">cr</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"ycc"</span><span class="p">)</span> <span class="k">for</span> <span class="n">cr</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]</span>
-<span class="n">balance</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">swatch</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"cr </span><span class="si">{</span><span class="n">color</span><span class="p">[</span><span class="s1">'cr'</span><span class="p">]</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">steps</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">steps</span> <span class="o">=</span> <span class="p">[</span><span class="n">vs</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">cr</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"ycc"</span><span class="p">)</span> <span class="k">for</span> <span class="n">cr</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mi">5</span><span class="p">)]</span>
+<span class="n">balance</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">swatch</span><span class="p">(</span><span class="n">color</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"cr </span><span class="si">{</span><span class="n">color</span><span class="p">[</span><span class="s1">'cr'</span><span class="p">]</span><span class="si">:</span><span class="s2">+.2f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="k">for</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">steps</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 <span class="n">balance</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/15-13.svg"><img alt="Figure 4 of Color spaces and profiles" class="align-center" src="../../../_images/15-13.svg" style="width: 476px;" />
 </a>
 <p>Everything on one card. Next: <a class="reference internal" href="../04_themes/index.html"><span class="std std-doc">3.4 Themes</span></a> restyles a whole drawing at once.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
-<span class="n">card</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Gamut card"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0f172a"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">),</span>
-                   <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">swatch</span><span class="p">(</span><span class="n">green</span><span class="p">,</span> <span class="s2">"P3 clipped"</span><span class="p">),</span> <span class="n">swatch</span><span class="p">(</span><span class="n">fitted</span><span class="p">,</span> <span class="s2">"P3 to_gamut()"</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">16</span><span class="p">),</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">card</span> <span class="o">+=</span> <span class="n">vs</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Gamut card"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0f172a"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">),</span>
+                   <span class="n">vs</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">swatch</span><span class="p">(</span><span class="n">green</span><span class="p">,</span> <span class="s2">"P3 clipped"</span><span class="p">),</span> <span class="n">swatch</span><span class="p">(</span><span class="n">fitted</span><span class="p">,</span> <span class="s2">"P3 to_gamut()"</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">16</span><span class="p">),</span>
                    <span class="n">press</span><span class="p">,</span> <span class="n">balance</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"start"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">corner_radius</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
 <span class="n">card</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"03_gamut_card.svg"</span><span class="p">)</span>
 <span class="n">card</span>
@@ -612,7 +612,7 @@ gives a row of colors that differ only in their red-green balance.</p>
 </div>
 <a class="reference internal image-reference" href="../../../_images/17-12.svg"><img alt="Figure 5 of Color spaces and profiles" class="align-center" src="../../../_images/17-12.svg" style="width: 480px;" />
 </a>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">color_space</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"ycc"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">color_space</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"ycc"</span><span class="p">)</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/18-1.svg"><img alt="Figure 6 of Color spaces and profiles" class="align-center" src="../../../_images/18-1.svg" style="width: 200px;" />
@@ -688,15 +688,15 @@ gives a row of colors that differ only in their red-green balance.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=8a7e390f"></script>
+</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=416ed1e6"></script>
-    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../../../_static/navigation.js?v=6ccee884"></script>
+    <script src="../../../_static/replay.js?v=6d11a48d"></script>
+    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../../../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

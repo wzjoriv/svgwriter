@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>7.3 Scenes - svgwriter</title>
+        <title>7.3 Scenes - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../../../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.52.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/07_motion/03_scenes/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/07_motion/03_scenes/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/07_motion/03_scenes/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/07_motion/03_scenes/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,31 +491,31 @@
         <article role="main" id="furo-main-content">
           <section id="scenes">
 <span id="73-scenes"></span><h1>7.3 Scenes<a class="headerlink" href="#scenes" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/07_motion/03_scenes/scenes.ipynb"><code class="docutils literal notranslate"><span class="pre">scenes.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/07_motion/03_scenes/scenes.py"><code class="docutils literal notranslate"><span class="pre">scenes.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/03_scenes">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/07_motion/03_scenes/scenes.ipynb"><code class="docutils literal notranslate"><span class="pre">scenes.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/07_motion/03_scenes/scenes.py"><code class="docutils literal notranslate"><span class="pre">scenes.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/07_motion/03_scenes">the lesson folder</a></p>
 <p>You will build: a planet orbiting its sun, moved from Python frame by frame, then a title card and a growing
 bar chart kept as named scenes in one file and rendered to video from the command line.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">scenes.py</span></code> (writes SVG stills), or render the scenes:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>svgwriter<span class="w"> </span>animate<span class="w"> </span>scenes.py<span class="w"> </span>--list
-<span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>svgwriter<span class="w"> </span>animate<span class="w"> </span>scenes.py<span class="w"> </span>Orbit<span class="w"> </span>--format<span class="w"> </span>gif
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>vecscript<span class="w"> </span>animate<span class="w"> </span>scenes.py<span class="w"> </span>--list
+<span class="gp">$ </span>python<span class="w"> </span>-m<span class="w"> </span>vecscript<span class="w"> </span>animate<span class="w"> </span>scenes.py<span class="w"> </span>Orbit<span class="w"> </span>--format<span class="w"> </span>gif
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 </pre></div>
 </div>
 <p>A scene is a class: its settings give the size, frame rate and length, and <code class="docutils literal notranslate"><span class="pre">build</span></code> draws the first frame.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">ORBIT</span> <span class="o">=</span> <span class="mi">50</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">Orbit</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Orbit</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
     <span class="n">width</span> <span class="o">=</span> <span class="n">height</span> <span class="o">=</span> <span class="mi">160</span>
     <span class="n">fps</span> <span class="o">=</span> <span class="mi">24</span>
     <span class="n">duration</span> <span class="o">=</span> <span class="mf">2.0</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">center</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="mi">2</span>
-        <span class="n">glow</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">radial_gradient</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"orangered"</span><span class="p">))</span>
+        <span class="n">glow</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">radial_gradient</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">),</span> <span class="n">vs</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"orangered"</span><span class="p">))</span>
         <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"midnightblue"</span><span class="p">)</span>
         <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">center</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">ORBIT</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"slategray"</span><span class="p">,</span> <span class="n">stroke_dasharray</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
         <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">center</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">glow</span><span class="p">)</span>
@@ -550,21 +550,21 @@ the drawing as it is now: a quarter of the way through, the planet is a quarter 
 <span class="n">ACCENT</span> <span class="o">=</span> <span class="s2">"#0ea5e9"</span>
 
 
-<span class="k">class</span><span class="w"> </span><span class="nc">_Card</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">_Card</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
     <span class="n">width</span><span class="p">,</span> <span class="n">height</span> <span class="o">=</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">180</span>
     <span class="n">fps</span> <span class="o">=</span> <span class="mi">24</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">PAPER</span><span class="p">)</span>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">Title</span></code> needs no <code class="docutils literal notranslate"><span class="pre">step</span></code>: the ready-made animations from lesson 7.1 are enough.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Title</span><span class="p">(</span><span class="n">_Card</span><span class="p">):</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
-        <span class="n">title</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"svgwriter"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">INK</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span>
+        <span class="n">title</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"vecscript"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">90</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">INK</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span>
         <span class="n">title</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">fade_in</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-        <span class="n">rule</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">length</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">ACCENT</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
+        <span class="n">rule</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">length</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">ACCENT</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
         <span class="n">rule</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span>
 
 
@@ -573,7 +573,7 @@ the drawing as it is now: a quarter of the way through, the planet is a quarter 
 </div>
 <a class="reference internal image-reference" href="../../../_images/09-121.svg"><img alt="Figure 3 of Scenes" class="align-center" src="../../../_images/09-121.svg" style="width: 320px;" />
 </a>
-<p><code class="docutils literal notranslate"><span class="pre">Bars</span></code> draws a ready-made chart, <code class="docutils literal notranslate"><span class="pre">svg.charts.Bar</span></code>, set in from the card’s edges so its labels have room, and
+<p><code class="docutils literal notranslate"><span class="pre">Bars</span></code> draws a ready-made chart, <code class="docutils literal notranslate"><span class="pre">vs.charts.Bar</span></code>, set in from the card’s edges so its labels have room, and
 animates its bars: they sit in the chart’s <code class="docutils literal notranslate"><span class="pre">series</span></code> part, and each wipes up from the baseline a little after
 the one before. Animating single bars edits the chart’s drawing, so the scene then adds a plain copy
 (<code class="docutils literal notranslate"><span class="pre">.plain()</span></code>, ordinary shapes that no longer redraw). These are the same ready-made animations, so a saved
@@ -584,9 +584,9 @@ SVG plays them with no Python.</p>
 <span class="k">class</span><span class="w"> </span><span class="nc">Bars</span><span class="p">(</span><span class="n">_Card</span><span class="p">):</span>
     <span class="n">duration</span> <span class="o">=</span> <span class="mf">1.5</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>
-        <span class="n">chart</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">(</span><span class="n">SALES</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">-</span> <span class="mi">48</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span> <span class="o">-</span> <span class="mi">40</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="p">[</span><span class="n">ACCENT</span><span class="p">])</span>
+        <span class="n">chart</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">(</span><span class="n">SALES</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">-</span> <span class="mi">48</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">height</span> <span class="o">-</span> <span class="mi">40</span><span class="p">,</span> <span class="n">colors</span><span class="o">=</span><span class="p">[</span><span class="n">ACCENT</span><span class="p">])</span>
         <span class="k">for</span> <span class="n">step</span><span class="p">,</span> <span class="n">bar</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">chart</span><span class="o">.</span><span class="n">parts</span><span class="o">.</span><span class="n">series</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="s2">"rect"</span><span class="p">)):</span>
             <span class="n">bar</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">wipe_in</span><span class="p">(</span><span class="s2">"bottom"</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="mf">0.25</span> <span class="o">*</span> <span class="n">step</span><span class="p">)</span>
         <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">chart</span><span class="o">.</span><span class="n">plain</span><span class="p">())</span><span class="o">.</span><span class="n">top_left</span> <span class="o">=</span> <span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
@@ -598,7 +598,7 @@ SVG plays them with no Python.</p>
 </div>
 <a class="reference internal image-reference" href="../../../_images/11-121.svg"><img alt="Figure 4 of Scenes" class="align-center" src="../../../_images/11-121.svg" style="width: 320px;" />
 </a>
-<p><code class="docutils literal notranslate"><span class="pre">scene.save(&quot;orbit.mp4&quot;)</span></code> makes a video (<code class="docutils literal notranslate"><span class="pre">.gif</span></code> and <code class="docutils literal notranslate"><span class="pre">.webm</span></code> too); <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">svgwriter</span> <span class="pre">animate</span></code> does
+<p><code class="docutils literal notranslate"><span class="pre">scene.save(&quot;orbit.mp4&quot;)</span></code> makes a video (<code class="docutils literal notranslate"><span class="pre">.gif</span></code> and <code class="docutils literal notranslate"><span class="pre">.webm</span></code> too); <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">vecscript</span> <span class="pre">animate</span></code> does
 the same for every scene in the file. Here each scene is saved as an SVG still.
 Next: <a class="reference internal" href="../04_explainer_video/index.html"><span class="std std-doc">7.4 Make a short explainer video</span></a> renders a scene to video and
 cuts it.</p>
@@ -679,15 +679,15 @@ cuts it.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=8a7e390f"></script>
+</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=416ed1e6"></script>
-    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../../../_static/navigation.js?v=6ccee884"></script>
+    <script src="../../../_static/replay.js?v=6d11a48d"></script>
+    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../../../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

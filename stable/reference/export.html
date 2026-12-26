@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Export and import - svgwriter</title>
+        <title>Export and import - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.52.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/reference/export.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/reference/export.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/reference/export.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/reference/export.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -492,7 +492,7 @@
           <section id="export-and-import">
 <h1>Export and import<a class="headerlink" href="#export-and-import" title="Link to this heading">¶</a></h1>
 <p>The format registry and its functions.</p>
-<p id="module-svgwriter.formats.export">File formats, found by name or file extension; <code class="docutils literal notranslate"><span class="pre">doc.save</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.export</span></code> and <code class="docutils literal notranslate"><span class="pre">Document.open</span></code> go through them.</p>
+<p id="module-vecscript.formats.export">File formats, found by name or file extension; <code class="docutils literal notranslate"><span class="pre">doc.save</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.export</span></code> and <code class="docutils literal notranslate"><span class="pre">Document.open</span></code> go through them.</p>
 <p>Built in, out: SVG, SVGZ, PNG, JPEG, WebP, BMP, GIF, PPM, TIFF, PDF (vector, via skia), TikZ,
 EPS, EMF, DXF, HPGL, G-code, Excalidraw, draw.io, GeoJSON, WKT, HTML, ICO and ICNS, plus video (MP4, WebM, MOV) when
 ffmpeg or PyAV is installed. In: SVG, SVGZ, icon sprites, raster images (PNG,
@@ -500,12 +500,12 @@ JPEG, WebP, GIF, BMP, PNM), PDF, TikZ and EPS (their vector paths), DXF, HPGL, G
 Excalidraw, draw.io, GeoJSON, WKT, HTML, ICO and ICNS, text and Markdown, plus Graphviz DOT, Mermaid, PlantUML and D2
 when their command-line tools are installed; with the <code class="docutils literal notranslate"><span class="pre">office</span></code> extra, PPTX (editable shapes,
 in and out), DOCX (in and out) and XLSX (picture, out). Add a format by subclassing
-<a class="reference internal" href="formats.html#svgwriter.formats.Format" title="svgwriter.formats.Format"><code class="xref py py-class docutils literal notranslate"><span class="pre">Format</span></code></a>; <code class="docutils literal notranslate"><span class="pre">svg.formats</span></code> lists them.</p>
+<a class="reference internal" href="formats.html#vecscript.formats.Format" title="vecscript.formats.Format"><code class="xref py py-class docutils literal notranslate"><span class="pre">Format</span></code></a>; <code class="docutils literal notranslate"><span class="pre">vs.formats</span></code> lists them.</p>
 <p class="rubric">Example</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="p">{</span><span class="s2">"svg"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">,</span> <span class="s2">"pdf"</span><span class="p">,</span> <span class="s2">"tikz"</span><span class="p">,</span> <span class="s2">"dxf"</span><span class="p">}</span> <span class="o">&lt;=</span> <span class="nb">set</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">{</span><span class="s2">"svg"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">,</span> <span class="s2">"pdf"</span><span class="p">,</span> <span class="s2">"tikz"</span><span class="p">,</span> <span class="s2">"dxf"</span><span class="p">}</span> <span class="o">&lt;=</span> <span class="nb">set</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">formats</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
 <span class="go">True</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">".pdf"</span><span class="p">)[:</span><span class="mi">5</span><span class="p">]</span>
 <span class="go">b'%PDF-'</span>
@@ -519,19 +519,19 @@ in and out), DOCX (in and out) and XLSX (picture, out). Add a format by subclass
 <h2>Inkscape settings<a class="headerlink" href="#inkscape-settings" title="Link to this heading">¶</a></h2>
 <p>What only Inkscape reads: export hints and the <code class="docutils literal notranslate"><span class="pre">&lt;sodipodi:namedview&gt;</span></code> view settings; see
 <a class="reference internal" href="../guides/inkscape.html#export-hints"><span class="std std-ref">Working with Inkscape files</span></a>. Layers, guides, connectors and labels work in
-any document: <code class="xref py py-class docutils literal notranslate"><span class="pre">Layer</span></code>, <a class="reference internal" href="document.html#svgwriter.Guide" title="svgwriter.Guide"><code class="xref py py-class docutils literal notranslate"><span class="pre">Guide</span></code></a> (<a class="reference internal" href="document.html"><span class="doc">Document</span></a>) and
+any document: <code class="xref py py-class docutils literal notranslate"><span class="pre">Layer</span></code>, <a class="reference internal" href="document.html#vecscript.Guide" title="vecscript.Guide"><code class="xref py py-class docutils literal notranslate"><span class="pre">Guide</span></code></a> (<a class="reference internal" href="document.html"><span class="doc">Document</span></a>) and
 <code class="xref py py-class docutils literal notranslate"><span class="pre">Connector</span></code> (<a class="reference internal" href="elements.html"><span class="doc">Elements</span></a>).</p>
-<p id="module-svgwriter.formats.inkscape">Inkscape-only settings: export hints and the <code class="docutils literal notranslate"><span class="pre">&lt;sodipodi:namedview&gt;</span></code> view settings.</p>
+<p id="module-vecscript.formats.inkscape">Inkscape-only settings: export hints and the <code class="docutils literal notranslate"><span class="pre">&lt;sodipodi:namedview&gt;</span></code> view settings.</p>
 <p>Files saved by Inkscape read and write back with their <code class="docutils literal notranslate"><span class="pre">inkscape:</span></code> and
 <code class="docutils literal notranslate"><span class="pre">sodipodi:</span></code> data intact. What other editors share works without this
 package: layers are <code class="xref py py-class docutils literal notranslate"><span class="pre">Layer</span></code> (<code class="docutils literal notranslate"><span class="pre">doc.layer</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.layers</span></code>),
-guides are <a class="reference internal" href="document.html#svgwriter.Guide" title="svgwriter.Guide"><code class="xref py py-class docutils literal notranslate"><span class="pre">Guide</span></code></a> (<code class="docutils literal notranslate"><span class="pre">doc.guides</span></code>), connectors are
+guides are <a class="reference internal" href="document.html#vecscript.Guide" title="vecscript.Guide"><code class="xref py py-class docutils literal notranslate"><span class="pre">Guide</span></code></a> (<code class="docutils literal notranslate"><span class="pre">doc.guides</span></code>), connectors are
 <code class="xref py py-class docutils literal notranslate"><span class="pre">Connector</span></code> (<code class="docutils literal notranslate"><span class="pre">doc.line(a,</span> <span class="pre">b)</span></code>), object names are
 <code class="docutils literal notranslate"><span class="pre">el.label</span></code> (<code class="docutils literal notranslate"><span class="pre">doc[&quot;Logo&quot;]</span></code>), and editable stars and arcs are
-<a class="reference internal" href="paths.html#svgwriter.library.paths.Star" title="svgwriter.library.paths.Star"><code class="xref py py-class docutils literal notranslate"><span class="pre">Star</span></code></a> and <a class="reference internal" href="paths.html#svgwriter.library.paths.Arc" title="svgwriter.library.paths.Arc"><code class="xref py py-class docutils literal notranslate"><span class="pre">Arc</span></code></a>.</p>
+<a class="reference internal" href="paths.html#vecscript.library.paths.Star" title="vecscript.library.paths.Star"><code class="xref py py-class docutils literal notranslate"><span class="pre">Star</span></code></a> and <a class="reference internal" href="paths.html#vecscript.library.paths.Arc" title="vecscript.library.paths.Arc"><code class="xref py py-class docutils literal notranslate"><span class="pre">Arc</span></code></a>.</p>
 <dl class="py class">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.ExportHints">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ExportHints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dpi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/svgwriter/formats/inkscape/_hints.html#ExportHints"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.inkscape.ExportHints" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="vecscript.formats.inkscape.ExportHints">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ExportHints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">dpi</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">units</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vecscript/formats/inkscape/_hints.html#ExportHints"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.formats.inkscape.ExportHints" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
 <p>What Inkscape remembers about exporting a document.</p>
 <dl class="field-list simple">
@@ -549,66 +549,66 @@ on <code class="docutils literal notranslate"><span class="pre">&lt;sodipodi:nam
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
-<dt><a class="reference internal" href="#svgwriter.formats.inkscape.export_hints" title="svgwriter.formats.inkscape.export_hints"><code class="xref py py-obj docutils literal notranslate"><span class="pre">export_hints</span></code></a></dt><dd><p>Read them from a document.</p>
+<dt><a class="reference internal" href="#vecscript.formats.inkscape.export_hints" title="vecscript.formats.inkscape.export_hints"><code class="xref py py-obj docutils literal notranslate"><span class="pre">export_hints</span></code></a></dt><dd><p>Read them from a document.</p>
 </dd>
-<dt><a class="reference internal" href="#svgwriter.formats.inkscape.set_export_hints" title="svgwriter.formats.inkscape.set_export_hints"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_export_hints</span></code></a></dt><dd><p>Store them on a document.</p>
+<dt><a class="reference internal" href="#vecscript.formats.inkscape.set_export_hints" title="vecscript.formats.inkscape.set_export_hints"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_export_hints</span></code></a></dt><dd><p>Store them on a document.</p>
 </dd>
 </dl>
 </div>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.formats.inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExportHints</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">vecscript.formats.inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExportHints</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">ExportHints</span><span class="p">(</span><span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span><span class="o">.</span><span class="n">dpi</span>
 <span class="go">300</span>
 </pre></div>
 </div>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.ExportHints.dpi">
-<span class="sig-name descname"><span class="pre">dpi</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#svgwriter.formats.inkscape.ExportHints.dpi" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="vecscript.formats.inkscape.ExportHints.dpi">
+<span class="sig-name descname"><span class="pre">dpi</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#vecscript.formats.inkscape.ExportHints.dpi" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.ExportHints.filename">
-<span class="sig-name descname"><span class="pre">filename</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#svgwriter.formats.inkscape.ExportHints.filename" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="vecscript.formats.inkscape.ExportHints.filename">
+<span class="sig-name descname"><span class="pre">filename</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#vecscript.formats.inkscape.ExportHints.filename" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.ExportHints.units">
-<span class="sig-name descname"><span class="pre">units</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#svgwriter.formats.inkscape.ExportHints.units" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="vecscript.formats.inkscape.ExportHints.units">
+<span class="sig-name descname"><span class="pre">units</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#vecscript.formats.inkscape.ExportHints.units" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.export_hints">
-<span class="sig-name descname"><span class="pre">export_hints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="document.html#svgwriter.Document" title="svgwriter.Document"><span class="pre">Document</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#svgwriter.formats.inkscape.ExportHints" title="svgwriter.formats.inkscape.ExportHints"><span class="pre">ExportHints</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/formats/inkscape/_hints.html#export_hints"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.inkscape.export_hints" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="vecscript.formats.inkscape.export_hints">
+<span class="sig-name descname"><span class="pre">export_hints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="document.html#vecscript.Document" title="vecscript.Document"><span class="pre">Document</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="elements.html#vecscript.model.elements.Element" title="vecscript.model.elements.Element"><span class="pre">Element</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#vecscript.formats.inkscape.ExportHints" title="vecscript.formats.inkscape.ExportHints"><span class="pre">ExportHints</span></a></span></span><a class="reference internal" href="../_modules/vecscript/formats/inkscape/_hints.html#export_hints"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.formats.inkscape.export_hints" title="Link to this definition">¶</a></dt>
 <dd><p>The export hints stored on a document’s <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;sodipodi:namedview&gt;</span></code>.</p>
 <p>Raster exports (<code class="docutils literal notranslate"><span class="pre">doc.save(&quot;a.png&quot;)</span></code>) use the stored resolution when no
 <code class="docutils literal notranslate"><span class="pre">scale</span></code>, <code class="docutils literal notranslate"><span class="pre">dpi</span></code> or <code class="docutils literal notranslate"><span class="pre">pixels</span></code> is given.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>target</strong> (<a class="reference internal" href="document.html#svgwriter.Document" title="svgwriter.Document"><em>Document</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a>) – A document, or its <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>.</p>
+<dd class="field-odd"><p><strong>target</strong> (<a class="reference internal" href="document.html#vecscript.Document" title="vecscript.Document"><em>Document</em></a><em> or </em><a class="reference internal" href="elements.html#vecscript.model.elements.Element" title="vecscript.model.elements.Element"><em>Element</em></a>) – A document, or its <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><em>ExportHints</em> – Fields are None where the file has no hint.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.formats.inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">export_hints</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">export_hints</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">svg</span><span class="p">(</span><span class="n">inkscape_export_xdpi</span><span class="o">=</span><span class="mi">150</span><span class="p">))</span><span class="o">.</span><span class="n">dpi</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">vecscript.formats.inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">export_hints</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">export_hints</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">svg</span><span class="p">(</span><span class="n">inkscape_export_xdpi</span><span class="o">=</span><span class="mi">150</span><span class="p">))</span><span class="o">.</span><span class="n">dpi</span>
 <span class="go">150.0</span>
 </pre></div>
 </div>
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.namedview">
-<span class="sig-name descname"><span class="pre">namedview</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">create</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_editor.html#namedview"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.inkscape.namedview" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="vecscript.formats.inkscape.namedview">
+<span class="sig-name descname"><span class="pre">namedview</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">root</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#vecscript.model.elements.Element" title="vecscript.model.elements.Element"><span class="pre">Element</span></a></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">create</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="elements.html#vecscript.model.elements.Element" title="vecscript.model.elements.Element"><span class="pre">Element</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/vecscript/_internal/_editor.html#namedview"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.formats.inkscape.namedview" title="Link to this definition">¶</a></dt>
 <dd><p>The <code class="docutils literal notranslate"><span class="pre">&lt;sodipodi:namedview&gt;</span></code> holding Inkscape’s view settings and guides.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>root</strong> (<a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a>) – A document’s <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>.</p></li>
+<li><p><strong>root</strong> (<a class="reference internal" href="elements.html#vecscript.model.elements.Element" title="vecscript.model.elements.Element"><em>Element</em></a>) – A document’s <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>.</p></li>
 <li><p><strong>create</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Add an empty one when there is none. Defaults to False.</p></li>
 </ul>
 </dd>
@@ -617,9 +617,9 @@ on <code class="docutils literal notranslate"><span class="pre">&lt;sodipodi:nam
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">root</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">svg</span><span class="p">()</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.formats.inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">namedview</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">root</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">svg</span><span class="p">()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">vecscript.formats.inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">namedview</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">namedview</span><span class="p">(</span><span class="n">root</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">,</span> <span class="n">namedview</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">create</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">tag</span>
 <span class="go">(True, 'namedview')</span>
 </pre></div>
@@ -630,21 +630,21 @@ on <code class="docutils literal notranslate"><span class="pre">&lt;sodipodi:nam
 </dd></dl>
 
 <dl class="py function">
-<dt class="sig sig-object py" id="svgwriter.formats.inkscape.set_export_hints">
-<span class="sig-name descname"><span class="pre">set_export_hints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="document.html#svgwriter.Document" title="svgwriter.Document"><span class="pre">Document</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><span class="pre">Element</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">hints</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#svgwriter.formats.inkscape.ExportHints" title="svgwriter.formats.inkscape.ExportHints"><span class="pre">ExportHints</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/svgwriter/formats/inkscape/_hints.html#set_export_hints"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.formats.inkscape.set_export_hints" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="vecscript.formats.inkscape.set_export_hints">
+<span class="sig-name descname"><span class="pre">set_export_hints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">target</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="document.html#vecscript.Document" title="vecscript.Document"><span class="pre">Document</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="elements.html#vecscript.model.elements.Element" title="vecscript.model.elements.Element"><span class="pre">Element</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">hints</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#vecscript.formats.inkscape.ExportHints" title="vecscript.formats.inkscape.ExportHints"><span class="pre">ExportHints</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/vecscript/formats/inkscape/_hints.html#set_export_hints"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.formats.inkscape.set_export_hints" title="Link to this definition">¶</a></dt>
 <dd><p>Store export hints on a document; None fields remove the hint.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>target</strong> (<a class="reference internal" href="document.html#svgwriter.Document" title="svgwriter.Document"><em>Document</em></a><em> or </em><a class="reference internal" href="elements.html#svgwriter.model.elements.Element" title="svgwriter.model.elements.Element"><em>Element</em></a>) – A document, or its <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>.</p></li>
-<li><p><strong>hints</strong> (<a class="reference internal" href="#svgwriter.formats.inkscape.ExportHints" title="svgwriter.formats.inkscape.ExportHints"><em>ExportHints</em></a>) – The hints to write.</p></li>
+<li><p><strong>target</strong> (<a class="reference internal" href="document.html#vecscript.Document" title="vecscript.Document"><em>Document</em></a><em> or </em><a class="reference internal" href="elements.html#vecscript.model.elements.Element" title="vecscript.model.elements.Element"><em>Element</em></a>) – A document, or its <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>.</p></li>
+<li><p><strong>hints</strong> (<a class="reference internal" href="#vecscript.formats.inkscape.ExportHints" title="vecscript.formats.inkscape.ExportHints"><em>ExportHints</em></a>) – The hints to write.</p></li>
 </ul>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.formats.inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExportHints</span><span class="p">,</span> <span class="n">export_hints</span><span class="p">,</span> <span class="n">set_export_hints</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">vecscript.formats.inkscape</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExportHints</span><span class="p">,</span> <span class="n">export_hints</span><span class="p">,</span> <span class="n">set_export_hints</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">set_export_hints</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">ExportHints</span><span class="p">(</span><span class="n">dpi</span><span class="o">=</span><span class="mi">192</span><span class="p">,</span> <span class="n">units</span><span class="o">=</span><span class="s2">"mm"</span><span class="p">))</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">png</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"png"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">export_hints</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span><span class="o">.</span><span class="n">units</span><span class="p">,</span> <span class="nb">int</span><span class="o">.</span><span class="n">from_bytes</span><span class="p">(</span><span class="n">png</span><span class="p">[</span><span class="mi">16</span><span class="p">:</span><span class="mi">20</span><span class="p">],</span> <span class="s2">"big"</span><span class="p">)</span>
@@ -717,15 +717,15 @@ on <code class="docutils literal notranslate"><span class="pre">&lt;sodipodi:nam
             <ul>
 <li><a class="reference internal" href="#">Export and import</a><ul>
 <li><a class="reference internal" href="#inkscape-settings">Inkscape settings</a><ul>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.ExportHints"><code class="docutils literal notranslate"><span class="pre">ExportHints</span></code></a><ul>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.ExportHints.dpi"><code class="docutils literal notranslate"><span class="pre">ExportHints.dpi</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.ExportHints.filename"><code class="docutils literal notranslate"><span class="pre">ExportHints.filename</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.ExportHints.units"><code class="docutils literal notranslate"><span class="pre">ExportHints.units</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.formats.inkscape.ExportHints"><code class="docutils literal notranslate"><span class="pre">ExportHints</span></code></a><ul>
+<li><a class="reference internal" href="#vecscript.formats.inkscape.ExportHints.dpi"><code class="docutils literal notranslate"><span class="pre">ExportHints.dpi</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.formats.inkscape.ExportHints.filename"><code class="docutils literal notranslate"><span class="pre">ExportHints.filename</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.formats.inkscape.ExportHints.units"><code class="docutils literal notranslate"><span class="pre">ExportHints.units</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.export_hints"><code class="docutils literal notranslate"><span class="pre">export_hints()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.namedview"><code class="docutils literal notranslate"><span class="pre">namedview()</span></code></a></li>
-<li><a class="reference internal" href="#svgwriter.formats.inkscape.set_export_hints"><code class="docutils literal notranslate"><span class="pre">set_export_hints()</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.formats.inkscape.export_hints"><code class="docutils literal notranslate"><span class="pre">export_hints()</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.formats.inkscape.namedview"><code class="docutils literal notranslate"><span class="pre">namedview()</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.formats.inkscape.set_export_hints"><code class="docutils literal notranslate"><span class="pre">set_export_hints()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -739,15 +739,15 @@ on <code class="docutils literal notranslate"><span class="pre">&lt;sodipodi:nam
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=8a7e390f"></script>
+</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=416ed1e6"></script>
-    <script src="../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../_static/navigation.js?v=6ccee884"></script>
+    <script src="../_static/replay.js?v=6d11a48d"></script>
+    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

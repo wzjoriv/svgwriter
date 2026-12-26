@@ -27,7 +27,7 @@
       <rect x="0" y="-16" width="105.834" height="32" rx="16" fill="#ececff" stroke="#9370db" stroke-width="1"/>
       <text x="52.917" y="4.9" text-anchor="middle">Python code</text>
       <polygon points="214.6388,-25.6 273.4436,0 214.6388,25.6 155.834,0" fill="#ececff" stroke="#9370db" stroke-width="1"/>
-      <text x="214.6388" y="4.9" text-anchor="middle">svgwriter</text>
+      <text x="214.6388" y="4.9" text-anchor="middle">vecscript</text>
       <rect x="341.716" y="-78" width="57.5654" height="32" fill="#ececff" stroke="#9370db" stroke-width="1"/>
       <text x="370.4987" y="-57.1" text-anchor="middle">SVG</text>
       <rect x="323.8298" y="-16" width="93.3379" height="32" fill="#ececff" stroke="#9370db" stroke-width="1"/>

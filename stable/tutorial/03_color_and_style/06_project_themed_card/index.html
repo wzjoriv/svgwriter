@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>3.6 Project: a themed card - svgwriter</title>
+        <title>3.6 Project: a themed card - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../../../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.52.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/03_color_and_style/06_project_themed_card/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/03_color_and_style/06_project_themed_card/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/03_color_and_style/06_project_themed_card/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/03_color_and_style/06_project_themed_card/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,13 +491,13 @@
         <article role="main" id="furo-main-content">
           <section id="project-a-themed-card">
 <span id="36-project-a-themed-card"></span><h1>3.6 Project: a themed card<a class="headerlink" href="#project-a-themed-card" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/03_color_and_style/06_project_themed_card/themed_card.ipynb"><code class="docutils literal notranslate"><span class="pre">themed_card.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/03_color_and_style/06_project_themed_card/themed_card.py"><code class="docutils literal notranslate"><span class="pre">themed_card.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/03_color_and_style/06_project_themed_card">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/03_color_and_style/06_project_themed_card/themed_card.ipynb"><code class="docutils literal notranslate"><span class="pre">themed_card.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/03_color_and_style/06_project_themed_card/themed_card.py"><code class="docutils literal notranslate"><span class="pre">themed_card.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/03_color_and_style/06_project_themed_card">the lesson folder</a></p>
 <p>You will build: a recipe card drawn once with roles and theme colors, then shown in the default theme, its dark
 side and a tomato theme of your own, side by side.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">themed_card.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">themed_card.ipynb</span></code>.</p>
 <p>Skills from this module: gradients (lesson 1), color steps and readable ink (lesson 2), roles and built-in
 themes (lesson 3) and a theme of your own (lesson 4).</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 </pre></div>
 </div>
 <p>The card asks the theme for its colors instead of naming them. Shapes that only need a look take a role;
@@ -510,13 +510,13 @@ the detail under the name.</p>
 <span class="n">STEPS</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"Chop"</span><span class="p">,</span> <span class="s2">"2 tomatoes, 1 onion"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Fry"</span><span class="p">,</span> <span class="s2">"5 minutes in olive oil"</span><span class="p">),</span> <span class="p">(</span><span class="s2">"Simmer"</span><span class="p">,</span> <span class="s2">"20 minutes, then salt"</span><span class="p">)]</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">recipe</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Theme</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"default"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">recipe</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">Theme</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"default"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A recipe card colored only by *theme*."""</span>
-    <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">theme</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">theme</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">palette</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">palette</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">background</span><span class="o">.</span><span class="n">rx</span> <span class="o">=</span> <span class="mi">18</span>
-    <span class="n">header</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">vertical</span><span class="p">(</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="p">,</span> <span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="o">.</span><span class="n">shade</span><span class="p">(</span><span class="mf">0.35</span><span class="p">))</span>
-    <span class="n">corners</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">define</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">ClipPath</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">18</span><span class="p">)))</span>
+    <span class="n">header</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">vertical</span><span class="p">(</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="p">,</span> <span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="o">.</span><span class="n">shade</span><span class="p">(</span><span class="mf">0.35</span><span class="p">))</span>
+    <span class="n">corners</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">define</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">ClipPath</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">18</span><span class="p">)))</span>
     <span class="n">band</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">header</span><span class="p">,</span> <span class="n">clip_path</span><span class="o">=</span><span class="n">corners</span><span class="p">)</span>
     <span class="n">name</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Tomato soup"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">26</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">on_primary</span><span class="p">,</span>
                     <span class="n">font_family</span><span class="o">=</span><span class="n">doc</span><span class="o">.</span><span class="n">theme</span><span class="o">.</span><span class="n">fonts</span><span class="o">.</span><span class="n">family</span><span class="p">)</span>
@@ -545,17 +545,17 @@ the detail under the name.</p>
 </a>
 <p>The same card in the dark side of <code class="docutils literal notranslate"><span class="pre">default</span></code>: <code class="docutils literal notranslate"><span class="pre">theme.dark</span></code> is that side as a theme of its own, so the colors
 <code class="docutils literal notranslate"><span class="pre">recipe</span></code> reads from <code class="docutils literal notranslate"><span class="pre">doc.theme.palette</span></code> are the dark ones. Nothing in <code class="docutils literal notranslate"><span class="pre">recipe</span></code> changed.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">recipe</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">dark</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">recipe</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">dark</span><span class="p">)</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/05-111.svg"><img alt="Figure 2 of Project: a themed card" class="align-center" src="../../../_images/05-111.svg" style="width: 260px;" />
 </a>
 <p>A theme of your own: <code class="docutils literal notranslate"><span class="pre">default</span></code> with a deep tomato red (dark enough for white ink), an accent mixed in
 OKLCH and a serif font.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tomato</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">tomato</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
     <span class="n">name</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">,</span>
     <span class="n">palette</span><span class="o">=</span><span class="p">{</span>
-        <span class="s2">"primary"</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">tomato</span><span class="o">.</span><span class="n">shade</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span>
+        <span class="s2">"primary"</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">colors</span><span class="o">.</span><span class="n">tomato</span><span class="o">.</span><span class="n">shade</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span>
         <span class="s2">"on_primary"</span><span class="p">:</span> <span class="s2">"=readable(</span><span class="si">{palette.primary}</span><span class="s2">)"</span><span class="p">,</span>
         <span class="s2">"background"</span><span class="p">:</span> <span class="s2">"#f5f5f4"</span><span class="p">,</span>
         <span class="s2">"accent"</span><span class="p">:</span> <span class="s2">"=mix(</span><span class="si">{palette.primary}</span><span class="s2">, gold, 0.5, 'oklch')"</span><span class="p">,</span>
@@ -571,9 +571,9 @@ OKLCH and a serif font.</p>
 <p>All three side by side on a gray sheet, in an <code class="docutils literal notranslate"><span class="pre">HStack</span></code> (module 6) with 16 units between them. Each card is a
 whole document and keeps its own theme on the sheet.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">GAP</span> <span class="o">=</span> <span class="mi">16</span>
-<span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
-<span class="n">THEMES</span> <span class="o">=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">dark</span><span class="p">,</span> <span class="n">tomato</span><span class="p">]</span>
-<span class="n">sheet</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">recipe</span><span class="p">(</span><span class="n">theme</span><span class="p">)</span> <span class="k">for</span> <span class="n">theme</span> <span class="ow">in</span> <span class="n">THEMES</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="n">GAP</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="n">GAP</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">)</span>
+<span class="n">sheet</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">THEMES</span> <span class="o">=</span> <span class="p">[</span><span class="n">vs</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">),</span> <span class="n">vs</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">dark</span><span class="p">,</span> <span class="n">tomato</span><span class="p">]</span>
+<span class="n">sheet</span> <span class="o">+=</span> <span class="n">vs</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">recipe</span><span class="p">(</span><span class="n">theme</span><span class="p">)</span> <span class="k">for</span> <span class="n">theme</span> <span class="ow">in</span> <span class="n">THEMES</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="n">GAP</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="n">GAP</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#e2e8f0"</span><span class="p">)</span>
 <span class="n">sheet</span>
 </pre></div>
 </div>
@@ -639,15 +639,15 @@ Next: <a class="reference internal" href="../../04_images_and_effects/01_pixels/
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=8a7e390f"></script>
+</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=416ed1e6"></script>
-    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../../../_static/navigation.js?v=6ccee884"></script>
+    <script src="../../../_static/replay.js?v=6d11a48d"></script>
+    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../../../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="168.9547" viewBox="-8.25 -12.0723 92.418 78.0723" version="1.1">
-  <g pointer-events="none" class="svgwriter-debug">
+  <g pointer-events="none" class="vecscript-debug">
     <g>
       <path d="M0 0 H52.4688 V57.75 H0 Z M8 8 h36.4688 v41.75 h-36.4688 Z" fill="#4ade80" fill-opacity="0.3" fill-rule="evenodd">
         <title>VStack padding 8 8 8 8</title>

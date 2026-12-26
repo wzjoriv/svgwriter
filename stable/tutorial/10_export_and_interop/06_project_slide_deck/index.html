@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>10.6 Project: a slide deck - svgwriter</title>
+        <title>10.6 Project: a slide deck - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../../../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.52.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/10_export_and_interop/06_project_slide_deck/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/10_export_and_interop/06_project_slide_deck/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/10_export_and_interop/06_project_slide_deck/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/10_export_and_interop/06_project_slide_deck/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,18 +491,18 @@
         <article role="main" id="furo-main-content">
           <section id="project-a-slide-deck">
 <span id="106-project-a-slide-deck"></span><h1>10.6 Project: a slide deck<a class="headerlink" href="#project-a-slide-deck" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/10_export_and_interop/06_project_slide_deck/slide_deck.ipynb"><code class="docutils literal notranslate"><span class="pre">slide_deck.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/10_export_and_interop/06_project_slide_deck/slide_deck.py"><code class="docutils literal notranslate"><span class="pre">slide_deck.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/10_export_and_interop/06_project_slide_deck">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/10_export_and_interop/06_project_slide_deck/slide_deck.ipynb"><code class="docutils literal notranslate"><span class="pre">slide_deck.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/10_export_and_interop/06_project_slide_deck/slide_deck.py"><code class="docutils literal notranslate"><span class="pre">slide_deck.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/10_export_and_interop/06_project_slide_deck">the lesson folder</a></p>
 <p>You will build: a six-slide talk about a school trip to a mountain, with full-bleed photos, a map, a big
 number, a matplotlib chart, a formula and a quote, saved as one PowerPoint deck, one PDF and a contact sheet.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">slide_deck.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">slide_deck.ipynb</span></code>. The PowerPoint file needs
-<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[office]&quot;</span></code>; the chart slide needs matplotlib and the formula needs <code class="docutils literal notranslate"><span class="pre">[math]</span></code>.
+<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;vecscript[office]&quot;</span></code>; the chart slide needs matplotlib and the formula needs <code class="docutils literal notranslate"><span class="pre">[math]</span></code>.
 The photos in <code class="docutils literal notranslate"><span class="pre">assets/</span></code> are public domain (CC0) from Wikimedia Commons: “Mount Fuji from Mount Tonmaku” by
 Alpsdake and “Roppongi at night seen from Shibuya Stream” by Syced; see <code class="docutils literal notranslate"><span class="pre">assets/CREDITS.md</span></code>.</p>
 <p>Skills from this module: formats (lesson 1), PowerPoint (lesson 3), formulas (lesson 4), charts
 (lesson 5) and maps (lesson 6).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">importlib.util</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 </pre></div>
 </div>
 <p>Every slide starts from the same few pieces, so the deck looks like one piece: two background colors (white
@@ -512,15 +512,15 @@ and near-black), one bright blue accent, a small label in capitals above each bo
 <span class="n">FONT</span> <span class="o">=</span> <span class="s2">"Helvetica, Arial, sans-serif"</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">slide</span><span class="p">(</span><span class="n">background</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">PAPER</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">slide</span><span class="p">(</span><span class="n">background</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">PAPER</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""An empty 16:9 slide painted one color."""</span>
-    <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">)</span>
+    <span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">)</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">background</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">doc</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">headline</span><span class="p">(</span><span class="n">doc</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="n">lines</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">64</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">INK</span><span class="p">,</span>
-             <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span> <span class="n">accent</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">ACCENT</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Text</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">headline</span><span class="p">(</span><span class="n">doc</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">,</span> <span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="n">lines</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">64</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">INK</span><span class="p">,</span>
+             <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">30</span><span class="p">,</span> <span class="n">accent</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">ACCENT</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">vs</span><span class="o">.</span><span class="n">Text</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A small label in capitals in the *accent* color, then one bold line of headline per string, each under the one before.</span>
 
 <span class="sd">    Returns the last line, so more text can go under it.</span>
@@ -535,20 +535,20 @@ and near-black), one bright blue accent, a small label in capitals above each bo
     <span class="k">return</span> <span class="n">above</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">photo</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">focus</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">photo</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">focus</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">vs</span><span class="o">.</span><span class="n">Image</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A photo cropped to *width* by *height* (no stretching), *focus* picking how far down the crop sits."""</span>
-    <span class="n">pixels</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">pixels</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">rows</span><span class="p">,</span> <span class="n">cols</span> <span class="o">=</span> <span class="n">pixels</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">]</span>
     <span class="n">keep_rows</span><span class="p">,</span> <span class="n">keep_cols</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">rows</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">cols</span> <span class="o">*</span> <span class="n">height</span> <span class="o">/</span> <span class="n">width</span><span class="p">)),</span> <span class="nb">min</span><span class="p">(</span><span class="n">cols</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">rows</span> <span class="o">*</span> <span class="n">width</span> <span class="o">/</span> <span class="n">height</span><span class="p">))</span>
     <span class="n">top</span><span class="p">,</span> <span class="n">left</span> <span class="o">=</span> <span class="nb">round</span><span class="p">((</span><span class="n">rows</span> <span class="o">-</span> <span class="n">keep_rows</span><span class="p">)</span> <span class="o">*</span> <span class="n">focus</span><span class="p">),</span> <span class="p">(</span><span class="n">cols</span> <span class="o">-</span> <span class="n">keep_cols</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
-    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">pixels</span><span class="p">[</span><span class="n">top</span><span class="p">:</span><span class="n">top</span> <span class="o">+</span> <span class="n">keep_rows</span><span class="p">,</span> <span class="n">left</span><span class="p">:</span><span class="n">left</span> <span class="o">+</span> <span class="n">keep_cols</span><span class="p">],</span> <span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">vs</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">pixels</span><span class="p">[</span><span class="n">top</span><span class="p">:</span><span class="n">top</span> <span class="o">+</span> <span class="n">keep_rows</span><span class="p">,</span> <span class="n">left</span><span class="p">:</span><span class="n">left</span> <span class="o">+</span> <span class="n">keep_cols</span><span class="p">],</span> <span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">)</span>
 </pre></div>
 </div>
 <p>The title slide: a full-bleed photo, darkened on the left by a gradient that fades to clear, so the white
 headline reads well and the mountain stays bright. The label above it is a pale blue, so it reads on the photo.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">cover</span> <span class="o">=</span> <span class="n">slide</span><span class="p">(</span><span class="n">INK</span><span class="p">)</span>
 <span class="n">cover</span> <span class="o">+=</span> <span class="n">photo</span><span class="p">(</span><span class="s2">"assets/fuji.jpg"</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">focus</span><span class="o">=</span><span class="mf">0.35</span><span class="p">)</span>
-<span class="n">shade</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">INK</span><span class="p">,</span> <span class="mf">0.85</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">INK</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">INK</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">shade</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">LinearGradient</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">INK</span><span class="p">,</span> <span class="mf">0.85</span><span class="p">),</span> <span class="n">vs</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">INK</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">),</span> <span class="n">vs</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">INK</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
 <span class="n">cover</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">shade</span><span class="p">)</span>
 <span class="n">headline</span><span class="p">(</span><span class="n">cover</span><span class="p">,</span> <span class="s2">"Class 4B  ·  Spring field trip"</span><span class="p">,</span> <span class="s2">"Three days"</span><span class="p">,</span> <span class="s2">"on the mountain"</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">124</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">34</span><span class="p">,</span>
          <span class="n">accent</span><span class="o">=</span><span class="s2">"#93c5fd"</span><span class="p">)</span>
@@ -567,12 +567,12 @@ so placing the group keeps every town where it belongs.</p>
 <span class="n">title</span> <span class="o">=</span> <span class="n">headline</span><span class="p">(</span><span class="n">where</span><span class="p">,</span> <span class="s2">"The route"</span><span class="p">,</span> <span class="s2">"Where"</span><span class="p">,</span> <span class="s2">"we went"</span><span class="p">)</span>
 <span class="n">where</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Three days, three towns."</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
            <span class="n">fill</span><span class="o">=</span><span class="n">MUTED</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
-<span class="n">island</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Polygon"</span><span class="p">,</span> <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">[</span><span class="n">ISLAND</span><span class="p">]},</span> <span class="n">scale</span><span class="o">=</span><span class="n">SCALE</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
+<span class="n">island</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Polygon"</span><span class="p">,</span> <span class="s2">"coordinates"</span><span class="p">:</span> <span class="p">[</span><span class="n">ISLAND</span><span class="p">]},</span> <span class="n">scale</span><span class="o">=</span><span class="n">SCALE</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span>
     <span class="n">fill</span><span class="o">=</span><span class="s2">"#e5e7eb"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"none"</span><span class="p">))</span>
 <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">spot</span> <span class="ow">in</span> <span class="n">TOWNS</span><span class="p">:</span>
-    <span class="n">town</span> <span class="o">=</span> <span class="n">island</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Point"</span><span class="p">,</span> <span class="s2">"coordinates"</span><span class="p">:</span> <span class="n">spot</span><span class="p">},</span> <span class="n">scale</span><span class="o">=</span><span class="n">SCALE</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
+    <span class="n">town</span> <span class="o">=</span> <span class="n">island</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">({</span><span class="s2">"type"</span><span class="p">:</span> <span class="s2">"Point"</span><span class="p">,</span> <span class="s2">"coordinates"</span><span class="p">:</span> <span class="n">spot</span><span class="p">},</span> <span class="n">scale</span><span class="o">=</span><span class="n">SCALE</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mi">4</span><span class="p">))</span>
     <span class="n">town</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="n">ACCENT</span><span class="p">)</span>
-    <span class="n">label</span> <span class="o">=</span> <span class="n">island</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">INK</span><span class="p">))</span>
+    <span class="n">label</span> <span class="o">=</span> <span class="n">island</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">INK</span><span class="p">))</span>
     <span class="n">label</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">town</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 <span class="n">where</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">island</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">330</span><span class="p">,</span> <span class="mi">140</span><span class="p">)</span>
 <span class="n">where</span>
@@ -629,7 +629,7 @@ accent color. Without matplotlib the slide draws its own bars.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">speed</span> <span class="o">=</span> <span class="n">slide</span><span class="p">()</span>
 <span class="n">headline</span><span class="p">(</span><span class="n">speed</span><span class="p">,</span> <span class="s2">"The math"</span><span class="p">,</span> <span class="s2">"How fast"</span><span class="p">,</span> <span class="s2">"we climbed"</span><span class="p">)</span>
 <span class="k">try</span><span class="p">:</span>
-    <span class="n">speed</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="sa">r</span><span class="s2">"v = \frac{\Delta h}{\Delta t} = \frac{1400\,\mathrm</span><span class="si">{m}</span><span class="s2">}{7\,\mathrm</span><span class="si">{h}</span><span class="s2">} = 200\,"</span>
+    <span class="n">speed</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="sa">r</span><span class="s2">"v = \frac{\Delta h}{\Delta t} = \frac{1400\,\mathrm</span><span class="si">{m}</span><span class="s2">}{7\,\mathrm</span><span class="si">{h}</span><span class="s2">} = 200\,"</span>
                         <span class="sa">r</span><span class="s2">"\mathrm{m/h}"</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">330</span><span class="p">,</span> <span class="mi">140</span><span class="p">))</span>
 <span class="k">except</span> <span class="ne">Exception</span><span class="p">:</span>  <span class="c1"># noqa: BLE001 - no LaTeX on this computer</span>
     <span class="n">speed</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"v = 1400 m / 7 h = 200 m/h"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">INK</span><span class="p">)</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="p">(</span><span class="mi">330</span><span class="p">,</span> <span class="mi">140</span><span class="p">)</span>
@@ -657,8 +657,8 @@ each line under the one before.</p>
 <p>A contact sheet of the six slides in a <code class="docutils literal notranslate"><span class="pre">Grid</span></code>, to check the whole deck at a glance. Each slide is a whole
 document and goes into the grid as it is.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">DECK</span> <span class="o">=</span> <span class="p">[</span><span class="n">cover</span><span class="p">,</span> <span class="n">where</span><span class="p">,</span> <span class="n">stat</span><span class="p">,</span> <span class="n">seen</span><span class="p">,</span> <span class="n">speed</span><span class="p">,</span> <span class="n">said</span><span class="p">]</span>
-<span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
-<span class="n">sheet</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="n">DECK</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#d1d5db"</span><span class="p">)</span>
+<span class="n">sheet</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">sheet</span> <span class="o">+=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="n">DECK</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#d1d5db"</span><span class="p">)</span>
 <span class="n">sheet</span>
 </pre></div>
 </div>
@@ -669,9 +669,9 @@ editable. Next: <a class="reference internal" href="../../11_data_graphics/01_di
 flowcharts and sketches and draws networks.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">sheet</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"06_contact_sheet.svg"</span><span class="p">)</span>
-    <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">save_all</span><span class="p">(</span><span class="n">DECK</span><span class="p">,</span> <span class="s2">"06_field_trip.pdf"</span><span class="p">)</span>
+    <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">save_all</span><span class="p">(</span><span class="n">DECK</span><span class="p">,</span> <span class="s2">"06_field_trip.pdf"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">importlib</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">find_spec</span><span class="p">(</span><span class="s2">"pptx"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">save_all</span><span class="p">(</span><span class="n">DECK</span><span class="p">,</span> <span class="s2">"06_field_trip.pptx"</span><span class="p">)</span>
+        <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">save_all</span><span class="p">(</span><span class="n">DECK</span><span class="p">,</span> <span class="s2">"06_field_trip.pptx"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -725,15 +725,15 @@ flowcharts and sketches and draws networks.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=8a7e390f"></script>
+</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=416ed1e6"></script>
-    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../../../_static/navigation.js?v=6ccee884"></script>
+    <script src="../../../_static/replay.js?v=6d11a48d"></script>
+    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../../../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>
