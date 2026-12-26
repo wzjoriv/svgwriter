@@ -20,7 +20,10 @@ from ._constants import (
     DEFAULT_TEETH,
     MIN_SIDES,
     QUARTER_TURN,
+    TOOTH_DEPTH_PITCH,
     TOOTH_DEPTH_RATIO,
+    TOOTH_ROOT,
+    TOOTH_TIP,
 )
 from ._parametric import Star
 from ._rounded import rounded_outline
@@ -199,7 +202,7 @@ def gear(cx: NumbersLike, cy: NumbersLike, radius: NumbersLike, teeth: NumbersLi
 def gear(radius: NumbersLike, teeth: NumbersLike = ..., **kwargs: Any) -> Path: ...
 @shape(centered=("radius",))
 def gear(cx: float, cy: float, radius: float, teeth: int = DEFAULT_TEETH, **kwargs: Any) -> Polygon:
-    """Build a gear outline with square-ish teeth.
+    """Build a gear outline with tapered, flat-topped teeth.
 
     Parameters
     ----------
@@ -215,7 +218,8 @@ def gear(cx: float, cy: float, radius: float, teeth: int = DEFAULT_TEETH, **kwar
     Returns
     -------
     Polygon
-        The gear; the tooth root sits 15% of `radius` below the tips.
+        The gear, four vertices per tooth, the first tooth pointing right. The root circle sits 25% of
+        `radius` below the tips, less above 10 teeth so the teeth stay as tall as they are wide.
 
     See Also
     --------
@@ -239,9 +243,13 @@ def gear(cx: float, cy: float, radius: float, teeth: int = DEFAULT_TEETH, **kwar
     >>> len(shape.points)
     32
     """
-    depth = radius * TOOTH_DEPTH_RATIO
-    radii = [radius, radius, radius - depth, radius - depth] * teeth
-    return Polygon(_ring(cx, cy, radii, 0.0), **kwargs)
+    root = radius * (1.0 - min(TOOTH_DEPTH_RATIO, TOOTH_DEPTH_PITCH / teeth))
+    corners = ((-TOOTH_TIP / 2, radius), (TOOTH_TIP / 2, radius), ((1 - TOOTH_ROOT) / 2, root),
+               ((1 + TOOTH_ROOT) / 2, root))
+    pitch = 2 * math.pi / teeth
+    points = [(cx + reach * math.cos((tooth + at) * pitch), cy + reach * math.sin((tooth + at) * pitch))
+              for tooth in range(teeth) for at, reach in corners]
+    return Polygon(points, **kwargs)
 
 
 @overload
