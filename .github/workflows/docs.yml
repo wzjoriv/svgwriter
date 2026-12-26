@@ -2,7 +2,9 @@ name: Docs
 
 # pull request: internal links and anchors checked, then a build only (warnings are errors).
 # push to main: publish to gh-pages /dev/.
-# release published: publish to gh-pages /stable/ and /v<major.minor>/.
+# release published: publish to gh-pages /v<major.minor>/, and /stable/ when it is the latest release.
+# A manual run given a release tag republishes that release.
+# Each published folder is replaced whole, so files a newer build dropped do not linger.
 # The gh-pages root redirects to /stable/ (Pages source: the gh-pages branch).
 
 on:
@@ -12,6 +14,11 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+    inputs:
+      release:
+        description: Republish the docs of this release tag (empty publishes main to /dev/)
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -25,12 +32,13 @@ jobs:
     name: Build docs
     runs-on: ubuntu-latest
     env:
-      VECSCRIPT_DOCS_CHANNEL: ${{ github.event_name == 'release' && 'stable' || 'dev' }}
+      VECSCRIPT_DOCS_CHANNEL: ${{ (github.event_name == 'release' || inputs.release != '') && 'stable' || 'dev' }}
     outputs:
       series: ${{ steps.series.outputs.series }}
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ github.event.release.tag_name || inputs.release || github.ref }}
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
@@ -70,21 +78,31 @@ jobs:
         with:
           name: html
           path: html
+      - uses: actions/checkout@v7
+        with:
+          ref: gh-pages
+          path: site
+          persist-credentials: false
       - name: Assemble site
         env:
+          GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
-          EVENT: ${{ github.event_name }}
+          EVENT: ${{ (github.event_name == 'release' || inputs.release != '') && 'release' || github.event_name }}
+          TAG: ${{ github.event.release.tag_name || inputs.release }}
           SERIES: ${{ needs.build.outputs.series }}
         run: |
-          mkdir -p site
+          rm -rf site/.git
+          replace() { rm -rf "site/$1"; cp -r html "site/$1"; }
           if [ "$EVENT" = release ]; then
-            cp -r html site/stable
-            cp -r html "site/$SERIES"
+            replace "$SERIES"
+            if [ "$(gh api "repos/$REPO/releases/latest" --jq .tag_name)" = "$TAG" ]; then
+              replace stable
+            fi
           else
-            cp -r html site/dev
+            replace dev
           fi
           target=dev
-          if [ "$EVENT" = release ] || curl -fsI "https://raw.githubusercontent.com/$REPO/gh-pages/stable/index.html" >/dev/null; then
+          if [ -f site/stable/index.html ]; then
             target=stable
           fi
           printf '<!doctype html><meta http-equiv="refresh" content="0; url=%s/"><link rel="canonical" href="%s/">\n' "$target" "$target" > site/index.html
@@ -93,4 +111,4 @@ jobs:
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: site
-          keep_files: true
+          keep_files: false
