@@ -14,7 +14,7 @@ from ..._internal._constants import CALLOUT_SHAPE
 from ..._internal._tree import link_id, linked
 from ..elements import Path, Rect
 from ..elements.core import Element
-from ..pathdata.data import BBox
+from ..pathdata.data import BBox, Point
 from ..theme.theme import theme_for
 from ._constants import CALLOUT_TAIL, CALLOUT_TAIL_OFFSET, POINTS
 from ._corners import is_per_corner, is_per_side
@@ -397,11 +397,34 @@ class Callout(Overlay):
         style_box(bubble, options, self._paint_theme())
         bubble.attributes.pop("rx", None)
 
-    def _fit_box(self, rect: Any) -> None:
-        from ...library.paths import callout
+    @property
+    def tip(self) -> Point:
+        """The point of the tail's tip, in the coordinates of :attr:`bbox`: what the callout points at.
 
+        It follows the box, `tail`, `tail_offset` and :attr:`target`; with a target it is just off its outline.
+
+        Examples
+        --------
+        >>> import vecscript as vs
+        >>> say = vs.Callout("Hi", tail="bottom", tail_offset=(0, 20))
+        >>> say.tip.y - say.bbox.bottom
+        20.0
+
+        Place something where a callout points:
+
+        >>> dot = vs.circle(0, 0, 3)
+        >>> dot.center = say.tip
+        >>> dot.center == say.tip
+        True
+        """
+        self.settle()
         width, height = self._size
-        aim = self._aim(width, height)
+        x, y = self._tip_in_box(width, height, self._aim(width, height))
+        return self.matrix @ (x, y)
+
+    def _tip_in_box(self, width: float, height: float,
+                    aim: tuple[str, tuple[float, float]] | None) -> tuple[float, float]:
+        """The tail's tip from the top-left corner of a *width* by *height* box, aimed at *aim* (see :meth:`_aim`)."""
         scale = self._scale
         point = self._tail if aim is None and isinstance(self._tail, tuple) else None
         tail = (self._tail if isinstance(self._tail, str) else CALLOUT_TAIL) if aim is None else aim[0]
@@ -419,7 +442,14 @@ class Callout(Overlay):
             if fx == 0.5:
                 ox = 0.0
             offset = (ox, oy)
-        tip = (fx * width + resolve(offset[0], scale), fy * height + resolve(offset[1], scale))
+        return fx * width + resolve(offset[0], scale), fy * height + resolve(offset[1], scale)
+
+    def _fit_box(self, rect: Any) -> None:
+        from ...library.paths import callout
+
+        width, height = self._size
+        scale = self._scale
+        tip = self._tip_in_box(width, height, self._aim(width, height))
         corner_radius = single_length(self._box_options.get("corner_radius"))
         outline = callout(0.0, 0.0, max(width, 1e-6), max(height, 1e-6), tail=tip, shape=self._shape,
                           corner_radius=theme_for(self).dimensions["callout.radius"] if corner_radius is None

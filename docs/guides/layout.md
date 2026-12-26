@@ -405,7 +405,8 @@ doc
 | `padding`, `corner_radius` | the theme's `callout.padding` (8) and `callout.radius` [dimensions](custom-themes.md#dimensions) unless given |
 | `fill` | the theme's `surface` role unless given; `stroke`, `stroke_width`, `shadow` and the other [box](#the-box-fill-stroke-radius-and-shadow) options as on any layout |
 
-The bubble is the callout's part `bubble` and its content the part `content`.
+The bubble is the callout's part `bubble` and its content the part `content`. `callout.tip` reads where the
+tail ends, in the coordinates of its `bbox`, so something can be placed there.
 
 `shape=` picks the outline: `"speech"` (the default), `"rect"` (square corners), `"round"` (a pill),
 `"thought"` (a cloud and a trail of circles), `"shout"` (a jagged burst), `"oval"` (an ellipse),

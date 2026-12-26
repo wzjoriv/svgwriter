@@ -205,3 +205,20 @@ def test_tail_takes_a_point_like_the_paths_callout() -> None:
     assert type(opened) is vs.Callout and isinstance(opened.tail, tuple) and tuple(opened.tail) == (-30, 60)
     with pytest.raises(ValueError, match="pair"):
         vs.Callout("x", tail=(1, 2, 3))  # type: ignore[arg-type]
+
+
+def test_tip_reads_where_the_tail_points() -> None:
+    say = vs.Callout("Hi", tail="bottom", tail_offset=(0, 20))
+    assert (say.tip.x, say.tip.y) == pytest.approx((say.bbox.center.x, say.bbox.bottom + 20))
+    say.translate(10, 5)
+    assert (say.tip.x, say.tip.y) == pytest.approx((say.bbox.center.x, say.bbox.bottom + 20))
+
+
+def test_tip_follows_the_target() -> None:
+    doc = vs.Document(300, 200)
+    dot = doc.circle(250, 30, 5)
+    say = doc.add(vs.Callout("Here", target=dot))
+    before = say.tip
+    dot.translate(0, 100)
+    assert say.tip.y > before.y + 50
+    assert math.hypot(say.tip.x - 250, say.tip.y - 130) == pytest.approx(9, abs=0.5)
