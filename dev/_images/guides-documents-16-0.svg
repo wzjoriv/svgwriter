@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="50" viewBox="0 0 120 50" version="1.1">
-  <style type="text/css">.accent { fill: crimson } .quiet { fill: #cbd5e1 }</style>
-  <circle cx="0" cy="0" r="20" class="accent" transform="translate(30 25)" fill="crimson"/>
-  <circle cx="0" cy="0" r="20" class="quiet" transform="translate(90 25)" fill="#cbd5e1"/>
-</svg>
