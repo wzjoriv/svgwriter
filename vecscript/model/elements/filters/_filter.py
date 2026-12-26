@@ -363,6 +363,6 @@ class Filter(
         --------
         >>> import vecscript as vs
         >>> vs.Filter(vs.elements.FeOffset(), vs.elements.FeTile()).primitives
-        [<FeOffset feOffset dx='0' dy='0'>, <FeTile feTile>]
+        [<FeOffset feOffset>, <FeTile feTile>]
         """
         return [c for c in self if isinstance(c, FilterPrimitive)]

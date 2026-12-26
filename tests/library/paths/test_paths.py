@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from typing import Any
+import numpy as np
 
 import pytest
 
@@ -152,3 +153,12 @@ class TestDrawing:
             vs.drawing(10, 10, size="a4")(lambda doc: None)()
 
 
+
+
+@pytest.mark.parametrize("teeth,root", [(8, 0.75), (10, 0.75), (26, 0.9)])
+def test_gear_teeth_stand_out_from_the_root(teeth, root):
+    points = np.asarray(vs.paths.gear(100.0, teeth).points)
+    reach = np.hypot(points[:, 0], points[:, 1]).reshape(teeth, 4)
+    np.testing.assert_allclose(reach, np.tile([100, 100, 100 * root, 100 * root], (teeth, 1)))
+    np.testing.assert_allclose(points[0, 0], points[1, 0])
+    np.testing.assert_allclose(points[0, 1], -points[1, 1])

@@ -3,7 +3,7 @@ Attributes an element class sets through a parameter: given under another spelli
 losing to the parameter.
 
 ``FeGaussianBlur(stdDeviation=3)`` would otherwise store ``stdDeviation="3"``, and then the parameter
-``std_deviation`` (default 0) would write over it.
+``std_deviation`` parameter would write over it.
 """
 
 from __future__ import annotations
@@ -28,8 +28,8 @@ class Parameters(NamedTuple):
     >>> import vecscript as vs
     >>> from vecscript.model.elements.core._spelled import parameters
     >>> known = parameters(vs.elements.FeGaussianBlur)
-    >>> known.names["stdDeviation"], known.defaulted["stdDeviation"]
-    (frozenset({'std_deviation'}), 'std_deviation')
+    >>> known.names["stdDeviation"], "stdDeviation" in known.defaulted
+    (frozenset({'std_deviation'}), False)
     >>> known.names["fill-opacity"]
     frozenset({'fill_opacity'})
     """
@@ -59,8 +59,8 @@ def parameters(cls: type) -> Parameters:
     --------
     >>> import vecscript as vs
     >>> from vecscript.model.elements.core._spelled import parameters
-    >>> sorted(parameters(vs.elements.FeTurbulence).defaulted)[:3]
-    ['baseFrequency', 'numOctaves', 'stitchTiles']
+    >>> sorted(parameters(vs.elements.FeTurbulence).defaulted)
+    ['stitchTiles']
     """
     names: dict[str, set[str]] = {}
     defaulted: dict[str, str] = {}

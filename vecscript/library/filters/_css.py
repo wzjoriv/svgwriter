@@ -153,6 +153,16 @@ def hue_rotate(degrees: AngleLike = HUE_ANGLE, **kwargs: Any) -> Filter:
     Filter
         The hue rotation filter.
 
+    See Also
+    --------
+    vecscript.model.color.Color.hue_rotate : Turns the HSL hue of one color instead.
+
+    Notes
+    -----
+    This is the ``feColorMatrix`` ``hueRotate`` matrix applied to sRGB values, as CSS does it. The matrix
+    approximates a turn of hue and roughly keeps luminance, so primaries do not map onto primaries:
+    pure red turned 120 degrees is a dark green (green 0.44), not ``#00ff00``.
+
     Examples
     --------
     >>> import vecscript as vs

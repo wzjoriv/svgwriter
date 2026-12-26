@@ -65,6 +65,11 @@ class ColorMatrixShortcuts:
         FeColorMatrix
             The new primitive.
 
+        Notes
+        -----
+        The matrix works on the values in the filter's ``color-interpolation-filters`` space, ``linearRGB``
+        unless the ``<filter>`` says otherwise; :func:`vecscript.filters.hue_rotate` asks for ``sRGB``.
+
         Examples
         --------
         >>> import vecscript as vs
@@ -118,8 +123,8 @@ class ColorMatrixShortcuts:
         Examples
         --------
         >>> import vecscript as vs
-        >>> vs.elements.FeColorMatrix.grayscale().get("type").value
-        'matrix'
+        >>> vs.elements.FeColorMatrix.grayscale().get("type") is None  # SVG's matrix
+        True
         """
         row = (LUMA_RED, LUMA_GREEN, LUMA_BLUE, 0.0, 0.0)
         return cls(values=row * 3 + (0.0, 0.0, 0.0, 1.0, 0.0), **kwargs)

@@ -9,6 +9,7 @@ from typing import Final
 __all__ = [
     "ALPHA_ONLY",
     "COLOR_MATRIX_SIZE",
+    "CONVOLVE_ORDER",
     "DEFAULT_BLEND_MODE",
     "DEFAULT_REGION",
     "ELEMENT_HINT",
@@ -21,6 +22,8 @@ __all__ = [
 ]
 
 COLOR_MATRIX_SIZE: Final = 20
+CONVOLVE_ORDER: Final = 3
+"""SVG's default ``order`` of an ``feConvolveMatrix``."""
 LUMA_RED: Final = 0.2126
 LUMA_GREEN: Final = 0.7152
 LUMA_BLUE: Final = 0.0722

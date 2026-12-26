@@ -406,3 +406,15 @@ def test_filter_references_keywords_and_functions_stay_as_written() -> None:
 def test_an_unknown_filter_name_suggests_the_preset() -> None:
     with pytest.raises(vs.errors.UnknownNameError, match=r"unknown filter 'glw'; did you mean 'glow'\?"):
         vs.rect(0, 0, 1, 1, filter="glw")
+
+
+@pytest.mark.parametrize("space,green", [("sRGB", 0.443), ("linearRGB", 0.698)])
+def test_hue_rotate_applies_the_svg_matrix_in_the_filters_space(space: str, green: float) -> None:
+    doc = vs.Document(width=20, height=20)
+    turn = vs.Filter(vs.elements.FeColorMatrix.hue_rotate(120), color_interpolation_filters=space)
+    doc.add(vs.rect(0, 0, 20, 20, fill="red", filter=turn))
+    assert np.allclose(np.asarray(doc.rasterize())[10, 10], (0, green, 0, 1), atol=0.005)
+
+
+def test_hue_rotate_preset_works_in_srgb_like_css() -> None:
+    assert vs.filters.hue_rotate(120).get("color-interpolation-filters") == "sRGB"
