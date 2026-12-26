@@ -1,104 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="705" height="315" viewBox="-8.5 -8.5 705 315" version="1.1">
-  <style id="s6f418a_svgwriter-theme" type="text/css">.s6f418a_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s6f418a_role-frame-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
-.s6f418a_role-frame-screen { fill:#ffffff;stroke:none }
-.s6f418a_role-frame-chrome { fill:#edeeef;stroke:none }
-.s6f418a_role-frame-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
-.s6f418a_role-frame-icon { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
-.s6f418a_role-frame-control { fill:#bcbfc2;stroke:none }
-.s6f418a_role-frame-sidebar { fill:#f6f6f7;stroke:none }
-.s6f418a_role-frame-selection { fill:#0f766e;fill-opacity:0.14;stroke:none }
-.s6f418a_role-frame-accent { fill:#0f766e;stroke:none }
-.s6f418a_role-code-gutter { fill:#575e66;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s6f418a_role-code-keyword { fill:#126762;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s6f418a_role-code-number { fill:#78421a;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s6f418a_role-code-function { fill:#413db0;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s6f418a_role-code-operator { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s6f418a_role-code-punctuation { fill:#575e66;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="412" height="805" viewBox="-12 -8.5 412 805" version="1.1">
+  <style id="scf391c_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.scf391c_role-mockup-bezel { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.scf391c_role-mockup-screen { fill:#ffffff;stroke:none }
+.scf391c_role-mockup-status { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:700 }
+.scf391c_role-mockup-camera { fill:#0b0c0f;stroke:none }</style>
   <defs>
-    <clipPath id="s6f418a_clipPath1">
-      <rect x="0" y="0" width="688" height="298" rx="10"/>
+    <clipPath id="scf391c_clipPath1">
+      <rect x="14" y="14" width="360" height="760" rx="46.8"/>
     </clipPath>
-    <clipPath id="s6f418a_clipPath2">
-      <rect x="208" y="74" width="480" height="200"/>
-    </clipPath>
-    <clipPath id="s6f418a_clipPath3">
-      <rect x="0" y="38" width="208" height="236"/>
-    </clipPath>
-    <symbol id="s6f418a_icon-ui-folder" viewBox="0 0 24 24">
-      <path d="M4.5 5 H9.5 L11.5 7.5 H19.5 a1.5 1.5 0 0 1 1.5 1.5 V17.5 a1.5 1.5 0 0 1 -1.5 1.5 H4.5 A1.5 1.5 0 0 1 3 17.5 V6.5 A1.5 1.5 0 0 1 4.5 5 Z"/>
+    <symbol id="scf391c_icon-devices-signal" viewBox="0 0 24 24">
+      <path d="M4.5 19.5 V16 M9.5 19.5 V12.5 M14.5 19.5 V9 M19.5 19.5 V5.5"/>
     </symbol>
-    <symbol id="s6f418a_icon-ui-file" viewBox="0 0 24 24">
-      <path d="M6.5 3 H14 L19 8 V19.5 a1.5 1.5 0 0 1 -1.5 1.5 H6.5 A1.5 1.5 0 0 1 5 19.5 V4.5 A1.5 1.5 0 0 1 6.5 3 Z"/>
-      <path d="M14 3 V8 H19"/>
+    <symbol id="scf391c_icon-devices-wifi" viewBox="0 0 24 24">
+      <path d="M8.82 16.32 A4.5 4.5 0 0 1 15.18 16.32 M5.64 13.14 A9 9 0 0 1 18.36 13.14 M2.45 9.95 A13.5 13.5 0 0 1 21.55 9.95"/>
+      <g>
+        <circle cx="12" cy="19.5" r="1.5" fill="currentColor" stroke="none"/>
+      </g>
     </symbol>
-    <symbol id="s6f418a_icon-ui-close" viewBox="0 0 24 24">
-      <path d="M6 6 L18 18 M18 6 L6 18"/>
+    <symbol id="scf391c_icon-devices-battery-filled" viewBox="0 0 24 24">
+      <path d="M5 7 H17 a2.5 2.5 0 0 1 2.5 2.5 V14.5 a2.5 2.5 0 0 1 -2.5 2.5 H5 a2.5 2.5 0 0 1 -2.5 -2.5 V9.5 A2.5 2.5 0 0 1 5 7 Z"/>
+      <path d="M22 10.5 V13.5"/>
+      <rect x="5.5" y="10" width="11" height="4" rx="0.75" fill="currentColor" stroke="none"/>
     </symbol>
   </defs>
-  <g svgwriter:component="frames.editor" svgwriter:params="{&quot;content&quot;:&quot;def area(r):\n    return 3.14159 * r ** 2&quot;,&quot;tabs&quot;:[&quot;shapes.py&quot;,&quot;README.md&quot;],&quot;files&quot;:[&quot;src/&quot;,&quot;  shapes.py&quot;]}" svgwriter:hash="39fc7da9ccdaa566">
-    <rect x="0" y="0" width="688" height="298" rx="10" class="s6f418a_role-frame-chrome" fill="#edeeef" stroke="none"/>
-    <g clip-path="url(#s6f418a_clipPath1)">
-      <g clip-path="url(#s6f418a_clipPath2)">
-        <rect x="208" y="74" width="480" height="200" class="s6f418a_role-frame-screen" fill="#ffffff" stroke="none"/>
-        <g transform="translate(208 74)">
-          <g svgwriter:component="code_block" svgwriter:params="{&quot;code&quot;:&quot;def area(r):\n    return 3.14159 * r ** 2&quot;,&quot;language&quot;:&quot;python&quot;,&quot;line_numbers&quot;:true,&quot;start&quot;:1,&quot;prompt&quot;:null,&quot;highlight&quot;:{&quot;$tuple&quot;:[]},&quot;padding&quot;:12.0,&quot;line_height&quot;:1.5,&quot;tab_size&quot;:4,&quot;background&quot;:false,&quot;corner_radius&quot;:6.0,&quot;min_width&quot;:480.0}" svgwriter:hash="6b3d132440b66ced">
-            <g class="s6f418a_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
-              <rect x="0" y="0" width="480" height="66" fill="none" stroke="none"/>
-              <text x="20.4287" y="27.4" style="text-anchor:end" class="s6f418a_role-code-gutter" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" text-anchor="end">1</text>
-              <text x="33.0718" y="27.4" xml:space="preserve"><tspan class="s6f418a_role-code-keyword" fill="#126762" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">def</tspan> <tspan class="s6f418a_role-code-function" fill="#413db0" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">area</tspan><tspan class="s6f418a_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">(</tspan>r<tspan class="s6f418a_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">):</tspan></text>
-              <text x="20.4287" y="48.4" style="text-anchor:end" class="s6f418a_role-code-gutter" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" text-anchor="end">2</text>
-              <text x="33.0718" y="48.4" xml:space="preserve">    <tspan class="s6f418a_role-code-keyword" fill="#126762" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">return</tspan> <tspan class="s6f418a_role-code-number" fill="#78421a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">3.14159</tspan> <tspan class="s6f418a_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">*</tspan> r <tspan class="s6f418a_role-code-operator" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">**</tspan> <tspan class="s6f418a_role-code-number" fill="#78421a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">2</tspan></text>
-            </g>
-          </g>
-        </g>
-      </g>
-      <g clip-path="url(#s6f418a_clipPath3)">
-        <rect x="0" y="38" width="208" height="236" class="s6f418a_role-frame-sidebar" fill="#f6f6f7" stroke="none"/>
-        <text x="14" y="59.025" style="font-size:11.5px" class="s6f418a_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="11.5">FILES</text>
-        <g class="s6f418a_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
-          <g fill="none" stroke="currentColor" stroke-width="2.5714" stroke-linecap="round" stroke-linejoin="round" transform="translate(14 77)">
-            <use width="14" height="14" xlink:href="#s6f418a_icon-ui-folder"/>
-          </g>
-        </g>
-        <text x="36" y="88.55" style="font-size:13px" class="s6f418a_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">src</text>
-        <rect x="0" y="96" width="208" height="24" class="s6f418a_role-frame-selection" fill="#0f766e" fill-opacity="0.14" stroke="none"/>
-        <g class="s6f418a_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
-          <g fill="none" stroke="currentColor" stroke-width="2.5714" stroke-linecap="round" stroke-linejoin="round" transform="translate(26 101)">
-            <use width="14" height="14" xlink:href="#s6f418a_icon-ui-file"/>
-          </g>
-        </g>
-        <text x="48" y="112.55" style="font-size:13px" class="s6f418a_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">shapes.py</text>
-      </g>
-      <rect x="207" y="38" width="1" height="236" class="s6f418a_role-frame-control" fill="#bcbfc2" stroke="none"/>
-      <g>
-        <rect x="208" y="73" width="480" height="1" class="s6f418a_role-frame-control" fill="#bcbfc2" stroke="none"/>
-        <rect x="208" y="38" width="168" height="36" class="s6f418a_role-frame-screen" fill="#ffffff" stroke="none"/>
-        <rect x="208" y="38" width="168" height="2" class="s6f418a_role-frame-accent" fill="#0f766e" stroke="none"/>
-        <text x="222" y="60.55" style="font-size:13px" class="s6f418a_role-frame-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">shapes.py</text>
-        <g class="s6f418a_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
-          <g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(352 51)">
-            <use width="10" height="10" xlink:href="#s6f418a_icon-ui-close"/>
-          </g>
-        </g>
-        <rect x="375.5" y="38" width="1" height="36" class="s6f418a_role-frame-control" fill="#bcbfc2" stroke="none"/>
-        <text x="390" y="60.55" style="font-size:13px" class="s6f418a_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">README.md</text>
-        <rect x="543.5" y="38" width="1" height="36" class="s6f418a_role-frame-control" fill="#bcbfc2" stroke="none"/>
-      </g>
-      <g>
-        <rect x="0" y="274" width="688" height="1" class="s6f418a_role-frame-control" fill="#bcbfc2" stroke="none"/>
-        <text x="676" y="290.025" style="font-size:11.5px;text-anchor:end" class="s6f418a_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="11.5" text-anchor="end">UTF-8</text>
-        <text x="623.4204" y="290.025" style="font-size:11.5px;text-anchor:end" class="s6f418a_role-frame-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="11.5" text-anchor="end">Python</text>
-      </g>
-      <rect x="0" y="37" width="688" height="1" class="s6f418a_role-frame-control" fill="#bcbfc2" stroke="none"/>
-      <g>
-        <g class="s6f418a_role-frame-control" fill="#bcbfc2" stroke="none">
-          <circle cx="20" cy="19" r="6"/>
-          <circle cx="40" cy="19" r="6"/>
-          <circle cx="60" cy="19" r="6"/>
-        </g>
-      </g>
+  <g>
+    <g>
+      <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="scf391c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="scf391c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="scf391c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <rect x="384.5" y="219.2" width="7" height="83.6" rx="2.1" class="scf391c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
     </g>
-    <rect x="0" y="0" width="688" height="298" rx="10" class="s6f418a_role-frame-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
+    <rect x="0" y="0" width="388" height="788" rx="60.8" class="scf391c_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+    <rect x="3.5" y="3.5" width="381" height="781" rx="57.3" class="scf391c_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
+    <g clip-path="url(#scf391c_clipPath1)">
+      <rect x="14" y="14" width="360" height="760" rx="46.8" class="scf391c_role-mockup-screen" fill="#ffffff" stroke="none"/>
+      <g/>
+      <g>
+        <rect x="143.6" y="24" width="100.8" height="30" rx="15" class="scf391c_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
+        <circle cx="229.4" cy="39" r="5.5" fill="#1c2230"/>
+        <circle cx="229.4" cy="39" r="2.475" fill="#34486b"/>
+      </g>
+      <g class="scf391c_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700">
+        <text x="90.8" y="50.25" font-size="15" text-anchor="middle">9:41</text>
+        <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(262.2 36)">
+          <use width="18" height="18" xlink:href="#scf391c_icon-devices-signal"/>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(284.2 35.5)">
+          <use width="18" height="18" xlink:href="#scf391c_icon-devices-wifi"/>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="1.4769" stroke-linecap="round" stroke-linejoin="round" transform="translate(306.2 32)">
+          <use width="26" height="26" xlink:href="#scf391c_icon-devices-battery-filled"/>
+        </g>
+      </g>
+      <rect x="129.2" y="760" width="129.6" height="5" rx="2.5" class="scf391c_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700"/>
+    </g>
   </g>
 </svg>

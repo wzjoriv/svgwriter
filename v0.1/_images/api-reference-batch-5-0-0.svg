@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="133.3333" viewBox="-10 -10 30 20" version="1.1">
+  <g>
+    <defs>
+      <rect id="s52a9ee_rect1" x="0" y="0" width="4" height="4"/>
+      <circle id="s52a9ee_circle1" cx="0" cy="0" r="2"/>
+    </defs>
+    <use xlink:href="#s52a9ee_circle1" transform="translate(0 0)"/>
+    <use xlink:href="#s52a9ee_rect1" transform="translate(8 -2)"/>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="70" viewBox="0 0 200 70" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s928d52_vecscript-theme" type="text/css">.s928d52_role-lettering { fill:#1f2933 }</style>
+  <rect x="10" y="10" width="60" height="30" rx="4" fill="steelblue" transform="translate(0 10)"/>
+  <text font-size="28" transform="translate(79.3574 34.7754)" class="s928d52_role-lettering" fill="#1f2933">42</text>
+  <text font-size="12" transform="translate(111.1094 34.7754)" class="s928d52_role-lettering" fill="#1f2933">EUR</text>
+  <circle cx="0" cy="0" r="4" fill="seagreen" transform="translate(40 58)"/>
+</svg>

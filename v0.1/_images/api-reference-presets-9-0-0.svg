@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="141.6058" viewBox="-8.5 -8.5 137 97" version="1.1">
+  <style id="s44751c_vecscript-theme" type="text/css">.s44751c_role-pattern { fill:#0f766e;stroke:none }</style>
+  <g>
+    <pattern id="s44751c_pattern1" x="0" y="0" width="7" height="7" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="7" fill="#0f766e" class="s44751c_role-pattern" stroke="none"/>
+      <rect x="0" y="0" width="7" height="1" fill="#0f766e" class="s44751c_role-pattern" stroke="none"/>
+    </pattern>
+    <rect x="0" y="0" width="120" height="80" fill="url(#s44751c_pattern1) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+  </g>
+</svg>

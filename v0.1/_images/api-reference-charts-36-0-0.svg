@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="43.7231" viewBox="-8 -8 118.9302 26" version="1.1">
+  <style id="s4fc864_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s4fc864_role-chart-legend { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
+.s4fc864_role-chart-series-1 { fill:#0f766e;stroke:none }
+.s4fc864_role-chart-series-2 { fill:#4f46e5;stroke:none }</style>
+  <g vecscript:component="charts.legend" vecscript:params="{&quot;names&quot;:[&quot;North&quot;,&quot;South&quot;],&quot;swatch&quot;:&quot;square&quot;,&quot;direction&quot;:&quot;horizontal&quot;,&quot;highlight&quot;:null,&quot;series&quot;:null,&quot;highlight_among&quot;:null}" vecscript:hash="ec4b729d9da96dfd">
+    <rect x="0" y="0" width="10" height="10" rx="2" fill="#0f766e" stroke="none" class="s4fc864_role-chart-series-1"/>
+    <text x="16" y="8.85" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s4fc864_role-chart-legend">North</text>
+    <rect x="58.8984" y="0" width="10" height="10" rx="2" fill="#4f46e5" stroke="none" class="s4fc864_role-chart-series-2"/>
+    <text x="74.8984" y="8.85" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s4fc864_role-chart-legend">South</text>
+  </g>
+</svg>

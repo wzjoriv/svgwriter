@@ -1,9 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="141.6058" viewBox="-8.5 -8.5 137 97" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" width="1.16" height="1.16" viewBox="-0.08 -0.08 1.16 1.16" version="1.1">
   <g>
-    <radialGradient id="s8145ca_radialGradient1" cx="0.5" cy="0.5" r="0.5">
-      <stop offset="0" stop-color="gold"/>
-      <stop offset="1" stop-color="gold" stop-opacity="0"/>
+    <radialGradient id="sbe17af_radialGradient1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.2" stop-color="#c3cfe9"/>
+      <stop offset="0.4" stop-color="#89a1d1"/>
+      <stop offset="0.6" stop-color="#5373b7"/>
+      <stop offset="0.8" stop-color="#20449d"/>
+      <stop offset="1" stop-color="#000080"/>
     </radialGradient>
-    <rect x="0" y="0" width="120" height="80" fill="url(#s8145ca_radialGradient1) #ffd700" stroke="#bbbbbb" stroke-width="1"/>
+    <rect x="0" y="0" width="120" height="80" fill="url(#sbe17af_radialGradient1) #7388c3" stroke="#bbbbbb" stroke-width="1"/>
   </g>
 </svg>

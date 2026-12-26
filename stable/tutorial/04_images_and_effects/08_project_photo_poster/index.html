@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>4.8 Project: a photo poster - svgwriter</title>
+        <title>4.8 Project: a photo poster - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../../../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/04_images_and_effects/08_project_photo_poster/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/04_images_and_effects/08_project_photo_poster/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/04_images_and_effects/08_project_photo_poster/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/04_images_and_effects/08_project_photo_poster/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,7 +491,7 @@
         <article role="main" id="furo-main-content">
           <section id="project-a-photo-poster">
 <span id="48-project-a-photo-poster"></span><h1>4.8 Project: a photo poster<a class="headerlink" href="#project-a-photo-poster" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/04_images_and_effects/08_project_photo_poster/photo_poster.ipynb"><code class="docutils literal notranslate"><span class="pre">photo_poster.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/04_images_and_effects/08_project_photo_poster/photo_poster.py"><code class="docutils literal notranslate"><span class="pre">photo_poster.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/04_images_and_effects/08_project_photo_poster">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/04_images_and_effects/08_project_photo_poster/photo_poster.ipynb"><code class="docutils literal notranslate"><span class="pre">photo_poster.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/04_images_and_effects/08_project_photo_poster/photo_poster.py"><code class="docutils literal notranslate"><span class="pre">photo_poster.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/04_images_and_effects/08_project_photo_poster">the lesson folder</a></p>
 <p>You will build: a travel poster of Mount Fuji with a warm, framed photo, a dotted band, a title with a shadow
 and a word that snows.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">photo_poster.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">photo_poster.ipynb</span></code>. The photo is public
@@ -500,16 +500,16 @@ domain (CC0): “Mount Fuji from Mount Tonmaku” by Alpsdake on Wikimedia Commo
 (lesson 5) and effects (lesson 6).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 </pre></div>
 </div>
 <p>Open the photo and keep a tall slice from its middle: rows are the first index of the pixel array and
 columns the second, as in numpy.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">PHOTO</span> <span class="o">=</span> <span class="mi">400</span><span class="p">,</span> <span class="mi">600</span><span class="p">,</span> <span class="mi">440</span>
-<span class="n">mountain</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"assets/fuji.jpg"</span><span class="p">)</span>
+<span class="n">mountain</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"assets/fuji.jpg"</span><span class="p">)</span>
 <span class="n">crop</span> <span class="o">=</span> <span class="n">mountain</span><span class="o">.</span><span class="n">to_array</span><span class="p">(</span><span class="n">alpha</span><span class="o">=</span><span class="kc">True</span><span class="p">)[</span><span class="mi">40</span><span class="p">:</span><span class="mi">40</span> <span class="o">+</span> <span class="n">PHOTO</span><span class="p">,</span> <span class="mi">200</span><span class="p">:</span><span class="mi">200</span> <span class="o">+</span> <span class="n">WIDTH</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">mountain</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">crop</span><span class="o">.</span><span class="n">shape</span><span class="p">[:</span><span class="mi">2</span><span class="p">])</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">crop</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">crop</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>(533, 800) -&gt; (440, 400)
@@ -521,27 +521,27 @@ columns the second, as in numpy.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">INK</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mf">0.06</span><span class="p">,</span> <span class="mf">0.09</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">])</span>
 <span class="n">fade</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">clip</span><span class="p">((</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">PHOTO</span><span class="p">)</span> <span class="o">-</span> <span class="mi">300</span><span class="p">)</span> <span class="o">/</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[:,</span> <span class="kc">None</span><span class="p">,</span> <span class="kc">None</span><span class="p">]</span>
 <span class="n">crop</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="n">crop</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">*</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">fade</span><span class="p">)</span> <span class="o">+</span> <span class="n">INK</span> <span class="o">*</span> <span class="n">fade</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">crop</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">crop</span><span class="p">)</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/05-16.png"><img alt="Figure 2 of Project: a photo poster" class="align-center" src="../../../_images/05-16.png" style="width: 416px;" />
 </a>
 <p>Place the photo on the poster. A vignette filter darkens its edges like an old print, and a warm filter on
 the group around it adds a golden light. One element takes one filter, so the group carries the second.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">poster</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">poster</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">)</span>
 <span class="n">poster</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0f1733"</span><span class="p">)</span>
-<span class="n">photo</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">crop</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">PHOTO</span><span class="p">)</span>
-<span class="n">photo</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">vignette</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
-<span class="n">frame</span> <span class="o">=</span> <span class="n">poster</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">warm</span><span class="p">(</span><span class="mf">0.4</span><span class="p">))</span>
+<span class="n">photo</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">crop</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">PHOTO</span><span class="p">)</span>
+<span class="n">photo</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">vignette</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+<span class="n">frame</span> <span class="o">=</span> <span class="n">poster</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">warm</span><span class="p">(</span><span class="mf">0.4</span><span class="p">))</span>
 <span class="n">frame</span> <span class="o">+=</span> <span class="n">photo</span>
 <span class="n">poster</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/07-17.png"><img alt="Figure 3 of Project: a photo poster" class="align-center" src="../../../_images/07-17.png" style="width: 400px;" />
 </a>
-<p>A dotted band from <code class="docutils literal notranslate"><span class="pre">svg.patterns</span></code> along the bottom, for the small print.</p>
+<p>A dotted band from <code class="docutils literal notranslate"><span class="pre">vs.patterns</span></code> along the bottom, for the small print.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">band</span> <span class="o">=</span> <span class="n">poster</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">HEIGHT</span> <span class="o">-</span> <span class="mi">70</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span>
-                   <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">patterns</span><span class="o">.</span><span class="n">dots</span><span class="p">(</span><span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#334155"</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="s2">"#0f1733"</span><span class="p">))</span>
+                   <span class="n">fill</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">patterns</span><span class="o">.</span><span class="n">dots</span><span class="p">(</span><span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">radius</span><span class="o">=</span><span class="mf">1.2</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#334155"</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="s2">"#0f1733"</span><span class="p">))</span>
 <span class="n">poster</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"JAPAN  ·  HONSHU  ·  3,776 m"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">letter_spacing</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#cbd5e1"</span><span class="p">,</span>
             <span class="n">font_family</span><span class="o">=</span><span class="s2">"Arial, Helvetica, sans-serif"</span><span class="p">)</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">band</span><span class="o">.</span><span class="n">center</span>
 <span class="n">poster</span>
@@ -553,7 +553,7 @@ the group around it adds a golden light. One element takes one filter, so the gr
 shadow so it stands out from the photo.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">title</span> <span class="o">=</span> <span class="n">poster</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"FUJI"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">96</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#fef3c7"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="s2">"Georgia, serif"</span><span class="p">)</span>
 <span class="n">title</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">photo</span><span class="p">,</span> <span class="s2">"bottom_center"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
-<span class="n">title</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">drop_shadow</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">blur</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
+<span class="n">title</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">drop_shadow</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">blur</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.6</span><span class="p">)</span>
 <span class="n">poster</span>
 </pre></div>
 </div>
@@ -625,15 +625,15 @@ Next: <a class="reference internal" href="../../05_text/01_typography/index.html
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=416ed1e6"></script>
-    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../../../_static/navigation.js?v=6ccee884"></script>
+    <script src="../../../_static/replay.js?v=6d11a48d"></script>
+    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../../../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

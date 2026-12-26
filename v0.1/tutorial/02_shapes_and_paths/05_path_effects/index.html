@@ -1,0 +1,638 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html"><link rel="next" title="2.6 Project: an icon set" href="../06_project_icon_set/index.html"><link rel="prev" title="2.4 Booleans" href="../04_booleans/index.html">
+        <link rel="prefetch" href="../../../_static/logo.svg" as="image">
+
+    <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>2.5 Path effects - vecscript</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/custom.css?v=e4d089a7" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f0f0f0;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f766e;
+  --color-brand-content: #0f766e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #5eead4;
+  --color-brand-content: #99f6e4;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #5eead4;
+  --color-brand-content: #99f6e4;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../index.html"><div class="brand">vecscript</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">vecscript</span>
+  
+</a><div class="sidebar-versions">
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
+</div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Start</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/extras.html">Optional extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../start/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../demos.html">Demos</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../index.html">Course overview</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../01_basics/index.html">Module 1: Basics</a><input aria-label="Toggle navigation of Module 1: Basics" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../01_basics/01_first_drawing/index.html">1.1 Your first drawing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../01_basics/02_units/index.html">1.2 Units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../01_basics/03_transforms/index.html">1.3 Transforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../01_basics/04_alignment/index.html">1.4 Alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../01_basics/05_project_name_badge/index.html">1.5 Project: a name badge</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" checked="" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../01_paths/index.html">2.1 Paths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2 current current-page"><a class="current reference internal" href="#">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../03_color_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../03_color_and_style/01_paint/index.html">3.1 Paint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../03_color_and_style/02_colors/index.html">3.2 Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../03_color_and_style/03_color_spaces/index.html">3.3 Color spaces and profiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../03_color_and_style/04_themes/index.html">3.4 Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../03_color_and_style/05_custom_themes/index.html">3.5 Custom themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../03_color_and_style/06_project_themed_card/index.html">3.6 Project: a themed card</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../04_images_and_effects/index.html">Module 4: Images and effects</a><input aria-label="Toggle navigation of Module 4: Images and effects" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../04_images_and_effects/01_pixels/index.html">4.1 Pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04_images_and_effects/02_photos/index.html">4.2 Photos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04_images_and_effects/03_photo_colors/index.html">4.3 Photo colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04_images_and_effects/04_photo_editing/index.html">4.4 Photo editing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04_images_and_effects/05_filters/index.html">4.5 Filters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04_images_and_effects/06_presets/index.html">4.6 Presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04_images_and_effects/07_effects/index.html">4.7 Effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../04_images_and_effects/08_project_photo_poster/index.html">4.8 Project: a photo poster</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../05_text/index.html">Module 5: Text</a><input aria-label="Toggle navigation of Module 5: Text" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../05_text/01_typography/index.html">5.1 Typography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../05_text/02_text_blocks/index.html">5.2 Text blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../05_text/03_variable_fonts/index.html">5.3 Fonts and variable fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../05_text/04_making_fonts/index.html">5.4 Making fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../05_text/05_math/index.html">5.5 Math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../05_text/06_project_book_cover/index.html">5.6 Project: a book cover</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../06_layout/index.html">Module 6: Layout</a><input aria-label="Toggle navigation of Module 6: Layout" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../06_layout/01_layout/index.html">6.1 Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../06_layout/02_components/index.html">6.2 Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../06_layout/03_shared_definitions/index.html">6.3 Shared definitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../06_layout/04_connectors/index.html">6.4 Connectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../06_layout/05_project_dashboard/index.html">6.5 Project: a dashboard card</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../07_motion/index.html">Module 7: Motion</a><input aria-label="Toggle navigation of Module 7: Motion" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../07_motion/01_animation/index.html">7.1 Animation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../07_motion/02_per_frame/index.html">7.2 Per-frame animations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../07_motion/03_scenes/index.html">7.3 Scenes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../07_motion/04_explainer_video/index.html">7.4 Make a short explainer video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../07_motion/05_project_animated_title/index.html">7.5 Project: an animated title</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../08_3d/index.html">Module 8: 3D</a><input aria-label="Toggle navigation of Module 8: 3D" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../08_3d/01_first_scene/index.html">8.1 Your first 3D scene</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../08_3d/02_cameras_and_labels/index.html">8.2 Cameras, materials and labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../08_3d/03_layout_3d/index.html">8.3 Layout in 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../08_3d/04_project_podium/index.html">8.4 Project: a podium</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../09_interactivity/index.html">Module 9: Interactivity</a><input aria-label="Toggle navigation of Module 9: Interactivity" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../09_interactivity/01_live_preview/index.html">9.1 Live preview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../09_interactivity/02_events/index.html">9.2 Events</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../09_interactivity/03_widgets/index.html">9.3 Widgets</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../10_export_and_interop/index.html">Module 10: Export and interop</a><input aria-label="Toggle navigation of Module 10: Export and interop" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../10_export_and_interop/01_formats/index.html">10.1 Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../10_export_and_interop/02_print_sizes/index.html">10.2 Print sizes and units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../10_export_and_interop/03_powerpoint/index.html">10.3 PowerPoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../10_export_and_interop/04_import/index.html">10.4 Import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../10_export_and_interop/05_batches/index.html">10.5 Batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../10_export_and_interop/06_project_slide_deck/index.html">10.6 Project: a slide deck</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../11_data_graphics/index.html">Module 11: Data graphics</a><input aria-label="Toggle navigation of Module 11: Data graphics" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../11_data_graphics/01_diagrams/index.html">11.1 Diagrams and graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../11_data_graphics/02_charts/index.html">11.2 Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../11_data_graphics/03_maps/index.html">11.3 Maps</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../12_capstone/index.html">Module 12: Capstone</a><input aria-label="Toggle navigation of Module 12: Capstone" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../12_capstone/01_project_files/index.html">12.1 Project files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../12_capstone/02_logo/index.html">12.2 Logo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../12_capstone/03_project_brand_kit/index.html">12.3 Project: a brand kit</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../sections/drawing.html">Drawing</a><input aria-label="Toggle navigation of Drawing" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/documents.html">Build and edit documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/show.html">See your drawing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/geometry.html">Place, transform and measure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/paths.html">Paths, boolean operations and measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/units.html">Units and angles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/presets.html">Presets: patterns, gradients, markers and effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/filters.html">Filters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/icons.html">Icons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/3d.html">3D scenes</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../sections/text.html">Text and fonts</a><input aria-label="Toggle navigation of Text and fonts" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/text.html">Text</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/fonts.html">Make a font</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/equations.html">Equations</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../sections/color.html">Color and themes</a><input aria-label="Toggle navigation of Color and themes" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/colors.html">Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/images.html">Images and pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/themes.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/custom-themes.html">Make your own theme</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../sections/layout.html">Layout and components</a><input aria-label="Toggle navigation of Layout and components" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/layout.html">Layout: stacks, grids and boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/components.html">Reusable components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/ui.html">Interface components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/mockups.html">Device and window mockups</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../sections/motion.html">Motion and interaction</a><input aria-label="Toggle navigation of Motion and interaction" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/animation.html">Animation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/scenes-and-video.html">Scenes and video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/widgets.html">Widgets: controls on a drawing</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../sections/data.html">Data graphics</a><input aria-label="Toggle navigation of Data graphics" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/charts.html">Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/maps.html">Maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/diagrams.html">Diagrams and graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/python-objects.html">Python objects in and out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/batches.html">Thousands of elements: batches</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../sections/output.html">Output and formats</a><input aria-label="Toggle navigation of Output and formats" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/rendering.html">Render to pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/print-and-color.html">Print at real size and in press colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/office.html">PowerPoint, Word and Excel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/clipboard.html">Copy and paste through the clipboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/projects.html">Projects: a folder per design</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../guides/extending/index.html">Extending</a><input aria-label="Toggle navigation of Extending" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/extending/drawing.html">Shapes, presets, fonts and themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/extending/motion.html">Animations, events and interpolators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/extending/formats.html">Formats, converters and renderers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/extending/project-presets.html">Project presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../guides/extending/packages.html">Write an extension</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../development/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development/registries.html">Registries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development/formats-and-clipboard.html">Formats, detection and the clipboard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../development/cli.html">Command line</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/document.html">Document</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/elements.html">Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/components.html">Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/charts.html">Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/batch.html">Batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/color.html">Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/ops.html">Geometry operations and rendering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/fonts.html">Fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/formats.html">Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/io.html">Reading and writing SVG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/clipboard.html">Clipboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/attributes.html">Attribute values and styles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/units.html">Units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/paths.html">Composite shapes and effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/graphs.html">Graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/geo.html">Maps and geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/math.html">Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/scene3d.html">3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/presets.html">Preset catalogs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/registry.html">Registries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/theme-keys.html">Theme keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/video.html">Animation export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/show.html">Show</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/widgets.html">Widgets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/project.html">Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/host.html">Other apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../reference/types.html">Types</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../../contributing.html">Contributing</a></li>
+</ul>
+
+</div></div>
+<script>
+  (() => {
+    const scroller = document.currentScript.previousElementSibling;
+    const place = (top) => scroller.scrollTo({ top, behavior: "instant" });
+    const current = scroller.querySelector(".current-page > a");
+    const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
+    if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
+      place(inside(current) - saved.offset);
+    } else if (saved) {
+      place(saved.top);
+    }
+    if (current) {
+      const box = current.getBoundingClientRect();
+      const view = scroller.getBoundingClientRect();
+      if (box.top < view.top || box.bottom > view.bottom) {
+        place(inside(current) - (view.height - box.height) / 2);
+      }
+    }
+  })();
+</script>
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/02_shapes_and_paths/05_path_effects/index.md?plain=true" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div><div class="edit-this-page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/02_shapes_and_paths/05_path_effects/index.md" rel="edit" title="Edit this page">
+    <svg><use href="#svg-pencil"></use></svg>
+    <span class="visually-hidden">Edit this page</span>
+  </a>
+</div><div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="path-effects">
+<span id="25-path-effects"></span><h1>2.5 Path effects<a class="headerlink" href="#path-effects" title="Link to this heading">¶</a></h1>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/02_shapes_and_paths/05_path_effects/path_effects.ipynb"><code class="docutils literal notranslate"><span class="pre">path_effects.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/02_shapes_and_paths/05_path_effects/path_effects.py"><code class="docutils literal notranslate"><span class="pre">path_effects.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/02_shapes_and_paths/05_path_effects">the lesson folder</a></p>
+<p>You will build: a hand-drawn treasure map with a wobbly island, a dashed trail with arrows along it, a brush
+stroke river and a compass made with an effect of your own.</p>
+<p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">path_effects.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">path_effects.ipynb</span></code>.</p>
+<p>Path effects turn an outline into new shapes, so PDF, PowerPoint and plotters all draw them exactly as here.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">roughen</span></code> breaks an outline into short wobbly pieces, as if drawn by hand. The same <code class="docutils literal notranslate"><span class="pre">seed</span></code> always gives the
+same wobble.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">PAPER</span><span class="p">,</span> <span class="n">INK</span> <span class="o">=</span> <span class="s2">"#f8fafc"</span><span class="p">,</span> <span class="s2">"#78350f"</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">420</span><span class="p">,</span> <span class="mi">260</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="n">PAPER</span><span class="p">)</span>
+<span class="n">island</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">ellipse</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">130</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#fde68a"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">INK</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">island</span><span class="o">.</span><span class="n">roughen</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">3</span><span class="p">))</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../../_images/03-17.svg"><img alt="Figure 1 of Path effects" class="align-center" src="../../../_images/03-17.svg" style="width: 420px;" />
+</a>
+<p><code class="docutils literal notranslate"><span class="pre">dash</span></code> cuts a line into real dashes (pieces of path), and <code class="docutils literal notranslate"><span class="pre">stamp</span></code> repeats a small shape along it. Here an
+arrow head every 40 units shows the way.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">trail</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M90 170 C130 90 200 200 250 120 S310 80 305 145"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">INK</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">trail</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span><span class="o">.</span><span class="n">dash</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">arrow</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="o">-</span><span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)])</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">trail</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="n">INK</span><span class="p">)</span><span class="o">.</span><span class="n">stamp</span><span class="p">(</span><span class="n">arrow</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="mi">20</span><span class="p">))</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../../_images/05-18.svg"><img alt="Figure 2 of Path effects" class="align-center" src="../../../_images/05-18.svg" style="width: 420px;" />
+</a>
+<p><code class="docutils literal notranslate"><span class="pre">taper</span></code> makes a brush stroke that changes width along the line: thin, thick, then thin again.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">river</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="s2">"M40 40 C90 70 120 20 170 60 S240 70 230 130"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0284c7"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">river</span><span class="o">.</span><span class="n">taper</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../../_images/07-18.svg"><img alt="Figure 3 of Path effects" class="align-center" src="../../../_images/07-18.svg" style="width: 420px;" />
+</a>
+<p>Make your own path effect with <code class="docutils literal notranslate"><span class="pre">&#64;vs.registry.path_effect</span></code>: a function from path data to new path data.
+This one turns any outline into a star of spikes round its center; <code class="docutils literal notranslate"><span class="pre">fills=True</span></code> says the result is a shape
+to fill.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">path_effect</span><span class="p">(</span><span class="n">fills</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">spikes</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">PathData</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">points</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span><span class="p">,</span> <span class="n">depth</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">vs</span><span class="o">.</span><span class="n">PathData</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A star with *points* spikes inside the bounding box of *data*."""</span>
+    <span class="n">box</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">bbox</span>
+    <span class="n">cx</span><span class="p">,</span> <span class="n">cy</span><span class="p">,</span> <span class="n">radius</span> <span class="o">=</span> <span class="n">box</span><span class="o">.</span><span class="n">center</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">center</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">box</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">box</span><span class="o">.</span><span class="n">height</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+    <span class="n">corners</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">points</span><span class="p">):</span>
+        <span class="n">r</span> <span class="o">=</span> <span class="n">radius</span> <span class="k">if</span> <span class="n">index</span> <span class="o">%</span> <span class="mi">2</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">depth</span>
+        <span class="n">angle</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">index</span> <span class="o">/</span> <span class="n">points</span> <span class="o">-</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="n">corners</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">cx</span> <span class="o">+</span> <span class="n">r</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span> <span class="n">cy</span> <span class="o">+</span> <span class="n">r</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">vs</span><span class="o">.</span><span class="n">polygon</span><span class="p">(</span><span class="n">corners</span><span class="p">)</span><span class="o">.</span><span class="n">to_path</span><span class="p">()</span><span class="o">.</span><span class="n">d</span>
+
+
+<span class="n">compass</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">380</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">26</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">INK</span><span class="p">)</span><span class="o">.</span><span class="n">path_effect</span><span class="p">(</span><span class="s2">"spikes"</span><span class="p">,</span> <span class="n">points</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">depth</span><span class="o">=</span><span class="mf">0.35</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">compass</span><span class="p">)</span>
+<span class="n">north</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"N"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">INK</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="s2">"Georgia, serif"</span><span class="p">)</span>
+<span class="n">north</span><span class="o">.</span><span class="n">bottom_center</span> <span class="o">=</span> <span class="n">compass</span><span class="o">.</span><span class="n">top_center</span> <span class="o">-</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../../_images/09-18.svg"><img alt="Figure 4 of Path effects" class="align-center" src="../../../_images/09-18.svg" style="width: 420px;" />
+</a>
+<p>Mark the treasure with an X, roughened like the rest so it looks drawn with the same pen.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">dx</span> <span class="ow">in</span> <span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">305</span> <span class="o">-</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">dx</span><span class="p">,</span> <span class="mi">135</span><span class="p">,</span> <span class="mi">305</span> <span class="o">+</span> <span class="mi">10</span> <span class="o">*</span> <span class="n">dx</span><span class="p">,</span> <span class="mi">155</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#b91c1c"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">roughen</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">))</span>
+<span class="n">doc</span>
+</pre></div>
+</div>
+<a class="reference internal image-reference" href="../../../_images/11-16.svg"><img alt="Figure 5 of Path effects" class="align-center" src="../../../_images/11-16.svg" style="width: 420px;" />
+</a>
+<p>Save the map. Next: <a class="reference internal" href="../06_project_icon_set/index.html"><span class="std std-doc">2.6 Project: icon set</span></a> puts this module together in an
+icon set.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"05_treasure_map.svg"</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">path_effect</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"spikes"</span><span class="p">)</span>
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>&lt;function __main__.spikes(data: vecscript.model.pathdata.data.PathData, *, points: int = 8, depth: float = 0.5) -&gt; vecscript.model.pathdata.data.PathData&gt;
+</pre></div>
+</div>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="../06_project_icon_set/index.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">2.6 Project: an icon set</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="../04_booleans/index.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">2.4 Booleans</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Josue N Rivera
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../../_static/replay.js?v=6d11a48d"></script>
+    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../../../_static/navigation.js?v=d064fb50"></script>
+    </body>
+</html>

@@ -1,34 +1,34 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="536" height="90" viewBox="0 0 536 90" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="s750ea1_svgwriter-theme" type="text/css">.s750ea1_role-lettering { fill:#1f2933 }</style>
+  <style id="s8b150b_vecscript-theme" type="text/css">.s8b150b_role-lettering { fill:#1f2933 }</style>
   <defs>
-    <marker id="s750ea1_marker3" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <marker id="s8b150b_marker3" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
       <polygon points="0,0 10,5 0,10" fill="black"/>
     </marker>
   </defs>
   <g>
     <svg x="0" y="0" width="260" height="90" viewBox="0 0 260 90" version="1.1">
       <defs>
-        <marker id="s750ea1_marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+        <marker id="s8b150b_marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
           <polygon points="0,0 10,5 0,10" fill="black"/>
         </marker>
       </defs>
-      <rect id="s750ea1_rect1" x="10" y="25" width="80" height="40" rx="6" fill="#dae8fc" stroke="#6c8ebf"/>
-      <text font-size="14" text-anchor="middle" transform="translate(49.9761 50.0039)" class="s750ea1_role-lettering" fill="#1f2933">Ask</text>
-      <ellipse id="s750ea1_ellipse1" cx="0" cy="0" rx="40" ry="22" fill="#d5e8d4" stroke="#82b366" transform="translate(210 45)"/>
-      <path d="M90 45 L170 45" marker-end="url(#s750ea1_marker3)" fill="none" stroke="black" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#s750ea1_rect1" inkscape:connection-end="#s750ea1_ellipse1"/>
+      <rect id="s8b150b_rect1" x="10" y="25" width="80" height="40" rx="6" fill="#dae8fc" stroke="#6c8ebf"/>
+      <text font-size="14" text-anchor="middle" transform="translate(49.9761 50.0039)" class="s8b150b_role-lettering" fill="#1f2933">Ask</text>
+      <ellipse id="s8b150b_ellipse1" cx="0" cy="0" rx="40" ry="22" fill="#d5e8d4" stroke="#82b366" transform="translate(210 45)"/>
+      <path d="M90 45 L170 45" marker-end="url(#s8b150b_marker3)" fill="none" stroke="black" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#s8b150b_rect1" inkscape:connection-end="#s8b150b_ellipse1"/>
     </svg>
     <svg x="276" y="0" width="260" height="90" viewBox="0 0 260 90" version="1.1">
       <defs>
-        <marker id="s750ea1_marker2" viewBox="0 0 10 10" refX="8.1366" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <marker id="s8b150b_marker2" viewBox="0 0 10 10" refX="8.1366" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
           <polygon points="0,0 10,5 0,10" fill="#000000"/>
         </marker>
       </defs>
       <g>
-        <rect id="s750ea1_rect1-2" x="10" y="25" width="80" height="40" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
+        <rect id="s8b150b_rect1-2" x="10" y="25" width="80" height="40" rx="6" fill="#dae8fc" stroke="#6c8ebf" stroke-width="1"/>
         <text x="50" y="51" xml:space="preserve" fill="#1f2933" font-family="Helvetica" font-size="14" text-anchor="middle">Ask</text>
       </g>
-      <path d="M90 45 L170 45" marker-end="url(#s750ea1_marker2)" fill="none" stroke="#000000" stroke-width="1" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#s750ea1_rect1-2" inkscape:connection-end="#s750ea1_ellipse1-2"/>
-      <ellipse id="s750ea1_ellipse1-2" cx="210" cy="45" rx="40" ry="22" fill="#d5e8d4" stroke="#82b366" stroke-width="1"/>
+      <path d="M90 45 L170 45" marker-end="url(#s8b150b_marker2)" fill="none" stroke="#000000" stroke-width="1" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#s8b150b_rect1-2" inkscape:connection-end="#s8b150b_ellipse1-2"/>
+      <ellipse id="s8b150b_ellipse1-2" cx="210" cy="45" rx="40" ry="22" fill="#d5e8d4" stroke="#82b366" stroke-width="1"/>
     </svg>
   </g>
 </svg>

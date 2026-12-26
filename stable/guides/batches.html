@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Thousands of elements: batches - svgwriter</title>
+        <title>Thousands of elements: batches - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/batches.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/guides/batches.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/batches.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/guides/batches.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,17 +491,17 @@
         <article role="main" id="furo-main-content">
           <section id="thousands-of-elements-batches">
 <h1>Thousands of elements: batches<a class="headerlink" href="#thousands-of-elements-batches" title="Link to this heading">¶</a></h1>
-<p>Every svgwriter element is a Python object, which is what makes it easy to edit, query and animate. A
+<p>Every vecscript element is a Python object, which is what makes it easy to edit, query and animate. A
 scatter plot of 100,000 points, a particle field or a grid of tiles does not need that per shape: the
-shapes share a kind and differ only in numbers. <code class="docutils literal notranslate"><span class="pre">svg.batch</span></code> makes them from numpy arrays in one call and
+shapes share a kind and differ only in numbers. <code class="docutils literal notranslate"><span class="pre">vs.batch</span></code> makes them from numpy arrays in one call and
 keeps them as columns, so building, moving, recoloring and writing them are a few array operations.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
 <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2_000</span><span class="p">))</span>
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
-<span class="n">dots</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">points</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">colormap</span><span class="p">(</span><span class="s2">"viridis"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">200</span><span class="p">,</span> <span class="n">y</span> <span class="o">-</span> <span class="mi">200</span><span class="p">)),</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">400</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span>
+<span class="n">dots</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">points</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">colormap</span><span class="p">(</span><span class="s2">"viridis"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">hypot</span><span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="mi">200</span><span class="p">,</span> <span class="n">y</span> <span class="o">-</span> <span class="mi">200</span><span class="p">)),</span>
                                 <span class="n">opacity</span><span class="o">=</span><span class="mf">0.6</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">dots</span><span class="p">),</span> <span class="n">dots</span><span class="o">.</span><span class="n">compact</span><span class="p">)</span>
 <span class="n">doc</span>
@@ -517,7 +517,7 @@ keeps them as columns, so building, moving, recoloring and writing them are a fe
 <code class="docutils literal notranslate"><span class="pre">doc.circle(...)</span></code> calls writes, so browsers, editors and every exporter see real shapes.</p>
 <p>Reach for a batch when there are hundreds of shapes or more of one kind, made from data. For a few
 dozen shapes, plain elements are as fast and simpler to edit; for a plot with axes and a legend, see
-<a class="reference internal" href="charts.html"><span class="std std-doc">Charts</span></a>. A batch is a group (<code class="docutils literal notranslate"><span class="pre">svg.batch.Batch</span></code>), so it places, transforms and exports like
+<a class="reference internal" href="charts.html"><span class="std std-doc">Charts</span></a>. A batch is a group (<code class="docutils literal notranslate"><span class="pre">vs.batch.Batch</span></code>), so it places, transforms and exports like
 one, and its items become ordinary elements whenever you need one
 (<a class="reference internal" href="#items-expanding-and-animation">Items, expanding and animation</a>).</p>
 <section id="making-batches">
@@ -533,31 +533,31 @@ flattened in order.</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.circles(cx,</span> <span class="pre">cy,</span> <span class="pre">r)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vs.batch.circles(cx,</span> <span class="pre">cy,</span> <span class="pre">r)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&lt;circle&gt;</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.ellipses(cx,</span> <span class="pre">cy,</span> <span class="pre">rx,</span> <span class="pre">ry)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vs.batch.ellipses(cx,</span> <span class="pre">cy,</span> <span class="pre">rx,</span> <span class="pre">ry)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&lt;ellipse&gt;</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.points(x,</span> <span class="pre">y,</span> <span class="pre">size=2)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vs.batch.points(x,</span> <span class="pre">y,</span> <span class="pre">size=2)</span></code></p></td>
 <td><p>dots: circles of diameter <code class="docutils literal notranslate"><span class="pre">size</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.rects(x,</span> <span class="pre">y,</span> <span class="pre">width,</span> <span class="pre">height,</span> <span class="pre">rx=None,</span> <span class="pre">ry=None)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vs.batch.rects(x,</span> <span class="pre">y,</span> <span class="pre">width,</span> <span class="pre">height,</span> <span class="pre">rx=None,</span> <span class="pre">ry=None)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&lt;rect&gt;</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.lines(x1,</span> <span class="pre">y1,</span> <span class="pre">x2,</span> <span class="pre">y2)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vs.batch.lines(x1,</span> <span class="pre">y1,</span> <span class="pre">x2,</span> <span class="pre">y2)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&lt;line&gt;</span></code></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.polylines(points)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vs.batch.polylines(points)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&lt;polyline&gt;</span></code>, any vertex count each</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.polygons(points)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vs.batch.polygons(points)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&lt;polygon&gt;</span></code>, any vertex count each</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.texts(text,</span> <span class="pre">x=0,</span> <span class="pre">y=0)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vs.batch.texts(text,</span> <span class="pre">x=0,</span> <span class="pre">y=0)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&lt;text&gt;</span></code>; the strings broadcast too</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svg.batch.instances(shape,</span> <span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">angle=0,</span> <span class="pre">scale=1,</span> <span class="pre">pick=None)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vs.batch.instances(shape,</span> <span class="pre">x,</span> <span class="pre">y,</span> <span class="pre">angle=0,</span> <span class="pre">scale=1,</span> <span class="pre">pick=None)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code> copies of any element; given a list of shapes, <code class="docutils literal notranslate"><span class="pre">pick</span></code> chooses each copy’s</p></td>
 </tr>
 </tbody>
@@ -566,10 +566,10 @@ flattened in order.</p>
 <p>Every other keyword is an SVG attribute in Python spelling, with one value for all items or an array
 with one value per item:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
 <span class="n">heights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">12</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">41</span><span class="p">,</span> <span class="mi">18</span><span class="p">])</span>
-<span class="n">bars</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">rects</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="o">*</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">50</span> <span class="o">-</span> <span class="n">heights</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">heights</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+<span class="n">bars</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">rects</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span> <span class="o">*</span> <span class="mi">14</span><span class="p">,</span> <span class="mi">50</span> <span class="o">-</span> <span class="n">heights</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">heights</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
                        <span class="n">fill</span><span class="o">=</span><span class="s2">"steelblue"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">bars</span><span class="o">.</span><span class="n">item_markup</span><span class="p">()[</span><span class="mi">2</span><span class="p">])</span>
 <span class="n">bars</span>
@@ -588,19 +588,19 @@ makes overlapping dots darker, as it would for separate shapes.</p>
 <section id="colors-and-colormaps">
 <h2>Colors and colormaps<a class="headerlink" href="#colors-and-colormaps" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code> and the other color attributes take one paint, a list of colors (names, hex text or
-<code class="docutils literal notranslate"><span class="pre">svg.Color</span></code> objects such as <code class="docutils literal notranslate"><span class="pre">svg.colors.tomato</span></code>), a <code class="docutils literal notranslate"><span class="pre">Color</span></code> array, or an <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">3)</span></code> or <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">4)</span></code> array: floats in <code class="docutils literal notranslate"><span class="pre">0..1</span></code> or integers in <code class="docutils literal notranslate"><span class="pre">0..255</span></code>, with alpha written as <code class="docutils literal notranslate"><span class="pre">fill-opacity</span></code> or
-<code class="docutils literal notranslate"><span class="pre">stroke-opacity</span></code>. <code class="docutils literal notranslate"><span class="pre">svg.batch.colormap(colormap,</span> <span class="pre">values,</span> <span class="pre">vmin=None,</span> <span class="pre">vmax=None)</span></code> turns data into a <code class="docutils literal notranslate"><span class="pre">Color</span></code> array of the
+<code class="docutils literal notranslate"><span class="pre">vs.Color</span></code> objects such as <code class="docutils literal notranslate"><span class="pre">vs.colors.tomato</span></code>), a <code class="docutils literal notranslate"><span class="pre">Color</span></code> array, or an <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">3)</span></code> or <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">4)</span></code> array: floats in <code class="docutils literal notranslate"><span class="pre">0..1</span></code> or integers in <code class="docutils literal notranslate"><span class="pre">0..255</span></code>, with alpha written as <code class="docutils literal notranslate"><span class="pre">fill-opacity</span></code> or
+<code class="docutils literal notranslate"><span class="pre">stroke-opacity</span></code>. <code class="docutils literal notranslate"><span class="pre">vs.batch.colormap(colormap,</span> <span class="pre">values,</span> <span class="pre">vmin=None,</span> <span class="pre">vmax=None)</span></code> turns data into a <code class="docutils literal notranslate"><span class="pre">Color</span></code> array of the
 shape of the values (<code class="docutils literal notranslate"><span class="pre">colormap.at</span></code> stretched over <code class="docutils literal notranslate"><span class="pre">vmin..vmax</span></code>; <code class="docutils literal notranslate"><span class="pre">.rgb</span></code> gives the numbers) from a <a class="reference internal" href="colors.html#colormaps"><span class="std std-ref">colormap</span></a>: a built-in one by name (perceptual <code class="docutils literal notranslate"><span class="pre">viridis</span></code> or
-<code class="docutils literal notranslate"><span class="pre">turbo</span></code>, diverging <code class="docutils literal notranslate"><span class="pre">red_blue</span></code>, categorical <code class="docutils literal notranslate"><span class="pre">colorblind</span></code>, …; <code class="docutils literal notranslate"><span class="pre">svg.colors.colormaps.list()</span></code> lists them), a <code class="docutils literal notranslate"><span class="pre">svg.colors.Colormap</span></code>
+<code class="docutils literal notranslate"><span class="pre">turbo</span></code>, diverging <code class="docutils literal notranslate"><span class="pre">red_blue</span></code>, categorical <code class="docutils literal notranslate"><span class="pre">colorblind</span></code>, …; <code class="docutils literal notranslate"><span class="pre">vs.colors.colormaps.list()</span></code> lists them), a <code class="docutils literal notranslate"><span class="pre">vs.colors.Colormap</span></code>
 or a list of your own colors. A gradient or pattern applies to the whole batch: pass one, not one per
-item. For named colors and mixing whole runs of colors (<code class="docutils literal notranslate"><span class="pre">svg.colors.red.mix(&quot;blue&quot;,</span> <span class="pre">t)</span></code>), see
+item. For named colors and mixing whole runs of colors (<code class="docutils literal notranslate"><span class="pre">vs.colors.red.mix(&quot;blue&quot;,</span> <span class="pre">t)</span></code>), see
 <a class="reference internal" href="colors.html"><span class="std std-doc">Colors</span></a>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
 <span class="n">temperature</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="o">-</span><span class="mi">5</span><span class="p">,</span> <span class="mi">35</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span>
-<span class="n">swatches</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">rects</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span> <span class="o">*</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span>
-                           <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">colormap</span><span class="p">(</span><span class="s2">"inferno"</span><span class="p">,</span> <span class="n">temperature</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">10</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">40</span><span class="p">))</span>
+<span class="n">swatches</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">rects</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span> <span class="o">*</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span>
+                           <span class="n">fill</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">colormap</span><span class="p">(</span><span class="s2">"inferno"</span><span class="p">,</span> <span class="n">temperature</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=-</span><span class="mi">10</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">40</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">swatches</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">)[:</span><span class="mi">3</span><span class="p">]</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
 <span class="n">swatches</span>
 </pre></div>
@@ -620,12 +620,12 @@ each item on its own; rotation, scaling and skewing pivot about each item’s ce
 <code class="docutils literal notranslate"><span class="pre">column(name)</span></code> reads one attribute for all items (<code class="docutils literal notranslate"><span class="pre">column(&quot;transform&quot;)</span></code> is an <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">6)</span></code> array of
 matrices).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
 <span class="n">n</span> <span class="o">=</span> <span class="mi">500</span>
 <span class="n">angle</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">12</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
-<span class="n">field</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">instances</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)]),</span> <span class="mi">200</span> <span class="o">+</span> <span class="n">angle</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span> <span class="mi">200</span> <span class="o">+</span> <span class="n">angle</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span>
-                            <span class="n">angle</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span> <span class="o">+</span> <span class="mi">90</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">colormap</span><span class="p">(</span><span class="s2">"plasma"</span><span class="p">,</span> <span class="n">angle</span><span class="p">))</span>
+<span class="n">field</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">instances</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.5</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">)]),</span> <span class="mi">200</span> <span class="o">+</span> <span class="n">angle</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span> <span class="mi">200</span> <span class="o">+</span> <span class="n">angle</span> <span class="o">*</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">angle</span><span class="p">),</span>
+                            <span class="n">angle</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">degrees</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span> <span class="o">+</span> <span class="mi">90</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">colormap</span><span class="p">(</span><span class="s2">"plasma"</span><span class="p">,</span> <span class="n">angle</span><span class="p">))</span>
 <span class="n">field</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">)</span>
 <span class="n">field</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">opacity</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">n</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">field</span><span class="o">.</span><span class="n">bbox</span><span class="p">)</span>
@@ -653,11 +653,11 @@ holds one depth per item (an element’s <code class="docutils literal notransla
 reorders the columns and keeps the batch compact, so big dots can go behind small ones. Any other key, a
 function of an item or an attribute name such as <code class="docutils literal notranslate"><span class="pre">&quot;r&quot;</span></code>, expands the batch first:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
 <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="n">bubbles</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">circles</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span>
-                            <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">colormap</span><span class="p">(</span><span class="s2">"viridis"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">40</span><span class="p">)),</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
+<span class="n">bubbles</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">circles</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">uniform</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span>
+                            <span class="n">fill</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">colormap</span><span class="p">(</span><span class="s2">"viridis"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">40</span><span class="p">)),</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
 <span class="n">bubbles</span><span class="o">.</span><span class="n">item_z</span> <span class="o">=</span> <span class="o">-</span><span class="n">bubbles</span><span class="o">.</span><span class="n">column</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span>          <span class="c1"># bigger is deeper</span>
 <span class="n">bubbles</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">"z_index"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">bubbles</span><span class="o">.</span><span class="n">compact</span><span class="p">,</span> <span class="n">bubbles</span><span class="o">.</span><span class="n">item_type</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">bubbles</span><span class="o">.</span><span class="n">item_attributes</span><span class="p">)</span>
@@ -670,7 +670,7 @@ function of an item or an attribute name such as <code class="docutils literal n
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-batches-4-0.svg" />
 </figure>
-<p><code class="docutils literal notranslate"><span class="pre">item_type</span></code> is the element class of the items (<code class="docutils literal notranslate"><span class="pre">svg.Circle</span></code> for circles and dots, <code class="docutils literal notranslate"><span class="pre">svg.Use</span></code> for
+<p><code class="docutils literal notranslate"><span class="pre">item_type</span></code> is the element class of the items (<code class="docutils literal notranslate"><span class="pre">vs.Circle</span></code> for circles and dots, <code class="docutils literal notranslate"><span class="pre">vs.Use</span></code> for
 instances), and <code class="docutils literal notranslate"><span class="pre">item_attributes</span></code> the SVG attributes a compact batch writes on every item. An instance
 batch keeps the shapes it repeats in its <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code>: <code class="docutils literal notranslate"><span class="pre">batch.shape</span></code> is the first, <code class="docutils literal notranslate"><span class="pre">batch.shapes</span></code> all of them.</p>
 <p>Mistakes fail when the batch is made or changed, naming the culprit: arrays that do not broadcast to one
@@ -684,13 +684,13 @@ gradient given per item and a 3D transform given per item raise <code class="doc
 other. Batch methods keep working afterwards, item by item. Adding a drawn child (<code class="docutils literal notranslate"><span class="pre">append</span></code>, <code class="docutils literal notranslate"><span class="pre">insert</span></code>,
 <code class="docutils literal notranslate"><span class="pre">+=</span></code>) or removing one expands the batch too, so the new child draws above the items; a title or an
 animation of the <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> keeps it compact.</p>
-<p>Queries see the items: <code class="docutils literal notranslate"><span class="pre">doc.root.find_all(&quot;circle&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">find(svg.Circle)</span></code> and <code class="docutils literal notranslate"><span class="pre">iter(&quot;circle&quot;)</span></code> expand
+<p>Queries see the items: <code class="docutils literal notranslate"><span class="pre">doc.root.find_all(&quot;circle&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">find(vs.Circle)</span></code> and <code class="docutils literal notranslate"><span class="pre">iter(&quot;circle&quot;)</span></code> expand
 each compact batch whose items match and return them, ready to edit. Queries for other elements leave
 batches compact, and a plain <code class="docutils literal notranslate"><span class="pre">iter()</span></code> over every element visits the batch’s <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> but not its compact
 items.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">dots</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">circles</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
+<span class="n">dots</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">circles</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">50</span><span class="p">],</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
 <span class="n">dots</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">fill</span> <span class="o">=</span> <span class="s2">"tomato"</span>
 <span class="n">dots</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">pulse</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">dots</span><span class="o">.</span><span class="n">compact</span><span class="p">,</span> <span class="p">[</span><span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">dots</span><span class="p">])</span>
@@ -706,10 +706,10 @@ items.</p>
 <p><code class="docutils literal notranslate"><span class="pre">batch.animate</span></code> runs any animation preset on every item. Array arguments with one value per item go to
 their own item, and <code class="docutils literal notranslate"><span class="pre">stagger</span></code> starts each item that many seconds after the previous one:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
-<span class="n">wave</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">circles</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">*</span> <span class="mi">20</span> <span class="o">+</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">))</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="n">wave</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">batch</span><span class="o">.</span><span class="n">circles</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span> <span class="o">*</span> <span class="mi">20</span> <span class="o">+</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">))</span>
 <span class="n">wave</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">fade_in</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">stagger</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">([</span><span class="n">item</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"opacity"</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">0.3</span><span class="p">)</span><span class="o">.</span><span class="n">root</span><span class="p">[</span><span class="mi">0</span><span class="p">]][:</span><span class="mi">4</span><span class="p">])</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span>         <span class="c1"># the dots part-way through their staggered hops</span>
@@ -723,7 +723,7 @@ their own item, and <code class="docutils literal notranslate"><span class="pre"
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">batch.animate.whole</span></code> animates the batch as one unit and keeps it compact: <code class="docutils literal notranslate"><span class="pre">wave.animate.whole.spin(4)</span></code>
 turns the row around its center, and <code class="docutils literal notranslate"><span class="pre">wave.animate.whole.fade_out(1)</span></code> fades every dot together.</p>
-<p><code class="docutils literal notranslate"><span class="pre">svg.ops.interpolate(a,</span> <span class="pre">b,</span> <span class="pre">t)</span></code> blends two batches of the same size: compact batches column by column
+<p><code class="docutils literal notranslate"><span class="pre">vs.ops.interpolate(a,</span> <span class="pre">b,</span> <span class="pre">t)</span></code> blends two batches of the same size: compact batches column by column
 (numbers, colors, per-item transforms the short way round), others item by item.</p>
 </section>
 <section id="rendering-and-export">
@@ -761,7 +761,7 @@ a copy, so every item stays a separate shape there. Style sheet rules that selec
 </tbody>
 </table>
 </div>
-<p>Most of the remaining rendering time is skia parsing and drawing 100,000 elements; <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">scripts/dev.py</span> <span class="pre">svgwriter</span> <span class="pre">bench</span></code> measures these steps on your machine.</p>
+<p>Most of the remaining rendering time is skia parsing and drawing 100,000 elements; <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">scripts/dev.py</span> <span class="pre">vecscript</span> <span class="pre">bench</span></code> measures these steps on your machine.</p>
 </section>
 </section>
 
@@ -838,15 +838,15 @@ a copy, so every item stays a separate shape there. Style sheet rules that selec
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=416ed1e6"></script>
-    <script src="../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../_static/navigation.js?v=6ccee884"></script>
+    <script src="../_static/replay.js?v=6d11a48d"></script>
+    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

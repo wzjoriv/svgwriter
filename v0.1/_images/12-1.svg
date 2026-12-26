@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="241" height="122.5337" viewBox="-10.5 -6.5 241 122.5337" version="1.1">
+  <style id="s102217_vecscript-theme" type="text/css" vecscript:sheet-theme="dracula">.s102217_role-raised { fill:#44475a;stroke:#595b66;stroke-width:1px }
+.s102217_role-accent { fill:#8be9fd;stroke:none }
+.s102217_role-filter-shadow { flood-color:#000000;flood-opacity:0.549 }
+.s102217_role-title { fill:#bd93f9;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }
+.s102217_role-caption { fill:#c4c4c3;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }</style>
+  <defs/>
+  <g>
+    <rect x="0" y="0" width="220" height="101.5337" class="s102217_role-raised" fill="#44475a" stroke="#595b66" stroke-width="1px"/>
+    <text class="s102217_role-title" transform="translate(18 41.0391)" fill="#bd93f9" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="24px" font-weight="700">Storage</text>
+    <text class="s102217_role-caption" transform="translate(18 65.0576)" fill="#c4c4c3" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400">42 GB of 64 GB used</text>
+    <rect x="0" y="0" width="184" height="8" rx="4" class="s102217_role-accent" transform="translate(18 75.5337)" fill="#8be9fd" stroke="none"/>
+  </g>
+</svg>

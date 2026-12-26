@@ -1,0 +1,71 @@
+# 11.1 Diagrams and graphs
+
+**Files:** [`diagrams.ipynb`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/11_data_graphics/01_diagrams/diagrams.ipynb) · [`diagrams.py`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/11_data_graphics/01_diagrams/diagrams.py) · [the lesson folder](https://github.com/wzjoriv/vecscript/tree/main/tutorial/11_data_graphics/01_diagrams)
+
+You will build: a flowchart opened from a Mermaid file, a whiteboard sketch opened from Excalidraw, and a
+small network drawn from a networkx graph.
+
+Run it from this folder with ``python diagrams.py``, or open ``diagrams.ipynb``. The network cell is skipped
+when networkx is not installed.
+
+```python
+import importlib.util
+
+import vecscript as vs
+```
+
+`Document.open` reads a Mermaid flowchart, such as `assets/pipeline.mmd`, with no extra tools.
+
+```python
+flow = vs.Document.open("assets/pipeline.mmd")
+flow
+```
+
+```{image} outputs/03-1.svg
+:alt: Figure 1 of Diagrams and graphs
+:width: 480px
+:align: center
+```
+
+It also reads Excalidraw whiteboard sketches. Like the flowchart, it arrives as ordinary shapes you can
+restyle and save in any format.
+
+```python
+sketch = vs.Document.open("assets/sketch.excalidraw")
+sketch
+```
+
+```{image} outputs/05-1.png
+:alt: Figure 2 of Diagrams and graphs
+:width: 340px
+:align: center
+```
+
+A networkx graph is drawn as circles, lines and labels; a node's `fill` attribute colors it. For formulas,
+see [5.5 Math](../../05_text/05_math/index.md).
+
+```python
+graph_doc = vs.Document(260, 190)
+if importlib.util.find_spec("networkx") is not None:
+    import networkx as nx
+
+    graph = nx.Graph([("a", "b"), ("b", "c"), ("c", "a"), ("c", "d"), ("d", "e")])
+    graph.nodes["c"]["fill"] = "#f59e0b"
+    drawn = graph_doc.add(graph)
+    drawn.scale(min(220 / drawn.bbox.width, 150 / drawn.bbox.height)).place(130, 95)
+graph_doc
+```
+
+```{image} outputs/07-1.svg
+:alt: Figure 3 of Diagrams and graphs
+:width: 260px
+:align: center
+```
+
+Save all three. Next: [11.2 Charts](../02_charts/index.md) draws charts from numbers.
+
+```python
+flow.save("01_flowchart.svg")
+sketch.save("01_sketch.svg")
+graph_doc.save("01_graph.svg")
+```

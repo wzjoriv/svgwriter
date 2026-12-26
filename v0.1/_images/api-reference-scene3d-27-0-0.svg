@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="216" height="216" viewBox="-8 -8 216 216" version="1.1">
+  <g vecscript:component="scene3d.view" vecscript:params="{&quot;world&quot;:{&quot;kind&quot;:&quot;node&quot;,&quot;t&quot;:[1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,5.0,0.0,0.0,0.0,1.0]},&quot;camera&quot;:{&quot;kind&quot;:&quot;perspective&quot;,&quot;t&quot;:[0.8191520442888972,-0.24240387650617695,0.5198367907257996,1.988030527912,0.0,0.9063077870366371,0.422618261740727,1.61623421232,-0.5735764363511813,-0.3461886130587367,0.7424038765060077,2.839201835779,0.0,0.0,0.0,1.0],&quot;fov&quot;:35.0,&quot;near&quot;:0.1,&quot;far&quot;:1000.0,&quot;up&quot;:[0.0,1.0,0.0],&quot;target&quot;:[0.0,0.0,0.0]},&quot;materials&quot;:[],&quot;width&quot;:200.0,&quot;height&quot;:200.0,&quot;background&quot;:null,&quot;visibility&quot;:&quot;exact&quot;,&quot;hidden&quot;:&quot;drop&quot;,&quot;seam&quot;:0.75}" vecscript:hash="e6cf1088fa367a97">
+    <rect x="0" y="0" width="200" height="200" fill="none"/>
+  </g>
+</svg>

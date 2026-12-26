@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="140" height="30" viewBox="0 0 140 30" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <g transform="translate(5 5)" vecscript:component="brand.badge" vecscript:params="{&quot;text&quot;:&quot;New&quot;}" vecscript:hash="178e987e0bb9bc39">
+    <rect x="0" y="0" width="60" height="20" rx="10" fill="teal"/>
+    <text fill="white" transform="translate(13.3203 15.4258)">New</text>
+  </g>
+  <g transform="translate(75 5)" vecscript:component="brand.badge" vecscript:params="{&quot;text&quot;:&quot;Sale&quot;,&quot;color&quot;:&quot;crimson&quot;}" vecscript:hash="0aa45152f502712f">
+    <rect x="0" y="0" width="60" height="20" rx="10" fill="crimson"/>
+    <text fill="white" transform="translate(13.9805 15.7188)">Sale</text>
+  </g>
+</svg>

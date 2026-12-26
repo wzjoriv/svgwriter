@@ -1,17 +1,17 @@
 # Write an extension
 
 An extension is an ordinary Python package that adds components, themes, effects, formats or any other
-registry entry to svgwriter. Once it is installed with pip, its entries show up in svgwriter without an
-import: each one is announced through an entry point in the `svgwriter.<kind>` group, and svgwriter loads
+registry entry to vecscript. Once it is installed with pip, its entries show up in vecscript without an
+import: each one is announced through an entry point in the `vecscript.<kind>` group, and vecscript loads
 it the first time the name is needed.
 
 ## Layout
 
-The package folder sits at the top of the project, next to `pyproject.toml`, the way svgwriter itself is
+The package folder sits at the top of the project, next to `pyproject.toml`, the way vecscript itself is
 laid out:
 
 ```text
-svgwriter-avatar/
+vecscript-avatar/
 ├── pyproject.toml
 ├── avatar/
 │   ├── __init__.py
@@ -26,43 +26,43 @@ svgwriter-avatar/
 
 ```python
 # avatar/parts.py
-import svgwriter as svg
+import vecscript as vs
 
 
-@svg.component("avatar.face", category="avatar", preview={"mood": "happy"})
-def face(mood: str = "happy", color: str = "#fcd34d") -> svg.Group:
+@vs.component("avatar.face", category="avatar", preview={"mood": "happy"})
+def face(mood: str = "happy", color: str = "#fcd34d") -> vs.Group:
     """A round face; *mood* is ``"happy"`` or ``"sad"``."""
     smile = "M-8 4 Q0 12 8 4" if mood == "happy" else "M-8 8 Q0 0 8 8"
-    return svg.group(svg.circle(0, 0, 20, fill=color),
-                     svg.circle(-7, -5, 2.5), svg.circle(7, -5, 2.5),
-                     svg.path(smile, fill="none", stroke="black", stroke_width=2))
+    return vs.group(vs.circle(0, 0, 20, fill=color),
+                     vs.circle(-7, -5, 2.5), vs.circle(7, -5, 2.5),
+                     vs.path(smile, fill="none", stroke="black", stroke_width=2))
 
 
-@svg.component("avatar.badge", category="avatar", preview={"name": "Ada"})
-class Badge(svg.Group):
+@vs.component("avatar.badge", category="avatar", preview={"name": "Ada"})
+class Badge(vs.Group):
     name: str = "Ada"
 
     def draw(self):
-        return svg.VStack(face(), svg.TextBlock(self.name), gap=4)
+        return vs.VStack(face(), vs.TextBlock(self.name), gap=4)
 ```
 
 ```python
 # avatar/looks.py
-import svgwriter as svg
+import vecscript as vs
 
-theme = svg.themes.get("default").replace(name="avatar", palette={"primary": "#f59e0b"})
+theme = vs.themes.get("default").replace(name="avatar", palette={"primary": "#f59e0b"})
 
 
-def blush(element: svg.Element, *, color: str = "#fda4af") -> None:
-    element.filter = svg.filters.glow(2, color=color)
+def blush(element: vs.Element, *, color: str = "#fda4af") -> None:
+    element.filter = vs.filters.glow(2, color=color)
 ```
 
 ```python
 # avatar/formats.py
-import svgwriter as svg
+import vecscript as vs
 
 
-class Faces(svg.formats.Format, name="faces", extensions=(".faces",), binary=False):
+class Faces(vs.formats.Format, name="faces", extensions=(".faces",), binary=False):
     """One line per face: its mood."""
 
     def write(self, document, **options):
@@ -77,9 +77,9 @@ module is imported (formats register when their class is defined):
 ```toml
 # pyproject.toml
 [project]
-name = "svgwriter-avatar"
+name = "vecscript-avatar"
 version = "0.1.0"
-dependencies = ["pysvgwriter"]
+dependencies = ["vecscript"]
 
 [build-system]
 requires = ["setuptools>=64"]
@@ -88,17 +88,17 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools.packages.find]
 include = ["avatar*"]
 
-[project.entry-points."svgwriter.component"]
+[project.entry-points."vecscript.component"]
 "avatar.face" = "avatar.parts:face"
 "avatar.badge" = "avatar.parts:Badge"
 
-[project.entry-points."svgwriter.theme"]
+[project.entry-points."vecscript.theme"]
 avatar = "avatar.looks:theme"
 
-[project.entry-points."svgwriter.effect"]
+[project.entry-points."vecscript.effect"]
 blush = "avatar.looks:blush"
 
-[project.entry-points."svgwriter.format"]
+[project.entry-points."vecscript.format"]
 faces = "avatar.formats"
 ```
 
@@ -106,39 +106,39 @@ A function or object an entry point names is registered under the entry point's 
 registered nothing; a module that registers its own entries (decorated components, `Format` classes) is
 just imported. The other kinds (`shape`, `pattern`, `filter`, `animation`, `renderer`, ...) work the same
 way; {doc}`../../development/registries` lists every registry, and each one's group is
-`svgwriter.<kind>`.
+`vecscript.<kind>`.
 
 ## When entries load
 
 Entry points load the first time a registry is listed or asked for a name it does not have, so they
-cost nothing until then, and a built-in lookup such as `svg.themes.get("default").dark` never loads them. A plugin
+cost nothing until then, and a built-in lookup such as `vs.themes.get("default").dark` never loads them. A plugin
 that fails to import is reported once as a `RuntimeWarning` naming the entry point, and the rest of
-svgwriter keeps working.
+vecscript keeps working.
 
 A package with a command line of its own ships it as its own console script
-(`[project.scripts]`); the `svgwriter` command keeps to svgwriter's commands.
+(`[project.scripts]`); the `vecscript` command keeps to vecscript's commands.
 
 ## A test
 
-Check that the installed package's entries load through svgwriter, the way a user meets them, and that a
+Check that the installed package's entries load through vecscript, the way a user meets them, and that a
 component survives a save:
 
 ```python
 # tests/test_plugin.py
-import svgwriter as svg
+import vecscript as vs
 
 
 def test_components_load():
-    assert {"avatar.face", "avatar.badge"} <= set(svg.components.list("avatar"))
-    face = svg.components.get("avatar.face")
-    doc = svg.Document(60, 60)
+    assert {"avatar.face", "avatar.badge"} <= set(vs.components.list("avatar"))
+    face = vs.components.get("avatar.face")
+    doc = vs.Document(60, 60)
     doc.add(face("sad")).translate(30, 30)
-    again = svg.Document.from_string(doc.to_string())
+    again = vs.Document.from_string(doc.to_string())
     assert again.to_string() == doc.to_string()
 
 
 def test_theme_and_effect_load():
-    assert "avatar" in svg.themes and "blush" in svg.registry.effect.list()
+    assert "avatar" in vs.themes and "blush" in vs.registry.effect.list()
 ```
 
 Run it after `pip install -e .`, so the entry points are installed.
@@ -151,10 +151,10 @@ Run it after `pip install -e .`, so the entry points are installed.
   the module path (`avatar.parts.face`) already starts with the prefix. Once files are saved with a name,
   keep it: renaming opens older files as plain SVG.
 - **Themes, effects, shapes and other presets** are used as attributes (`el.effect.blush()`), so their
-  names are short identifiers. Pick distinctive ones; a name another package or svgwriter already uses is
+  names are short identifiers. Pick distinctive ones; a name another package or vecscript already uses is
   not replaced, and loading it warns naming the owner.
 - **Formats** are named by their class line; give them their own extensions.
-- **The package** is named for what it adds (`svgwriter-avatar` on PyPI, `avatar` to import).
+- **The package** is named for what it adds (`vecscript-avatar` on PyPI, `avatar` to import).
 
 When a file uses components from a package that is not installed, it still opens: every component draws as
-the plain SVG it saved, and a `svg.errors.ComponentWarning` names the missing package.
+the plain SVG it saved, and a `vs.errors.ComponentWarning` names the missing package.

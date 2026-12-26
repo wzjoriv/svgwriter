@@ -1,12 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="240" height="180" viewBox="0 0 240 180" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="s9d2af1_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s9d2af1_role-lettering { fill:#1f2933 }</style>
-  <g stroke-width="0.75" stroke-linejoin="round" svgwriter:component="scene3d.model" svgwriter:bases="scene3d.view" svgwriter:params="{&quot;world&quot;:{&quot;kind&quot;:&quot;mesh&quot;,&quot;vertices&quot;:{&quot;shape&quot;:[8,3],&quot;values&quot;:[-0.5,-0.5,-0.5,0.5,-0.5,-0.5,-0.5,0.5,-0.5,0.5,0.5,-0.5,-0.5,-0.5,0.5,0.5,-0.5,0.5,-0.5,0.5,0.5,0.5,0.5,0.5]},&quot;faces&quot;:{&quot;shape&quot;:[12,3],&quot;values&quot;:[0,2,3,0,3,1,4,5,7,4,7,6,0,1,5,0,5,4,2,6,7,2,7,3,0,4,6,0,6,2,1,3,7,1,7,5]},&quot;material&quot;:0},&quot;camera&quot;:{&quot;kind&quot;:&quot;perspective&quot;,&quot;t&quot;:[0.8191520442890704,-0.2424038765060031,0.5198367907256077,1.3724181680812775,0.0,0.9063077870366935,0.4226182617406062,1.0056438089146333,-0.5735764363509338,-0.34618861305871096,0.742403876506211,2.015768205063942,0.0,0.0,0.0,1.0],&quot;fov&quot;:35.0,&quot;near&quot;:0.1,&quot;far&quot;:1000.0,&quot;up&quot;:[0.0,1.0,0.0],&quot;target&quot;:[0.0026736840147577557,-0.10793461264524701,0.059570350397764815]},&quot;materials&quot;:[{&quot;kind&quot;:&quot;lambert&quot;,&quot;state&quot;:{&quot;color&quot;:&quot;tomato&quot;,&quot;opacity&quot;:1.0,&quot;double_sided&quot;:false,&quot;render_order&quot;:0,&quot;ambient&quot;:0.35}}],&quot;width&quot;:240.0,&quot;height&quot;:180.0,&quot;background&quot;:null,&quot;visibility&quot;:&quot;exact&quot;,&quot;hidden&quot;:&quot;drop&quot;,&quot;seam&quot;:0.75}" svgwriter:hash="cb244735d78028ce">
-    <path d="M50.6595 130.2811 L139.9432 170.9703 L144.6451 45.7388 Z" fill="#a9422f" stroke="#a9422f"/>
-    <path d="M50.6595 130.2811 L144.6451 45.7388 L37.9864 25.7661 Z" fill="#a9422f" stroke="#a9422f"/>
-    <path d="M111.5145 9.0284 L37.9864 25.7661 L144.6451 45.7388 Z" fill="#e65940" stroke="#e65940"/>
-    <path d="M111.5145 9.0284 L144.6451 45.7388 L202.0145 19.7193 Z" fill="#e65940" stroke="#e65940"/>
-    <path d="M190.295 117.2332 L202.0145 19.7193 L144.6451 45.7388 Z" fill="#592319" stroke="#592319"/>
-    <path d="M190.295 117.2332 L144.6451 45.7388 L139.9432 170.9703 Z" fill="#592319" stroke="#592319"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="200" viewBox="159.4574 109.4574 81.0852 81.0852" version="1.1">
+  <g stroke-width="0.75" stroke-linejoin="round" vecscript:component="scene3d.view" vecscript:params="{&quot;world&quot;:{&quot;kind&quot;:&quot;mesh&quot;,&quot;vertices&quot;:{&quot;shape&quot;:[96,3],&quot;dtype&quot;:&quot;&lt;f8&quot;,&quot;zlib&quot;:&quot;eNrNVckNgDAM6148vA1rsAlik64AH94dhQcUQVorh3iQD4oTtYpTm5SeUXLqxv/xbZjGednz9cWJrqi4yAVeo+nP5Py7znJyvuwHmQ/vOe77UetkftlP+ZP1d875Ve4D4R+EfxD+QfgH4RuEfxD+0ee/0H38HWdzW3Xh1UtMR1592XXn1WNMp3b9enGbnnT84/eE2PvS/ceLW/en4V//bzQ9aHhs362vev025sNef7b7ttfPYz7f4gecnkBv&quot;},&quot;faces&quot;:{&quot;shape&quot;:[32,4],&quot;dtype&quot;:&quot;&lt;u1&quot;,&quot;zlib&quot;:&quot;eNpjYOTkYGTi4mRi5uZiZuHhZmHl5WFl4+NlY+fnY2fg4NfQEhTQ1hGy1tUTttM3EHE0NBJ1MTYRczc1E/cy17TwtbSRlLC1lwpycJIOcXaVCXPzkI3w9JaL8vGTj/G3CogLDFZUCA5VUgwNV1YKj1RRjoxWVYmOVVONjVdXiw9UUAcAF9YWJQ==&quot;},&quot;material&quot;:0,&quot;shading&quot;:{&quot;crease&quot;:30.0}},&quot;camera&quot;:{&quot;kind&quot;:&quot;perspective&quot;,&quot;t&quot;:[1.0,0.0,0.0,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0,5.0,0.0,0.0,0.0,1.0],&quot;fov&quot;:50.0,&quot;near&quot;:0.1,&quot;far&quot;:1000.0,&quot;up&quot;:[0.0,1.0,0.0],&quot;target&quot;:[0.0,0.0,0.0]},&quot;materials&quot;:[{&quot;kind&quot;:&quot;lambert&quot;,&quot;state&quot;:{&quot;color&quot;:&quot;#5b8def&quot;,&quot;opacity&quot;:1.0,&quot;double_sided&quot;:false,&quot;render_order&quot;:0,&quot;ambient&quot;:0.35}}],&quot;width&quot;:400.0,&quot;height&quot;:300.0,&quot;background&quot;:null,&quot;visibility&quot;:&quot;exact&quot;,&quot;hidden&quot;:&quot;drop&quot;,&quot;seam&quot;:0.75}" vecscript:hash="583bd7fac9df0d41">
+    <path d="M200 182.1676 L200 182.1676 L216.9303 173.9431 L200 174.4767 Z" fill="#203154" stroke="#203154"/>
+    <path d="M200 182.1676 L200 182.1676 L222.7459 172.7459 L216.9303 173.9431 Z" fill="#203154" stroke="#203154"/>
+    <path d="M200 182.1676 L200 182.1676 L183.0697 173.9431 L177.2541 172.7459 Z" fill="#203154" stroke="#203154"/>
+    <path d="M200 182.1676 L200 182.1676 L200 174.4767 L183.0697 173.9431 Z" fill="#203154" stroke="#203154"/>
+    <path d="M200 174.4767 L216.9303 173.9431 L224.4767 150 L200 150 Z" fill="#273d67" stroke="#273d67"/>
+    <path d="M216.9303 173.9431 L222.7459 172.7459 L232.1676 150 L224.4767 150 Z" fill="#203154" stroke="#203154"/>
+    <path d="M177.2541 172.7459 L183.0697 173.9431 L175.5233 150 L167.8324 150 Z" fill="#36548e" stroke="#36548e"/>
+    <path d="M183.0697 173.9431 L200 174.4767 L200 150 L175.5233 150 Z" fill="#3a5b99" stroke="#3a5b99"/>
+    <path d="M200 150 L224.4767 150 L216.9303 126.0569 L200 125.5233 Z" fill="#4368b0" stroke="#4368b0"/>
+    <path d="M224.4767 150 L232.1676 150 L222.7459 127.2541 L216.9303 126.0569 Z" fill="#23375d" stroke="#23375d"/>
+    <path d="M167.8324 150 L175.5233 150 L183.0697 126.0569 L177.2541 127.2541 Z" fill="#527ed6" stroke="#527ed6"/>
+    <path d="M175.5233 150 L200 150 L200 125.5233 L183.0697 126.0569 Z" fill="#5685e2" stroke="#5685e2"/>
+    <path d="M200 125.5233 L216.9303 126.0569 L200 117.8324 L200 117.8324 Z" fill="#4d77c9" stroke="#4d77c9"/>
+    <path d="M216.9303 126.0569 L222.7459 127.2541 L200 117.8324 L200 117.8324 Z" fill="#3f61a5" stroke="#3f61a5"/>
+    <path d="M177.2541 127.2541 L183.0697 126.0569 L200 117.8324 L200 117.8324 Z" fill="#5381da" stroke="#5381da"/>
+    <path d="M183.0697 126.0569 L200 125.5233 L200 117.8324 L200 117.8324 Z" fill="#5584df" stroke="#5584df"/>
   </g>
-  <text transform="translate(100.3872 4.8721)" class="s9d2af1_role-lettering" fill="#1f2933">Crate</text>
 </svg>

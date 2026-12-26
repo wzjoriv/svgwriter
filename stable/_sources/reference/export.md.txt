@@ -3,7 +3,7 @@
 The format registry and its functions.
 
 ```{eval-rst}
-.. automodule:: svgwriter.formats.export
+.. automodule:: vecscript.formats.export
    :members:
 ```
 
@@ -11,10 +11,10 @@ The format registry and its functions.
 
 What only Inkscape reads: export hints and the `<sodipodi:namedview>` view settings; see
 [Working with Inkscape files](../guides/inkscape.md#export-hints). Layers, guides, connectors and labels work in
-any document: {class}`~svgwriter.Layer`, {class}`~svgwriter.Guide` ({doc}`document`) and
-{class}`~svgwriter.Connector` ({doc}`elements`).
+any document: {class}`~vecscript.Layer`, {class}`~vecscript.Guide` ({doc}`document`) and
+{class}`~vecscript.Connector` ({doc}`elements`).
 
 ```{eval-rst}
-.. automodule:: svgwriter.formats.inkscape
+.. automodule:: vecscript.formats.inkscape
    :members:
 ```

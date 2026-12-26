@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="165.7724" viewBox="-8.5 -8.5 88.0537 72.9844" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s3010c2_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s3010c2_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s3010c2_role-lettering { fill:#1f2933 }</style>
+  <g>
+    <rect x="0" y="0" width="71.0537" height="55.9844" class="s3010c2_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+    <text font-size="12" transform="translate(8 18.8633)" class="s3010c2_role-lettering" fill="#1f2933">Total</text>
+    <text font-size="22" transform="translate(8 43.3223)" class="s3010c2_role-lettering" fill="#1f2933">1 280</text>
+  </g>
+</svg>

@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="160" height="60" viewBox="0 0 160 60" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="s4e434c_svgwriter-theme" type="text/css">.s4e434c_role-shape { fill:#0f766e;stroke:none }
-.s4e434c_role-lettering { fill:#1f2933 }</style>
+  <style id="s39f0bf_vecscript-theme" type="text/css">.s39f0bf_role-shape { fill:#0f766e;stroke:none }
+.s39f0bf_role-lettering { fill:#1f2933 }</style>
   <defs>
-    <linearGradient id="s4e434c_linearGradient1" x1="0" y1="0" x2="1" y2="0">
+    <linearGradient id="s39f0bf_linearGradient1" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="gold"/>
       <stop offset="1" stop-color="tomato"/>
     </linearGradient>
   </defs>
-  <rect x="0" y="0" width="160" height="60" rx="12" fill="url(#s4e434c_linearGradient1) #ff9d24"/>
-  <text x="88" y="36" font-size="18" text-anchor="middle" class="s4e434c_role-lettering" fill="#1f2933">svg<tspan fill="navy">writer</tspan></text>
-  <polygon points="0,-10 2.9389,-4.0451 9.5106,-3.0902 4.7553,1.5451 5.8779,8.0902 0,5 -5.8779,8.0902 -4.7553,1.5451 -9.5106,-3.0902 -2.9389,-4.0451" style="fill:navy" class="s4e434c_role-shape" transform="translate(30 30.9549) rotate(15 0 -0.9549)" fill="navy" stroke="none"/>
+  <rect x="0" y="0" width="160" height="60" rx="12" fill="url(#s39f0bf_linearGradient1) #ff9d24"/>
+  <text x="88" y="36" font-size="18" text-anchor="middle" class="s39f0bf_role-lettering" fill="#1f2933">vec<tspan fill="navy">script</tspan></text>
+  <polygon points="0,-10 2.9389,-4.0451 9.5106,-3.0902 4.7553,1.5451 5.8779,8.0902 0,5 -5.8779,8.0902 -4.7553,1.5451 -9.5106,-3.0902 -2.9389,-4.0451" style="fill:navy" class="s39f0bf_role-shape" transform="translate(30 30.9549) rotate(15 0 -0.9549)" fill="navy" stroke="none"/>
 </svg>

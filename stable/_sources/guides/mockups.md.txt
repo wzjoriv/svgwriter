@@ -1,35 +1,35 @@
 # Device and window mockups
 
-`svg.mockups` draws a device or a window around a drawing, for app mockups, screenshots in a landing page,
+`vs.mockups` draws a device or a window around a drawing, for app mockups, screenshots in a landing page,
 slides that show a product and code in a talk:
 
 | Mockup | Tag | Draws |
 | --- | --- | --- |
-| `svg.mockups.Phone` | device | a phone with a camera, a status bar and a home indicator, in five shapes |
-| `svg.mockups.Tablet` | device | a tablet with an even bezel, a camera and a status bar |
-| `svg.mockups.Laptop` | device | a laptop's open lid over its base |
-| `svg.mockups.Browser` | window | a browser window with tabs and an address |
-| `svg.mockups.Window` | window | a desktop app window with a title bar |
-| `svg.mockups.Editor` | window | a code editor with file tabs, a file list and a status bar |
-| `svg.mockups.Terminal` | window | a terminal with commands and their output |
+| `vs.mockups.Phone` | device | a phone with a camera, a status bar and a home indicator, in five shapes |
+| `vs.mockups.Tablet` | device | a tablet with an even bezel, a camera and a status bar |
+| `vs.mockups.Laptop` | device | a laptop's open lid over its base |
+| `vs.mockups.Browser` | window | a browser window with tabs and an address |
+| `vs.mockups.Window` | window | a desktop app window with a title bar |
+| `vs.mockups.Editor` | window | a code editor with file tabs, a file list and a status bar |
+| `vs.mockups.Terminal` | window | a terminal with commands and their output |
 
-`svg.CodeBlock` is the highlighted code the editor shows, and works on its own too ([Code blocks](#code-blocks)).
+`vs.CodeBlock` is the highlighted code the editor shows, and works on its own too ([Code blocks](#code-blocks)).
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 
-screen = svg.VStack(
-    svg.text("Inbox", font_size=28, font_weight="bold"),
-    svg.text("3 new messages", font_size=15).as_role("caption"),
+screen = vs.VStack(
+    vs.text("Inbox", font_size=28, font_weight="bold"),
+    vs.text("3 new messages", font_size=15).as_role("caption"),
     width=360, height=760, padding=(72, 24), gap=6,
 )
-doc = svg.Document(420, 820)
-phone = doc.add(svg.mockups.Phone(screen)).translate(16, 16)
+doc = vs.Document(420, 820)
+phone = doc.add(vs.mockups.Phone(screen)).translate(16, 16)
 phone.status = "10:10"                         # setting a parameter draws the phone again
 doc
 ```
 
-Every mockup is a `svg.mockups.Mockup`, a layout with one content slot: move it, scale it, put it in a stack
+Every mockup is a `vs.mockups.Mockup`, a layout with one content slot: move it, scale it, put it in a stack
 or a grid. It wraps one piece of content in fixed decoration, where a layout arranges several children
 ([Shapes, icons, mockups and components](components.md#shapes-icons-mockups-and-components)). Each takes the
 same four keywords: `size=` (the screen), `fit=`, `corner_radius=` and `shadow=`, a theme elevation token
@@ -46,7 +46,7 @@ fitting follows the content: when it changes size, or `mockup.content = other` s
 again.
 
 `size=` is the screen's size: a pair in user units, a `PageSize` or a size name (`"phone"`, the default, is
-360 x 760 like `svg.Document(size="phone")`; `"phone-landscape"` turns it), and `corner_radius=` is its corner
+360 x 760 like `vs.Document(size="phone")`; `"phone-landscape"` turns it), and `corner_radius=` is its corner
 radius (13% of the shorter side by default on a phone).
 
 ## Phone shapes
@@ -59,29 +59,29 @@ camera. The status bar and home indicator draw over the content, as on a real sc
 string sets the time the status bar shows:
 
 ```python
-photo = svg.rect(0, 0, 300, 600, fill=svg.gradients.blend("#1e3a8a", "#38bdf8", angle=90))
-phones = [svg.mockups.Phone(photo.clone(), (300, 600), shape=shape, status="7:30")
+photo = vs.rect(0, 0, 300, 600, fill=vs.gradients.blend("#1e3a8a", "#38bdf8", angle=90))
+phones = [vs.mockups.Phone(photo.clone(), (300, 600), shape=shape, status="7:30")
           for shape in ("island", "notch", "punch_hole")]
-doc = svg.Document()
-doc.add(svg.HStack(*phones, svg.mockups.Phone(photo.clone(), shape="flip", fit="cover"),
+doc = vs.Document()
+doc.add(vs.HStack(*phones, vs.mockups.Phone(photo.clone(), shape="flip", fit="cover"),
                    gap=40, align="end", color_scheme="dark"))
 doc.fit_to_content(padding=20)
 ```
 
 ## Tablets and laptops
 
-`svg.mockups.Tablet` is a tablet with an even bezel and a camera in it, the status bar of the phone and a
+`vs.mockups.Tablet` is a tablet with an even bezel and a camera in it, the status bar of the phone and a
 home indicator; its screen defaults to `"tablet"`, 820 x 1180, and `"tablet-landscape"` turns it.
-`svg.mockups.Laptop` puts the screen in a laptop's lid, over a base that reaches a little past the lid on both
+`vs.mockups.Laptop` puts the screen in a laptop's lid, over a base that reaches a little past the lid on both
 sides; its screen defaults to `"laptop"`, 1440 x 900. A mockup is content like any other, so a browser goes on
 the laptop's screen:
 
 ```python
-page = svg.VStack(svg.text("Dashboard", font_size=40, font_weight="bold"), width=1440, height=806, padding=60)
-site = svg.mockups.Browser(page, (1440, 806), address="https://example.org/dashboard")
-pad = svg.mockups.Tablet(svg.rect(0, 0, 820, 1180, fill="#e0f2fe"), shadow=1)
-doc = svg.Document()
-doc.add(svg.HStack(svg.mockups.Laptop(site, fit="fill", shadow=2), pad, gap=80, align="end"))
+page = vs.VStack(vs.text("Dashboard", font_size=40, font_weight="bold"), width=1440, height=806, padding=60)
+site = vs.mockups.Browser(page, (1440, 806), address="https://example.org/dashboard")
+pad = vs.mockups.Tablet(vs.rect(0, 0, 820, 1180, fill="#e0f2fe"), shadow=1)
+doc = vs.Document()
+doc.add(vs.HStack(vs.mockups.Laptop(site, fit="fill", shadow=2), pad, gap=80, align="end"))
 doc.fit_to_content(padding=40)
 ```
 
@@ -93,13 +93,13 @@ scheme, and the host is drawn darker than the path. `tabs=` lists the open tabs,
 it the window buttons move into the toolbar. `corner_radius=` rounds the window's corners (12 by default).
 
 ```python
-page = svg.VStack(
-    svg.text("Ship faster", font_size=48, font_weight="bold"),
-    svg.text("Everything your team needs, in one place.", font_size=20).as_role("caption"),
+page = vs.VStack(
+    vs.text("Ship faster", font_size=48, font_weight="bold"),
+    vs.text("Everything your team needs, in one place.", font_size=20).as_role("caption"),
     width=960, height=540, padding=80, gap=12,
 )
-doc = svg.Document(1000, 680)
-window = doc.add(svg.mockups.Browser(page, (960, 540), address="https://example.org/pricing",
+doc = vs.Document(1000, 680)
+window = doc.add(vs.mockups.Browser(page, (960, 540), address="https://example.org/pricing",
                                      tabs=["Pricing", "Docs", "Blog"])).translate(20, 20)
 window.tabs = ["Pricing", "Docs"]
 doc
@@ -107,21 +107,21 @@ doc
 
 ## App windows
 
-`svg.mockups.Window` is a desktop window: a title bar with the window buttons and an optional `title=` over the
+`vs.mockups.Window` is a desktop window: a title bar with the window buttons and an optional `title=` over the
 content. Without a `size=` the content area is the content's own size, so a layout shows as it is; with one
 the content is fitted to it. `chrome=` picks the buttons: `"mac"` draws three round ones at the left with the
 title centered, `"windows"` minimize, maximize and close glyphs at the right with the title at the left, and
 `"plain"` none. The buttons are generic mockup shapes.
 
 ```python
-def settings(theme: str) -> svg.VStack:
-    rows = [svg.HStack(svg.text(name, font_size=15), svg.Spacer(), svg.text(value, font_size=15).as_role("caption"),
+def settings(theme: str) -> vs.VStack:
+    rows = [vs.HStack(vs.text(name, font_size=15), vs.Spacer(), vs.text(value, font_size=15).as_role("caption"),
                        width=380) for name, value in (("Theme", theme), ("Font size", "14"), ("Autosave", "On"))]
-    return svg.VStack(*rows, padding=24, gap=14, width=428)
+    return vs.VStack(*rows, padding=24, gap=14, width=428)
 
-doc = svg.Document()
-doc.add(svg.HStack(svg.mockups.Window(settings("Light"), title="Settings", shadow="card"),
-                   svg.mockups.Window(settings("Dark"), title="Settings", chrome="windows", color_scheme="dark",
+doc = vs.Document()
+doc.add(vs.HStack(vs.mockups.Window(settings("Light"), title="Settings", shadow="card"),
+                   vs.mockups.Window(settings("Dark"), title="Settings", chrome="windows", color_scheme="dark",
                                       shadow="card"),
                    gap=40))
 doc.fit_to_content(padding=30)
@@ -132,7 +132,7 @@ in the dark side of the theme ([Colors and dark mockups](#colors-and-dark-mockup
 
 ## Code blocks
 
-`svg.CodeBlock(code)` draws source code as real text: each line is a `<text>` with its spaces kept and a
+`vs.CodeBlock(code)` draws source code as real text: each line is a `<text>` with its spaces kept and a
 `<tspan>` per highlighted run, in the theme's monospace font. `language=` is a Pygments name or alias
 (`"python"`, the default, `"js"`, `"rust"`, `"bash"`, `"diff"`, ...; `None` or `"text"` for plain code),
 `line_numbers=True` numbers the lines from `start=`, and `highlight=` marks lines with a band:
@@ -147,15 +147,15 @@ class Point:
 
     def moved(self, dx: float) -> "Point":
         return Point(self.x + dx, self.y)'''
-doc = svg.Document()
-doc.add(svg.VStack(svg.CodeBlock(source, line_numbers=True, highlight=[8, 9]),
-                   svg.CodeBlock("$ pip install pysvgwriter\nInstalled pysvgwriter", language=None, prompt="$ ",
+doc = vs.Document()
+doc.add(vs.VStack(vs.CodeBlock(source, line_numbers=True, highlight=[8, 9]),
+                   vs.CodeBlock("$ pip install vecscript\nInstalled vecscript", language=None, prompt="$ ",
                                  color_scheme="dark"),
                    gap=20, align="start"))
 doc.fit_to_content(padding=20)
 ```
 
-Highlighting needs Pygments, the `code` extra (`pip install "pysvgwriter[code]"`). Without it the code is drawn
+Highlighting needs Pygments, the `code` extra (`pip install "vecscript[code]"`). Without it the code is drawn
 plain in the text color, and naming a language warns once. `prompt=` makes the code a terminal session: lines
 starting with the prompt are commands and the others output. `font_size=` and `font_family=` set the font,
 `padding=`, `line_height=`, `tab_size=` (4) and `corner_radius=` the spacing, `min_width=` the narrowest box
@@ -164,7 +164,7 @@ and `color_scheme="dark"` draws the block in the dark side of the theme whatever
 component (`code_block`): setting a parameter (`block.code = new`) draws it again, and a saved file reopens
 it.
 
-The colors are theme roles, so `doc.theme = svg.themes.get("dracula")` restyles the code too:
+The colors are theme roles, so `doc.theme = vs.themes.get("dracula")` restyles the code too:
 
 | Role | Paints |
 | --- | --- |
@@ -182,7 +182,7 @@ foreground, so they read on the background and the surface.
 
 ## Code editors
 
-`svg.mockups.Editor(code)` shows code in a code editor window: the title bar, a strip of file tabs (`tabs=`,
+`vs.mockups.Editor(code)` shows code in a code editor window: the title bar, a strip of file tabs (`tabs=`,
 the first one active), the code with line numbers, and a status bar with the language and the encoding. The
 language comes from `language=`, else from the first tab's file name. `files=` adds a file list at the left
 (two leading spaces indent an entry, a trailing `/` makes a folder; the active tab's file is selected) and
@@ -195,8 +195,8 @@ code = '''def fibonacci(n: int) -> list[int]:
     while len(numbers) < n:
         numbers.append(numbers[-1] + numbers[-2])
     return numbers[:n]'''
-doc = svg.Document()
-editor = doc.add(svg.mockups.Editor(code, tabs=["fibonacci.py", "README.md"],
+doc = vs.Document()
+editor = doc.add(vs.mockups.Editor(code, tabs=["fibonacci.py", "README.md"],
                                     files=["src/", "  fibonacci.py", "tests/", "  test_fibonacci.py", "README.md"],
                                     activity=True, highlight=5, title="numbers", color_scheme="dark", shadow=2))
 editor.highlight = [4, 5]
@@ -209,16 +209,16 @@ works as the content too, shown at its own size; pass a `CodeBlock` for full con
 
 ## Terminals
 
-`svg.mockups.Terminal(session)` is a terminal window. Lines starting with `prompt=` (`"$ "` by default) are
+`vs.mockups.Terminal(session)` is a terminal window. Lines starting with `prompt=` (`"$ "` by default) are
 commands, the prompt in the `code.prompt` role, and the rest is output; a block cursor follows the last line
 (`cursor=False` drops it). A terminal is dark by default (its `color_scheme` starts as `"dark"`);
 `color_scheme="auto"` follows the theme around it:
 
 ```python
 session = "$ python greet.py --name mockups\nHi mockups!\n$ ls\ngreet.py  notes.md\n$ "
-doc = svg.Document()
-doc.add(svg.HStack(svg.mockups.Terminal(session, title="shell"),
-                   svg.mockups.Terminal(session, title="shell", color_scheme="auto", chrome="plain", font_size=13),
+doc = vs.Document()
+doc.add(vs.HStack(vs.mockups.Terminal(session, title="shell"),
+                   vs.mockups.Terminal(session, title="shell", color_scheme="auto", chrome="plain", font_size=13),
                    gap=30))
 doc.fit_to_content(padding=30)
 ```
@@ -229,11 +229,11 @@ doc.fit_to_content(padding=30)
 wherever the mockup goes, and callouts can point at it:
 
 ```python
-doc = svg.Document(640, 860)
-phone = doc.add(svg.mockups.Phone(svg.rect(0, 0, 360, 760, fill="#f1f5f9"))).translate(30, 30)
-badge = doc.add(svg.circle(0, 0, 14, fill="crimson"))
+doc = vs.Document(640, 860)
+phone = doc.add(vs.mockups.Phone(vs.rect(0, 0, 360, 760, fill="#f1f5f9"))).translate(30, 30)
+badge = doc.add(vs.circle(0, 0, 14, fill="crimson"))
 badge.place(phone.screen.top_right + (-24, 72))
-note = doc.add(svg.Callout("New this week", target=phone.screen, width=150, stroke="#94a3b8"))
+note = doc.add(vs.Callout("New this week", target=phone.screen, width=150, stroke="#94a3b8"))
 note.right_of(phone, gap=40)                  # the tail turns to the screen wherever the note goes
 print(phone.screen.width, phone.content is not None)
 doc
@@ -250,7 +250,7 @@ to a part is kept when the mockup draws again and saved with the file, and `mock
 drops it:
 
 ```python
-phone = svg.mockups.Phone(shape="notch")
+phone = vs.mockups.Phone(shape="notch")
 phone.parts.bezel.fill = "#334155"
 phone.parts.status_bar.opacity = 0.6
 phone.shape = "punch_hole"                    # drawn again; the edits stay
@@ -287,13 +287,13 @@ status text, and on the screen the content's roles take the dark side and unstyl
 `default` page that side is Default Dark; give your theme a `dark=` side to choose it:
 
 ```python
-app = svg.VStack(svg.text("Inbox", font_size=28, font_weight="bold"),
-                 svg.text("3 new messages").as_role("caption"), width=360, height=760, padding=(72, 24), gap=6)
-doc = svg.Document(420, 820)
-doc.theme = svg.themes.get("default").replace(dark={"palette": {"background": "#0c111b", "foreground": "#f2f3f5",
+app = vs.VStack(vs.text("Inbox", font_size=28, font_weight="bold"),
+                 vs.text("3 new messages").as_role("caption"), width=360, height=760, padding=(72, 24), gap=6)
+doc = vs.Document(420, 820)
+doc.theme = vs.themes.get("default").replace(dark={"palette": {"background": "#0c111b", "foreground": "#f2f3f5",
                                                               "surface": "#1b1d22", "primary": "#7dd3fc"}})
 doc.color_scheme = "light"                     # the page stays light; the phone shows the dark side
-doc.add(svg.mockups.Phone(app, color_scheme="dark")).translate(16, 16)
+doc.add(vs.mockups.Phone(app, color_scheme="dark")).translate(16, 16)
 doc
 ```
 
@@ -306,30 +306,30 @@ The status bar draws its signal, network and battery from the icon catalog (`dev
 
 Every mockup is a component (`mockups.phone`, `mockups.editor`, ...): a saved file keeps the parameters and
 the edits of the parts, with the content as part of the drawing, and opening it gives the mockup back.
-`svg.mockups.list()` lists them, and `svg.mockups.list("device")` or `svg.mockups.list("window")` one kind.
+`vs.mockups.list()` lists them, and `vs.mockups.list("device")` or `vs.mockups.list("window")` one kind.
 
-A mockup of your own subclasses `svg.mockups.Mockup`: `insets()` gives the room around the screen (top, right,
+A mockup of your own subclasses `vs.mockups.Mockup`: `insets()` gives the room around the screen (top, right,
 bottom, left) and `decorate(box)` returns the named parts, drawn in order around the screen's `box`;
-`self.view(box)` is the clipped screen with the content fitted in it. Register it with `@svg.component` to
+`self.view(box)` is the clipped screen with the content fitted in it. Register it with `@vs.component` to
 save and reopen it ({doc}`components`):
 
 ```python
-@svg.component("studio.watch", category="mockups", tags=("device",))
-class Watch(svg.mockups.Mockup):
-    def __init__(self, content: svg.Element | None = None, size: tuple[float, float] = (180, 180), **kwargs):
+@vs.component("studio.watch", category="mockups", tags=("device",))
+class Watch(vs.mockups.Mockup):
+    def __init__(self, content: vs.Element | None = None, size: tuple[float, float] = (180, 180), **kwargs):
         super().__init__(content, size, fit="cover", **kwargs)
 
     def insets(self) -> tuple[float, float, float, float]:
         return (14, 14, 14, 14)
 
-    def decorate(self, box: svg.BBox) -> dict[str, svg.Element]:
-        body = svg.rect(0, 0, box.right + 14, box.bottom + 14, rx=box.width * 0.3).as_role("mockup.bezel")
+    def decorate(self, box: vs.BBox) -> dict[str, vs.Element]:
+        body = vs.rect(0, 0, box.right + 14, box.bottom + 14, rx=box.width * 0.3).as_role("mockup.bezel")
         return {"bezel": body, "view": self.view(box, radius=box.width * 0.24)}
 
-doc = svg.Document(240, 240)
-watch = doc.add(Watch(svg.rect(0, 0, 10, 10, fill="teal"), color_scheme="dark")).translate(30, 30)
-print(svg.mockups.list("device"), list(watch.parts))
-svg.registry.component.unregister("studio.watch")
+doc = vs.Document(240, 240)
+watch = doc.add(Watch(vs.rect(0, 0, 10, 10, fill="teal"), color_scheme="dark")).translate(30, 30)
+print(vs.mockups.list("device"), list(watch.parts))
+vs.registry.component.unregister("studio.watch")
 doc
 ```
 

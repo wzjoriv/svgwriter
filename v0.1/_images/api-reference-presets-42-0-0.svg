@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="141.6058" viewBox="-8.5 -8.5 137 97" version="1.1">
+  <g>
+    <linearGradient id="s792fb6_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#1f6fc2"/>
+      <stop offset="0.0667" stop-color="#2b79c9"/>
+      <stop offset="0.1333" stop-color="#3784cf"/>
+      <stop offset="0.2" stop-color="#438ed6"/>
+      <stop offset="0.2667" stop-color="#4e98dc"/>
+      <stop offset="0.3333" stop-color="#5aa2e3"/>
+      <stop offset="0.4" stop-color="#6aace6"/>
+      <stop offset="0.4667" stop-color="#79b5e9"/>
+      <stop offset="0.5333" stop-color="#89bfec"/>
+      <stop offset="0.6" stop-color="#98c8ef"/>
+      <stop offset="0.6667" stop-color="#a8d1f2"/>
+      <stop offset="0.7333" stop-color="#b4d8f4"/>
+      <stop offset="0.8" stop-color="#c1def6"/>
+      <stop offset="0.8667" stop-color="#cde5f7"/>
+      <stop offset="0.9333" stop-color="#d9ecf9"/>
+      <stop offset="1" stop-color="#e6f2fb"/>
+    </linearGradient>
+    <rect x="0" y="0" width="120" height="80" fill="url(#s792fb6_linearGradient1) #82b7e6" stroke="#bbbbbb" stroke-width="1"/>
+  </g>
+</svg>

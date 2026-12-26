@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="656" height="180" viewBox="0 0 656 180" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="sb924f7_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.sb924f7_role-lettering { fill:#1f2933 }
+.sb924f7_role-arrow-head { fill:#1f2933;stroke:none }</style>
+  <g>
+    <svg x="0" y="0" width="320" height="180" viewBox="0 0 320 180" version="1.1">
+      <defs>
+        <marker id="sb924f7_marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <polygon points="0,0 10,5 0,10" fill="#1f2933" class="sb924f7_role-arrow-head" stroke="none"/>
+        </marker>
+      </defs>
+      <rect id="sb924f7_rect1" x="20" y="20" width="140" height="80" rx="10" fill="teal"/>
+      <text fill="white" font-size="18" transform="translate(52.5806 64.6538)">Quarterly</text>
+      <circle id="sb924f7_circle1" cx="0" cy="0" r="30" fill="gold" transform="translate(250 60)"/>
+      <path d="M160 60 L220 60" marker-end="url(#sb924f7_marker1)" fill="none" stroke="black" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#sb924f7_rect1" inkscape:connection-end="#sb924f7_circle1"/>
+    </svg>
+    <svg x="336" y="0" width="320" height="180" viewBox="0 0 320 180" version="1.1">
+      <path d="M30 20 L150 20 Q150.9849 20 151.9509 20.1921 Q152.9169 20.3843 153.8268 20.7612 Q154.7368 21.1382 155.5557 21.6854 Q156.3746 22.2324 157.0711 22.9289 Q157.7675 23.6254 158.3146 24.4443 Q158.8618 25.2632 159.2387 26.1731 Q159.6156 27.0831 159.8079 28.0491 Q160 29.0151 160 30 L160 90 Q160 90.9849 159.8079 91.9509 Q159.6156 92.9169 159.2387 93.8268 Q158.8618 94.7368 158.3146 95.5557 Q157.7675 96.3746 157.0711 97.0711 Q156.3746 97.7675 155.5557 98.3146 Q154.7368 98.8618 153.8268 99.2387 Q152.9169 99.6156 151.9509 99.8079 Q150.9849 100 150 100 L30 100 Q29.0151 100 28.0491 99.8079 Q27.0831 99.6156 26.1731 99.2387 Q25.2632 98.8618 24.4443 98.3146 Q23.6254 97.7675 22.9289 97.0711 Q22.2324 96.3746 21.6854 95.5557 Q21.1382 94.7368 20.7612 93.8268 Q20.3843 92.9169 20.1921 91.9509 Q20 90.9849 20 90 L20 30 Q20 29.0151 20.1921 28.0491 Q20.3843 27.0831 20.7612 26.1731 Q21.1382 25.2632 21.6854 24.4443 Q22.2324 23.6254 22.9289 22.9289 Q23.6254 22.2324 24.4443 21.6854 Q25.2632 21.1382 26.1731 20.7612 Q27.0831 20.3843 28.0491 20.1921 Q29.0151 20 30 20 Z" fill="#008080" inkscape:label="rect1"/>
+      <g transform="translate(52.5806 47.151)" vecscript:component="formats.pptx_text" vecscript:bases="text_block" vecscript:params="{&quot;paragraphs&quot;:[{&quot;align&quot;:&quot;l&quot;,&quot;line_spacing&quot;:1.0,&quot;line_points&quot;:null,&quot;space_before&quot;:0.0,&quot;space_after&quot;:0.0,&quot;level&quot;:0,&quot;margin&quot;:0.0,&quot;indent&quot;:0.0,&quot;bullet&quot;:null,&quot;numbering&quot;:null,&quot;start_at&quot;:1,&quot;size&quot;:18.0,&quot;runs&quot;:[{&quot;text&quot;:&quot;Quarterly&quot;,&quot;size&quot;:18.0,&quot;family&quot;:&quot;Helvetica&quot;,&quot;bold&quot;:false,&quot;italic&quot;:false,&quot;fill&quot;:{&quot;$color&quot;:[1.0,1.0,1.0,1.0],&quot;name&quot;:null},&quot;kerning&quot;:true,&quot;decorations&quot;:{&quot;$tuple&quot;:[]},&quot;outline&quot;:null,&quot;outline_width&quot;:0.0}]}],&quot;settings&quot;:{&quot;insets&quot;:{&quot;$tuple&quot;:[0.0,0.0,0.0,0.0]},&quot;wrap&quot;:false,&quot;anchor&quot;:&quot;t&quot;,&quot;autofit&quot;:&quot;none&quot;,&quot;font_scale&quot;:null,&quot;line_reduction&quot;:null},&quot;width&quot;:74.02152230971129,&quot;height&quot;:21.6}" vecscript:hash="72c170cd4041a178">
+        <text xml:space="preserve"><tspan x="0" y="17.5028" font-size="18" font-family="Helvetica" fill="#ffffff">Quarterly</tspan></text>
+      </g>
+      <path d="M280 60 Q280 62.9548 279.4235 65.8527 Q278.8471 68.7507 277.7163 71.4805 Q276.5856 74.2103 274.944 76.6671 Q273.3025 79.1239 271.2132 81.2132 Q269.1239 83.3025 266.6671 84.944 Q264.2103 86.5856 261.4804 87.7163 Q258.7507 88.8471 255.8527 89.4235 Q252.9548 90 250 90 Q247.0452 90 244.1473 89.4235 Q241.2493 88.8471 238.5195 87.7163 Q235.7896 86.5856 233.3328 84.944 Q230.8761 83.3025 228.7868 81.2132 Q226.6974 79.1239 225.0559 76.6671 Q223.4143 74.2103 222.2836 71.4805 Q221.1529 68.7507 220.5764 65.8527 Q220 62.9548 220 60 Q220 57.0452 220.5764 54.1473 Q221.1529 51.2493 222.2836 48.5195 Q223.4143 45.7897 225.0559 43.3329 Q226.6974 40.8761 228.7868 38.7868 Q230.8761 36.6974 233.3329 35.056 Q235.7896 33.4144 238.5195 32.2836 Q241.2493 31.1529 244.1473 30.5765 Q247.0452 30 250 30 Q252.9548 30 255.8527 30.5765 Q258.7507 31.1529 261.4804 32.2836 Q264.2103 33.4144 266.6671 35.056 Q269.1239 36.6974 271.2132 38.7868 Q273.3025 40.8761 274.944 43.3329 Q276.5856 45.7897 277.7163 48.5195 Q278.8471 51.2493 279.4235 54.1473 Q280 57.0452 280 60 Z" fill="#ffd700" inkscape:label="circle1"/>
+      <path d="M160 60 L220 60" stroke-width="1" fill="none" stroke="#000000"/>
+      <path d="M221.118 60 L216.118 57.5001 L216.118 62.5001 L221.118 60 Z" fill="#1f2933"/>
+    </svg>
+  </g>
+</svg>

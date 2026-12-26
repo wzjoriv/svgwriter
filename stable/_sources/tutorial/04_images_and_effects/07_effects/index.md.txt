@@ -1,6 +1,6 @@
 # 4.7 Effects
 
-**Files:** [`effects.ipynb`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/04_images_and_effects/07_effects/effects.ipynb) · [`effects.py`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/04_images_and_effects/07_effects/effects.py) · [the lesson folder](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/04_images_and_effects/07_effects)
+**Files:** [`effects.ipynb`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/04_images_and_effects/07_effects/effects.ipynb) · [`effects.py`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/04_images_and_effects/07_effects/effects.py) · [the lesson folder](https://github.com/wzjoriv/vecscript/tree/main/tutorial/04_images_and_effects/07_effects)
 
 You will build: a story sentence whose words smoke, shine, blow, burn and snow while staying text, gooey
 blobs, hand-drawn outlines and an effect of your own.
@@ -8,7 +8,7 @@ blobs, hand-drawn outlines and an effect of your own.
 Run it from this folder with ``python effects.py``, or open ``effects.ipynb``; the SVGs play in the notebook.
 
 ```python
-import svgwriter as svg
+import vecscript as vs
 ```
 
 `text[a:b].effect("fire")` puts an animated effect on some words of a line; they stay real text.
@@ -18,7 +18,7 @@ LINES = ("...into the cold night, and Smoke curled around his Metal scales.",
          "A bitter Wind carried sparks across the Snow plains...")
 WORDS = {"Smoke": "smoke", "Metal": "metal", "Wind": "wind", "sparks": "fire", "Snow": "snow"}
 
-sentence = svg.Document(940, 150)
+sentence = vs.Document(940, 150)
 sentence.rect(0, 0, 940, 150, fill="#0f172a")
 line = None
 for words in LINES:
@@ -45,11 +45,11 @@ sentence
 The same effects work on shapes: a row of stars, each 32 units right of the one before.
 
 ```python
-shapes = svg.Document(500, 110)
+shapes = vs.Document(500, 110)
 frame = shapes.rect(0, 0, 500, 110, fill="#0f172a")
 star = None
 for effect in ("fire", "ice", "metal", "neon", "glitch"):
-    previous, star = star, shapes.add(svg.paths.star(0, 0, 34, tips=5))
+    previous, star = star, shapes.add(vs.paths.star(0, 0, 34, tips=5))
     if previous is None:
         star.align(frame, "center_left", offset=(16, 0))
     else:
@@ -68,26 +68,26 @@ shapes
 Effects are looks that combine several things at once: `glass`, `embossed_metal`, `sticker`, `retro_print`,
 `spotlight_sweep`, `hologram`, `crt`, `paper_cutout` and `rainbow` each set a gradient or pattern, a stroke, a
 filter made of filter presets and a small animation.
-Any filter also works as an effect of the same name: `el.effect.glow(4)` is `el.filter = svg.filters.glow(4)`.
+Any filter also works as an effect of the same name: `el.effect.glow(4)` is `el.filter = vs.filters.glow(4)`.
 
 ```python
 LOOKS = (None, "glass", "embossed_metal", "sticker", "retro_print", "spotlight_sweep", "hologram", "crt",
          "paper_cutout", "rainbow")
 
 
-def sample(look: str | None) -> svg.VStack:
+def sample(look: str | None) -> vs.VStack:
     """A card wearing *look*, with the look's name 14 units under it."""
-    card = svg.rect(width=180, height=100, rx=14, fill="#0ea5e9")
+    card = vs.rect(width=180, height=100, rx=14, fill="#0ea5e9")
     if look:
         card.effect(look)
-    label = svg.text(look.replace("_", " ") if look else "plain", font_size=18, font_weight="bold", fill="white")
+    label = vs.text(look.replace("_", " ") if look else "plain", font_size=18, font_weight="bold", fill="white")
     label.effect.drop_shadow(1, 1, blur=1)
-    return svg.VStack(card, label, gap=14, align="center", sizing="geometry")
+    return vs.VStack(card, label, gap=14, align="center", sizing="geometry")
 
 
-grid = svg.Grid(*(sample(look) for look in LOOKS), columns=4, gap=20, padding=20, sizing="geometry",
-                fill=svg.gradients.blend("#1e1b4b", "#4c1d95", "#0e7490", angle=20))
-looks = svg.Document(grid.bbox.width, grid.bbox.height)  # the grid's size: glows may spill, the page does not grow
+grid = vs.Grid(*(sample(look) for look in LOOKS), columns=4, gap=20, padding=20, sizing="geometry",
+                fill=vs.gradients.blend("#1e1b4b", "#4c1d95", "#0e7490", angle=20))
+looks = vs.Document(grid.bbox.width, grid.bbox.height)  # the grid's size: glows may spill, the page does not grow
 looks += grid
 looks.save("07_looks.svg")
 looks.save("07_looks.gif")
@@ -100,17 +100,17 @@ looks
 :align: center
 ```
 
-`svg.filters.goo` melts shapes that come close: two drops stretch a bridge before they part.
+`vs.filters.goo` melts shapes that come close: two drops stretch a bridge before they part.
 
 ```python
-goo = svg.Document(240, 120)
+goo = vs.Document(240, 120)
 goo.rect(0, 0, 240, 120, fill="#f8fafc")
 with goo.group(fill="#7c3aed") as blobs:
     goo.circle(120, 60, 26)
     for shift in (-70, 70):
         drop = goo.circle(120, 60, 18)
         drop.animate.translate(shift, 0, duration=1.5).translate(-shift, 0, duration=1.5, begin=1.5)
-blobs.filter = svg.filters.goo(10)
+blobs.filter = vs.filters.goo(10)
 goo.save("07_goo.svg")
 goo.save("07_goo.gif")
 goo
@@ -127,12 +127,12 @@ to 2 units, `dash(6, 4)` cuts it into 6-unit dashes with 4-unit gaps, and `taper
 stroke 1 unit wide at the ends and 8 in the middle.
 
 ```python
-strokes = svg.Document(420, 110)
+strokes = vs.Document(420, 110)
 strokes.rect(0, 0, 420, 110, fill="#f8fafc")
-star = svg.paths.star(70, 55, 40, tips=5, fill="none", stroke="#1e3a8a", stroke_width=2)
+star = vs.paths.star(70, 55, 40, tips=5, fill="none", stroke="#1e3a8a", stroke_width=2)
 strokes += star.roughen(6, 2)
-strokes += svg.paths.heart(210, 55, 80, fill="none", stroke="#be123c", stroke_width=2).dash(6, 4)
-wave = svg.path("M300 70 C330 20 360 100 400 40", fill="#0f766e")
+strokes += vs.paths.heart(210, 55, 80, fill="none", stroke="#be123c", stroke_width=2).dash(6, 4)
+wave = vs.path("M300 70 C330 20 360 100 400 40", fill="#0f766e")
 strokes += wave.taper(1, 8, 1)
 strokes.save("07_strokes.svg")
 strokes
@@ -144,18 +144,18 @@ strokes
 :align: center
 ```
 
-Make your own: `@svg.registry.effect` registers a function by name, and it works like the built-in ones.
-(`@svg.registry.pattern`, `filter`, `gradient` and `marker` do the same.)
+Make your own: `@vs.registry.effect` registers a function by name, and it works like the built-in ones.
+(`@vs.registry.pattern`, `filter`, `gradient` and `marker` do the same.)
 
 ```python
-@svg.registry.effect
-def ember(element: svg.Element, *, color: str = "#f97316") -> None:
+@vs.registry.effect
+def ember(element: vs.Element, *, color: str = "#f97316") -> None:
     """Glowing coals: the fire gradient without the flames."""
-    element.fill = svg.gradients.blend("#fde68a", color, "#7f1d1d", angle=-90)
-    element.filter = svg.filters.glow(3, color=color)
+    element.fill = vs.gradients.blend("#fde68a", color, "#7f1d1d", angle=-90)
+    element.filter = vs.filters.glow(3, color=color)
 
 
-embers = svg.Document(320, 60)
+embers = vs.Document(320, 60)
 embers.rect(0, 0, 320, 60, fill="#111827")
 title = embers.text("still warm", x=20, y=42, font_size=32, font_weight="bold", fill="#e2e8f0")
 title[6:].effect("ember")

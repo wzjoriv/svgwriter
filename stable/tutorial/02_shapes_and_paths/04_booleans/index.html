@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>2.4 Booleans - svgwriter</title>
+        <title>2.4 Booleans - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../../../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/02_shapes_and_paths/04_booleans/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/02_shapes_and_paths/04_booleans/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/02_shapes_and_paths/04_booleans/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/02_shapes_and_paths/04_booleans/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,10 +491,10 @@
         <article role="main" id="furo-main-content">
           <section id="booleans">
 <span id="24-booleans"></span><h1>2.4 Booleans<a class="headerlink" href="#booleans" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/02_shapes_and_paths/04_booleans/booleans.ipynb"><code class="docutils literal notranslate"><span class="pre">booleans.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/02_shapes_and_paths/04_booleans/booleans.py"><code class="docutils literal notranslate"><span class="pre">booleans.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/02_shapes_and_paths/04_booleans">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/02_shapes_and_paths/04_booleans/booleans.ipynb"><code class="docutils literal notranslate"><span class="pre">booleans.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/02_shapes_and_paths/04_booleans/booleans.py"><code class="docutils literal notranslate"><span class="pre">booleans.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/02_shapes_and_paths/04_booleans">the lesson folder</a></p>
 <p>You will build: a flower sticker made by merging petals, punching a hole and cutting a letter out of a coin.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">booleans.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">booleans.ipynb</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 </pre></div>
 </div>
 <p>Six petals, each a turned copy of one ellipse. Drawn as thin outlines, they overlap in a tangle of lines.</p>
@@ -503,9 +503,9 @@
 <span class="n">PETALS</span> <span class="o">=</span> <span class="mi">6</span>
 <span class="n">FONT</span> <span class="o">=</span> <span class="s2">"Arial, Helvetica, sans-serif"</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f1f5f9"</span><span class="p">)</span>
-<span class="n">petal</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ellipse</span><span class="p">(</span><span class="n">CENTER_X</span><span class="p">,</span> <span class="n">CENTER_Y</span> <span class="o">-</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="n">petal</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">ellipse</span><span class="p">(</span><span class="n">CENTER_X</span><span class="p">,</span> <span class="n">CENTER_Y</span> <span class="o">-</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
 <span class="n">petals</span> <span class="o">=</span> <span class="p">[</span><span class="n">petal</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">360</span> <span class="o">*</span> <span class="n">i</span> <span class="o">/</span> <span class="n">PETALS</span><span class="p">,</span> <span class="n">about</span><span class="o">=</span><span class="p">(</span><span class="n">CENTER_X</span><span class="p">,</span> <span class="n">CENTER_Y</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">PETALS</span><span class="p">)]</span>
 <span class="n">tangle</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="o">*</span><span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">clone</span><span class="p">()</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"orchid"</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">petals</span><span class="p">])</span>
 <span class="n">doc</span>
@@ -516,22 +516,22 @@
 <p><code class="docutils literal notranslate"><span class="pre">union</span></code> merges shapes into one new shape with a single clean edge. It replaces the tangle, which is removed.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">flower</span> <span class="o">=</span> <span class="n">petals</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">union</span><span class="p">(</span><span class="o">*</span><span class="n">petals</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">tangle</span><span class="p">)</span>
-<span class="n">doc</span> <span class="o">+=</span> <span class="n">flower</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">vertical</span><span class="p">(</span><span class="s2">"orchid"</span><span class="p">,</span> <span class="s2">"indigo"</span><span class="p">),</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"indigo"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">+=</span> <span class="n">flower</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">vertical</span><span class="p">(</span><span class="s2">"orchid"</span><span class="p">,</span> <span class="s2">"indigo"</span><span class="p">),</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"indigo"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/05-17.svg"><img alt="Figure 2 of Booleans" class="align-center" src="../../../_images/05-17.svg" style="width: 400px;" />
 </a>
 <p>Subtracting a shape (<code class="docutils literal notranslate"><span class="pre">-</span></code>) cuts it away: a hole through the middle of the flower.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">flower</span> <span class="o">-=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">CENTER_X</span><span class="p">,</span> <span class="n">CENTER_Y</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">flower</span> <span class="o">-=</span> <span class="n">vs</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">CENTER_X</span><span class="p">,</span> <span class="n">CENTER_Y</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/07-17.svg"><img alt="Figure 3 of Booleans" class="align-center" src="../../../_images/07-17.svg" style="width: 400px;" />
 </a>
 <p>Text can be cut out too: a gold coin with the letter “A” punched through it, sitting in the hole.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">coin</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">CENTER_X</span><span class="p">,</span> <span class="n">CENTER_Y</span><span class="p">,</span> <span class="mi">26</span><span class="p">)</span>
-<span class="n">letter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">34</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">coin</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">CENTER_X</span><span class="p">,</span> <span class="n">CENTER_Y</span><span class="p">,</span> <span class="mi">26</span><span class="p">)</span>
+<span class="n">letter</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">34</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
 <span class="n">letter</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">coin</span><span class="o">.</span><span class="n">center</span>
 <span class="n">doc</span> <span class="o">+=</span> <span class="p">(</span><span class="n">coin</span> <span class="o">-</span> <span class="n">letter</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
 <span class="n">doc</span>
@@ -541,7 +541,7 @@
 </a>
 <p><code class="docutils literal notranslate"><span class="pre">stroked(width)</span></code> turns a shape’s outline into a filled shape of its own: a circle becomes a thin ring that
 frames the sticker and could be cut or merged like any other shape.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">CENTER_X</span><span class="p">,</span> <span class="n">CENTER_Y</span><span class="p">,</span> <span class="mi">110</span><span class="p">)</span><span class="o">.</span><span class="n">stroked</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"indigo"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">+=</span> <span class="n">vs</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">CENTER_X</span><span class="p">,</span> <span class="n">CENTER_Y</span><span class="p">,</span> <span class="mi">110</span><span class="p">)</span><span class="o">.</span><span class="n">stroked</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"indigo"</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
@@ -602,15 +602,15 @@ frames the sticker and could be cut or merged like any other shape.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=416ed1e6"></script>
-    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../../../_static/navigation.js?v=6ccee884"></script>
+    <script src="../../../_static/replay.js?v=6d11a48d"></script>
+    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../../../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

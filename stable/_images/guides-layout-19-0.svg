@@ -1,74 +1,41 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="787.9719" height="200" viewBox="0 0 787.9719 200" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style type="text/css">.scfead4_filtered-1{filter:url(#scfead4_filter1)}.scfead4_filtered-2{filter:url(#scfead4_filter2)}.scfead4_filtered-3{filter:url(#scfead4_filter3)}.scfead4_filtered-4{filter:url(#scfead4_filter3)}.scfead4_filtered-5{filter:url(#scfead4_filter4)}.scfead4_filtered-6{filter:url(#scfead4_filter4)}</style>
-  <style id="scfead4_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.scfead4_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
-.scfead4_role-lettering { fill:#1f2933 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="416" height="70.8333" viewBox="0 0 416 70.8333" version="1.1">
+  <style type="text/css">.s774eff_filtered-1{filter:url(#s774eff_filter1)}.s774eff_filtered-2{filter:url(#s774eff_filter2)}</style>
+  <style id="s774eff_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s774eff_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
   <g>
-    <svg x="0" y="0" width="165.4509" height="200" viewBox="-8.5 -8.5 45.0078 54.4062" version="1.1">
+    <svg x="0" y="0" width="200" height="68.4564" viewBox="-8 -8 149 51" version="1.1">
       <defs>
-        <filter id="scfead4_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-          <feGaussianBlur id="scfead4_feGaussianBlur1" in="SourceGraphic" stdDeviation="3" result="feGaussianBlur1-out"/>
+        <filter id="s774eff_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+          <feGaussianBlur id="s774eff_feGaussianBlur1" in="SourceAlpha" stdDeviation="1" result="feGaussianBlur1-out"/>
+          <feOffset id="s774eff_feOffset1" in="feGaussianBlur1-out" dx="3" dy="3" result="feOffset1-out"/>
+          <feFlood id="s774eff_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s774eff_role-filter-shadow" result="feFlood1-out"/>
+          <feComposite id="s774eff_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
           <feMerge>
-            <feMergeNode in="feGaussianBlur1-out"/>
+            <feMergeNode in="feComposite1-out"/>
             <feMergeNode in="SourceGraphic"/>
           </feMerge>
         </filter>
       </defs>
-      <g>
-        <rect x="0" y="0" width="28.0078" height="37.4062" class="scfead4_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-        <text font-size="12" transform="translate(10.002 22.8633)" class="scfead4_role-lettering scfead4_filtered-1" fill="#1f2933">A</text>
+      <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:8}" vecscript:hash="be079ff609e9b976">
+        <rect x="0" y="0" width="60" height="30" rx="4" fill="white" class="s774eff_filtered-1"/>
+        <rect x="0" y="0" width="60" height="30" rx="4" fill="white" transform="translate(73)"/>
       </g>
     </svg>
-    <svg x="181.4509" y="0" width="174.521" height="200" viewBox="-8.5 -8.5 37.0039 42.4062" version="1.1">
+    <svg x="216" y="0" width="200" height="70.8333" viewBox="-8 -8 144 51" version="1.1">
       <defs>
-        <filter id="scfead4_filter2" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-          <feGaussianBlur id="scfead4_feGaussianBlur2" in="SourceGraphic" stdDeviation="3" result="feGaussianBlur2-out"/>
+        <filter id="s774eff_filter2" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+          <feGaussianBlur id="s774eff_feGaussianBlur2" in="SourceAlpha" stdDeviation="1" result="feGaussianBlur2-out"/>
+          <feOffset id="s774eff_feOffset2" in="feGaussianBlur2-out" dx="3" dy="3" result="feOffset2-out"/>
+          <feFlood id="s774eff_feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="s774eff_role-filter-shadow" result="feFlood2-out"/>
+          <feComposite id="s774eff_feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
           <feMerge>
-            <feMergeNode in="feGaussianBlur2-out"/>
+            <feMergeNode in="feComposite2-out"/>
             <feMergeNode in="SourceGraphic"/>
           </feMerge>
         </filter>
       </defs>
-      <g>
-        <rect x="0" y="0" width="20.0039" height="25.4062" class="scfead4_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
-        <text font-size="12" transform="translate(6 16.8633)" class="scfead4_role-lettering scfead4_filtered-2" fill="#1f2933">A</text>
-      </g>
-    </svg>
-    <svg x="371.9719" y="0" width="200" height="117.0732" viewBox="-8 -8 82 48" version="1.1">
-      <defs>
-        <filter id="scfead4_filter3" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-          <feGaussianBlur id="scfead4_feGaussianBlur3" in="SourceGraphic" stdDeviation="3" result="feGaussianBlur3-out"/>
-          <feMerge>
-            <feMergeNode in="feGaussianBlur3-out"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
-      </defs>
-      <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2}" svgwriter:hash="1f4c4611457a1424">
-        <g transform="translate(6 6)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;sizing&quot;:&quot;geometry&quot;}" svgwriter:hash="92e8bb207c08332d">
-          <rect x="0" y="0" width="20" height="20" fill="white" class="scfead4_filtered-3"/>
-        </g>
-        <g transform="translate(40 6)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;sizing&quot;:&quot;geometry&quot;}" svgwriter:hash="92e8bb207c08332d">
-          <rect x="0" y="0" width="20" height="20" fill="white" class="scfead4_filtered-4"/>
-        </g>
-      </g>
-    </svg>
-    <svg x="587.9719" y="0" width="200" height="137.1429" viewBox="-14 -8 70 48" version="1.1">
-      <defs>
-        <filter id="scfead4_filter4" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-          <feGaussianBlur id="scfead4_feGaussianBlur4" in="SourceGraphic" stdDeviation="3" result="feGaussianBlur4-out"/>
-          <feMerge>
-            <feMergeNode in="feGaussianBlur4-out"/>
-            <feMergeNode in="SourceGraphic"/>
-          </feMerge>
-        </filter>
-      </defs>
-      <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2}" svgwriter:hash="e94c6dcde51fb2f9">
-        <g transform="translate(0 6)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:20,&quot;sizing&quot;:&quot;geometry&quot;}" svgwriter:hash="92e8bb207c08332d">
-          <rect x="0" y="0" width="20" height="20" fill="white" class="scfead4_filtered-5"/>
-        </g>
-        <g transform="translate(22 6)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:20,&quot;sizing&quot;:&quot;geometry&quot;}" svgwriter:hash="92e8bb207c08332d">
-          <rect x="0" y="0" width="20" height="20" fill="white" class="scfead4_filtered-6"/>
-        </g>
+      <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:8}" vecscript:hash="6f48131ad6096713">
+        <rect x="0" y="0" width="60" height="30" rx="4" fill="white" class="s774eff_filtered-2"/>
+        <rect x="0" y="0" width="60" height="30" transform="translate(68)"/>
       </g>
     </svg>
   </g>

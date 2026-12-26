@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>7.5 Project: an animated title - svgwriter</title>
+        <title>7.5 Project: an animated title - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../../../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/07_motion/05_project_animated_title/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/07_motion/05_project_animated_title/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/07_motion/05_project_animated_title/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/07_motion/05_project_animated_title/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,7 +491,7 @@
         <article role="main" id="furo-main-content">
           <section id="project-an-animated-title">
 <span id="75-project-an-animated-title"></span><h1>7.5 Project: an animated title<a class="headerlink" href="#project-an-animated-title" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/07_motion/05_project_animated_title/animated_title.ipynb"><code class="docutils literal notranslate"><span class="pre">animated_title.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/07_motion/05_project_animated_title/animated_title.py"><code class="docutils literal notranslate"><span class="pre">animated_title.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/05_project_animated_title">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/07_motion/05_project_animated_title/animated_title.ipynb"><code class="docutils literal notranslate"><span class="pre">animated_title.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/07_motion/05_project_animated_title/animated_title.py"><code class="docutils literal notranslate"><span class="pre">animated_title.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/07_motion/05_project_animated_title">the lesson folder</a></p>
 <p>You will build: the opening title of a video channel: a planet that draws itself, a moon in orbit, a title
 that types itself out and a little star that wobbles, saved as an animated SVG and a GIF.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">animated_title.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">animated_title.ipynb</span></code>; the SVG plays in
@@ -500,7 +500,7 @@ the notebook.</p>
 from Python frame by frame (lesson 3).</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 </pre></div>
 </div>
 <p>The colors and the size of the title card. The ring is tipped by <code class="docutils literal notranslate"><span class="pre">TILT</span></code> degrees and is <code class="docutils literal notranslate"><span class="pre">SQUASH</span></code> times as
@@ -531,8 +531,8 @@ tall as it is wide, as if we saw it from just above.</p>
 A moon has to pass <em>behind</em> the planet and then in front of it, but a shape has one place in the drawing
 order. So the scene draws two moons, one under the planet and one over it, and <code class="docutils literal notranslate"><span class="pre">orbit</span></code> shows each only on
 its own half: <code class="docutils literal notranslate"><span class="pre">front=True</span></code> while the moon is nearer us (the lower half), <code class="docutils literal notranslate"><span class="pre">front=False</span></code> on the far half.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="p">(</span><span class="n">per_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">orbit</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Drawable</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">front</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">period</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">4.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="p">(</span><span class="n">per_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">orbit</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Drawable</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">front</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">period</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">4.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Circle round the planet, one turn per *period*, shown only on the near or the far half."""</span>
     <span class="n">angle</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">pi</span> <span class="o">*</span> <span class="n">seconds</span> <span class="o">/</span> <span class="n">period</span>
     <span class="n">element</span><span class="o">.</span><span class="n">matrix</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">home</span><span class="o">.</span><span class="n">matrix</span>
@@ -545,24 +545,24 @@ far moon, the planet, then the near half of the ring and the near moon. Each hal
 a thin bright line, and the far half is a darker gold, as if in the planet’s shadow. Both halves draw
 themselves, one after the other, so the ring closes round the planet. The title types out, the subtitle fades in under it and the
 star wobbles with the built-in <code class="docutils literal notranslate"><span class="pre">wiggle</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Title</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Title</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
     <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">fps</span><span class="p">,</span> <span class="n">duration</span> <span class="o">=</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mf">4.0</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">SPACE</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">40</span><span class="p">):</span>
             <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="o">=</span> <span class="p">(</span><span class="n">index</span> <span class="o">*</span> <span class="mi">137</span><span class="p">)</span> <span class="o">%</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="p">(</span><span class="n">index</span> <span class="o">*</span> <span class="mi">71</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="n">index</span> <span class="o">*</span> <span class="mi">7</span><span class="p">)</span> <span class="o">%</span> <span class="n">HEIGHT</span>
             <span class="k">if</span> <span class="mi">196</span> <span class="o">&lt;</span> <span class="n">x</span> <span class="o">&lt;</span> <span class="mi">392</span> <span class="ow">and</span> <span class="mi">70</span> <span class="o">&lt;</span> <span class="n">y</span> <span class="o">&lt;</span> <span class="mi">150</span><span class="p">:</span>  <span class="c1"># keep the sky behind the words clear</span>
                 <span class="k">continue</span>
             <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="mf">0.6</span> <span class="o">+</span> <span class="n">index</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">*</span> <span class="mf">0.4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">TEXT</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.35</span> <span class="o">+</span> <span class="n">index</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">*</span> <span class="mf">0.2</span><span class="p">)</span>
-        <span class="n">halo</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">RadialGradient</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mf">0.55</span><span class="p">,</span> <span class="s2">"#7c3aed"</span><span class="p">,</span> <span class="n">stop_opacity</span><span class="o">=</span><span class="mf">0.35</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"#7c3aed"</span><span class="p">,</span> <span class="n">stop_opacity</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
+        <span class="n">halo</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">RadialGradient</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mf">0.55</span><span class="p">,</span> <span class="s2">"#7c3aed"</span><span class="p">,</span> <span class="n">stop_opacity</span><span class="o">=</span><span class="mf">0.35</span><span class="p">),</span> <span class="n">vs</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"#7c3aed"</span><span class="p">,</span> <span class="n">stop_opacity</span><span class="o">=</span><span class="mi">0</span><span class="p">))</span>
         <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="o">*</span><span class="n">CENTER</span><span class="p">,</span> <span class="n">PLANET_R</span> <span class="o">*</span> <span class="mf">1.6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">halo</span><span class="p">)</span>
-        <span class="n">moon</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">RadialGradient</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"white"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"#94a3b8"</span><span class="p">),</span> <span class="n">cx</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span> <span class="n">cy</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+        <span class="n">moon</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">RadialGradient</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"white"</span><span class="p">),</span> <span class="n">vs</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"#94a3b8"</span><span class="p">),</span> <span class="n">cx</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span> <span class="n">cy</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
         <span class="n">bands</span> <span class="o">=</span> <span class="p">[]</span>
         <span class="k">for</span> <span class="n">front</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">True</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">front</span><span class="p">:</span>
-                <span class="n">glow</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">RadialGradient</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"#c4b5fd"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mf">0.55</span><span class="p">,</span> <span class="s2">"#7c3aed"</span><span class="p">),</span>
-                                          <span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"#3b0764"</span><span class="p">),</span> <span class="n">cx</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span> <span class="n">cy</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.85</span><span class="p">)</span>
+                <span class="n">glow</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">RadialGradient</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"#c4b5fd"</span><span class="p">),</span> <span class="n">vs</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mf">0.55</span><span class="p">,</span> <span class="s2">"#7c3aed"</span><span class="p">),</span>
+                                          <span class="n">vs</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"#3b0764"</span><span class="p">),</span> <span class="n">cx</span><span class="o">=</span><span class="mf">0.35</span><span class="p">,</span> <span class="n">cy</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">r</span><span class="o">=</span><span class="mf">0.85</span><span class="p">)</span>
                 <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="o">*</span><span class="n">CENTER</span><span class="p">,</span> <span class="n">PLANET_R</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">glow</span><span class="p">)</span>
             <span class="n">color</span> <span class="o">=</span> <span class="n">GOLD</span> <span class="k">if</span> <span class="n">front</span> <span class="k">else</span> <span class="s2">"#b7954a"</span>
             <span class="k">for</span> <span class="n">width</span><span class="p">,</span> <span class="n">opacity</span> <span class="ow">in</span> <span class="p">((</span><span class="mi">10</span><span class="p">,</span> <span class="mf">0.25</span><span class="p">),</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">)):</span>
@@ -578,7 +578,7 @@ star wobbles with the built-in <code class="docutils literal notranslate"><span 
                             <span class="n">letter_spacing</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
         <span class="n">subtitle</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">title</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
         <span class="n">subtitle</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">fade_in</span><span class="p">(</span><span class="mf">0.6</span><span class="p">,</span> <span class="n">begin</span><span class="o">=</span><span class="mf">1.9</span><span class="p">)</span>
-        <span class="n">star</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">364</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">GOLD</span><span class="p">))</span>
+        <span class="n">star</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">364</span><span class="p">,</span> <span class="mi">42</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mf">4.5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">GOLD</span><span class="p">))</span>
         <span class="n">star</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">wiggle</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span>
 
 
@@ -659,15 +659,15 @@ draws in three dimensions.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=416ed1e6"></script>
-    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../../../_static/navigation.js?v=6ccee884"></script>
+    <script src="../../../_static/replay.js?v=6d11a48d"></script>
+    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../../../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

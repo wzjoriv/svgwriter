@@ -1,0 +1,366 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="1200" height="2129.7354" viewBox="0 0 1200 2129.7354" version="1.1" font-family="Helvetica, Arial, sans-serif">
+  <style id="vecscript-hover" type="text/css">#text1:hover { opacity:0.6 !important } #text2:hover { opacity:0.6 !important } #text3:hover { opacity:0.6 !important } #text4:hover { opacity:0.6 !important } #g1:hover { opacity:0.85 !important } #g2:hover { opacity:0.85 !important } #text5:hover { opacity:0.7 !important } #g3:hover { opacity:0.85 !important } #g4:hover { opacity:0.85 !important } #g5:hover { opacity:0.85 !important } #g6:hover { opacity:0.85 !important } #text6:hover { opacity:0.6 !important } #text7:hover { opacity:0.6 !important } #text8:hover { opacity:0.6 !important } #text9:hover { opacity:0.6 !important } #text10:hover { opacity:0.6 !important } #text11:hover { opacity:0.6 !important } #text12:hover { opacity:0.6 !important } #text13:hover { opacity:0.6 !important } #text14:hover { opacity:0.6 !important }</style>
+  <style id="vecscript-theme" type="text/css" vecscript:sheet-theme="hero-banner">.role-card { fill:#271a4a;stroke:#3d2d6b;stroke-width:1.5px }
+.role-background { fill:#1a1033;stroke:none }
+.role-filter-shadow { flood-color:#000000;flood-opacity:0.6 }
+.role-text { fill:#b9aedb;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:17px;font-weight:400 }
+.role-title { fill:#f5f1ff;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:58px;font-weight:700 }
+.role-subtitle { fill:#b9aedb;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:20px;font-weight:400 }
+.role-caption { fill:#b9aedb;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:16px;font-weight:400 }
+.role-quote { fill:#271a4a;stroke:#3d2d6b;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400;font-style:italic;stroke-width:1.5px }
+.role-link { fill:#ffb347;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:14px;font-weight:400;text-decoration:underline }
+.role-chart-grid { fill:none;stroke:#3d2d6b;stroke-width:1px }
+.role-chart-tick { fill:#b9aedb;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:16px;font-weight:400 }
+.role-chart-series-1 { fill:#ffb347;stroke:none }
+.role-chart-line-1 { fill:none;stroke:#ffb347;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }
+.role-heading { stroke:none;fill:#f5f1ff }
+.role-nav-link { fill:#b9aedb }
+.role-logo { fill:#ff5d8f }
+.role-button { fill:#7c5cff;stroke:none }
+.role-button-label { fill:#ffffff;stroke:none }
+.role-button-small { fill:#ff5d8f;stroke:none }
+.role-button-small-label { fill:#ffffff;stroke:none }
+.role-button-light { fill:#ffffff;stroke:none }
+.role-button-light-label { fill:#1a1033;stroke:none }
+.role-glint { fill:#ffffff;opacity:0.35 }
+.role-badge { fill:#7c5cff;stroke:none }
+.role-icon { color:#ffffff;stroke:#ffffff;stroke-width:2.5px;stroke-linecap:round;stroke-linejoin:round }
+.role-panel { fill:#271a4a;stroke:#3d2d6b;stroke-width:1.5px }
+.role-stat { stroke:none;fill:#ffb347 }
+.role-band { fill:#7c5cff }
+.role-band-title { fill:#ffffff }
+.role-rule { stroke:#3d2d6b;stroke-width:1.5px }
+.role-orbit { fill:#3d2d6b;opacity:0.7 }
+.role-orbit-moon { fill:#7c5cff;opacity:0.7 }</style>
+  <defs>
+    <symbol id="icon-ui-edit" viewBox="0 0 24 24">
+      <path d="M4 20 L5 15.75 L15.5 5.25 a2.12 2.12 0 0 1 3 3 L8 18.75 Z M13.5 7.25 L16.5 10.25"/>
+    </symbol>
+    <symbol id="icon-arrows-refresh" viewBox="0 0 24 24">
+      <path d="M18.55 16.59 A8 8 0 1 1 17.66 6.34"/>
+      <path d="M13.66 6.34 L17.66 6.34 L17.66 2.34"/>
+    </symbol>
+    <symbol id="icon-ui-upload" viewBox="0 0 24 24">
+      <path d="M12 14.5 V3.5 M7.5 8 L12 3.5 L16.5 8"/>
+      <path d="M4 15 V18 a2 2 0 0 0 2 2 H18 a2 2 0 0 0 2 -2 V15"/>
+    </symbol>
+    <linearGradient id="linearGradient1" x1="0" y1="168" x2="0" y2="568" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffb347"/>
+      <stop offset="0.2" stop-color="#ffa045"/>
+      <stop offset="0.4" stop-color="#ff8e50"/>
+      <stop offset="0.6" stop-color="#ff7c62"/>
+      <stop offset="0.8" stop-color="#ff6b78"/>
+      <stop offset="1" stop-color="#ff5d8f"/>
+    </linearGradient>
+    <filter id="filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="feGaussianBlur1" in="SourceGraphic" stdDeviation="14" result="feGaussianBlur1-out"/>
+      <feColorMatrix id="feColorMatrix1" in="feGaussianBlur1-out" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -7" result="feColorMatrix1-out"/>
+      <feComposite in="SourceGraphic" in2="feColorMatrix1-out" operator="atop"/>
+    </filter>
+    <filter id="filter2" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="feGaussianBlur2" in="SourceAlpha" stdDeviation="0.75" result="feGaussianBlur2-out"/>
+      <feOffset id="feOffset1" in="feGaussianBlur2-out" dx="0" dy="0.5" result="feOffset1-out"/>
+      <feColorMatrix id="feColorMatrix2" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix2-out"/>
+      <feFlood id="feFlood1" flood-opacity="1" flood-color="rgba(0,0,0,0.35)" class="role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="feComposite1" in="feFlood1-out" in2="feColorMatrix2-out" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="feGaussianBlur3" in="SourceAlpha" stdDeviation="2.5" result="feGaussianBlur3-out"/>
+      <feOffset id="feOffset2" in="feGaussianBlur3-out" dx="0" dy="2" result="feOffset2-out"/>
+      <feFlood id="feFlood2" flood-opacity="1" flood-color="rgba(0,0,0,0.35)" class="role-filter-shadow" result="feFlood2-out"/>
+      <feComposite id="feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="feComposite2-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="0" y="0" width="1200" height="2129.7354" data-vecscript-background="true" class="role-background"/>
+  <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;width&quot;:1200,&quot;gap&quot;:64,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="7b0fb7f60372e02a">
+    <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]}],&quot;padding&quot;:{&quot;$tuple&quot;:[22,56]},&quot;width&quot;:1200,&quot;gap&quot;:34,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="81e9f9ebf4454453">
+      <a xlink:href="https://example.org" target="_top" transform="translate(56 26.5054)">
+        <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:11.700000000000001,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="b20220d12d4f4ab1">
+          <path d="M-7.7216 -7.7216 L0 -15.4432 L7.7216 -7.7216 Q8.1009 -7.3423 8.4413 -6.9276 Q8.7816 -6.5129 9.0796 -6.0668 Q9.3777 -5.6208 9.6306 -5.1477 Q9.8835 -4.6745 10.0888 -4.1789 Q10.2941 -3.6833 10.4498 -3.1699 Q10.6055 -2.6565 10.7102 -2.1304 Q10.8148 -1.6042 10.8674 -1.0703 Q10.92 -0.5365 10.92 0 Q10.92 1.0755 10.7102 2.1304 Q10.5003 3.1852 10.0888 4.1789 Q9.6772 5.1726 9.0796 6.0668 Q8.4821 6.9611 7.7216 7.7216 Q6.9611 8.4821 6.0668 9.0796 Q5.1726 9.6772 4.1789 10.0888 Q3.1852 10.5003 2.1304 10.7102 Q1.0755 10.92 0 10.92 Q-1.0755 10.92 -2.1304 10.7102 Q-3.1852 10.5003 -4.1789 10.0888 Q-5.1726 9.6772 -6.0668 9.0796 Q-6.9611 8.4821 -7.7216 7.7216 Q-8.4821 6.9611 -9.0796 6.0668 Q-9.6772 5.1726 -10.0888 4.1789 Q-10.5003 3.1852 -10.7102 2.1304 Q-10.92 1.0755 -10.92 0 Q-10.92 -0.5365 -10.8674 -1.0703 Q-10.8148 -1.6042 -10.7102 -2.1304 Q-10.6055 -2.6565 -10.4498 -3.1699 Q-10.2941 -3.6833 -10.0888 -4.1789 Q-9.8835 -4.6745 -9.6306 -5.1477 Q-9.3777 -5.6208 -9.0796 -6.0668 Q-8.7816 -6.5129 -8.4413 -6.9276 Q-8.1009 -7.3423 -7.7216 -7.7216 Z" class="role-logo" transform="translate(10.92 17.7562)"/>
+          <text style="font-size:26px;font-weight:bold" class="role-title" transform="translate(33.54 24.959)">Driftwell</text>
+        </g>
+      </a>
+      <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+      <g transform="translate(730.8862 30)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:24,&quot;align&quot;:&quot;top_left&quot;}" vecscript:hash="878691169ecbb2a7">
+        <a xlink:href="https://example.org/product" target="_top" transform="translate(-1.4526 12.2354)">
+          <text id="text1" style="font-size:17px" class="role-nav-link">Product</text>
+        </a>
+      </g>
+      <g transform="translate(821.6221 30)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:24,&quot;align&quot;:&quot;top_left&quot;}" vecscript:hash="69903d363bd6c9a9">
+        <a xlink:href="https://example.org/pricing" target="_top" transform="translate(-1.4526 12.1938)">
+          <text id="text2" style="font-size:17px" class="role-nav-link">Pricing</text>
+        </a>
+      </g>
+      <g transform="translate(904.9785 30)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:24,&quot;align&quot;:&quot;top_left&quot;}" vecscript:hash="c825c0dd1424dbcc">
+        <a xlink:href="https://example.org/docs" target="_top" transform="translate(-1.3696 12.1938)">
+          <text id="text3" style="font-size:17px" class="role-nav-link">Docs</text>
+        </a>
+      </g>
+      <g transform="translate(975.7261 30)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:24,&quot;align&quot;:&quot;top_left&quot;}" vecscript:hash="d7bbaa327dba3fe4">
+        <a xlink:href="https://example.org/blog" target="_top" transform="translate(-1.2534 12.1938)">
+          <text id="text4" style="font-size:17px" class="role-nav-link">Blog</text>
+        </a>
+      </g>
+      <a xlink:href="https://example.org/signup" target="_top" transform="translate(1041.3438 22)">
+        <g id="g1" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[0,22.0]},&quot;height&quot;:40,&quot;fill&quot;:&quot;button.small&quot;,&quot;corner_radius&quot;:20.0}" vecscript:hash="650939b20e868cb9">
+          <rect x="0" y="0" width="102.6562" height="40" rx="20" class="role-button-small"/>
+          <text style="font-size:16px;font-weight:bold" class="role-button-small-label" transform="translate(22 25.8242)">Sign up</text>
+          <animate attributeName="opacity" from="1" to="0.6" begin="g1.mousedown" dur="0.15s"/>
+        </g>
+      </a>
+    </g>
+    <g transform="translate(0 148)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;padding&quot;:{&quot;$tuple&quot;:[0,72]},&quot;width&quot;:1200,&quot;height&quot;:440,&quot;align&quot;:&quot;left&quot;}" vecscript:hash="cfef814ae7fc6407">
+      <g transform="translate(72 123.6)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:540,&quot;gap&quot;:24}" vecscript:hash="9d7d42c8259f1917">
+        <g style="font-size:58px;font-weight:bold" class="role-title" vecscript:component="text_block" vecscript:params="{&quot;text&quot;:&quot;Ideas that flow&quot;,&quot;line_height&quot;:1.1}" vecscript:hash="9d09c272143cd25b">
+          <text><tspan x="0" y="53.0128">Ideas that flow</tspan></text>
+        </g>
+        <g style="font-size:20px" class="role-subtitle" transform="translate(0 87.8)" vecscript:component="text_block" vecscript:params="{&quot;text&quot;:&quot;Sketch, iterate and ship drawings from plain Python.&quot;,&quot;line_height&quot;:1.45}" vecscript:hash="237cc0489322ef15">
+          <text><tspan x="0" y="21.751">Sketch, iterate and ship drawings from plain Python.</tspan></text>
+        </g>
+        <g transform="translate(0 140.8)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:28,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="9ddfb175803a9f82">
+          <a xlink:href="https://example.org/start" target="_top">
+            <g id="g2" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[0,28.6]},&quot;height&quot;:52,&quot;fill&quot;:&quot;button&quot;,&quot;corner_radius&quot;:26.0}" vecscript:hash="0a786a8b63e2790b">
+              <rect x="0" y="0" width="152.2273" height="52" rx="26" class="role-button"/>
+              <text style="font-size:18px;font-weight:bold" class="role-button-label" transform="translate(28.6 32.5522)">Get started</text>
+              <animate attributeName="opacity" from="1" to="0.6" begin="g2.mousedown" dur="0.15s"/>
+            </g>
+          </a>
+          <a xlink:href="https://example.org/docs" target="_top" transform="translate(178.7947 32.3105)">
+            <text id="text5" style="font-size:18px;font-weight:bold" class="role-link">Read the docs  →</text>
+          </a>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(69.75 652)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:72,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="9bfb10a59d5fb46c">
+      <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:36,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="3f24f57920778e72">
+        <text style="font-size:36px;font-weight:bold" class="role-heading" transform="translate(338.2354 34.5586)">Everything in one flow</text>
+        <g transform="translate(0 78.9082)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:24,&quot;align&quot;:&quot;stretch&quot;}" vecscript:hash="b3f6b54a4e44805c">
+          <a xlink:href="https://example.org/features/sketch" target="_top" transform="translate(0.75 0.75)">
+            <g id="g3" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:28,&quot;width&quot;:336.0,&quot;height&quot;:232,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:20,&quot;gap&quot;:14}" vecscript:hash="6475dc814574a70b">
+              <rect x="0" y="0" width="336" height="232" rx="20" class="role-card" filter="url(#filter2)"/>
+              <g transform="translate(28 28)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:52,&quot;height&quot;:52,&quot;fill&quot;:&quot;badge&quot;,&quot;corner_radius&quot;:26}" vecscript:hash="6f2584c61c3ab808">
+                <rect x="0" y="0" width="52" height="52" rx="26" class="role-badge"/>
+                <g style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" class="role-icon" transform="translate(12.5126 11.6333)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;ui.edit&quot;,&quot;size&quot;:28}" vecscript:hash="010f845543c518b3">
+                  <use width="28" height="28" xlink:href="#icon-ui-edit"/>
+                </g>
+              </g>
+              <text style="font-size:24px;font-weight:bold" class="role-heading" transform="translate(28 117.0391)">Sketch</text>
+              <g style="font-size:17px" class="role-text" transform="translate(28 136.6055)" vecscript:component="text_block" vecscript:params="{&quot;text&quot;:&quot;Describe a picture in plain Python and see it appear as you type.&quot;,&quot;line_height&quot;:1.5}" vecscript:hash="5cad66ea213b4a2e">
+                <text><tspan x="0" y="18.9133">Describe a picture in plain Python</tspan><tspan x="0" y="44.4133">and see it appear as you type.</tspan></text>
+              </g>
+            </g>
+          </a>
+          <a xlink:href="https://example.org/features/iterate" target="_top" transform="translate(362.25 0.75)">
+            <g id="g4" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:28,&quot;width&quot;:336.0,&quot;height&quot;:232,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:20,&quot;gap&quot;:14}" vecscript:hash="62d9b50d898a5b75">
+              <rect x="0" y="0" width="336" height="232" rx="20" class="role-card" filter="url(#filter2)"/>
+              <g transform="translate(28 28)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:52,&quot;height&quot;:52,&quot;fill&quot;:&quot;badge&quot;,&quot;corner_radius&quot;:26}" vecscript:hash="574d676b1e333b30">
+                <rect x="0" y="0" width="52" height="52" rx="26" class="role-badge"/>
+                <g style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" class="role-icon" transform="translate(12.8451 12.9713)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;arrows.refresh&quot;,&quot;size&quot;:28}" vecscript:hash="010f845543c518b3">
+                  <use width="28" height="28" xlink:href="#icon-arrows-refresh"/>
+                </g>
+              </g>
+              <text style="font-size:24px;font-weight:bold" class="role-heading" transform="translate(28 117.0391)">Iterate</text>
+              <g style="font-size:17px" class="role-text" transform="translate(28 136.6055)" vecscript:component="text_block" vecscript:params="{&quot;text&quot;:&quot;Change a number and the whole layout follows: nothing is placed by hand.&quot;,&quot;line_height&quot;:1.5}" vecscript:hash="651f4f2f7105ae6f">
+                <text><tspan x="0" y="18.9133">Change a number and the whole</tspan><tspan x="0" y="44.4133">layout follows: nothing is placed by</tspan><tspan x="0" y="69.9133">hand.</tspan></text>
+              </g>
+            </g>
+          </a>
+          <a xlink:href="https://example.org/features/ship" target="_top" transform="translate(723.75 0.75)">
+            <g id="g5" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:28,&quot;width&quot;:336.0,&quot;height&quot;:232,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:20,&quot;gap&quot;:14}" vecscript:hash="396c01ebd7e8ed2e">
+              <rect x="0" y="0" width="336" height="232" rx="20" class="role-card" filter="url(#filter2)"/>
+              <g transform="translate(28 28)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:52,&quot;height&quot;:52,&quot;fill&quot;:&quot;badge&quot;,&quot;corner_radius&quot;:26}" vecscript:hash="723a9754435fb5a0">
+                <rect x="0" y="0" width="52" height="52" rx="26" class="role-badge"/>
+                <g style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" class="role-icon" transform="translate(12 12.2917)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;ui.upload&quot;,&quot;size&quot;:28}" vecscript:hash="010f845543c518b3">
+                  <use width="28" height="28" xlink:href="#icon-ui-upload"/>
+                </g>
+              </g>
+              <text style="font-size:24px;font-weight:bold" class="role-heading" transform="translate(28 117.0391)">Ship</text>
+              <g style="font-size:17px" class="role-text" transform="translate(28 136.6055)" vecscript:component="text_block" vecscript:params="{&quot;text&quot;:&quot;Export the same drawing as a web page, a deck, a print or a clip.&quot;,&quot;line_height&quot;:1.5}" vecscript:hash="beb937d7929f2ee2">
+                <text><tspan x="0" y="18.9133">Export the same drawing as a web</tspan><tspan x="0" y="44.4133">page, a deck, a print or a clip.</tspan></text>
+              </g>
+            </g>
+          </a>
+        </g>
+      </g>
+      <g transform="translate(2.25 385.1582)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:{&quot;$tuple&quot;:[36,48]},&quot;width&quot;:1056,&quot;fill&quot;:&quot;panel&quot;,&quot;corner_radius&quot;:24,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="897ed16ac85d7272">
+        <rect x="0" y="0" width="1056" height="321.4414" rx="24" class="role-panel"/>
+        <g transform="translate(48 36)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:22}" vecscript:hash="ed7df4982ac730ee">
+          <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2}" vecscript:hash="0c8c8d8707650955">
+            <text style="font-size:40px;font-weight:bold" class="role-stat" transform="translate(0 38.3984)">12k</text>
+            <text style="font-size:16px" class="role-caption" transform="translate(0 64.8789)">teams drawing</text>
+          </g>
+          <g transform="translate(0 90.4805)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2}" vecscript:hash="f97b695951239b4b">
+            <text style="font-size:40px;font-weight:bold" class="role-stat" transform="translate(0 38.3984)">3.4M</text>
+            <text style="font-size:16px" class="role-caption" transform="translate(0 64.8789)">pictures a month</text>
+          </g>
+          <g transform="translate(0 180.9609)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2}" vecscript:hash="60d06a420f9caec8">
+            <text style="font-size:40px;font-weight:bold" class="role-stat" transform="translate(0 38.3984)">99.9%</text>
+            <text style="font-size:16px" class="role-caption" transform="translate(0 64.8789)">uptime</text>
+          </g>
+        </g>
+        <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+        <g transform="translate(588 61.906)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:10}" vecscript:hash="ad7cb22e3b7113bd">
+          <text style="font-size:15px" class="role-caption" transform="translate(0 14.2529)">Pictures drawn each week, in thousands</text>
+          <g transform="translate(0 27.6294)" vecscript:component="charts.area" vecscript:bases="charts.line" vecscript:params="{&quot;data&quot;:{&quot;W1&quot;:8,&quot;W2&quot;:11,&quot;W3&quot;:10,&quot;W4&quot;:15,&quot;W5&quot;:14,&quot;W6&quot;:19,&quot;W7&quot;:23},&quot;x&quot;:null,&quot;labels&quot;:null,&quot;width&quot;:420,&quot;height&quot;:170,&quot;markers&quot;:false,&quot;curve&quot;:&quot;linear&quot;,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;value_scale&quot;:&quot;linear&quot;,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:3,&quot;label_every&quot;:null,&quot;colors&quot;:null,&quot;stacked&quot;:false}" vecscript:hash="54d32ab1dc674ef3">
+            <g transform="translate(23.7969 148)">
+              <text x="27.5859" y="18.8" text-anchor="middle" fill="#b9aedb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="16px" font-weight="400" class="role-chart-tick">W1</text>
+              <text x="82.7578" y="18.8" text-anchor="middle" fill="#b9aedb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="16px" font-weight="400" class="role-chart-tick">W2</text>
+              <text x="137.9297" y="18.8" text-anchor="middle" fill="#b9aedb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="16px" font-weight="400" class="role-chart-tick">W3</text>
+              <text x="193.1016" y="18.8" text-anchor="middle" fill="#b9aedb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="16px" font-weight="400" class="role-chart-tick">W4</text>
+              <text x="248.2734" y="18.8" text-anchor="middle" fill="#b9aedb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="16px" font-weight="400" class="role-chart-tick">W5</text>
+              <text x="303.4453" y="18.8" text-anchor="middle" fill="#b9aedb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="16px" font-weight="400" class="role-chart-tick">W6</text>
+              <text x="358.6172" y="18.8" text-anchor="middle" fill="#b9aedb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="16px" font-weight="400" class="role-chart-tick">W7</text>
+            </g>
+            <g transform="translate(23.7969 11.2)">
+              <line x1="0" y1="136.8" x2="386.2031" y2="136.8" fill="none" stroke="#3d2d6b" stroke-width="1px" class="role-chart-grid"/>
+              <line x1="0" y1="91.2" x2="386.2031" y2="91.2" fill="none" stroke="#3d2d6b" stroke-width="1px" class="role-chart-grid"/>
+              <line x1="0" y1="45.6" x2="386.2031" y2="45.6" fill="none" stroke="#3d2d6b" stroke-width="1px" class="role-chart-grid"/>
+              <line x1="0" y1="0" x2="386.2031" y2="0" fill="none" stroke="#3d2d6b" stroke-width="1px" class="role-chart-grid"/>
+              <text x="-6" y="142.4" text-anchor="end" fill="#b9aedb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="16px" font-weight="400" class="role-chart-tick">0</text>
+              <text x="-6" y="96.8" text-anchor="end" fill="#b9aedb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="16px" font-weight="400" class="role-chart-tick">10</text>
+              <text x="-6" y="51.2" text-anchor="end" fill="#b9aedb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="16px" font-weight="400" class="role-chart-tick">20</text>
+              <text x="-6" y="5.6" text-anchor="end" fill="#b9aedb" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="16px" font-weight="400" class="role-chart-tick">30</text>
+            </g>
+            <g>
+              <polygon points="51.3828,111.52 106.5547,97.84 161.7266,102.4 216.8984,79.6 272.0703,84.16 327.2422,61.36 382.4141,43.12 382.4141,148 327.2422,148 272.0703,148 216.8984,148 161.7266,148 106.5547,148 51.3828,148" fill="#ffb347" stroke="none" class="role-chart-series-1" style="fill-opacity:0.22"/>
+              <path d="M51.38 111.52 L106.55 97.84 L161.73 102.4 L216.9 79.6 L272.07 84.16 L327.24 61.36 L382.41 43.12" fill="none" stroke="#ffb347" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="role-chart-line-1"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(2.25 779.3496)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;width&quot;:1056,&quot;gap&quot;:56,&quot;align&quot;:&quot;stretch&quot;}" vecscript:hash="072a6127d7d623e4">
+        <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:32}" vecscript:hash="6489d0b74d9efd36">
+          <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:14}" vecscript:hash="c7d49ea2f705d4f3">
+            <g font-size="18" transform="translate(0.75 0.75)" vecscript:component="callout" vecscript:bases="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:26,&quot;fill&quot;:&quot;quote&quot;,&quot;corner_radius&quot;:20,&quot;tail&quot;:&quot;bottom_left&quot;,&quot;tail_offset&quot;:{&quot;$tuple&quot;:[40,18]}}" vecscript:hash="4ef9c80feb96d25b">
+              <path d="M0 20 A20 20 0 0 1 20 0 L490.5 0 A20 20 0 0 1 510.5 20 L510.5 86 A20 20 0 0 1 490.5 106 L55.9 106 L40 124 L24.1 106 L20 106 A20 20 0 0 1 0 86 Z" class="role-quote"/>
+              <g style="font-size:18px" class="role-text" transform="translate(26 26)" vecscript:component="text_block" vecscript:params="{&quot;width&quot;:458.5,&quot;text&quot;:&quot;It replaced three tools in our design review. Everything lines up without a single pixel nudge.&quot;,&quot;line_height&quot;:1.5}" vecscript:hash="89e598cb42621b7c">
+                <text><tspan x="0" y="20.0259">It replaced three tools in our design review. Everything</tspan><tspan x="0" y="47.0259">lines up without a single pixel nudge.</tspan></text>
+              </g>
+            </g>
+            <text style="font-size:16px;font-weight:bold" class="role-caption" transform="translate(0 154.8594)">Ana Ruiz, design lead</text>
+          </g>
+          <g transform="translate(544)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:14}" vecscript:hash="bf4b8ddb303dd06f">
+            <g font-size="18" transform="translate(0.75 0.75)" vecscript:component="callout" vecscript:bases="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:26,&quot;fill&quot;:&quot;quote&quot;,&quot;corner_radius&quot;:20,&quot;tail&quot;:&quot;bottom_left&quot;,&quot;tail_offset&quot;:{&quot;$tuple&quot;:[40,18]}}" vecscript:hash="a311ce212f0f9482">
+              <path d="M0 20 A20 20 0 0 1 20 0 L490.5 0 A20 20 0 0 1 510.5 20 L510.5 86 A20 20 0 0 1 490.5 106 L55.9 106 L40 124 L24.1 106 L20 106 A20 20 0 0 1 0 86 Z" class="role-quote"/>
+              <g style="font-size:18px" class="role-text" transform="translate(26 26)" vecscript:component="text_block" vecscript:params="{&quot;width&quot;:458.5,&quot;text&quot;:&quot;We rebuilt the whole brand kit in an afternoon, and it exports to every format we need.&quot;,&quot;line_height&quot;:1.5}" vecscript:hash="2387f9fa5b206e88">
+                <text><tspan x="0" y="20.0259">We rebuilt the whole brand kit in an afternoon, and it</tspan><tspan x="0" y="47.0259">exports to every format we need.</tspan></text>
+              </g>
+            </g>
+            <text style="font-size:16px;font-weight:bold" class="role-caption" transform="translate(0 154.8594)">Kofi Mensah, studio owner</text>
+          </g>
+        </g>
+        <g transform="translate(0 214.5703)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[44,0]},&quot;width&quot;:1056,&quot;fill&quot;:&quot;band&quot;,&quot;corner_radius&quot;:24,&quot;gap&quot;:22,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="f1be259a8008c0f0">
+          <rect x="0" y="0" width="1056" height="200.1406" rx="24" class="role-band"/>
+          <text style="font-size:32px;font-weight:bold" class="role-band-title" transform="translate(319.9531 74.7188)">Ready to make something?</text>
+          <a xlink:href="https://example.org/start" target="_top" transform="translate(459.8844 104.1406)">
+            <g id="g6" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[0,28.6]},&quot;height&quot;:52,&quot;fill&quot;:&quot;button.light&quot;,&quot;corner_radius&quot;:26.0}" vecscript:hash="c6a5f27d2daa2235">
+              <rect x="0" y="0" width="136.2312" height="52" rx="26" class="role-button-light"/>
+              <text style="font-size:18px;font-weight:bold" class="role-button-light-label" transform="translate(28.6 32.5522)">Start free</text>
+              <animate attributeName="opacity" from="1" to="0.6" begin="g6.mousedown" dur="0.15s"/>
+            </g>
+          </a>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(72 1910.0605)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:1056,&quot;gap&quot;:28,&quot;align&quot;:&quot;stretch&quot;}" vecscript:hash="c95a2b00f00a3859">
+      <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:1056}" vecscript:hash="bc129a787c4949e1">
+        <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:14}" vecscript:hash="23e50a26a6cab5c2">
+          <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:9.9,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="b8b7d1f571c649f5">
+            <path d="M-6.5321 -6.5321 L-6.5337 -6.5337 L0 -13.0673 L6.5337 -6.5337 L6.5321 -6.5321 Q6.8531 -6.2112 7.1411 -5.8604 Q7.4291 -5.5097 7.6814 -5.1323 Q7.9337 -4.755 8.1477 -4.3548 Q8.3618 -3.9546 8.5356 -3.5353 Q8.7094 -3.116 8.8413 -2.6818 Q8.9732 -2.2475 9.0619 -1.8023 Q9.1506 -1.3572 9.1952 -0.9055 Q9.2398 -0.4539 9.24 0 Q9.2397 0.9099 9.0619 1.8022 Q8.8841 2.6945 8.5357 3.535 Q8.1873 4.3755 7.6817 5.1319 Q7.176 5.8883 6.5325 6.5316 Q5.8891 7.1749 5.1325 7.6803 Q4.3759 8.1856 3.5353 8.5338 Q2.6946 8.8819 1.8022 9.0593 Q0.9099 9.2368 0 9.2368 Q-0.9099 9.2368 -1.8022 9.0593 Q-2.6946 8.8819 -3.5353 8.5338 Q-4.3759 8.1856 -5.1325 7.6803 Q-5.8891 7.1749 -6.5325 6.5316 Q-7.176 5.8883 -7.6817 5.1319 Q-8.1873 4.3755 -8.5357 3.535 Q-8.8841 2.6945 -9.0619 1.8022 Q-9.2397 0.9099 -9.24 0 Q-9.2398 -0.4539 -9.1952 -0.9055 Q-9.1506 -1.3572 -9.0619 -1.8023 Q-8.9732 -2.2475 -8.8413 -2.6818 Q-8.7094 -3.116 -8.5356 -3.5353 Q-8.3618 -3.9546 -8.1477 -4.3548 Q-7.9337 -4.755 -7.6814 -5.1323 Q-7.4291 -5.5097 -7.1411 -5.8604 Q-6.8531 -6.2112 -6.5321 -6.5321 Z" class="role-logo" transform="translate(9.24 15.0261)"/>
+            <text style="font-size:22px;font-weight:bold" class="role-title" transform="translate(28.38 21.1191)">Driftwell</text>
+          </g>
+          <g style="font-size:15px" class="role-caption" transform="translate(0 40.2217)" vecscript:component="text_block" vecscript:params="{&quot;width&quot;:260,&quot;text&quot;:&quot;Sketch, iterate and ship drawings from plain Python.&quot;,&quot;line_height&quot;:1.5}" vecscript:hash="86a24d0aa6cbd6b5">
+            <text><tspan x="0" y="16.6882">Sketch, iterate and ship drawings from</tspan><tspan x="0" y="39.1882">plain Python.</tspan></text>
+          </g>
+        </g>
+        <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+        <g transform="translate(667.4766)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:80}" vecscript:hash="5e847231f3383518">
+          <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:10}" vecscript:hash="2703d1795dffb764">
+            <text style="font-size:16px;font-weight:bold" class="role-text" transform="translate(0 15.3594)">Product</text>
+            <g transform="translate(0 29.0703)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" vecscript:hash="4ad12d4a977f530b">
+              <a xlink:href="https://example.org/features" target="_top" transform="translate(-1.3672 11.4766)">
+                <text id="text6" style="font-size:16px" class="role-nav-link">Features</text>
+              </a>
+            </g>
+            <g transform="translate(0 59.0703)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" vecscript:hash="1efb64b8a1d93541">
+              <a xlink:href="https://example.org/pricing" target="_top" transform="translate(-1.3672 11.4766)">
+                <text id="text7" style="font-size:16px" class="role-nav-link">Pricing</text>
+              </a>
+            </g>
+            <g transform="translate(0 89.0703)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" vecscript:hash="0370b131277c5f0b">
+              <a xlink:href="https://example.org/changelog" target="_top" transform="translate(-0.7031 11.7891)">
+                <text id="text8" style="font-size:16px" class="role-nav-link">Changelog</text>
+              </a>
+            </g>
+          </g>
+          <g transform="translate(155.6094)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:10}" vecscript:hash="7d4adff37b451ad7">
+            <text style="font-size:16px;font-weight:bold" class="role-text" transform="translate(0 15.3594)">Company</text>
+            <g transform="translate(0 29.0703)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" vecscript:hash="e7c4331bf4f19419">
+              <a xlink:href="https://example.org/about" target="_top" transform="translate(-0.2344 11.5156)">
+                <text id="text9" style="font-size:16px" class="role-nav-link">About</text>
+              </a>
+            </g>
+            <g transform="translate(0 59.0703)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" vecscript:hash="040db24d64abc642">
+              <a xlink:href="https://example.org/careers" target="_top" transform="translate(-0.7031 11.7891)">
+                <text id="text10" style="font-size:16px" class="role-nav-link">Careers</text>
+              </a>
+            </g>
+            <g transform="translate(0 89.0703)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" vecscript:hash="5ad77452fe9e25e9">
+              <a xlink:href="https://example.org/contact" target="_top" transform="translate(-0.7031 11.7891)">
+                <text id="text11" style="font-size:16px" class="role-nav-link">Contact</text>
+              </a>
+            </g>
+          </g>
+          <g transform="translate(308.5078)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:10}" vecscript:hash="f58e1d7d665d25b2">
+            <text style="font-size:16px;font-weight:bold" class="role-text" transform="translate(0 15.3594)">Learn</text>
+            <g transform="translate(0 29.0703)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" vecscript:hash="e4a6bbd8db8dded9">
+              <a xlink:href="https://example.org/docs" target="_top" transform="translate(-1.2891 11.4766)">
+                <text id="text12" style="font-size:16px" class="role-nav-link">Docs</text>
+              </a>
+            </g>
+            <g transform="translate(0 59.0703)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" vecscript:hash="953adf9cb97b7b8a">
+              <a xlink:href="https://example.org/guides" target="_top" transform="translate(-0.7734 11.7891)">
+                <text id="text13" style="font-size:16px" class="role-nav-link">Guides</text>
+              </a>
+            </g>
+            <g transform="translate(0 89.0703)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;height&quot;:20,&quot;align&quot;:&quot;top_left&quot;}" vecscript:hash="c8ff7aed682c9826">
+              <a xlink:href="https://example.org/community" target="_top" transform="translate(-0.7031 11.7891)">
+                <text id="text14" style="font-size:16px" class="role-nav-link">Community</text>
+              </a>
+            </g>
+          </g>
+        </g>
+      </g>
+      <line x1="0" y1="0" x2="1056" y2="0" class="role-rule" transform="translate(0 137.8203)"/>
+      <a xlink:href="https://example.org" target="_top" transform="translate(-0.123 176.7559)">
+        <text style="font-size:14px" class="role-caption">© 2026 Driftwell, Inc. A made-up product for a demo.</text>
+      </a>
+    </g>
+  </g>
+  <g>
+    <path d="M864 547.4 Q881.6693 547.4 898.9991 543.9529 Q916.329 540.5057 932.6533 533.744 Q948.9777 526.9822 963.6692 517.1656 Q978.3607 507.3491 990.8549 494.8549 Q1003.349 482.3608 1013.1655 467.6693 Q1022.9821 452.9777 1029.7439 436.6534 Q1036.5056 420.329 1039.9528 402.9992 Q1043.3999 385.6693 1043.4 368 Q1043.3999 350.3306 1039.9528 333.0008 Q1036.5056 315.6709 1029.7439 299.3466 Q1022.9821 283.0222 1013.1655 268.3307 Q1003.349 253.6391 990.8549 241.145 Q978.3607 228.6509 963.6692 218.8343 Q948.9777 209.0177 932.6533 202.256 Q916.329 195.4942 898.9991 192.0471 Q881.6693 188.6 864 188.6 Q846.3306 188.6 829.0007 192.0471 Q811.6709 195.4942 795.3466 202.256 Q779.0222 209.0177 764.3306 218.8343 Q749.6392 228.6509 737.145 241.145 Q724.6509 253.6391 714.8344 268.3307 Q705.0177 283.0222 698.256 299.3466 Q691.4942 315.6709 688.0471 333.0008 Q684.6 350.3306 684.6 368 Q684.6 385.6693 688.0471 402.9992 Q691.4942 420.329 698.256 436.6534 Q705.0177 452.9777 714.8343 467.6693 Q724.6509 482.3608 737.145 494.8549 Q749.6392 507.3491 764.3306 517.1656 Q779.0222 526.9822 795.3466 533.7439 Q811.6709 540.5057 829.0008 543.9529 Q846.3306 547.4 864 547.4 Z M864 545.9 Q846.4783 545.9 829.2933 542.4817 Q812.1084 539.0634 795.9205 532.3582 Q779.7327 525.653 765.164 515.9185 Q750.5953 506.1839 738.2056 493.7943 Q725.816 481.4046 716.0815 466.8359 Q706.347 452.2672 699.6417 436.0793 Q692.9365 419.8915 689.5182 402.7065 Q686.1 385.5216 686.1 368 Q686.1 350.4784 689.5182 333.2934 Q692.9365 316.1085 699.6417 299.9206 Q706.347 283.7327 716.0815 269.164 Q725.816 254.5953 738.2057 242.2057 Q750.5953 229.816 765.164 220.0815 Q779.7327 210.347 795.9205 203.6418 Q812.1084 196.9366 829.2934 193.5183 Q846.4783 190.1 864 190.1 Q881.5216 190.1 898.7065 193.5183 Q915.8915 196.9366 932.0793 203.6418 Q948.2672 210.347 962.8358 220.0815 Q977.4045 229.816 989.7942 242.2057 Q1002.1838 254.5953 1011.9183 269.164 Q1021.6528 283.7327 1028.358 299.9206 Q1035.0632 316.1085 1038.4816 333.2934 Q1041.8999 350.4784 1041.9 368 Q1041.8999 385.5216 1038.4816 402.7065 Q1035.0632 419.8915 1028.358 436.0793 Q1021.6528 452.2672 1011.9183 466.8359 Q1002.1838 481.4046 989.7942 493.7943 Q977.4045 506.1839 962.8358 515.9185 Q948.2671 525.653 932.0793 532.3582 Q915.8915 539.0634 898.7065 542.4817 Q881.5216 545.9 864 545.9 Z" class="role-orbit"/>
+    <circle cx="1009.1379" cy="473.4484" r="8" class="role-orbit-moon"/>
+    <path d="M864 496.7 Q876.6758 496.7 889.1081 494.2271 Q901.5404 491.7541 913.2513 486.9033 Q924.9623 482.0524 935.5018 475.0101 Q946.0414 467.9678 955.0046 459.0046 Q963.9678 450.0414 971.0101 439.5018 Q978.0524 428.9623 982.9032 417.2513 Q987.754 405.5403 990.2269 393.1081 Q992.7 380.6758 992.7 368 Q992.7 355.3241 990.2271 342.8918 Q987.754 330.4595 982.9032 318.7486 Q978.0524 307.0376 971.01 296.498 Q963.9678 285.9585 955.0046 276.9953 Q946.0414 268.0322 935.5018 260.9898 Q924.9622 253.9475 913.2513 249.0967 Q901.5403 244.2458 889.1081 241.7729 Q876.6758 239.3 864 239.3 Q851.3241 239.3 838.8918 241.7729 Q826.4595 244.2458 814.7485 249.0967 Q803.0376 253.9475 792.498 260.9898 Q781.9584 268.0322 772.9953 276.9953 Q764.0321 285.9585 756.9898 296.498 Q749.9474 307.0376 745.0966 318.7486 Q740.2457 330.4595 737.7729 342.8918 Q735.2999 355.3241 735.3 368 Q735.2999 380.6758 737.7729 393.1081 Q740.2457 405.5403 745.0966 417.2513 Q749.9474 428.9623 756.9897 439.5019 Q764.032 450.0414 772.9952 459.0046 Q781.9584 467.9678 792.498 475.0101 Q803.0376 482.0524 814.7485 486.9033 Q826.4595 491.7541 838.8918 494.2271 Q851.3241 496.7 864 496.7 Z M864 495.2 Q851.4719 495.2 839.1844 492.7559 Q826.897 490.3118 815.3226 485.5175 Q803.7481 480.7231 793.3314 473.7629 Q782.9147 466.8027 774.056 457.944 Q765.1972 449.0853 758.2369 438.6685 Q751.2767 428.2518 746.4824 416.6773 Q741.6881 405.1028 739.244 392.8155 Q736.7999 380.5281 736.8 368 Q736.7999 355.4719 739.244 343.1844 Q741.6881 330.8971 746.4824 319.3226 Q751.2767 307.7482 758.2369 297.3315 Q765.1971 286.9147 774.0559 278.056 Q782.9146 269.1973 793.3314 262.2371 Q803.7481 255.2768 815.3226 250.4825 Q826.897 245.6882 839.1844 243.2441 Q851.4719 240.8 864 240.8 Q876.5281 240.8 888.8154 243.2441 Q901.1027 245.6882 912.6772 250.4825 Q924.2516 255.2768 934.6685 262.2371 Q945.0852 269.1973 953.9439 278.056 Q962.8026 286.9147 969.7628 297.3314 Q976.723 307.7482 981.5173 319.3226 Q986.3116 330.8971 988.7558 343.1845 Q991.2 355.4719 991.2 368 Q991.2 380.5281 988.7559 392.8155 Q986.3116 405.1028 981.5173 416.6773 Q976.723 428.2518 969.7628 438.6685 Q962.8026 449.0853 953.9438 457.944 Q945.0851 466.8027 934.6685 473.7629 Q924.2516 480.7231 912.6772 485.5175 Q901.1027 490.3118 888.8154 492.7559 Q876.5281 495.2 864 495.2 Z" class="role-orbit"/>
+    <circle cx="809.2036" cy="251.5481" r="5" class="role-orbit-moon"/>
+  </g>
+  <g fill="url(#linearGradient1)" filter="url(#filter1)">
+    <circle cx="864" cy="368" r="78"/>
+    <circle cx="864" cy="368" r="50">
+      <animateTransform attributeName="transform" values="0 0;12.3344 9.35603;24.5336 18.3031;36.464 26.4503;47.9949 33.4415;59 38.9711;69.3587 42.7975;78.9574 44.7535;87.6911 44.7535;95.464 42.7975;102.191 38.9711;107.798 33.4415;112.225 26.4503;115.421 18.3031;117.354 9.35603;118 0;117.354 -9.35603;115.421 -18.3031;112.225 -26.4503;107.798 -33.4415;102.191 -38.9711;95.464 -42.7975;87.6911 -44.7535;78.9574 -44.7535;69.3587 -42.7975;59 -38.9711;47.9949 -33.4415;36.464 -26.4503;24.5336 -18.3031;12.3344 -9.35603;-12.3344 9.35603;-24.5336 18.3031;-36.464 26.4503;-47.9949 33.4415;-59 38.9711;-69.3587 42.7975;-78.9574 44.7535;-87.6911 44.7535;-95.464 42.7975;-102.191 38.9711;-107.798 33.4415;-112.225 26.4503;-115.421 18.3031;-117.354 9.35603;-118 0;-117.354 -9.35603;-115.421 -18.3031;-112.225 -26.4503;-107.798 -33.4415;-102.191 -38.9711;-95.464 -42.7975;-87.6911 -44.7535;-78.9574 -44.7535;-69.3587 -42.7975;-59 -38.9711;-47.9949 -33.4415;-36.464 -26.4503;-24.5336 -18.3031;-12.3344 -9.35603;0 0" keyTimes="0;0.0166667;0.0333333;0.05;0.0666667;0.0833333;0.1;0.116667;0.133333;0.15;0.166667;0.183333;0.2;0.216667;0.233333;0.25;0.266667;0.283333;0.3;0.316667;0.333333;0.35;0.366667;0.383333;0.4;0.416667;0.433333;0.45;0.466667;0.483333;0.516667;0.533333;0.55;0.566667;0.583333;0.6;0.616667;0.633333;0.65;0.666667;0.683333;0.7;0.716667;0.733333;0.75;0.766667;0.783333;0.8;0.816667;0.833333;0.85;0.866667;0.883333;0.9;0.916667;0.933333;0.95;0.966667;0.983333;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="864" cy="368" r="45" transform="translate(4.5323 -4.653)">
+      <animateTransform attributeName="transform" values="0 0;-11.4086 11.7045;-22.7418 23.1008;-33.8755 33.6908;-44.6878 43.0117;-55.0601 50.6562;-64.8788 56.2901;-74.0363 59.6673;-82.4323 60.64;-89.9749 59.1659;-96.5813 55.3092;-102.179 49.2387;-106.707 41.2195;-110.116 31.6022;-112.368 20.8071;-113.438 9.30601;-113.315 -2.39846;-112 -13.7948;-109.508 -24.3848;-105.866 -33.7057;-101.114 -41.3502;-95.3029 -46.9841;-88.4977 -50.3613;-80.7726 -51.334;-72.2122 -49.8599;-62.9102 -46.0032;-52.9687 -39.9327;-42.4965 -31.9135;-31.6083 -22.2962;-20.4235 -11.5011;-9.06458 -5.68434e-14;2.34399 11.7045;13.6772 23.1008;24.811 33.6908;35.6232 43.0117;45.9955 50.6562;55.8142 56.2901;64.9717 59.6673;73.3677 60.64;80.9103 59.1659;87.5167 55.3092;93.1146 49.2387;97.6427 41.2195;101.051 31.6022;103.303 20.8071;104.373 9.30601;104.251 -2.39846;102.936 -13.7948;100.444 -24.3848;96.8015 -33.7057;92.049 -41.3502;86.2383 -46.9841;79.4331 -50.3613;71.708 -51.334;63.1476 -49.8599;53.8457 -46.0032;43.9041 -39.9327;33.4319 -31.9135;22.5437 -22.2962;11.3589 -11.5011;1.13687e-13 -5.68434e-14" keyTimes="0;0.0166667;0.0333333;0.05;0.0666667;0.0833333;0.1;0.116667;0.133333;0.15;0.166667;0.183333;0.2;0.216667;0.233333;0.25;0.266667;0.283333;0.3;0.316667;0.333333;0.35;0.366667;0.383333;0.4;0.416667;0.433333;0.45;0.466667;0.483333;0.5;0.516667;0.533333;0.55;0.566667;0.583333;0.6;0.616667;0.633333;0.65;0.666667;0.683333;0.7;0.716667;0.733333;0.75;0.766667;0.783333;0.8;0.816667;0.833333;0.85;0.866667;0.883333;0.9;0.916667;0.933333;0.95;0.966667;0.983333;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="864" cy="368" r="36" transform="translate(-5.2537 -4.4364)">
+      <animateTransform attributeName="transform" values="0 0;-18.5653 -15.6774;-36.0897 -30.4757;-51.8071 -43.7482;-65.0307 -54.9148;-75.1825 -63.4875;-81.8189 -69.0915;-84.6498 -71.4821;-83.5515 -70.5546;-78.572 -66.3497;-69.9289 -59.051;-57.9999 -48.9777;-43.3065 -36.5699;-26.4907 -22.37;-8.2876 -6.99842;10.5073 8.87287;29.0727 24.5503;46.597 39.3486;62.3144 52.6211;75.538 63.7877;85.6899 72.3603;92.3263 77.9644;95.1572 80.3549;94.0589 79.4275;89.0793 75.2225;80.4362 67.9239;68.5073 57.8506;53.8138 45.4428;36.9981 31.2428;18.7949 15.8713;1.13687e-13 1.13687e-13;-18.5653 -15.6774;-36.0897 -30.4757;-51.8071 -43.7482;-65.0307 -54.9148;-75.1825 -63.4875;-81.8189 -69.0915;-84.6498 -71.4821;-83.5515 -70.5546;-78.572 -66.3497;-69.9289 -59.051;-57.9999 -48.9777;-43.3065 -36.5699;-26.4907 -22.37;-8.2876 -6.99842;10.5073 8.87287;29.0727 24.5503;46.597 39.3486;62.3144 52.6211;75.538 63.7877;85.6899 72.3603;92.3263 77.9644;95.1572 80.3549;94.0589 79.4275;89.0793 75.2225;80.4362 67.9239;68.5073 57.8506;53.8138 45.4428;36.9981 31.2428;18.7949 15.8713;1.13687e-13 1.13687e-13" keyTimes="0;0.0166667;0.0333333;0.05;0.0666667;0.0833333;0.1;0.116667;0.133333;0.15;0.166667;0.183333;0.2;0.216667;0.233333;0.25;0.266667;0.283333;0.3;0.316667;0.333333;0.35;0.366667;0.383333;0.4;0.416667;0.433333;0.45;0.466667;0.483333;0.5;0.516667;0.533333;0.55;0.566667;0.583333;0.6;0.616667;0.633333;0.65;0.666667;0.683333;0.7;0.716667;0.733333;0.75;0.766667;0.783333;0.8;0.816667;0.833333;0.85;0.866667;0.883333;0.9;0.916667;0.933333;0.95;0.966667;0.983333;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="864" cy="368" r="31" transform="translate(-133.9897 0.8919)">
+      <animateTransform attributeName="transform" values="0 0;0.560484 -7.50201;2.58285 -14.7151;6.04493 -21.3241;10.9088 -27.0401;17.1212 -31.6133;24.614 -34.8438;33.3051 -36.5905;43.0994 -36.7769;53.8895 -35.3951;65.5572 -32.5052;77.9746 -28.2337;91.0058 -22.7673;104.508 -16.3447;118.333 -9.24686;132.33 -1.78383;146.344 5.71818;160.224 12.9313;173.816 19.5403;186.972 25.2563;199.547 29.8295;211.404 33.06;222.413 34.8067;232.453 34.9931;241.414 33.6112;249.198 30.7214;255.72 26.4499;260.909 20.9834;264.706 14.5609;267.072 7.46303;267.979 0;267.419 -7.50201;265.397 -14.7151;261.935 -21.3241;257.071 -27.0401;250.858 -31.6133;243.365 -34.8438;234.674 -36.5905;224.88 -36.7769;214.09 -35.3951;202.422 -32.5052;190.005 -28.2337;176.974 -22.7673;163.472 -16.3447;149.646 -9.24686;135.65 -1.78383;121.635 5.71818;107.755 12.9313;94.1634 19.5403;81.0077 25.2563;68.4325 29.8295;56.5756 33.06;45.5668 34.8067;35.5268 34.9931;26.5655 33.6112;18.7813 30.7214;12.2592 26.4499;7.07092 20.9834;3.27315 14.5609;0.907535 7.46303;0 5.68434e-14" keyTimes="0;0.0166667;0.0333333;0.05;0.0666667;0.0833333;0.1;0.116667;0.133333;0.15;0.166667;0.183333;0.2;0.216667;0.233333;0.25;0.266667;0.283333;0.3;0.316667;0.333333;0.35;0.366667;0.383333;0.4;0.416667;0.433333;0.45;0.466667;0.483333;0.5;0.516667;0.533333;0.55;0.566667;0.583333;0.6;0.616667;0.633333;0.65;0.666667;0.683333;0.7;0.716667;0.733333;0.75;0.766667;0.783333;0.8;0.816667;0.833333;0.85;0.866667;0.883333;0.9;0.916667;0.933333;0.95;0.966667;0.983333;1" additive="sum" begin="0s" dur="4s" fill="freeze" type="translate" repeatCount="indefinite"/>
+    </circle>
+  </g>
+  <circle cx="836.4228" cy="340.4228" r="13" class="role-glint"/>
+</svg>

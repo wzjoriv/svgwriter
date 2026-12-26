@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="632" height="416" viewBox="0 0 632 416" version="1.1">
+  <g>
+    <svg x="0" y="0" width="200" height="200" viewBox="-28 -28 56 56" version="1.1">
+      <circle cx="0" cy="0" r="20" fill="tomato"/>
+    </svg>
+    <svg x="216" y="0" width="200" height="200" viewBox="-28 -28 56 56" version="1.1">
+      <circle cx="0" cy="0" r="20" fill="gold"/>
+    </svg>
+    <svg x="432" y="0" width="200" height="200" viewBox="-28 -28 56 56" version="1.1">
+      <circle cx="0" cy="0" r="20" fill="teal"/>
+    </svg>
+    <svg x="0" y="216" width="200" height="200" viewBox="-28 -28 56 56" version="1.1">
+      <circle cx="0" cy="0" r="20" fill="steelblue"/>
+    </svg>
+    <svg x="216" y="216" width="200" height="200" viewBox="-28 -28 56 56" version="1.1">
+      <circle cx="0" cy="0" r="20" fill="orchid"/>
+    </svg>
+    <svg x="432" y="216" width="200" height="200" viewBox="-28 -28 56 56" version="1.1">
+      <circle cx="0" cy="0" r="20" fill="slategray"/>
+    </svg>
+  </g>
+</svg>

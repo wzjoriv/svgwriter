@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="110.3584" height="161.7969" viewBox="0 0 110.3584 161.7969" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="scd8455_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.scd8455_role-surface { fill:#f4f6f8;stroke:none }
+.scd8455_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.scd8455_role-lettering { fill:#1f2933 }</style>
+  <g>
+    <rect x="0" y="0" width="110.3584" height="161.7969" class="scd8455_role-surface" fill="#f4f6f8" stroke="none"/>
+    <text font-size="16" transform="translate(12 26.4844)" class="scd8455_role-lettering" fill="#1f2933">Calculator</text>
+    <g transform="translate(12 39.875)">
+      <g transform="translate(0.5 0.5)">
+        <rect x="0" y="0" width="23.7861" height="31.6406" class="scd8455_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <text font-size="14" transform="translate(8 20.6738)" class="scd8455_role-lettering" fill="#1f2933">7</text>
+      </g>
+      <g transform="translate(31.2861 0.5)">
+        <rect x="0" y="0" width="23.7861" height="31.6406" class="scd8455_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <text font-size="14" transform="translate(8 20.6738)" class="scd8455_role-lettering" fill="#1f2933">8</text>
+      </g>
+      <g transform="translate(62.0723 0.5)">
+        <rect x="0" y="0" width="23.7861" height="31.6406" class="scd8455_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <text font-size="14" transform="translate(8 20.6738)" class="scd8455_role-lettering" fill="#1f2933">9</text>
+      </g>
+      <g transform="translate(0.5 39.1406)">
+        <rect x="0" y="0" width="23.7861" height="31.6406" class="scd8455_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <text font-size="14" transform="translate(8 20.6738)" class="scd8455_role-lettering" fill="#1f2933">4</text>
+      </g>
+      <g transform="translate(31.2861 39.1406)">
+        <rect x="0" y="0" width="23.7861" height="31.6406" class="scd8455_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <text font-size="14" transform="translate(8 20.6738)" class="scd8455_role-lettering" fill="#1f2933">5</text>
+      </g>
+      <g transform="translate(62.0723 39.1406)">
+        <rect x="0" y="0" width="23.7861" height="31.6406" class="scd8455_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <text font-size="14" transform="translate(8 20.6738)" class="scd8455_role-lettering" fill="#1f2933">6</text>
+      </g>
+      <g transform="translate(0.5 77.7813)">
+        <rect x="0" y="0" width="23.7861" height="31.6406" class="scd8455_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <text font-size="14" transform="translate(8 20.6738)" class="scd8455_role-lettering" fill="#1f2933">1</text>
+      </g>
+      <g transform="translate(31.2861 77.7813)">
+        <rect x="0" y="0" width="23.7861" height="31.6406" class="scd8455_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <text font-size="14" transform="translate(8 20.6738)" class="scd8455_role-lettering" fill="#1f2933">2</text>
+      </g>
+      <g transform="translate(62.0723 77.7813)">
+        <rect x="0" y="0" width="23.7861" height="31.6406" class="scd8455_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <text font-size="14" transform="translate(8 20.6738)" class="scd8455_role-lettering" fill="#1f2933">3</text>
+      </g>
+    </g>
+  </g>
+</svg>

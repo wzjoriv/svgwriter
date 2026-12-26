@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-8 -8 96 96" version="1.1">
+  <style type="text/css">.sb37a03_filtered-1{filter:url(#sb37a03_filter1)}.sb37a03_filtered-2{filter:url(#sb37a03_filter1)}</style>
+  <g>
+    <filter id="sb37a03_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feComponentTransfer id="sb37a03_feComponentTransfer1" in="SourceGraphic" result="feComponentTransfer1-out">
+        <feFuncR type="linear" slope="2" intercept="-1"/>
+        <feFuncG type="linear" slope="2" intercept="-1"/>
+        <feFuncB type="linear" slope="2" intercept="-1"/>
+      </feComponentTransfer>
+      <feColorMatrix id="sb37a03_feColorMatrix1" in="feComponentTransfer1-out" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 1 1 1 0 0" result="feColorMatrix1-out"/>
+      <feGaussianBlur id="sb37a03_feGaussianBlur1" in="feColorMatrix1-out" stdDeviation="6" result="feGaussianBlur1-out"/>
+      <feComposite in="SourceGraphic" in2="feGaussianBlur1-out" operator="arithmetic" k2="1" k3="1"/>
+    </filter>
+    <rect x="0" y="0" width="80" height="80" fill="none"/>
+    <circle cx="40" cy="40" r="20" fill="steelblue" class="sb37a03_filtered-1"/>
+    <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="sb37a03_filtered-2">Aa</text>
+  </g>
+</svg>

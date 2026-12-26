@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="40" viewBox="0 0 80 40" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="sa878f1_vecscript-theme" type="text/css">.sa878f1_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <defs>
+    <filter id="sa878f1_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sa878f1_feGaussianBlur1" in="SourceAlpha" stdDeviation="2" result="feGaussianBlur1-out"/>
+      <feOffset id="sa878f1_feOffset1" in="feGaussianBlur1-out" dx="2" dy="2" result="feOffset1-out"/>
+      <feFlood id="sa878f1_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sa878f1_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="sa878f1_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect x="5" y="5" width="30" height="30" fill="none" style="fill:none;stroke:#0ea5e9;stroke-width:0.133333px" stroke="#0ea5e9" stroke-width="0.133333px"/>
+  <text x="45" y="28" font-size="20" style="fill:none;stroke:#0ea5e9;stroke-width:0.133333px" fill="none" stroke="#0ea5e9" stroke-width="0.133333px">Hi</text>
+</svg>

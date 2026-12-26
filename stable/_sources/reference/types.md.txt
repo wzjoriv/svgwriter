@@ -1,9 +1,9 @@
 # Types
 
-Type aliases for every input form the API accepts, in `svgwriter.types`. Use them to annotate your own
-helpers the same way svgwriter's signatures are annotated: `def badge(at: svg.types.PointLike) -> svg.Group`.
+Type aliases for every input form the API accepts, in `vecscript.types`. Use them to annotate your own
+helpers the same way vecscript's signatures are annotated: `def badge(at: vs.types.PointLike) -> vs.Group`.
 
 ```{eval-rst}
-.. automodule:: svgwriter.types
+.. automodule:: vecscript.types
    :members:
 ```

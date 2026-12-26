@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="276" height="200" viewBox="0 0 276 200" version="1.1">
+  <g>
+    <svg x="0" y="0" width="200" height="200" viewBox="-8 -8 76 76" version="1.1">
+      <image width="60" height="60" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAAABHNCSVQICAgIfAhkiAAAADdJREFUaIHtz8EJADAIBEFj/z1rA8GfhMBMAbdcBAAAAAAAAHB1HrZraXf8lEtRAAAAAAAA4DcNQoIBBPGPSf8AAAAASUVORK5CYII="/>
+    </svg>
+    <svg x="216" y="0" width="60" height="60" viewBox="0 0 60 60" version="1.1">
+      <rect x="29" y="8" width="2" height="22" fill="black" transform="rotate(90 30 30)"/>
+    </svg>
+  </g>
+</svg>

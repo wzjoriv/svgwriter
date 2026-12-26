@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="141.6058" viewBox="-8.5 -8.5 137 97" version="1.1">
+  <style id="sd5bda2_vecscript-theme" type="text/css">.sd5bda2_role-pattern { fill:#0f766e;stroke:none }</style>
+  <g>
+    <pattern id="sd5bda2_pattern1" x="0" y="0" width="12" height="6.9282" patternUnits="userSpaceOnUse">
+      <polygon points="3.4226,0 1.7113,2.9641 -1.7113,2.9641 -3.4226,0 -1.7113,-2.9641 1.7113,-2.9641" fill="#0f766e" class="sd5bda2_role-pattern" stroke="none"/>
+      <polygon points="15.4226,0 13.7113,2.9641 10.2887,2.9641 8.5774,0 10.2887,-2.9641 13.7113,-2.9641" fill="#0f766e" class="sd5bda2_role-pattern" stroke="none"/>
+      <polygon points="3.4226,6.9282 1.7113,9.8923 -1.7113,9.8923 -3.4226,6.9282 -1.7113,3.9641 1.7113,3.9641" fill="#0f766e" class="sd5bda2_role-pattern" stroke="none"/>
+      <polygon points="15.4226,6.9282 13.7113,9.8923 10.2887,9.8923 8.5774,6.9282 10.2887,3.9641 13.7113,3.9641" fill="#0f766e" class="sd5bda2_role-pattern" stroke="none"/>
+      <polygon points="9.4226,3.4641 7.7113,6.4282 4.2887,6.4282 2.5774,3.4641 4.2887,0.5 7.7113,0.5" fill="#0f766e" class="sd5bda2_role-pattern" stroke="none"/>
+    </pattern>
+    <rect x="0" y="0" width="120" height="80" fill="url(#sd5bda2_pattern1) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+  </g>
+</svg>

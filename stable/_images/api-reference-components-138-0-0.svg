@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="78.4822" viewBox="-8 -8 92.5051 36.3" version="1.1">
-  <style id="s1858ff_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s1858ff_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
-.s1858ff_role-ui-control { fill:#bcbfc2;stroke:none }
-.s1858ff_role-ui-knob { fill:#ffffff;stroke:none }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="78.4822" viewBox="-8 -8 92.5051 36.3" version="1.1">
+  <style id="s89c2f1_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s89c2f1_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s89c2f1_role-ui-control { fill:#bcbfc2;stroke:none }
+.s89c2f1_role-ui-knob { fill:#ffffff;stroke:none }</style>
   <g>
-    <rect x="0" y="0" width="36.4" height="20.3" rx="10.15" class="s1858ff_role-ui-control" fill="#bcbfc2" stroke="none"/>
-    <circle cx="10.15" cy="10.15" r="8.05" class="s1858ff_role-ui-knob" fill="#ffffff" stroke="none"/>
-    <text x="44.8" y="15.05" style="font-size:14px" class="s1858ff_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Wi-Fi</text>
+    <rect x="0" y="0" width="36.4" height="20.3" rx="10.15" class="s89c2f1_role-ui-control" fill="#bcbfc2" stroke="none"/>
+    <circle cx="10.15" cy="10.15" r="8.05" class="s89c2f1_role-ui-knob" fill="#ffffff" stroke="none"/>
+    <text x="44.8" y="15.05" style="font-size:14px" class="s89c2f1_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Wi-Fi</text>
   </g>
 </svg>

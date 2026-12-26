@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>4.5 Filters - svgwriter</title>
+        <title>4.5 Filters - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../../../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/04_images_and_effects/05_filters/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/04_images_and_effects/05_filters/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/04_images_and_effects/05_filters/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/04_images_and_effects/05_filters/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,16 +491,16 @@
         <article role="main" id="furo-main-content">
           <section id="filters">
 <span id="45-filters"></span><h1>4.5 Filters<a class="headerlink" href="#filters" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/04_images_and_effects/05_filters/filters.ipynb"><code class="docutils literal notranslate"><span class="pre">filters.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/04_images_and_effects/05_filters/filters.py"><code class="docutils literal notranslate"><span class="pre">filters.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/04_images_and_effects/05_filters">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/04_images_and_effects/05_filters/filters.ipynb"><code class="docutils literal notranslate"><span class="pre">filters.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/04_images_and_effects/05_filters/filters.py"><code class="docutils literal notranslate"><span class="pre">filters.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/04_images_and_effects/05_filters">the lesson folder</a></p>
 <p>You will build: a “Play” button with a soft shadow and a neon glow on a paper-textured background.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">filters.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">filters.ipynb</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 </pre></div>
 </div>
 <p>A plain button to start with, in the middle of the page and 8 units above it, with its label centered on it.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span> <span class="o">=</span> <span class="mi">360</span><span class="p">,</span> <span class="mi">220</span>
 <span class="n">FONT</span> <span class="o">=</span> <span class="s2">"Arial, Helvetica, sans-serif"</span>
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">)</span>
 <span class="n">background</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">WIDTH</span><span class="p">,</span> <span class="n">HEIGHT</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f1f5f9"</span><span class="p">)</span>
 <span class="n">button</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">180</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#4f46e5"</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">background</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">8</span><span class="p">))</span>
 <span class="n">label</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Play"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">26</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
@@ -510,15 +510,15 @@
 </div>
 <a class="reference internal image-reference" href="../../../_images/03-111.svg"><img alt="Figure 1 of Filters" class="align-center" src="../../../_images/03-111.svg" style="width: 360px;" />
 </a>
-<p>Ready-made filters live in <code class="docutils literal notranslate"><span class="pre">svg.filters</span></code>. A drop shadow lifts the button off the page.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">button</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">drop_shadow</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">blur</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1e1b4b"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
+<p>Ready-made filters live in <code class="docutils literal notranslate"><span class="pre">vs.filters</span></code>. A drop shadow lifts the button off the page.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">button</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">drop_shadow</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">blur</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1e1b4b"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/05-14.png"><img alt="Figure 2 of Filters" class="align-center" src="../../../_images/05-14.png" style="width: 360px;" />
 </a>
 <p>A glow makes the label shine.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">label</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">glow</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#a5b4fc"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">label</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">glow</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#a5b4fc"</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
@@ -528,7 +528,7 @@
 the button’s corner. A short shadow in a see-through dark tint reads as depth on any color under it.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">badge</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f59e0b"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">2.5</span><span class="p">)</span>
 <span class="n">badge</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">button</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s2">"top_right"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">12</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
-<span class="n">badge</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">long_shadow</span><span class="p">(</span><span class="n">length</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1e1b4b"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
+<span class="n">badge</span><span class="o">.</span><span class="n">filter</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">filters</span><span class="o">.</span><span class="n">long_shadow</span><span class="p">(</span><span class="n">length</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#1e1b4b"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.25</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"NEW"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#451a03"</span><span class="p">)</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">badge</span><span class="o">.</span><span class="n">center</span>
 <span class="n">doc</span>
 </pre></div>
@@ -539,8 +539,8 @@ the button’s corner. A short shadow in a see-through dark tint reads as depth 
 <h2>Building your own<a class="headerlink" href="#building-your-own" title="Link to this heading">¶</a></h2>
 <p>A <code class="docutils literal notranslate"><span class="pre">Filter</span></code> chains small steps. Noise (<code class="docutils literal notranslate"><span class="pre">FeTurbulence</span></code>) turned gray (<code class="docutils literal notranslate"><span class="pre">FeColorMatrix</span></code>) makes a paper texture
 for the background.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">noise</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeTurbulence</span><span class="p">(</span><span class="mf">0.04</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">TurbulenceType</span><span class="o">.</span><span class="n">FRACTAL_NOISE</span><span class="p">)</span>
-<span class="n">paper</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Filter</span><span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeColorMatrix</span><span class="o">.</span><span class="n">saturate</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">noise</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeTurbulence</span><span class="p">(</span><span class="mf">0.04</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">seed</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">TurbulenceType</span><span class="o">.</span><span class="n">FRACTAL_NOISE</span><span class="p">)</span>
+<span class="n">paper</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Filter</span><span class="p">(</span><span class="n">noise</span><span class="p">,</span> <span class="n">vs</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeColorMatrix</span><span class="o">.</span><span class="n">saturate</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="s2">"100%"</span><span class="p">)</span>
 <span class="n">background</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="n">paper</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
@@ -549,13 +549,13 @@ for the background.</p>
 </a>
 <p>Each step can take an earlier step as its input (<code class="docutils literal notranslate"><span class="pre">in_</span></code>). Here the shape’s blurred outline is lit like a bump
 (<code class="docutils literal notranslate"><span class="pre">FeSpecularLighting</span></code>), the light is kept inside the shape and added to its color: a shiny ball.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bump</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeGaussianBlur</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">)</span>
-<span class="n">light</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeSpecularLighting</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FePointLight</span><span class="p">(</span><span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">),</span> <span class="n">in_</span><span class="o">=</span><span class="n">bump</span><span class="p">,</span> <span class="n">surface_scale</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">bump</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeGaussianBlur</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">)</span>
+<span class="n">light</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeSpecularLighting</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FePointLight</span><span class="p">(</span><span class="o">-</span><span class="mi">50</span><span class="p">,</span> <span class="o">-</span><span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">),</span> <span class="n">in_</span><span class="o">=</span><span class="n">bump</span><span class="p">,</span> <span class="n">surface_scale</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span>
                                <span class="n">specular_constant</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">specular_exponent</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">lighting_color</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
-<span class="n">shine</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeComposite</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">light</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">)</span>
-<span class="n">lit</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeComposite</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">ARITHMETIC</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_GRAPHIC</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">shine</span><span class="p">,</span>
+<span class="n">shine</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeComposite</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">IN</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">light</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_ALPHA</span><span class="p">)</span>
+<span class="n">lit</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">elements</span><span class="o">.</span><span class="n">FeComposite</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">CompositeOperator</span><span class="o">.</span><span class="n">ARITHMETIC</span><span class="p">,</span> <span class="n">in_</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">StandardInput</span><span class="o">.</span><span class="n">SOURCE_GRAPHIC</span><span class="p">,</span> <span class="n">in2</span><span class="o">=</span><span class="n">shine</span><span class="p">,</span>
                       <span class="n">k1</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">k2</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">k3</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">k4</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">170</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"darkorange"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">Filter</span><span class="p">(</span><span class="n">bump</span><span class="p">,</span> <span class="n">light</span><span class="p">,</span> <span class="n">shine</span><span class="p">,</span> <span class="n">lit</span><span class="p">))</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">170</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"darkorange"</span><span class="p">,</span> <span class="nb">filter</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">Filter</span><span class="p">(</span><span class="n">bump</span><span class="p">,</span> <span class="n">light</span><span class="p">,</span> <span class="n">shine</span><span class="p">,</span> <span class="n">lit</span><span class="p">))</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
@@ -636,15 +636,15 @@ for the background.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=416ed1e6"></script>
-    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../../../_static/navigation.js?v=6ccee884"></script>
+    <script src="../../../_static/replay.js?v=6d11a48d"></script>
+    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../../../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

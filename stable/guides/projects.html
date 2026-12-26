@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Projects: a folder per design - svgwriter</title>
+        <title>Projects: a folder per design - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/projects.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/guides/projects.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/projects.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/guides/projects.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -492,40 +492,40 @@
           <section id="projects-a-folder-per-design">
 <h1>Projects: a folder per design<a class="headerlink" href="#projects-a-folder-per-design" title="Link to this heading">¶</a></h1>
 <p>A project is a folder for one design: the code that draws it, its theme, its assets and the files it
-builds. <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code> starts one from a preset, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">build</span></code> writes every output, and
-<code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code> shows them on a live browser page that redraws as you move its controls or save a file.</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>new<span class="w"> </span>my-poster<span class="w"> </span>--preset<span class="w"> </span>poster
+builds. <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">new</span></code> starts one from a preset, <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">build</span></code> writes every output, and
+<code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">preview</span></code> shows them on a live browser page that redraws as you move its controls or save a file.</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>vecscript<span class="w"> </span>new<span class="w"> </span>my-poster<span class="w"> </span>--preset<span class="w"> </span>poster
 <span class="gp">$ </span><span class="nb">cd</span><span class="w"> </span>my-poster
-<span class="gp">$ </span>svgwriter<span class="w"> </span>preview<span class="w">      </span><span class="c1"># live page: redraws on every control change and save (Ctrl+C stops)</span>
-<span class="gp">$ </span>svgwriter<span class="w"> </span>build<span class="w">        </span><span class="c1"># writes every output listed in svgwriter.toml into output/</span>
-<span class="gp">$ </span>svgwriter<span class="w"> </span>presets<span class="w">      </span><span class="c1"># the presets, one line each</span>
+<span class="gp">$ </span>vecscript<span class="w"> </span>preview<span class="w">      </span><span class="c1"># live page: redraws on every control change and save (Ctrl+C stops)</span>
+<span class="gp">$ </span>vecscript<span class="w"> </span>build<span class="w">        </span><span class="c1"># writes every output listed in vecscript.toml into output/</span>
+<span class="gp">$ </span>vecscript<span class="w"> </span>presets<span class="w">      </span><span class="c1"># the presets, one line each</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">--help</span></code> lists every preset with a line on what it starts. Without <code class="docutils literal notranslate"><span class="pre">--preset</span></code>, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code>
-asks in a terminal. With the optional <code class="docutils literal notranslate"><span class="pre">cli</span></code> extra (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[cli]&quot;</span></code>) it uses arrow-key
+<p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">new</span> <span class="pre">--help</span></code> lists every preset with a line on what it starts. Without <code class="docutils literal notranslate"><span class="pre">--preset</span></code>, <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">new</span></code>
+asks in a terminal. With the optional <code class="docutils literal notranslate"><span class="pre">cli</span></code> extra (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;vecscript[cli]&quot;</span></code>) it uses arrow-key
 prompts for the preset (each with its description), script or notebook, theme, page size (common names or
 a custom width and height) and the project name when <code class="docutils literal notranslate"><span class="pre">NAME</span></code> is left out; without it, a numbered menu picks
 the preset. Naming the preset skips the other prompts too (every unset choice takes the preset’s own), and
 input that is not a terminal never prompts, so scripts stay non-interactive.</p>
 <p><code class="docutils literal notranslate"><span class="pre">--theme</span></code> names a built-in theme that <code class="docutils literal notranslate"><span class="pre">theme.toml</span></code> extends, and <code class="docutils literal notranslate"><span class="pre">--size</span></code> a size name or <code class="docutils literal notranslate"><span class="pre">WIDTH,HEIGHT</span></code>
-(numbers or lengths such as <code class="docutils literal notranslate"><span class="pre">50cm,70cm</span></code>) written to <code class="docutils literal notranslate"><span class="pre">svgwriter.toml</span></code>; both default to the preset’s own.</p>
+(numbers or lengths such as <code class="docutils literal notranslate"><span class="pre">50cm,70cm</span></code>) written to <code class="docutils literal notranslate"><span class="pre">vecscript.toml</span></code>; both default to the preset’s own.</p>
 <div class="sd-tab-set docutils">
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="cli" for="sd-tab-item-0">
 Command line</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>svgwriter<span class="w"> </span>new<span class="w"> </span>my-poster<span class="w"> </span>--preset<span class="w"> </span>poster<span class="w"> </span>--theme<span class="w"> </span>dracula<span class="w"> </span>--size<span class="w"> </span>a3
-<span class="gp">$ </span>svgwriter<span class="w"> </span>new<span class="w"> </span>my-deck<span class="w"> </span>--preset<span class="w"> </span>slides<span class="w"> </span>--notebook<span class="w"> </span>--size<span class="w"> </span><span class="m">1920</span>,1080
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>vecscript<span class="w"> </span>new<span class="w"> </span>my-poster<span class="w"> </span>--preset<span class="w"> </span>poster<span class="w"> </span>--theme<span class="w"> </span>dracula<span class="w"> </span>--size<span class="w"> </span>a3
+<span class="gp">$ </span>vecscript<span class="w"> </span>new<span class="w"> </span>my-deck<span class="w"> </span>--preset<span class="w"> </span>slides<span class="w"> </span>--notebook<span class="w"> </span>--size<span class="w"> </span><span class="m">1920</span>,1080
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="interface" data-sync-id="python" for="sd-tab-item-1">
 Python</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">project</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">"my-poster"</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s2">"poster"</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"dracula"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"a3"</span><span class="p">)</span>   <span class="c1"># svgwriter new my-poster --preset poster --theme dracula --size a3</span>
-<span class="nb">print</span><span class="p">([</span><span class="n">path</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">project</span><span class="o">.</span><span class="n">build</span><span class="p">()])</span>             <span class="c1"># svgwriter build</span>
-<span class="nb">print</span><span class="p">([</span><span class="n">path</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">project</span><span class="o">.</span><span class="n">build</span><span class="p">([</span><span class="s2">"png"</span><span class="p">])])</span>      <span class="c1"># svgwriter build --format png</span>
+<span class="n">project</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">"my-poster"</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s2">"poster"</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"dracula"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"a3"</span><span class="p">)</span>   <span class="c1"># vecscript new my-poster --preset poster --theme dracula --size a3</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">path</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">project</span><span class="o">.</span><span class="n">build</span><span class="p">()])</span>             <span class="c1"># vecscript build</span>
+<span class="nb">print</span><span class="p">([</span><span class="n">path</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">project</span><span class="o">.</span><span class="n">build</span><span class="p">([</span><span class="s2">"png"</span><span class="p">])])</span>      <span class="c1"># vecscript build --format png</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['my-poster.pdf', 'my-poster.svg', 'my-poster.png']
@@ -537,9 +537,9 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 <section id="layout">
 <h2>Layout<a class="headerlink" href="#layout" title="Link to this heading">¶</a></h2>
 <p>Every preset lays its folder out the same way, so moving between projects (and the
-<a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos">demos</a>) needs no relearning:</p>
+<a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/demos">demos</a>) needs no relearning:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>my-poster/
-├─ svgwriter.toml      project settings: entry, size, theme, outputs
+├─ vecscript.toml      project settings: entry, size, theme, outputs
 ├─ main.py             the entry: arranges the pieces, nothing more
 ├─ theme.toml          palette, fonts and roles: the only place colors are written
 ├─ data.py             reads assets/data/ into named tuples (presets with data)
@@ -548,7 +548,7 @@ Python</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 │  ├─ title_block.py
 │  └─ bar_chart.py
 ├─ scenes/             one Scene per file on a shared base (slides, animation)
-├─ animations/         animation presets of this project (@svg.registry.animation)
+├─ animations/         animation presets of this project (@vs.registry.animation)
 ├─ assets/
 │  ├─ fonts/           registered before every build
 │  ├─ images/
@@ -576,28 +576,28 @@ CSV or TOML file redraws the preview without touching code.</p></li>
 <p>Builds run in the project folder with the project folder on <code class="docutils literal notranslate"><span class="pre">sys.path</span></code>, and modules the project imports
 (<code class="docutils literal notranslate"><span class="pre">components</span></code>, <code class="docutils literal notranslate"><span class="pre">scenes</span></code>, <code class="docutils literal notranslate"><span class="pre">animations</span></code>) are imported fresh on every build: the preview always shows the
 files as they are now.</p>
-<p><code class="docutils literal notranslate"><span class="pre">svg.Project.current()</span></code> is the project being built or previewed; outside a build it is the project around
+<p><code class="docutils literal notranslate"><span class="pre">vs.Project.current()</span></code> is the project being built or previewed; outside a build it is the project around
 the running script, else around the current folder. Its <code class="docutils literal notranslate"><span class="pre">asset(...)</span></code> gives the absolute path of a file in
-<code class="docutils literal notranslate"><span class="pre">assets/</span></code>, so a component reads its data the same way under <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">build</span></code>, in a notebook and from
+<code class="docutils literal notranslate"><span class="pre">assets/</span></code>, so a component reads its data the same way under <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">build</span></code>, in a notebook and from
 <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">my-poster/main.py</span></code> run anywhere:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">read_rows</span><span class="p">():</span>
-    <span class="k">with</span> <span class="n">svg</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">current</span><span class="p">()</span><span class="o">.</span><span class="n">asset</span><span class="p">(</span><span class="s2">"data/values.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">vs</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">current</span><span class="p">()</span><span class="o">.</span><span class="n">asset</span><span class="p">(</span><span class="s2">"data/values.csv"</span><span class="p">)</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
         <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">file</span><span class="p">))</span>
 </pre></div>
 </div>
 <p>A missing asset raises a <code class="docutils literal notranslate"><span class="pre">ProjectError</span></code> listing what its folder holds. <code class="docutils literal notranslate"><span class="pre">with</span> <span class="pre">project:</span></code> makes a project
 current for a block, as a build does.</p>
 </section>
-<section id="svgwriter-toml">
-<span id="svgwritertoml"></span><h2>svgwriter.toml<a class="headerlink" href="#svgwriter-toml" title="Link to this heading">¶</a></h2>
+<section id="vecscript-toml">
+<span id="vecscripttoml"></span><h2>vecscript.toml<a class="headerlink" href="#vecscript-toml" title="Link to this heading">¶</a></h2>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project]</span>
 <span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"my-poster"</span><span class="w">          </span><span class="c1"># output files are named after it; defaults to the folder name</span>
 <span class="n">entry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"main:build"</span><span class="w">        </span><span class="c1"># module:object; also "main.ipynb:build"</span>
-<span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"a4"</span><span class="w">                 </span><span class="c1"># a size name (`svgwriter sizes`) or [width, height], e.g. ["50cm", "70cm"]</span>
+<span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"a4"</span><span class="w">                 </span><span class="c1"># a size name (`vecscript sizes`) or [width, height], e.g. ["50cm", "70cm"]</span>
 <span class="n">theme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"theme.toml"</span><span class="w">        </span><span class="c1"># a theme file in the project, or a built-in theme name such as "paper"</span>
 <span class="n">fonts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"assets/fonts"</span><span class="w">      </span><span class="c1"># folder whose .ttf/.otf/.ttc files are registered</span>
 <span class="n">assets</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"assets"</span><span class="w">           </span><span class="c1"># folder that Project.asset() resolves against</span>
@@ -633,7 +633,7 @@ current for a block, as a build does.</p>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">project.size</span></code></p></td>
 <td><p>none (fits the content)</p></td>
-<td><p>A <a class="reference internal" href="export.html#page-sizes"><span class="std std-ref">named size</span></a> or <code class="docutils literal notranslate"><span class="pre">[width,</span> <span class="pre">height]</span></code>; <code class="docutils literal notranslate"><span class="pre">svgwriter.tools.project.ProjectConfig(size=svg.sizes.a4)</span></code> takes a <code class="docutils literal notranslate"><span class="pre">PageSize</span></code></p></td>
+<td><p>A <a class="reference internal" href="export.html#page-sizes"><span class="std std-ref">named size</span></a> or <code class="docutils literal notranslate"><span class="pre">[width,</span> <span class="pre">height]</span></code>; <code class="docutils literal notranslate"><span class="pre">vecscript.tools.project.ProjectConfig(size=vs.sizes.a4)</span></code> takes a <code class="docutils literal notranslate"><span class="pre">PageSize</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">project.theme</span></code></p></td>
 <td><p>first of <code class="docutils literal notranslate"><span class="pre">[themes]</span></code>, else none</p></td>
@@ -686,26 +686,26 @@ current for a block, as a build does.</p>
 </tbody>
 </table>
 </div>
-<p>A <code class="docutils literal notranslate"><span class="pre">[preview]</span></code> table configures <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code>; see <a class="reference internal" href="#live-preview">Live preview</a>. A <code class="docutils literal notranslate"><span class="pre">[tool.&lt;name&gt;]</span></code>
+<p>A <code class="docutils literal notranslate"><span class="pre">[preview]</span></code> table configures <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">preview</span></code>; see <a class="reference internal" href="#live-preview">Live preview</a>. A <code class="docutils literal notranslate"><span class="pre">[tool.&lt;name&gt;]</span></code>
 table holds settings of other tools and is ignored, as in <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code>.</p>
 <section id="theme-variants">
 <h3>Theme variants<a class="headerlink" href="#theme-variants" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">[themes]</span></code> names the looks a project offers. Each value is a theme file or a registered theme name, and a
 variant file can <code class="docutils literal notranslate"><span class="pre">extends</span> <span class="pre">=</span> <span class="pre">&quot;theme.toml&quot;</span></code> to hold only what differs (see
 <a class="reference internal" href="custom-themes.html#theme-files"><span class="std std-ref">Theme files</span></a>). <code class="docutils literal notranslate"><span class="pre">project.theme</span></code> is the default look (the manifest’s <code class="docutils literal notranslate"><span class="pre">project.theme</span></code>,
-else the first entry) and <code class="docutils literal notranslate"><span class="pre">project.themes[&quot;dark&quot;]</span></code> any other. <code class="docutils literal notranslate"><span class="pre">svg.widgets.ThemePicker()</span></code> offers them as a
-control, handing the page function the chosen <code class="docutils literal notranslate"><span class="pre">svg.Theme</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+else the first entry) and <code class="docutils literal notranslate"><span class="pre">project.themes[&quot;dark&quot;]</span></code> any other. <code class="docutils literal notranslate"><span class="pre">vs.widgets.ThemePicker()</span></code> offers them as a
+control, handing the page function the chosen <code class="docutils literal notranslate"><span class="pre">vs.Theme</span></code>:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">kit</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">"kit"</span><span class="p">)</span>    <span class="c1"># writes theme.toml</span>
+<span class="n">kit</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">"kit"</span><span class="p">)</span>    <span class="c1"># writes theme.toml</span>
 <span class="p">(</span><span class="n">kit</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"theme-dark.toml"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s1">'extends = "theme.toml"</span><span class="se">\n</span><span class="s1">[palette]</span><span class="se">\n</span><span class="s1">background = "#111827"</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span>
                                           <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
-<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">kit</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"svgwriter.toml"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">manifest</span><span class="p">:</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">kit</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"vecscript.toml"</span><span class="p">,</span> <span class="s2">"a"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">manifest</span><span class="p">:</span>
     <span class="n">manifest</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">[themes]</span><span class="se">\n</span><span class="s1">light = "theme.toml"</span><span class="se">\n</span><span class="s1">dark = "theme-dark.toml"</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
-<span class="n">kit</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"kit"</span><span class="p">)</span>
+<span class="n">kit</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"kit"</span><span class="p">)</span>
 
 <span class="k">with</span> <span class="n">kit</span><span class="p">:</span>    <span class="c1"># main.py needs no `with`: builds and the preview make their project current</span>
-    <span class="nd">@svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">controls</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">ThemePicker</span><span class="p">())</span>
+    <span class="nd">@vs</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">controls</span><span class="p">(</span><span class="n">theme</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">ThemePicker</span><span class="p">())</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">page</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">theme</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="n">theme</span>
@@ -732,19 +732,19 @@ reported:</p>
 <p>A name matches the start of a loss’s description, by whole words: <code class="docutils literal notranslate"><span class="pre">&quot;animations&quot;</span></code> covers both “animations
 dropped” and “animations started by an event …”, <code class="docutils literal notranslate"><span class="pre">&quot;hover&quot;</span></code> the hover interactions, <code class="docutils literal notranslate"><span class="pre">&quot;links&quot;</span></code> the links.</p>
 <p>An unknown key or a bad value stops the build with the file and the key in the message. Teams that
-already keep a <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> can put the same tables under <code class="docutils literal notranslate"><span class="pre">[tool.svgwriter]</span></code> instead:</p>
-<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[tool.svgwriter.project]</span>
+already keep a <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> can put the same tables under <code class="docutils literal notranslate"><span class="pre">[tool.vecscript]</span></code> instead:</p>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[tool.vecscript.project]</span>
 <span class="n">entry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"design.main:build"</span>
 <span class="n">size</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"letter"</span>
 
-<span class="k">[tool.svgwriter.outputs]</span>
+<span class="k">[tool.vecscript.outputs]</span>
 <span class="n">formats</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"pdf"</span><span class="p">]</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter.toml</span></code> comes first; otherwise the nearest <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> with a <code class="docutils literal notranslate"><span class="pre">[tool.svgwriter]</span></code> table, in
-the folder or above it. svgwriter never reads either file by itself: importing the library or creating a
-document stays free of hidden configuration, and only <code class="docutils literal notranslate"><span class="pre">Project.load()</span></code> and the <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">build</span></code> and
-<code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code> commands look for them.</p>
+<p><code class="docutils literal notranslate"><span class="pre">vecscript.toml</span></code> comes first; otherwise the nearest <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> with a <code class="docutils literal notranslate"><span class="pre">[tool.vecscript]</span></code> table, in
+the folder or above it. vecscript never reads either file by itself: importing the library or creating a
+document stays free of hidden configuration, and only <code class="docutils literal notranslate"><span class="pre">Project.load()</span></code> and the <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">build</span></code> and
+<code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">preview</span></code> commands look for them.</p>
 </section>
 </section>
 <section id="entries-and-outputs">
@@ -767,7 +767,7 @@ document stays free of hidden configuration, and only <code class="docutils lite
 <tr class="row-even"><td><p>A dict of such functions</p></td>
 <td><p>One page each, named by its key: <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-&lt;key&gt;.svg</span></code>; a page function may return a document of its own size</p></td>
 </tr>
-<tr class="row-odd"><td><p>A <code class="docutils literal notranslate"><span class="pre">svg.FontBuilder</span></code> in a dict</p></td>
+<tr class="row-odd"><td><p>A <code class="docutils literal notranslate"><span class="pre">vs.FontBuilder</span></code> in a dict</p></td>
 <td><p>The font in each font format listed (<code class="docutils literal notranslate"><span class="pre">otf</span></code>, <code class="docutils literal notranslate"><span class="pre">ttf</span></code>, <code class="docutils literal notranslate"><span class="pre">woff</span></code>, <code class="docutils literal notranslate"><span class="pre">woff2</span></code>): <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;-&lt;key&gt;.otf</span></code>; other formats write its cheatsheet as a page</p></td>
 </tr>
 <tr class="row-even"><td><p>A <code class="docutils literal notranslate"><span class="pre">Scene</span></code> class (or a list)</p></td>
@@ -861,24 +861,24 @@ they must share their options; when a rule gives it to a single page, that page 
 <td><p>svg, png, pdf</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">chart</span></code> <img alt="" src="../_images/chart.png" /></p></td>
-<td><p>a line chart from <code class="docutils literal notranslate"><span class="pre">assets/data/visits.csv</span></code> drawn with svgwriter shapes: grid, value labels, area, points and the latest value</p></td>
+<td><p>a line chart from <code class="docutils literal notranslate"><span class="pre">assets/data/visits.csv</span></code> drawn with vecscript shapes: grid, value labels, area, points and the latest value</p></td>
 <td><p>svg, png, pdf</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Every preset builds out of the box, with no other choice (<code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">NAME</span> <span class="pre">--preset</span> <span class="pre">logo</span></code>). Presets are a
+<p>Every preset builds out of the box, with no other choice (<code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">new</span> <span class="pre">NAME</span> <span class="pre">--preset</span> <span class="pre">logo</span></code>). Presets are a
 registry, so a team can ship its own starter folder, laid over a built-in one: see
 <a class="reference internal" href="extending/project-presets.html"><span class="doc">Project presets</span></a>.</p>
 </section>
 <section id="projects-from-python">
 <h2>Projects from Python<a class="headerlink" href="#projects-from-python" title="Link to this heading">¶</a></h2>
-<p>Everything the commands do, <code class="docutils literal notranslate"><span class="pre">svg.Project</span></code> does from Python, so a test, a notebook or another tool can
+<p>Everything the commands do, <code class="docutils literal notranslate"><span class="pre">vs.Project</span></code> does from Python, so a test, a notebook or another tool can
 build a project:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">"card"</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s2">"blank"</span><span class="p">)</span>    <span class="c1"># svgwriter new card --preset blank</span>
-<span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"card"</span><span class="p">)</span>                    <span class="c1"># the folder, or one inside it</span>
+<span class="n">card</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">"card"</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s2">"blank"</span><span class="p">)</span>    <span class="c1"># vecscript new card --preset blank</span>
+<span class="n">card</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"card"</span><span class="p">)</span>                    <span class="c1"># the folder, or one inside it</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">card</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">card</span><span class="o">.</span><span class="n">output</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">controls</span><span class="p">()))</span>
 <span class="nb">print</span><span class="p">([</span><span class="n">path</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">card</span><span class="o">.</span><span class="n">build</span><span class="p">([</span><span class="s2">"svg"</span><span class="p">])])</span>
 </pre></div>
@@ -895,13 +895,13 @@ build a project:</p>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">NAME</span> <span class="pre">--preset</span> <span class="pre">P</span> <span class="pre">--theme</span> <span class="pre">T</span> <span class="pre">--size</span> <span class="pre">S</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.Project.new(NAME,</span> <span class="pre">preset=P,</span> <span class="pre">theme=T,</span> <span class="pre">size=S)</span></code>; <code class="docutils literal notranslate"><span class="pre">name=</span></code> names the project apart from its folder</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">new</span> <span class="pre">NAME</span> <span class="pre">--preset</span> <span class="pre">P</span> <span class="pre">--theme</span> <span class="pre">T</span> <span class="pre">--size</span> <span class="pre">S</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vs.Project.new(NAME,</span> <span class="pre">preset=P,</span> <span class="pre">theme=T,</span> <span class="pre">size=S)</span></code>; <code class="docutils literal notranslate"><span class="pre">name=</span></code> names the project apart from its folder</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">build</span></code>, <code class="docutils literal notranslate"><span class="pre">-f</span> <span class="pre">png</span></code>, <code class="docutils literal notranslate"><span class="pre">--path</span> <span class="pre">FOLDER</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">svg.Project.load(FOLDER).build()</span></code>, <code class="docutils literal notranslate"><span class="pre">build([&quot;png&quot;])</span></code>; <code class="docutils literal notranslate"><span class="pre">build(values={...})</span></code> sets control values</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">build</span></code>, <code class="docutils literal notranslate"><span class="pre">-f</span> <span class="pre">png</span></code>, <code class="docutils literal notranslate"><span class="pre">--path</span> <span class="pre">FOLDER</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vs.Project.load(FOLDER).build()</span></code>, <code class="docutils literal notranslate"><span class="pre">build([&quot;png&quot;])</span></code>; <code class="docutils literal notranslate"><span class="pre">build(values={...})</span></code> sets control values</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span> <span class="pre">--port</span> <span class="pre">8001</span> <span class="pre">--no-open</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">preview</span> <span class="pre">--port</span> <span class="pre">8001</span> <span class="pre">--no-open</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">project.serve(8001,</span> <span class="pre">open_browser=False)</span></code>, which runs until Ctrl+C</p></td>
 </tr>
 <tr class="row-odd"><td><p>in a notebook</p></td>
@@ -912,7 +912,7 @@ build a project:</p>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">project.controls()</span></code> gives the controls the entry’s pages declare, <code class="docutils literal notranslate"><span class="pre">project.theme</span></code> and <code class="docutils literal notranslate"><span class="pre">project.themes</span></code>
 the loaded themes, and <code class="docutils literal notranslate"><span class="pre">project.output</span></code> the output folder. Every problem raises
-<code class="docutils literal notranslate"><span class="pre">svg.errors.ProjectError</span></code> with the fix in its message:</p>
+<code class="docutils literal notranslate"><span class="pre">vs.errors.ProjectError</span></code> with the fix in its message:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -922,7 +922,7 @@ the loaded themes, and <code class="docutils literal notranslate"><span class="p
 </thead>
 <tbody>
 <tr class="row-even"><td><p>no project here</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">no</span> <span class="pre">svgwriter.toml</span> <span class="pre">(or</span> <span class="pre">[tool.svgwriter]</span> <span class="pre">in</span> <span class="pre">pyproject.toml)</span> <span class="pre">in</span> <span class="pre">...</span> <span class="pre">or</span> <span class="pre">above;</span> <span class="pre">create</span> <span class="pre">a</span> <span class="pre">project</span> <span class="pre">with</span> <span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">NAME</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">no</span> <span class="pre">vecscript.toml</span> <span class="pre">(or</span> <span class="pre">[tool.vecscript]</span> <span class="pre">in</span> <span class="pre">pyproject.toml)</span> <span class="pre">in</span> <span class="pre">...</span> <span class="pre">or</span> <span class="pre">above;</span> <span class="pre">create</span> <span class="pre">a</span> <span class="pre">project</span> <span class="pre">with</span> <span class="pre">vecscript</span> <span class="pre">new</span> <span class="pre">NAME</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>the folder of <code class="docutils literal notranslate"><span class="pre">new</span></code> is taken</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">card</span> <span class="pre">already</span> <span class="pre">exists</span> <span class="pre">and</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">empty;</span> <span class="pre">choose</span> <span class="pre">a</span> <span class="pre">new</span> <span class="pre">folder</span> <span class="pre">name</span></code></p></td>
@@ -933,7 +933,7 @@ the loaded themes, and <code class="docutils literal notranslate"><span class="p
 <tr class="row-odd"><td><p>a missing asset</p></td>
 <td><p>the asset’s folder and what it holds</p></td>
 </tr>
-<tr class="row-even"><td><p>an unknown key or a bad value in <code class="docutils literal notranslate"><span class="pre">svgwriter.toml</span></code></p></td>
+<tr class="row-even"><td><p>an unknown key or a bad value in <code class="docutils literal notranslate"><span class="pre">vecscript.toml</span></code></p></td>
 <td><p>the file and the key</p></td>
 </tr>
 </tbody>
@@ -942,23 +942,23 @@ the loaded themes, and <code class="docutils literal notranslate"><span class="p
 </section>
 <section id="notebook-projects">
 <h2>Notebook projects<a class="headerlink" href="#notebook-projects" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">NAME</span> <span class="pre">--notebook</span></code> writes <code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code> instead of <code class="docutils literal notranslate"><span class="pre">main.py</span></code>, with the same cells and two
+<p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">new</span> <span class="pre">NAME</span> <span class="pre">--notebook</span></code> writes <code class="docutils literal notranslate"><span class="pre">main.ipynb</span></code> instead of <code class="docutils literal notranslate"><span class="pre">main.py</span></code>, with the same cells and two
 more at the end:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># project = svg.Project.load()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># project = vs.Project.load()</span>
 <span class="c1"># project.preview()      # every output inline; GIFs and SVG animations play</span>
 </pre></div>
 </div>
 <p>Inside the notebook, <code class="docutils literal notranslate"><span class="pre">project.build()</span></code> and <code class="docutils literal notranslate"><span class="pre">project.preview()</span></code> use the notebook’s own <code class="docutils literal notranslate"><span class="pre">build</span></code> (or scene
-classes), so there is nothing to save first. <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">build</span></code> and the live preview run the notebook in
+classes), so there is nothing to save first. <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">build</span></code> and the live preview run the notebook in
 a fresh kernel and build there, so the command line and the notebook write the same files. Running a
-notebook needs the <code class="docutils literal notranslate"><span class="pre">notebook</span></code> extra: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">pysvgwriter[notebook]</span></code>.</p>
+notebook needs the <code class="docutils literal notranslate"><span class="pre">notebook</span></code> extra: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">vecscript[notebook]</span></code>.</p>
 <p><code class="docutils literal notranslate"><span class="pre">project.preview()</span></code> works for any project: it builds the outputs and shows each one, with PDF pages and
 PowerPoint slides read back as drawings.</p>
 <p>Page functions can be tried without building: <code class="docutils literal notranslate"><span class="pre">project.draw(build,</span> <span class="pre">theme=&quot;dark&quot;)</span></code> draws one on a page
 of the project’s size in its theme, taking control values as the live preview does (a theme name for a
 <code class="docutils literal notranslate"><span class="pre">ThemePicker</span></code>, a color for a <code class="docutils literal notranslate"><span class="pre">ColorPicker</span></code>), and returns the document, which shows itself in a
 notebook. <code class="docutils literal notranslate"><span class="pre">project.explore(build)</span></code> puts the same drawing beside a live panel of its controls.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># project = svg.Project.load()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="c1"># project = vs.Project.load()</span>
 <span class="c1"># project.explore(build)                    # a panel of every control</span>
 <span class="c1"># project.draw(build, layout="60%")          # one still</span>
 <span class="c1"># project.theme, project.themes["dark"]      # the loaded themes</span>
@@ -967,7 +967,7 @@ notebook. <code class="docutils literal notranslate"><span class="pre">project.e
 </section>
 <section id="animations-and-components-of-your-own">
 <h2>Animations and components of your own<a class="headerlink" href="#animations-and-components-of-your-own" title="Link to this heading">¶</a></h2>
-<p>The <code class="docutils literal notranslate"><span class="pre">animations/</span></code> folder holds animation presets made with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.animation</span></code> (see
+<p>The <code class="docutils literal notranslate"><span class="pre">animations/</span></code> folder holds animation presets made with <code class="docutils literal notranslate"><span class="pre">&#64;vs.registry.animation</span></code> (see
 <a class="reference internal" href="animation.html#presets-of-your-own"><span class="std std-ref">the animation guide</span></a>); importing the package registers them, so
 <code class="docutils literal notranslate"><span class="pre">element.animate.rise()</span></code> works anywhere in the project, and <code class="docutils literal notranslate"><span class="pre">element.animate.pipe(rise,</span> <span class="pre">height=8)</span></code> calls
 one with typed options. <code class="docutils literal notranslate"><span class="pre">components/</span></code> holds plain functions that take options and return what they made,
@@ -975,10 +975,10 @@ styled by theme roles so they follow <code class="docutils literal notranslate">
 </section>
 <section id="live-preview">
 <h2>Live preview<a class="headerlink" href="#live-preview" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code> serves <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8000/</span></code> and opens it in a browser (<code class="docutils literal notranslate"><span class="pre">--port</span></code> and
+<p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">preview</span></code> serves <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8000/</span></code> and opens it in a browser (<code class="docutils literal notranslate"><span class="pre">--port</span></code> and
 <code class="docutils literal notranslate"><span class="pre">--open/--no-open</span></code> override the manifest). The page shows the drawing large at the top, with a tab per
 page or scene when there are several, and the controls its page or scene declares with
-<code class="docutils literal notranslate"><span class="pre">&#64;svg.widgets.controls</span></code> (a scene class declares them for its <code class="docutils literal notranslate"><span class="pre">__init__</span></code> parameters) in a panel: on the right in
+<code class="docutils literal notranslate"><span class="pre">&#64;vs.widgets.controls</span></code> (a scene class declares them for its <code class="docutils literal notranslate"><span class="pre">__init__</span></code> parameters) in a panel: on the right in
 wide windows, below the drawing in narrow or portrait ones. Selecting another tab swaps the panel to that
 tab’s controls, and a tab with none hides it; a control name several pages declare is one shared value. It uses only the
 standard library and plain HTML, follows the system’s light or dark mode, and every control works from the
@@ -991,8 +991,8 @@ status line under the drawing gives the time each drawing took; an error shows i
 under the last drawing that worked, until a change fixes it.</p>
 <p>The project’s code is imported once and reused for every control change. Saving a file imports it again,
 so edits always show, and the page updates without a reload. Once the project has been quiet for a second
-after a save, the output files are written as <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">build</span></code> writes them; the <strong>Export</strong> button
-in the header writes them on demand, with the current control values. <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">build</span></code> uses the
+after a save, the output files are written as <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">build</span></code> writes them; the <strong>Export</strong> button
+in the header writes them on demand, with the current control values. <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">build</span></code> uses the
 controls’ starting values. See <a class="reference internal" href="widgets.html"><span class="doc">Widgets: controls on a drawing</span></a>.</p>
 <div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[preview]</span>
 <span class="n">pages</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"cover"</span><span class="p">,</span><span class="w"> </span><span class="s2">"cover-Intro"</span><span class="p">]</span><span class="w">   </span><span class="c1"># which pages and scenes to show, in this order</span>
@@ -1054,7 +1054,7 @@ controls’ starting values. See <a class="reference internal" href="widgets.htm
 </tbody>
 </table>
 </div>
-<p>In a <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> the table is <code class="docutils literal notranslate"><span class="pre">[tool.svgwriter.preview]</span></code>.</p>
+<p>In a <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> the table is <code class="docutils literal notranslate"><span class="pre">[tool.vecscript.preview]</span></code>.</p>
 </section>
 </section>
 
@@ -1115,7 +1115,7 @@ controls’ starting values. See <a class="reference internal" href="widgets.htm
             <ul>
 <li><a class="reference internal" href="#">Projects: a folder per design</a><ul>
 <li><a class="reference internal" href="#layout">Layout</a></li>
-<li><a class="reference internal" href="#svgwriter-toml">svgwriter.toml</a><ul>
+<li><a class="reference internal" href="#vecscript-toml">vecscript.toml</a><ul>
 <li><a class="reference internal" href="#theme-variants">Theme variants</a></li>
 <li><a class="reference internal" href="#expected-losses">Expected losses</a></li>
 </ul>
@@ -1140,15 +1140,15 @@ controls’ starting values. See <a class="reference internal" href="widgets.htm
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=416ed1e6"></script>
-    <script src="../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../_static/navigation.js?v=6ccee884"></script>
+    <script src="../_static/replay.js?v=6d11a48d"></script>
+    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

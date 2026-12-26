@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="787.9719" height="200" viewBox="0 0 787.9719 200" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style type="text/css">.s2a5991_filtered-1{filter:url(#s2a5991_filter1)}.s2a5991_filtered-2{filter:url(#s2a5991_filter2)}.s2a5991_filtered-3{filter:url(#s2a5991_filter3)}.s2a5991_filtered-4{filter:url(#s2a5991_filter3)}.s2a5991_filtered-5{filter:url(#s2a5991_filter4)}.s2a5991_filtered-6{filter:url(#s2a5991_filter4)}</style>
+  <style id="s2a5991_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s2a5991_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s2a5991_role-lettering { fill:#1f2933 }</style>
+  <g>
+    <svg x="0" y="0" width="165.4509" height="200" viewBox="-8.5 -8.5 45.0078 54.4062" version="1.1">
+      <defs>
+        <filter id="s2a5991_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+          <feGaussianBlur id="s2a5991_feGaussianBlur1" in="SourceGraphic" stdDeviation="3" result="feGaussianBlur1-out"/>
+          <feMerge>
+            <feMergeNode in="feGaussianBlur1-out"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <g>
+        <rect x="0" y="0" width="28.0078" height="37.4062" class="s2a5991_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <text font-size="12" transform="translate(10.002 22.8633)" class="s2a5991_role-lettering s2a5991_filtered-1" fill="#1f2933">A</text>
+      </g>
+    </svg>
+    <svg x="181.4509" y="0" width="174.521" height="200" viewBox="-8.5 -8.5 37.0039 42.4062" version="1.1">
+      <defs>
+        <filter id="s2a5991_filter2" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+          <feGaussianBlur id="s2a5991_feGaussianBlur2" in="SourceGraphic" stdDeviation="3" result="feGaussianBlur2-out"/>
+          <feMerge>
+            <feMergeNode in="feGaussianBlur2-out"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <g>
+        <rect x="0" y="0" width="20.0039" height="25.4062" class="s2a5991_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <text font-size="12" transform="translate(6 16.8633)" class="s2a5991_role-lettering s2a5991_filtered-2" fill="#1f2933">A</text>
+      </g>
+    </svg>
+    <svg x="371.9719" y="0" width="200" height="117.0732" viewBox="-8 -8 82 48" version="1.1">
+      <defs>
+        <filter id="s2a5991_filter3" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+          <feGaussianBlur id="s2a5991_feGaussianBlur3" in="SourceGraphic" stdDeviation="3" result="feGaussianBlur3-out"/>
+          <feMerge>
+            <feMergeNode in="feGaussianBlur3-out"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2}" vecscript:hash="1f4c4611457a1424">
+        <g transform="translate(6 6)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;sizing&quot;:&quot;geometry&quot;}" vecscript:hash="92e8bb207c08332d">
+          <rect x="0" y="0" width="20" height="20" fill="white" class="s2a5991_filtered-3"/>
+        </g>
+        <g transform="translate(40 6)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;sizing&quot;:&quot;geometry&quot;}" vecscript:hash="92e8bb207c08332d">
+          <rect x="0" y="0" width="20" height="20" fill="white" class="s2a5991_filtered-4"/>
+        </g>
+      </g>
+    </svg>
+    <svg x="587.9719" y="0" width="200" height="137.1429" viewBox="-14 -8 70 48" version="1.1">
+      <defs>
+        <filter id="s2a5991_filter4" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+          <feGaussianBlur id="s2a5991_feGaussianBlur4" in="SourceGraphic" stdDeviation="3" result="feGaussianBlur4-out"/>
+          <feMerge>
+            <feMergeNode in="feGaussianBlur4-out"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2}" vecscript:hash="e94c6dcde51fb2f9">
+        <g transform="translate(0 6)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:20,&quot;sizing&quot;:&quot;geometry&quot;}" vecscript:hash="92e8bb207c08332d">
+          <rect x="0" y="0" width="20" height="20" fill="white" class="s2a5991_filtered-5"/>
+        </g>
+        <g transform="translate(22 6)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:20,&quot;sizing&quot;:&quot;geometry&quot;}" vecscript:hash="92e8bb207c08332d">
+          <rect x="0" y="0" width="20" height="20" fill="white" class="s2a5991_filtered-6"/>
+        </g>
+      </g>
+    </svg>
+  </g>
+</svg>

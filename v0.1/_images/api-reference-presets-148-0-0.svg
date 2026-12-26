@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="97.6315" viewBox="-7.6051 -1.8043 86.3722 42.1632" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style type="text/css">.sa476ca_filtered-1{filter:url(#sa476ca_filter1)}</style>
+  <defs>
+    <linearGradient id="sa476ca_linearGradient1" x1="0" y1="0.5" x2="1" y2="0.5" spreadMethod="repeat">
+      <stop offset="0" stop-color="#ff595e"/>
+      <stop offset="0.04" stop-color="#ff6f48"/>
+      <stop offset="0.08" stop-color="#ff8531"/>
+      <stop offset="0.12" stop-color="#ff9d1e"/>
+      <stop offset="0.16" stop-color="#ffb421"/>
+      <stop offset="0.2" stop-color="#ffca3a"/>
+      <stop offset="0.24" stop-color="#edca22"/>
+      <stop offset="0.28" stop-color="#d9ca05"/>
+      <stop offset="0.32" stop-color="#c2ca00"/>
+      <stop offset="0.36" stop-color="#a8c90d"/>
+      <stop offset="0.4" stop-color="#8ac926"/>
+      <stop offset="0.44" stop-color="#25c66c"/>
+      <stop offset="0.48" stop-color="#00bc96"/>
+      <stop offset="0.52" stop-color="#00acb3"/>
+      <stop offset="0.56" stop-color="#0098c3"/>
+      <stop offset="0.6" stop-color="#1982c4"/>
+      <stop offset="0.64" stop-color="#3b76c0"/>
+      <stop offset="0.68" stop-color="#4e6bb8"/>
+      <stop offset="0.72" stop-color="#5b60ae"/>
+      <stop offset="0.76" stop-color="#6456a2"/>
+      <stop offset="0.8" stop-color="#6a4c93"/>
+      <stop offset="0.84" stop-color="#884e9a"/>
+      <stop offset="0.88" stop-color="#a84f99"/>
+      <stop offset="0.92" stop-color="#c7508f"/>
+      <stop offset="0.96" stop-color="#e5527c"/>
+      <stop offset="1" stop-color="#ff595e"/>
+    </linearGradient>
+    <filter id="sa476ca_filter1" x="-0.2993" y="-0.9" width="1.5987" height="2.8" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sa476ca_feGaussianBlur1" in="SourceGraphic" stdDeviation="1.033" result="feGaussianBlur1-out"/>
+      <feMerge>
+        <feMergeNode in="feGaussianBlur1-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <text x="0" y="30" font-size="30" fill="url(#sa476ca_linearGradient1) #948d6b" class="sa476ca_filtered-1">Pride</text>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="200" viewBox="-8 -8 32.1 32.1" version="1.1">
+  <style id="s123c03_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s123c03_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }
+.s123c03_role-ui-primary-on { fill:#ffffff;stroke:none;color:#ffffff;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
+  <g>
+    <rect x="0" y="0" width="16.1" height="16.1" rx="3.5" class="s123c03_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+    <path d="M3.542 8.533 L6.762 11.592 L12.558 4.83" style="fill:none;stroke:currentColor;stroke-width:2.24;stroke-linecap:round;stroke-linejoin:round" class="s123c03_role-ui-primary-on" fill="none" stroke="currentColor" color="#ffffff" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" stroke-width="2.24" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

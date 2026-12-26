@@ -1,34 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="360" height="140" viewBox="0 0 360 140" version="1.1">
-  <style id="s4e714e_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s4e714e_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
-.s4e714e_role-ui-line { fill:none;stroke:#bcbfc2;stroke-width:1px }
-.s4e714e_role-ui-stripe { fill:#1f2933;fill-opacity:0.045;stroke:none }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="360" height="140" viewBox="0 0 360 140" version="1.1">
+  <style id="sf31b62_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.sf31b62_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.sf31b62_role-ui-line { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.sf31b62_role-ui-stripe { fill:#1f2933;fill-opacity:0.045;stroke:none }</style>
   <g transform="translate(16 16)">
-    <g class="s4e714e_role-ui-stripe" fill="#1f2933" fill-opacity="0.045" stroke="none">
+    <g class="sf31b62_role-ui-stripe" fill="#1f2933" fill-opacity="0.045" stroke="none">
       <rect x="0" y="58.8" width="199.8131" height="29.4"/>
     </g>
     <g>
-      <text x="11.9" y="19.6" style="font-size:14px;font-weight:bold" class="s4e714e_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold">Plan</text>
-      <text x="129.865" y="19.6" style="font-size:14px;text-anchor:end;font-weight:bold" class="s4e714e_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="end" font-weight="bold">Seats</text>
-      <text x="187.9131" y="19.6" style="font-size:14px;text-anchor:end;font-weight:bold" class="s4e714e_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="end" font-weight="bold">Price</text>
+      <text x="11.9" y="19.6" style="font-size:14px;font-weight:bold" class="sf31b62_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold">Plan</text>
+      <text x="129.865" y="19.6" style="font-size:14px;text-anchor:end;font-weight:bold" class="sf31b62_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="end" font-weight="bold">Seats</text>
+      <text x="187.9131" y="19.6" style="font-size:14px;text-anchor:end;font-weight:bold" class="sf31b62_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="end" font-weight="bold">Price</text>
     </g>
-    <g class="s4e714e_role-ui-line" fill="none" stroke="#bcbfc2" stroke-width="1px">
+    <g class="sf31b62_role-ui-line" fill="none" stroke="#bcbfc2" stroke-width="1px">
       <line x1="0" y1="29.4" x2="199.8131" y2="29.4" stroke-width="2"/>
     </g>
     <g>
       <g>
-        <text x="11.9" y="49" style="font-size:14px" class="s4e714e_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Starter</text>
-        <text x="129.865" y="49" style="font-size:14px;text-anchor:end" class="s4e714e_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="end">$3</text>
-        <text x="187.9131" y="49" style="font-size:14px;text-anchor:end" class="s4e714e_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="end">$9</text>
+        <text x="11.9" y="49" style="font-size:14px" class="sf31b62_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Starter</text>
+        <text x="129.865" y="49" style="font-size:14px;text-anchor:end" class="sf31b62_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="end">$3</text>
+        <text x="187.9131" y="49" style="font-size:14px;text-anchor:end" class="sf31b62_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="end">$9</text>
       </g>
       <g>
-        <text x="11.9" y="78.4" style="font-size:14px" class="s4e714e_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Team</text>
-        <text x="129.865" y="78.4" style="font-size:14px;text-anchor:end" class="s4e714e_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="end">$20</text>
-        <text x="187.9131" y="78.4" style="font-size:14px;text-anchor:end" class="s4e714e_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="end">$49</text>
+        <text x="11.9" y="78.4" style="font-size:14px" class="sf31b62_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Team</text>
+        <text x="129.865" y="78.4" style="font-size:14px;text-anchor:end" class="sf31b62_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="end">$20</text>
+        <text x="187.9131" y="78.4" style="font-size:14px;text-anchor:end" class="sf31b62_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="end">$49</text>
       </g>
       <g>
-        <text x="11.9" y="107.8" style="font-size:14px" class="s4e714e_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Business</text>
-        <text x="129.865" y="107.8" style="font-size:14px;text-anchor:end" class="s4e714e_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="end">$100</text>
-        <text x="187.9131" y="107.8" style="font-size:14px;text-anchor:end" class="s4e714e_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="end">$199</text>
+        <text x="11.9" y="107.8" style="font-size:14px" class="sf31b62_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Business</text>
+        <text x="129.865" y="107.8" style="font-size:14px;text-anchor:end" class="sf31b62_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="end">$100</text>
+        <text x="187.9131" y="107.8" style="font-size:14px;text-anchor:end" class="sf31b62_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="end">$199</text>
       </g>
     </g>
   </g>

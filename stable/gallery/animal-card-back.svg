@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="264" height="360" viewBox="-12 -12 264 360" version="1.1" font-family="sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="264" height="360" viewBox="-12 -12 264 360" version="1.1" font-family="sans-serif">
   <defs>
     <clipPath id="clipPath1">
       <rect x="0" y="0" width="240" height="336" rx="16" fill="#1f2a5a"/>
@@ -31,7 +31,7 @@
       <circle cx="0" cy="0" r="34.224" fill="none" stroke="#e8c468" stroke-width="2.76"/>
       <circle cx="0" cy="0" r="5.52" fill="#e8c468"/>
     </g>
-    <g transform="translate(67.3576 226.56)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:7.199999999999999,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="5e0e2eced5371ef1">
+    <g transform="translate(67.3576 226.56)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:7.199999999999999,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="5e0e2eced5371ef1">
       <text letter-spacing="2.88" fill="#e8c468" font-size="18" font-weight="800" transform="translate(0 19.8105)">CRITTER</text>
       <text letter-spacing="2.88" fill="#e8c468" font-size="18" font-weight="800" transform="translate(11.8844 52.3934)">CODEX</text>
     </g>

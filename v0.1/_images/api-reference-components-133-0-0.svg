@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="154.9207" height="170.841" viewBox="-11.7821 -11.7821 154.9207 170.841" version="1.1">
+  <style id="se1f099_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.se1f099_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.se1f099_role-ui-muted { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.se1f099_role-ui-track { fill:#dddfe0;stroke:none;color:#dddfe0 }
+.se1f099_role-ui-field { fill:#ffffff;stroke:#bcbfc2;stroke-width:1px }
+.se1f099_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }</style>
+  <g vecscript:component="ui.timeline" vecscript:params="{&quot;events&quot;:[{&quot;$tuple&quot;:[&quot;2019&quot;,&quot;Founded&quot;]},{&quot;$tuple&quot;:[&quot;2022&quot;,&quot;Launch&quot;,&quot;Version 1.0&quot;]},{&quot;$tuple&quot;:[&quot;2025&quot;,&quot;Next&quot;]}],&quot;direction&quot;:&quot;vertical&quot;,&quot;current&quot;:1,&quot;spacing&quot;:140.0,&quot;tone&quot;:&quot;primary&quot;}" vecscript:hash="a56570b985b893e4">
+    <g>
+      <line x1="5" y1="6.72" x2="5" y2="57.96" style="stroke:currentColor;stroke-width:2;stroke-linecap:round" class="se1f099_role-ui-primary" fill="#0f766e" stroke="currentColor" color="#0f766e" stroke-width="2.0" stroke-linecap="round"/>
+      <line x1="5" y1="57.96" x2="5" y2="124.32" style="stroke:currentColor;stroke-width:2;stroke-linecap:round" class="se1f099_role-ui-track" fill="#dddfe0" stroke="currentColor" color="#dddfe0" stroke-width="2.0" stroke-linecap="round"/>
+    </g>
+    <g>
+      <circle cx="5" cy="6.72" r="5" class="se1f099_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+      <circle cx="5" cy="57.96" r="5" class="se1f099_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+      <circle cx="5" cy="124.32" r="4.5" class="se1f099_role-ui-field" fill="#ffffff" stroke="#bcbfc2" stroke-width="1px"/>
+    </g>
+    <g>
+      <text x="29.6" y="10.64" style="font-size:11.2px" class="se1f099_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.200000000000001">2019</text>
+      <text x="29.6" y="61.88" style="font-size:11.2px" class="se1f099_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.200000000000001">2022</text>
+      <text x="29.6" y="128.24" style="font-size:11.2px" class="se1f099_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.200000000000001">2025</text>
+    </g>
+    <g>
+      <text x="29.6" y="29.54" style="font-size:14px;font-weight:bold" class="se1f099_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold">Founded</text>
+      <text x="29.6" y="80.78" style="font-size:14px;font-weight:bold" class="se1f099_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold">Launch</text>
+      <text x="29.6" y="147.14" style="font-size:14px;font-weight:bold" class="se1f099_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold">Next</text>
+    </g>
+    <g>
+      <text x="29.6" y="95.76" style="font-size:11.2px" class="se1f099_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.200000000000001">Version 1.0</text>
+    </g>
+  </g>
+</svg>

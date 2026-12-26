@@ -8,7 +8,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Build and edit documents - svgwriter</title>
+        <title>Build and edit documents - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -172,7 +172,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -196,12 +196,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -438,7 +438,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -468,12 +468,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/documents.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/guides/documents.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/documents.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/guides/documents.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -497,14 +497,14 @@ connect its elements, and read or write it as SVG text. Showing a drawing while 
 <a class="reference internal" href="show.html"><span class="doc">See your drawing</span></a>; saving to other formats is in <a class="reference internal" href="export.html"><span class="doc">Export and import</span></a>.</p>
 <section id="building">
 <h2>Building<a class="headerlink" href="#building" title="Link to this heading">¶</a></h2>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 <span class="k">with</span> <span class="n">doc</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span> <span class="k">as</span> <span class="n">g</span><span class="p">:</span>     <span class="c1"># shortcuts inside go into the group</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
-<span class="n">doc</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">170</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>                         <span class="c1"># or add elements directly</span>
-<span class="n">doc</span> <span class="o">+=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">99</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">99</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">)]</span>
+<span class="n">doc</span> <span class="o">+=</span> <span class="n">vs</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">170</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>                         <span class="c1"># or add elements directly</span>
+<span class="n">doc</span> <span class="o">+=</span> <span class="p">[</span><span class="n">vs</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">99</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">99</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">)]</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
@@ -521,10 +521,10 @@ metadata.</p>
 <p><code class="docutils literal notranslate"><span class="pre">doc.circle(...)</span></code> and the other shortcuts add to the insertion point, <code class="docutils literal notranslate"><span class="pre">doc.current</span></code>: the root, or the
 innermost container opened with <code class="docutils literal notranslate"><span class="pre">with</span></code>. <code class="docutils literal notranslate"><span class="pre">doc.group(...)</span></code> and <code class="docutils literal notranslate"><span class="pre">doc.layer(...)</span></code> open one they make;
 <code class="docutils literal notranslate"><span class="pre">doc.nest(element)</span></code> adds any container (a link, a layout, a group you built) and opens it the same way.
-<code class="docutils literal notranslate"><span class="pre">svg.Document.writing(path,</span> <span class="pre">width=...,</span> <span class="pre">height=...)</span></code> builds a document in a block and saves it when the
+<code class="docutils literal notranslate"><span class="pre">vs.Document.writing(path,</span> <span class="pre">width=...,</span> <span class="pre">height=...)</span></code> builds a document in a block and saves it when the
 block ends:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">writing</span><span class="p">(</span><span class="s2">"badge.svg"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span> <span class="k">as</span> <span class="n">badge</span><span class="p">:</span>
-    <span class="k">with</span> <span class="n">badge</span><span class="o">.</span><span class="n">nest</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">A</span><span class="p">(</span><span class="n">href</span><span class="o">=</span><span class="s2">"https://example.com"</span><span class="p">))</span> <span class="k">as</span> <span class="n">link</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">writing</span><span class="p">(</span><span class="s2">"badge.svg"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span> <span class="k">as</span> <span class="n">badge</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">badge</span><span class="o">.</span><span class="n">nest</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">A</span><span class="p">(</span><span class="n">href</span><span class="o">=</span><span class="s2">"https://example.com"</span><span class="p">))</span> <span class="k">as</span> <span class="n">link</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="n">badge</span><span class="o">.</span><span class="n">current</span> <span class="ow">is</span> <span class="n">link</span><span class="p">)</span>                  <span class="c1"># True: shortcuts now go into the link</span>
         <span class="n">ring</span> <span class="o">=</span> <span class="n">badge</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
     <span class="n">badge</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Docs"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">ring</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>        <span class="c1"># back at the root</span>
@@ -536,11 +536,11 @@ block ends:</p>
 </div>
 <figure class="snippet-result align-default">
 <div class="snippet-inline"><svg style="width: 160px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="120" height="60" viewBox="0 0 120 60" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="sa1a4ab_svgwriter-theme" type="text/css">.sa1a4ab_role-lettering { fill:#1f2933 }</style>
+  <style id="sb100fe_vecscript-theme" type="text/css">.sb100fe_role-lettering { fill:#1f2933 }</style>
   <a xlink:href="https://example.com">
     <circle cx="30" cy="30" r="20" fill="gold"/>
   </a>
-  <text transform="translate(58.6875 35.4258)" class="sa1a4ab_role-lettering" fill="#1f2933">Docs</text>
+  <text transform="translate(58.6875 35.4258)" class="sb100fe_role-lettering" fill="#1f2933">Docs</text>
 </svg>
 </div></figure>
 </section>
@@ -551,7 +551,7 @@ block ends:</p>
 <code class="docutils literal notranslate"><span class="pre">circle(r)</span></code> and <code class="docutils literal notranslate"><span class="pre">ellipse(rx,</span> <span class="pre">ry)</span></code> are centered at 0, 0. The full forms are unchanged
 (<code class="docutils literal notranslate"><span class="pre">rect(x,</span> <span class="pre">y,</span> <span class="pre">w,</span> <span class="pre">h)</span></code>, <code class="docutils literal notranslate"><span class="pre">circle(cx,</span> <span class="pre">cy,</span> <span class="pre">r)</span></code>, <code class="docutils literal notranslate"><span class="pre">ellipse(cx,</span> <span class="pre">cy,</span> <span class="pre">rx,</span> <span class="pre">ry)</span></code>), a point can replace the position
 (<code class="docutils literal notranslate"><span class="pre">circle((50,</span> <span class="pre">50),</span> <span class="pre">20)</span></code>), and a keyword size keeps the positionals as the position
-(<code class="docutils literal notranslate"><span class="pre">rect(5,</span> <span class="pre">5,</span> <span class="pre">width=10,</span> <span class="pre">height=10)</span></code>). The same forms work on <code class="docutils literal notranslate"><span class="pre">svg.rect</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.rect</span></code>, <code class="docutils literal notranslate"><span class="pre">group.rect</span></code> and the
+(<code class="docutils literal notranslate"><span class="pre">rect(5,</span> <span class="pre">5,</span> <span class="pre">width=10,</span> <span class="pre">height=10)</span></code>). The same forms work on <code class="docutils literal notranslate"><span class="pre">vs.rect</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.rect</span></code>, <code class="docutils literal notranslate"><span class="pre">group.rect</span></code> and the
 other containers; a wrong count raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> that lists them.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>           <span class="c1"># 0, 0, 40, 20</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">)</span>                <span class="c1"># centered at 0, 0</span>
@@ -567,9 +567,9 @@ other containers; a wrong count raises a <code class="docutils literal notransla
 <h3>Shared attributes<a class="headerlink" href="#shared-attributes" title="Link to this heading">¶</a></h3>
 <p><code class="docutils literal notranslate"><span class="pre">doc.defaults(**attrs)</span></code> gives every element built through <code class="docutils literal notranslate"><span class="pre">doc</span></code> (or a group) inside the block those attributes,
 unless the call passes its own. Blocks nest and merge with the inner one winning, and leaving a block restores
-the outer ones. Groups, links, definitions (gradients, filters) and elements made with <code class="docutils literal notranslate"><span class="pre">svg.rect(...)</span></code> are left
-alone. <code class="docutils literal notranslate"><span class="pre">svg.types.StyleKeywords</span></code> types a shared style, so a checker verifies its keys:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">look</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">StyleKeywords</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"stroke"</span><span class="p">:</span> <span class="s2">"black"</span><span class="p">,</span> <span class="s2">"stroke_width"</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
+the outer ones. Groups, links, definitions (gradients, filters) and elements made with <code class="docutils literal notranslate"><span class="pre">vs.rect(...)</span></code> are left
+alone. <code class="docutils literal notranslate"><span class="pre">vs.types.StyleKeywords</span></code> types a shared style, so a checker verifies its keys:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">look</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">StyleKeywords</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"stroke"</span><span class="p">:</span> <span class="s2">"black"</span><span class="p">,</span> <span class="s2">"stroke_width"</span><span class="p">:</span> <span class="mi">2</span><span class="p">}</span>
 <span class="k">with</span> <span class="n">doc</span><span class="o">.</span><span class="n">defaults</span><span class="p">(</span><span class="o">**</span><span class="n">look</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">defaults</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">):</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>                        <span class="c1"># tomato, black outline</span>
     <span class="k">with</span> <span class="n">doc</span><span class="o">.</span><span class="n">defaults</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">):</span>
@@ -593,7 +593,7 @@ containers have the same methods for what is inside them.</p>
 <span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">doc</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">doc</span><span class="p">))</span>    <span class="c1"># top-level content</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="p">[</span><span class="s2">"logo"</span><span class="p">])</span>                          <span class="c1"># any element by id</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"logo"</span> <span class="ow">in</span> <span class="n">doc</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Circle</span><span class="p">)</span><span class="o">.</span><span class="n">cx</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="s2">"rect"</span><span class="p">)))</span>   <span class="c1"># the first circle; every rect</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Circle</span><span class="p">)</span><span class="o">.</span><span class="n">cx</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="s2">"rect"</span><span class="p">)))</span>   <span class="c1"># the first circle; every rect</span>
 <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">doc</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">doc</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">iter</span><span class="p">(</span><span class="s2">"circle"</span><span class="p">):</span>     <span class="c1"># walk the whole tree</span>
@@ -631,12 +631,12 @@ rect
 <h2>Removing<a class="headerlink" href="#removing" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">el.remove()</span></code> takes an element out of whatever holds it; <code class="docutils literal notranslate"><span class="pre">parent.remove(child)</span></code> does the same from the
 parent’s side. The element still exists, so you can add it somewhere else.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 <span class="n">keep</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
 <span class="n">gone</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">110</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"box"</span><span class="p">)</span>
 <span class="n">gone</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>                    <span class="c1"># or doc.root.remove(gone)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">doc</span><span class="p">),</span> <span class="n">gone</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>     <span class="c1"># 1 None</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">gone</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">gone</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>1 None
@@ -662,9 +662,9 @@ function or an attribute name, and the sort is stable.</p></li>
 It is 0 unless set, so <code class="docutils literal notranslate"><span class="pre">group.sort(key=&quot;z_index&quot;)</span></code> brings the higher values to the front and leaves the rest in
 their order. A batch takes one depth per item as a vectorized column, <code class="docutils literal notranslate"><span class="pre">batch.item_z</span></code>. Sorting a compact
 batch with <code class="docutils literal notranslate"><span class="pre">sort(key=&quot;z_index&quot;)</span></code> reorders its columns without expanding it.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">90</span><span class="p">)</span>
 <span class="n">label</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Behind?"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">52</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">28</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="p">[(</span><span class="mi">40</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">),</span> <span class="p">(</span><span class="mi">90</span><span class="p">,</span> <span class="s2">"tomato"</span><span class="p">),</span> <span class="p">(</span><span class="mi">140</span><span class="p">,</span> <span class="s2">"teal"</span><span class="p">)]:</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">45</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">)</span>
@@ -695,9 +695,9 @@ that has no parent, or swapping an element with one it contains, raises <code cl
 <h2>Definitions<a class="headerlink" href="#definitions" title="Link to this heading">¶</a></h2>
 <p>Gradients, clip paths, patterns, markers and filters go into <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code> as soon as something that
 references them is in the document:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fade</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">horizontal</span><span class="p">(</span><span class="s2">"white"</span><span class="p">,</span> <span class="s2">"black"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fade</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">horizontal</span><span class="p">(</span><span class="s2">"white"</span><span class="p">,</span> <span class="s2">"black"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">fade</span><span class="p">)</span>          <span class="c1"># fade is now in doc.defs, with an id</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">defs</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"spare"</span><span class="p">)</span>           <span class="c1"># or add definitions explicitly</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">defs</span> <span class="o">+=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Symbol</span><span class="p">(</span><span class="nb">id</span><span class="o">=</span><span class="s2">"spare"</span><span class="p">)</span>           <span class="c1"># or add definitions explicitly</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
@@ -711,8 +711,8 @@ that uses it, which is what a notebook shows for one.</p>
 <p>A shape defined once can be drawn many times with <code class="docutils literal notranslate"><span class="pre">doc.use(shape,</span> <span class="pre">point,</span> <span class="pre">**attributes)</span></code>: each <code class="docutils literal notranslate"><span class="pre">&lt;use&gt;</span></code>
 shows the definition, moved and painted on its own, and editing the definition changes every copy. The
 copies place like any element:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
-<span class="n">star</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">define</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">row</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">star</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">define</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
 <span class="n">first</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">star</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
 <span class="n">second</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">star</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">first</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
 <span class="n">row</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="n">star</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">second</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
@@ -730,14 +730,14 @@ definition itself wins for every copy (<a class="reference internal" href="theme
 <p>Definitions are shared live: one gradient, filter, pattern or marker can fill shapes in several
 documents, and each document writes its current state, under ids numbered within that document.
 Drawn elements live in one place: adding a shape that is already in another document raises
-<code class="docutils literal notranslate"><span class="pre">svg.errors.OtherDocumentError</span></code>, so add a <code class="docutils literal notranslate"><span class="pre">clone()</span></code> instead.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">light</span><span class="p">,</span> <span class="n">dark</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
-<span class="n">sky</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">horizontal</span><span class="p">(</span><span class="s2">"skyblue"</span><span class="p">,</span> <span class="s2">"navy"</span><span class="p">)</span>
+<code class="docutils literal notranslate"><span class="pre">vs.errors.OtherDocumentError</span></code>, so add a <code class="docutils literal notranslate"><span class="pre">clone()</span></code> instead.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">light</span><span class="p">,</span> <span class="n">dark</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">),</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="n">sky</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">horizontal</span><span class="p">(</span><span class="s2">"skyblue"</span><span class="p">,</span> <span class="s2">"navy"</span><span class="p">)</span>
 <span class="n">badge</span> <span class="o">=</span> <span class="n">light</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">sky</span><span class="p">)</span>
 <span class="n">dark</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">sky</span><span class="p">)</span>
 <span class="n">sky</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">stop_color</span> <span class="o">=</span> <span class="s2">"white"</span>               <span class="c1"># both documents show the new color</span>
 <span class="n">dark</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">badge</span><span class="o">.</span><span class="n">clone</span><span class="p">())</span>                     <span class="c1"># dark.add(badge) would raise</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">light</span><span class="p">,</span> <span class="n">dark</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">light</span><span class="p">,</span> <span class="n">dark</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -748,7 +748,7 @@ Drawn elements live in one place: adding a shape that is already in another docu
 <h2>Auto-size<a class="headerlink" href="#auto-size" title="Link to this heading">¶</a></h2>
 <p>A document created without a size takes it from its content whenever it is written, rendered or
 displayed (<code class="docutils literal notranslate"><span class="pre">doc.auto_size</span></code> is then <code class="docutils literal notranslate"><span class="pre">True</span></code>); <code class="docutils literal notranslate"><span class="pre">fit_to_content()</span></code> makes that permanent.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sketch</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sketch</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
 <span class="n">sketch</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">sketch</span><span class="o">.</span><span class="n">content_bbox</span><span class="p">())</span>       <span class="c1"># BBox(x=68.0, y=68.0, width=64.0, height=64.0)</span>
 <span class="n">sketch</span><span class="o">.</span><span class="n">fit_to_content</span><span class="p">(</span><span class="n">padding</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
@@ -780,8 +780,8 @@ theme and its dark side. Another role name (<code class="docutils literal notran
 that rect: it is drawn first, always covers <code class="docutils literal notranslate"><span class="pre">doc.view_box</span></code> (it follows <code class="docutils literal notranslate"><span class="pre">width</span></code>, <code class="docutils literal notranslate"><span class="pre">height</span></code>, <code class="docutils literal notranslate"><span class="pre">view_box</span></code> and
 <code class="docutils literal notranslate"><span class="pre">fit_to_content()</span></code>), and is page furniture rather than content, so <code class="docutils literal notranslate"><span class="pre">doc[0]</span></code>, <code class="docutils literal notranslate"><span class="pre">len(doc)</span></code> and <code class="docutils literal notranslate"><span class="pre">content_bbox()</span></code>
 leave it out. Style it like any rect, assign a new value to restyle it, or <code class="docutils literal notranslate"><span class="pre">None</span></code> to remove it; it is saved
-with a <code class="docutils literal notranslate"><span class="pre">data-svgwriter-background</span></code> attribute, so a reopened file has it again:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"dracula"</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+with a <code class="docutils literal notranslate"><span class="pre">data-vecscript-background</span></code> attribute, so a reopened file has it again:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">card</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">240</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="s2">"dracula"</span><span class="p">,</span> <span class="n">background</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">card</span><span class="o">.</span><span class="n">background</span><span class="o">.</span><span class="n">rx</span> <span class="o">=</span> <span class="mi">12</span>
 <span class="n">card</span><span class="o">.</span><span class="n">width</span> <span class="o">=</span> <span class="mi">300</span>                   <span class="c1"># the background grows with the page</span>
 <span class="n">card</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Night mode"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">as_role</span><span class="p">(</span><span class="s2">"title"</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">view_box</span><span class="o">.</span><span class="n">center</span><span class="p">,</span> <span class="n">at</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
@@ -797,11 +797,11 @@ with a <code class="docutils literal notranslate"><span class="pre">data-svgwrit
 <p>A document has one outermost <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>, its root. SVG allows further <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> elements inside as their
 own viewports, and <code class="docutils literal notranslate"><span class="pre">doc.add(other)</span></code> uses that: it adds a copy of the other document’s <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> (its size
 and <code class="docutils literal notranslate"><span class="pre">viewBox</span></code> kept) inside a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code>, so the whole drawing moves and scales as one piece:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">icon</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">icon</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span>
 <span class="n">icon</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
-<span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">sheet</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 <span class="n">sheet</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">icon</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>        <span class="c1"># a copy; later edits to icon do not change sheet</span>
-<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">icon</span><span class="p">,</span> <span class="n">sheet</span><span class="p">)</span>
+<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">icon</span><span class="p">,</span> <span class="n">sheet</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -813,7 +813,7 @@ and <code class="docutils literal notranslate"><span class="pre">viewBox</span><
 <h2>Attributes<a class="headerlink" href="#attributes" title="Link to this heading">¶</a></h2>
 <p>Every SVG attribute is readable and writable by its Python name. Unknown names raise with a suggestion;
 custom attributes go through <code class="docutils literal notranslate"><span class="pre">attributes={...}</span></code>, <code class="docutils literal notranslate"><span class="pre">data_*</span></code> keywords or <code class="docutils literal notranslate"><span class="pre">el.set(name,</span> <span class="pre">value)</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">r</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">data_kind</span><span class="o">=</span><span class="s2">"tile"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">r</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">data_kind</span><span class="o">=</span><span class="s2">"tile"</span><span class="p">)</span>
 <span class="n">r</span><span class="o">.</span><span class="n">stroke_linejoin</span> <span class="o">=</span> <span class="s2">"round"</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">stroke_linejoin</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">r</span><span class="o">.</span><span class="n">computed</span><span class="p">(</span><span class="s2">"fill"</span><span class="p">,</span> <span class="s2">"black"</span><span class="p">))</span>
 <span class="n">r</span>
@@ -844,7 +844,7 @@ teal
 <p><code class="docutils literal notranslate"><span class="pre">doc.add_style(css)</span></code> adds a <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> sheet near the top of the document, and <code class="docutils literal notranslate"><span class="pre">class_=</span></code> (or
 <code class="docutils literal notranslate"><span class="pre">el.classes</span></code>) puts elements in its classes. Rendering and every export apply it, so a class styles a
 PNG, a PDF or a slide the same as the SVG:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sheet</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
 <span class="n">sheet</span><span class="o">.</span><span class="n">add_style</span><span class="p">(</span><span class="s2">".accent { fill: crimson } .quiet { fill: #cbd5e1 }"</span><span class="p">)</span>
 <span class="n">dot</span> <span class="o">=</span> <span class="n">sheet</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="n">class_</span><span class="o">=</span><span class="s2">"accent"</span><span class="p">)</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span>
 <span class="n">sheet</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="n">class_</span><span class="o">=</span><span class="s2">"quiet"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">dot</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
@@ -872,11 +872,11 @@ file. <code class="docutils literal notranslate"><span class="pre">doc.title(&qu
 </section>
 <section id="parsing-and-writing">
 <h2>Parsing and writing<a class="headerlink" href="#parsing-and-writing" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">doc.to_string()</span></code> is the SVG text and <code class="docutils literal notranslate"><span class="pre">svg.Document.from_string(text)</span></code> reads it back (any format it
+<p><code class="docutils literal notranslate"><span class="pre">doc.to_string()</span></code> is the SVG text and <code class="docutils literal notranslate"><span class="pre">vs.Document.from_string(text)</span></code> reads it back (any format it
 recognizes, in fact; see <a class="reference internal" href="export.html#opening-files-how-the-format-is-chosen"><span class="std std-ref">Opening files</span></a>).
-<code class="docutils literal notranslate"><span class="pre">doc.save(path)</span></code> writes a file and <code class="docutils literal notranslate"><span class="pre">svg.Document.open(path)</span></code> reads one:</p>
+<code class="docutils literal notranslate"><span class="pre">doc.save(path)</span></code> writes a file and <code class="docutils literal notranslate"><span class="pre">vs.Document.open(path)</span></code> reads one:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">text</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_string</span><span class="p">()</span>
-<span class="n">back</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="n">back</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"figure.svg"</span><span class="p">,</span> <span class="n">pretty</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">precision</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">back</span>
 </pre></div>
@@ -894,9 +894,9 @@ them as Inkscape layers, DXF files as DXF layers, and plotter exports draw one p
 <p><code class="docutils literal notranslate"><span class="pre">doc.layer(label)</span></code> returns the layer with that name at the insertion point, adding it when it is missing.
 Use it with <code class="docutils literal notranslate"><span class="pre">with</span></code> to draw into it; inside a layer it finds or adds a sublayer. <code class="docutils literal notranslate"><span class="pre">doc.layers</span></code> lists every
 layer and sublayer by label, including those read from a file.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 <span class="k">with</span> <span class="n">doc</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s2">"Background"</span><span class="p">):</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#eeeeee"</span><span class="p">)</span>
 <span class="k">with</span> <span class="n">doc</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s2">"Shapes"</span><span class="p">):</span>
@@ -904,7 +904,7 @@ layer and sublayer by label, including those read from a file.</p>
     <span class="k">with</span> <span class="n">doc</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s2">"Labels"</span><span class="p">):</span>
         <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">46</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">55</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">layers</span><span class="p">))</span>                 <span class="c1"># ['Background', 'Shapes', 'Labels']</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="s2">"Shapes"</span><span class="p">],</span> <span class="n">svg</span><span class="o">.</span><span class="n">Layer</span><span class="p">))</span>   <span class="c1"># True</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="s2">"Shapes"</span><span class="p">],</span> <span class="n">vs</span><span class="o">.</span><span class="n">Layer</span><span class="p">))</span>   <span class="c1"># True</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
@@ -915,15 +915,15 @@ True
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-documents-19-0.svg" />
 </figure>
-<p>A layer is an <code class="docutils literal notranslate"><span class="pre">svg.Layer</span></code>, a <code class="docutils literal notranslate"><span class="pre">Group</span></code> subclass that writes a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> with <code class="docutils literal notranslate"><span class="pre">inkscape:groupmode=&quot;layer&quot;</span></code> and
+<p>A layer is an <code class="docutils literal notranslate"><span class="pre">vs.Layer</span></code>, a <code class="docutils literal notranslate"><span class="pre">Group</span></code> subclass that writes a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> with <code class="docutils literal notranslate"><span class="pre">inkscape:groupmode=&quot;layer&quot;</span></code> and
 <code class="docutils literal notranslate"><span class="pre">inkscape:label</span></code>, so browsers and every exporter treat it as a plain group. It adds these properties:
 <code class="docutils literal notranslate"><span class="pre">name</span></code> (the label), <code class="docutils literal notranslate"><span class="pre">visible</span></code> (False writes <code class="docutils literal notranslate"><span class="pre">style=&quot;display:none&quot;</span></code>, how Inkscape hides a layer),
 <code class="docutils literal notranslate"><span class="pre">locked</span></code> (<code class="docutils literal notranslate"><span class="pre">sodipodi:insensitive=&quot;true&quot;</span></code>) and <code class="docutils literal notranslate"><span class="pre">operation</span></code> (for cutting machines, below). Files read back with
 their layers as <code class="docutils literal notranslate"><span class="pre">Layer</span></code> objects.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Sky"</span><span class="p">,</span> <span class="n">locked</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Layer</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"navy"</span><span class="p">),</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Sky"</span><span class="p">,</span> <span class="n">locked</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 <span class="k">with</span> <span class="n">doc</span><span class="o">.</span><span class="n">layer</span><span class="p">(</span><span class="s2">"Notes"</span><span class="p">):</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"draft"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">layers</span><span class="p">[</span><span class="s2">"Notes"</span><span class="p">]</span><span class="o">.</span><span class="n">visible</span> <span class="o">=</span> <span class="kc">False</span>       <span class="c1"># hidden in Inkscape and in every export</span>
@@ -948,14 +948,14 @@ their layer. Cutter files read it: an SVG saved with <code class="docutils liter
 <section id="guides">
 <h2>Guides<a class="headerlink" href="#guides" title="Link to this heading">¶</a></h2>
 <p>Guides are lines for lining things up in an editor; they are never drawn. <code class="docutils literal notranslate"><span class="pre">doc.guides</span></code> lists them as
-<a class="reference internal" href="../reference/document.html#svgwriter.Guide" title="svgwriter.Guide"><code class="xref py py-class docutils literal notranslate"><span class="pre">Guide</span></code></a> values in the drawing’s own coordinates (y down), and assigning a list replaces them.
+<a class="reference internal" href="../reference/document.html#vecscript.Guide" title="vecscript.Guide"><code class="xref py py-class docutils literal notranslate"><span class="pre">Guide</span></code></a> values in the drawing’s own coordinates (y down), and assigning a list replaces them.
 <code class="docutils literal notranslate"><span class="pre">doc.guide(x=...)</span></code> adds a vertical guide, <code class="docutils literal notranslate"><span class="pre">doc.guide(y=...)</span></code> a horizontal one, and
 <code class="docutils literal notranslate"><span class="pre">doc.guide(x,</span> <span class="pre">y,</span> <span class="pre">angle=...)</span></code> a slanted one. SVG files store them where Inkscape shows them and PowerPoint
 slides as the slide’s guides (horizontal and vertical ones; slanted guides are reported and left out); other
 formats leave them out.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"lightsteelblue"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">guide</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"margin"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">guide</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
@@ -997,9 +997,9 @@ the file draws it until an end moves. PowerPoint files get a native connector gl
 in its place among them; its <code class="docutils literal notranslate"><span class="pre">arrow</span></code>, <code class="docutils literal notranslate"><span class="pre">open_arrow</span></code>, <code class="docutils literal notranslate"><span class="pre">dot</span></code> and <code class="docutils literal notranslate"><span class="pre">diamond</span></code> markers become PowerPoint’s own line
 ends when they are the line’s color, and other markers stay shapes of their own.
 <code class="docutils literal notranslate"><span class="pre">wire.detach()</span></code> returns a plain <code class="docutils literal notranslate"><span class="pre">Path</span></code> with the same outline.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 <span class="n">a</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">)</span>
 <span class="n">b</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
 <span class="n">wire</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">path</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"crimson"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"next"</span><span class="p">)</span>
@@ -1022,25 +1022,25 @@ ends when they are the line’s color, and other markers stay shapes of their ow
 area over each child; a jump goes to the object’s position, on any page) and in PowerPoint (shapes and text
 runs; a jump goes to the slide holding the object, and a target on no slide is dropped with a warning).
 Raster formats cannot hold links. Reading a PDF or PowerPoint file back wraps the linked content in <code class="docutils literal notranslate"><span class="pre">A</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 <span class="n">target</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">link</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">"Docs"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">30</span><span class="p">),</span> <span class="n">href</span><span class="o">=</span><span class="s2">"https://example.com"</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">link</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">"Jump"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">70</span><span class="p">),</span> <span class="n">href</span><span class="o">=</span><span class="n">target</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">link</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">"Docs"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">30</span><span class="p">),</span> <span class="n">href</span><span class="o">=</span><span class="s2">"https://example.com"</span><span class="p">)</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">link</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Text</span><span class="p">(</span><span class="s2">"Jump"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">70</span><span class="p">),</span> <span class="n">href</span><span class="o">=</span><span class="n">target</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"links.pdf"</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="100" viewBox="0 0 200 100" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="s819b74_svgwriter-theme" type="text/css">.s819b74_role-lettering { fill:#1f2933 }</style>
-  <rect id="s819b74_rect1" x="120" y="40" width="40" height="40" fill="teal"/>
+  <style id="sb0529e_vecscript-theme" type="text/css">.sb0529e_role-lettering { fill:#1f2933 }</style>
+  <rect id="sb0529e_rect1" x="120" y="40" width="40" height="40" fill="teal"/>
   <a xlink:href="https://example.com">
-    <text x="10" y="30" class="s819b74_role-lettering" fill="#1f2933">Docs</text>
+    <text x="10" y="30" class="sb0529e_role-lettering" fill="#1f2933">Docs</text>
   </a>
-  <a xlink:href="#s819b74_rect1">
-    <text x="10" y="70" class="s819b74_role-lettering" fill="#1f2933">Jump</text>
+  <a xlink:href="#sb0529e_rect1">
+    <text x="10" y="70" class="sb0529e_role-lettering" fill="#1f2933">Jump</text>
   </a>
 </svg>
 </div></figure>
@@ -1056,15 +1056,15 @@ updates the same <code class="docutils literal notranslate"><span class="pre">A<
 </div>
 <figure class="snippet-result align-default">
 <div class="snippet-inline"><svg role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="200" height="100" viewBox="0 0 200 100" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="sdf900e_svgwriter-theme" type="text/css">.sdf900e_role-lettering { fill:#1f2933 }</style>
+  <style id="sc6f10c_vecscript-theme" type="text/css">.sc6f10c_role-lettering { fill:#1f2933 }</style>
   <a xlink:href="https://example.org">
-    <rect id="sdf900e_rect1" x="120" y="40" width="40" height="40" fill="teal"/>
+    <rect id="sc6f10c_rect1" x="120" y="40" width="40" height="40" fill="teal"/>
   </a>
   <a xlink:href="https://example.com">
-    <text x="10" y="30" class="sdf900e_role-lettering" fill="#1f2933">Docs</text>
+    <text x="10" y="30" class="sc6f10c_role-lettering" fill="#1f2933">Docs</text>
   </a>
-  <a xlink:href="#sdf900e_rect1">
-    <text x="10" y="70" class="sdf900e_role-lettering" fill="#1f2933">Jump</text>
+  <a xlink:href="#sc6f10c_rect1">
+    <text x="10" y="70" class="sc6f10c_role-lettering" fill="#1f2933">Jump</text>
   </a>
   <rect x="10" y="80" width="60" height="15" fill="gold"/>
 </svg>
@@ -1163,15 +1163,15 @@ updates the same <code class="docutils literal notranslate"><span class="pre">A<
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=416ed1e6"></script>
-    <script src="../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../_static/navigation.js?v=6ccee884"></script>
+    <script src="../_static/replay.js?v=6d11a48d"></script>
+    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

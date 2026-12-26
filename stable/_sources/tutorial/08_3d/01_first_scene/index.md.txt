@@ -1,19 +1,19 @@
 # 8.1 Your first 3D scene
 
-**Files:** [`first_scene.ipynb`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/08_3d/01_first_scene/first_scene.ipynb) · [`first_scene.py`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/08_3d/01_first_scene/first_scene.py) · [the lesson folder](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/08_3d/01_first_scene)
+**Files:** [`first_scene.ipynb`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/08_3d/01_first_scene/first_scene.ipynb) · [`first_scene.py`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/08_3d/01_first_scene/first_scene.py) · [the lesson folder](https://github.com/wzjoriv/vecscript/tree/main/tutorial/08_3d/01_first_scene)
 
 You will build: a little still life of a table with a ball and a block on it, seen through a camera and
 framed on a card with a caption, all as vector SVG.
 
 Run it from this folder with ``python first_scene.py``, or open ``first_scene.ipynb``. 3D needs the extra:
-``pip install "pysvgwriter[3d]"``.
+``pip install "vecscript[3d]"``.
 
 ```python
-import svgwriter as svg
-from svgwriter import scene3d
+import vecscript as vs
+from vecscript import scene3d
 ```
 
-Everything 3D lives in `svg.scene3d`. A shape on its own already shows a picture: here a sphere, seen
+Everything 3D lives in `vs.scene3d`. A shape on its own already shows a picture: here a sphere, seen
 from the front.
 
 ```python
@@ -95,7 +95,7 @@ group of paths, one per face you can see, so it places, aligns and saves like an
 sits on a card under a caption.
 
 ```python
-card = svg.Document(480, 360)
+card = vs.Document(480, 360)
 card.rect(0, 0, 480, 360, fill="#fafaf9")
 view = card.add(scene3d.View3D(world, camera, width=440, height=280)).translate(20, 20)
 card.text("Still life with a table", x=240, y=330, font_size=20, fill="#292524", text_anchor="middle")
@@ -108,12 +108,13 @@ card
 :align: center
 ```
 
-The view is flat SVG now: `view.faces` lists its face paths, and a view renders once, when made. To see
-the scene from another side, move the camera and make a new view.
+The view is flat SVG now: `view.faces` lists its face paths. It draws the world as it is when shown or
+saved, so moving `camera` would turn the card's view too. To see the scene from another side and keep the
+card as it is, look through a copy of the camera.
 
 ```python
-camera.orbit(azimuth=-60)
-scene3d.View3D(world, camera, width=440, height=280, background="#fafaf9")
+side = camera.clone().orbit(azimuth=-60)
+scene3d.View3D(world, side, width=440, height=280, background="#fafaf9")
 ```
 
 ```{image} outputs/13-1.svg

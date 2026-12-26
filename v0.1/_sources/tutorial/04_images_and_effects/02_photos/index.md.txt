@@ -1,0 +1,140 @@
+# 4.2 Photos
+
+**Files:** [`photos.ipynb`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/04_images_and_effects/02_photos/photos.ipynb) · [`photos.py`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/04_images_and_effects/02_photos/photos.py) · [the lesson folder](https://github.com/wzjoriv/vecscript/tree/main/tutorial/04_images_and_effects/02_photos)
+
+You will build: a word filled with a night city, a knockout poster of Mount Fuji,
+a duotone print and a halftone made of real circles.
+
+Run it from this folder with ``python photos.py``, or open ``photos.ipynb``. The two photos in this folder are
+public domain (CC0); see ``assets/CREDITS.md``.
+
+```python
+import numpy as np
+
+import vecscript as vs
+```
+
+`Image.open` reads a JPEG or PNG into pixels. Both photos are 800 pixels wide, so their pixel grids line up
+with an 800-unit document. An image shows itself, like any element.
+
+```python
+city = vs.Image.open("assets/tokyo.jpg")
+mountain = vs.Image.open("assets/fuji.jpg")
+ROWS, COLUMNS = city.shape
+print(city.shape, mountain.shape)
+city
+```
+
+```text
+(471, 800) (533, 800)
+```
+
+```{image} outputs/03-1.png
+:alt: Figure 1 of Photos
+:width: 480px
+:align: center
+```
+
+## A word filled with a photo
+
+`image.pixels & shape` keeps the pixels inside the shape. The shape can be anything you can draw, here bold
+text, centered on the photo, so the city shows only through the letters.
+
+```python
+FONT = "Arial, Helvetica, sans-serif"
+word = vs.text("TOKYO", font_size=200, font_family=FONT, font_weight="bold")
+word.center = city.center
+
+filled = vs.Document(COLUMNS, ROWS)
+filled.rect(0, 0, COLUMNS, ROWS, fill="#0b1020")
+filled += vs.Image(city.pixels & word)
+filled
+```
+
+```{image} outputs/05-1.png
+:alt: Figure 2 of Photos
+:width: 480px
+:align: center
+```
+
+## A knockout poster
+
+`-` cuts the text out of the mountain, and `|` lays what is left over the city, so the city shows through
+the holes. The mountain photo is a little taller, so only its top rows, as many as the city has, are kept.
+
+```python
+sky = vs.Image(mountain.to_array(alpha=True)[:ROWS]).pixels
+title = vs.text("FUJI", font_size=210, font_family=FONT, font_weight="bold")
+title.bottom_center = city.bottom_center - (0, 36)
+poster = vs.Document(COLUMNS, ROWS)
+poster += vs.Image((sky - title) | city.pixels)
+poster
+```
+
+```{image} outputs/07-1.png
+:alt: Figure 3 of Photos
+:width: 480px
+:align: center
+```
+
+## Duotone
+
+Turn the mountain gray and stretch it to the full range, then `composite` it with two colors: `"multiply"`
+tints the light parts coral and `"screen"` lifts the shadows to deep violet. A color goes in as it is, by
+name or hex, and lies under every pixel.
+
+```python
+gray = mountain.to_array().mean(axis=2, keepdims=True)
+gray = (gray - gray.min()) / np.ptp(gray)
+duotone = vs.Image(np.repeat(gray, 3, axis=2)).pixels.composite("#ff8c73", "multiply").composite("#1f1a59", "screen")
+print_ = vs.Document(*mountain.shape[::-1])
+print_ += vs.Image(duotone)
+print_
+```
+
+```{image} outputs/09-1.png
+:alt: Figure 4 of Photos
+:width: 480px
+:align: center
+```
+
+## Halftone
+
+`rasterize` turns any element into a numpy array; at `scale=1/8` each value is the average of an 8 by 8
+block of the photo. Each block becomes one circle whose area grows with how dark the block is, drawn as a
+single batch.
+
+```python
+STEP = 8
+blocks = mountain.rasterize(scale=1 / STEP)
+light = blocks[..., :3] @ [0.3, 0.59, 0.11]
+low, high = np.percentile(light, [2, 99])
+dark = 1 - np.clip((light - low) / (high - low), 0, 1)
+rows, columns = dark.shape
+y, x = (np.mgrid[0:rows, 0:columns] + 0.5) * STEP
+
+halftone = vs.Document(columns * STEP, rows * STEP)
+halftone.rect(0, 0, columns * STEP, rows * STEP, fill="white")
+halftone.add(vs.batch.circles(x.ravel(), y.ravel(), 0.6 * STEP * np.sqrt(dark).ravel(), fill="#1e293b"))
+print(len(halftone[-1]), "circles")
+halftone
+```
+
+```text
+6700 circles
+```
+
+```{image} outputs/11-1.svg
+:alt: Figure 5 of Photos
+:width: 480px
+:align: center
+```
+
+Save them. Next: [4.3 Photo colors](../03_photo_colors/index.md) changes a photo's colors in OKLCH.
+
+```python
+filled.save("02_filled.svg")
+poster.save("02_poster.svg")
+print_.save("02_duotone.svg")
+halftone.save("02_halftone.svg")
+```

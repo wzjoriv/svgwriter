@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="sbeca41_link" width="1200" height="630" viewBox="0 0 1200 630" version="1.1" font-family="sans-serif">
+  <style id="sbeca41_vecscript-theme" type="text/css">.sbeca41_role-background { fill:#fff7ed;stroke:none }
+.sbeca41_role-shape { fill:#9a3412;stroke:none }
+.sbeca41_role-accent { fill:#ea580c;stroke:none }
+.sbeca41_role-title { fill:#9a3412;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }
+.sbeca41_role-subtitle { fill:#575d62;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:18px;font-weight:400 }
+.sbeca41_role-caption { fill:#575d62;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
+.sbeca41_role-eyebrow { fill:#ea580c;font-weight:bold }</style>
+  <g>
+    <rect x="0" y="0" width="1200" height="630" class="sbeca41_role-background" fill="#fff7ed" stroke="none"/>
+    <rect x="0" y="607.95" width="1200" height="22.05" class="sbeca41_role-accent" fill="#ea580c" stroke="none"/>
+    <circle cx="1109.6" cy="90.4" r="40" class="sbeca41_role-shape" fill="#9a3412" stroke="none"/>
+    <text x="50.4" y="80.4" style="letter-spacing:3px;font-size:26px" class="sbeca41_role-eyebrow" fill="#ea580c" font-weight="bold" letter-spacing="3px" font-size="26px">NEW RELEASE</text>
+    <text x="50.4" y="335" style="font-size:96px" class="sbeca41_role-title" fill="#9a3412" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="96px" font-weight="700">01_book_club</text>
+    <text x="50.4" y="405" style="font-size:34px" class="sbeca41_role-subtitle" fill="#575d62" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="34px" font-weight="400">Made with vecscript, sized for every feed</text>
+    <text x="50.4" y="582.75" style="font-size:26px" class="sbeca41_role-caption" fill="#575d62" stroke="none" font-family="Inter, 'Segoe UI', Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="26px" font-weight="400">@your-handle</text>
+  </g>
+</svg>

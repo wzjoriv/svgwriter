@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>12.3 Project: a brand kit - svgwriter</title>
+        <title>12.3 Project: a brand kit - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../../../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/12_capstone/03_project_brand_kit/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/12_capstone/03_project_brand_kit/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/12_capstone/03_project_brand_kit/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/12_capstone/03_project_brand_kit/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,13 +491,13 @@
         <article role="main" id="furo-main-content">
           <section id="project-a-brand-kit">
 <span id="123-project-a-brand-kit"></span><h1>12.3 Project: a brand kit<a class="headerlink" href="#project-a-brand-kit" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/12_capstone/03_project_brand_kit/brand_kit.ipynb"><code class="docutils literal notranslate"><span class="pre">brand_kit.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/12_capstone/03_project_brand_kit/brand_kit.py"><code class="docutils literal notranslate"><span class="pre">brand_kit.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/12_capstone/03_project_brand_kit">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/12_capstone/03_project_brand_kit/brand_kit.ipynb"><code class="docutils literal notranslate"><span class="pre">brand_kit.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/12_capstone/03_project_brand_kit/brand_kit.py"><code class="docutils literal notranslate"><span class="pre">brand_kit.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/12_capstone/03_project_brand_kit">the lesson folder</a></p>
 <p>You will build: everything a small bakery needs from one hue: a logo, a color palette, a business card and a
 web banner on one brand sheet, plus app icons, all controlled by a slider you can explore.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">brand_kit.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">brand_kit.ipynb</span></code>.</p>
 <p>Skills from the whole course, and from this module: a logo from a theme (lesson 2) and controls you can
-explore and sweep (lesson 3). Lesson 1 shows how to turn this into a project folder with <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+explore and sweep (lesson 3). Lesson 1 shows how to turn this into a project folder with <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">new</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 </pre></div>
 </div>
 <p>The brand is one function of a hue: it makes a theme whose primary color comes from OKLCH, so every hue
@@ -506,10 +506,10 @@ color, with “Aa” in the ink chosen for it and a dot of the accent.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">NAME</span><span class="p">,</span> <span class="n">FONT</span> <span class="o">=</span> <span class="s2">"Crumb &amp; Co."</span><span class="p">,</span> <span class="s2">"Georgia, serif"</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">brand</span><span class="p">(</span><span class="n">hue</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Theme</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">brand</span><span class="p">(</span><span class="n">hue</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">vs</span><span class="o">.</span><span class="n">Theme</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The brand theme for *hue* (degrees)."""</span>
-    <span class="n">primary</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.14</span><span class="p">,</span> <span class="n">hue</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"oklch"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
+    <span class="n">primary</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mf">0.55</span><span class="p">,</span> <span class="mf">0.14</span><span class="p">,</span> <span class="n">hue</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"oklch"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">vs</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span>
         <span class="n">name</span><span class="o">=</span><span class="s2">"crumb"</span><span class="p">,</span>
         <span class="n">palette</span><span class="o">=</span><span class="p">{</span><span class="s2">"primary"</span><span class="p">:</span> <span class="n">primary</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="s2">"accent"</span><span class="p">:</span> <span class="n">primary</span><span class="o">.</span><span class="n">mix</span><span class="p">(</span><span class="s2">"gold"</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="n">space</span><span class="o">=</span><span class="s2">"oklch"</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span>
                  <span class="s2">"background"</span><span class="p">:</span> <span class="n">primary</span><span class="o">.</span><span class="n">tint</span><span class="p">(</span><span class="mf">0.92</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="s2">"on_primary"</span><span class="p">:</span> <span class="s2">"=readable(</span><span class="si">{palette.primary}</span><span class="s2">)"</span><span class="p">},</span>
@@ -518,7 +518,7 @@ color, with “Aa” in the ink chosen for it and a dot of the accent.</p>
 
 
 <span class="n">HUES</span> <span class="o">=</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">150</span><span class="p">,</span> <span class="mi">220</span><span class="p">,</span> <span class="mi">300</span><span class="p">)</span>
-<span class="n">preview</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">HUES</span><span class="p">)</span> <span class="o">*</span> <span class="mi">70</span> <span class="o">+</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">preview</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">HUES</span><span class="p">)</span> <span class="o">*</span> <span class="mi">70</span> <span class="o">+</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 <span class="n">tile</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="k">for</span> <span class="n">hue</span> <span class="ow">in</span> <span class="n">HUES</span><span class="p">:</span>
     <span class="n">palette</span> <span class="o">=</span> <span class="n">brand</span><span class="p">(</span><span class="n">hue</span><span class="p">)</span><span class="o">.</span><span class="n">palette</span>
@@ -536,14 +536,14 @@ color, with “Aa” in the ink chosen for it and a dot of the accent.</p>
 <a class="reference internal image-reference" href="../../../_images/03-133.svg"><img alt="Figure 1 of Project: a brand kit" class="align-center" src="../../../_images/03-133.svg" style="width: 430px;" />
 </a>
 <p>The logo: a round loaf cut with three scores, drawn from the theme like the logo in lesson 2.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">logo</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Theme</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">100</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">logo</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">Theme</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">100</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The logo mark on a rounded tile."""</span>
     <span class="n">palette</span> <span class="o">=</span> <span class="n">theme</span><span class="o">.</span><span class="n">palette</span>
-    <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
+    <span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">size</span> <span class="o">*</span> <span class="mf">0.24</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="p">)</span>
-    <span class="n">loaf</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ellipse</span><span class="p">(</span><span class="n">size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">size</span> <span class="o">*</span> <span class="mf">0.55</span><span class="p">,</span> <span class="n">size</span> <span class="o">*</span> <span class="mf">0.32</span><span class="p">,</span> <span class="n">size</span> <span class="o">*</span> <span class="mf">0.24</span><span class="p">)</span>
+    <span class="n">loaf</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">ellipse</span><span class="p">(</span><span class="n">size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">size</span> <span class="o">*</span> <span class="mf">0.55</span><span class="p">,</span> <span class="n">size</span> <span class="o">*</span> <span class="mf">0.32</span><span class="p">,</span> <span class="n">size</span> <span class="o">*</span> <span class="mf">0.24</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
-        <span class="n">loaf</span> <span class="o">-=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">size</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.32</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="mf">0.13</span><span class="p">),</span> <span class="n">size</span> <span class="o">*</span> <span class="mf">0.38</span><span class="p">,</span> <span class="n">size</span> <span class="o">*</span> <span class="mf">0.05</span><span class="p">,</span> <span class="n">size</span> <span class="o">*</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">size</span> <span class="o">*</span> <span class="mf">0.02</span><span class="p">)</span>
+        <span class="n">loaf</span> <span class="o">-=</span> <span class="n">vs</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">size</span> <span class="o">*</span> <span class="p">(</span><span class="mf">0.32</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="mf">0.13</span><span class="p">),</span> <span class="n">size</span> <span class="o">*</span> <span class="mf">0.38</span><span class="p">,</span> <span class="n">size</span> <span class="o">*</span> <span class="mf">0.05</span><span class="p">,</span> <span class="n">size</span> <span class="o">*</span> <span class="mf">0.3</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">size</span> <span class="o">*</span> <span class="mf">0.02</span><span class="p">)</span>
     <span class="n">doc</span> <span class="o">+=</span> <span class="n">loaf</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">on_primary</span><span class="p">)</span>
     <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">size</span> <span class="o">*</span> <span class="mf">0.74</span><span class="p">,</span> <span class="n">size</span> <span class="o">*</span> <span class="mf">0.26</span><span class="p">,</span> <span class="n">size</span> <span class="o">*</span> <span class="mf">0.07</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">accent</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">doc</span>
@@ -558,13 +558,13 @@ color, with “Aa” in the ink chosen for it and a dot of the accent.</p>
 <code class="docutils literal notranslate"><span class="pre">doc.add(logo(...))</span></code> puts a whole logo document on the sheet as a group, so it stays sharp vector art and
 lines up by its points like any shape. Every piece hangs off the one before it: the name beside the logo, the
 swatches under it, the business card under the swatches and the banner beside the card.
-<code class="docutils literal notranslate"><span class="pre">&#64;svg.widgets.controls</span></code> gives the hue a slider for <code class="docutils literal notranslate"><span class="pre">svg.explore</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">controls</span><span class="p">(</span><span class="n">hue</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Slider</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">{:.0f}</span><span class="s2">°"</span><span class="p">))</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">sheet</span><span class="p">(</span><span class="n">hue</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">40</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
+<code class="docutils literal notranslate"><span class="pre">&#64;vs.widgets.controls</span></code> gives the hue a slider for <code class="docutils literal notranslate"><span class="pre">vs.explore</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@vs</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">controls</span><span class="p">(</span><span class="n">hue</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Slider</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">,</span> <span class="n">step</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">{:.0f}</span><span class="s2">°"</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">sheet</span><span class="p">(</span><span class="n">hue</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mi">40</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The whole brand kit for one hue."""</span>
     <span class="n">theme</span> <span class="o">=</span> <span class="n">brand</span><span class="p">(</span><span class="n">hue</span><span class="p">)</span>
     <span class="n">palette</span> <span class="o">=</span> <span class="n">theme</span><span class="o">.</span><span class="n">palette</span>
-    <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">560</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">theme</span><span class="p">)</span>
+    <span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">560</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="n">theme</span><span class="o">=</span><span class="n">theme</span><span class="p">)</span>
     <span class="n">page</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">560</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">300</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">background</span><span class="p">)</span>
     <span class="n">mark</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">logo</span><span class="p">(</span><span class="n">theme</span><span class="p">))</span>
     <span class="n">mark</span><span class="o">.</span><span class="n">top_left</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">top_left</span> <span class="o">+</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
@@ -600,8 +600,8 @@ swatches under it, the business card under the swatches and the banner beside th
 </div>
 <a class="reference internal image-reference" href="../../../_images/07-143.svg"><img alt="Figure 3 of Project: a brand kit" class="align-center" src="../../../_images/07-143.svg" style="width: 480px;" />
 </a>
-<p>Explore other hues with the slider (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[widget]&quot;</span></code>), or try one directly.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">sheet</span><span class="p">)</span>
+<p>Explore other hues with the slider (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;vecscript[widget]&quot;</span></code>), or try one directly.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">view</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">sheet</span><span class="p">)</span>
 <span class="n">view</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">hue</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
 <span class="n">sheet</span><span class="p">(</span><span class="n">hue</span><span class="o">=</span><span class="mi">150</span><span class="p">)</span>
 </pre></div>
@@ -612,11 +612,11 @@ swatches under it, the business card under the swatches and the banner beside th
 <a class="reference internal image-reference" href="../../../_images/09-136.svg"><img alt="Figure 4 of Project: a brand kit" class="align-center" src="../../../_images/09-136.svg" style="width: 480px;" />
 </a>
 <p>Save the sheet, an animation that sweeps through the hues, and the app icons of the logo.
-This is the last lesson of the course: the <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/demos">demos</a> show
+This is the last lesson of the course: the <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/demos">demos</a> show
 whole projects to explore next.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
     <span class="n">sheet</span><span class="p">()</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"03_brand_sheet.svg"</span><span class="p">)</span>
-    <span class="n">svg</span><span class="o">.</span><span class="n">sweep</span><span class="p">(</span><span class="n">sheet</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">),</span> <span class="n">duration</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"03_brand_hues.svg"</span><span class="p">)</span>
+    <span class="n">vs</span><span class="o">.</span><span class="n">sweep</span><span class="p">(</span><span class="n">sheet</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">),</span> <span class="n">duration</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"03_brand_hues.svg"</span><span class="p">)</span>
     <span class="n">mark</span> <span class="o">=</span> <span class="n">logo</span><span class="p">(</span><span class="n">brand</span><span class="p">(</span><span class="mi">40</span><span class="p">))</span>
     <span class="k">for</span> <span class="n">size</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">32</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">512</span><span class="p">):</span>
         <span class="n">mark</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="sa">f</span><span class="s2">"03_icon-</span><span class="si">{</span><span class="n">size</span><span class="si">}</span><span class="s2">.png"</span><span class="p">,</span> <span class="n">pixels</span><span class="o">=</span><span class="n">size</span><span class="p">)</span>
@@ -674,15 +674,15 @@ whole projects to explore next.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=416ed1e6"></script>
-    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../../../_static/navigation.js?v=6ccee884"></script>
+    <script src="../../../_static/replay.js?v=6d11a48d"></script>
+    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../../../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

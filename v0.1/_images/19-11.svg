@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="437.6431" height="157.0424" viewBox="0 0 437.6431 157.0424" version="1.1" font-family="sans-serif">
+  <style id="s4fe9bd_vecscript-theme" type="text/css">.s4fe9bd_role-card { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
+.s4fe9bd_role-surface { fill:#f4f6f8;stroke:none }
+.s4fe9bd_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <defs/>
+  <g>
+    <rect x="0" y="0" width="437.6431" height="157.0424" fill="#f5f5f4"/>
+    <g transform="translate(24 24)">
+      <g font-size="12" transform="translate(1.6528 4.5391) rotate(-4.2232 55 17.2)">
+        <rect x="0" y="0" width="110" height="34.4" class="s4fe9bd_role-card" style="fill:#fef08a" fill="#fef08a" stroke="#d2d5d7" stroke-width="1px"/>
+        <text><tspan x="10" y="21.3602">Buy oat milk</tspan></text>
+      </g>
+      <g font-size="12" transform="translate(35.6528 38.5391) rotate(-6.3493 55 17.2)">
+        <rect x="0" y="0" width="110" height="34.4" class="s4fe9bd_role-card" style="fill:#bbf7d0" fill="#bbf7d0" stroke="#d2d5d7" stroke-width="1px"/>
+        <text><tspan x="10" y="21.3602">Call the bakery</tspan></text>
+      </g>
+      <g font-size="12" transform="translate(69.6528 72.5391) rotate(-1.6631 55 17.2)">
+        <rect x="0" y="0" width="110" height="34.4" class="s4fe9bd_role-card" style="fill:#fecaca" fill="#fecaca" stroke="#d2d5d7" stroke-width="1px"/>
+        <text><tspan x="10" y="21.3602">Shelf tags!</tspan></text>
+      </g>
+    </g>
+    <g font-size="13" transform="translate(263.1431 47.1212)">
+      <path d="M0 8 A8 8 0 0 1 8 0 L142 0 A8 8 0 0 1 150 8 L150 54.8 A8 8 0 0 1 142 62.8 L8 62.8 A8 8 0 0 1 0 54.8 L0 50.82 L-18 41.4 L0 31.98 Z" class="s4fe9bd_role-surface" style="stroke:#44403c" fill="#f4f6f8" stroke="#44403c"/>
+      <g transform="translate(8 8)">
+        <text><tspan x="0" y="12.3068">Three things before</tspan><tspan x="0" y="27.9068">noon, and the tags</tspan><tspan x="0" y="43.5068">come first.</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>

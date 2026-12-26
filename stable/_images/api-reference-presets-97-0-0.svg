@@ -1,27 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="1.4375 1.4375 77.125 77.125" version="1.1">
-  <style type="text/css">.scc1290_filtered-1{filter:url(#scc1290_filter1)}</style>
-  <defs>
-    <linearGradient id="scc1290_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
-      <stop offset="0" stop-color="#fff3b2"/>
-      <stop offset="0.22" stop-color="#806c00"/>
-      <stop offset="0.45" stop-color="#fffbe5"/>
-      <stop offset="0.5" stop-color="#ccac00"/>
-      <stop offset="0.72" stop-color="#ffe766"/>
-      <stop offset="1" stop-color="#4d4000"/>
-    </linearGradient>
-    <filter id="scc1290_filter1" x="-44" y="-44" width="168" height="168" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur id="scc1290_feGaussianBlur1" in="SourceAlpha" stdDeviation="2.344" result="feGaussianBlur1-out"/>
-      <feSpecularLighting id="scc1290_feSpecularLighting1" in="feGaussianBlur1-out" surfaceScale="4.688" lighting-color="white" specularConstant="0.6" specularExponent="20" result="feSpecularLighting1-out">
-        <feDistantLight azimuth="200" elevation="45"/>
-      </feSpecularLighting>
-      <feComposite id="scc1290_feComposite1" in="feSpecularLighting1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
-      <feComposite id="scc1290_feComposite2" in="SourceGraphic" in2="feComposite1-out" operator="arithmetic" k2="1" k3="1" result="feComposite2-out"/>
-      <feColorMatrix result="feComposite273-out-alpha" in="feComposite2-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0"/>
-      <feTurbulence id="scc1290_feTurbulence1" baseFrequency="0.48" numOctaves="2" seed="0" type="fractalNoise" result="feTurbulence1-out"/>
-      <feColorMatrix id="scc1290_feColorMatrix1" in="feTurbulence1-out" type="saturate" values="0" result="feColorMatrix1-out"/>
-      <feComposite id="scc1290_feComposite3" in="feComposite2-out" in2="feColorMatrix1-out" operator="arithmetic" k2="1" k3="0.12" k4="-0.06" result="feComposite3-out"/>
-      <feComposite in="feComposite3-out" in2="feComposite273-out-alpha" operator="in"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-8 -8 96 96" version="1.1">
+  <style type="text/css">.se90a7b_filtered-1{filter:url(#se90a7b_filter1)}.se90a7b_filtered-2{filter:url(#se90a7b_filter1)}</style>
+  <g>
+    <filter id="se90a7b_filter1" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
+      <feDiffuseLighting id="se90a7b_feDiffuseLighting1" in="SourceAlpha" surfaceScale="0" lighting-color="white" diffuseConstant="1" result="feDiffuseLighting1-out">
+        <feSpotLight x="0.1" y="0.1" z="0.4" pointsAtX="0.5" pointsAtY="0.5" pointsAtZ="0" specularExponent="4" limitingConeAngle="35"/>
+      </feDiffuseLighting>
+      <feComposite id="se90a7b_feComposite1" in="SourceGraphic" in2="feDiffuseLighting1-out" operator="arithmetic" k1="1" k2="0.25" result="feComposite1-out"/>
+      <feComposite in="feComposite1-out" in2="SourceAlpha" operator="in"/>
     </filter>
-  </defs>
-  <circle cx="40" cy="40" r="30" fill="url(#scc1290_linearGradient1) #c3b04d" stroke="#806c00" stroke-width="1.125" class="scc1290_filtered-1"/>
+    <rect x="0" y="0" width="80" height="80" fill="none"/>
+    <circle cx="40" cy="40" r="20" fill="steelblue" class="se90a7b_filtered-1"/>
+    <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="se90a7b_filtered-2">Aa</text>
+  </g>
 </svg>

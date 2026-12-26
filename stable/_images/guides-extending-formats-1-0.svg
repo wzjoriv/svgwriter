@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="120" height="60" viewBox="0 0 120 60" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="s9c85b2_svgwriter-theme" type="text/css">.s9c85b2_role-lettering { fill:#1f2933 }</style>
+  <style id="sc9f689_vecscript-theme" type="text/css">.sc9f689_role-lettering { fill:#1f2933 }</style>
   <rect x="10" y="10" width="100" height="40" fill="gold"/>
   <circle cx="35" cy="30" r="12" fill="teal"/>
-  <text x="60" y="56" class="s9c85b2_role-lettering" fill="#1f2933">Gold</text>
+  <text x="60" y="56" class="sc9f689_role-lettering" fill="#1f2933">Gold</text>
 </svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="35.2941" viewBox="-8 -8 136 24" version="1.1">
+  <defs>
+    <linearGradient id="s2da066_linearGradient1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#0284c7"/>
+    </linearGradient>
+  </defs>
+  <g vecscript:component="tutorial.meter" vecscript:params="{&quot;value&quot;:0.6,&quot;width&quot;:120,&quot;parts&quot;:{&quot;bar&quot;:{&quot;fill&quot;:&quot;url(#s2da066_linearGradient1) #1da0e0&quot;}}}" vecscript:hash="6ea1201e145cc61a">
+    <rect x="0" y="0" width="120" height="8" rx="4" fill="#e2e8f0"/>
+    <rect x="0" y="0" width="72" height="8" rx="4" fill="url(#s2da066_linearGradient1) #1da0e0"/>
+  </g>
+</svg>

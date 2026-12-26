@@ -1,14 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="124.1379" viewBox="-12 -8 58 36" version="1.1">
-  <style type="text/css">.sf4331a-filtered-1{filter:url(#sf4331a-filter1)}</style>
-  <defs>
-    <filter id="sf4331a-filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="sf4331a-feGaussianBlur1" in="SourceGraphic" stdDeviation="6" result="feGaussianBlur1-out"/>
-      <feColorMatrix id="sf4331a-feColorMatrix1" in="feGaussianBlur1-out" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 20 -7" result="feColorMatrix1-out"/>
-      <feComposite in="SourceGraphic" in2="feColorMatrix1-out" operator="atop"/>
-    </filter>
-  </defs>
-  <g class="sf4331a-filtered-1">
-    <circle cx="10" cy="10" r="8"/>
-    <circle cx="24" cy="10" r="8"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="141.6058" viewBox="-8.5 -8.5 137 97" version="1.1">
+  <g>
+    <linearGradient id="s424f3d_linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#d6e8a4"/>
+      <stop offset="0.0667" stop-color="#c7de96"/>
+      <stop offset="0.1333" stop-color="#b7d488"/>
+      <stop offset="0.2" stop-color="#a7cb7b"/>
+      <stop offset="0.2667" stop-color="#97c16e"/>
+      <stop offset="0.3333" stop-color="#86b862"/>
+      <stop offset="0.4" stop-color="#77ac5a"/>
+      <stop offset="0.4667" stop-color="#69a052"/>
+      <stop offset="0.5333" stop-color="#5b944b"/>
+      <stop offset="0.6" stop-color="#4d8943"/>
+      <stop offset="0.6667" stop-color="#3f7d3c"/>
+      <stop offset="0.7333" stop-color="#367039"/>
+      <stop offset="0.8" stop-color="#2e6335"/>
+      <stop offset="0.8667" stop-color="#275631"/>
+      <stop offset="0.9333" stop-color="#20492c"/>
+      <stop offset="1" stop-color="#1b3d26"/>
+    </linearGradient>
+    <rect x="0" y="0" width="120" height="80" fill="url(#s424f3d_linearGradient1) #699856" stroke="#bbbbbb" stroke-width="1"/>
   </g>
 </svg>

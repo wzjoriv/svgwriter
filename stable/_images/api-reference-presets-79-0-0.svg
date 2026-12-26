@@ -1,13 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="61.1986" viewBox="-1.1016 9.0156 134.9219 41.2852" version="1.1">
-  <style type="text/css">.sac49c6-filtered-1{filter:url(#sac49c6-filter1)}</style>
-  <defs>
-    <filter id="sac49c6-filter1" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB" primitiveUnits="objectBoundingBox">
-      <feDiffuseLighting id="sac49c6-feDiffuseLighting1" in="SourceAlpha" surfaceScale="0" lighting-color="#fde5a7" diffuseConstant="1" result="feDiffuseLighting1-out">
-        <feSpotLight x="0.5" y="-0.6" z="1.2" pointsAtX="0.5" pointsAtY="0.5" pointsAtZ="0" specularExponent="12" limitingConeAngle="28"/>
-      </feDiffuseLighting>
-      <feComposite id="sac49c6-feComposite1" in="SourceGraphic" in2="feDiffuseLighting1-out" operator="arithmetic" k1="1" k2="0.2" result="feComposite1-out"/>
-      <feComposite in="feComposite1-out" in2="SourceAlpha" operator="in"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-8 -8 96 96" version="1.1">
+  <style type="text/css">.s4bddf3_filtered-1{filter:url(#s4bddf3_filter1)}.s4bddf3_filtered-2{filter:url(#s4bddf3_filter1)}</style>
+  <g>
+    <filter id="s4bddf3_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feFlood id="s4bddf3_feFlood1" flood-color="magenta" flood-opacity="1" result="feFlood1-out"/>
+      <feComposite id="s4bddf3_feComposite1" in="feFlood1-out" in2="SourceAlpha" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="s4bddf3_feGaussianBlur1" in="feComposite1-out" stdDeviation="9" result="feGaussianBlur1-out"/>
+      <feGaussianBlur id="s4bddf3_feGaussianBlur2" in="feComposite1-out" stdDeviation="3" result="feGaussianBlur2-out"/>
+      <feColorMatrix id="s4bddf3_feColorMatrix1" in="SourceGraphic" type="matrix" values="0.75 0 0 0 0.25 0 0.75 0 0 0.25 0 0 0.75 0 0.25 0 0 0 1 0" result="feColorMatrix1-out"/>
+      <feMerge>
+        <feMergeNode in="feGaussianBlur1-out"/>
+        <feMergeNode in="feGaussianBlur2-out"/>
+        <feMergeNode in="feGaussianBlur2-out"/>
+        <feMergeNode in="feColorMatrix1-out"/>
+      </feMerge>
     </filter>
-  </defs>
-  <text x="0" y="40" font-size="40" class="sac49c6-filtered-1">Tonight</text>
+    <rect x="0" y="0" width="80" height="80" fill="none"/>
+    <circle cx="40" cy="40" r="20" fill="steelblue" class="s4bddf3_filtered-1"/>
+    <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="s4bddf3_filtered-2">Aa</text>
+  </g>
 </svg>

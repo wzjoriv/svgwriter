@@ -6,7 +6,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Overview: module code - svgwriter</title>
+        <title>Overview: module code - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -170,7 +170,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -194,12 +194,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -436,7 +436,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -479,270 +479,271 @@
         </div>
         <article role="main" id="furo-main-content">
           <h1>All modules for which code is available</h1>
-<ul><li><a href="svgwriter/_document/guides.html">svgwriter._document.guides</a></li>
-<li><a href="svgwriter/_internal/_component.html">svgwriter._internal._component</a></li>
-<li><a href="svgwriter/_internal/_editor.html">svgwriter._internal._editor</a></li>
-<li><a href="svgwriter/_internal/_enums.html">svgwriter._internal._enums</a></li>
-<li><a href="svgwriter/_internal/_errors.html">svgwriter._internal._errors</a></li>
-<li><a href="svgwriter/_internal/_generation.html">svgwriter._internal._generation</a></li>
-<li><a href="svgwriter/_internal/_platform/_capabilities.html">svgwriter._internal._platform._capabilities</a></li>
-<li><a href="svgwriter/_internal/_presets/_events.html">svgwriter._internal._presets._events</a></li>
-<li><a href="svgwriter/_internal/_registry.html">svgwriter._internal._registry</a></li>
-<li><a href="svgwriter/document.html">svgwriter.document</a></li>
-<li><a href="svgwriter/formats/_format.html">svgwriter.formats._format</a></li>
-<li><a href="svgwriter/formats/inkscape/_hints.html">svgwriter.formats.inkscape._hints</a></li>
-<li><a href="svgwriter/formats/io/_async.html">svgwriter.formats.io._async</a></li>
-<li><a href="svgwriter/formats/io/options.html">svgwriter.formats.io.options</a></li>
-<li><a href="svgwriter/formats/io/parser.html">svgwriter.formats.io.parser</a></li>
-<li><a href="svgwriter/formats/io/writer.html">svgwriter.formats.io.writer</a></li>
-<li><a href="svgwriter/library/charts/_charts.html">svgwriter.library.charts._charts</a></li>
-<li><a href="svgwriter/library/charts/_layered.html">svgwriter.library.charts._layered</a></li>
-<li><a href="svgwriter/library/charts/_notes.html">svgwriter.library.charts._notes</a></li>
-<li><a href="svgwriter/library/charts/_parts.html">svgwriter.library.charts._parts</a></li>
-<li><a href="svgwriter/library/charts/_pie.html">svgwriter.library.charts._pie</a></li>
-<li><a href="svgwriter/library/charts/_plot.html">svgwriter.library.charts._plot</a></li>
-<li><a href="svgwriter/library/charts/_scatter.html">svgwriter.library.charts._scatter</a></li>
-<li><a href="svgwriter/library/code/_block.html">svgwriter.library.code._block</a></li>
-<li><a href="svgwriter/library/code/_highlight.html">svgwriter.library.code._highlight</a></li>
-<li><a href="svgwriter/library/colors.html">svgwriter.library.colors</a></li>
-<li><a href="svgwriter/library/components.html">svgwriter.library.components</a></li>
-<li><a href="svgwriter/library/effects/_elements.html">svgwriter.library.effects._elements</a></li>
-<li><a href="svgwriter/library/effects/_finishes.html">svgwriter.library.effects._finishes</a></li>
-<li><a href="svgwriter/library/effects/_looks.html">svgwriter.library.effects._looks</a></li>
-<li><a href="svgwriter/library/effects/_materials.html">svgwriter.library.effects._materials</a></li>
-<li><a href="svgwriter/library/filters/_css.html">svgwriter.library.filters._css</a></li>
-<li><a href="svgwriter/library/filters/_distortions.html">svgwriter.library.filters._distortions</a></li>
-<li><a href="svgwriter/library/filters/_edges.html">svgwriter.library.filters._edges</a></li>
-<li><a href="svgwriter/library/filters/_lights.html">svgwriter.library.filters._lights</a></li>
-<li><a href="svgwriter/library/filters/_looks.html">svgwriter.library.filters._looks</a></li>
-<li><a href="svgwriter/library/filters/_photo.html">svgwriter.library.filters._photo</a></li>
-<li><a href="svgwriter/library/filters/_shadows.html">svgwriter.library.filters._shadows</a></li>
-<li><a href="svgwriter/library/filters/_surface.html">svgwriter.library.filters._surface</a></li>
-<li><a href="svgwriter/library/fonts/_emoji.html">svgwriter.library.fonts._emoji</a></li>
-<li><a href="svgwriter/library/fonts/_fetch.html">svgwriter.library.fonts._fetch</a></li>
-<li><a href="svgwriter/library/fonts/builder.html">svgwriter.library.fonts.builder</a></li>
-<li><a href="svgwriter/library/geo/_draw.html">svgwriter.library.geo._draw</a></li>
-<li><a href="svgwriter/library/geo/_furniture.html">svgwriter.library.geo._furniture</a></li>
-<li><a href="svgwriter/library/geo/_map.html">svgwriter.library.geo._map</a></li>
-<li><a href="svgwriter/library/geo/_map_data.html">svgwriter.library.geo._map_data</a></li>
-<li><a href="svgwriter/library/geo/_place.html">svgwriter.library.geo._place</a></li>
-<li><a href="svgwriter/library/geo/_projection.html">svgwriter.library.geo._projection</a></li>
-<li><a href="svgwriter/library/geo/_shapes.html">svgwriter.library.geo._shapes</a></li>
-<li><a href="svgwriter/library/geo/_wkt.html">svgwriter.library.geo._wkt</a></li>
-<li><a href="svgwriter/library/gradients/_library.html">svgwriter.library.gradients._library</a></li>
-<li><a href="svgwriter/library/gradients/_scenes.html">svgwriter.library.gradients._scenes</a></li>
-<li><a href="svgwriter/library/graphs/_draw.html">svgwriter.library.graphs._draw</a></li>
-<li><a href="svgwriter/library/interactions.html">svgwriter.library.interactions</a></li>
-<li><a href="svgwriter/library/interpolators.html">svgwriter.library.interpolators</a></li>
-<li><a href="svgwriter/library/markers/_diagram.html">svgwriter.library.markers._diagram</a></li>
-<li><a href="svgwriter/library/markers/_library.html">svgwriter.library.markers._library</a></li>
-<li><a href="svgwriter/library/math/_equation.html">svgwriter.library.math._equation</a></li>
-<li><a href="svgwriter/library/math/_typeset.html">svgwriter.library.math._typeset</a></li>
-<li><a href="svgwriter/library/mockups.html">svgwriter.library.mockups</a></li>
-<ul><li><a href="svgwriter/library/mockups/_browser.html">svgwriter.library.mockups._browser</a></li>
-<li><a href="svgwriter/library/mockups/_devices.html">svgwriter.library.mockups._devices</a></li>
-<li><a href="svgwriter/library/mockups/_editor.html">svgwriter.library.mockups._editor</a></li>
-<li><a href="svgwriter/library/mockups/_mockup.html">svgwriter.library.mockups._mockup</a></li>
-<li><a href="svgwriter/library/mockups/_phone.html">svgwriter.library.mockups._phone</a></li>
-<li><a href="svgwriter/library/mockups/_terminal.html">svgwriter.library.mockups._terminal</a></li>
-<li><a href="svgwriter/library/mockups/_window.html">svgwriter.library.mockups._window</a></li>
-</ul><li><a href="svgwriter/library/paths/_classes.html">svgwriter.library.paths._classes</a></li>
-<li><a href="svgwriter/library/paths/_figures.html">svgwriter.library.paths._figures</a></li>
-<li><a href="svgwriter/library/paths/_functions.html">svgwriter.library.paths._functions</a></li>
-<li><a href="svgwriter/library/paths/_lines.html">svgwriter.library.paths._lines</a></li>
-<li><a href="svgwriter/library/paths/_parametric.html">svgwriter.library.paths._parametric</a></li>
-<li><a href="svgwriter/library/paths/_shapes.html">svgwriter.library.paths._shapes</a></li>
-<li><a href="svgwriter/library/paths/_symbols.html">svgwriter.library.paths._symbols</a></li>
-<li><a href="svgwriter/library/patterns/_geometric.html">svgwriter.library.patterns._geometric</a></li>
-<li><a href="svgwriter/library/patterns/_organic.html">svgwriter.library.patterns._organic</a></li>
-<li><a href="svgwriter/library/patterns/_textures.html">svgwriter.library.patterns._textures</a></li>
-<li><a href="svgwriter/library/patterns/_tiling.html">svgwriter.library.patterns._tiling</a></li>
-<li><a href="svgwriter/library/registry.html">svgwriter.library.registry</a></li>
-<li><a href="svgwriter/library/scene3d/_placement.html">svgwriter.library.scene3d._placement</a></li>
-<li><a href="svgwriter/library/scene3d/bbox.html">svgwriter.library.scene3d.bbox</a></li>
-<li><a href="svgwriter/library/scene3d/camera.html">svgwriter.library.scene3d.camera</a></li>
-<li><a href="svgwriter/library/scene3d/formats/_base.html">svgwriter.library.scene3d.formats._base</a></li>
-<li><a href="svgwriter/library/scene3d/formats/_gltf.html">svgwriter.library.scene3d.formats._gltf</a></li>
-<li><a href="svgwriter/library/scene3d/formats/_obj.html">svgwriter.library.scene3d.formats._obj</a></li>
-<li><a href="svgwriter/library/scene3d/formats/_off.html">svgwriter.library.scene3d.formats._off</a></li>
-<li><a href="svgwriter/library/scene3d/formats/_ply.html">svgwriter.library.scene3d.formats._ply</a></li>
-<li><a href="svgwriter/library/scene3d/formats/_stl.html">svgwriter.library.scene3d.formats._stl</a></li>
-<li><a href="svgwriter/library/scene3d/ground.html">svgwriter.library.scene3d.ground</a></li>
-<li><a href="svgwriter/library/scene3d/label.html">svgwriter.library.scene3d.label</a></li>
-<li><a href="svgwriter/library/scene3d/layout.html">svgwriter.library.scene3d.layout</a></li>
-<li><a href="svgwriter/library/scene3d/materials.html">svgwriter.library.scene3d.materials</a></li>
-<li><a href="svgwriter/library/scene3d/mesh.html">svgwriter.library.scene3d.mesh</a></li>
-<ul><li><a href="svgwriter/library/scene3d/mesh/_arrow.html">svgwriter.library.scene3d.mesh._arrow</a></li>
-<li><a href="svgwriter/library/scene3d/mesh/_extrude.html">svgwriter.library.scene3d.mesh._extrude</a></li>
-<li><a href="svgwriter/library/scene3d/mesh/primitives.html">svgwriter.library.scene3d.mesh.primitives</a></li>
-</ul><li><a href="svgwriter/library/scene3d/model.html">svgwriter.library.scene3d.model</a></li>
-<li><a href="svgwriter/library/scene3d/renderers.html">svgwriter.library.scene3d.renderers</a></li>
-<li><a href="svgwriter/library/scene3d/view.html">svgwriter.library.scene3d.view</a></li>
-<li><a href="svgwriter/library/scene3d/world.html">svgwriter.library.scene3d.world</a></li>
-<li><a href="svgwriter/library/ui.html">svgwriter.library.ui</a></li>
-<ul><li><a href="svgwriter/library/ui/_card.html">svgwriter.library.ui._card</a></li>
-<li><a href="svgwriter/library/ui/_controls.html">svgwriter.library.ui._controls</a></li>
-<li><a href="svgwriter/library/ui/_data.html">svgwriter.library.ui._data</a></li>
-<li><a href="svgwriter/library/ui/_labels.html">svgwriter.library.ui._labels</a></li>
-<li><a href="svgwriter/library/ui/_messages.html">svgwriter.library.ui._messages</a></li>
-<li><a href="svgwriter/library/ui/_meters.html">svgwriter.library.ui._meters</a></li>
-<li><a href="svgwriter/library/ui/_navigation.html">svgwriter.library.ui._navigation</a></li>
-</ul><li><a href="svgwriter/model/attributes/cascade.html">svgwriter.model.attributes.cascade</a></li>
-<li><a href="svgwriter/model/attributes/descriptors.html">svgwriter.model.attributes.descriptors</a></li>
-<li><a href="svgwriter/model/attributes/dimensions.html">svgwriter.model.attributes.dimensions</a></li>
-<li><a href="svgwriter/model/attributes/names.html">svgwriter.model.attributes.names</a></li>
-<li><a href="svgwriter/model/attributes/protocols.html">svgwriter.model.attributes.protocols</a></li>
-<li><a href="svgwriter/model/attributes/reference.html">svgwriter.model.attributes.reference</a></li>
-<li><a href="svgwriter/model/attributes/rules.html">svgwriter.model.attributes.rules</a></li>
-<li><a href="svgwriter/model/attributes/style.html">svgwriter.model.attributes.style</a></li>
-<li><a href="svgwriter/model/attributes/values.html">svgwriter.model.attributes.values</a></li>
-<li><a href="svgwriter/model/attributes/viewbox.html">svgwriter.model.attributes.viewbox</a></li>
-<li><a href="svgwriter/model/batch/_batch.html">svgwriter.model.batch._batch</a></li>
-<li><a href="svgwriter/model/batch/_factories.html">svgwriter.model.batch._factories</a></li>
-<li><a href="svgwriter/model/batch/_motion.html">svgwriter.model.batch._motion</a></li>
-<li><a href="svgwriter/model/batch/_paint.html">svgwriter.model.batch._paint</a></li>
-<li><a href="svgwriter/model/color/_registry.html">svgwriter.model.color._registry</a></li>
-<li><a href="svgwriter/model/color/_space_arrays.html">svgwriter.model.color._space_arrays</a></li>
-<li><a href="svgwriter/model/color/color.html">svgwriter.model.color.color</a></li>
-<li><a href="svgwriter/model/color/colormap.html">svgwriter.model.color.colormap</a></li>
-<li><a href="svgwriter/model/color/paint.html">svgwriter.model.color.paint</a></li>
-<li><a href="svgwriter/model/elements/_behavior/_convert.html">svgwriter.model.elements._behavior._convert</a></li>
-<li><a href="svgwriter/model/elements/_behavior/_geometry.html">svgwriter.model.elements._behavior._geometry</a></li>
-<li><a href="svgwriter/model/elements/_behavior/_presentation.html">svgwriter.model.elements._behavior._presentation</a></li>
-<li><a href="svgwriter/model/elements/_behavior/_transformable.html">svgwriter.model.elements._behavior._transformable</a></li>
-<li><a href="svgwriter/model/elements/_motion.html">svgwriter.model.elements._motion</a></li>
-<li><a href="svgwriter/model/elements/animation/_color_transform.html">svgwriter.model.elements.animation._color_transform</a></li>
-<li><a href="svgwriter/model/elements/animation/_easing.html">svgwriter.model.elements.animation._easing</a></li>
-<li><a href="svgwriter/model/elements/animation/_elements.html">svgwriter.model.elements.animation._elements</a></li>
-<li><a href="svgwriter/model/elements/animation/_keywords.html">svgwriter.model.elements.animation._keywords</a></li>
-<li><a href="svgwriter/model/elements/animation/_motion.html">svgwriter.model.elements.animation._motion</a></li>
-<li><a href="svgwriter/model/elements/core/_element.html">svgwriter.model.elements.core._element</a></li>
-<li><a href="svgwriter/model/elements/filters/_channels.html">svgwriter.model.elements.filters._channels</a></li>
-<li><a href="svgwriter/model/elements/filters/_component.html">svgwriter.model.elements.filters._component</a></li>
-<li><a href="svgwriter/model/elements/filters/_compositing.html">svgwriter.model.elements.filters._compositing</a></li>
-<li><a href="svgwriter/model/elements/filters/_convolve.html">svgwriter.model.elements.filters._convolve</a></li>
-<li><a href="svgwriter/model/elements/filters/_displacement.html">svgwriter.model.elements.filters._displacement</a></li>
-<li><a href="svgwriter/model/elements/filters/_effects.html">svgwriter.model.elements.filters._effects</a></li>
-<li><a href="svgwriter/model/elements/filters/_filter.html">svgwriter.model.elements.filters._filter</a></li>
-<li><a href="svgwriter/model/elements/filters/_flood.html">svgwriter.model.elements.filters._flood</a></li>
-<li><a href="svgwriter/model/elements/filters/_merge.html">svgwriter.model.elements.filters._merge</a></li>
-<li><a href="svgwriter/model/elements/filters/_offset.html">svgwriter.model.elements.filters._offset</a></li>
-<li><a href="svgwriter/model/elements/filters/_shading.html">svgwriter.model.elements.filters._shading</a></li>
-<li><a href="svgwriter/model/elements/filters/_turbulence.html">svgwriter.model.elements.filters._turbulence</a></li>
-<li><a href="svgwriter/model/elements/filters/base.html">svgwriter.model.elements.filters.base</a></li>
-<li><a href="svgwriter/model/elements/filters/lighting.html">svgwriter.model.elements.filters.lighting</a></li>
-<li><a href="svgwriter/model/elements/filters/transfer.html">svgwriter.model.elements.filters.transfer</a></li>
-<li><a href="svgwriter/model/elements/paint/_clip.html">svgwriter.model.elements.paint._clip</a></li>
-<li><a href="svgwriter/model/elements/paint/_linear.html">svgwriter.model.elements.paint._linear</a></li>
-<li><a href="svgwriter/model/elements/paint/_marker.html">svgwriter.model.elements.paint._marker</a></li>
-<li><a href="svgwriter/model/elements/paint/_pattern.html">svgwriter.model.elements.paint._pattern</a></li>
-<li><a href="svgwriter/model/elements/paint/_radial.html">svgwriter.model.elements.paint._radial</a></li>
-<li><a href="svgwriter/model/elements/paint/_servers.html">svgwriter.model.elements.paint._servers</a></li>
-<li><a href="svgwriter/model/elements/shapes/_base.html">svgwriter.model.elements.shapes._base</a></li>
-<li><a href="svgwriter/model/elements/shapes/_circle.html">svgwriter.model.elements.shapes._circle</a></li>
-<li><a href="svgwriter/model/elements/shapes/_connector.html">svgwriter.model.elements.shapes._connector</a></li>
-<li><a href="svgwriter/model/elements/shapes/_ellipse.html">svgwriter.model.elements.shapes._ellipse</a></li>
-<li><a href="svgwriter/model/elements/shapes/_line.html">svgwriter.model.elements.shapes._line</a></li>
-<li><a href="svgwriter/model/elements/shapes/_nodes.html">svgwriter.model.elements.shapes._nodes</a></li>
-<li><a href="svgwriter/model/elements/shapes/_path.html">svgwriter.model.elements.shapes._path</a></li>
-<li><a href="svgwriter/model/elements/shapes/_poly.html">svgwriter.model.elements.shapes._poly</a></li>
-<li><a href="svgwriter/model/elements/shapes/_polygon.html">svgwriter.model.elements.shapes._polygon</a></li>
-<li><a href="svgwriter/model/elements/shapes/_rect.html">svgwriter.model.elements.shapes._rect</a></li>
-<li><a href="svgwriter/model/elements/structure/_containers.html">svgwriter.model.elements.structure._containers</a></li>
-<li><a href="svgwriter/model/elements/structure/_descriptive.html">svgwriter.model.elements.structure._descriptive</a></li>
-<li><a href="svgwriter/model/elements/structure/_external.html">svgwriter.model.elements.structure._external</a></li>
-<li><a href="svgwriter/model/elements/structure/_image.html">svgwriter.model.elements.structure._image</a></li>
-<li><a href="svgwriter/model/elements/structure/_link.html">svgwriter.model.elements.structure._link</a></li>
-<li><a href="svgwriter/model/elements/structure/_pixels.html">svgwriter.model.elements.structure._pixels</a></li>
-<li><a href="svgwriter/model/elements/structure/_svg.html">svgwriter.model.elements.structure._svg</a></li>
-<li><a href="svgwriter/model/elements/structure/_symbol.html">svgwriter.model.elements.structure._symbol</a></li>
-<li><a href="svgwriter/model/elements/text/_altglyph.html">svgwriter.model.elements.text._altglyph</a></li>
-<li><a href="svgwriter/model/elements/text/_character.html">svgwriter.model.elements.text._character</a></li>
-<li><a href="svgwriter/model/elements/text/_fontface.html">svgwriter.model.elements.text._fontface</a></li>
-<li><a href="svgwriter/model/elements/text/_fonts.html">svgwriter.model.elements.text._fonts</a></li>
-<li><a href="svgwriter/model/elements/text/_glyphs.html">svgwriter.model.elements.text._glyphs</a></li>
-<li><a href="svgwriter/model/elements/text/_selection.html">svgwriter.model.elements.text._selection</a></li>
-<li><a href="svgwriter/model/elements/text/_spans.html">svgwriter.model.elements.text._spans</a></li>
-<li><a href="svgwriter/model/elements/text/_text.html">svgwriter.model.elements.text._text</a></li>
-<li><a href="svgwriter/model/elements/text/_textpath.html">svgwriter.model.elements.text._textpath</a></li>
-<li><a href="svgwriter/model/layout/_callout.html">svgwriter.model.layout._callout</a></li>
-<li><a href="svgwriter/model/layout/_cascade.html">svgwriter.model.layout._cascade</a></li>
-<li><a href="svgwriter/model/layout/_grid.html">svgwriter.model.layout._grid</a></li>
-<li><a href="svgwriter/model/layout/_layout.html">svgwriter.model.layout._layout</a></li>
-<li><a href="svgwriter/model/layout/_overlay.html">svgwriter.model.layout._overlay</a></li>
-<li><a href="svgwriter/model/layout/_pass.html">svgwriter.model.layout._pass</a></li>
-<li><a href="svgwriter/model/layout/_spacer.html">svgwriter.model.layout._spacer</a></li>
-<li><a href="svgwriter/model/layout/_stack.html">svgwriter.model.layout._stack</a></li>
-<li><a href="svgwriter/model/layout/_text.html">svgwriter.model.layout._text</a></li>
-<li><a href="svgwriter/model/pathdata/_command_forms.html">svgwriter.model.pathdata._command_forms</a></li>
-<li><a href="svgwriter/model/pathdata/arc.html">svgwriter.model.pathdata.arc</a></li>
-<li><a href="svgwriter/model/pathdata/commands.html">svgwriter.model.pathdata.commands</a></li>
-<li><a href="svgwriter/model/pathdata/data.html">svgwriter.model.pathdata.data</a></li>
-<li><a href="svgwriter/model/pathdata/frame.html">svgwriter.model.pathdata.frame</a></li>
-<li><a href="svgwriter/model/pathdata/parser.html">svgwriter.model.pathdata.parser</a></li>
-<li><a href="svgwriter/model/theme/data.html">svgwriter.model.theme.data</a></li>
-<li><a href="svgwriter/model/theme/fonts.html">svgwriter.model.theme.fonts</a></li>
-<li><a href="svgwriter/model/theme/palette.html">svgwriter.model.theme.palette</a></li>
-<li><a href="svgwriter/model/theme/scopes.html">svgwriter.model.theme.scopes</a></li>
-<li><a href="svgwriter/model/theme/sheet.html">svgwriter.model.theme.sheet</a></li>
-<li><a href="svgwriter/model/theme/theme.html">svgwriter.model.theme.theme</a></li>
-<li><a href="svgwriter/model/transform/matrix.html">svgwriter.model.transform.matrix</a></li>
-<li><a href="svgwriter/model/transform/matrix3d.html">svgwriter.model.transform.matrix3d</a></li>
-<li><a href="svgwriter/model/transform/ops.html">svgwriter.model.transform.ops</a></li>
-<li><a href="svgwriter/model/transform/transform.html">svgwriter.model.transform.transform</a></li>
-<li><a href="svgwriter/model/units/_default.html">svgwriter.model.units._default</a></li>
-<li><a href="svgwriter/model/units/_factories.html">svgwriter.model.units._factories</a></li>
-<li><a href="svgwriter/model/units/angles.html">svgwriter.model.units.angles</a></li>
-<li><a href="svgwriter/model/units/lengths.html">svgwriter.model.units.lengths</a></li>
-<li><a href="svgwriter/model/units/quantities.html">svgwriter.model.units.quantities</a></li>
-<li><a href="svgwriter/model/units/sizes.html">svgwriter.model.units.sizes</a></li>
-<li><a href="svgwriter/motion/video/_animation.html">svgwriter.motion.video._animation</a></li>
-<li><a href="svgwriter/motion/video/_backends.html">svgwriter.motion.video._backends</a></li>
-<li><a href="svgwriter/motion/video/_cache.html">svgwriter.motion.video._cache</a></li>
-<li><a href="svgwriter/motion/video/_element.html">svgwriter.motion.video._element</a></li>
-<li><a href="svgwriter/motion/video/_ffmpeg.html">svgwriter.motion.video._ffmpeg</a></li>
-<li><a href="svgwriter/motion/video/_footage.html">svgwriter.motion.video._footage</a></li>
-<li><a href="svgwriter/motion/video/_frames.html">svgwriter.motion.video._frames</a></li>
-<li><a href="svgwriter/motion/video/_loader.html">svgwriter.motion.video._loader</a></li>
-<li><a href="svgwriter/motion/video/_scene.html">svgwriter.motion.video._scene</a></li>
-<li><a href="svgwriter/motion/video/per_frame.html">svgwriter.motion.video.per_frame</a></li>
-<li><a href="svgwriter/ops/_path_effects.html">svgwriter.ops._path_effects</a></li>
-<li><a href="svgwriter/ops/_render.html">svgwriter.ops._render</a></li>
-<li><a href="svgwriter/ops/_skia.html">svgwriter.ops._skia</a></li>
-<li><a href="svgwriter/ops/_strokes.html">svgwriter.ops._strokes</a></li>
-<li><a href="svgwriter/ops/_text/_faces.html">svgwriter.ops._text._faces</a></li>
-<li><a href="svgwriter/ops/_text_ops.html">svgwriter.ops._text_ops</a></li>
-<li><a href="svgwriter/ops/along.html">svgwriter.ops.along</a></li>
-<li><a href="svgwriter/ops/boolean.html">svgwriter.ops.boolean</a></li>
-<li><a href="svgwriter/ops/composite.html">svgwriter.ops.composite</a></li>
-<li><a href="svgwriter/ops/corners.html">svgwriter.ops.corners</a></li>
-<li><a href="svgwriter/ops/interpolate.html">svgwriter.ops.interpolate</a></li>
-<li><a href="svgwriter/ops/measure.html">svgwriter.ops.measure</a></li>
-<li><a href="svgwriter/ops/offset.html">svgwriter.ops.offset</a></li>
-<li><a href="svgwriter/ops/parallel.html">svgwriter.ops.parallel</a></li>
-<li><a href="svgwriter/ops/silhouette.html">svgwriter.ops.silhouette</a></li>
-<li><a href="svgwriter/ops/smooth.html">svgwriter.ops.smooth</a></li>
-<li><a href="svgwriter/ops/typeface.html">svgwriter.ops.typeface</a></li>
-<li><a href="svgwriter/ops/wireframe.html">svgwriter.ops.wireframe</a></li>
-<li><a href="svgwriter/tools/cli.html">svgwriter.tools.cli</a></li>
-<li><a href="svgwriter/tools/clipboard/_api.html">svgwriter.tools.clipboard._api</a></li>
-<li><a href="svgwriter/tools/clipboard/_clip.html">svgwriter.tools.clipboard._clip</a></li>
-<li><a href="svgwriter/tools/clipboard/_format.html">svgwriter.tools.clipboard._format</a></li>
-<li><a href="svgwriter/tools/host/_core.html">svgwriter.tools.host._core</a></li>
-<li><a href="svgwriter/tools/project/_config.html">svgwriter.tools.project._config</a></li>
-<li><a href="svgwriter/tools/project/_gallery.html">svgwriter.tools.project._gallery</a></li>
-<li><a href="svgwriter/tools/project/_presets.html">svgwriter.tools.project._presets</a></li>
-<li><a href="svgwriter/tools/project/_project.html">svgwriter.tools.project._project</a></li>
-<li><a href="svgwriter/tools/show/_show.html">svgwriter.tools.show._show</a></li>
-<li><a href="svgwriter/tools/show/_tab.html">svgwriter.tools.show._tab</a></li>
-<li><a href="svgwriter/tools/widgets/_choices.html">svgwriter.tools.widgets._choices</a></li>
-<li><a href="svgwriter/tools/widgets/_control.html">svgwriter.tools.widgets._control</a></li>
-<li><a href="svgwriter/tools/widgets/_infer.html">svgwriter.tools.widgets._infer</a></li>
-<li><a href="svgwriter/tools/widgets/_interact.html">svgwriter.tools.widgets._interact</a></li>
-<li><a href="svgwriter/tools/widgets/_numbers.html">svgwriter.tools.widgets._numbers</a></li>
-<li><a href="svgwriter/tools/widgets/_recorder.html">svgwriter.tools.widgets._recorder</a></li>
-<li><a href="svgwriter/tools/widgets/_sweep.html">svgwriter.tools.widgets._sweep</a></li>
-<li><a href="svgwriter/types.html">svgwriter.types</a></li>
+<ul><li><a href="vecscript/_document/guides.html">vecscript._document.guides</a></li>
+<li><a href="vecscript/_internal/_component.html">vecscript._internal._component</a></li>
+<li><a href="vecscript/_internal/_editor.html">vecscript._internal._editor</a></li>
+<li><a href="vecscript/_internal/_enums.html">vecscript._internal._enums</a></li>
+<li><a href="vecscript/_internal/_errors.html">vecscript._internal._errors</a></li>
+<li><a href="vecscript/_internal/_generation.html">vecscript._internal._generation</a></li>
+<li><a href="vecscript/_internal/_platform/_capabilities.html">vecscript._internal._platform._capabilities</a></li>
+<li><a href="vecscript/_internal/_presets/_events.html">vecscript._internal._presets._events</a></li>
+<li><a href="vecscript/_internal/_registry.html">vecscript._internal._registry</a></li>
+<li><a href="vecscript/document.html">vecscript.document</a></li>
+<li><a href="vecscript/formats/_format.html">vecscript.formats._format</a></li>
+<li><a href="vecscript/formats/inkscape/_hints.html">vecscript.formats.inkscape._hints</a></li>
+<li><a href="vecscript/formats/io/_async.html">vecscript.formats.io._async</a></li>
+<li><a href="vecscript/formats/io/options.html">vecscript.formats.io.options</a></li>
+<li><a href="vecscript/formats/io/parser.html">vecscript.formats.io.parser</a></li>
+<li><a href="vecscript/formats/io/writer.html">vecscript.formats.io.writer</a></li>
+<li><a href="vecscript/library/charts/_charts.html">vecscript.library.charts._charts</a></li>
+<li><a href="vecscript/library/charts/_layered.html">vecscript.library.charts._layered</a></li>
+<li><a href="vecscript/library/charts/_notes.html">vecscript.library.charts._notes</a></li>
+<li><a href="vecscript/library/charts/_parts.html">vecscript.library.charts._parts</a></li>
+<li><a href="vecscript/library/charts/_pie.html">vecscript.library.charts._pie</a></li>
+<li><a href="vecscript/library/charts/_plot.html">vecscript.library.charts._plot</a></li>
+<li><a href="vecscript/library/charts/_scatter.html">vecscript.library.charts._scatter</a></li>
+<li><a href="vecscript/library/code/_block.html">vecscript.library.code._block</a></li>
+<li><a href="vecscript/library/code/_highlight.html">vecscript.library.code._highlight</a></li>
+<li><a href="vecscript/library/colors.html">vecscript.library.colors</a></li>
+<li><a href="vecscript/library/components.html">vecscript.library.components</a></li>
+<li><a href="vecscript/library/effects/_elements.html">vecscript.library.effects._elements</a></li>
+<li><a href="vecscript/library/effects/_finishes.html">vecscript.library.effects._finishes</a></li>
+<li><a href="vecscript/library/effects/_looks.html">vecscript.library.effects._looks</a></li>
+<li><a href="vecscript/library/effects/_materials.html">vecscript.library.effects._materials</a></li>
+<li><a href="vecscript/library/filters/_css.html">vecscript.library.filters._css</a></li>
+<li><a href="vecscript/library/filters/_distortions.html">vecscript.library.filters._distortions</a></li>
+<li><a href="vecscript/library/filters/_edges.html">vecscript.library.filters._edges</a></li>
+<li><a href="vecscript/library/filters/_lights.html">vecscript.library.filters._lights</a></li>
+<li><a href="vecscript/library/filters/_looks.html">vecscript.library.filters._looks</a></li>
+<li><a href="vecscript/library/filters/_photo.html">vecscript.library.filters._photo</a></li>
+<li><a href="vecscript/library/filters/_shadows.html">vecscript.library.filters._shadows</a></li>
+<li><a href="vecscript/library/filters/_surface.html">vecscript.library.filters._surface</a></li>
+<li><a href="vecscript/library/fonts/_emoji.html">vecscript.library.fonts._emoji</a></li>
+<li><a href="vecscript/library/fonts/_fetch.html">vecscript.library.fonts._fetch</a></li>
+<li><a href="vecscript/library/fonts/builder.html">vecscript.library.fonts.builder</a></li>
+<li><a href="vecscript/library/geo/_draw.html">vecscript.library.geo._draw</a></li>
+<li><a href="vecscript/library/geo/_furniture.html">vecscript.library.geo._furniture</a></li>
+<li><a href="vecscript/library/geo/_map.html">vecscript.library.geo._map</a></li>
+<li><a href="vecscript/library/geo/_map_data.html">vecscript.library.geo._map_data</a></li>
+<li><a href="vecscript/library/geo/_place.html">vecscript.library.geo._place</a></li>
+<li><a href="vecscript/library/geo/_projection.html">vecscript.library.geo._projection</a></li>
+<li><a href="vecscript/library/geo/_shapes.html">vecscript.library.geo._shapes</a></li>
+<li><a href="vecscript/library/geo/_wkt.html">vecscript.library.geo._wkt</a></li>
+<li><a href="vecscript/library/gradients/_library.html">vecscript.library.gradients._library</a></li>
+<li><a href="vecscript/library/gradients/_scenes.html">vecscript.library.gradients._scenes</a></li>
+<li><a href="vecscript/library/graphs/_draw.html">vecscript.library.graphs._draw</a></li>
+<li><a href="vecscript/library/interactions.html">vecscript.library.interactions</a></li>
+<li><a href="vecscript/library/interpolators.html">vecscript.library.interpolators</a></li>
+<li><a href="vecscript/library/markers/_diagram.html">vecscript.library.markers._diagram</a></li>
+<li><a href="vecscript/library/markers/_library.html">vecscript.library.markers._library</a></li>
+<li><a href="vecscript/library/math/_equation.html">vecscript.library.math._equation</a></li>
+<li><a href="vecscript/library/math/_typeset.html">vecscript.library.math._typeset</a></li>
+<li><a href="vecscript/library/mockups.html">vecscript.library.mockups</a></li>
+<ul><li><a href="vecscript/library/mockups/_browser.html">vecscript.library.mockups._browser</a></li>
+<li><a href="vecscript/library/mockups/_devices.html">vecscript.library.mockups._devices</a></li>
+<li><a href="vecscript/library/mockups/_editor.html">vecscript.library.mockups._editor</a></li>
+<li><a href="vecscript/library/mockups/_mockup.html">vecscript.library.mockups._mockup</a></li>
+<li><a href="vecscript/library/mockups/_phone.html">vecscript.library.mockups._phone</a></li>
+<li><a href="vecscript/library/mockups/_terminal.html">vecscript.library.mockups._terminal</a></li>
+<li><a href="vecscript/library/mockups/_window.html">vecscript.library.mockups._window</a></li>
+</ul><li><a href="vecscript/library/paths/_classes.html">vecscript.library.paths._classes</a></li>
+<li><a href="vecscript/library/paths/_figures.html">vecscript.library.paths._figures</a></li>
+<li><a href="vecscript/library/paths/_functions.html">vecscript.library.paths._functions</a></li>
+<li><a href="vecscript/library/paths/_lines.html">vecscript.library.paths._lines</a></li>
+<li><a href="vecscript/library/paths/_parametric.html">vecscript.library.paths._parametric</a></li>
+<li><a href="vecscript/library/paths/_shapes.html">vecscript.library.paths._shapes</a></li>
+<li><a href="vecscript/library/paths/_symbols.html">vecscript.library.paths._symbols</a></li>
+<li><a href="vecscript/library/patterns/_geometric.html">vecscript.library.patterns._geometric</a></li>
+<li><a href="vecscript/library/patterns/_organic.html">vecscript.library.patterns._organic</a></li>
+<li><a href="vecscript/library/patterns/_textures.html">vecscript.library.patterns._textures</a></li>
+<li><a href="vecscript/library/patterns/_tiling.html">vecscript.library.patterns._tiling</a></li>
+<li><a href="vecscript/library/registry.html">vecscript.library.registry</a></li>
+<li><a href="vecscript/library/scene3d/_placement.html">vecscript.library.scene3d._placement</a></li>
+<li><a href="vecscript/library/scene3d/bbox.html">vecscript.library.scene3d.bbox</a></li>
+<li><a href="vecscript/library/scene3d/camera.html">vecscript.library.scene3d.camera</a></li>
+<li><a href="vecscript/library/scene3d/formats/_base.html">vecscript.library.scene3d.formats._base</a></li>
+<li><a href="vecscript/library/scene3d/formats/_gltf.html">vecscript.library.scene3d.formats._gltf</a></li>
+<li><a href="vecscript/library/scene3d/formats/_obj.html">vecscript.library.scene3d.formats._obj</a></li>
+<li><a href="vecscript/library/scene3d/formats/_off.html">vecscript.library.scene3d.formats._off</a></li>
+<li><a href="vecscript/library/scene3d/formats/_ply.html">vecscript.library.scene3d.formats._ply</a></li>
+<li><a href="vecscript/library/scene3d/formats/_stl.html">vecscript.library.scene3d.formats._stl</a></li>
+<li><a href="vecscript/library/scene3d/ground.html">vecscript.library.scene3d.ground</a></li>
+<li><a href="vecscript/library/scene3d/label.html">vecscript.library.scene3d.label</a></li>
+<li><a href="vecscript/library/scene3d/layout.html">vecscript.library.scene3d.layout</a></li>
+<li><a href="vecscript/library/scene3d/materials.html">vecscript.library.scene3d.materials</a></li>
+<li><a href="vecscript/library/scene3d/mesh.html">vecscript.library.scene3d.mesh</a></li>
+<ul><li><a href="vecscript/library/scene3d/mesh/_arrow.html">vecscript.library.scene3d.mesh._arrow</a></li>
+<li><a href="vecscript/library/scene3d/mesh/_extrude.html">vecscript.library.scene3d.mesh._extrude</a></li>
+<li><a href="vecscript/library/scene3d/mesh/primitives.html">vecscript.library.scene3d.mesh.primitives</a></li>
+</ul><li><a href="vecscript/library/scene3d/model.html">vecscript.library.scene3d.model</a></li>
+<li><a href="vecscript/library/scene3d/renderers.html">vecscript.library.scene3d.renderers</a></li>
+<li><a href="vecscript/library/scene3d/view.html">vecscript.library.scene3d.view</a></li>
+<li><a href="vecscript/library/scene3d/world.html">vecscript.library.scene3d.world</a></li>
+<li><a href="vecscript/library/ui.html">vecscript.library.ui</a></li>
+<ul><li><a href="vecscript/library/ui/_card.html">vecscript.library.ui._card</a></li>
+<li><a href="vecscript/library/ui/_controls.html">vecscript.library.ui._controls</a></li>
+<li><a href="vecscript/library/ui/_data.html">vecscript.library.ui._data</a></li>
+<li><a href="vecscript/library/ui/_labels.html">vecscript.library.ui._labels</a></li>
+<li><a href="vecscript/library/ui/_messages.html">vecscript.library.ui._messages</a></li>
+<li><a href="vecscript/library/ui/_meters.html">vecscript.library.ui._meters</a></li>
+<li><a href="vecscript/library/ui/_navigation.html">vecscript.library.ui._navigation</a></li>
+</ul><li><a href="vecscript/model/attributes/cascade.html">vecscript.model.attributes.cascade</a></li>
+<li><a href="vecscript/model/attributes/descriptors.html">vecscript.model.attributes.descriptors</a></li>
+<li><a href="vecscript/model/attributes/dimensions.html">vecscript.model.attributes.dimensions</a></li>
+<li><a href="vecscript/model/attributes/names.html">vecscript.model.attributes.names</a></li>
+<li><a href="vecscript/model/attributes/protocols.html">vecscript.model.attributes.protocols</a></li>
+<li><a href="vecscript/model/attributes/reference.html">vecscript.model.attributes.reference</a></li>
+<li><a href="vecscript/model/attributes/rules.html">vecscript.model.attributes.rules</a></li>
+<li><a href="vecscript/model/attributes/style.html">vecscript.model.attributes.style</a></li>
+<li><a href="vecscript/model/attributes/values.html">vecscript.model.attributes.values</a></li>
+<li><a href="vecscript/model/attributes/viewbox.html">vecscript.model.attributes.viewbox</a></li>
+<li><a href="vecscript/model/batch/_batch.html">vecscript.model.batch._batch</a></li>
+<li><a href="vecscript/model/batch/_factories.html">vecscript.model.batch._factories</a></li>
+<li><a href="vecscript/model/batch/_motion.html">vecscript.model.batch._motion</a></li>
+<li><a href="vecscript/model/batch/_paint.html">vecscript.model.batch._paint</a></li>
+<li><a href="vecscript/model/color/_registry.html">vecscript.model.color._registry</a></li>
+<li><a href="vecscript/model/color/_space_arrays.html">vecscript.model.color._space_arrays</a></li>
+<li><a href="vecscript/model/color/color.html">vecscript.model.color.color</a></li>
+<li><a href="vecscript/model/color/colormap.html">vecscript.model.color.colormap</a></li>
+<li><a href="vecscript/model/color/paint.html">vecscript.model.color.paint</a></li>
+<li><a href="vecscript/model/elements/_behavior/_convert.html">vecscript.model.elements._behavior._convert</a></li>
+<li><a href="vecscript/model/elements/_behavior/_geometry.html">vecscript.model.elements._behavior._geometry</a></li>
+<li><a href="vecscript/model/elements/_behavior/_presentation.html">vecscript.model.elements._behavior._presentation</a></li>
+<li><a href="vecscript/model/elements/_behavior/_transformable.html">vecscript.model.elements._behavior._transformable</a></li>
+<li><a href="vecscript/model/elements/_motion.html">vecscript.model.elements._motion</a></li>
+<li><a href="vecscript/model/elements/animation/_color_transform.html">vecscript.model.elements.animation._color_transform</a></li>
+<li><a href="vecscript/model/elements/animation/_easing.html">vecscript.model.elements.animation._easing</a></li>
+<li><a href="vecscript/model/elements/animation/_elements.html">vecscript.model.elements.animation._elements</a></li>
+<li><a href="vecscript/model/elements/animation/_keywords.html">vecscript.model.elements.animation._keywords</a></li>
+<li><a href="vecscript/model/elements/animation/_motion.html">vecscript.model.elements.animation._motion</a></li>
+<li><a href="vecscript/model/elements/core/_element.html">vecscript.model.elements.core._element</a></li>
+<li><a href="vecscript/model/elements/filters/_channels.html">vecscript.model.elements.filters._channels</a></li>
+<li><a href="vecscript/model/elements/filters/_component.html">vecscript.model.elements.filters._component</a></li>
+<li><a href="vecscript/model/elements/filters/_compositing.html">vecscript.model.elements.filters._compositing</a></li>
+<li><a href="vecscript/model/elements/filters/_convolve.html">vecscript.model.elements.filters._convolve</a></li>
+<li><a href="vecscript/model/elements/filters/_displacement.html">vecscript.model.elements.filters._displacement</a></li>
+<li><a href="vecscript/model/elements/filters/_effects.html">vecscript.model.elements.filters._effects</a></li>
+<li><a href="vecscript/model/elements/filters/_filter.html">vecscript.model.elements.filters._filter</a></li>
+<li><a href="vecscript/model/elements/filters/_flood.html">vecscript.model.elements.filters._flood</a></li>
+<li><a href="vecscript/model/elements/filters/_merge.html">vecscript.model.elements.filters._merge</a></li>
+<li><a href="vecscript/model/elements/filters/_offset.html">vecscript.model.elements.filters._offset</a></li>
+<li><a href="vecscript/model/elements/filters/_shading.html">vecscript.model.elements.filters._shading</a></li>
+<li><a href="vecscript/model/elements/filters/_turbulence.html">vecscript.model.elements.filters._turbulence</a></li>
+<li><a href="vecscript/model/elements/filters/base.html">vecscript.model.elements.filters.base</a></li>
+<li><a href="vecscript/model/elements/filters/lighting.html">vecscript.model.elements.filters.lighting</a></li>
+<li><a href="vecscript/model/elements/filters/transfer.html">vecscript.model.elements.filters.transfer</a></li>
+<li><a href="vecscript/model/elements/paint/_clip.html">vecscript.model.elements.paint._clip</a></li>
+<li><a href="vecscript/model/elements/paint/_linear.html">vecscript.model.elements.paint._linear</a></li>
+<li><a href="vecscript/model/elements/paint/_marker.html">vecscript.model.elements.paint._marker</a></li>
+<li><a href="vecscript/model/elements/paint/_pattern.html">vecscript.model.elements.paint._pattern</a></li>
+<li><a href="vecscript/model/elements/paint/_radial.html">vecscript.model.elements.paint._radial</a></li>
+<li><a href="vecscript/model/elements/paint/_servers.html">vecscript.model.elements.paint._servers</a></li>
+<li><a href="vecscript/model/elements/shapes/_base.html">vecscript.model.elements.shapes._base</a></li>
+<li><a href="vecscript/model/elements/shapes/_circle.html">vecscript.model.elements.shapes._circle</a></li>
+<li><a href="vecscript/model/elements/shapes/_connector.html">vecscript.model.elements.shapes._connector</a></li>
+<li><a href="vecscript/model/elements/shapes/_ellipse.html">vecscript.model.elements.shapes._ellipse</a></li>
+<li><a href="vecscript/model/elements/shapes/_line.html">vecscript.model.elements.shapes._line</a></li>
+<li><a href="vecscript/model/elements/shapes/_nodes.html">vecscript.model.elements.shapes._nodes</a></li>
+<li><a href="vecscript/model/elements/shapes/_path.html">vecscript.model.elements.shapes._path</a></li>
+<li><a href="vecscript/model/elements/shapes/_poly.html">vecscript.model.elements.shapes._poly</a></li>
+<li><a href="vecscript/model/elements/shapes/_polygon.html">vecscript.model.elements.shapes._polygon</a></li>
+<li><a href="vecscript/model/elements/shapes/_rect.html">vecscript.model.elements.shapes._rect</a></li>
+<li><a href="vecscript/model/elements/structure/_containers.html">vecscript.model.elements.structure._containers</a></li>
+<li><a href="vecscript/model/elements/structure/_descriptive.html">vecscript.model.elements.structure._descriptive</a></li>
+<li><a href="vecscript/model/elements/structure/_external.html">vecscript.model.elements.structure._external</a></li>
+<li><a href="vecscript/model/elements/structure/_image.html">vecscript.model.elements.structure._image</a></li>
+<li><a href="vecscript/model/elements/structure/_link.html">vecscript.model.elements.structure._link</a></li>
+<li><a href="vecscript/model/elements/structure/_pixels.html">vecscript.model.elements.structure._pixels</a></li>
+<li><a href="vecscript/model/elements/structure/_svg.html">vecscript.model.elements.structure._svg</a></li>
+<li><a href="vecscript/model/elements/structure/_symbol.html">vecscript.model.elements.structure._symbol</a></li>
+<li><a href="vecscript/model/elements/text/_altglyph.html">vecscript.model.elements.text._altglyph</a></li>
+<li><a href="vecscript/model/elements/text/_character.html">vecscript.model.elements.text._character</a></li>
+<li><a href="vecscript/model/elements/text/_fontface.html">vecscript.model.elements.text._fontface</a></li>
+<li><a href="vecscript/model/elements/text/_fonts.html">vecscript.model.elements.text._fonts</a></li>
+<li><a href="vecscript/model/elements/text/_glyphs.html">vecscript.model.elements.text._glyphs</a></li>
+<li><a href="vecscript/model/elements/text/_selection.html">vecscript.model.elements.text._selection</a></li>
+<li><a href="vecscript/model/elements/text/_spans.html">vecscript.model.elements.text._spans</a></li>
+<li><a href="vecscript/model/elements/text/_text.html">vecscript.model.elements.text._text</a></li>
+<li><a href="vecscript/model/elements/text/_textpath.html">vecscript.model.elements.text._textpath</a></li>
+<li><a href="vecscript/model/layout/_callout.html">vecscript.model.layout._callout</a></li>
+<li><a href="vecscript/model/layout/_cascade.html">vecscript.model.layout._cascade</a></li>
+<li><a href="vecscript/model/layout/_grid.html">vecscript.model.layout._grid</a></li>
+<li><a href="vecscript/model/layout/_layout.html">vecscript.model.layout._layout</a></li>
+<li><a href="vecscript/model/layout/_overlay.html">vecscript.model.layout._overlay</a></li>
+<li><a href="vecscript/model/layout/_pass.html">vecscript.model.layout._pass</a></li>
+<li><a href="vecscript/model/layout/_spacer.html">vecscript.model.layout._spacer</a></li>
+<li><a href="vecscript/model/layout/_stack.html">vecscript.model.layout._stack</a></li>
+<li><a href="vecscript/model/layout/_text.html">vecscript.model.layout._text</a></li>
+<li><a href="vecscript/model/pathdata/_command_forms.html">vecscript.model.pathdata._command_forms</a></li>
+<li><a href="vecscript/model/pathdata/arc.html">vecscript.model.pathdata.arc</a></li>
+<li><a href="vecscript/model/pathdata/commands.html">vecscript.model.pathdata.commands</a></li>
+<li><a href="vecscript/model/pathdata/data.html">vecscript.model.pathdata.data</a></li>
+<li><a href="vecscript/model/pathdata/frame.html">vecscript.model.pathdata.frame</a></li>
+<li><a href="vecscript/model/pathdata/parser.html">vecscript.model.pathdata.parser</a></li>
+<li><a href="vecscript/model/theme/data.html">vecscript.model.theme.data</a></li>
+<li><a href="vecscript/model/theme/fonts.html">vecscript.model.theme.fonts</a></li>
+<li><a href="vecscript/model/theme/palette.html">vecscript.model.theme.palette</a></li>
+<li><a href="vecscript/model/theme/roles.html">vecscript.model.theme.roles</a></li>
+<li><a href="vecscript/model/theme/scopes.html">vecscript.model.theme.scopes</a></li>
+<li><a href="vecscript/model/theme/sheet.html">vecscript.model.theme.sheet</a></li>
+<li><a href="vecscript/model/theme/theme.html">vecscript.model.theme.theme</a></li>
+<li><a href="vecscript/model/transform/matrix.html">vecscript.model.transform.matrix</a></li>
+<li><a href="vecscript/model/transform/matrix3d.html">vecscript.model.transform.matrix3d</a></li>
+<li><a href="vecscript/model/transform/ops.html">vecscript.model.transform.ops</a></li>
+<li><a href="vecscript/model/transform/transform.html">vecscript.model.transform.transform</a></li>
+<li><a href="vecscript/model/units/_default.html">vecscript.model.units._default</a></li>
+<li><a href="vecscript/model/units/_factories.html">vecscript.model.units._factories</a></li>
+<li><a href="vecscript/model/units/angles.html">vecscript.model.units.angles</a></li>
+<li><a href="vecscript/model/units/lengths.html">vecscript.model.units.lengths</a></li>
+<li><a href="vecscript/model/units/quantities.html">vecscript.model.units.quantities</a></li>
+<li><a href="vecscript/model/units/sizes.html">vecscript.model.units.sizes</a></li>
+<li><a href="vecscript/motion/video/_animation.html">vecscript.motion.video._animation</a></li>
+<li><a href="vecscript/motion/video/_backends.html">vecscript.motion.video._backends</a></li>
+<li><a href="vecscript/motion/video/_cache.html">vecscript.motion.video._cache</a></li>
+<li><a href="vecscript/motion/video/_element.html">vecscript.motion.video._element</a></li>
+<li><a href="vecscript/motion/video/_ffmpeg.html">vecscript.motion.video._ffmpeg</a></li>
+<li><a href="vecscript/motion/video/_footage.html">vecscript.motion.video._footage</a></li>
+<li><a href="vecscript/motion/video/_frames.html">vecscript.motion.video._frames</a></li>
+<li><a href="vecscript/motion/video/_loader.html">vecscript.motion.video._loader</a></li>
+<li><a href="vecscript/motion/video/_scene.html">vecscript.motion.video._scene</a></li>
+<li><a href="vecscript/motion/video/per_frame.html">vecscript.motion.video.per_frame</a></li>
+<li><a href="vecscript/ops/_path_effects.html">vecscript.ops._path_effects</a></li>
+<li><a href="vecscript/ops/_render.html">vecscript.ops._render</a></li>
+<li><a href="vecscript/ops/_skia.html">vecscript.ops._skia</a></li>
+<li><a href="vecscript/ops/_strokes.html">vecscript.ops._strokes</a></li>
+<li><a href="vecscript/ops/_text/_faces.html">vecscript.ops._text._faces</a></li>
+<li><a href="vecscript/ops/_text_ops.html">vecscript.ops._text_ops</a></li>
+<li><a href="vecscript/ops/along.html">vecscript.ops.along</a></li>
+<li><a href="vecscript/ops/boolean.html">vecscript.ops.boolean</a></li>
+<li><a href="vecscript/ops/composite.html">vecscript.ops.composite</a></li>
+<li><a href="vecscript/ops/corners.html">vecscript.ops.corners</a></li>
+<li><a href="vecscript/ops/interpolate.html">vecscript.ops.interpolate</a></li>
+<li><a href="vecscript/ops/measure.html">vecscript.ops.measure</a></li>
+<li><a href="vecscript/ops/offset.html">vecscript.ops.offset</a></li>
+<li><a href="vecscript/ops/parallel.html">vecscript.ops.parallel</a></li>
+<li><a href="vecscript/ops/silhouette.html">vecscript.ops.silhouette</a></li>
+<li><a href="vecscript/ops/smooth.html">vecscript.ops.smooth</a></li>
+<li><a href="vecscript/ops/typeface.html">vecscript.ops.typeface</a></li>
+<li><a href="vecscript/ops/wireframe.html">vecscript.ops.wireframe</a></li>
+<li><a href="vecscript/tools/cli.html">vecscript.tools.cli</a></li>
+<li><a href="vecscript/tools/clipboard/_api.html">vecscript.tools.clipboard._api</a></li>
+<li><a href="vecscript/tools/clipboard/_clip.html">vecscript.tools.clipboard._clip</a></li>
+<li><a href="vecscript/tools/clipboard/_format.html">vecscript.tools.clipboard._format</a></li>
+<li><a href="vecscript/tools/host/_core.html">vecscript.tools.host._core</a></li>
+<li><a href="vecscript/tools/project/_config.html">vecscript.tools.project._config</a></li>
+<li><a href="vecscript/tools/project/_gallery.html">vecscript.tools.project._gallery</a></li>
+<li><a href="vecscript/tools/project/_presets.html">vecscript.tools.project._presets</a></li>
+<li><a href="vecscript/tools/project/_project.html">vecscript.tools.project._project</a></li>
+<li><a href="vecscript/tools/show/_show.html">vecscript.tools.show._show</a></li>
+<li><a href="vecscript/tools/show/_tab.html">vecscript.tools.show._tab</a></li>
+<li><a href="vecscript/tools/widgets/_choices.html">vecscript.tools.widgets._choices</a></li>
+<li><a href="vecscript/tools/widgets/_control.html">vecscript.tools.widgets._control</a></li>
+<li><a href="vecscript/tools/widgets/_infer.html">vecscript.tools.widgets._infer</a></li>
+<li><a href="vecscript/tools/widgets/_interact.html">vecscript.tools.widgets._interact</a></li>
+<li><a href="vecscript/tools/widgets/_numbers.html">vecscript.tools.widgets._numbers</a></li>
+<li><a href="vecscript/tools/widgets/_recorder.html">vecscript.tools.widgets._recorder</a></li>
+<li><a href="vecscript/tools/widgets/_sweep.html">vecscript.tools.widgets._sweep</a></li>
+<li><a href="vecscript/types.html">vecscript.types</a></li>
 </ul>
         </article>
       </div>
@@ -775,15 +776,15 @@
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=416ed1e6"></script>
-    <script src="../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../_static/navigation.js?v=6ccee884"></script>
+    <script src="../_static/replay.js?v=6d11a48d"></script>
+    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

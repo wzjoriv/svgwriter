@@ -1,13 +1,13 @@
 # Colors
 
 Colors and paints. The named colors, `as_color` and `convert_array` live in
-[svg.colors](presets.md).
+[vs.colors](presets.md).
 
 ```{eval-rst}
-.. autoclass:: svgwriter.Color
+.. autoclass:: vecscript.Color
    :members:
    :inherited-members: Pictured
 
-.. autoclass:: svgwriter.types.PaintKeyword
+.. autoclass:: vecscript.types.PaintKeyword
    :members:
 ```

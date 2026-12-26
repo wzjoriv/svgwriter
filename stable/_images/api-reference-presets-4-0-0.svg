@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="141.6058" viewBox="-8.5 -8.5 137 97" version="1.1">
-  <style id="se4f092_svgwriter-theme" type="text/css">.se4f092_role-pattern { fill:#0f766e;stroke:none }</style>
+  <style id="s89ae23_vecscript-theme" type="text/css">.s89ae23_role-pattern { fill:#0f766e;stroke:none }</style>
   <g>
-    <pattern id="se4f092_pattern1" x="0" y="0" width="12" height="18" patternUnits="userSpaceOnUse">
-      <polygon points="6,0 12,9 6,18 0,9" fill="#0f766e" class="se4f092_role-pattern" stroke="none"/>
-      <polygon points="0,-9 6,0 0,9 -6,0" fill="#0f766e" class="se4f092_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
-      <polygon points="0,9 6,18 0,27 -6,18" fill="#0f766e" class="se4f092_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
-      <polygon points="12,-9 18,0 12,9 6,0" fill="#0f766e" class="se4f092_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
-      <polygon points="12,9 18,18 12,27 6,18" fill="#0f766e" class="se4f092_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
-      <polygon points="-0.208,0.1387 11.792,18.1387 12.208,17.8613 0.208,-0.1387" fill="#0f766e" class="se4f092_role-pattern" stroke="none"/>
-      <polygon points="11.792,-0.1387 -0.208,17.8613 0.208,18.1387 12.208,0.1387" fill="#0f766e" class="se4f092_role-pattern" stroke="none"/>
+    <pattern id="s89ae23_pattern1" x="0" y="0" width="12" height="18" patternUnits="userSpaceOnUse">
+      <polygon points="6,0 12,9 6,18 0,9" fill="#0f766e" class="s89ae23_role-pattern" stroke="none"/>
+      <polygon points="0,-9 6,0 0,9 -6,0" fill="#0f766e" class="s89ae23_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
+      <polygon points="0,9 6,18 0,27 -6,18" fill="#0f766e" class="s89ae23_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
+      <polygon points="12,-9 18,0 12,9 6,0" fill="#0f766e" class="s89ae23_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
+      <polygon points="12,9 18,18 12,27 6,18" fill="#0f766e" class="s89ae23_role-pattern" style="fill-opacity:0.3" stroke="none" fill-opacity="0.3"/>
+      <polygon points="-0.208,0.1387 11.792,18.1387 12.208,17.8613 0.208,-0.1387" fill="#0f766e" class="s89ae23_role-pattern" stroke="none"/>
+      <polygon points="11.792,-0.1387 -0.208,17.8613 0.208,18.1387 12.208,0.1387" fill="#0f766e" class="s89ae23_role-pattern" stroke="none"/>
     </pattern>
-    <rect x="0" y="0" width="120" height="80" fill="url(#se4f092_pattern1) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
+    <rect x="0" y="0" width="120" height="80" fill="url(#s89ae23_pattern1) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
   </g>
 </svg>

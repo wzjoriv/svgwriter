@@ -1,30 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="136" viewBox="-2.5 -2.5 125 85" version="1.1">
-  <defs>
-    <radialGradient id="s323f01-radialGradient1" cx="0" cy="0" r="0.9">
-      <stop offset="0" stop-color="red"/>
-      <stop offset="1" stop-color="red" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="s323f01-radialGradient2" cx="1" cy="0" r="0.9">
-      <stop offset="0" stop-color="gold"/>
-      <stop offset="1" stop-color="gold" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="s323f01-radialGradient3" cx="1" cy="1" r="0.9">
-      <stop offset="0" stop-color="teal"/>
-      <stop offset="1" stop-color="teal" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="s323f01-radialGradient4" cx="0" cy="1" r="0.9">
-      <stop offset="0" stop-color="navy"/>
-      <stop offset="1" stop-color="navy" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="141.6058" viewBox="-8.5 -8.5 137 97" version="1.1">
+  <style id="s8b1153_vecscript-theme" type="text/css">.s8b1153_role-pattern { fill:#0f766e;stroke:none }</style>
   <g>
-    <pattern id="s323f01-pattern1" x="0" y="0" width="1" height="1" patternContentUnits="objectBoundingBox">
-      <rect x="0" y="0" width="1" height="1" fill="#3a8e32"/>
-      <rect x="0" y="0" width="1" height="1" fill="url(#s323f01-radialGradient1) #ff0000"/>
-      <rect x="0" y="0" width="1" height="1" fill="url(#s323f01-radialGradient2) #ffd700"/>
-      <rect x="0" y="0" width="1" height="1" fill="url(#s323f01-radialGradient3) #008080"/>
-      <rect x="0" y="0" width="1" height="1" fill="url(#s323f01-radialGradient4) #000080"/>
+    <pattern id="s8b1153_pattern1" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="10" fill="#0f766e" class="s8b1153_role-pattern" stroke="none"/>
+      <rect x="0" y="0" width="10" height="1" fill="#0f766e" class="s8b1153_role-pattern" stroke="none"/>
     </pattern>
-    <rect x="0" y="0" width="120" height="80" fill="url(#s323f01-pattern1) #3a8e32" stroke="#bbbbbb" stroke-width="1"/>
+    <rect x="0" y="0" width="120" height="80" fill="url(#s8b1153_pattern1) #0f766e" stroke="#bbbbbb" stroke-width="1"/>
   </g>
 </svg>

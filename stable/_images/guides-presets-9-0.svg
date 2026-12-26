@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="240" height="70" viewBox="0 0 240 70" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style type="text/css">.sdb9c96_filtered-1{filter:url(#sdb9c96_filter1)}</style>
-  <style id="sdb9c96_svgwriter-theme" type="text/css">.sdb9c96_role-lettering { fill:#1f2933 }</style>
+  <style type="text/css">.s3d6542_filtered-1{filter:url(#s3d6542_filter1)}</style>
+  <style id="s3d6542_vecscript-theme" type="text/css">.s3d6542_role-lettering { fill:#1f2933 }</style>
   <defs>
-    <linearGradient id="sdb9c96_linearGradient1" x1="0.5" y1="1" x2="0.5" y2="0">
+    <linearGradient id="s3d6542_linearGradient1" x1="0.5" y1="1" x2="0.5" y2="0">
       <stop offset="0" stop-color="#fde68a"/>
       <stop offset="0.1" stop-color="#fdd16c"/>
       <stop offset="0.2" stop-color="#febc4f"/>
@@ -15,16 +15,16 @@
       <stop offset="0.9" stop-color="#972d21"/>
       <stop offset="1" stop-color="#7f1d1d"/>
     </linearGradient>
-    <filter id="sdb9c96_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="sdb9c96_feGaussianBlur1" in="SourceAlpha" stdDeviation="3" result="feGaussianBlur1-out"/>
-      <feFlood id="sdb9c96_feFlood1" flood-color="#f97316" flood-opacity="1" result="feFlood1-out"/>
-      <feComposite id="sdb9c96_feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
+    <filter id="s3d6542_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s3d6542_feGaussianBlur1" in="SourceAlpha" stdDeviation="3" result="feGaussianBlur1-out"/>
+      <feFlood id="s3d6542_feFlood1" flood-color="#f97316" flood-opacity="1" result="feFlood1-out"/>
+      <feComposite id="s3d6542_feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
   </defs>
-  <text x="10" y="50" font-size="44" class="sdb9c96_role-lettering" fill="#1f2933">still <tspan visibility="hidden">warm</tspan></text>
-  <text x="10" y="50" font-size="44" fill="url(#sdb9c96_linearGradient1) #dc7b33" class="sdb9c96_filtered-1"><tspan visibility="hidden">still </tspan>warm</text>
+  <text x="10" y="50" font-size="44" class="s3d6542_role-lettering" fill="#1f2933">still <tspan visibility="hidden">warm</tspan></text>
+  <text x="10" y="50" font-size="44" fill="url(#s3d6542_linearGradient1) #dc7b33" class="s3d6542_filtered-1"><tspan visibility="hidden">still </tspan>warm</text>
 </svg>

@@ -1,20 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="60" viewBox="0 0 200 60" version="1.1">
-  <style id="s753e0c_svgwriter-theme" type="text/css">.s753e0c_role-dot { fill:#fbbf24;stroke:#0f766e;stroke-width:1px }</style>
-  <g>
-    <circle cx="30" cy="30" r="12" class="s753e0c_role-dot" fill="#fbbf24" stroke="#0f766e" stroke-width="1px">
-      <animate attributeName="opacity" calcMode="spline" keyTimes="0;1" keySplines="0 0 0.58 1" begin="0s" dur="0.4s" fill="freeze" values="0;1"/>
-    </circle>
-    <circle cx="65" cy="30" r="12" class="s753e0c_role-dot" style="opacity:0" fill="#fbbf24" stroke="#0f766e" stroke-width="1px" opacity="0">
-      <animate attributeName="opacity" calcMode="spline" keyTimes="0;1" keySplines="0 0 0.58 1" begin="0.1s" dur="0.4s" fill="freeze" values="0;1"/>
-    </circle>
-    <circle cx="100" cy="30" r="12" class="s753e0c_role-dot" style="opacity:0" fill="#fbbf24" stroke="#0f766e" stroke-width="1px" opacity="0">
-      <animate attributeName="opacity" calcMode="spline" keyTimes="0;1" keySplines="0 0 0.58 1" begin="0.2s" dur="0.4s" fill="freeze" values="0;1"/>
-    </circle>
-    <circle cx="135" cy="30" r="12" class="s753e0c_role-dot" style="opacity:0" fill="#fbbf24" stroke="#0f766e" stroke-width="1px" opacity="0">
-      <animate attributeName="opacity" calcMode="spline" keyTimes="0;1" keySplines="0 0 0.58 1" begin="0.3s" dur="0.4s" fill="freeze" values="0;1"/>
-    </circle>
-    <circle cx="170" cy="30" r="12" class="s753e0c_role-dot" style="opacity:0" fill="#fbbf24" stroke="#0f766e" stroke-width="1px" opacity="0">
-      <animate attributeName="opacity" calcMode="spline" keyTimes="0;1" keySplines="0 0 0.58 1" begin="0.4s" dur="0.4s" fill="freeze" values="0;1"/>
-    </circle>
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="80" viewBox="0 0 160 80" version="1.1">
+  <style id="s2e0fc8_vecscript-theme" type="text/css">.s2e0fc8_role-surface { fill:#f4f6f8;stroke:none }
+.s2e0fc8_role-caption { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
+.s2e0fc8_role-man-head { stroke:#1f2933;stroke-width:2px;fill:#f4f6f8 }</style>
+  <circle cx="40" cy="40" r="24" class="s2e0fc8_role-man-head" stroke="#1f2933" stroke-width="2px" fill="#f4f6f8"/>
+  <g transform="translate(76 27.8555)">
+    <rect x="0" y="0" width="22.3877" height="24.2891" class="s2e0fc8_role-surface" style="stroke:#1f2933" fill="#f4f6f8" stroke="#1f2933"/>
+    <text class="s2e0fc8_role-caption" transform="translate(6 15.958)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400">Hi</text>
   </g>
 </svg>

@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>12.2 Logo - svgwriter</title>
+        <title>12.2 Logo - vecscript</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
+      <a href="../../../index.html"><div class="brand">vecscript</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">svgwriter</span>
+  <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
-  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">0.1.0</span>
+  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/12_capstone/02_logo/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/12_capstone/02_logo/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/12_capstone/02_logo/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/12_capstone/02_logo/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,11 +491,11 @@
         <article role="main" id="furo-main-content">
           <section id="logo">
 <span id="122-logo"></span><h1>12.2 Logo<a class="headerlink" href="#logo" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/12_capstone/02_logo/logo.ipynb"><code class="docutils literal notranslate"><span class="pre">logo.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/12_capstone/02_logo/logo.py"><code class="docutils literal notranslate"><span class="pre">logo.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/12_capstone/02_logo">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/12_capstone/02_logo/logo.ipynb"><code class="docutils literal notranslate"><span class="pre">logo.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/12_capstone/02_logo/logo.py"><code class="docutils literal notranslate"><span class="pre">logo.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/12_capstone/02_logo">the lesson folder</a></p>
 <p>You will build: an app logo in light, dark and mono versions, plus the PNG sizes, favicon and app icons made
 from it.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">logo.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">logo.ipynb</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
 </pre></div>
 </div>
 <p>The logo is a function of a theme, so its colors come from the theme’s palette. With a single ink
@@ -514,8 +514,8 @@ arch.</p>
 <span class="n">STRIDE</span> <span class="o">=</span> <span class="p">((</span><span class="o">-</span><span class="mf">0.24</span><span class="p">,</span> <span class="mf">0.20</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.05</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.24</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.22</span><span class="p">,</span> <span class="mf">0.14</span><span class="p">))</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">logo</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Theme</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"default"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color_scheme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-         <span class="n">stride</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">logo</span><span class="p">(</span><span class="n">theme</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">Theme</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"default"</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">color_scheme</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+         <span class="n">stride</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""The logo as a document, colored by a theme.</span>
 
 <span class="sd">    Parameters</span>
@@ -532,15 +532,15 @@ arch.</p>
 <span class="sd">    Document</span>
 <span class="sd">        A ``SIZE x SIZE`` drawing centered on the origin.</span>
 <span class="sd">    """</span>
-    <span class="n">chosen</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Theme</span><span class="o">.</span><span class="n">of</span><span class="p">(</span><span class="n">theme</span><span class="p">)</span>
+    <span class="n">chosen</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Theme</span><span class="o">.</span><span class="n">of</span><span class="p">(</span><span class="n">theme</span><span class="p">)</span>
     <span class="n">palette</span> <span class="o">=</span> <span class="p">(</span><span class="n">chosen</span> <span class="k">if</span> <span class="n">color_scheme</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">chosen</span><span class="o">.</span><span class="n">side</span><span class="p">(</span><span class="n">color_scheme</span><span class="p">))</span><span class="o">.</span><span class="n">palette</span>
-    <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">Svg</span><span class="p">(</span><span class="n">view_box</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="n">SIZE</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="n">SIZE</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">SIZE</span><span class="p">,</span> <span class="n">SIZE</span><span class="p">)))</span>
-    <span class="n">ground</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="n">SIZE</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">SIZE</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">SIZE</span> <span class="o">*</span> <span class="n">CORNER</span><span class="p">)</span>
+    <span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">Svg</span><span class="p">(</span><span class="n">view_box</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="n">SIZE</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="n">SIZE</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">SIZE</span><span class="p">,</span> <span class="n">SIZE</span><span class="p">)))</span>
+    <span class="n">ground</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="n">SIZE</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="n">SIZE</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">SIZE</span> <span class="o">*</span> <span class="n">CORNER</span><span class="p">)</span>
     <span class="n">ground</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
     <span class="n">left</span><span class="p">,</span> <span class="n">apex</span><span class="p">,</span> <span class="n">right</span> <span class="o">=</span> <span class="p">(</span><span class="n">ground</span><span class="o">.</span><span class="n">center</span> <span class="o">+</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">SIZE</span><span class="p">,</span> <span class="n">y</span> <span class="o">*</span> <span class="n">SIZE</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span> <span class="ow">in</span> <span class="p">(</span><span class="n">STRIDE</span> <span class="k">if</span> <span class="n">stride</span> <span class="k">else</span> <span class="n">STANDING</span><span class="p">))</span>
-    <span class="n">mark</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">path</span><span class="p">()</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="n">left</span><span class="p">)</span><span class="o">.</span><span class="n">line_to</span><span class="p">(</span><span class="n">apex</span><span class="p">)</span><span class="o">.</span><span class="n">line_to</span><span class="p">(</span><span class="n">right</span><span class="p">)</span><span class="o">.</span><span class="n">to_path</span><span class="p">()</span><span class="o">.</span><span class="n">stroked</span><span class="p">(</span><span class="n">SIZE</span> <span class="o">*</span> <span class="n">STROKE</span><span class="p">)</span>
+    <span class="n">mark</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">path</span><span class="p">()</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="n">left</span><span class="p">)</span><span class="o">.</span><span class="n">line_to</span><span class="p">(</span><span class="n">apex</span><span class="p">)</span><span class="o">.</span><span class="n">line_to</span><span class="p">(</span><span class="n">right</span><span class="p">)</span><span class="o">.</span><span class="n">to_path</span><span class="p">()</span><span class="o">.</span><span class="n">stroked</span><span class="p">(</span><span class="n">SIZE</span> <span class="o">*</span> <span class="n">STROKE</span><span class="p">)</span>
     <span class="n">feet</span> <span class="o">=</span> <span class="p">(</span><span class="n">left</span> <span class="o">+</span> <span class="n">right</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
-    <span class="n">dot</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">r</span><span class="o">=</span><span class="n">SIZE</span> <span class="o">*</span> <span class="n">DOT</span><span class="p">)</span>
+    <span class="n">dot</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="n">r</span><span class="o">=</span><span class="n">SIZE</span> <span class="o">*</span> <span class="n">DOT</span><span class="p">)</span>
     <span class="n">dot</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">apex</span> <span class="o">+</span> <span class="p">(</span><span class="n">feet</span> <span class="o">-</span> <span class="n">apex</span><span class="p">)</span> <span class="o">*</span> <span class="n">DOT_DROP</span>
     <span class="k">if</span> <span class="n">palette</span><span class="o">.</span><span class="n">accent</span><span class="o">.</span><span class="n">hex</span> <span class="o">==</span> <span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="o">.</span><span class="n">hex</span><span class="p">:</span>
         <span class="n">doc</span> <span class="o">+=</span> <span class="p">(</span><span class="n">ground</span> <span class="o">-</span> <span class="n">mark</span> <span class="o">-</span> <span class="n">dot</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="p">)</span>
@@ -576,7 +576,7 @@ arch.</p>
 <a class="reference internal image-reference" href="../../../_images/11-132.svg"><img alt="Figure 4 of Logo" class="align-center" src="../../../_images/11-132.svg" style="width: 480px;" />
 </a>
 <p>Any theme works, including a variant made on the spot.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logo</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">palette</span><span class="o">=</span><span class="p">{</span><span class="s2">"primary"</span><span class="p">:</span> <span class="s2">"#7c3aed"</span><span class="p">,</span> <span class="s2">"accent"</span><span class="p">:</span> <span class="s2">"#f472b6"</span><span class="p">}))</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">logo</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">palette</span><span class="o">=</span><span class="p">{</span><span class="s2">"primary"</span><span class="p">:</span> <span class="s2">"#7c3aed"</span><span class="p">,</span> <span class="s2">"accent"</span><span class="p">:</span> <span class="s2">"#f472b6"</span><span class="p">}))</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/13-120.svg"><img alt="Figure 5 of Logo" class="align-center" src="../../../_images/13-120.svg" style="width: 480px;" />
@@ -593,7 +593,7 @@ kit</span></a> puts the whole course together in a brand kit.</p>
         <span class="n">light</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="sa">f</span><span class="s2">"02_logo-</span><span class="si">{</span><span class="n">size</span><span class="si">}</span><span class="s2">.png"</span><span class="p">,</span> <span class="n">pixels</span><span class="o">=</span><span class="p">(</span><span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">),</span> <span class="n">padding</span><span class="o">=</span><span class="n">PADDING</span><span class="p">)</span>
     <span class="n">light</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"02_favicon.ico"</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="n">PADDING</span><span class="p">,</span> <span class="n">sizes</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">48</span><span class="p">))</span>
     <span class="n">light</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"02_logo.icns"</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="n">PADDING</span><span class="p">)</span>
-    <span class="n">light</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"02_apple-touch-icon.png"</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="n">PADDING</span><span class="p">,</span> <span class="n">pixels</span><span class="o">=</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">180</span><span class="p">),</span> <span class="n">background</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="p">)</span>
+    <span class="n">light</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"02_apple-touch-icon.png"</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="n">PADDING</span><span class="p">,</span> <span class="n">pixels</span><span class="o">=</span><span class="p">(</span><span class="mi">180</span><span class="p">,</span> <span class="mi">180</span><span class="p">),</span> <span class="n">background</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">palette</span><span class="o">.</span><span class="n">primary</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>
@@ -647,15 +647,15 @@ kit</span></a> puts the whole course together in a brand kit.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=416ed1e6"></script>
-    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
-    <script src="../../../_static/navigation.js?v=6ccee884"></script>
+    <script src="../../../_static/replay.js?v=6d11a48d"></script>
+    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
+    <script src="../../../_static/navigation.js?v=d064fb50"></script>
     </body>
 </html>

@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="2704.64" height="1315" viewBox="-40 -40 2704.64 1315" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style type="text/css">.s49af45_filtered-1{filter:url(#s49af45_filter3)}.s49af45_filtered-2{filter:url(#s49af45_filter2)}</style>
+  <style id="s49af45_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s49af45_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }
+.s49af45_role-lettering { fill:#1f2933 }
+.s49af45_role-mockup-bezel { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s49af45_role-mockup-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s49af45_role-mockup-screen { fill:#ffffff;stroke:none }
+.s49af45_role-mockup-chrome { fill:#edeeef;stroke:none }
+.s49af45_role-mockup-toolbar { fill:#ffffff;stroke:none }
+.s49af45_role-mockup-field { fill:#f2f2f3;stroke:none }
+.s49af45_role-mockup-status { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:700 }
+.s49af45_role-mockup-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.s49af45_role-mockup-icon { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.s49af45_role-mockup-control { fill:#bcbfc2;stroke:none }
+.s49af45_role-mockup-camera { fill:#0b0c0f;stroke:none }</style>
+  <defs>
+    <filter id="s49af45_filter3" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s49af45_feGaussianBlur5" in="SourceAlpha" stdDeviation="1.5" result="feGaussianBlur5-out"/>
+      <feOffset id="s49af45_feOffset5" in="feGaussianBlur5-out" dx="0" dy="1" result="feOffset5-out"/>
+      <feColorMatrix id="s49af45_feColorMatrix3" in="feOffset5-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix3-out"/>
+      <feFlood id="s49af45_feFlood5" flood-opacity="0.2" flood-color="#1f2933" class="s49af45_role-filter-shadow" result="feFlood5-out"/>
+      <feComposite id="s49af45_feComposite5" in="feFlood5-out" in2="feColorMatrix3-out" operator="in" result="feComposite5-out"/>
+      <feGaussianBlur id="s49af45_feGaussianBlur6" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur6-out"/>
+      <feOffset id="s49af45_feOffset6" in="feGaussianBlur6-out" dx="0" dy="4" result="feOffset6-out"/>
+      <feFlood id="s49af45_feFlood6" flood-opacity="0.2" flood-color="#1f2933" class="s49af45_role-filter-shadow" result="feFlood6-out"/>
+      <feComposite id="s49af45_feComposite6" in="feFlood6-out" in2="feOffset6-out" operator="in" result="feComposite6-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite5-out"/>
+        <feMergeNode in="feComposite6-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <clipPath id="s49af45_clipPath5">
+      <rect x="16" y="22" width="1440" height="900"/>
+    </clipPath>
+    <clipPath id="s49af45_clipPath4">
+      <rect x="0" y="40" width="1440" height="818" rx="12"/>
+    </clipPath>
+    <clipPath id="s49af45_clipPath3">
+      <rect x="22" y="22" width="820" height="1180" rx="24.6"/>
+    </clipPath>
+    <symbol id="s49af45_icon-arrows-left" viewBox="0 0 24 24">
+      <path d="M19.5 12 L4.5 12"/>
+      <path d="M11 18.5 L4.5 12 L11 5.5"/>
+    </symbol>
+    <symbol id="s49af45_icon-arrows-right" viewBox="0 0 24 24">
+      <path d="M4.5 12 L19.5 12"/>
+      <path d="M13 5.5 L19.5 12 L13 18.5"/>
+    </symbol>
+    <symbol id="s49af45_icon-arrows-refresh" viewBox="0 0 24 24">
+      <path d="M18.55 16.59 A8 8 0 1 1 17.66 6.34"/>
+      <path d="M13.66 6.34 L17.66 6.34 L17.66 2.34"/>
+    </symbol>
+    <symbol id="s49af45_icon-ui-lock" viewBox="0 0 24 24">
+      <path d="M7.5 10.5 V7.5 a4.5 4.5 0 0 1 9 0 V10.5"/>
+      <path d="M7 10.5 H17 a2.5 2.5 0 0 1 2.5 2.5 V18 a2.5 2.5 0 0 1 -2.5 2.5 H7 A2.5 2.5 0 0 1 4.5 18 V13 A2.5 2.5 0 0 1 7 10.5 Z"/>
+      <path d="M12 14.5 V16.5"/>
+    </symbol>
+    <symbol id="s49af45_icon-ui-more" viewBox="0 0 24 24">
+      <g>
+        <circle cx="5.5" cy="12" r="2" fill="currentColor" stroke="none"/>
+        <circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/>
+        <circle cx="18.5" cy="12" r="2" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+    <filter id="s49af45_filter2" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s49af45_feGaussianBlur3" in="SourceAlpha" stdDeviation="0.75" result="feGaussianBlur3-out"/>
+      <feOffset id="s49af45_feOffset3" in="feGaussianBlur3-out" dx="0" dy="0.5" result="feOffset3-out"/>
+      <feColorMatrix id="s49af45_feColorMatrix2" in="feOffset3-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix2-out"/>
+      <feFlood id="s49af45_feFlood3" flood-opacity="0.2" flood-color="#1f2933" class="s49af45_role-filter-shadow" result="feFlood3-out"/>
+      <feComposite id="s49af45_feComposite3" in="feFlood3-out" in2="feColorMatrix2-out" operator="in" result="feComposite3-out"/>
+      <feGaussianBlur id="s49af45_feGaussianBlur4" in="SourceAlpha" stdDeviation="2.5" result="feGaussianBlur4-out"/>
+      <feOffset id="s49af45_feOffset4" in="feGaussianBlur4-out" dx="0" dy="2" result="feOffset4-out"/>
+      <feFlood id="s49af45_feFlood4" flood-opacity="0.2" flood-color="#1f2933" class="s49af45_role-filter-shadow" result="feFlood4-out"/>
+      <feComposite id="s49af45_feComposite4" in="feFlood4-out" in2="feOffset4-out" operator="in" result="feComposite4-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite3-out"/>
+        <feMergeNode in="feComposite4-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <symbol id="s49af45_icon-devices-signal" viewBox="0 0 24 24">
+      <path d="M4.5 19.5 V16 M9.5 19.5 V12.5 M14.5 19.5 V9 M19.5 19.5 V5.5"/>
+    </symbol>
+    <symbol id="s49af45_icon-devices-wifi" viewBox="0 0 24 24">
+      <path d="M8.82 16.32 A4.5 4.5 0 0 1 15.18 16.32 M5.64 13.14 A9 9 0 0 1 18.36 13.14 M2.45 9.95 A13.5 13.5 0 0 1 21.55 9.95"/>
+      <g>
+        <circle cx="12" cy="19.5" r="1.5" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+    <symbol id="s49af45_icon-devices-battery-filled" viewBox="0 0 24 24">
+      <path d="M5 7 H17 a2.5 2.5 0 0 1 2.5 2.5 V14.5 a2.5 2.5 0 0 1 -2.5 2.5 H5 a2.5 2.5 0 0 1 -2.5 -2.5 V9.5 A2.5 2.5 0 0 1 5 7 Z"/>
+      <path d="M22 10.5 V13.5"/>
+      <rect x="5.5" y="10" width="11" height="4" rx="0.75" fill="currentColor" stroke="none"/>
+    </symbol>
+  </defs>
+  <g>
+    <g transform="translate(98.82 260.5)">
+      <g class="s49af45_filtered-1">
+        <rect x="0" y="0" width="1472" height="944" rx="16" class="s49af45_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <g>
+          <path d="M-88.32 944 H1560.32 V950 Q1560.32 960 1550.32 960 H-78.32 Q-88.32 960 -88.32 950 Z" class="s49af45_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+          <path d="M632.96 944 Q632.96 949 637.96 949 H834.04 Q839.04 949 839.04 944 Z" class="s49af45_role-mockup-control" fill="#bcbfc2" stroke="none"/>
+        </g>
+      </g>
+      <rect x="3" y="3" width="1466" height="938" rx="13" class="s49af45_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
+      <g>
+        <circle cx="736" cy="11" r="3" fill="#1c2230"/>
+        <circle cx="736" cy="11" r="1.35" fill="#34486b"/>
+      </g>
+      <g clip-path="url(#s49af45_clipPath5)">
+        <rect x="16" y="22" width="1440" height="900" class="s49af45_role-mockup-screen" fill="#ffffff" stroke="none"/>
+        <g transform="matrix(1 0 0 1.049 16 22)">
+          <g>
+            <rect x="0" y="0" width="1440" height="858" rx="12" class="s49af45_role-mockup-chrome" fill="#edeeef" stroke="none"/>
+            <rect x="0" y="0" width="1440" height="64" rx="12" class="s49af45_role-mockup-toolbar" fill="#ffffff" stroke="none"/>
+            <g class="s49af45_role-mockup-control" fill="#bcbfc2" stroke="none">
+              <circle cx="22" cy="26" r="6"/>
+              <circle cx="42" cy="26" r="6"/>
+              <circle cx="62" cy="26" r="6"/>
+            </g>
+            <g>
+              <g class="s49af45_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(102 17)">
+                  <use width="18" height="18" xlink:href="#s49af45_icon-arrows-left"/>
+                </g>
+              </g>
+              <g class="s49af45_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(134 17)">
+                  <use width="18" height="18" xlink:href="#s49af45_icon-arrows-right"/>
+                </g>
+              </g>
+              <g class="s49af45_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(166 17)">
+                  <use width="18" height="18" xlink:href="#s49af45_icon-arrows-refresh"/>
+                </g>
+              </g>
+              <rect x="196" y="9" width="1192" height="34" rx="17" class="s49af45_role-mockup-field" fill="#f2f2f3" stroke="none"/>
+              <g class="s49af45_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+                <g fill="none" stroke="currentColor" stroke-width="2.5714" stroke-linecap="round" stroke-linejoin="round" transform="translate(210 19)">
+                  <use width="14" height="14" xlink:href="#s49af45_icon-ui-lock"/>
+                </g>
+              </g>
+              <text x="232" y="30.55" font-size="13" class="s49af45_role-lettering" fill="#1f2933"><tspan class="s49af45_role-mockup-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">example.org</tspan><tspan class="s49af45_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">/dashboard</tspan></text>
+              <g class="s49af45_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(1404 17)">
+                  <use width="18" height="18" xlink:href="#s49af45_icon-ui-more"/>
+                </g>
+              </g>
+            </g>
+            <g clip-path="url(#s49af45_clipPath4)">
+              <rect x="0" y="52" width="1440" height="806" class="s49af45_role-mockup-screen" fill="#ffffff" stroke="none"/>
+              <g transform="translate(0 52)">
+                <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;padding&quot;:60,&quot;width&quot;:1440,&quot;height&quot;:806}" vecscript:hash="036b8299a974fd88">
+                  <text font-size="40" font-weight="bold" transform="translate(60 96.2109)" class="s49af45_role-lettering" fill="#1f2933">Dashboard</text>
+                </g>
+              </g>
+            </g>
+            <rect x="0" y="51" width="1440" height="1" class="s49af45_role-mockup-control" fill="#bcbfc2" stroke="none"/>
+            <rect x="0" y="0" width="1440" height="858" rx="12" class="s49af45_role-mockup-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(1755.14 3.5)">
+      <rect x="0" y="0" width="864" height="1224" rx="46.6" class="s49af45_role-mockup-bezel s49af45_filtered-2" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <rect x="3.5" y="3.5" width="857" height="1217" rx="43.1" class="s49af45_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
+      <g>
+        <circle cx="432" cy="11" r="3.5" fill="#1c2230"/>
+        <circle cx="432" cy="11" r="1.575" fill="#34486b"/>
+      </g>
+      <g clip-path="url(#s49af45_clipPath3)">
+        <rect x="22" y="22" width="820" height="1180" rx="24.6" class="s49af45_role-mockup-screen" fill="#ffffff" stroke="none"/>
+        <g transform="translate(22 22)">
+          <rect x="0" y="0" width="820" height="1180" fill="#e0f2fe"/>
+        </g>
+        <g class="s49af45_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700">
+          <text x="46" y="44.25" font-size="15" text-anchor="start">9:41</text>
+          <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(748 30)">
+            <use width="18" height="18" xlink:href="#s49af45_icon-devices-signal"/>
+          </g>
+          <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(770 29.5)">
+            <use width="18" height="18" xlink:href="#s49af45_icon-devices-wifi"/>
+          </g>
+          <g fill="none" stroke="currentColor" stroke-width="1.4769" stroke-linecap="round" stroke-linejoin="round" transform="translate(792 26)">
+            <use width="26" height="26" xlink:href="#s49af45_icon-devices-battery-filled"/>
+          </g>
+        </g>
+        <rect x="350" y="1188" width="164" height="5" rx="2.5" class="s49af45_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700"/>
+      </g>
+    </g>
+  </g>
+</svg>

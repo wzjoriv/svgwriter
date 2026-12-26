@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="340" height="60" viewBox="0 0 340 60" version="1.1">
-  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;padding&quot;:10,&quot;gap&quot;:24,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b51723d9f2dbbdbf">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="340" height="60" viewBox="0 0 340 60" version="1.1">
+  <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]}],&quot;padding&quot;:10,&quot;gap&quot;:24,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="b51723d9f2dbbdbf">
     <circle cx="0" cy="0" r="8" fill="steelblue" transform="translate(18 26)"/>
     <circle cx="0" cy="0" r="8" fill="steelblue" transform="translate(58 26)"/>
     <circle cx="0" cy="0" r="8" fill="steelblue" transform="matrix(2 0 0 2 106 26)"/>
