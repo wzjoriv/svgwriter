@@ -137,7 +137,7 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   :::
   ::::
 
-- **geo**: maps ([Maps](../guides/maps.md)): `vs.geo.place("Heidelberg, Germany", dist=900)` fetches a town from
+- **geo**: maps ([Maps](../guides/maps.md)): `vs.geo.place("Lawrence, Massachusetts", dist=400)` fetches a town from
   OpenStreetMap through [osmnx](https://osmnx.readthedocs.io/), which also brings geopandas; projections between
   coordinate systems through [pyproj](https://pyproj4.github.io/pyproj/), contour lines through
   [contourpy](https://contourpy.readthedocs.io/), and `doc.to_object("shapely")` through

@@ -501,8 +501,9 @@
 as geometries.</p>
 <p><code class="docutils literal notranslate"><span class="pre">Map</span></code> projects geographic data onto a page, north up and true to aspect: GeoDataFrames, osmnx street graphs,
 shapely geometries and GeoJSON, in themed layers (water, green areas, roads by class, buildings), with routes,
-markers, contours, hill shading, a scale bar, a north arrow, a legend and the data’s credits. <code class="docutils literal notranslate"><span class="pre">place</span></code> fetches
-a town from OpenStreetMap as a map; <code class="docutils literal notranslate"><span class="pre">doc.add(data)</span></code> draws data with a CRS as a map. <code class="docutils literal notranslate"><span class="pre">draw</span></code> keeps a geometry’s
+markers, contours, hill shading, a scale bar, a north arrow, a legend and the data’s credits. <code class="docutils literal notranslate"><span class="pre">place</span></code> maps a
+town from a map data provider (OpenStreetMap by default, cached on disk), <code class="docutils literal notranslate"><span class="pre">fetch</span></code> gives its data, and
+<code class="docutils literal notranslate"><span class="pre">providers</span></code> lists the providers (<code class="docutils literal notranslate"><span class="pre">vs.registry.map_provider</span></code> adds one); <code class="docutils literal notranslate"><span class="pre">doc.add(data)</span></code> draws data with a CRS as a map. <code class="docutils literal notranslate"><span class="pre">draw</span></code> keeps a geometry’s
 coordinates instead (<code class="docutils literal notranslate"><span class="pre">doc.add(geom)</span></code> for anything with <code class="docutils literal notranslate"><span class="pre">__geo_interface__</span></code> and no CRS), and <code class="docutils literal notranslate"><span class="pre">geometry</span></code>
 goes the other way without shapely; <code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;shapely&quot;)</span></code> wraps it as a shapely geometry. The <code class="docutils literal notranslate"><span class="pre">geojson</span></code>
 and <code class="docutils literal notranslate"><span class="pre">wkt</span></code> formats read and write files.</p>
@@ -877,6 +878,175 @@ or none (False). Defaults to <code class="docutils literal notranslate"><span cl
 </dd></dl>
 
 <dl class="py class">
+<dt class="sig sig-object py" id="vecscript.library.geo.MapData">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MapData</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bounds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">center</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">streets</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">networkx.MultiDiGraph</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">water</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">geopandas.GeoDataFrame</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">green</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">geopandas.GeoDataFrame</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">buildings</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">geopandas.GeoDataFrame</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attribution</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vecscript/library/geo/_providers.html#MapData"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.library.geo.MapData" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">Pictured</span></code></p>
+<p>The map data of one place, whichever provider gave it.</p>
+<p>Iterating gives the layers present, bottom first, so <code class="docutils literal notranslate"><span class="pre">vs.geo.Map(*data)</span></code> draws them all.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>bounds</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em>) – <code class="docutils literal notranslate"><span class="pre">(west,</span> <span class="pre">south,</span> <span class="pre">east,</span> <span class="pre">north)</span></code> in degrees: the region asked for.</p></li>
+<li><p><strong>center</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>) or </em><em>None</em>) – <code class="docutils literal notranslate"><span class="pre">(longitude,</span> <span class="pre">latitude)</span></code> of the place’s point, when the region is the square <cite>dist</cite> meters around
+it. Defaults to None (the region is the place’s outline).</p></li>
+<li><p><strong>dist</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>None</em>) – Meters from <cite>center</cite> to each side. Defaults to None.</p></li>
+<li><p><strong>streets</strong> (<em>networkx.MultiDiGraph</em><em> or </em><em>None</em>) – The street graph as osmnx gives it: nodes with <code class="docutils literal notranslate"><span class="pre">x</span></code> and <code class="docutils literal notranslate"><span class="pre">y</span></code> (longitude, latitude), edges with
+<code class="docutils literal notranslate"><span class="pre">highway</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code> where named, <code class="docutils literal notranslate"><span class="pre">length</span></code> in meters and <code class="docutils literal notranslate"><span class="pre">geometry</span></code> where the street bends;
+<code class="docutils literal notranslate"><span class="pre">graph[&quot;crs&quot;]</span></code> is <code class="docutils literal notranslate"><span class="pre">&quot;EPSG:4326&quot;</span></code>.</p></li>
+<li><p><strong>buildings</strong> (<a class="reference internal" href="#vecscript.library.geo.MapData.water" title="vecscript.library.geo.MapData.water"><em>water</em></a><em>, </em><a class="reference internal" href="#vecscript.library.geo.MapData.green" title="vecscript.library.geo.MapData.green"><em>green</em></a><em>,</em>) – Water areas and waterways, green areas (parks, woods, sand) and building footprints, in
+<code class="docutils literal notranslate"><span class="pre">EPSG:4326</span></code>, with the common map tags as columns (<code class="docutils literal notranslate"><span class="pre">natural</span></code>, <code class="docutils literal notranslate"><span class="pre">waterway</span></code>, <code class="docutils literal notranslate"><span class="pre">leisure</span></code>,
+<code class="docutils literal notranslate"><span class="pre">landuse</span></code>, <code class="docutils literal notranslate"><span class="pre">building</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>, …).</p></li>
+<li><p><strong>attribution</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The credit the provider’s license asks for; maps drawn from the data show it.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Notes</p>
+<p>The common tags are OpenStreetMap’s keys and values (<code class="docutils literal notranslate"><span class="pre">highway=residential</span></code>, <code class="docutils literal notranslate"><span class="pre">natural=water</span></code>, …),
+which the map’s roles read; a provider with another vocabulary translates into them. The credit rides on
+the data itself (<code class="docutils literal notranslate"><span class="pre">graph[&quot;attribution&quot;]</span></code> and <code class="docutils literal notranslate"><span class="pre">gdf.attrs[&quot;attribution&quot;]</span></code>), so a map credits it however
+the data reaches it.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vecscript.library.geo.MapData.bounds">
+<span class="sig-name descname"><span class="pre">bounds</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#vecscript.library.geo.MapData.bounds" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vecscript.library.geo.MapData.center">
+<span class="sig-name descname"><span class="pre">center</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#vecscript.library.geo.MapData.center" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vecscript.library.geo.MapData.dist">
+<span class="sig-name descname"><span class="pre">dist</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#vecscript.library.geo.MapData.dist" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vecscript.library.geo.MapData.streets">
+<span class="sig-name descname"><span class="pre">streets</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">networkx.MultiDiGraph</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#vecscript.library.geo.MapData.streets" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vecscript.library.geo.MapData.water">
+<span class="sig-name descname"><span class="pre">water</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">geopandas.GeoDataFrame</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#vecscript.library.geo.MapData.water" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vecscript.library.geo.MapData.green">
+<span class="sig-name descname"><span class="pre">green</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">geopandas.GeoDataFrame</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#vecscript.library.geo.MapData.green" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vecscript.library.geo.MapData.buildings">
+<span class="sig-name descname"><span class="pre">buildings</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">geopandas.GeoDataFrame</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#vecscript.library.geo.MapData.buildings" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vecscript.library.geo.MapData.attribution">
+<span class="sig-name descname"><span class="pre">attribution</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#vecscript.library.geo.MapData.attribution" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="vecscript.library.geo.MapProvider">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">MapProvider</span></span><a class="reference internal" href="../_modules/vecscript/library/geo/_providers.html#MapProvider"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.library.geo.MapProvider" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></a></p>
+<p>A source of map data, found by name in <code class="docutils literal notranslate"><span class="pre">vs.registry.map_provider</span></code>; the built-in one is <code class="docutils literal notranslate"><span class="pre">&quot;osm&quot;</span></code>.</p>
+<p>A provider turns a place, or a point and a distance, into <a class="reference internal" href="#vecscript.library.geo.MapData" title="vecscript.library.geo.MapData"><code class="xref py py-class docutils literal notranslate"><span class="pre">MapData</span></code></a>. Subclass it, set
+<a class="reference internal" href="#vecscript.library.geo.MapProvider.attribution" title="vecscript.library.geo.MapProvider.attribution"><code class="xref py py-attr docutils literal notranslate"><span class="pre">attribution</span></code></a>, write <a class="reference internal" href="#vecscript.library.geo.MapProvider.download" title="vecscript.library.geo.MapProvider.download"><code class="xref py py-meth docutils literal notranslate"><span class="pre">download()</span></code></a>, and register the class:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="nd">@vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">map_provider</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"survey"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Survey</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">MapProvider</span><span class="p">):</span>
+    <span class="n">attribution</span> <span class="o">=</span> <span class="s2">"© City survey"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">download</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">query</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">dist</span><span class="p">,</span> <span class="n">layers</span><span class="p">,</span> <span class="n">network</span><span class="p">):</span>
+        <span class="o">...</span>  <span class="c1"># fetch, translate the tags into the common ones</span>
+        <span class="k">return</span> <span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">MapData</span><span class="p">(</span><span class="n">bounds</span><span class="p">,</span> <span class="n">streets</span><span class="o">=</span><span class="n">graph</span><span class="p">,</span> <span class="n">buildings</span><span class="o">=</span><span class="n">footprints</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Then <code class="docutils literal notranslate"><span class="pre">vs.geo.place(&quot;...&quot;,</span> <span class="pre">provider=&quot;survey&quot;)</span></code> maps its data. <a class="reference internal" href="#vecscript.library.geo.fetch" title="vecscript.library.geo.fetch"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fetch()</span></code></a> caches what <a class="reference internal" href="#vecscript.library.geo.MapProvider.download" title="vecscript.library.geo.MapProvider.download"><code class="xref py py-meth docutils literal notranslate"><span class="pre">download()</span></code></a>
+returns on disk, so the same request reads the network once.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Variables<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>attribution</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The credit the provider’s data needs, shown on every map drawn from it.</p></li>
+<li><p><strong>tiles</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>None</em>) – A URL template of the provider’s basemap tiles (<code class="docutils literal notranslate"><span class="pre">{z}</span></code>, <code class="docutils literal notranslate"><span class="pre">{x}</span></code>, <code class="docutils literal notranslate"><span class="pre">{y}</span></code>), when it has them.
+Defaults to None.</p></li>
+</ul>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">osm</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">providers</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"osm"</span><span class="p">)()</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">osm</span><span class="o">.</span><span class="n">attribution</span>
+<span class="go">'© OpenStreetMap contributors'</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vecscript.library.geo.MapProvider.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.ClassVar" title="(in Python v3.15)"><span class="pre">ClassVar</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#vecscript.library.geo.MapProvider.name" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vecscript.library.geo.MapProvider.attribution">
+<span class="sig-name descname"><span class="pre">attribution</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.ClassVar" title="(in Python v3.15)"><span class="pre">ClassVar</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#vecscript.library.geo.MapProvider.attribution" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="vecscript.library.geo.MapProvider.tiles">
+<span class="sig-name descname"><span class="pre">tiles</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.ClassVar" title="(in Python v3.15)"><span class="pre">ClassVar</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></span><a class="headerlink" href="#vecscript.library.geo.MapProvider.tiles" title="Link to this definition">¶</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vecscript.library.geo.MapProvider.download">
+<span class="sig-name descname"><span class="pre">download</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">query</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'water'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'green'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'streets'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'buildings'</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">network</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#vecscript.library.geo.MapData" title="vecscript.library.geo._providers.MapData"><span class="pre">MapData</span></a></span></span><a class="reference internal" href="../_modules/vecscript/library/geo/_providers.html#MapProvider.download"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.library.geo.MapProvider.download" title="Link to this definition">¶</a></dt>
+<dd><p>Fetch a place’s map data from the provider, uncached.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>query</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em>) – A place name, or <code class="docutils literal notranslate"><span class="pre">(longitude,</span> <span class="pre">latitude)</span></code>.</p></li>
+<li><p><strong>dist</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em> or </em><em>None</em>) – Meters from the place’s point to each side; None for the place’s own outline.</p></li>
+<li><p><strong>layers</strong> (<em>sequence</em><em> of </em><em>{&quot;water&quot;</em><em>, </em><em>&quot;green&quot;</em><em>, </em><em>&quot;streets&quot;</em><em>, </em><em>&quot;buildings&quot;}</em>) – What to fetch; leave the others None.</p></li>
+<li><p><strong>network</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The kind of street network (<code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;drive&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;walk&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bike&quot;</span></code>, …).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>MapData</em> – The data, in longitude and latitude, with the common tags.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#NotImplementedError" title="(in Python v3.15)"><strong>NotImplementedError</strong></a> – In the base class.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vecscript.library.geo.MapProvider.fetch">
+<span class="sig-name descname"><span class="pre">fetch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">query</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'water'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'green'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'streets'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'buildings'</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">('water',</span> <span class="pre">'green',</span> <span class="pre">'streets',</span> <span class="pre">'buildings')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">network</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'all'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#vecscript.library.geo.MapData" title="vecscript.library.geo._providers.MapData"><span class="pre">MapData</span></a></span></span><a class="reference internal" href="../_modules/vecscript/library/geo/_providers.html#MapProvider.fetch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.library.geo.MapProvider.fetch" title="Link to this definition">¶</a></dt>
+<dd><p>A place’s map data: from the cache when it holds the request, else downloaded and cached.</p>
+<p>Areas and lines reaching out of the region (a river, a long park) are cut at its bounds, so the data
+shows the region asked for. The cache is the provider’s folder in vecscript’s user cache, seeded by the data shipped with
+vecscript; a request found there needs no network.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>query</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em>) – A place name, or <code class="docutils literal notranslate"><span class="pre">(longitude,</span> <span class="pre">latitude)</span></code>.</p></li>
+<li><p><strong>dist</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Meters from the place’s point to each side. Defaults to None (the place’s own outline).</p></li>
+<li><p><strong>layers</strong> (<em>sequence</em><em> of </em><em>{&quot;water&quot;</em><em>, </em><em>&quot;green&quot;</em><em>, </em><em>&quot;streets&quot;</em><em>, </em><em>&quot;buildings&quot;}</em><em>, </em><em>optional</em>) – What to fetch. Defaults to all four.</p></li>
+<li><p><strong>network</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The kind of street network. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code>.</p></li>
+<li><p><strong>cache</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Read and write the cache. Defaults to True; False always downloads and leaves the cache alone.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>MapData</em> – New objects on every call, free to change.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If a layer name is unknown, or a point comes without <cite>dist</cite>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
 <dt class="sig sig-object py" id="vecscript.library.geo.NorthArrow">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">NorthArrow</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">22.0</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">angle</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">0.0</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">attributes</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a></span></em><span class="sig-paren">)</span><a class="reference internal" href="../_modules/vecscript/library/geo/_furniture.html#NorthArrow"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.library.geo.NorthArrow" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference internal" href="elements.html#vecscript.model.elements.structure.Group" title="vecscript.model.elements.structure._containers.Group"><code class="xref py py-class docutils literal notranslate"><span class="pre">Group</span></code></a></p>
@@ -901,7 +1071,7 @@ and <code class="docutils literal notranslate"><span class="pre">letter</span></
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-13-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-14-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="vecscript.library.geo.NorthArrow.size">
@@ -930,7 +1100,7 @@ and <code class="docutils literal notranslate"><span class="pre">letter</span></
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-14-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-15-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -968,7 +1138,7 @@ and <code class="docutils literal notranslate"><span class="pre">letter</span></
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-15-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-16-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -1009,7 +1179,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-16-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-17-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1065,7 +1235,7 @@ land, never a stretched one. <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-18-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-19-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="vecscript.library.geo.Projection.crs">
@@ -1111,7 +1281,7 @@ land, never a stretched one. <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-20-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-21-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1127,7 +1297,7 @@ land, never a stretched one. <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-21-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-22-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1143,7 +1313,7 @@ land, never a stretched one. <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-22-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-23-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1226,7 +1396,7 @@ yourself.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-25-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-26-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="vecscript.library.geo.ScaleBar.distance">
@@ -1268,7 +1438,7 @@ yourself.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-26-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-27-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1306,7 +1476,7 @@ yourself.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-27-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-28-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -1347,7 +1517,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-28-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-29-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1427,7 +1597,7 @@ False keeps y as it is (image or screen coordinates).</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-30-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-31-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1459,8 +1629,64 @@ its label as the <code class="docutils literal notranslate"><span class="pre">na
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-geo-31-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-geo-31-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-geo-32-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-geo-32-0-0.svg" style="width: 60px;" />
 </a>
+</figure>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="vecscript.library.geo.fetch">
+<span class="sig-name descname"><span class="pre">fetch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">query</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><span class="pre">Sequence</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="s"><span class="pre">'water'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'green'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'streets'</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="s"><span class="pre">'buildings'</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">('water',</span> <span class="pre">'green',</span> <span class="pre">'streets',</span> <span class="pre">'buildings')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">network</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'all'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'osm'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#vecscript.library.geo.MapData" title="vecscript.library.geo._providers.MapData"><span class="pre">MapData</span></a></span></span><a class="reference internal" href="../_modules/vecscript/library/geo/_providers.html#fetch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.library.geo.fetch" title="Link to this definition">¶</a></dt>
+<dd><p>A place’s map data from a provider (OpenStreetMap by default), cached on disk.</p>
+<p><a class="reference internal" href="#vecscript.library.geo.place" title="vecscript.library.geo.place"><code class="xref py py-func docutils literal notranslate"><span class="pre">place()</span></code></a> is <code class="docutils literal notranslate"><span class="pre">vs.geo.Map(*fetch(...))</span></code>; fetch the data itself to look into it, change it or route
+along its streets.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>query</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em>) – A place name (<code class="docutils literal notranslate"><span class="pre">&quot;Lawrence,</span> <span class="pre">Massachusetts&quot;</span></code>), or <code class="docutils literal notranslate"><span class="pre">(longitude,</span> <span class="pre">latitude)</span></code>.</p></li>
+<li><p><strong>dist</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Meters from the place’s point to each side. Defaults to None: the place’s own outline (a town’s
+boundary), which needs a name.</p></li>
+<li><p><strong>layers</strong> (<em>sequence</em><em> of </em><em>{&quot;water&quot;</em><em>, </em><em>&quot;green&quot;</em><em>, </em><em>&quot;streets&quot;</em><em>, </em><em>&quot;buildings&quot;}</em><em>, </em><em>optional</em>) – What to fetch. Defaults to all four.</p></li>
+<li><p><strong>network</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The kind of street network: <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;drive&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;walk&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bike&quot;</span></code>, … Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code>.</p></li>
+<li><p><strong>provider</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The name of the provider in <code class="docutils literal notranslate"><span class="pre">vs.registry.map_provider</span></code>. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;osm&quot;</span></code>.</p></li>
+<li><p><strong>cache</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Read and write the provider’s disk cache. Defaults to True.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>MapData</em> – The street graph and the water, green areas and buildings, in longitude and latitude, with the
+provider’s credit.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If a layer name is unknown, or a point comes without <cite>dist</cite>.</p></li>
+<li><p><a class="reference internal" href="errors.html#vecscript.errors.UnknownNameError" title="vecscript.errors.UnknownNameError"><strong>UnknownNameError</strong></a> – If no provider has that name.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ImportError" title="(in Python v3.15)"><strong>ImportError</strong></a> – If the provider needs a package that is missing (osmnx for <code class="docutils literal notranslate"><span class="pre">&quot;osm&quot;</span></code>: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;vecscript[geo]&quot;</span></code>).</p></li>
+</ul>
+</dd>
+</dl>
+<div class="admonition seealso">
+<p class="admonition-title">See also</p>
+<dl class="simple">
+<dt><a class="reference internal" href="#vecscript.library.geo.place" title="vecscript.library.geo.place"><code class="xref py py-obj docutils literal notranslate"><span class="pre">place</span></code></a></dt><dd><p>The data drawn as a map.</p>
+</dd>
+<dt><a class="reference internal" href="#vecscript.library.geo.MapProvider" title="vecscript.library.geo.MapProvider"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MapProvider</span></code></a></dt><dd><p>Add a provider.</p>
+</dd>
+</dl>
+</div>
+<p class="rubric">Notes</p>
+<p>vecscript ships the OpenStreetMap data of downtown Lawrence, Massachusetts
+(<code class="docutils literal notranslate"><span class="pre">fetch(&quot;Lawrence,</span> <span class="pre">Massachusetts&quot;,</span> <span class="pre">dist=400,</span> <span class="pre">network=&quot;walk&quot;)</span></code>), so that request works offline. That data
+is © OpenStreetMap contributors, under the Open Database License (ODbL 1.0,
+<a class="reference external" href="https://opendatacommons.org/licenses/odbl/">https://opendatacommons.org/licenses/odbl/</a>); maps of it credit OpenStreetMap by themselves.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">town</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s2">"Lawrence, Massachusetts"</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">network</span><span class="o">=</span><span class="s2">"walk"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">town</span><span class="o">.</span><span class="n">attribution</span><span class="p">,</span> <span class="n">town</span><span class="o">.</span><span class="n">streets</span><span class="o">.</span><span class="n">graph</span><span class="p">[</span><span class="s2">"crs"</span><span class="p">]</span>
+<span class="go">('© OpenStreetMap contributors', 'EPSG:4326')</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-geo-33-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1529,7 +1755,7 @@ skipped.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-geo-33-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-geo-33-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-geo-35-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-geo-35-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1607,51 +1833,59 @@ geopandas objects (anything with <code class="docutils literal notranslate"><spa
 
 <dl class="py function">
 <dt class="sig sig-object py" id="vecscript.library.geo.place">
-<span class="sig-name descname"><span class="pre">place</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">query</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">PlaceLayer</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">('water',</span> <span class="pre">'green',</span> <span class="pre">'streets',</span> <span class="pre">'buildings')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">network</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'all'</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#vecscript.library.geo.Map" title="vecscript.library.geo.Map"><span class="pre">Map</span></a></span></span><a class="reference internal" href="../_modules/vecscript/library/geo/_place.html#place"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.library.geo.place" title="Link to this definition">¶</a></dt>
-<dd><p>A map of a place from OpenStreetMap: its water, green areas, streets and buildings, credited.</p>
-<p>Fetches the data with osmnx (cached by osmnx between runs) and draws it as a <a class="reference internal" href="#vecscript.library.geo.Map" title="vecscript.library.geo.Map"><code class="xref py py-class docutils literal notranslate"><span class="pre">Map</span></code></a>, one layer per
-kind, in the theme’s map colors.</p>
+<span class="sig-name descname"><span class="pre">place</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">query</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">dist</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">layers</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">PlaceLayer</span><span class="p"><span class="pre">]</span></span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">('water',</span> <span class="pre">'green',</span> <span class="pre">'streets',</span> <span class="pre">'buildings')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">network</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'all'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">provider</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'osm'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">options</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#vecscript.library.geo.Map" title="vecscript.library.geo.Map"><span class="pre">Map</span></a></span></span><a class="reference internal" href="../_modules/vecscript/library/geo/_place.html#place"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.library.geo.place" title="Link to this definition">¶</a></dt>
+<dd><p>A map of a place: its water, green areas, streets and buildings from a map provider, credited.</p>
+<p>Fetches the data with <a class="reference internal" href="#vecscript.library.geo.fetch" title="vecscript.library.geo.fetch"><code class="xref py py-func docutils literal notranslate"><span class="pre">fetch()</span></code></a> (OpenStreetMap through osmnx unless <cite>provider</cite> names another; cached
+on disk, so a request seen before needs no network) and draws it as a <a class="reference internal" href="#vecscript.library.geo.Map" title="vecscript.library.geo.Map"><code class="xref py py-class docutils literal notranslate"><span class="pre">Map</span></code></a>, one layer per kind, in
+the theme’s map colors.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>query</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em>) – A place name (<code class="docutils literal notranslate"><span class="pre">&quot;Heidelberg,</span> <span class="pre">Germany&quot;</span></code>), looked up in OpenStreetMap, or <code class="docutils literal notranslate"><span class="pre">(longitude,</span> <span class="pre">latitude)</span></code>.</p></li>
+<li><p><strong>query</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> or </em><em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em>) – A place name (<code class="docutils literal notranslate"><span class="pre">&quot;Lawrence,</span> <span class="pre">Massachusetts&quot;</span></code>), or <code class="docutils literal notranslate"><span class="pre">(longitude,</span> <span class="pre">latitude)</span></code>.</p></li>
 <li><p><strong>dist</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><em>optional</em>) – Meters from the place’s point to each side of the map. Defaults to None: the place’s own outline (a
 town’s boundary), which needs a name.</p></li>
-<li><p><strong>layers</strong> (<em>sequence</em><em> of </em><em>{&quot;water&quot;</em><em>, </em><em>&quot;green&quot;</em><em>, </em><em>&quot;streets&quot;</em><em>, </em><em>&quot;buildings&quot;}</em><em>, </em><em>optional</em>) – What to fetch and draw, bottom first. Defaults to all four.</p></li>
-<li><p><strong>network</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The osmnx <code class="docutils literal notranslate"><span class="pre">network_type</span></code> of the streets: <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;drive&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;walk&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bike&quot;</span></code>, …
-Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code>.</p></li>
+<li><p><strong>layers</strong> (<em>sequence</em><em> of </em><em>{&quot;water&quot;</em><em>, </em><em>&quot;green&quot;</em><em>, </em><em>&quot;streets&quot;</em><em>, </em><em>&quot;buildings&quot;}</em><em>, </em><em>optional</em>) – What to fetch and draw. Defaults to all four.</p></li>
+<li><p><strong>network</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The kind of street network: <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;drive&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;walk&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;bike&quot;</span></code>, … Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;all&quot;</span></code>.</p></li>
+<li><p><strong>provider</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>optional</em>) – The map data provider, by its name in <code class="docutils literal notranslate"><span class="pre">vs.registry.map_provider</span></code>. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;osm&quot;</span></code>.</p></li>
+<li><p><strong>cache</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em>, </em><em>optional</em>) – Read and write the provider’s disk cache. Defaults to True.</p></li>
 <li><p><strong>**options</strong> – Passed to <a class="reference internal" href="#vecscript.library.geo.Map" title="vecscript.library.geo.Map"><code class="xref py py-class docutils literal notranslate"><span class="pre">Map</span></code></a> (<code class="docutils literal notranslate"><span class="pre">width=</span></code>, <code class="docutils literal notranslate"><span class="pre">height=</span></code>, <code class="docutils literal notranslate"><span class="pre">crs=</span></code>, <code class="docutils literal notranslate"><span class="pre">attribution=</span></code>, …).</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p><em>Map</em> – The map, <code class="docutils literal notranslate"><span class="pre">center</span></code> and <code class="docutils literal notranslate"><span class="pre">dist</span></code> (or the place’s outline) as its region.</p>
+<dd class="field-even"><p><em>Map</em> – The map, <code class="docutils literal notranslate"><span class="pre">center</span></code> and <code class="docutils literal notranslate"><span class="pre">dist</span></code> (or the place’s outline) as its region, crediting the provider.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ImportError" title="(in Python v3.15)"><strong>ImportError</strong></a> – If osmnx is not installed (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">'vecscript[geo]'</span></code>).</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ImportError" title="(in Python v3.15)"><strong>ImportError</strong></a> – If the provider needs a package that is missing (osmnx: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;vecscript[geo]&quot;</span></code>).</p></li>
 <li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If a layer name is unknown, or a point comes without <cite>dist</cite>.</p></li>
+<li><p><a class="reference internal" href="errors.html#vecscript.errors.UnknownNameError" title="vecscript.errors.UnknownNameError"><strong>UnknownNameError</strong></a> – If no provider has that name.</p></li>
 </ul>
 </dd>
 </dl>
 <div class="admonition seealso">
 <p class="admonition-title">See also</p>
 <dl class="simple">
+<dt><a class="reference internal" href="#vecscript.library.geo.fetch" title="vecscript.library.geo.fetch"><code class="xref py py-obj docutils literal notranslate"><span class="pre">fetch</span></code></a></dt><dd><p>The data without the map.</p>
+</dd>
 <dt><a class="reference internal" href="#vecscript.library.geo.Map" title="vecscript.library.geo.Map"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Map</span></code></a></dt><dd><p>Draw data you already have.</p>
+</dd>
+<dt><a class="reference internal" href="#vecscript.library.geo.MapProvider" title="vecscript.library.geo.MapProvider"><code class="xref py py-obj docutils literal notranslate"><span class="pre">MapProvider</span></code></a></dt><dd><p>Add a provider.</p>
 </dd>
 </dl>
 </div>
 <p class="rubric">Notes</p>
-<p>This reads from the network (OpenStreetMap’s Nominatim and Overpass services); a layer with nothing in the
-area is left out. The map credits “© OpenStreetMap contributors”, as the OSM license asks.</p>
+<p>A request not in the cache reads from the network (for OpenStreetMap, its Nominatim and Overpass
+services); a layer with nothing in the area is left out. vecscript ships downtown Lawrence,
+Massachusetts (<code class="docutils literal notranslate"><span class="pre">dist=400,</span> <span class="pre">network=&quot;walk&quot;</span></code>), which works offline.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">town</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="s2">"Heidelberg, Germany"</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="mi">900</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">600</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">town</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">place</span><span class="p">(</span><span class="s2">"Lawrence, Massachusetts"</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">network</span><span class="o">=</span><span class="s2">"walk"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">400</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">list</span><span class="p">(</span><span class="n">town</span><span class="o">.</span><span class="n">layers</span><span class="p">)</span>
-<span class="go">['Background', 'Water', 'Land use', 'Roads', 'Buildings', 'Furniture']</span>
+<span class="go">['Background', 'Land use', 'Water', 'Roads', 'Buildings', 'Furniture']</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-37-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-39-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1755,6 +1989,25 @@ area is left out. The map credits “© OpenStreetMap contributors”, as the OS
 <li><a class="reference internal" href="#vecscript.library.geo.Map.add_layer"><code class="docutils literal notranslate"><span class="pre">Map.add_layer()</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#vecscript.library.geo.MapData"><code class="docutils literal notranslate"><span class="pre">MapData</span></code></a><ul>
+<li><a class="reference internal" href="#vecscript.library.geo.MapData.bounds"><code class="docutils literal notranslate"><span class="pre">MapData.bounds</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.library.geo.MapData.center"><code class="docutils literal notranslate"><span class="pre">MapData.center</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.library.geo.MapData.dist"><code class="docutils literal notranslate"><span class="pre">MapData.dist</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.library.geo.MapData.streets"><code class="docutils literal notranslate"><span class="pre">MapData.streets</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.library.geo.MapData.water"><code class="docutils literal notranslate"><span class="pre">MapData.water</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.library.geo.MapData.green"><code class="docutils literal notranslate"><span class="pre">MapData.green</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.library.geo.MapData.buildings"><code class="docutils literal notranslate"><span class="pre">MapData.buildings</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.library.geo.MapData.attribution"><code class="docutils literal notranslate"><span class="pre">MapData.attribution</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#vecscript.library.geo.MapProvider"><code class="docutils literal notranslate"><span class="pre">MapProvider</span></code></a><ul>
+<li><a class="reference internal" href="#vecscript.library.geo.MapProvider.name"><code class="docutils literal notranslate"><span class="pre">MapProvider.name</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.library.geo.MapProvider.attribution"><code class="docutils literal notranslate"><span class="pre">MapProvider.attribution</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.library.geo.MapProvider.tiles"><code class="docutils literal notranslate"><span class="pre">MapProvider.tiles</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.library.geo.MapProvider.download"><code class="docutils literal notranslate"><span class="pre">MapProvider.download()</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.library.geo.MapProvider.fetch"><code class="docutils literal notranslate"><span class="pre">MapProvider.fetch()</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#vecscript.library.geo.NorthArrow"><code class="docutils literal notranslate"><span class="pre">NorthArrow</span></code></a><ul>
 <li><a class="reference internal" href="#vecscript.library.geo.NorthArrow.size"><code class="docutils literal notranslate"><span class="pre">NorthArrow.size</span></code></a></li>
 <li><a class="reference internal" href="#vecscript.library.geo.NorthArrow.angle"><code class="docutils literal notranslate"><span class="pre">NorthArrow.angle</span></code></a></li>
@@ -1794,6 +2047,7 @@ area is left out. The map credits “© OpenStreetMap contributors”, as the OS
 </li>
 <li><a class="reference internal" href="#vecscript.library.geo.draw"><code class="docutils literal notranslate"><span class="pre">draw()</span></code></a></li>
 <li><a class="reference internal" href="#vecscript.library.geo.features"><code class="docutils literal notranslate"><span class="pre">features()</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.library.geo.fetch"><code class="docutils literal notranslate"><span class="pre">fetch()</span></code></a></li>
 <li><a class="reference internal" href="#vecscript.library.geo.from_wkt"><code class="docutils literal notranslate"><span class="pre">from_wkt()</span></code></a></li>
 <li><a class="reference internal" href="#vecscript.library.geo.geometry"><code class="docutils literal notranslate"><span class="pre">geometry()</span></code></a></li>
 <li><a class="reference internal" href="#vecscript.library.geo.is_geographic"><code class="docutils literal notranslate"><span class="pre">is_geographic()</span></code></a></li>
