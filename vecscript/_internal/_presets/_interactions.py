@@ -25,13 +25,13 @@ class InteractionPresets(Registry[Callable[..., None]]):
     --------
     >>> import vecscript as vs
     >>> @vs.registry.interaction
-    ... def glow(element: vs.Element, *, color: str = "gold") -> None:
+    ... def my_glow(element: vs.Element, *, color: str = "gold") -> None:
     ...     element.interact.hover(stroke=color, stroke_width=3)
     >>> doc = vs.Document(width=40, height=20)
-    >>> button = doc.rect(5, 5, 30, 10, id="b").interact.glow(color="orange")
+    >>> button = doc.rect(5, 5, 30, 10, id="b").interact.my_glow(color="orange")
     >>> "#b:hover { stroke:orange !important;stroke-width:3 !important }" in doc.to_string()
     True
-    >>> _ = vs.registry.interaction.unregister("glow")
+    >>> _ = vs.registry.interaction.unregister("my_glow")
     """
 
     @overload

@@ -112,18 +112,18 @@ class AnimationPresets(Registry[Callable[..., "Motion | None"]]):
     >>> import math
     >>> import vecscript as vs
     >>> @vs.registry.animation
-    ... def rise(motion: vs.types.Motion, *, height: float = 8, duration: float = 1, begin: float = 0) -> vs.types.Motion:
+    ... def my_rise(motion: vs.types.Motion, *, height: float = 8, duration: float = 1, begin: float = 0) -> vs.types.Motion:
     ...     return motion.translate(0, -height, duration=duration / 2, begin=begin).translate(0, height, duration=duration / 2, begin=begin + duration / 2)
     >>> dot = vs.circle(10, 10, 4)
-    >>> _ = dot.animate.pipe(rise, height=4).fade_out(begin=1)
-    >>> _ = dot.animate.rise(begin=2)
+    >>> _ = dot.animate.pipe(my_rise, height=4).fade_out(begin=1)
+    >>> _ = dot.animate.my_rise(begin=2)
     >>> [child.tag for child in dot.children]
     ['animateTransform', 'animateTransform', 'animate', 'animateTransform', 'animateTransform']
-    >>> vs.registry.animation(rise)  # doctest: +ELLIPSIS
+    >>> vs.registry.animation(my_rise)  # doctest: +ELLIPSIS
     Traceback (most recent call last):
     ...
-    ValueError: animation 'rise' is already registered by ...rise; pass replace=True to replace it
-    >>> _ = vs.registry.animation.unregister("rise")
+    ValueError: animation 'my_rise' is already registered by ...my_rise; pass replace=True to replace it
+    >>> _ = vs.registry.animation.unregister("my_rise")
 
     A per-frame animation:
 

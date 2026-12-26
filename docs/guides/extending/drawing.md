@@ -22,20 +22,20 @@ def pavers(*, size: float = 12, color: str = "firebrick") -> vs.Pattern:
 
 
 @vs.registry.interaction
-def glow(element: vs.Element, *, color: str = "gold") -> None:
+def my_glow(element: vs.Element, *, color: str = "gold") -> None:
     element.interact.hover(stroke=color, stroke_width=3)
 
 
 print(vs.Document(size="poster-50x70").root.get("width"))   # the size, by name
 doc = vs.Document(100, 60)
 badge = doc.add(vs.registry.shape.get("badge")(30, 30, 25, fill=vs.patterns.pavers()))
-badge.interact.glow(color="orange")
+badge.interact.my_glow(color="orange")
 
 [brand] = vs.registry.font(vs.Typeface("serif").faces[0].data, name="Brand Serif")
 doc.text("Brand", x=5, y=55, font_family=brand)       # measured, outlined and rendered with the file
 
 for kind, name in [("shape", "badge"), ("size", "poster-50x70"), ("pattern", "pavers"),
-                   ("interaction", "glow"), ("font", "Brand Serif")]:
+                   ("interaction", "my_glow"), ("font", "Brand Serif")]:
     getattr(vs.registry, kind).unregister(name)
 doc
 ```
