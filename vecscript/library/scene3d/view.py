@@ -24,7 +24,7 @@ from ._constants import (
     RASTER_DPI,
     SEAM_WIDTH,
 )
-from ._math import as_degrees, as_point_3d, transform_points
+from ._math import as_degrees, as_point_3d, as_points_3d, columns, transform_points
 from ._previews import swatch
 from ._units import inside, page_length, reading_unit
 from ._view_drawing import (
@@ -54,6 +54,7 @@ if TYPE_CHECKING:
         HiddenFaces,
         LengthLike,
         Point3DLike,
+        Points3DLike,
         View3DExport,
         Visibility3D,
     )
@@ -592,6 +593,7 @@ class View3D(Group):
 
         Use it to put flat elements (labels, callouts, shadows) on things in the world: the result
         follows the camera and the view's own transform, as the faces do.
+        For many points, :meth:`project_points` is much faster than a call for each.
 
         Parameters
         ----------
@@ -618,14 +620,58 @@ class View3D(Group):
         >>> view.translate(10, 0).project((0, 0, 0))
         Point(x=110.0, y=50.0)
         """
+        with inside(self._world):
+            spot = as_point_3d(point)
+        x, y = self._viewport(spot[None])[0]
+        return self.matrix.map(float(x), float(y))
+
+    def project_points(self, points: Points3DLike) -> np.ndarray:
+        """Where many world points show in the view: :meth:`project` for all of them at once.
+
+        The camera and the view are read once, so this is many times faster than projecting one point at a time.
+        Each row equals what :meth:`project` gives for that point.
+
+        Parameters
+        ----------
+        points : array_like
+            An ``(N, 3)`` array, or a sequence of points as :meth:`project` takes them.
+
+        Returns
+        -------
+        numpy.ndarray
+            The points on the page, shape ``(N, 2)``, ready for ``vs.polygon`` or ``vs.polyline``.
+
+        Raises
+        ------
+        ValueError
+            If a point does not have three numbers.
+
+        Examples
+        --------
+        >>> import vecscript as vs
+        >>> from vecscript import scene3d
+        >>> camera = scene3d.PerspectiveCamera().orbit(distance=5)
+        >>> view = scene3d.View3D(scene3d.box(), camera, width=200, height=100)
+        >>> view.project_points([(0, 0, 0), (0, 0, 2)]).tolist()
+        [[100.0, 50.0], [100.0, 50.0]]
+        >>> top = view.project_points([(-1, 0.5, 0), (1, 0.5, 0), (0, 1, 0)])
+        >>> len(vs.polygon(top).points)
+        3
+        """
+        with inside(self._world):
+            spots = as_points_3d(points)
+        x, y = self._viewport(spots).T
+        matrix = self.matrix
+        return columns(matrix.a * x + matrix.c * y + matrix.e, matrix.b * x + matrix.d * y + matrix.f)
+
+    def _viewport(self, spots: np.ndarray) -> np.ndarray:
+        """World points ``(N, 3)`` to the view's own coordinates ``(N, 2)``, before its transform."""
         from .render import to_viewport
 
         across, down = self._size
-        with inside(self._world):
-            spot = as_point_3d(point)
-        eye = transform_points(self._eye_matrix(), spot[None])
-        x, y = to_viewport(eye, self._camera, across / down, across, down)[0]
-        return self.matrix.map(float(x), float(y))
+        # A stack of single rows: one (N, 3) product can differ in the last bit from a point projected alone.
+        eye = transform_points(self._eye_matrix(), spots[:, None, :])[:, 0]
+        return to_viewport(eye, self._camera, across / down, across, down)
 
     def _eye_matrix(self) -> np.ndarray:
         """The map from world to camera coordinates, with the camera settled into the world; kept until a 3D object

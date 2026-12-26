@@ -13,10 +13,10 @@ from ._constants import DEFAULT_UP, EPSILON, VIEW_DIRECTIONS
 from ._units import world_length
 
 if TYPE_CHECKING:
-    from ...types import AngleLike, ArrayLike, Point3DLike
+    from ...types import AngleLike, ArrayLike, Point3DLike, Points3DLike
 
-__all__ = ["as_degrees", "as_matrix_3d", "as_point_3d", "columns", "face_normals", "frame_at", "plain_number",
-           "transform_normals", "transform_points", "unit", "view_frame"]
+__all__ = ["as_degrees", "as_matrix_3d", "as_point_3d", "as_points_3d", "columns", "face_normals", "frame_at",
+           "plain_number", "transform_normals", "transform_points", "unit", "view_frame"]
 
 
 def as_degrees(value: AngleLike, what: str = "angle") -> float:
@@ -91,6 +91,34 @@ def as_point_3d(value: Point3DLike, what: str = "point") -> np.ndarray:
     if array.shape != (3,):
         raise ValueError(f"a 3D {what} has three numbers (x, y, z), got {value!r}")
     return array
+
+
+def as_points_3d(values: Points3DLike, what: str = "point") -> np.ndarray:
+    """*values* as a float array ``(N, 3)``, each row read as :func:`as_point_3d` reads one point.
+
+    Raises
+    ------
+    ValueError
+        If *values* is not a sequence of points with three numbers each.
+
+    Examples
+    --------
+    >>> from vecscript.library.scene3d._math import as_points_3d
+    >>> as_points_3d([(1, 2, 3), ("1in", 0, 0)]).tolist()
+    [[1.0, 2.0, 3.0], [96.0, 0.0, 0.0]]
+    >>> as_points_3d([]).shape
+    (0, 3)
+    """
+    try:
+        array = np.asarray(values, dtype=float)
+    except (TypeError, ValueError):
+        pass
+    else:
+        if array.ndim == 2 and array.shape[1] == 3:
+            return array
+    if isinstance(values, str) or not hasattr(values, "__iter__"):
+        raise ValueError(f"3D {what}s are a sequence of (x, y, z) triples, got {values!r}")
+    return np.array([as_point_3d(value, what) for value in values]).reshape(-1, 3)
 
 
 def as_matrix_3d(value: Matrix3D | ArrayLike) -> Matrix3D:

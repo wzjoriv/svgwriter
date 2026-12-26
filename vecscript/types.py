@@ -146,6 +146,7 @@ __all__ = [
     "Pivot",
     "Pivot3D",
     "Point3DLike",
+    "Points3DLike",
     "PointLike",
     "PointsLike",
     "RadiusLike",
@@ -201,6 +202,8 @@ if TYPE_CHECKING:  # built on first use (see __getattr__), so vs.types needs no 
 Point3DLike: TypeAlias = "tuple[LengthLike, LengthLike, LengthLike] | Sequence[float] | npt.NDArray[np.floating]"
 """A point or direction in 3D space: an ``(x, y, z)`` triple (coordinates may be lengths such as ``"2cm"``) or a
 ``(3,)`` array."""
+Points3DLike: TypeAlias = "npt.NDArray[np.floating] | Sequence[Point3DLike]"
+"""An ``(N, 3)`` array or a sequence of 3D points."""
 Pivot3D: TypeAlias = "Point3DLike | str"
 """A 3D point or a point name of a node's box (``"bottom_center"``, ``"top_left_front"``)."""
 Visibility3D: TypeAlias = Literal["exact", "sort"]
