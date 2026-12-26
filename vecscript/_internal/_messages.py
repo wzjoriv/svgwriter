@@ -117,16 +117,19 @@ class UnknownValueError(ValueError):
 
 
 def _likeness(name: str, choice: str) -> float:
-    """How alike *name* and *choice* are (0-1), past the dotted groups they share. A group *name* extends is
-    close; names of unequal depth compare their last parts (``labl`` and ``map.label``), a little less alike."""
+    """How alike *choice* is to *name*, past the dotted groups they share: below ``SUGGESTION_CUTOFF`` is not alike.
+    A close name in *name*'s own group comes first (above 1), then a group *name* extends (1), then names of
+    other groups, a share ``SUGGESTION_DEPTH_SHARE`` less alike for each level of depth they differ by."""
     shared = 0
     for part, other in zip(name.split("."), choice.split("."), strict=False):
         if part != other:
             break
         shared += len(part) + 1
     if shared and shared > len(choice):
-        return SUGGESTION_DEPTH_SHARE
+        return 1.0
     mine, theirs = name[shared:].split("."), choice[shared:].split(".")
     depth = min(len(mine), len(theirs))
     likeness = difflib.SequenceMatcher(None, ".".join(mine[-depth:]), ".".join(theirs[-depth:])).ratio()
-    return likeness if len(mine) == len(theirs) else likeness * SUGGESTION_DEPTH_SHARE
+    if len(mine) == len(theirs):
+        return 1.0 + likeness if shared and likeness >= SUGGESTION_CUTOFF else likeness
+    return likeness * SUGGESTION_DEPTH_SHARE ** abs(len(mine) - len(theirs))

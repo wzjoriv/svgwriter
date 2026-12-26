@@ -17,15 +17,16 @@ def test_one_of_and_suggest() -> None:
 
 
 ROLES = ["chart.axis", "chart.band", "chart.value", "chart.edge", "chart.grid", "card", "label", "map.label",
-         "map.contour.label", "line", "ui.line"]
+         "map.contour.label", "line", "ui.line", "frame", "frame.size"]
 
 
 @pytest.mark.parametrize(("typed", "offered"), [
     ("chart.axs", ["chart.axis"]),
     ("chart.edg", ["chart.edge"]),
-    ("chart.grid.lne", ["chart.grid", "line", "ui.line"]),
+    ("chart.grid.lne", ["chart.grid"]),
+    ("frame.sise", ["frame.size", "frame"]),
     ("map.labl", ["map.label", "label", "map.contour.label"]),
-    ("labl", ["label", "map.label", "map.contour.label"]),
+    ("labl", ["label", "map.label"]),
     ("crad", ["card"]),
 ])
 def test_dotted_names_suggest_by_what_follows_their_shared_group(typed: str, offered: list[str]) -> None:
