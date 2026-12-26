@@ -67,7 +67,7 @@ doc = vs.Document(200, 100)
 with doc.layer("Parts"):
     doc.rect(60, 40, 80, 20, fill="#ccc")                # the arm before it turns, as a ghost
     arm = doc.rect(60, 40, 80, 20, fill="tomato", anchor=(60, 50))     # pivot on the left edge
-print('inkscape:transform-center-x="-40"' in doc.to_string())   # True
+print('inkscape:transform-center-x="-40"' in doc.to_string())
 arm.rotate(30)                                          # turns around the same point
 doc
 ```

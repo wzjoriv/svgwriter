@@ -19,7 +19,7 @@ unless you change it; see [Default units](#default-units). Units also size pages
 import vecscript as vs
 
 width = 5 * vs.inch - 7 * vs.mm            # 4.7244in
-print(width.to("mm"), round(vs.inch(1) / vs.mm(25.4), 6))   # 120mm 1.0
+print(width.to("mm"), round(vs.inch(1) / vs.mm(25.4), 6))
 page = vs.Document(85 * vs.mm, 55 * vs.mm)    # a business card; coordinates inside are millimeters
 band = page.rect(5, 5, 75, 20, fill="steelblue")
 page.text("85 x 55 mm", font_size=8, fill="white").place(band.center, at="center")
@@ -55,11 +55,11 @@ angle, it is in degrees. The result keeps the length's or angle's unit whichever
 on, and comparisons and `==` read the number the same way:
 
 ```python
-print(vs.inch(1) + 96, 96 + vs.inch(1))   # 2in 2in
-print(vs.mm(10) > 5)                       # True: 10 mm is about 38 px
-print(vs.inch(1) == 96)                    # True
-print(vs.deg(10) + 5, vs.rad(1) + 90)     # 15deg 2.5708rad
-print(vs.turn(0.5) == 180)                 # True
+print(vs.inch(1) + 96, 96 + vs.inch(1))
+print(vs.mm(10) > 5)                       # 10 mm is about 38 px
+print(vs.inch(1) == 96)
+print(vs.deg(10) + 5, vs.rad(1) + 90)
+print(vs.turn(0.5) == 180)
 ```
 
 `vs.units.default(...)` changes those units. A length unit sets the length default, an angle unit
@@ -68,11 +68,11 @@ every thread:
 
 ```python
 vs.units.default("mm")           # plain numbers next to lengths are millimeters
-print(vs.mm(10) + 5)             # 15mm
+print(vs.mm(10) + 5)
 vs.units.default("rad")          # ... next to angles, radians
 vs.units.default("mm", "rad")    # both at once
 vs.units.default("", "deg")      # back to user units and degrees
-print(vs.mm(10) == 10)           # False: 10 is user units again
+print(vs.mm(10) == 10)           # 10 is user units again
 ```
 
 As a context manager it applies inside the block only, in the current thread or async task, and the
@@ -81,10 +81,10 @@ one kind keeps the outer block's other one:
 
 ```python
 with vs.units.default("mm", "turn"):
-    print(vs.cm(1) + 5, vs.mm(5) == 5, vs.deg(0) + 0.25)     # 1.5cm True 90deg
+    print(vs.cm(1) + 5, vs.mm(5) == 5, vs.deg(0) + 0.25)
     with vs.units.default("in"):
-        print(vs.mm(0) + 1, vs.deg(0) + 0.5)                  # 25.4mm 180deg: angles still count turns
-print(vs.mm(5) == 5)                                           # False again: 5 is user units
+        print(vs.mm(0) + 1, vs.deg(0) + 0.5)                  # angles still count turns
+print(vs.mm(5) == 5)                                           # 5 is user units again
 ```
 
 Scaling is unchanged (`vs.mm(10) * 3`, `vs.mm(10) / 4`), a length and an angle never add, and
@@ -113,12 +113,12 @@ give absolute lengths.
 
 ```python
 bar = vs.rect(0, 0, "50%", 10)
-print(bar.width, bar.bbox)                   # 50%, None: no viewport yet
+print(bar.width, bar.bbox)                   # no viewport yet
 page = vs.Document(200, 100)
 page.add(bar)
-print(bar.bbox)                              # BBox(x=0.0, y=0.0, width=100.0, height=10.0)
+print(bar.bbox)
 label = vs.group(font_size=10).add(vs.rect(0, 0, "2em", "1ex"))
-print(label.bbox.width)                      # 20.0
+print(label.bbox.width)
 auto = vs.Document()
 auto.rect(0, 0, "100%", "100%", fill="whitesmoke")
 auto.circle(20, 20, 20)
@@ -139,7 +139,7 @@ Moves follow the same rule. `translate`, `place`, `align` offsets, `position` an
 page = vs.Document(100 * vs.mm, 50 * vs.mm)
 label = vs.rect(0, 0, 20, 10, fill="teal").translate(vs.mm(5), vs.mm(5))  # not on the page yet
 page.add(label)
-print(label.matrix)                                # translate(5): five millimeters
+print(label.matrix)                                # five millimeters
 page.circle(0, 0, 3, fill="tomato").place(vs.cm(5), vs.mm(25)).animate.slide_in(distance=vs.mm(30))
 page
 ```
@@ -152,8 +152,8 @@ The everyday units are on `vs` itself: `px`, `pt`, `mm`, `cm`, `inch`, `em`, `pe
 inch and `vs.turn` is a full turn.
 
 ```python
-print(vs.units.mi(2), vs.units.km(1.5), vs.units.pc(3))   # 126720in 1500000mm 3pc
-print(vs.units.grad(100).to("deg"))                         # 90deg
+print(vs.units.mi(2), vs.units.km(1.5), vs.units.pc(3))
+print(vs.units.grad(100).to("deg"))
 ```
 
 `vs.length(value, unit)` and `vs.angle(value, unit)` take the unit as text, spelled short or in full
@@ -189,12 +189,12 @@ area = vs.mm(30) * vs.mm(20)               # 600mm², dimension length²
 side = area / vs.mm(40)                     # 15mm, a Length again
 ratio = vs.inch(1) / vs.mm(25.4)           # 1.0
 spin = vs.deg(90) / vs.mm(10)              # length⁻¹·angle: turn per millimeter
-print(area, side, ratio, spin * vs.mm(5))   # ... 45deg
+print(area, side, ratio, spin * vs.mm(5))
 box = vs.rect(0, 0, side, side, fill="seagreen")      # 15mm square
 try:
     box.width = area
 except TypeError as error:
-    print(error)                             # width needs a length, got length²
+    print(error)
 tip = vs.mm(10) @ vs.deg(30)               # a Point: 10mm at 30 degrees from +x
 box
 ```
@@ -207,8 +207,8 @@ needs an element to resolve against.
 Lengths and angles also round and take remainders, keeping the left unit and converting the right:
 
 ```python
-print(round(vs.mm(2.3456), 2), vs.mm(10) % vs.cm(0.3), vs.mm(10) // vs.cm(0.3))   # 2.35mm 1mm 3.0
-print(divmod(vs.mm(10), vs.mm(3)), vs.mm(10) // 3, vs.deg(370) % vs.deg(360))     # (3.0, 1mm) 3mm 10deg
+print(round(vs.mm(2.3456), 2), vs.mm(10) % vs.cm(0.3), vs.mm(10) // vs.cm(0.3))
+print(divmod(vs.mm(10), vs.mm(3)), vs.mm(10) // 3, vs.deg(370) % vs.deg(360))
 ```
 
 `length // length` is a whole number of times it fits, `length % length` the remainder, and a plain
@@ -223,10 +223,10 @@ Angles have helpers for direction work. Positive angles turn from +x towards +y,
 
 ```python
 heading = vs.deg(350)
-print(heading.difference(10), heading.difference(10, direction="counterclockwise"))   # 20deg, -340deg (shortest arc, then forced)
-print(heading.interpolate(10, 0.5).wrap(), vs.deg(-90).wrap())   # 0deg, 270deg
+print(heading.difference(10), heading.difference(10, direction="counterclockwise"))   # shortest arc, then forced
+print(heading.interpolate(10, 0.5).wrap(), vs.deg(-90).wrap())
 print(vs.deg(30).sin(), vs.deg(100).clamp(0, 90), vs.deg(100).clamp(350, 20, circular=True))
-print(vs.turn(0.25).arc_length(vs.mm(20)))            # 31.4159mm
+print(vs.turn(0.25).arc_length(vs.mm(20)))
 ```
 
 ## Arrays of lengths and angles
@@ -242,7 +242,7 @@ xs = vs.mm(np.arange(0, 50, 10))            # array([ 0., 37.8, 75.6, ...]) in p
 ys = np.array([0, 5, 0, 5, 0]) * vs.mm      # the same, written the other way round
 zigzag = vs.polyline(np.column_stack([xs, ys]), fill="none", stroke="black")
 dots = vs.batch.circles(xs, ys, 2).rotate(vs.turn([0, 0.1, 0.2, 0.3, 0.4]))
-print(vs.inch([1, 2]), vs.rad([np.pi]))    # [ 96. 192.] [180.]
+print(vs.inch([1, 2]), vs.rad([np.pi]))
 vs.show(zigzag, dots)
 ```
 

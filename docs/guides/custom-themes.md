@@ -460,8 +460,8 @@ doc.path("M 48 46 Q 60 56 72 46").as_role("man.head.smile")
 doc.line(60, 64, 60, 100).as_role("man")
 
 found = people.roles.man.head.smile           # where each value comes from
-print(found.chain)                            # ('man', 'man.head', 'man.head.smile')
-print(dict(found.origins))                    # {'stroke': 'man.head.smile', 'stroke-width': 'man', 'fill': 'man.head.smile'}
+print(found.chain)
+print(dict(found.origins))
 doc
 ```
 
@@ -501,7 +501,7 @@ people = vs.themes.get("default").replace(roles={
             "head": {"fill": "{palette.surface}"}},
 })
 head = people.roles.man.head
-print(head.name, head.fill, head.stroke)      # man.head #f4f6f8 #1f2933
+print(head.name, head.fill, head.stroke)
 doc = vs.Document(160, 80, theme=people)
 face = doc.circle(40, 40, 24).as_role(head)
 note = doc.add(vs.VStack(vs.text("Hi").as_role(people.roles.caption), padding=6,

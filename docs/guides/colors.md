@@ -34,17 +34,17 @@ in colors, so a translucent `fill`, `stroke`, `stop-color` or `flood-color` also
 `*-opacity` attribute:
 
 ```python
-print(vs.rect(0, 0, 1, 1, fill=(1, 0, 0, 0.5)))     # fill="#ff0000" fill-opacity="0.5"
+print(vs.rect(0, 0, 1, 1, fill=(1, 0, 0, 0.5)))
 ```
 
 A color reads back its parts and changes one at a time, each change giving a new color:
 
 ```python
 c = vs.colors.tomato
-print(c.name, c.hex, c.hsl)               # tomato, '#ff6347', hue in degrees, saturation and lightness 0..1
+print(c.name, c.hex, c.hsl)               # hsl: hue in degrees, saturation and lightness 0..1
 print(round(c.luminance, 3), c.is_light)  # WCAG relative luminance; whether black text reads better on it
 half = c.with_alpha(0.5)                  # the same color, half transparent
-print(half, half.opaque)                  # rgba(255, 99, 71, 0.5) and the color without its alpha
+print(half, half.opaque)                  # the second without its alpha
 print(vs.Color.from_hsl(200, 0.6, 0.5).hex, c.with_lightness(0.3).hex)   # from HSL; at an OKLCH lightness
 ```
 
@@ -84,9 +84,9 @@ mixing, tints, shades, differences and `to_css` start from them:
 
 ```python
 green = vs.Color.from_string("color(display-p3 0 1 0)")
-print(green.hex, green.space, green.in_gamut)     # #00ff00 display-p3 False
+print(green.hex, green.space, green.in_gamut)
 print(green.to("oklch").channels)                 # exact OKLCH channels, unclipped
-print(green.mix("white", 0.5, space="display-p3").to_css("display-p3"))   # color(display-p3 0.5 1 0.5)
+print(green.mix("white", 0.5, space="display-p3").to_css("display-p3"))
 print(vs.Color([0.7, 0.3, 145], space="oklch").to_css("oklch"))         # build one directly
 ```
 
@@ -100,7 +100,6 @@ the name, hex or `rgba(...)`:
 ```python
 c = vs.Color.from_string("tomato")
 print(c.to_css(), c.to_css("oklch", precision=3), c.to_css("display-p3"))
-# tomato oklch(0.696 0.196 32.321) color(display-p3 0.9283 0.4286 0.3199)
 ```
 
 An unknown space name raises `vs.errors.UnknownNameError` with the closest names
@@ -166,8 +165,8 @@ do: `"shorter"` (the default), `"longer"`, `"increasing"` (degrees only go up) o
 
 ```python
 red = vs.Color.from_string("red")
-print(red.mix("blue", space="hsl").hex)                 # #ff00ff: 0 to 240 degrees the short way, by 300
-print(red.mix("blue", space="hsl", hue="longer").hex)   # #00ff00: the long way, by 120
+print(red.mix("blue", space="hsl").hex)                 # 0 to 240 degrees the short way, by 300
+print(red.mix("blue", space="hsl", hue="longer").hex)   # the long way, by 120
 ```
 
 A gray has no hue, so mixing with white, black or a gray keeps the other color's hue and only
@@ -188,7 +187,7 @@ from lcms2 import Profile
 
 ink = vs.Color([0, 0.6, 0.9, 0], space="cmyk")
 black = vs.Color([0, 0, 0, 1], space="cmyk")
-print(ink.space, ink["k"], ink.hex)                    # cmyk 0.0 and the sRGB preview
+print(ink.space, ink["k"], ink.hex)                    # the black channel and the sRGB preview
 press = Profile("Coated CMYK")                          # or open("press.icc", "rb").read()
 proofed = vs.Color([0.1, 0.5, 0.9, 0], profile=press)
 print(proofed.space.channels, proofed.to("cmyk").space)
@@ -420,7 +419,7 @@ poster
 ```python
 press = vs.colors.profiles.get("press")
 print(press.description, press.color_space, dict(press.metadata))
-print(round(vs.colors.profiles.get("display-p3").estimate_gamma(), 1))     # 2.2
+print(round(vs.colors.profiles.get("display-p3").estimate_gamma(), 1))
 sheet = vs.colors.profiles.swatches()
 sheet
 ```
