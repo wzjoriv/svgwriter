@@ -567,9 +567,9 @@ the roles <code class="docutils literal notranslate"><span class="pre">arrow.lin
 </div>
 <a class="reference internal image-reference" href="../../../_images/05-11.png"><img alt="Figure 2 of Custom themes" class="align-center" src="../../../_images/05-11.png" style="width: 320px;" />
 </a>
-<p>When a nested role looks wrong, ask the theme where its values come from. <code class="docutils literal notranslate"><span class="pre">resolve</span></code> merges the role with its
+<p>When a nested role looks wrong, ask the role where its values come from. Its style merges it with its
 parents: <code class="docutils literal notranslate"><span class="pre">chain</span></code> lists the roles it read, nearest last, and <code class="docutils literal notranslate"><span class="pre">origins</span></code> names the role that set each value.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">head</span> <span class="o">=</span> <span class="n">brand</span><span class="o">.</span><span class="n">resolve</span><span class="p">(</span><span class="s2">"arrow.head"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">head</span> <span class="o">=</span> <span class="n">brand</span><span class="o">.</span><span class="n">roles</span><span class="o">.</span><span class="n">arrow</span><span class="o">.</span><span class="n">head</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">head</span><span class="o">.</span><span class="n">chain</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">head</span><span class="o">.</span><span class="n">origins</span><span class="p">))</span>
 <span class="n">head</span>

@@ -6,4 +6,7 @@ helpers the same way vecscript's signatures are annotated: `def badge(at: vs.typ
 ```{eval-rst}
 .. automodule:: vecscript.types
    :members:
+   :exclude-members: Role
 ```
+
+`vs.types.Role` is the theme role class, documented under {class}`~vecscript.model.theme.roles.Role`.

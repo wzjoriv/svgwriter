@@ -38,8 +38,8 @@ vs.show(doc, dark)
   inherited from a group or given by a role wins.
 - `color_scheme="dark"` (or `"light"`, `"auto"`) picks a side of the theme; `vs.themes.get("paper").dark` is
   that side as a theme of its own (Noir). See [Light and dark](#light-and-dark).
-- `theme.roles.card` gives a role, whose look reads in code (`fill`, `stroke`, `style`), and which `as_role`
-  takes as it takes the name; dots walk [nested roles](custom-themes.md#roles-in-code) (`theme.roles.chart.axis`).
+- `theme.roles.card` gives a role, whose look reads in code (`fill`, `stroke`, `style`, and where each
+  value comes from: `origins`, `chain`), and which `as_role` takes as it takes the name; dots walk [nested roles](custom-themes.md#roles-in-code) (`theme.roles.chart.axis`).
   `theme.style(role)` gives a role's resolved `Style`, for elements styled inline instead of by class;
   `theme.palette.primary` gives a single color (`theme.palette.tiger.shade` one of a
   [group](custom-themes.md#palette-groups)), and `theme.is_dark` says whether its background is dark.

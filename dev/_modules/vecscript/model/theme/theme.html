@@ -491,7 +491,6 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Generator</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">types</span><span class="w"> </span><span class="kn">import</span> <span class="n">MappingProxyType</span><span class="p">,</span> <span class="n">TracebackType</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Final</span>
 
@@ -555,7 +554,7 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">._schema</span><span class="w"> </span><span class="kn">import</span> <span class="n">KeySpec</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._specs</span><span class="w"> </span><span class="kn">import</span> <span class="n">RoleEffect</span><span class="p">,</span> <span class="n">RolePaint</span><span class="p">,</span> <span class="n">RolePathEffect</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"THEMES"</span><span class="p">,</span> <span class="s2">"themes"</span><span class="p">,</span> <span class="s2">"ResolvedRole"</span><span class="p">,</span> <span class="s2">"Theme"</span><span class="p">,</span> <span class="s2">"active_theme"</span><span class="p">,</span> <span class="s2">"apply_effect"</span><span class="p">,</span> <span class="s2">"block_scopes"</span><span class="p">,</span> <span class="s2">"build_for"</span><span class="p">,</span> <span class="s2">"check_roles"</span><span class="p">,</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"THEMES"</span><span class="p">,</span> <span class="s2">"themes"</span><span class="p">,</span> <span class="s2">"Theme"</span><span class="p">,</span> <span class="s2">"active_theme"</span><span class="p">,</span> <span class="s2">"apply_effect"</span><span class="p">,</span> <span class="s2">"block_scopes"</span><span class="p">,</span> <span class="s2">"build_for"</span><span class="p">,</span> <span class="s2">"check_roles"</span><span class="p">,</span>
            <span class="s2">"document_theme"</span><span class="p">,</span> <span class="s2">"drawing"</span><span class="p">,</span> <span class="s2">"follow_theme"</span><span class="p">,</span> <span class="s2">"forget_redraw"</span><span class="p">,</span> <span class="s2">"motion_defaults"</span><span class="p">,</span> <span class="s2">"motion_of"</span><span class="p">,</span> <span class="s2">"note_theme_read"</span><span class="p">,</span> <span class="s2">"remember_definition"</span><span class="p">,</span> <span class="s2">"remember_effect"</span><span class="p">,</span>
            <span class="s2">"remember_redraw"</span><span class="p">,</span> <span class="s2">"role_font"</span><span class="p">,</span> <span class="s2">"role_state"</span><span class="p">,</span> <span class="s2">"scope_theme"</span><span class="p">,</span> <span class="s2">"scoped_side"</span><span class="p">,</span> <span class="s2">"set_document_scheme"</span><span class="p">,</span> <span class="s2">"set_document_theme"</span><span class="p">,</span> <span class="s2">"styled_side"</span><span class="p">,</span> <span class="s2">"styling"</span><span class="p">,</span>
            <span class="s2">"theme_for"</span><span class="p">,</span>
@@ -628,42 +627,6 @@
     <span class="n">parts</span> <span class="o">=</span> <span class="n">role</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span>
     <span class="n">found</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"."</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">parts</span><span class="p">[:</span><span class="n">end</span><span class="p">])</span> <span class="k">for</span> <span class="n">end</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">parts</span><span class="p">)))</span>
     <span class="k">return</span> <span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">found</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">roles</span> <span class="ow">and</span> <span class="n">role_state</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">),</span> <span class="n">role</span><span class="p">)</span>
-
-
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">ResolvedRole</span><span class="p">(</span><span class="n">Pictured</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""A role's style after inheritance, with the role each value came from (:meth:`Theme.resolve`).</span>
-
-<span class="sd">    Attributes</span>
-<span class="sd">    ----------</span>
-<span class="sd">    role : str</span>
-<span class="sd">        The role name.</span>
-<span class="sd">    style : Style</span>
-<span class="sd">        The resolved style, as :meth:`Theme.style` gives it.</span>
-<span class="sd">    origins : mapping of str to str</span>
-<span class="sd">        Each property (``effect`` and ``path-effect`` included) to the role that set it.</span>
-<span class="sd">    chain : tuple of str</span>
-<span class="sd">        The roles merged, outermost first and *role* last.</span>
-
-<span class="sd">    Examples</span>
-<span class="sd">    --------</span>
-<span class="sd">    &gt;&gt;&gt; import vecscript as vs</span>
-<span class="sd">    &gt;&gt;&gt; theme = vs.themes.get("default").replace(roles={"badge": {"stroke": "red", "icon": {"fill": "blue"}}})</span>
-<span class="sd">    &gt;&gt;&gt; found = theme.resolve("badge.icon")</span>
-<span class="sd">    &gt;&gt;&gt; found.chain, dict(found.origins)</span>
-<span class="sd">    (('badge', 'badge.icon'), {'stroke': 'badge', 'fill': 'badge.icon'})</span>
-<span class="sd">    """</span>
-
-    <span class="n">role</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">style</span><span class="p">:</span> <span class="n">Style</span>
-    <span class="n">origins</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span>
-    <span class="n">chain</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
-
-    <span class="k">def</span><span class="w"> </span><span class="nf">__vecscript__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""A sample in the merged style, the chain and a table of each property, its value and its role (notebook display)."""</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._previews</span><span class="w"> </span><span class="kn">import</span> <span class="n">resolved_role_picture</span>
-
-        <span class="k">return</span> <span class="n">resolved_role_picture</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_side_source</span><span class="p">(</span><span class="n">scheme</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Theme</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -1355,52 +1318,6 @@
         <span class="k">if</span> <span class="n">role</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_styles</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">ThemeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"theme </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">_name</span><span class="si">!r}</span><span class="s2"> has no role </span><span class="si">{</span><span class="n">role</span><span class="si">!r}{</span><span class="n">role_hint</span><span class="p">(</span><span class="n">role</span><span class="p">,</span><span class="w"> </span><span class="bp">self</span><span class="o">.</span><span class="n">_styles</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">Style</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_styles</span><span class="p">[</span><span class="n">role</span><span class="p">])</span></div>
-
-
-<div class="viewcode-block" id="Theme.resolve">
-<a class="viewcode-back" href="../../../../reference/theme.html#vecscript.model.theme.Theme.resolve">[docs]</a>
-    <span class="k">def</span><span class="w"> </span><span class="nf">resolve</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">role</span><span class="p">:</span> <span class="n">RoleLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">ResolvedRole</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""*role*'s style after inheritance and the role each value came from, for finding where a value is set.</span>
-
-<span class="sd">        Parameters</span>
-<span class="sd">        ----------</span>
-<span class="sd">        role : str or Role</span>
-<span class="sd">            The role, by name (``"arrow.head"``) or as a :class:`Role`.</span>
-
-<span class="sd">        Returns</span>
-<span class="sd">        -------</span>
-<span class="sd">        ResolvedRole</span>
-<span class="sd">            The style, each property's source role and the chain of roles merged.</span>
-
-<span class="sd">        Raises</span>
-<span class="sd">        ------</span>
-<span class="sd">        ThemeError</span>
-<span class="sd">            If the theme has no such role.</span>
-
-<span class="sd">        Notes</span>
-<span class="sd">        -----</span>
-<span class="sd">        A dotted role inherits from each dotted prefix the theme has as a role, outermost first, so</span>
-<span class="sd">        the nearest value wins. State roles (``.hover``, ``.active``, ``.focus``) do not inherit: CSS</span>
-<span class="sd">        applies them over their parent's rule.</span>
-
-<span class="sd">        Examples</span>
-<span class="sd">        --------</span>
-<span class="sd">        &gt;&gt;&gt; import vecscript as vs</span>
-<span class="sd">        &gt;&gt;&gt; man = vs.themes.get("default").replace(roles={</span>
-<span class="sd">        ...     "man": {"stroke": "black", "stroke-width": 2, "head": {"fill": "tan", "smile": {"stroke": "red"}}}})</span>
-<span class="sd">        &gt;&gt;&gt; found = man.resolve("man.head.smile")</span>
-<span class="sd">        &gt;&gt;&gt; str(found.style)</span>
-<span class="sd">        'stroke:red;stroke-width:2px;fill:tan'</span>
-<span class="sd">        &gt;&gt;&gt; dict(found.origins)</span>
-<span class="sd">        {'stroke': 'man.head.smile', 'stroke-width': 'man', 'fill': 'man.head'}</span>
-<span class="sd">        """</span>
-        <span class="n">role</span> <span class="o">=</span> <span class="n">as_role_name</span><span class="p">(</span><span class="n">role</span><span class="p">)</span>
-        <span class="n">style</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">style</span><span class="p">(</span><span class="n">role</span><span class="p">)</span>
-        <span class="n">origins</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_origins</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">role</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">origins</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">origins</span> <span class="o">=</span> <span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="n">role_source</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"roles.</span><span class="si">{</span><span class="n">role</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_roles</span><span class="p">[</span><span class="n">role</span><span class="p">]),</span> <span class="n">role</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_origins</span><span class="p">[</span><span class="n">role</span><span class="p">]</span> <span class="o">=</span> <span class="n">origins</span>
-        <span class="k">return</span> <span class="n">ResolvedRole</span><span class="p">(</span><span class="n">role</span><span class="p">,</span> <span class="n">style</span><span class="p">,</span> <span class="n">MappingProxyType</span><span class="p">(</span><span class="nb">dict</span><span class="p">(</span><span class="n">origins</span><span class="p">)),</span> <span class="n">role_chain</span><span class="p">(</span><span class="n">role</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_roles</span><span class="p">))</span></div>
 
 
 <div class="viewcode-block" id="Theme.class_name">

@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="220" height="60" viewBox="0 0 220 60" version="1.1">
-  <style id="s73fd4a_vecscript-theme" type="text/css">.s73fd4a_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s73fd4a_role-code-background { fill:#f4f6f8;stroke:#bcbfc2;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400;stroke-width:1px }
-.s73fd4a_role-code-string { fill:#18623a;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s73fd4a_role-code-function { fill:#413db0;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
-.s73fd4a_role-code-punctuation { fill:#575e66;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }</style>
+  <style id="s1b2182_vecscript-theme" type="text/css">.s1b2182_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s1b2182_role-code-background { fill:#f4f6f8;stroke:#bcbfc2;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400;stroke-width:1px }
+.s1b2182_role-code-string { fill:#18623a;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s1b2182_role-code-function { fill:#413db0;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s1b2182_role-code-punctuation { fill:#575e66;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }</style>
   <g>
-    <g class="s73fd4a_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
-      <rect x="0" y="0" width="151.1562" height="49" rx="12" class="s73fd4a_role-code-background" fill="#f4f6f8" stroke="#bcbfc2" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" stroke-width="1px"/>
-      <text x="14" y="29.4" xml:space="preserve"><tspan class="s73fd4a_role-code-function" fill="#413db0" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">print</tspan><tspan class="s73fd4a_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">(</tspan><tspan class="s73fd4a_role-code-string" fill="#18623a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">'rounder'</tspan><tspan class="s73fd4a_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">)</tspan></text>
+    <g class="s1b2182_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
+      <rect x="0" y="0" width="151.1562" height="49" rx="12" class="s1b2182_role-code-background" fill="#f4f6f8" stroke="#bcbfc2" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400" stroke-width="1px"/>
+      <text x="14" y="29.4" xml:space="preserve"><tspan class="s1b2182_role-code-function" fill="#413db0" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">print</tspan><tspan class="s1b2182_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">(</tspan><tspan class="s1b2182_role-code-string" fill="#18623a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">'rounder'</tspan><tspan class="s1b2182_role-code-punctuation" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">)</tspan></text>
     </g>
   </g>
 </svg>

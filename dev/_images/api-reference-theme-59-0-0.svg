@@ -1,5 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" version="1.1">
-  <g vecscript:color-scheme="dark">
-    <rect x="0" y="0" width="1" height="1" class="sc24364_role-box"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-9.5 -9.5 19 19" version="1.1">
+  <style id="s47ffc5_vecscript-theme" type="text/css">.s47ffc5_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s47ffc5_role-dot { fill:#fbbf24;stroke:#0f766e;stroke-width:1px }</style>
+  <g>
+    <circle cx="0" cy="0" r="1" class="s47ffc5_role-dot" fill="#fbbf24" stroke="#0f766e" stroke-width="1px"/>
+    <rect x="0" y="0" width="1" height="1" class="s47ffc5_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
   </g>
 </svg>
