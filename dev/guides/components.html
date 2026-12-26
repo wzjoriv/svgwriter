@@ -763,8 +763,11 @@ the new value:</p>
 </a>
 </figure>
 <p>A class without its own <code class="docutils literal notranslate"><span class="pre">__init__</span></code> gets a constructor taking the parameters in order or by name, plus the
-element’s attributes by name (<code class="docutils literal notranslate"><span class="pre">Gauge(30,</span> <span class="pre">opacity=0.8)</span></code>); type checkers see the parameters as the
-constructor’s. <code class="docutils literal notranslate"><span class="pre">draw()</span></code> returns an element, several, or None after adding them with <code class="docutils literal notranslate"><span class="pre">self.add</span></code>.
+element’s attributes by name (<code class="docutils literal notranslate"><span class="pre">Gauge(30,</span> <span class="pre">opacity=0.8)</span></code>). Type checkers see only the parameters as the
+constructor’s: they check each one and report an element attribute, because the typing rules for generated
+constructors have no <code class="docutils literal notranslate"><span class="pre">**attributes</span></code>. In type-checked code, set attributes afterwards
+(<code class="docutils literal notranslate"><span class="pre">Gauge(30).update(opacity=0.8)</span></code>), or give the class its own <code class="docutils literal notranslate"><span class="pre">__init__</span></code> that takes <code class="docutils literal notranslate"><span class="pre">**attributes:</span> <span class="pre">Any</span></code> and passes
+them to <code class="docutils literal notranslate"><span class="pre">super().__init__</span></code>. <code class="docutils literal notranslate"><span class="pre">draw()</span></code> returns an element, several, or None after adding them with <code class="docutils literal notranslate"><span class="pre">self.add</span></code>.
 <code class="docutils literal notranslate"><span class="pre">Gauge.parameters</span></code> names the parameters and <code class="docutils literal notranslate"><span class="pre">gauge.redraw()</span></code> draws again by hand. Subclasses add their own annotated parameters after the inherited ones.</p>
 <p>It works on any element class. An element that holds no children sets its own attributes in <code class="docutils literal notranslate"><span class="pre">draw()</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@vs</span><span class="o">.</span><span class="n">component</span><span class="p">(</span><span class="s2">"brand.thumb"</span><span class="p">)</span>

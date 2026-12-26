@@ -437,8 +437,11 @@ passes on, so the built-in presets and the theme's motion defaults fill in the r
 preset would have to repeat:
 
 ```python
+from typing import Any
+
+
 @vs.registry.animation
-def flash(motion: vs.types.Motion, *, color: vs.types.ColorLike, **timing: object) -> vs.types.Motion:
+def flash(motion: vs.types.Motion, *, color: vs.types.ColorLike, **timing: Any) -> vs.types.Motion:
     """Turn the fill to *color*; duration, begin and ease are the caller's or the theme's."""
     return motion.tween("fill", motion.element.get("fill") or "black", color, **timing)
 
