@@ -96,7 +96,7 @@ boxes, layouts, `fit`, export to PNG, PDF, PowerPoint and the other formats.
 ```python
 doc = vs.Document()
 doc += vs.HStack(*(vs.icon("rain", size=20, color="steelblue") for _ in range(5)), gap=4, padding=2)
-print(doc.to_string().count("<symbol"), doc.to_string().count("<use"))  # 1 5
+print(doc.to_string().count("<symbol"), doc.to_string().count("<use"))
 doc
 ```
 

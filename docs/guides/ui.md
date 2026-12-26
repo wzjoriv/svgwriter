@@ -264,7 +264,7 @@ toggle.parts.knob.opacity = 0.9                # kept through redraws and saving
 doc = vs.Document(200, 40)
 doc.add(toggle).translate(10, 10)
 again = vs.Document.from_string(doc.to_string())[0]
-print(type(again).__name__, again.checked)     # Toggle True
+print(type(again).__name__, again.checked)
 doc
 ```
 

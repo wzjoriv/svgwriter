@@ -28,10 +28,10 @@ affine {class}`~vecscript.Matrix`.
 ```python
 c = vs.circle(50, 50, 10, fill="tomato")
 c.translate(20, 0).rotate(90)
-print(c.cx)          # 50.0: the local geometry never changes
-print(c.position)    # Point(x=70.0, y=50.0): where the anchor (center) is now
+print(c.cx)          # the local geometry never changes
+print(c.position)    # where the anchor (center) is now
 print(c.matrix)      # the transform as one matrix
-print(c)             # <circle cx="50" cy="50" r="10" transform="..."/>
+print(c)
 c
 ```
 
@@ -44,7 +44,7 @@ is the center of the element's bounding box and follows geometry edits; set it t
 doc = vs.Document(140, 140)
 doc.rect(30, 40, 40, 20, fill="#ccc")        # the original, for comparison
 r = doc.rect(30, 40, 40, 20, fill="steelblue")
-print(r.anchor)              # Point(x=50.0, y=50.0): the center, in the rect's own coordinates
+print(r.anchor)              # the center, in the rect's own coordinates
 r.anchor = (0, 0)            # pivot on the top-left corner from now on
 r.rotate(30)
 r.anchor = None              # back to the center
@@ -296,7 +296,7 @@ target moves, until the document is written or measured:
 ```python
 pinned = tag.circle(0, 0, 4, fill="seagreen").below(box, gap=4, keep=True)
 box.translate(0, 10)                         # the green dot moves along
-print(pinned.top - box.bottom)               # 4.0
+print(pinned.top - box.bottom)
 tag
 ```
 
@@ -447,5 +447,5 @@ points = np.array([[1.0, 0.0], [0.0, 1.0]])
 print((m @ points).round(6))         # maps (..., 2) arrays in one step
 print(m.map(1, 0), m.map(points).round(6))   # the same as a method: a point, a pair or an array
 print(vs.Matrix.rotate(90, about=(5, 5)).map(10, 5))  # rotate about a point, like el.rotate(about=)
-print(np.asarray(m).shape)           # (3, 3) homogeneous matrix
+print(np.asarray(m).shape)           # homogeneous matrix
 ```
