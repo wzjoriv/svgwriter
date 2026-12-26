@@ -286,7 +286,7 @@ class ThemeKeys:
         ...         print(problem)
         palette.primary: invalid hex color: '#ff'
         palette.accent: uses palette.primary, which has an error
-        dimensions.radiuss: unknown key; did you mean 'radius' or 'code.radius'?
+        dimensions.radiuss: unknown key; did you mean 'radius' or 'code.radius' or 'callout.radius'?
         """
         from ._check import check_file
 

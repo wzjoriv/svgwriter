@@ -7,7 +7,7 @@ from __future__ import annotations
 import difflib
 from collections.abc import Iterable
 
-from ._constants import SUGGESTIONS
+from ._constants import SUGGESTION_CUTOFF, SUGGESTION_DEPTH_SHARE, SUGGESTIONS
 
 __all__ = ["UnknownValueError", "count", "one_of", "suggest"]
 
@@ -36,8 +36,15 @@ def suggest(name: str, choices: Iterable[str], *, n: int = SUGGESTIONS) -> str:
     "; did you mean 'tomato'?"
     >>> suggest("xyz", ["tomato"])
     ''
+
+    Dotted names compare by what follows the part they share, so a shared group adds no likeness:
+
+    >>> suggest("chart.axs", ["chart.axis", "chart.band", "chart.value"])
+    "; did you mean 'chart.axis'?"
     """
-    close = difflib.get_close_matches(name, list(choices), n=n)
+    scored = sorted(((-_likeness(name, choice), index, choice) for index, choice in enumerate(dict.fromkeys(choices))
+                     if choice != name), key=lambda entry: entry[:2])
+    close = [choice for score, _, choice in scored if -score >= SUGGESTION_CUTOFF][:n]
     return f"; did you mean {' or '.join(map(repr, close))}?" if close else ""
 
 
@@ -107,3 +114,22 @@ class UnknownValueError(ValueError):
 
     def __str__(self) -> str:
         return f"{self.args[0]}{suggest(self.name, self.choices, n=1) or self.otherwise}"
+
+
+def _likeness(name: str, choice: str) -> float:
+    """How alike *choice* is to *name*, past the dotted groups they share: below ``SUGGESTION_CUTOFF`` is not alike.
+    A close name in *name*'s own group comes first (above 1), then a group *name* extends (1), then names of
+    other groups, a share ``SUGGESTION_DEPTH_SHARE`` less alike for each level of depth they differ by."""
+    shared = 0
+    for part, other in zip(name.split("."), choice.split("."), strict=False):
+        if part != other:
+            break
+        shared += len(part) + 1
+    if shared and shared > len(choice):
+        return 1.0
+    mine, theirs = name[shared:].split("."), choice[shared:].split(".")
+    depth = min(len(mine), len(theirs))
+    likeness = difflib.SequenceMatcher(None, ".".join(mine[-depth:]), ".".join(theirs[-depth:])).ratio()
+    if len(mine) == len(theirs):
+        return 1.0 + likeness if shared and likeness >= SUGGESTION_CUTOFF else likeness
+    return likeness * SUGGESTION_DEPTH_SHARE ** abs(len(mine) - len(theirs))

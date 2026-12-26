@@ -69,7 +69,7 @@ class TestErrors:
         ({"chart.axis.tick_rotation": "1s"}, "'s' is not a unit of an angle in degrees; write it in deg, rad"),
         ({"code.line_height": "4px"}, "'px' is not a unit of a number; write a plain number"),
         ({"radius": "#fff"}, "dimensions.radius: expected a length, got '#fff'"),
-        ({"radiuss": 3}, "unknown key 'radiuss'; did you mean 'radius' or 'code.radius'?"),
+        ({"radiuss": 3}, "unknown key 'radiuss'; did you mean 'radius' or 'code.radius' or 'callout.radius'?"),
     ])
     def test_bad_values_name_the_key(self, dimensions: dict, message: str) -> None:
         with pytest.raises(ThemeError) as caught:

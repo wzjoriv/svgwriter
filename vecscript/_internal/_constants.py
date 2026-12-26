@@ -330,6 +330,8 @@ __all__ = [
     "RGBA_CHANNELS",
     "RTL_ANCHORS",
     "SUGGESTIONS",
+    "SUGGESTION_CUTOFF",
+    "SUGGESTION_DEPTH_SHARE",
     "MEMBER_HINTS",
     "METHOD_HINTS",
     "LIST_ALL_NAMES",
@@ -945,6 +947,10 @@ ANIMATED_DEFAULTS: Final = {
 RENDER_LANGUAGE: Final = "en"
 FEATURE_PREFIX: Final = "http://www.w3.org/TR/SVG11/feature#"
 SUGGESTIONS: Final = 3
+SUGGESTION_CUTOFF: Final = 0.6
+"""How alike (0-1) a name must be to one that exists to be offered as a "did you mean"."""
+SUGGESTION_DEPTH_SHARE: Final = 0.8
+"""The share of its likeness a dotted name keeps for each level of depth it differs by (``labl`` and ``map.label``)."""
 MEMBER_HINTS: Final = {"text": "text_content"}
 """Names people reach for, mapped to the member that does the job; the unknown-attribute message names it."""
 METHOD_HINTS: Final = {"move_to": "place", "move": "place", "set_position": "place", "move_by": "translate"}
