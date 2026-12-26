@@ -5,7 +5,7 @@ may be grouped (``tiger.base``, ``tiger.shade``).
 
 from __future__ import annotations
 
-from collections.abc import Iterator, Mapping
+from collections.abc import Callable, Iterator, Mapping
 from typing import TYPE_CHECKING, Any
 
 from ..._internal._messages import suggest
@@ -72,7 +72,7 @@ class Palette(Mapping[str, Color], Pictured):
     ('#ff9a2e', '#fa8100', ['tiger.base', 'tiger.shade'])
     """
 
-    __slots__ = ("_groups", "_resolving", "_sources", "_values")
+    __slots__ = ("_groups", "_outside", "_resolving", "_sources", "_values")
 
     def __vecscript__(self) -> Any:
         """A chip, name and hex value for every color (``doc.add(palette)``, notebook display)."""
@@ -81,6 +81,12 @@ class Palette(Mapping[str, Color], Pictured):
         return palette_picture(self)
 
     def __init__(self, sources: Mapping[str, PaletteSource | Mapping[str, Any]]) -> None:
+        self._setup(sources, None)
+
+    def _setup(self, sources: Mapping[str, PaletteSource | Mapping[str, Any]],
+               outside: Callable[[str], object] | None) -> None:
+        """Resolve *sources*; *outside* gives the references to other sections of a theme (its tables of your own)."""
+        self._outside = outside
         flat = flat_palette(sources)
         groups = dotted_tables(flat)
         for name in [name for name in flat if name in groups]:
@@ -116,11 +122,13 @@ class Palette(Mapping[str, Color], Pictured):
                 self._values[key] = self._evaluate(key, self._sources[key])
         return self._values[key]
 
-    def _reference(self, name: str, path: str) -> Color:
+    def _reference(self, name: str, path: str) -> Any:
         section, _, key = path.partition(".")
-        if section != "palette" or key not in self:
-            raise ThemeError(f"palette.{name}: unknown reference {{{path}}}")
-        return self._resolve(key)
+        if section == "palette" and key in self:
+            return self._resolve(key)
+        if section != "palette" and self._outside is not None:
+            return self._outside(path)
+        raise ThemeError(f"palette.{name}: unknown reference {{{path}}}")
 
     def _evaluate(self, name: str, source: PaletteSource) -> Color:
         if callable(source):
@@ -174,7 +182,7 @@ class Palette(Mapping[str, Color], Pictured):
         >>> list(cat.replace(tiger={"light": "moccasin"}).tiger), list(cat.replace(tiger=None))
         (['base', 'shade', 'light'], [])
         """
-        return Palette(merged_sources(self._sources, sources))
+        return _linked(merged_sources(self._sources, sources), self._outside)
 
     def __getitem__(self, name: str) -> Color:
         return self._resolve(name)
@@ -307,3 +315,11 @@ class PaletteGroup(Mapping[str, Color], Pictured):
 
     def __repr__(self) -> str:
         return f"PaletteGroup({self._name!r}, {{" + ", ".join(f"{k!r}: {v.hex!r}" for k, v in self.items()) + "})"
+
+
+def _linked(sources: Mapping[str, PaletteSource | Mapping[str, Any]],
+            outside: Callable[[str], object] | None) -> Palette:
+    """A palette whose references outside ``palette`` go to *outside*, as a theme's palette reads its own tables."""
+    palette = Palette.__new__(Palette)
+    palette._setup(sources, outside)
+    return palette

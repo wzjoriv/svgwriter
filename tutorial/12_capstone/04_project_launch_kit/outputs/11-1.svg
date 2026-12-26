@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="420" height="146.4541" viewBox="0 0 420 146.4541" version="1.1" font-family="Helvetica, Arial, sans-serif" vecscript:document-theme="tideline">
+  <defs>
+    <symbol id="sbcd2ef_icon-ui-check" viewBox="0 0 24 24">
+      <path d="M4.5 12.5 L9.5 17.5 L19.5 6.5"/>
+    </symbol>
+    <symbol id="sbcd2ef_icon-social-trophy" viewBox="0 0 24 24">
+      <path d="M7.5 3.5 H16.5 V10 a4.5 4.5 0 0 1 -9 0 Z"/>
+      <path d="M7.5 5.5 H4.5 V7 a3 3 0 0 0 3 3 M16.5 5.5 H19.5 V7 a3 3 0 0 1 -3 3"/>
+      <path d="M12 14.5 V20.5 M8.5 20.5 H15.5"/>
+    </symbol>
+    <symbol id="sbcd2ef_icon-ui-bell" viewBox="0 0 24 24">
+      <path d="M6 15.5 L6 10 A6 6 0 0 1 18 10 L18 15.5 L19.5 17 L4.5 17 L6 15.5 Z"/>
+      <path d="M10 20 A2 2 0 0 0 14 20"/>
+    </symbol>
+    <symbol id="sbcd2ef_icon-data-line_chart" viewBox="0 0 24 24">
+      <path d="M3.5 3.5 V20.5 H20.5"/>
+      <path d="M7.5 15 L11 10.5 L14 13.5 L19.5 7.5"/>
+    </symbol>
+  </defs>
+  <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]}],&quot;padding&quot;:24,&quot;fill&quot;:{&quot;$color&quot;:[0.9513057837504134,0.97757530870303,1.0,1.0],&quot;name&quot;:null},&quot;gap&quot;:28}" vecscript:hash="a5d073b8941a2c32">
+    <rect x="0" y="0" width="420" height="146.4541" fill="#f3f9ff"/>
+    <g transform="translate(24 24)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="d60b49c53504580f">
+      <g vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:18,&quot;fill&quot;:{&quot;$color&quot;:[0.0598550364769208,0.4552974673505176,0.770828457105752,1.0],&quot;name&quot;:null},&quot;corner_radius&quot;:20}" vecscript:hash="ca57cd8985a74830">
+        <rect x="0" y="0" width="72" height="72" rx="20" fill="#0f74c5"/>
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="white" transform="translate(18 18)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;ui.check&quot;,&quot;size&quot;:36,&quot;color&quot;:{&quot;$color&quot;:[1.0,1.0,1.0,1.0],&quot;name&quot;:&quot;white&quot;}}" vecscript:hash="4c6bdd39d27e5b17">
+          <use width="36" height="36" xlink:href="#sbcd2ef_icon-ui-check"/>
+        </g>
+      </g>
+      <text fill="#0c2842" font-size="14" transform="translate(8.7656 95.3027)">Check in</text>
+    </g>
+    <g transform="translate(124 24)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="b7b38aba09dcc5b0">
+      <g vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:18,&quot;fill&quot;:{&quot;$color&quot;:[0.0598550364769208,0.4552974673505176,0.770828457105752,1.0],&quot;name&quot;:null},&quot;corner_radius&quot;:20}" vecscript:hash="ca57cd8985a74830">
+        <rect x="0" y="0" width="72" height="72" rx="20" fill="#0f74c5"/>
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="white" transform="translate(18 18)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;social.trophy&quot;,&quot;size&quot;:36,&quot;color&quot;:{&quot;$color&quot;:[1.0,1.0,1.0,1.0],&quot;name&quot;:&quot;white&quot;}}" vecscript:hash="4c6bdd39d27e5b17">
+          <use width="36" height="36" xlink:href="#sbcd2ef_icon-social-trophy"/>
+        </g>
+      </g>
+      <text fill="#0c2842" font-size="14" transform="translate(12.269 95.3027)">Streaks</text>
+    </g>
+    <g transform="translate(224 24)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="d483dc1534b065d1">
+      <g vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:18,&quot;fill&quot;:{&quot;$color&quot;:[0.0598550364769208,0.4552974673505176,0.770828457105752,1.0],&quot;name&quot;:null},&quot;corner_radius&quot;:20}" vecscript:hash="ca57cd8985a74830">
+        <rect x="0" y="0" width="72" height="72" rx="20" fill="#0f74c5"/>
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="white" transform="translate(18 18)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;ui.bell&quot;,&quot;size&quot;:36,&quot;color&quot;:{&quot;$color&quot;:[1.0,1.0,1.0,1.0],&quot;name&quot;:&quot;white&quot;}}" vecscript:hash="4c6bdd39d27e5b17">
+          <use width="36" height="36" xlink:href="#sbcd2ef_icon-ui-bell"/>
+        </g>
+      </g>
+      <text fill="#0c2842" font-size="14" transform="translate(2.1553 95.3027)">Reminders</text>
+    </g>
+    <g transform="translate(324 24)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="e0687d772942f154">
+      <g vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:18,&quot;fill&quot;:{&quot;$color&quot;:[0.0598550364769208,0.4552974673505176,0.770828457105752,1.0],&quot;name&quot;:null},&quot;corner_radius&quot;:20}" vecscript:hash="ca57cd8985a74830">
+        <rect x="0" y="0" width="72" height="72" rx="20" fill="#0f74c5"/>
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="white" transform="translate(18 18)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;data.line_chart&quot;,&quot;size&quot;:36,&quot;color&quot;:{&quot;$color&quot;:[1.0,1.0,1.0,1.0],&quot;name&quot;:&quot;white&quot;}}" vecscript:hash="4c6bdd39d27e5b17">
+          <use width="36" height="36" xlink:href="#sbcd2ef_icon-data-line_chart"/>
+        </g>
+      </g>
+      <text fill="#0c2842" font-size="14" transform="translate(11.876 95.3027)">Insights</text>
+    </g>
+  </g>
+</svg>

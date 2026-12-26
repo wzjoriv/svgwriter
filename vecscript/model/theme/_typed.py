@@ -44,6 +44,9 @@ def reference_lookup(theme: Theme, where: str, local: tuple[str, Callable[[str],
                 return local[1](key)
             raise ThemeError(f"{where}: unknown reference {{{path}}}"
                              f"{_close(path, [f'{section}.{k}' for k in typed_sources(theme, section)])}")
+        if section == "palette" and theme._palette is None:
+            raise ThemeError(f"{where}: {{{path}}} is not ready here; a palette color cannot use a key of your own "
+                             "tables that uses the palette")
         if section == "palette" and key in theme.palette:
             return theme.palette[key]
         if section == "fonts":

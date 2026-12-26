@@ -154,3 +154,26 @@ def test_file_check_reports_data_problems(tmp_path: Path) -> None:
     assert problems[1].startswith("frame.Bad: invalid key 'Bad'")
     assert problems[2].startswith("frame.half: unknown reference {frame.sise}; did you mean {frame.size}")
     assert problems[3:] == ["frame.quarter: uses frame.half, which has an error"]
+
+
+def test_the_palette_reads_tables_of_your_own() -> None:
+    theme = vs.Theme.from_toml("""
+[brand]
+hue = 250
+turn = 0.5
+
+[palette]
+primary = "=oklch(0.55, 0.15, {brand.hue})"
+accent = "=hue_rotate({palette.primary}, {brand.turn} * 360)"
+""")
+    turned = theme.replace(data={"brand": {"hue": 20}})
+    assert turned.palette.primary.hex == vs.Color("oklch(0.55 0.15 20)").hex != theme.palette.primary.hex
+    assert turned.palette.accent.hex != theme.palette.accent.hex
+    assert theme.palette.replace(background="#000000").primary.hex == theme.palette.primary.hex
+
+
+def test_a_palette_color_cannot_use_a_key_that_uses_the_palette() -> None:
+    with pytest.raises(ThemeError, match="not ready here"):
+        vs.Theme.from_toml('[brand]\nspot = "{palette.foreground}"\n[palette]\nprimary = "{brand.spot}"\n')
+    with pytest.raises(ThemeError, match=r"unknown reference \{brand.hew\}"):
+        vs.Theme.from_toml('[brand]\nhue = 1\n[palette]\nprimary = "=oklch(0.5, 0.1, {brand.hew})"\n')

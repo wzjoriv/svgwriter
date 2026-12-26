@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="210mm" height="297mm" viewBox="0 0 210 297" version="1.1" font-family="Helvetica, Arial, sans-serif">
+  <g>
+    <rect x="0" y="0" width="210" height="297" fill="white"/>
+    <g transform="translate(18 18)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="ac98f6e2c5220ed3">
+      <g>
+        <svg width="16" height="16" viewBox="0 0 16 16">
+          <rect x="0" y="0" width="16" height="16" rx="3.84" fill="#0f74c5"/>
+          <path d="M0 0 C0.9507 -1.28 1.2893 -1.28 2.24 0 C3.1907 1.28 3.5293 1.28 4.48 0 C5.4307 -1.28 5.7693 -1.28 6.72 0 C7.6707 1.28 8.0093 1.28 8.96 0" style="fill:none;stroke:white;stroke-linecap:round;stroke-width:1.2" transform="translate(3.52 9.6)" fill="none" stroke="white" stroke-linecap="round" stroke-width="1.2"/>
+          <path d="M0 0 C0.9507 -1.28 1.2893 -1.28 2.24 0 C3.1907 1.28 3.5293 1.28 4.48 0 C5.4307 -1.28 5.7693 -1.28 6.72 0 C7.6707 1.28 8.0093 1.28 8.96 0" style="fill:none;stroke:white;stroke-linecap:round;stroke-width:1.2" transform="translate(3.52 12.8)" fill="none" stroke="white" stroke-linecap="round" stroke-width="1.2"/>
+          <circle cx="0" cy="0" r="1.76" fill="#ff9a88" transform="translate(11.2 4.8)"/>
+        </svg>
+      </g>
+      <text fill="#0c2842" font-size="8" font-weight="bold" transform="translate(20 10.9121)">Tideline</text>
+    </g>
+    <text letter-spacing="0.5" fill="#545d66" font-size="3.2" transform="translate(18 43.0406)">FOR RELEASE ON LAUNCH DAY</text>
+    <g transform="translate(18 49.7609)">
+      <svg width="174" height="98" viewBox="0 0 174 98">
+        <g stroke-width="0.75" stroke-linejoin="round" vecscript:component="scene3d.view" vecscript:params="{&quot;world&quot;:{&quot;kind&quot;:&quot;world&quot;,&quot;background&quot;:&quot;#f3f9ff&quot;,&quot;children&quot;:[{&quot;kind&quot;:&quot;stack&quot;,&quot;layout&quot;:{&quot;align&quot;:&quot;start&quot;,&quot;axis&quot;:&quot;x&quot;,&quot;gap&quot;:0.2},&quot;children&quot;:[{&quot;kind&quot;:&quot;mesh&quot;,&quot;vertices&quot;:{&quot;shape&quot;:[8,3],&quot;values&quot;:[-0.4,-0.5625,-0.4,0.4,-0.5625,-0.4,-0.4,0.5625,-0.4,0.4,0.5625,-0.4,-0.4,-0.5625,0.4,0.4,-0.5625,0.4,-0.4,0.5625,0.4,0.4,0.5625,0.4]},&quot;faces&quot;:{&quot;shape&quot;:[6,4],&quot;values&quot;:[0,2,3,1,4,5,7,6,0,1,5,4,2,6,7,3,0,4,6,2,1,3,7,5]},&quot;material&quot;:0},{&quot;kind&quot;:&quot;mesh&quot;,&quot;vertices&quot;:{&quot;shape&quot;:[8,3],&quot;values&quot;:[-0.4,-0.75,-0.4,0.4,-0.75,-0.4,-0.4,0.75,-0.4,0.4,0.75,-0.4,-0.4,-0.75,0.4,0.4,-0.75,0.4,-0.4,0.75,0.4,0.4,0.75,0.4]},&quot;faces&quot;:{&quot;shape&quot;:[6,4],&quot;values&quot;:[0,2,3,1,4,5,7,6,0,1,5,4,2,6,7,3,0,4,6,2,1,3,7,5]},&quot;material&quot;:1},{&quot;kind&quot;:&quot;mesh&quot;,&quot;vertices&quot;:{&quot;shape&quot;:[8,3],&quot;values&quot;:[-0.4,-1.0625,-0.4,0.4,-1.0625,-0.4,-0.4,1.0625,-0.4,0.4,1.0625,-0.4,-0.4,-1.0625,0.4,0.4,-1.0625,0.4,-0.4,1.0625,0.4,0.4,1.0625,0.4]},&quot;faces&quot;:{&quot;shape&quot;:[6,4],&quot;values&quot;:[0,2,3,1,4,5,7,6,0,1,5,4,2,6,7,3,0,4,6,2,1,3,7,5]},&quot;material&quot;:2},{&quot;kind&quot;:&quot;mesh&quot;,&quot;vertices&quot;:{&quot;shape&quot;:[8,3],&quot;values&quot;:[-0.4,-1.3125,-0.4,0.4,-1.3125,-0.4,-0.4,1.3125,-0.4,0.4,1.3125,-0.4,-0.4,-1.3125,0.4,0.4,-1.3125,0.4,-0.4,1.3125,0.4,0.4,1.3125,0.4]},&quot;faces&quot;:{&quot;shape&quot;:[6,4],&quot;values&quot;:[0,2,3,1,4,5,7,6,0,1,5,4,2,6,7,3,0,4,6,2,1,3,7,5]},&quot;material&quot;:3}]},{&quot;kind&quot;:&quot;mesh&quot;,&quot;t&quot;:[1.0,0.0,0.0,1.7,0.0,1.0,0.0,2.3125,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0],&quot;vertices&quot;:{&quot;shape&quot;:[312,3],&quot;dtype&quot;:&quot;&lt;f8&quot;,&quot;zlib&quot;:&quot;eNrtmDGLVVcUhYd0zi8ID4ugleQ1Q0i9erupAinjBCQSFGxCMoWVtRJkMClS2QykycCYeRj3aDHkQSAkYqLYaamdjZ2S92bt4a47n+QHzG0ed51z117n3PP2XXuvrCyvH27/dz2tlbhO8BP8/+B3vvz6p/OzJ3Vp9ddP59dmuvzdxtZHV36U8eVze1qObzc+2z9z6o/Xu7r/7f7Vm7/90rjvPT7k35b5jDue4xsf6h7NL+Av0FOgv2C9BfvT8XO+4ye/46cej6d+8+V6HR/2J+cL+AV6BPoF65XjT1d/vn7r438O8XmfE+N3F8/93u/d+PL3QKcvvF3/cPKw8eH9gYb8ezKf8eG5mjdufTC/gL9Sz5svFvcF+gvWW7A/Ef9ovuMnv+PH/vR46jdfrtfxYX9yvoBfw/i9PwL9gvX2+Vld8P1dh7+dT4xvvrx3bm3zrz4nxtcvPnu1+fmf/d6N+97jxv28+YxHvMatD+ZX8g/PyUhPgf6C9RbsT8fP+Y6f/I6fejwe+9N8FA/2J+cr+YfnZKSnz1W+X1ivhvlvXpPl+ervjvHPNna/WfvqcecT458srkeKc9RxPT783xzIfMYdz/GNWx/ML+Av0FOgv2C9BfvT8XO+4yd/niPfezz1m8/4Bw+W8SaRB2N/KvcT+AV6BPrl+HkeHD++qxr6nVm9WD97Y+v5v/3dMW4en0fjvve4cT9vPuPhbxq3PphfwF+gp0B/wXoL9if8ztF8x09+x089Hk/95sv1pg+L/cn5Sv7vD9cPegT6BesV+Ov2seEf+zsVvqC/O5HvO5/E/7jPSbwfOT74+9F5nx7PX6CnUv9k4BdG68X6I9/f8FzNR74pvze+n4SP8fMZf2dwLrj+yf2cHs8v0DPK+35/O8evd/T+IP8I8o8g/wjyjyD/CPKPIP8I8o8g/wjyjyD/CPKPIP8I8o8g/wjyjyD/CPKPIP8I8o8g/wjyjyD/KPNP1D3pfwT+R+B/BP5H4H863nTofwT+R+B/BP5H4H8E/kfgf/r/HP5H4H8E/kfgfwT+p/1H1sngfwT+R+B/BP5H4H+U/ifqnqy/BPWXoP4S1F+C+ktQfwnqL0H9Jai/BPWXoP4S1F+CekhQfwnqL0H9Jai/BPWXoP4S1F+C+ktQfwnqL2X9FXVP93+MZ//HePZ/jGf/Z8h/1P8xnv2f9E0wv4C/QE+B/oL1FuxP92NyvuMnv+OnHo+nfvPlerNOzv5P7ifwC/QI9AvWO/LH0H8W9J8F/WdB/1nQfxb0nwX9Z0H/WdB/FvSfBf1nQf9Z0H8W9J8F/WdB/1nQfxb0nwX9Z0H/WdB/FvSfBf1nZf+Z6p4T/AR/H/4OkGeJ0A==&quot;},&quot;faces&quot;:{&quot;shape&quot;:[288,4],&quot;dtype&quot;:&quot;&lt;u2&quot;,&quot;zlib&quot;:&quot;eNrt00N3HggYhuEvtm2nsW01Rhvbtm2jMdqYjW3btm3bnDM/YNpFN7Podc6zet/tDQDCwgQCxsYCBsHBBgHFxQEFw8MFA8fHA4cgwIeAJCSAhCIihIImJoKGISGGgSUlgYUjI4WDJyeDR/hEjoBI8QkRiZICCZmKEhmFmgoFlYYaFY2WBg2djhYdg54OA4BJj4nFyICFzcSIjcPMhIPLwoyLx8qCh8/Gik/AzkZAyMFOSMTJQUTMxUlMws1FQsrDTUrGy0NGzsdL/omf7xOFAD8FpaAAJZWQIBW1sBA1jYgwDe1nEVo60c909GKi9JgMYgyMEuKMTJISTMxSksws0lIsrDLSrGyyMmzscrLsHF/kODi/fuHkkv/Kxa0gz82jqMDDq6TIy6esxMevoswvoKoiIKimKiikriYkrKEuLKKpIfJZS/OzqLaWqJiOthiDuI64hJ6uhKS+nqSUgb6UtKGBtIyRoYyssZGsnImx3BdTky9fzUy/ypubyStYmCsoWlooKllZKilbWymr2FirqNraqKrZ2aqp29upazjYa2g6OmhqOTlqaTs7aeu4OOuI67ro6rm56um7u+kbeLgbGHp6GBp5eRoZe3sZm/h4m5j6+pia+fmamfv7mVsE+FtYBgZYWgUFWlkHB1nbhATb2IaG2NqFhdrZh4fZO0SEOzh+i3B0ivzm5BwV6ewSHeWi6xrt6hYb4+YeF+vuER/n4ZkQ7+mVmODlnZTo7fM9ycf3x3dfv+Qffv4pyf4BqSkBgWmpgUHpaUHBGenBIZkZIaFZmaFh2Vlh4TnZ4RG5ORHf8nK/Rf7Mi4zK/xkVXZAf7RpTEBNbVBgbV1wUF19SHJ9QWpKQWFaamFRelvS9ovz7j8qKH8lVlckp1VUpqTXVqWm1NWnpdbXpGfV1GZkN9ZlZjQ1Z2U2N2TnNTTm5Lc25ea0teT/bWn/mt7flF3S0F8QUdhQWdXUWFXd3FZf0dJeU9vaUlvX1lpX395VXDPRXVA4OVFYNDVZVDw9V14wM19SOjtTWjY3W1Y+P1TdMjDc0Tk40Nk1NNjVPTzW3zEy3tM7OtLbNzba1z8+1dyzMdxR2LnR2LS12dS8vdfesLPf0rq709q2t9vWvr/UPbKwPDG5uDA5tbQ4Nb28Nj+xsj4zu7oyO7e2Oje/vjU8c7E9MHh5MTh0dTk0fH03PnBzPzJ6ezM6dnc7Nn5/NL1ycL3QuXiwuXV0uLV9fLa/cXK+s3t6srt3drq3f361vPNxvbD4+bG49PW5tPz9t77w87+y+vuzuvb3u7b+/7R98vB8cAj4Oj4AAR8fAQMcnIMAnp6Agp2dgoGfn4GDnFxDgF4uXEJdXUJBX19BQ1zcw0De3sDC3d3Cwd/fwcPcPCPAPj4gIj09IiE/PyEjPLyjIL6+oKK9vaKhv7+ho7x8Y6B8ATAzAr/q/hPyz/jEZft0/JCE74K+//vqfAvp3QP89ANCv778Z0G/89uHP/QOJcgyP&quot;,&quot;planes&quot;:true},&quot;material&quot;:4,&quot;shading&quot;:{&quot;crease&quot;:30.0}},{&quot;kind&quot;:&quot;mesh&quot;,&quot;t&quot;:[1.0,0.0,0.0,0.0,0.0,1.0,0.0,-1.3125,0.0,0.0,1.0,0.0,0.0,0.0,0.0,1.0],&quot;vertices&quot;:{&quot;shape&quot;:[4,3],&quot;values&quot;:[-4.5,0.0,2.5,4.5,0.0,2.5,4.5,0.0,-2.5,-4.5,0.0,-2.5]},&quot;faces&quot;:{&quot;shape&quot;:[1,4],&quot;values&quot;:[0,1,2,3]},&quot;material&quot;:5}]},&quot;camera&quot;:{&quot;kind&quot;:&quot;perspective&quot;,&quot;t&quot;:[0.9135454576425848,-0.11211181281130742,0.3909803553233368,3.29176426388,0.0,0.9612616959383179,0.2756373558170024,4.907648269804,-0.4067366430758364,-0.2518072543632354,0.8781562559302578,10.537875071163,0.0,0.0,0.0,1.0],&quot;fov&quot;:32.0,&quot;near&quot;:0.1,&quot;far&quot;:1000.0,&quot;up&quot;:[0.0,1.0,0.0],&quot;target&quot;:[-1.4,1.6,0.0]},&quot;materials&quot;:[{&quot;kind&quot;:&quot;lambert&quot;,&quot;state&quot;:{&quot;color&quot;:&quot;#87b3e2&quot;,&quot;opacity&quot;:1.0,&quot;double_sided&quot;:false,&quot;render_order&quot;:0,&quot;ambient&quot;:0.35}},{&quot;kind&quot;:&quot;lambert&quot;,&quot;state&quot;:{&quot;color&quot;:&quot;#659ed8&quot;,&quot;opacity&quot;:1.0,&quot;double_sided&quot;:false,&quot;render_order&quot;:0,&quot;ambient&quot;:0.35}},{&quot;kind&quot;:&quot;lambert&quot;,&quot;state&quot;:{&quot;color&quot;:&quot;#4289cf&quot;,&quot;opacity&quot;:1.0,&quot;double_sided&quot;:false,&quot;render_order&quot;:0,&quot;ambient&quot;:0.35}},{&quot;kind&quot;:&quot;lambert&quot;,&quot;state&quot;:{&quot;color&quot;:&quot;#0f74c5&quot;,&quot;opacity&quot;:1.0,&quot;double_sided&quot;:false,&quot;render_order&quot;:0,&quot;ambient&quot;:0.35}},{&quot;kind&quot;:&quot;flat&quot;,&quot;state&quot;:{&quot;color&quot;:&quot;#ff9a88&quot;,&quot;opacity&quot;:1.0,&quot;double_sided&quot;:false,&quot;render_order&quot;:0}},{&quot;kind&quot;:&quot;flat&quot;,&quot;state&quot;:{&quot;color&quot;:&quot;#e4eef9&quot;,&quot;opacity&quot;:1.0,&quot;double_sided&quot;:true,&quot;render_order&quot;:0}}],&quot;width&quot;:174.0,&quot;height&quot;:98.0,&quot;background&quot;:null,&quot;visibility&quot;:&quot;exact&quot;,&quot;hidden&quot;:&quot;drop&quot;,&quot;seam&quot;:0.75}" vecscript:hash="39556af1efb6da5b">
+          <rect x="0" y="0" width="174" height="98" fill="#f3f9ff"/>
+          <path d="M31.3543 93.5539 L47.6853 98 L174 98 L174 96.1408 L173.2638 87.1263 L67.8652 68.2134 Z" fill="#e4eef9" stroke="#e4eef9"/>
+          <path d="M83.1461 69.4633 L78.4195 73.4189 L88.5827 75.3287 L92.8644 71.1705 Z" fill="#759bc4" stroke="#759bc4"/>
+          <path d="M92.7249 84.8182 L92.8644 71.1705 L88.5827 75.3287 L88.5429 89.6492 Z" fill="#2f3f4f" stroke="#2f3f4f"/>
+          <path d="M105.2467 87.4406 L105.8635 68.5969 L102.1903 72.7766 L101.6644 92.584 Z" fill="#23374c" stroke="#23374c"/>
+          <path d="M95.4381 66.8866 L91.2434 70.8545 L102.1903 72.7766 L105.8635 68.5969 Z" fill="#5889bb" stroke="#5889bb"/>
+          <path d="M118.5675 90.2303 L120.1521 62.3866 L117.2055 66.3831 L115.674 95.7175 Z" fill="#173048" stroke="#173048"/>
+          <path d="M108.8636 60.758 L105.2957 64.5423 L117.2055 66.3831 L120.1521 62.3866 Z" fill="#3977b4" stroke="#3977b4"/>
+          <path d="M132.7663 93.2039 L135.7388 57.3692 L133.6921 61.2305 L130.7508 98 L131.0486 98 Z" fill="#052945" stroke="#052945"/>
+          <path d="M123.5034 55.8025 L120.7167 59.449 L133.6921 61.2305 L135.7388 57.3692 Z" fill="#0d65ab" stroke="#0d65ab"/>
+          <path d="M78.6299 87.432 L88.5429 89.6492 L88.5827 75.3287 L78.4195 73.4189 Z" fill="#607fa0" stroke="#607fa0"/>
+          <path d="M91.1003 90.2212 L101.6644 92.584 L102.1903 72.7766 L91.2434 70.8545 Z" fill="#477099" stroke="#477099"/>
+          <path d="M104.3925 93.1942 L115.674 95.7175 L117.2055 66.3831 L105.2957 64.5423 Z" fill="#2f6193" stroke="#2f6193"/>
+          <path d="M118.5905 96.3698 L125.8792 98 L130.7508 98 L133.6921 61.2305 L120.7167 59.449 Z" fill="#0b528b" stroke="#0b528b"/>
+          <path d="M131.9455 49.9685 L132.3946 50.0033 L132.5926 49.8154 L131.717 49.7478 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M132.3946 50.0033 L132.8331 50.0065 L133.4481 49.8216 L132.5926 49.8154 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M132.8331 50.0065 L133.2303 49.9779 L134.2219 49.7661 L133.4481 49.8216 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M133.2303 49.9779 L133.5586 49.9196 L134.8591 49.6529 L134.2219 49.7661 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M130.8385 49.7096 L131.1397 49.8163 L130.1519 49.4532 L129.5717 49.2477 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M131.1397 49.8163 L131.5173 49.9047 L130.8838 49.624 L130.1519 49.4532 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M131.5173 49.9047 L131.9455 49.9685 L131.717 49.7478 L130.8838 49.624 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M131.717 49.7478 L132.5926 49.8154 L132.8013 49.1895 L131.5518 49.0944 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M132.5926 49.8154 L133.4481 49.8216 L134.0224 49.1983 L132.8013 49.1895 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M133.4481 49.8216 L134.2219 49.7661 L135.1255 49.1201 L134.0224 49.1983 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M134.2219 49.7661 L134.8591 49.6529 L136.0307 48.9609 L135.1255 49.1201 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M134.8591 49.6529 L135.3151 49.4905 L136.6743 48.733 L136.0307 48.9609 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M129.1817 49.0224 L129.5717 49.2477 L128.5071 48.3934 L127.9611 48.0796 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M129.5717 49.2477 L130.1519 49.4532 L129.3263 48.6806 L128.5071 48.3934 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M130.1519 49.4532 L130.8838 49.624 L130.3651 48.9203 L129.3263 48.6806 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M130.8838 49.624 L131.717 49.7478 L131.5518 49.0944 L130.3651 48.9203 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M131.5518 49.0944 L132.8013 49.1895 L133.0059 48.1588 L131.4634 48.0438 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M132.8013 49.1895 L134.0224 49.1983 L134.5136 48.1694 L133.0059 48.1588 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M134.0224 49.1983 L135.1255 49.1201 L135.8741 48.0748 L134.5136 48.1694 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M135.1255 49.1201 L136.0307 48.9609 L136.9874 47.8827 L135.8741 48.0748 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M136.0307 48.9609 L136.6743 48.733 L137.7748 47.6082 L136.9874 47.8827 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M136.6743 48.733 L137.0139 48.4537 L138.1849 47.2725 L137.7748 47.6082 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M127.7206 47.7611 L127.9611 48.0796 L127.0559 46.8242 L126.7683 46.4439 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M127.9611 48.0796 L128.5071 48.3934 L127.7202 47.2001 L127.0559 46.8242 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M128.5071 48.3934 L129.3263 48.6806 L128.7234 47.5452 L127.7202 47.2001 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M129.3263 48.6806 L130.3651 48.9203 L130.0006 47.8338 L128.7234 47.5452 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M130.3651 48.9203 L131.5518 49.0944 L131.4634 48.0438 L130.0006 47.8338 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M131.4634 48.0438 L133.0059 48.1588 L133.1912 46.7893 L131.4601 46.6639 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M133.0059 48.1588 L134.5136 48.1694 L134.8835 46.8008 L133.1912 46.7893 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M134.5136 48.1694 L135.8741 48.0748 L136.4094 46.6977 L134.8835 46.8008 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M135.8741 48.0748 L136.9874 47.8827 L137.6557 46.4884 L136.4094 46.6977 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M136.9874 47.8827 L137.7748 47.6082 L138.5339 46.1897 L137.6557 46.4884 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M137.7748 47.6082 L138.1849 47.2725 L138.9872 45.8249 L138.5339 46.1897 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M126.7683 46.4439 L127.0559 46.8242 L126.5299 45.3388 L126.2134 44.9273 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M127.0559 46.8242 L127.7202 47.2001 L127.269 45.7464 L126.5299 45.3388 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M127.7202 47.2001 L128.7234 47.5452 L128.3895 46.1212 L127.269 45.7464 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M128.7234 47.5452 L130.0006 47.8338 L129.8196 46.4351 L128.3895 46.1212 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M130.0006 47.8338 L131.4634 48.0438 L131.4601 46.6639 L129.8196 46.4351 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M131.4601 46.6639 L133.1912 46.7893 L133.3432 45.1771 L131.5434 45.0513 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M133.1912 46.7893 L134.8835 46.8008 L135.1023 45.1887 L133.3432 45.1771 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M134.8835 46.8008 L136.4094 46.6977 L136.6878 45.0852 L135.1023 45.1887 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M136.4094 46.6977 L137.6557 46.4884 L137.9817 44.8752 L136.6878 45.0852 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M137.6557 46.4884 L138.5339 46.1897 L138.8919 44.5756 L137.9817 44.8752 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M138.5339 46.1897 L138.9872 45.8249 L139.3598 44.21 L138.8919 44.5756 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M126.2134 44.9273 L126.5299 45.3388 L126.4224 43.7231 L126.0949 43.3112 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M126.5299 45.3388 L127.269 45.7464 L127.189 44.1313 L126.4224 43.7231 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M127.269 45.7464 L128.3895 46.1212 L128.3524 44.5069 L127.189 44.1313 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M128.3895 46.1212 L129.8196 46.4351 L129.8383 44.8217 L128.3524 44.5069 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M129.8196 46.4351 L131.4601 46.6639 L131.5434 45.0513 L129.8383 44.8217 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M131.5434 45.0513 L133.3432 45.1771 L133.4498 43.4412 L131.7082 43.3242 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M133.3432 45.1771 L135.1023 45.1887 L135.1516 43.452 L133.4498 43.4412 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M135.1023 45.1887 L136.6878 45.0852 L136.6854 43.3557 L135.1516 43.452 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M136.6878 45.0852 L137.9817 44.8752 L137.9374 43.1603 L136.6854 43.3557 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M137.9817 44.8752 L138.8919 44.5756 L138.8186 42.8814 L137.9374 43.1603 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M138.8919 44.5756 L139.3598 44.21 L139.2722 42.5409 L138.8186 42.8814 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M139.3598 44.21 L139.3625 43.806 L139.2756 42.1645 L139.2722 42.5409 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M126.0949 43.3112 L126.4224 43.7231 L126.7443 42.0872 L126.4241 41.7032 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M126.4224 43.7231 L127.189 44.1313 L127.4893 42.4677 L126.7443 42.0872 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M127.189 44.1313 L128.3524 44.5069 L128.6178 42.8175 L127.4893 42.4677 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M128.3524 44.5069 L129.8383 44.8217 L130.0575 43.1105 L128.6178 42.8175 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M129.8383 44.8217 L131.5434 45.0513 L131.7082 43.3242 L130.0575 43.1105 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M131.7082 43.3242 L133.4498 43.4412 L133.5028 41.7128 L131.9425 41.6121 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M133.4498 43.4412 L135.1516 43.452 L135.0269 41.7221 L133.5028 41.7128 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M135.1516 43.452 L136.6854 43.3557 L136.4011 41.6393 L135.0269 41.7221 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M136.6854 43.3557 L137.9374 43.1603 L137.5242 41.471 L136.4011 41.6393 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M137.9374 43.1603 L138.8186 42.8814 L138.3169 41.2307 L137.5242 41.471 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M138.8186 42.8814 L139.2722 42.5409 L138.7275 40.9369 L138.3169 41.2307 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M139.2722 42.5409 L139.2756 42.1645 L138.7349 40.6115 L138.7275 40.9369 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M126.5389 41.3413 L126.4241 41.7032 L127.1824 40.2119 L127.2799 39.8978 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M126.4241 41.7032 L126.7443 42.0872 L127.4764 40.5446 L127.1824 40.2119 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M126.7443 42.0872 L127.4893 42.4677 L128.1512 40.8736 L127.4764 40.5446 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M127.4893 42.4677 L128.6178 42.8175 L129.1682 41.1756 L128.1512 40.8736 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M128.6178 42.8175 L130.0575 43.1105 L130.4619 41.4282 L129.1682 41.1756 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M130.0575 43.1105 L131.7082 43.3242 L131.9425 41.6121 L130.4619 41.4282 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M131.9425 41.6121 L133.5028 41.7128 L133.4984 40.1225 L132.2285 40.0437 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M133.5028 41.7128 L135.0269 41.7221 L134.7382 40.1298 L133.4984 40.1225 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M135.0269 41.7221 L136.4011 41.6393 L135.8569 40.065 L134.7382 40.1298 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M136.4011 41.6393 L137.5242 41.471 L136.7734 39.9332 L135.8569 40.065 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M137.5242 41.471 L138.3169 41.2307 L137.4232 39.7445 L136.7734 39.9332 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M138.3169 41.2307 L138.7275 40.9369 L137.7636 39.5133 L137.4232 39.7445 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M138.7275 40.9369 L138.7349 40.6115 L137.7759 39.2565 L137.7636 39.5133 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M127.2799 39.8978 L127.1824 40.2119 L128.3221 38.9402 L128.3947 38.6908 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M127.1824 40.2119 L127.4764 40.5446 L128.5702 39.2037 L128.3221 38.9402 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M127.4764 40.5446 L128.1512 40.8736 L129.1284 39.4635 L128.5702 39.2037 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M128.1512 40.8736 L129.1682 41.1756 L129.9637 39.7012 L129.1284 39.4635 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M129.1682 41.1756 L130.4619 41.4282 L131.0215 39.8996 L129.9637 39.7012 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M130.4619 41.4282 L131.9425 41.6121 L132.2285 40.0437 L131.0215 39.8996 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M132.2285 40.0437 L133.4984 40.1225 L133.4374 38.7881 L132.5444 38.7345 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M133.4984 40.1225 L134.7382 40.1298 L134.3089 38.793 L133.4374 38.7881 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M134.7382 40.1298 L135.8569 40.065 L135.096 38.749 L134.3089 38.793 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M135.8569 40.065 L136.7734 39.9332 L135.7429 38.6592 L135.096 38.749 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M136.7734 39.9332 L137.4232 39.7445 L136.2044 38.5305 L135.7429 38.6592 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M137.4232 39.7445 L137.7636 39.5133 L136.4497 38.3722 L136.2044 38.5305 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M137.7636 39.5133 L137.7759 39.2565 L136.4645 38.1958 L136.4497 38.3722 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M137.7759 39.2565 L137.4655 38.9923 L136.2507 38.0136 L136.4645 38.1958 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M128.3947 38.6908 L128.3221 38.9402 L129.7681 37.9775 L129.8131 37.8047 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M128.3221 38.9402 L128.5702 39.2037 L129.9506 38.1594 L129.7681 37.9775 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M128.5702 39.2037 L129.1284 39.4635 L130.3514 38.338 L129.9506 38.1594 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M129.1284 39.4635 L129.9637 39.7012 L130.9456 38.5009 L130.3514 38.338 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M129.9637 39.7012 L131.0215 39.8996 L131.6938 38.6363 L130.9456 38.5009 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M131.0215 39.8996 L132.2285 40.0437 L132.5444 38.7345 L131.6938 38.6363 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M132.5444 38.7345 L133.4374 38.7881 L133.3255 37.8033 L132.8666 37.7764 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M133.4374 38.7881 L134.3089 38.793 L133.773 37.8057 L133.3255 37.8033 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M134.3089 38.793 L135.096 38.749 L134.1778 37.7837 L133.773 37.8057 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M135.096 38.749 L135.7429 38.6592 L134.5117 37.7386 L134.1778 37.7837 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M135.7429 38.6592 L136.2044 38.5305 L134.7516 37.6739 L134.5117 37.7386 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M136.2044 38.5305 L136.4497 38.3722 L134.8814 37.594 L134.7516 37.6739 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M136.4497 38.3722 L136.4645 38.1958 L134.8928 37.5046 L134.8814 37.594 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M136.4645 38.1958 L136.2507 38.0136 L134.7858 37.4117 L134.8928 37.5046 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M136.2507 38.0136 L135.8261 37.838 L134.5685 37.3219 L134.7858 37.4117 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M130.0796 37.6523 L129.8131 37.8047 L131.4422 37.3049 L131.5776 37.2265 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M129.8131 37.8047 L129.7681 37.9775 L131.4227 37.3933 L131.4422 37.3049 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M129.7681 37.9775 L129.9506 38.1594 L131.5213 37.4861 L131.4227 37.3933 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M129.9506 38.1594 L130.3514 38.338 L131.7321 37.5767 L131.5213 37.4861 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M130.3514 38.338 L130.9456 38.5009 L132.0414 37.659 L131.7321 37.5767 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M130.9456 38.5009 L131.6938 38.6363 L132.4284 37.7271 L132.0414 37.659 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M131.6938 38.6363 L132.5444 38.7345 L132.8666 37.7764 L132.4284 37.7271 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M132.8666 37.7764 L133.3255 37.8033 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M133.3255 37.8033 L133.773 37.8057 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M133.773 37.8057 L134.1778 37.7837 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M134.1778 37.7837 L134.5117 37.7386 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M134.5117 37.7386 L134.7516 37.6739 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M134.7516 37.6739 L134.8814 37.594 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M134.8814 37.594 L134.8928 37.5046 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M134.8928 37.5046 L134.7858 37.4117 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M134.7858 37.4117 L134.5685 37.3219 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M134.5685 37.3219 L134.2565 37.2411 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M134.2565 37.2411 L133.8712 37.1747 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M133.8712 37.1747 L133.4388 37.1269 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M133.4388 37.1269 L132.988 37.1011 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M132.988 37.1011 L132.5488 37.0987 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M132.5488 37.0987 L132.1504 37.12 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M132.1504 37.12 L131.8192 37.1635 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M131.8192 37.1635 L131.5776 37.2265 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M131.5776 37.2265 L131.4422 37.3049 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M131.4422 37.3049 L131.4227 37.3933 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M131.4227 37.3933 L131.5213 37.4861 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M131.5213 37.4861 L131.7321 37.5767 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M131.7321 37.5767 L132.0414 37.659 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M132.0414 37.659 L132.4284 37.7271 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+          <path d="M132.4284 37.7271 L132.8666 37.7764 L133.1717 37.2311 L133.1717 37.2311 Z" fill="#ff9a88" stroke="#ff9a88"/>
+        </g>
+        <g transform="translate(9.6667 9.6667)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2.71875}" vecscript:hash="59071f5691ea195c">
+          <text fill="#0c2842" font-size="10.875" font-weight="bold" transform="translate(0 10.4396)">Tideline</text>
+          <text fill="#545d66" font-size="4.8333" transform="translate(0 20.2732)">Small habits, steady tides</text>
+        </g>
+      </svg>
+    </g>
+    <text fill="#0c2842" font-size="8.5" font-weight="bold" transform="translate(18 161.9206)">Tideline opens to everyone today</text>
+    <g font-size="4.2" transform="translate(18 169.892)" vecscript:component="text_block" vecscript:params="{&quot;width&quot;:174,&quot;text&quot;:&quot;Tideline is a calm habit tracker: one tap checks a habit off, and streaks show how far you have come. After eight weeks of beta it leaves testing with 610 testers and a rating of 4.8.&quot;,&quot;text_fill&quot;:{&quot;$color&quot;:[0.0456809308135761,0.15598431107530897,0.26028733554976763,1.0],&quot;name&quot;:null}}" vecscript:hash="29000cc2a791e950">
+      <text fill="#0c2842"><tspan x="0" y="4.0427">Tideline is a calm habit tracker: one tap checks a habit off, and streaks show how far you</tspan><tspan x="0" y="9.0827">have come. After eight weeks of beta it leaves testing with 610 testers and a rating of 4.8.</tspan></text>
+    </g>
+    <g transform="translate(18 185.972)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:16}" vecscript:hash="8abe0f5780196158">
+      <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2}" vecscript:hash="6d168095b8b58790">
+        <text fill="#0f74c5" font-size="11" font-weight="bold" transform="translate(0 10.5596)">610</text>
+        <text fill="#545d66" font-size="3.6" transform="translate(0 18.5315)">beta testers</text>
+      </g>
+      <g transform="translate(34.8104)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2}" vecscript:hash="a6c369789c11a09a">
+        <text fill="#0f74c5" font-size="11" font-weight="bold" transform="translate(0 10.5596)">71%</text>
+        <text fill="#545d66" font-size="3.6" transform="translate(0 18.5315)">still using it</text>
+      </g>
+      <g transform="translate(72.8265)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2}" vecscript:hash="db3bee6c55d9b71b">
+        <text fill="#0f74c5" font-size="11" font-weight="bold" transform="translate(0 10.5596)">4.8</text>
+        <text fill="#545d66" font-size="3.6" transform="translate(0 18.5315)">average rating</text>
+      </g>
+    </g>
+    <text font-style="italic" fill="#0f74c5" font-size="5" transform="translate(18 216.0649)">&#8220;The first habit app I opened every single day.&#8221;</text>
+    <g transform="translate(18 223.1904) scale(0.2175)">
+      <g>
+        <svg width="800" height="315.55" viewBox="0 0 800 315.55">
+          <g>
+            <rect x="0" y="0" width="800" height="315.55" fill="#f3f9ff"/>
+            <g transform="translate(24 24)">
+              <text x="0" y="15.3" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="18px" font-weight="700" style="fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:18px;font-weight:700">Eight weeks of beta</text>
+              <text x="0" y="30.8" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">610 testers, rated 4.8</text>
+            </g>
+            <g transform="translate(24 71.55)">
+              <g>
+                <g transform="translate(43.353 203)">
+                  <text x="19.1654" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">W1</text>
+                  <text x="57.4963" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">W2</text>
+                  <text x="95.8272" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">W3</text>
+                  <text x="134.1581" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">W4</text>
+                  <text x="172.4889" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">W5</text>
+                  <text x="210.8198" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">W6</text>
+                  <text x="249.1507" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">W7</text>
+                  <text x="287.4815" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">W8</text>
+                </g>
+                <g transform="translate(43.353 17.6)">
+                  <line x1="0" y1="185.4" x2="306.647" y2="185.4" fill="none" stroke="#b3bbc2" stroke-width="1px" style="fill:none;stroke:#b3bbc2;stroke-width:1px"/>
+                  <line x1="0" y1="139.05" x2="306.647" y2="139.05" fill="none" stroke="#b3bbc2" stroke-width="1px" style="fill:none;stroke:#b3bbc2;stroke-width:1px"/>
+                  <line x1="0" y1="92.7" x2="306.647" y2="92.7" fill="none" stroke="#b3bbc2" stroke-width="1px" style="fill:none;stroke:#b3bbc2;stroke-width:1px"/>
+                  <line x1="0" y1="46.35" x2="306.647" y2="46.35" fill="none" stroke="#b3bbc2" stroke-width="1px" style="fill:none;stroke:#b3bbc2;stroke-width:1px"/>
+                  <line x1="0" y1="0" x2="306.647" y2="0" fill="none" stroke="#b3bbc2" stroke-width="1px" style="fill:none;stroke:#b3bbc2;stroke-width:1px"/>
+                  <text x="-6" y="189.25" text-anchor="end" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">0</text>
+                  <text x="-6" y="142.9" text-anchor="end" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">200</text>
+                  <text x="-6" y="96.55" text-anchor="end" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">400</text>
+                  <text x="-6" y="50.2" text-anchor="end" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">600</text>
+                  <text x="-6" y="3.85" text-anchor="end" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">800</text>
+                  <text x="-33.453" y="92.7" text-anchor="middle" transform="rotate(-90 -33.453 92.7)" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">Testers</text>
+                </g>
+                <g>
+                  <rect x="48.1444" y="175.19" width="28.7482" height="27.81" rx="2" fill="#b3bbc2" stroke="none" style="fill:#b3bbc2;stroke:none"/>
+                  <rect x="86.4753" y="161.285" width="28.7482" height="41.715" rx="2" fill="#b3bbc2" stroke="none" style="fill:#b3bbc2;stroke:none"/>
+                  <rect x="124.8061" y="142.745" width="28.7482" height="60.255" rx="2" fill="#b3bbc2" stroke="none" style="fill:#b3bbc2;stroke:none"/>
+                  <rect x="163.137" y="131.1575" width="28.7482" height="71.8425" rx="2" fill="#b3bbc2" stroke="none" style="fill:#b3bbc2;stroke:none"/>
+                  <rect x="201.4679" y="111.4588" width="28.7482" height="91.5413" rx="2" fill="#b3bbc2" stroke="none" style="fill:#b3bbc2;stroke:none"/>
+                  <rect x="239.7987" y="98.7125" width="28.7482" height="104.2875" rx="2" fill="#b3bbc2" stroke="none" style="fill:#b3bbc2;stroke:none"/>
+                  <rect x="278.1296" y="82.49" width="28.7482" height="120.51" rx="2" fill="#b3bbc2" stroke="none" style="fill:#b3bbc2;stroke:none"/>
+                  <rect x="316.4605" y="61.6325" width="28.7482" height="141.3675" rx="2" fill="#ff9a88" stroke="none" style="fill:#ff9a88;stroke:none"/>
+                  <line x1="43.353" y1="203" x2="350" y2="203" fill="none" stroke="#545d66" stroke-width="1px" style="fill:none;stroke:#545d66;stroke-width:1px"/>
+                  <text x="62.5185" y="171.19" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">120</text>
+                  <text x="100.8493" y="157.285" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">180</text>
+                  <text x="139.1802" y="138.745" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">260</text>
+                  <text x="177.5111" y="127.1575" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">310</text>
+                  <text x="215.8419" y="107.4588" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">395</text>
+                  <text x="254.1728" y="94.7125" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">450</text>
+                  <text x="292.5037" y="78.49" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">520</text>
+                  <text x="330.8346" y="57.6325" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">610</text>
+                </g>
+              </g>
+              <g transform="translate(392)">
+                <g transform="translate(24.353 203)">
+                  <text x="20.3529" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">W1</text>
+                  <text x="61.0588" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">W2</text>
+                  <text x="101.7647" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">W3</text>
+                  <text x="142.4706" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">W4</text>
+                  <text x="183.1764" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">W5</text>
+                  <text x="223.8823" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">W6</text>
+                  <text x="264.5882" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">W7</text>
+                  <text x="305.294" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">W8</text>
+                </g>
+                <g transform="translate(24.353 7.7)">
+                  <line x1="0" y1="195.3" x2="325.647" y2="195.3" fill="none" stroke="#b3bbc2" stroke-width="1px" style="fill:none;stroke:#b3bbc2;stroke-width:1px"/>
+                  <line x1="0" y1="130.2" x2="325.647" y2="130.2" fill="none" stroke="#b3bbc2" stroke-width="1px" style="fill:none;stroke:#b3bbc2;stroke-width:1px"/>
+                  <line x1="0" y1="65.1" x2="325.647" y2="65.1" fill="none" stroke="#b3bbc2" stroke-width="1px" style="fill:none;stroke:#b3bbc2;stroke-width:1px"/>
+                  <line x1="0" y1="0" x2="325.647" y2="0" fill="none" stroke="#b3bbc2" stroke-width="1px" style="fill:none;stroke:#b3bbc2;stroke-width:1px"/>
+                  <text x="-6" y="199.15" text-anchor="end" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">70</text>
+                  <text x="-6" y="134.05" text-anchor="end" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">80</text>
+                  <text x="-6" y="68.95" text-anchor="end" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">90</text>
+                  <text x="-6" y="3.85" text-anchor="end" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" style="fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400">100</text>
+                </g>
+                <g>
+                  <path d="M44.71 7.7 L85.41 98.84 L126.12 144.41 L166.82 170.45 L207.53 183.47 L248.24 189.98 L288.94 196.49 L329.65 196.49" fill="none" stroke="#0f74c5" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" style="fill:none;stroke:#0f74c5;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round"/>
+                  <circle cx="44.706" cy="7.7" r="3.5" fill="#0f74c5" stroke="#f3f9ff" stroke-width="1.5px" style="fill:#0f74c5;stroke:#f3f9ff;stroke-width:1.5px"/>
+                  <circle cx="85.4118" cy="98.84" r="3.5" fill="#0f74c5" stroke="#f3f9ff" stroke-width="1.5px" style="fill:#0f74c5;stroke:#f3f9ff;stroke-width:1.5px"/>
+                  <circle cx="126.1177" cy="144.41" r="3.5" fill="#0f74c5" stroke="#f3f9ff" stroke-width="1.5px" style="fill:#0f74c5;stroke:#f3f9ff;stroke-width:1.5px"/>
+                  <circle cx="166.8236" cy="170.45" r="3.5" fill="#0f74c5" stroke="#f3f9ff" stroke-width="1.5px" style="fill:#0f74c5;stroke:#f3f9ff;stroke-width:1.5px"/>
+                  <circle cx="207.5294" cy="183.47" r="3.5" fill="#0f74c5" stroke="#f3f9ff" stroke-width="1.5px" style="fill:#0f74c5;stroke:#f3f9ff;stroke-width:1.5px"/>
+                  <circle cx="248.2353" cy="189.98" r="3.5" fill="#0f74c5" stroke="#f3f9ff" stroke-width="1.5px" style="fill:#0f74c5;stroke:#f3f9ff;stroke-width:1.5px"/>
+                  <circle cx="288.9412" cy="196.49" r="3.5" fill="#0f74c5" stroke="#f3f9ff" stroke-width="1.5px" style="fill:#0f74c5;stroke:#f3f9ff;stroke-width:1.5px"/>
+                  <circle cx="329.6471" cy="196.49" r="3.5" fill="#0f74c5" stroke="#f3f9ff" stroke-width="1.5px" style="fill:#0f74c5;stroke:#f3f9ff;stroke-width:1.5px"/>
+                </g>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </g>
+    </g>
+    <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+    <text fill="#545d66" font-size="3.6" transform="translate(18 307.2432)">Press: press@tideline.example</text>
+  </g>
+</svg>

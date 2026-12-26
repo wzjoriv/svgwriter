@@ -11,7 +11,7 @@
   <text font-style="italic" fill="#565b62" font-family="Georgia, serif" font-size="15" transform="translate(139.3188 91.3379)">bread, every morning</text>
   <rect x="0" y="0" width="30" height="30" rx="6" fill="#b34f2a" transform="translate(20 140)"/>
   <rect x="0" y="0" width="30" height="30" rx="6" fill="#ec9b00" transform="translate(56 140)"/>
-  <rect x="0" y="0" width="30" height="30" rx="6" fill="#582310" transform="translate(92 140)"/>
+  <rect x="0" y="0" width="30" height="30" rx="6" fill="#58230f" transform="translate(92 140)"/>
   <rect x="0" y="0" width="30" height="30" rx="6" fill="#e5b9a9" transform="translate(128 140)"/>
   <rect x="0" y="0" width="170" height="94" rx="8" fill="white" stroke="#e5b9a9" transform="translate(20 190)"/>
   <text fill="#b34f2a" font-family="Georgia, serif" font-size="15" font-weight="bold" transform="translate(36.4102 227.3379)">Ada Baker</text>

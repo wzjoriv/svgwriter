@@ -105,4 +105,5 @@ In a hurry? These ten lessons cover the essentials in about an hour:
 | **12** | **[Capstone](12_capstone/)** | |
 | 12.1 | [Project files](12_capstone/01_project_files/) | Social cards for a book club, from vecscript new to build |
 | 12.2 | [Logo](12_capstone/02_logo/) | An app logo in three versions, with PNGs, favicon and app icons |
-| 12.3 | [Project: brand kit](12_capstone/03_project_brand_kit/) | A bakery's logo, palette, business card and banner from one hue |
+| 12.3 | [A brand from one hue](12_capstone/03_one_hue/) | A bakery's theme worked out from one hue, with its logo, business card and banner |
+| 12.4 | [Project: launch kit](12_capstone/04_project_launch_kit/) | An app's whole launch from one hue: logo, icons, store screenshots, landing page, 3D hero, beta charts, promo video, pitch deck and press sheet, in one build |

@@ -1,0 +1,25 @@
+# The launch kit is a project: `vecscript build` in this folder writes every file into output/.
+[project]
+name = "tideline"
+entry = "launch_kit:outputs"
+theme = "theme.toml"
+
+[outputs]
+formats = ["svg", "png", "ico", "pptx", "pdf", "gif", "mp4"]
+
+[outputs.pages."*"]
+formats = ["svg", "png"]
+
+[outputs.pages.logo]
+formats = ["svg", "png", "ico"]
+png = { sizes = [32, 180, 512] }
+ico = { sizes = [16, 32, 48] }
+
+[outputs.pages."slide-*"]
+formats = ["pptx"]
+
+[outputs.pages.press]
+formats = ["pdf"]
+
+[outputs.pages.promo]
+formats = ["gif", "mp4"]

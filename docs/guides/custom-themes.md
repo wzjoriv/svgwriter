@@ -674,7 +674,10 @@ keeps them apart from the theme's own names: a table called `palette`, `keys` or
 Values are text, numbers, `true` or `false`, and lists of them. Text that is a number with a length unit
 (`"20in"`, `"4mm"`, `"1.5em"`) gives an `vs.Length`, usable wherever a length is. References fill in and `=`
 expressions are worked out as in the rest of the file, and roles, dimensions and expressions reference your
-keys by their names, `{frame.size}`, a length counting as its user units:
+keys by their names, `{frame.size}`, a length counting as its user units. Palette colors can use them too, so a
+brand's colors can be worked out from one number (`primary = "=oklch(0.55, 0.15, {brand.hue})"`) and
+`replace(data={"brand": {"hue": 20}})` turns every one of them; a key a palette color uses cannot itself use the
+palette:
 
 ```python
 import vecscript as vs

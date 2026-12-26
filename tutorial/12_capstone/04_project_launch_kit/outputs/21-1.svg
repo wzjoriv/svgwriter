@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="480" height="270" viewBox="0 0 480 270" version="1.1" font-family="Helvetica, Arial, sans-serif" vecscript:document-theme="tideline">
+  <style id="sf81f0e_vecscript-theme" type="text/css" vecscript:sheet-theme="tideline">.sf81f0e_role-mockup-bezel { fill:#f4f6f8;stroke:#b3bbc2;stroke-width:1px }
+.sf81f0e_role-mockup-screen { fill:#f3f9ff;stroke:none }
+.sf81f0e_role-mockup-status { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-weight:700 }
+.sf81f0e_role-mockup-camera { fill:#0b0c0f;stroke:none }</style>
+  <defs>
+    <clipPath id="sf81f0e_clipPath1">
+      <rect x="14" y="14" width="360" height="760" rx="46.8"/>
+    </clipPath>
+    <symbol id="sf81f0e_icon-nature-water" viewBox="0 0 24 24">
+      <path d="M3 7.5 c1.5 0 1.5 -1.5 3 -1.5 s1.5 1.5 3 1.5 s1.5 -1.5 3 -1.5 s1.5 1.5 3 1.5 s1.5 -1.5 3 -1.5 s1.5 1.5 3 1.5 M3 12.75 c1.5 0 1.5 -1.5 3 -1.5 s1.5 1.5 3 1.5 s1.5 -1.5 3 -1.5 s1.5 1.5 3 1.5 s1.5 -1.5 3 -1.5 s1.5 1.5 3 1.5 M3 18 c1.5 0 1.5 -1.5 3 -1.5 s1.5 1.5 3 1.5 s1.5 -1.5 3 -1.5 s1.5 1.5 3 1.5 s1.5 -1.5 3 -1.5 s1.5 1.5 3 1.5"/>
+    </symbol>
+    <symbol id="sf81f0e_icon-ui-check" viewBox="0 0 24 24">
+      <path d="M4.5 12.5 L9.5 17.5 L19.5 6.5"/>
+    </symbol>
+    <symbol id="sf81f0e_icon-travel-walk" viewBox="0 0 24 24">
+      <g>
+        <circle cx="13.5" cy="4.5" r="2" fill="currentColor" stroke="none"/>
+      </g>
+      <path d="M12.5 8.5 L10.5 14 L14 17 L15 21 M10.5 14 L8 21 M12.5 8.5 L9 10.5 L7.5 13.5 M12.5 8.5 L14.5 11.5 L17.5 12.5"/>
+    </symbol>
+    <symbol id="sf81f0e_icon-education-book_open" viewBox="0 0 24 24">
+      <path d="M12 6.5 C10 5 7 4.5 3 4.5 V18 C7 18 10 18.5 12 20 C14 18.5 17 18 21 18 V4.5 C17 4.5 14 5 12 6.5 Z M12 6.5 V20"/>
+    </symbol>
+    <symbol id="sf81f0e_icon-ui-heart" viewBox="0 0 24 24">
+      <path d="M12 19.5 L4.79 12.15 A4.5 4.5 0 1 1 12 6.94 A4.5 4.5 0 1 1 19.21 12.15 Z"/>
+    </symbol>
+    <symbol id="sf81f0e_icon-ui-home" viewBox="0 0 24 24">
+      <path d="M3 11 L12 3.5 L21 11"/>
+      <path d="M5.5 9.5 V20 H18.5 V9.5"/>
+      <path d="M10 20 V15.5 a2 2 0 0 1 4 0 V20"/>
+    </symbol>
+    <symbol id="sf81f0e_icon-data-bar_chart" viewBox="0 0 24 24">
+      <path d="M3.5 3.5 V20.5 H20.5"/>
+      <path d="M8.5 16.5 V12 M13 16.5 V7.5 M17.5 16.5 V10.5"/>
+    </symbol>
+    <symbol id="sf81f0e_icon-ui-bell" viewBox="0 0 24 24">
+      <path d="M6 15.5 L6 10 A6 6 0 0 1 18 10 L18 15.5 L19.5 17 L4.5 17 L6 15.5 Z"/>
+      <path d="M10 20 A2 2 0 0 0 14 20"/>
+    </symbol>
+    <symbol id="sf81f0e_icon-ui-settings" viewBox="0 0 24 24">
+      <path d="M10.42 5.44 L10.77 2.83 L13.23 2.83 L13.58 5.44 L15.53 6.24 L17.61 4.65 L19.35 6.39 L17.76 8.47 L18.56 10.42 L21.17 10.77 L21.17 13.23 L18.56 13.58 L17.76 15.53 L19.35 17.61 L17.61 19.35 L15.53 17.76 L13.58 18.56 L13.23 21.17 L10.77 21.17 L10.42 18.56 L8.47 17.76 L6.39 19.35 L4.65 17.61 L6.24 15.53 L5.44 13.58 L2.83 13.23 L2.83 10.77 L5.44 10.42 L6.24 8.47 L4.65 6.39 L6.39 4.65 L8.47 6.24 Z Z"/>
+      <path d="M14.75 12 A2.75 2.75 0 0 1 9.25 12 A2.75 2.75 0 0 1 14.75 12"/>
+    </symbol>
+    <symbol id="sf81f0e_icon-devices-signal" viewBox="0 0 24 24">
+      <path d="M4.5 19.5 V16 M9.5 19.5 V12.5 M14.5 19.5 V9 M19.5 19.5 V5.5"/>
+    </symbol>
+    <symbol id="sf81f0e_icon-devices-wifi" viewBox="0 0 24 24">
+      <path d="M8.82 16.32 A4.5 4.5 0 0 1 15.18 16.32 M5.64 13.14 A9 9 0 0 1 18.36 13.14 M2.45 9.95 A13.5 13.5 0 0 1 21.55 9.95"/>
+      <g>
+        <circle cx="12" cy="19.5" r="1.5" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+    <symbol id="sf81f0e_icon-devices-battery-filled" viewBox="0 0 24 24">
+      <path d="M5 7 H17 a2.5 2.5 0 0 1 2.5 2.5 V14.5 a2.5 2.5 0 0 1 -2.5 2.5 H5 a2.5 2.5 0 0 1 -2.5 -2.5 V9.5 A2.5 2.5 0 0 1 5 7 Z"/>
+      <path d="M22 10.5 V13.5"/>
+      <rect x="5.5" y="10" width="11" height="4" rx="0.75" fill="currentColor" stroke="none"/>
+    </symbol>
+  </defs>
+  <rect x="0" y="0" width="480" height="270" fill="#0c2842"/>
+  <g transform="translate(48 59)">
+    <svg width="72" height="72" viewBox="0 0 72 72">
+      <rect x="0" y="0" width="72" height="72" rx="17.28" fill="#0f74c5"/>
+      <path d="M0 0 C4.2781 -5.76 5.8019 -5.76 10.08 0 C14.3581 5.76 15.8819 5.76 20.16 0 C24.4381 -5.76 25.9619 -5.76 30.24 0 C34.5181 5.76 36.0419 5.76 40.32 0" style="fill:none;stroke:white;stroke-linecap:round;stroke-width:5.4" transform="translate(15.84 43.2)" fill="none" stroke="white" stroke-linecap="round" stroke-width="5.4"/>
+      <path d="M0 0 C4.2781 -5.76 5.8019 -5.76 10.08 0 C14.3581 5.76 15.8819 5.76 20.16 0 C24.4381 -5.76 25.9619 -5.76 30.24 0 C34.5181 5.76 36.0419 5.76 40.32 0" style="fill:none;stroke:white;stroke-linecap:round;stroke-width:5.4" transform="translate(15.84 57.6)" fill="none" stroke="white" stroke-linecap="round" stroke-width="5.4"/>
+      <circle cx="0" cy="0" r="7.92" fill="#ff9a88" transform="translate(50.4 21.6)"/>
+    </svg>
+  </g>
+  <text fill="#f3f9ff" font-size="34" font-weight="bold" transform="translate(47.4521 169.6201)" opacity="1.0">Tideline</text>
+  <text fill="#ff9a88" font-size="15" transform="translate(47.2753 189.27)" opacity="1.0">Small habits, steady tides</text>
+  <g transform="matrix(0.42 0 0 0.42 267.57 -0.96)">
+    <g>
+      <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="sf81f0e_role-mockup-bezel" fill="#f4f6f8" stroke="#b3bbc2" stroke-width="1px"/>
+      <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="sf81f0e_role-mockup-bezel" fill="#f4f6f8" stroke="#b3bbc2" stroke-width="1px"/>
+      <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="sf81f0e_role-mockup-bezel" fill="#f4f6f8" stroke="#b3bbc2" stroke-width="1px"/>
+      <rect x="384.5" y="219.2" width="7" height="83.6" rx="2.1" class="sf81f0e_role-mockup-bezel" fill="#f4f6f8" stroke="#b3bbc2" stroke-width="1px"/>
+    </g>
+    <rect x="0" y="0" width="388" height="788" rx="60.8" class="sf81f0e_role-mockup-bezel" fill="#f4f6f8" stroke="#b3bbc2" stroke-width="1px"/>
+    <rect x="3.5" y="3.5" width="381" height="781" rx="57.3" class="sf81f0e_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
+    <g clip-path="url(#sf81f0e_clipPath1)">
+      <rect x="14" y="14" width="360" height="760" rx="46.8" class="sf81f0e_role-mockup-screen" fill="#f3f9ff" stroke="none"/>
+      <g transform="translate(14 14)">
+        <g>
+          <rect x="0" y="0" width="360" height="760" fill="#f3f9ff"/>
+          <g transform="translate(28 70)">
+            <text fill="#545d66" font-size="15" transform="translate(0 14.2529)">Good morning</text>
+            <text fill="#0c2842" font-size="32" font-weight="bold" transform="translate(0 56.3481)">Today</text>
+          </g>
+          <g transform="translate(28 155.77)">
+            <g>
+              <rect x="0" y="0" width="304" height="76.2622" rx="18" fill="#0f74c5"/>
+              <text fill="white" font-size="17" font-weight="bold" transform="translate(18 34.3193)">3 of 4 habits done</text>
+              <g transform="translate(18 50.2622)">
+                <rect x="0" y="0" width="268" height="8" rx="4" fill="white" opacity="0.3"/>
+                <rect x="0" y="0" width="201" height="8" rx="4" fill="white"/>
+              </g>
+            </g>
+            <g transform="translate(0 88.2622)">
+              <rect x="0" y="0" width="304" height="64.3491" rx="16" fill="white"/>
+              <g transform="translate(12 12.1746)">
+                <rect x="0" y="0" width="40" height="40" rx="12" fill="#deeaf8"/>
+                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#0f74c5" transform="translate(9 9)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;nature.water&quot;,&quot;size&quot;:22,&quot;color&quot;:{&quot;$color&quot;:[0.0598550364769208,0.4552974673505176,0.770828457105752,1.0],&quot;name&quot;:null}}" vecscript:hash="49e8b16867ad8efe">
+                  <use width="22" height="22" xlink:href="#sf81f0e_icon-nature-water"/>
+                </g>
+              </g>
+              <g transform="translate(66 12)">
+                <text fill="#0c2842" font-size="16" font-weight="bold" transform="translate(0 15.3594)">Water</text>
+                <text fill="#545d66" font-size="13" transform="translate(0 37.4229)">21-day streak</text>
+              </g>
+              <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+              <g transform="translate(265.5 19.1746)">
+                <rect x="0" y="0" width="26" height="26" rx="13" fill="#ff9a88" stroke="#b3bbc2"/>
+                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="black" transform="translate(5 5)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;ui.check&quot;,&quot;size&quot;:16,&quot;color&quot;:{&quot;$color&quot;:[0.0,0.0,0.0,1.0],&quot;name&quot;:&quot;black&quot;}}" vecscript:hash="edb9be3fb98cef5b">
+                  <use width="16" height="16" xlink:href="#sf81f0e_icon-ui-check"/>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(0 164.6113)">
+              <rect x="0" y="0" width="304" height="64.3491" rx="16" fill="white"/>
+              <g transform="translate(12 12.1746)">
+                <rect x="0" y="0" width="40" height="40" rx="12" fill="#deeaf8"/>
+                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#0f74c5" transform="translate(9 9)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;travel.walk&quot;,&quot;size&quot;:22,&quot;color&quot;:{&quot;$color&quot;:[0.0598550364769208,0.4552974673505176,0.770828457105752,1.0],&quot;name&quot;:null}}" vecscript:hash="49e8b16867ad8efe">
+                  <use width="22" height="22" xlink:href="#sf81f0e_icon-travel-walk"/>
+                </g>
+              </g>
+              <g transform="translate(66 12)">
+                <text fill="#0c2842" font-size="16" font-weight="bold" transform="translate(0 15.3594)">Walk</text>
+                <text fill="#545d66" font-size="13" transform="translate(0 37.4229)">17-day streak</text>
+              </g>
+              <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+              <g transform="translate(265.5 19.1746)">
+                <rect x="0" y="0" width="26" height="26" rx="13" fill="#ff9a88" stroke="#b3bbc2"/>
+                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="black" transform="translate(5 5)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;ui.check&quot;,&quot;size&quot;:16,&quot;color&quot;:{&quot;$color&quot;:[0.0,0.0,0.0,1.0],&quot;name&quot;:&quot;black&quot;}}" vecscript:hash="edb9be3fb98cef5b">
+                  <use width="16" height="16" xlink:href="#sf81f0e_icon-ui-check"/>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(0 240.9604)">
+              <rect x="0" y="0" width="304" height="64.3491" rx="16" fill="white"/>
+              <g transform="translate(12 12.1746)">
+                <rect x="0" y="0" width="40" height="40" rx="12" fill="#deeaf8"/>
+                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#0f74c5" transform="translate(9 9)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;education.book_open&quot;,&quot;size&quot;:22,&quot;color&quot;:{&quot;$color&quot;:[0.0598550364769208,0.4552974673505176,0.770828457105752,1.0],&quot;name&quot;:null}}" vecscript:hash="49e8b16867ad8efe">
+                  <use width="22" height="22" xlink:href="#sf81f0e_icon-education-book_open"/>
+                </g>
+              </g>
+              <g transform="translate(66 12)">
+                <text fill="#0c2842" font-size="16" font-weight="bold" transform="translate(0 15.3594)">Read</text>
+                <text fill="#545d66" font-size="13" transform="translate(0 37.4229)">12-day streak</text>
+              </g>
+              <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+              <g transform="translate(265.5 19.1746)">
+                <rect x="0" y="0" width="26" height="26" rx="13" fill="#ff9a88" stroke="#b3bbc2"/>
+                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="black" transform="translate(5 5)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;ui.check&quot;,&quot;size&quot;:16,&quot;color&quot;:{&quot;$color&quot;:[0.0,0.0,0.0,1.0],&quot;name&quot;:&quot;black&quot;}}" vecscript:hash="edb9be3fb98cef5b">
+                  <use width="16" height="16" xlink:href="#sf81f0e_icon-ui-check"/>
+                </g>
+              </g>
+            </g>
+            <g transform="translate(0 317.3096)">
+              <rect x="0" y="0" width="304" height="64.3491" rx="16" fill="white"/>
+              <g transform="translate(12 12.1746)">
+                <rect x="0" y="0" width="40" height="40" rx="12" fill="#deeaf8"/>
+                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#0f74c5" transform="translate(9 9)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;ui.heart&quot;,&quot;size&quot;:22,&quot;color&quot;:{&quot;$color&quot;:[0.0598550364769208,0.4552974673505176,0.770828457105752,1.0],&quot;name&quot;:null}}" vecscript:hash="49e8b16867ad8efe">
+                  <use width="22" height="22" xlink:href="#sf81f0e_icon-ui-heart"/>
+                </g>
+              </g>
+              <g transform="translate(66 12)">
+                <text fill="#0c2842" font-size="16" font-weight="bold" transform="translate(0 15.3594)">Stretch</text>
+                <text fill="#545d66" font-size="13" transform="translate(0 37.4229)">9-day streak</text>
+              </g>
+              <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+              <g transform="translate(265.5 19.1746)">
+                <rect x="0" y="0" width="26" height="26" rx="13" fill="white" stroke="#b3bbc2"/>
+                <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#b3bbc2" transform="translate(5 5)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;ui.check&quot;,&quot;size&quot;:16,&quot;color&quot;:{&quot;$color&quot;:[0.7023846368605835,0.732538010209768,0.7600000216619971,1.0],&quot;name&quot;:null}}" vecscript:hash="edb9be3fb98cef5b">
+                  <use width="16" height="16" xlink:href="#sf81f0e_icon-ui-check"/>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+          <g transform="translate(28 694)">
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#0f74c5" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;ui.home&quot;,&quot;size&quot;:26,&quot;color&quot;:{&quot;$color&quot;:[0.0598550364769208,0.4552974673505176,0.770828457105752,1.0],&quot;name&quot;:null}}" vecscript:hash="980280e9577c99ed">
+              <use width="26" height="26" xlink:href="#sf81f0e_icon-ui-home"/>
+            </g>
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#545d66" transform="translate(92.6667)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;data.bar_chart&quot;,&quot;size&quot;:26,&quot;color&quot;:{&quot;$color&quot;:[0.32900291652583863,0.3649820624698752,0.4000000077364275,1.0],&quot;name&quot;:null}}" vecscript:hash="980280e9577c99ed">
+              <use width="26" height="26" xlink:href="#sf81f0e_icon-data-bar_chart"/>
+            </g>
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#545d66" transform="translate(185.3333)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;ui.bell&quot;,&quot;size&quot;:26,&quot;color&quot;:{&quot;$color&quot;:[0.32900291652583863,0.3649820624698752,0.4000000077364275,1.0],&quot;name&quot;:null}}" vecscript:hash="980280e9577c99ed">
+              <use width="26" height="26" xlink:href="#sf81f0e_icon-ui-bell"/>
+            </g>
+            <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#545d66" transform="translate(278)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;ui.settings&quot;,&quot;size&quot;:26,&quot;color&quot;:{&quot;$color&quot;:[0.32900291652583863,0.3649820624698752,0.4000000077364275,1.0],&quot;name&quot;:null}}" vecscript:hash="980280e9577c99ed">
+              <use width="26" height="26" xlink:href="#sf81f0e_icon-ui-settings"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g>
+        <rect x="143.6" y="24" width="100.8" height="30" rx="15" class="sf81f0e_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
+        <circle cx="229.4" cy="39" r="5.5" fill="#1c2230"/>
+        <circle cx="229.4" cy="39" r="2.475" fill="#34486b"/>
+      </g>
+      <g class="sf81f0e_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="700">
+        <text x="90.8" y="50.25" font-size="15" text-anchor="middle">9:41</text>
+        <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(262.2 36)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;devices.signal&quot;,&quot;size&quot;:18.0,&quot;stroke_width&quot;:2.1333333333333337}" vecscript:hash="3184cffb8fa472a6">
+          <use width="18" height="18" xlink:href="#sf81f0e_icon-devices-signal"/>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(284.2 35.5)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;devices.wifi&quot;,&quot;size&quot;:18.0,&quot;stroke_width&quot;:2.1333333333333337}" vecscript:hash="3184cffb8fa472a6">
+          <use width="18" height="18" xlink:href="#sf81f0e_icon-devices-wifi"/>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="1.4769" stroke-linecap="round" stroke-linejoin="round" transform="translate(306.2 32)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;devices.battery&quot;,&quot;size&quot;:26.0,&quot;filled&quot;:true,&quot;stroke_width&quot;:1.4769230769230772}" vecscript:hash="980280e9577c99ed">
+          <use width="26" height="26" xlink:href="#sf81f0e_icon-devices-battery-filled"/>
+        </g>
+      </g>
+      <rect x="129.2" y="760" width="129.6" height="5" rx="2.5" class="sf81f0e_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-weight="700"/>
+    </g>
+  </g>
+</svg>

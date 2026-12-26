@@ -348,7 +348,7 @@ def two(tmp_path: Path) -> Iterator[LiveServer]:
 def test_each_tab_declares_its_own_controls(two: LiveServer) -> None:
     state = json.loads(urllib.request.urlopen(two.url + "state").read())
     names = [view["name"] for view in state["views"]]
-    assert names == ["two-disc", "two-box", "two-Spin"]
+    assert names == ["two-disc", "two-box", "two-spin"]
     fields = [set(map(str, view["readouts"])) for view in state["views"]]
     assert fields == [{"radius"}, {"side", "label"}, {"turns"}]
     assert 'data-name="radius"' in state["views"][0]["form"] and 'data-name="side"' not in state["views"][0]["form"]
@@ -362,12 +362,12 @@ def test_an_edit_redraws_only_the_tabs_that_declare_it(two: LiveServer) -> None:
     status, answer = _post(two.url + "values?view=two-disc", json.dumps({"radius": 25}).encode())
     assert status == 200 and [view["name"] for view in answer["views"]] == ["two-disc"]
     assert 'r="25"' in two.views[0].svg and [view.svg for view in two.views[1:]] == before[1:]
-    status, answer = _post(two.url + "values?view=two-Spin", json.dumps({"turns": 3}).encode())
-    assert status == 200 and [view["name"] for view in answer["views"]] == ["two-Spin"]
+    status, answer = _post(two.url + "values?view=two-spin", json.dumps({"turns": 3}).encode())
+    assert status == 200 and [view["name"] for view in answer["views"]] == ["two-spin"]
     assert two.views[2].svg != before[2] and two.views[0].svg.count('r="25"') == 1
 
 
 def test_scene_controls_reach_the_build(two: LiveServer) -> None:
     _values(two, {"turns": 4})
     paths = vs.Project.load(two.live.root).build(["svg"], values={"turns": 4})
-    assert {path.name for path in paths} == {"two-disc.svg", "two-box.svg", "two-Spin.svg"}
+    assert {path.name for path in paths} == {"two-disc.svg", "two-box.svg", "two-spin.svg"}

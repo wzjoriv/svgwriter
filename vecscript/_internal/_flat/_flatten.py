@@ -5,7 +5,7 @@ Flatten a document into filled and stroked paths in page coordinates for simple 
 from __future__ import annotations
 
 import math
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING, Any
 
 from .._boxes import measured_box
@@ -34,7 +34,7 @@ if TYPE_CHECKING:
     from ...model.pathdata.data import PathData
     from ._paints import Shading
 
-__all__ = ["Item", "LayerRef", "Point", "Scene", "flatten", "polylines", "to_cubic"]
+__all__ = ["Item", "LayerRef", "Point", "Scene", "flatten", "polylines", "stroke_area", "to_cubic"]
 
 Point = tuple[float, float]
 
@@ -537,7 +537,7 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
             skipped.append(f"<{leaf.tag}>")
             continue
         try:
-            outline = _unclipped(leaf) if native_clips else leaf.outline()
+            outline = _unclipped(leaf)
         except TypeError as exc:
             skipped.append(str(exc))
             continue
@@ -550,9 +550,8 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
         stretch = math.sqrt(abs((matrix @ leaf.matrix).determinant)) or 1.0
         dashes = computed(leaf, "stroke-dasharray", NONE, rules)
         data = outline.transformed(matrix)
-        if not native_clips and (around := regions.of(leaf, own=False)) is not None:
-            data = _cut(data, around)
-        items.append(Item(
+        around = None if native_clips else regions.of(leaf, own=True)
+        item = Item(
             data=data,
             fill=_paint(leaf, "fill", "black", rules),
             fill_opacity=opacity * _number(leaf, "fill-opacity", 1.0, rules),
@@ -571,7 +570,8 @@ def flatten(document: Document, *, handled: frozenset[str] = frozenset(), text: 
             link=link,
             source=leaf,
             layer=_layer_of(leaf, refs),
-        ))
+        )
+        items += [item] if around is None else _clipped(item, around)
     if kept:
         from ._text_runs import runs_of
 
@@ -661,6 +661,48 @@ def _cut(data: PathData, region: PathData) -> PathData:
     from .._providers import provider
 
     return provider("boolean").intersection(data, region)
+
+
+def _clipped(item: Item, region: PathData) -> list[Item]:
+    """*item* cut to the clip *region*; the stroke of an open path, which encloses no area to cut, is cut as the
+    outline it paints."""
+    pieces = [piece for piece in item.data.subpaths() if len(piece) > 1]
+    if item.stroke is None or all(str(piece).rstrip().upper().endswith("Z") for piece in pieces):
+        return [replace(item, data=_cut(item.data, region))]
+    painted = [replace(item, data=_cut(item.data, region), stroke=None)] if item.fill is not None else []
+    return [*painted, replace(item, data=_cut(stroke_area(item), region), fill=item.stroke,
+                              fill_opacity=item.stroke_opacity, evenodd=False, shading=item.stroke_shading,
+                              stroke=None, stroke_shading=None, dashes=(), dash_offset=0.0)]
+
+
+def stroke_area(item: Item) -> PathData:
+    """The area *item*'s stroke paints, dashes included, in page coordinates.
+
+    Parameters
+    ----------
+    item : Item
+        A flattened item with a stroke.
+
+    Returns
+    -------
+    PathData
+        The stroke as an outline to fill.
+
+    Examples
+    --------
+    >>> import vecscript as vs
+    >>> from vecscript._internal._flat._flatten import flatten, stroke_area
+    >>> doc = vs.Document(20, 20)
+    >>> _ = doc.line(0, 10, 20, 10, stroke="black", stroke_width=2)
+    >>> stroke_area(flatten(doc).items[0]).bbox
+    BBox(x=0.0, y=9.0, width=20.0, height=2.0)
+    """
+    from .._providers import provider
+
+    data = provider("path_effects").dash(item.data, *item.dashes, offset=item.dash_offset) if item.dashes else item.data
+    cap = item.linecap if item.linecap in ("butt", "round", "square") else "butt"
+    join = item.linejoin if item.linejoin in ("miter", "round", "bevel") else "miter"
+    return provider("measure").stroked(data, item.stroke_width, cap=cap, join=join, miter_limit=item.miter_limit)  # type: ignore[arg-type]
 
 
 def _unclipped(leaf: Element) -> PathData:

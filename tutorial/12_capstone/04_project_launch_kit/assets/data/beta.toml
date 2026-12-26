@@ -1,0 +1,12 @@
+# Eight weeks of the Tideline beta.
+weeks = ["W1", "W2", "W3", "W4", "W5", "W6", "W7", "W8"]
+testers = [120, 180, 260, 310, 395, 450, 520, 610]
+kept = [100, 86, 79, 75, 73, 72, 71, 71]
+rating = 4.8
+quote = "The first habit app I opened every single day."
+
+[habits]
+Water = 21
+Walk = 17
+Read = 12
+Stretch = 9

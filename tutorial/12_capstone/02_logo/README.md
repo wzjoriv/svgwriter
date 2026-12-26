@@ -106,8 +106,8 @@ logo(vs.themes.get("default").replace(palette={"primary": "#7c3aed", "accent": "
 <p align="center"><img src="outputs/13-1.svg" alt="Figure 5 of Logo" width="480"></p>
 
 Every file a project needs comes from that one function: SVG versions, PNGs at many sizes, a favicon
-and app icons. Next: [12.3 Project: brand
-kit](../03_project_brand_kit/) puts the whole course together in a brand kit.
+and app icons. Next: [12.3 A brand from one
+hue](../03_one_hue/) works a whole brand out from one hue.
 
 ```python
 if __name__ == "__main__":

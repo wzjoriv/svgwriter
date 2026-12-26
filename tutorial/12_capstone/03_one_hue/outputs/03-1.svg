@@ -7,7 +7,7 @@
   <text fill="white" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(95.5088 47.5625)">Aa</text>
   <circle cx="0" cy="0" r="5" fill="#ec9b00" transform="translate(129 21)"/>
   <text fill="#57534e" font-family="Georgia, serif" font-size="12" transform="translate(100.5723 86.5137)">40&#176;</text>
-  <rect x="0" y="0" width="60" height="60" rx="12" fill="#916b00" transform="translate(150 10)"/>
+  <rect x="0" y="0" width="60" height="60" rx="12" fill="#8f6c00" transform="translate(150 10)"/>
   <text fill="white" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(165.5088 47.5625)">Aa</text>
   <circle cx="0" cy="0" r="5" fill="#d2aa00" transform="translate(199 21)"/>
   <text fill="#57534e" font-family="Georgia, serif" font-size="12" transform="translate(170.4639 86.5137)">90&#176;</text>
@@ -15,9 +15,9 @@
   <text fill="black" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(235.5088 47.5625)">Aa</text>
   <circle cx="0" cy="0" r="5" fill="#a8bb21" transform="translate(269 21)"/>
   <text fill="#57534e" font-family="Georgia, serif" font-size="12" transform="translate(237.9736 86.5137)">150&#176;</text>
-  <rect x="0" y="0" width="60" height="60" rx="12" fill="#0082a9" transform="translate(290 10)"/>
+  <rect x="0" y="0" width="60" height="60" rx="12" fill="#0080a2" transform="translate(290 10)"/>
   <text fill="black" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(305.5088 47.5625)">Aa</text>
-  <circle cx="0" cy="0" r="5" fill="#61c969" transform="translate(339 21)"/>
+  <circle cx="0" cy="0" r="5" fill="#67c975" transform="translate(339 21)"/>
   <text fill="#57534e" font-family="Georgia, serif" font-size="12" transform="translate(307.0801 86.5137)">220&#176;</text>
   <rect x="0" y="0" width="60" height="60" rx="12" fill="#7f5bb6" transform="translate(360 10)"/>
   <text fill="white" font-family="Georgia, serif" font-size="22" font-weight="bold" transform="translate(375.5088 47.5625)">Aa</text>
