@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import ast
+import importlib
 import json
 import shutil
 import subprocess
@@ -122,6 +124,11 @@ def test_new_aliases_cover_their_forms():
     assert "LengthLike" in str(inspect.signature(vs.Document).parameters["width"].annotation)
 
 
+def test_every_ease_name_the_type_lists_makes_an_ease():
+    for name in typing.get_args(vs.types.EaseName):
+        assert vs.Ease(name)(1.0) == 1.0
+
+
 def test_named_eases_take_underscores():
     assert vs.Ease("ease_in_out")(0.5) == vs.Ease("ease-in-out")(0.5)
 
@@ -147,6 +154,35 @@ def test_types_exports_every_alias():
     assert "types" in vs.__all__
     for name in ALIASES:
         assert getattr(vs.types, name) is not None
+
+
+def _declared_for_type_checkers() -> dict[str, str]:
+    """Each name ``vs.types`` defines or re-exports at top level, under ``TYPE_CHECKING`` too, and where from."""
+    declared: dict[str, str] = {}
+
+    def walk(statements: list[ast.stmt]) -> None:
+        for node in statements:
+            if isinstance(node, ast.If):
+                walk(node.body)
+            elif isinstance(node, ast.ImportFrom):
+                declared.update({a.name: str(node.module) for a in node.names if a.asname == a.name})
+            elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
+                declared[node.target.id] = ""
+            elif isinstance(node, ast.ClassDef):
+                declared[node.name] = ""
+
+    walk(ast.parse(Path(vs.types.__file__).read_text(encoding="utf-8")).body)
+    return declared
+
+
+def test_type_checkers_see_every_name():
+    declared = _declared_for_type_checkers()
+    assert not set(vs.types.__all__) - KEYWORD_TYPES - ENTRY_TYPES - set(declared)
+    lazy = {name for name in dir(vs.types) if not name.startswith("_")} - set(vs.types.__all__)
+    assert lazy, "the keyword enums are listed by dir()"
+    for name in lazy:
+        module = importlib.import_module(f"vecscript.{declared[name]}")
+        assert getattr(module, name) is getattr(vs.types, name), name
 
 
 @pytest.mark.parametrize("name", sorted(ALIASES))
