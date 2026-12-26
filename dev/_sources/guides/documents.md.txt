@@ -36,7 +36,7 @@ block ends:
 ```python
 with vs.Document.writing("badge.svg", width=120, height=60) as badge:
     with badge.nest(vs.A(href="https://example.com")) as link:
-        print(badge.current is link)                  # True: shortcuts now go into the link
+        print(badge.current is link)                  # shortcuts now go into the link
         ring = badge.circle(30, 30, 20, fill="gold")
     badge.text("Docs").right_of(ring, gap=10)        # back at the root
 badge
@@ -106,7 +106,7 @@ doc = vs.Document(200, 100)
 keep = doc.circle(50, 50, 30, fill="teal")
 gone = doc.rect(110, 20, 60, 60, fill="tomato", id="box")
 gone.remove()                    # or doc.root.remove(gone)
-print(len(doc), gone.parent)     # 1 None
+print(len(doc), gone.parent)
 vs.show(doc, gone)
 ```
 
@@ -211,7 +211,7 @@ displayed (`doc.auto_size` is then `True`); `fit_to_content()` makes that perman
 ```python
 sketch = vs.Document()
 sketch.circle(100, 100, 30, fill="gold", stroke="crimson", stroke_width=4)
-print(sketch.content_bbox())       # BBox(x=68.0, y=68.0, width=64.0, height=64.0)
+print(sketch.content_bbox())
 sketch.fit_to_content(padding=10)
 ```
 
@@ -222,7 +222,7 @@ its viewport, as its parent sees it). The canvas itself is `doc.width`, `doc.hei
 to lay things out against.
 
 ```python
-print(sketch.root.bbox)            # BBox(x=70.0, y=70.0, width=60.0, height=60.0): no stroke
+print(sketch.root.bbox)            # no stroke
 ```
 
 ## Background
@@ -277,9 +277,9 @@ make a file's styling uniform before saving.
 
 ```python
 r.inline_style()
-print(r.has("fill"), r.style["fill"])         # False teal
+print(r.has("fill"), r.style["fill"])
 r.expand_style()
-print(r.get("fill"))                          # teal
+print(r.get("fill"))
 ```
 
 ### Stylesheets
@@ -293,7 +293,7 @@ sheet = vs.Document(120, 50)
 sheet.add_style(".accent { fill: crimson } .quiet { fill: #cbd5e1 }")
 dot = sheet.circle(20, class_="accent").place(30, 25)
 sheet.circle(20, class_="quiet").right_of(dot, gap=20)
-print(dot.computed("fill"))                    # crimson, from the sheet
+print(dot.computed("fill"))                    # from the sheet
 sheet
 ```
 
@@ -342,8 +342,8 @@ with doc.layer("Shapes"):
     doc.circle(50, 50, 20, fill="teal")
     with doc.layer("Labels"):
         doc.text("A", x=46, y=55)
-print(list(doc.layers))                 # ['Background', 'Shapes', 'Labels']
-print(isinstance(doc.layers["Shapes"], vs.Layer))   # True
+print(list(doc.layers))
+print(isinstance(doc.layers["Shapes"], vs.Layer))
 doc
 ```
 

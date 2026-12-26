@@ -626,7 +626,7 @@ and nothing read until you ask. Formats vecscript does not know are there too, u
 <span class="n">clip</span><span class="o">.</span><span class="n">formats</span>                 <span class="c1"># [ClipItem(mime='image/svg+xml', name='image/svg+xml', size=694), ...]</span>
 <span class="s2">"image/png"</span> <span class="ow">in</span> <span class="n">clip</span>          <span class="c1"># True</span>
 <span class="n">clip</span><span class="p">[</span><span class="s2">"image/png"</span><span class="p">]</span>            <span class="c1"># the raw PNG bytes (read once, then reused)</span>
-<span class="n">clip</span><span class="o">.</span><span class="n">as_dict</span><span class="p">()</span>               <span class="c1"># {'image/svg+xml': 694, 'image/png': 3645, ...}</span>
+<span class="n">clip</span><span class="o">.</span><span class="n">as_dict</span><span class="p">()</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>{'application/x-office-drawing': 4447,

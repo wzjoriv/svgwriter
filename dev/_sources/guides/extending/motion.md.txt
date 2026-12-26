@@ -68,7 +68,7 @@ class Growing(vs.video.Scene):
         doc.rect(0, 5, 10, 10).animate.lengthen(begin=1, duration=2, ease="ease-in-out")
 
 
-print(Growing().snapshot(progress=0.5).root.find_all(vs.Rect)[0].width)   # 2 s in: halfway, 30
+print(Growing().snapshot(progress=0.5).root.find_all(vs.Rect)[0].width)   # 2 s in: halfway
 vs.registry.animation.unregister("lengthen")
 ```
 
@@ -110,7 +110,7 @@ def temperature(a: Temperature, b: Temperature, t: float) -> Temperature:
     return Temperature(a.celsius + (b.celsius - a.celsius) * t)
 
 
-print(vs.ops.interpolate(Temperature(10), Temperature(30), 0.25))   # Temperature(15.0)
+print(vs.ops.interpolate(Temperature(10), Temperature(30), 0.25))
 
 
 @vs.registry.interpolator(attribute="opacity")

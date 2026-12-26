@@ -546,7 +546,7 @@ frame is computed afresh. Saving the scene as SVG or PowerPoint bakes it into ke
 True
 </pre></div>
 </div>
-<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function drift at 0x7ffa917b5c60&gt;
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function drift at 0x7feb538b5440&gt;
 </pre></div>
 </div>
 <p>Name the second parameter <code class="docutils literal notranslate"><span class="pre">progress</span></code> and the scene passes a number from 0 to 1 instead of seconds, so the
@@ -565,14 +565,14 @@ are added to the animation’s own options). <code class="docutils literal notra
         <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">lengthen</span><span class="p">(</span><span class="n">begin</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">duration</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="s2">"ease-in-out"</span><span class="p">)</span>
 
 
-<span class="nb">print</span><span class="p">(</span><span class="n">Growing</span><span class="p">()</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="n">progress</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Rect</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>   <span class="c1"># 2 s in: halfway, 30</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Growing</span><span class="p">()</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="n">progress</span><span class="o">=</span><span class="mf">0.5</span><span class="p">)</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">find_all</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Rect</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">width</span><span class="p">)</span>   <span class="c1"># 2 s in: halfway</span>
 <span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"lengthen"</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>30.0
 </pre></div>
 </div>
-<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function lengthen at 0x7ffa917b6020&gt;
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function lengthen at 0x7feb538b5d00&gt;
 </pre></div>
 </div>
 <p>The decorator marks the function with <code class="docutils literal notranslate"><span class="pre">drift.per_frame</span> <span class="pre">=</span> <span class="pre">True</span></code>; a package that ships a per-frame
@@ -614,7 +614,7 @@ built-in ones:</p>
     <span class="k">return</span> <span class="n">Temperature</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">celsius</span> <span class="o">+</span> <span class="p">(</span><span class="n">b</span><span class="o">.</span><span class="n">celsius</span> <span class="o">-</span> <span class="n">a</span><span class="o">.</span><span class="n">celsius</span><span class="p">)</span> <span class="o">*</span> <span class="n">t</span><span class="p">)</span>
 
 
-<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">Temperature</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">Temperature</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span> <span class="mf">0.25</span><span class="p">))</span>   <span class="c1"># Temperature(15.0)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">Temperature</span><span class="p">(</span><span class="mi">10</span><span class="p">),</span> <span class="n">Temperature</span><span class="p">(</span><span class="mi">30</span><span class="p">),</span> <span class="mf">0.25</span><span class="p">))</span>
 
 
 <span class="nd">@vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interpolator</span><span class="p">(</span><span class="n">attribute</span><span class="o">=</span><span class="s2">"opacity"</span><span class="p">)</span>

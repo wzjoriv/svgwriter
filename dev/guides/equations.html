@@ -556,7 +556,7 @@ too; color one with <code class="docutils literal notranslate"><span class="pre"
 <p>LaTeX has three typesetters. <code class="docutils literal notranslate"><span class="pre">engine=&quot;auto&quot;</span></code> takes the first available one that handles the formula:
 real TeX (<code class="docutils literal notranslate"><span class="pre">latex</span></code> and <code class="docutils literal notranslate"><span class="pre">dvisvgm</span></code>, exact, every package through <code class="docutils literal notranslate"><span class="pre">preamble</span></code>), then Ziamath (pure Python,
 the <code class="docutils literal notranslate"><span class="pre">math</span></code> extra), then matplotlib’s mathtext. <code class="docutils literal notranslate"><span class="pre">vs.math.engines</span></code> lists the ones usable now:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">engines</span><span class="p">)</span>   <span class="c1"># ('tex', 'ziamath', 'mathtext') with all three installed</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">engines</span><span class="p">)</span>   <span class="c1"># all three when installed</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>('ziamath', 'mathtext')
@@ -632,9 +632,9 @@ it takes <code class="docutils literal notranslate"><span class="pre">engine=&qu
 <code class="docutils literal notranslate"><span class="pre">Equation</span></code> from SVG files. <code class="docutils literal notranslate"><span class="pre">eq.source</span></code> is the source and <code class="docutils literal notranslate"><span class="pre">eq.notation</span></code> its notation, and it converts
 between notations:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">eq</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">asciimath</span><span class="p">(</span><span class="s2">"a/sqrt(b)"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">eq</span><span class="o">.</span><span class="n">notation</span><span class="p">,</span> <span class="n">eq</span><span class="o">.</span><span class="n">source</span><span class="p">)</span>   <span class="c1"># asciimath a/sqrt(b)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">eq</span><span class="o">.</span><span class="n">to_latex</span><span class="p">())</span>            <span class="c1"># \frac{a}{\sqrt{b}}</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">eq</span><span class="o">.</span><span class="n">to_mathml</span><span class="p">()[:</span><span class="mi">60</span><span class="p">])</span>      <span class="c1"># &lt;math xmlns="http://www.w3.org/1998/Math/MathML"&gt;&lt;mfrac&gt;...</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">eq</span><span class="o">.</span><span class="n">notation</span><span class="p">,</span> <span class="n">eq</span><span class="o">.</span><span class="n">source</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">eq</span><span class="o">.</span><span class="n">to_latex</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">eq</span><span class="o">.</span><span class="n">to_mathml</span><span class="p">()[:</span><span class="mi">60</span><span class="p">])</span>
 <span class="n">eq</span>
 </pre></div>
 </div>

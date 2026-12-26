@@ -13,7 +13,7 @@ import vecscript as vs
 doc = vs.Document(300, 80)
 title = doc.text("Hello ", x=10, y=50, font_size=32, font_family="Georgia, serif")
 title.span("world", fill="crimson", font_weight="bold")
-print(title.characters)          # 'Hello world'
+print(title.characters)
 doc
 ```
 

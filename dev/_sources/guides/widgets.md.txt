@@ -98,8 +98,8 @@ becomes.
 import vecscript as vs
 
 print(vs.widgets.control((0, 360)))
-print(type(vs.widgets.control(["S", "M", "L", "XL", "XXL"])).__name__)   # Dropdown
-print(vs.widgets.Slider(0, 1, format=".0%").text(0.25))                    # 25%
+print(type(vs.widgets.control(["S", "M", "L", "XL", "XXL"])).__name__)
+print(vs.widgets.Slider(0, 1, format=".0%").text(0.25))
 ```
 
 Values are checked: a slider refuses numbers outside its ends, an option control anything that is not an
@@ -147,7 +147,7 @@ import vecscript as vs
 view = vs.explore(badge)                       # a panel below the cell, or controls in the browser tab
 view.update(size=70, color="#f43f5e")            # set values from code as well
 print(view.values)
-print(view.code())                               # badge(size=70.0, color='#f43f5e', shape='box', outline=False)
+print(view.code())
 view.save("badge.svg")                           # the drawing for the current values
 view.document
 ```
@@ -180,7 +180,7 @@ import vecscript as vs
 panel = vs.widgets.Recorder()
 view = vs.explore(badge, backend=panel, delay=0)
 panel.set("shape", 1)                            # option controls send the option's index
-print(view.values["shape"], len(panel.drawings))  # dot 2
+print(view.values["shape"], len(panel.drawings))
 ```
 
 ## Exploring an element
@@ -194,7 +194,7 @@ import vecscript as vs
 doc = vs.Document(200, 120)
 card = doc.rect(20, 20, 160, 80, rx=8, fill="teal", opacity=0.9)
 view = card.explore(width=(40, 180))          # width gets the given range; the rest are inferred
-print(view.code())  # Rect(fill='#008080', opacity=0.9, x=20, y=20, width=160, height=80, rx=8)
+print(view.code())
 doc
 ```
 

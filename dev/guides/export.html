@@ -786,7 +786,7 @@ groups and counts it. Here a PNG drops a hover state and a link:</p>
 <span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">caught</span><span class="p">:</span>
     <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"always"</span><span class="p">)</span>
     <span class="n">card</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"card.png"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">caught</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>       <span class="c1"># png: 1 hover interaction dropped (resting state); 1 link dropped</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">caught</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
 <span class="n">card</span>
 </pre></div>
 </div>
@@ -955,7 +955,7 @@ components as the plain elements they draw, and <code class="docutils literal no
 <span class="k">try</span><span class="p">:</span>
     <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">markup</span><span class="p">,</span> <span class="n">strictness</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Strictness</span><span class="o">.</span><span class="n">STRICT</span><span class="p">)</span>
 <span class="k">except</span> <span class="n">vs</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">SvgParseError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>                                   <span class="c1"># unknown SVG element &lt;blink&gt;</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
 <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">markup</span><span class="p">)</span>                   <span class="c1"># lenient: &lt;blink&gt; kept, the square drawn</span>
 </pre></div>
 </div>
