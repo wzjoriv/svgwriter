@@ -105,13 +105,13 @@ stroke-width = 0.4
 
 [roles."map.contour"]
 fill = "none"
-stroke = "=alpha(mix({palette.foreground}, #8a5a2b, 0.6), 0.35)"
-stroke-width = 0.6
+stroke = "=alpha(mix({palette.foreground}, #a0622a, 0.7), 0.6)"
+stroke-width = 0.8
 
 [roles."map.contour.major"]
 fill = "none"
-stroke = "=alpha(mix({palette.foreground}, #8a5a2b, 0.6), 0.55)"
-stroke-width = 1.0
+stroke = "=alpha(mix({palette.foreground}, #a0622a, 0.7), 0.85)"
+stroke-width = 1.3
 
 [roles."map.contour.label"]
 fill = "=mix({palette.foreground}, #8a5a2b, 0.2)"

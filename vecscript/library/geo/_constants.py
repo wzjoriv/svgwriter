@@ -37,6 +37,7 @@ __all__ = [
     "ROLE_RANKS",
     "ROUTE_HALO_ROLE",
     "ROUTE_ROLE",
+    "ROUTE_SNAP_TOLERANCE",
     "TAG_KEYS",
     "TEXT_ROLE",
     "COLLECTION_TYPES",
@@ -98,6 +99,8 @@ LOCAL_CRS: Final = "+proj=aeqd +lat_0={lat} +lon_0={lon} +R={radius} +units=m +n
 """PROJ text of the local projection: azimuthal equidistant on a sphere, centered on the map."""
 NICE_STEPS: Final = (1.0, 2.0, 2.5, 5.0)
 """Leading digits of a scale bar's length (times a power of ten)."""
+ROUTE_SNAP_TOLERANCE: Final = 1e-6
+"""Page units within which a waypoint is on a street, and two route points are one."""
 LENGTH_KEY: Final = "length"
 """The street graph edge attribute holding an edge's length in meters, as osmnx sets it."""
 OSM_CREDIT: Final = "\u00a9 OpenStreetMap contributors"
@@ -142,8 +145,8 @@ TAG_KEYS: Final = ("building", "building:part", "highway", "railway", "waterway"
                    "leisure", "amenity", "place")
 """The OpenStreetMap keys a feature's role is read from."""
 
-LAYER_RANKS: Final = {"Background": 0, "Relief": 1, "Land use": 2, "Water": 3, "Contours": 4, "Roads": 5,
-                      "Railways": 6, "Buildings": 7, "Data": 8, "Routes": 9, "Markers": 10, "Furniture": 11}
+LAYER_RANKS: Final = {"Background": 0, "Relief": 1, "Land use": 2, "Water": 3, "Roads": 4, "Railways": 5,
+                      "Buildings": 6, "Contours": 7, "Data": 8, "Routes": 9, "Markers": 10, "Furniture": 11}
 """The layers of a map from the bottom up; a layer of another name stacks with the layer of its first role."""
 ROLE_LAYERS: Final = {
     BACKGROUND_ROLE: "Background", "map.landuse": "Land use", "map.sand": "Land use", "map.forest": "Land use",

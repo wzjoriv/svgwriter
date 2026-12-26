@@ -109,3 +109,34 @@ def test_a_provider_registers_and_credits_its_maps(offline, map_cache) -> None:
 def test_an_unknown_provider_is_named() -> None:
     with pytest.raises(LookupError, match="nowhere"):
         vs.geo.fetch("Lawrence, Massachusetts", dist=400, provider="nowhere")
+
+
+def test_find_gives_a_point_on_the_named_feature(offline) -> None:
+    from shapely.geometry import Point
+
+    town = vs.geo.fetch(**LAWRENCE)
+    assert town.buildings is not None and town.water is not None
+    hall = town.buildings[town.buildings["name"] == "Lawrence City Hall"].geometry.iloc[0]
+    assert hall.contains(Point(town.find("Lawrence City Hall")))
+    assert town.find("lawrence city hall") == town.find("City Hall") == town.find("Lawrence City Hall")
+    canal = town.water[town.water["name"] == "North Canal"].geometry.union_all()
+    assert canal.distance(Point(town.find("North Canal"))) < 1e-9
+
+
+def test_find_reads_street_names(offline) -> None:
+    town = vs.geo.fetch(**LAWRENCE)
+    assert town.streets is not None
+    named = {str(data["name"]) for _, _, data in town.streets.edges(data=True)
+             if isinstance(data.get("name"), str)}
+    street = sorted(named)[0]
+    lon, lat = town.find(street)
+    west, south, east, north = town.bounds
+    assert west - 0.01 < lon < east + 0.01 and south - 0.01 < lat < north + 0.01
+
+
+def test_find_suggests_close_names_and_names_ambiguous_parts(offline) -> None:
+    town = vs.geo.fetch(**LAWRENCE)
+    with pytest.raises(vs.errors.UnknownNameError, match="did you mean 'Lawrence City Hall'"):
+        town.find("Lawrense City Hall")
+    with pytest.raises(vs.errors.UnknownNameError, match="several names"):
+        town.find("Pacific Mills")
