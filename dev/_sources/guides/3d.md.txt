@@ -381,6 +381,9 @@ that document's colors. Both take `opacity=`,
 - `view.project(point)` is where a world point shows, in the view's parent coordinates: put 2D labels
   and callouts on things in the world with it. `node.world_bbox.top_center` gives the top of a
   node to project.
+- `view.project_points(points)` does the same for many points at once, given as a sequence or an `(N, 3)`
+  array, and returns an `(N, 2)` array for `vs.polygon` or `vs.polyline`. Use it for outlines and for
+  animations that follow many points: it is many times faster than one call for each.
 
 ```python
 ball = world.add(scene3d.sphere(0.3, material=scene3d.Lambert("gold")))

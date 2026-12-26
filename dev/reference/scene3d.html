@@ -4517,7 +4517,8 @@ view’s box.</p>
 <span class="sig-name descname"><span class="pre">project</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">point</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#vecscript.types.Point3DLike" title="vecscript.types.Point3DLike"><span class="pre">Point3DLike</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="geometry.html#vecscript.model.transform.Point" title="vecscript.model.transform.Point"><span class="pre">Point</span></a></span></span><a class="reference internal" href="../_modules/vecscript/library/scene3d/view.html#View3D.project"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.library.scene3d.View3D.project" title="Link to this definition">¶</a></dt>
 <dd><p>Where a world point shows in the view, in the view’s parent coordinates.</p>
 <p>Use it to put flat elements (labels, callouts, shadows) on things in the world: the result
-follows the camera and the view’s own transform, as the faces do.</p>
+follows the camera and the view’s own transform, as the faces do.
+For many points, <a class="reference internal" href="#vecscript.library.scene3d.View3D.project_points" title="vecscript.library.scene3d.View3D.project_points"><code class="xref py py-meth docutils literal notranslate"><span class="pre">project_points()</span></code></a> is much faster than a call for each.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>point</strong> (<em>(</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a><em>)</em>) – A point in world coordinates: numbers in the world’s unit, or lengths.</p>
@@ -4542,6 +4543,42 @@ follows the camera and the view’s own transform, as the faces do.</p>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/api-reference-scene3d-132-0-0.svg" />
 <img alt="What the code above draws" src="../_images/api-reference-scene3d-132-0-1.svg" />
+</figcaption>
+</figure>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="vecscript.library.scene3d.View3D.project_points">
+<span class="sig-name descname"><span class="pre">project_points</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">points</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="types.html#vecscript.types.Points3DLike" title="vecscript.types.Points3DLike"><span class="pre">Points3DLike</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">np.ndarray</span></span></span><a class="reference internal" href="../_modules/vecscript/library/scene3d/view.html#View3D.project_points"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.library.scene3d.View3D.project_points" title="Link to this definition">¶</a></dt>
+<dd><p>Where many world points show in the view: <a class="reference internal" href="#vecscript.library.scene3d.View3D.project" title="vecscript.library.scene3d.View3D.project"><code class="xref py py-meth docutils literal notranslate"><span class="pre">project()</span></code></a> for all of them at once.</p>
+<p>The camera and the view are read once, so this is many times faster than projecting one point at a time.
+Each row equals what <a class="reference internal" href="#vecscript.library.scene3d.View3D.project" title="vecscript.library.scene3d.View3D.project"><code class="xref py py-meth docutils literal notranslate"><span class="pre">project()</span></code></a> gives for that point.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>points</strong> (<em>array_like</em>) – An <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">3)</span></code> array, or a sequence of points as <a class="reference internal" href="#vecscript.library.scene3d.View3D.project" title="vecscript.library.scene3d.View3D.project"><code class="xref py py-meth docutils literal notranslate"><span class="pre">project()</span></code></a> takes them.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>numpy.ndarray</em> – The points on the page, shape <code class="docutils literal notranslate"><span class="pre">(N,</span> <span class="pre">2)</span></code>, ready for <code class="docutils literal notranslate"><span class="pre">vs.polygon</span></code> or <code class="docutils literal notranslate"><span class="pre">vs.polyline</span></code>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> – If a point does not have three numbers.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="kn">import</span> <span class="n">scene3d</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">camera</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">PerspectiveCamera</span><span class="p">()</span><span class="o">.</span><span class="n">orbit</span><span class="p">(</span><span class="n">distance</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">view</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">View3D</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(),</span> <span class="n">camera</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">100</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">view</span><span class="o">.</span><span class="n">project_points</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+<span class="go">[[100.0, 50.0], [100.0, 50.0]]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">top</span> <span class="o">=</span> <span class="n">view</span><span class="o">.</span><span class="n">project_points</span><span class="p">([(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">len</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">polygon</span><span class="p">(</span><span class="n">top</span><span class="p">)</span><span class="o">.</span><span class="n">points</span><span class="p">)</span>
+<span class="go">3</span>
+</pre></div>
+</div>
+<figure class="snippet-result align-default">
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-133-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-133-0-1.svg" />
 </figcaption>
 </figure>
 </dd></dl>
@@ -4626,7 +4663,7 @@ without a <cite>camera</cite>, False with one.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-133-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-134-0-0.svg" />
 </figure>
 <p class="rubric">Notes</p>
 <p>A saved SVG file keeps the model’s nodes, the camera and the options, so opening it gives a Model3D
@@ -4652,7 +4689,7 @@ again; the bytes of the file it was read from are not kept in the SVG.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-134-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-135-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4682,7 +4719,7 @@ again; the bytes of the file it was read from are not kept in the SVG.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-135-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-136-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4736,7 +4773,7 @@ the same format writes the same bytes.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-136-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-137-0-0.svg" />
 </figure>
 <p>A glTF model in metres, placed in a world in millimetres at its real size:</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">part</span> <span class="o">=</span> <span class="n">scene3d</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">scene3d</span><span class="o">.</span><span class="n">box</span><span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">)</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"glb"</span><span class="p">),</span> <span class="n">unit</span><span class="o">=</span><span class="s2">"m"</span><span class="p">)</span>
@@ -4745,7 +4782,7 @@ the same format writes the same bytes.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-136-1-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-137-1-0.svg" />
 </figure>
 </dd></dl>
 
@@ -4920,7 +4957,7 @@ file on its own.</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-140-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-141-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="vecscript.library.scene3d.MeshSource.data">
@@ -5158,7 +5195,7 @@ which <code class="docutils literal notranslate"><span class="pre">node.save</sp
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-145-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-146-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="vecscript.library.scene3d.formats.Obj.extensions">
@@ -5445,7 +5482,7 @@ colors (each face the mean of its corners).</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-152-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-153-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="vecscript.library.scene3d.formats.Off.extensions">
@@ -5626,7 +5663,7 @@ materials name palette colors. Defaults to None, which runs the renderer again.<
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-scene3d-156-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-scene3d-157-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="vecscript.library.scene3d.renderers.RenderResult.children">
@@ -5931,6 +5968,7 @@ materials name palette colors. Defaults to None, which runs the renderer again.<
 <li><a class="reference internal" href="#vecscript.library.scene3d.View3D.edges"><code class="docutils literal notranslate"><span class="pre">View3D.edges</span></code></a></li>
 <li><a class="reference internal" href="#vecscript.library.scene3d.View3D.silhouette"><code class="docutils literal notranslate"><span class="pre">View3D.silhouette()</span></code></a></li>
 <li><a class="reference internal" href="#vecscript.library.scene3d.View3D.project"><code class="docutils literal notranslate"><span class="pre">View3D.project()</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.library.scene3d.View3D.project_points"><code class="docutils literal notranslate"><span class="pre">View3D.project_points()</span></code></a></li>
 <li><a class="reference internal" href="#vecscript.library.scene3d.View3D.attributes"><code class="docutils literal notranslate"><span class="pre">View3D.attributes</span></code></a></li>
 <li><a class="reference internal" href="#vecscript.library.scene3d.View3D.children"><code class="docutils literal notranslate"><span class="pre">View3D.children</span></code></a></li>
 </ul>

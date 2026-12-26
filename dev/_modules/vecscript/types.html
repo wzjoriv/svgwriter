@@ -631,6 +631,7 @@
     <span class="s2">"Pivot"</span><span class="p">,</span>
     <span class="s2">"Pivot3D"</span><span class="p">,</span>
     <span class="s2">"Point3DLike"</span><span class="p">,</span>
+    <span class="s2">"Points3DLike"</span><span class="p">,</span>
     <span class="s2">"PointLike"</span><span class="p">,</span>
     <span class="s2">"PointsLike"</span><span class="p">,</span>
     <span class="s2">"RadiusLike"</span><span class="p">,</span>
@@ -686,6 +687,8 @@
 <span class="n">Point3DLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"tuple[LengthLike, LengthLike, LengthLike] | Sequence[float] | npt.NDArray[np.floating]"</span>
 <span class="sd">"""A point or direction in 3D space: an ``(x, y, z)`` triple (coordinates may be lengths such as ``"2cm"``) or a</span>
 <span class="sd">``(3,)`` array."""</span>
+<span class="n">Points3DLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"npt.NDArray[np.floating] | Sequence[Point3DLike]"</span>
+<span class="sd">"""An ``(N, 3)`` array or a sequence of 3D points."""</span>
 <span class="n">Pivot3D</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"Point3DLike | str"</span>
 <span class="sd">"""A 3D point or a point name of a node's box (``"bottom_center"``, ``"top_left_front"``)."""</span>
 <span class="n">Visibility3D</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"exact"</span><span class="p">,</span> <span class="s2">"sort"</span><span class="p">]</span>
