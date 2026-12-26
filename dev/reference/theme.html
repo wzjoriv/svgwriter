@@ -2217,9 +2217,22 @@ inside it draws in the scope’s foreground.</p>
 </dd></dl>
 
 <dl class="py function">
+<dt class="sig sig-object py" id="vecscript.model.theme.scopes.scopes_marked">
+<span class="sig-name descname"><span class="pre">scopes_marked</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></span></span><a class="reference internal" href="../_modules/vecscript/model/theme/scopes.html#scopes_marked"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.model.theme.scopes.scopes_marked" title="Link to this definition">¶</a></dt>
+<dd><p>Whether a tree’s scopes are marked for writing here (<a class="reference internal" href="#vecscript.model.theme.scopes.scope_marks" title="vecscript.model.theme.scopes.scope_marks"><code class="xref py py-func docutils literal notranslate"><span class="pre">scope_marks()</span></code></a>): its theme sheet styles them.</p>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">vecscript.model.theme.scopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">scopes_marked</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">scopes_marked</span><span class="p">()</span>
+<span class="go">False</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
 <dt class="sig sig-object py" id="vecscript.model.theme.scopes.set_scheme">
 <span class="sig-name descname"><span class="pre">set_scheme</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">element</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="elements.html#vecscript.model.elements.Element" title="vecscript.model.elements.Element"><span class="pre">Element</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span></span><a class="reference internal" href="../_modules/vecscript/model/theme/scopes.html#set_scheme"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.model.theme.scopes.set_scheme" title="Link to this definition">¶</a></dt>
-<dd><p>Show <em>element</em>’s subtree in the <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;dark&quot;</span></code> side; <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> or None follows what is around it.</p>
+<dd><p>Show <em>element</em>’s subtree in the <code class="docutils literal notranslate"><span class="pre">&quot;light&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;dark&quot;</span></code> side; <code class="docutils literal notranslate"><span class="pre">&quot;auto&quot;</span></code> or None follows what is around it.
+Its components follow.</p>
 </dd></dl>
 
 <dl class="py function">
@@ -2394,6 +2407,7 @@ and <code class="docutils literal notranslate"><span class="pre">&quot;dark&quot
 <li><a class="reference internal" href="#vecscript.model.theme.scopes.release_scopes"><code class="docutils literal notranslate"><span class="pre">release_scopes()</span></code></a></li>
 <li><a class="reference internal" href="#vecscript.model.theme.scopes.scope_marks"><code class="docutils literal notranslate"><span class="pre">scope_marks()</span></code></a></li>
 <li><a class="reference internal" href="#vecscript.model.theme.scopes.scope_roles"><code class="docutils literal notranslate"><span class="pre">scope_roles()</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.model.theme.scopes.scopes_marked"><code class="docutils literal notranslate"><span class="pre">scopes_marked()</span></code></a></li>
 <li><a class="reference internal" href="#vecscript.model.theme.scopes.set_scheme"><code class="docutils literal notranslate"><span class="pre">set_scheme()</span></code></a></li>
 <li><a class="reference internal" href="#vecscript.model.theme.scopes.set_theme"><code class="docutils literal notranslate"><span class="pre">set_theme()</span></code></a></li>
 <li><a class="reference internal" href="#vecscript.model.theme.scopes.shown_theme"><code class="docutils literal notranslate"><span class="pre">shown_theme()</span></code></a></li>
