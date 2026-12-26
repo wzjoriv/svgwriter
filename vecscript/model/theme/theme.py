@@ -61,7 +61,7 @@ from ._typed import reference_lookup, resolve_typed
 from ._validate import renamed_role, role_hint
 from .data import ThemeData
 from .fonts import Fonts
-from .palette import Palette, _linked
+from .palette import Palette
 from .roles import Roles, as_role_name
 
 if TYPE_CHECKING:
@@ -379,7 +379,7 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         object.__setattr__(self, "_motion_sources", MappingProxyType({**base.motion, **(motion or {})}))
         object.__setattr__(self, "_motion", None)
         object.__setattr__(self, "_palette", None)
-        object.__setattr__(self, "_palette", _linked(merged_sources(base.palette, sources), reference_lookup(self, "palette")))
+        object.__setattr__(self, "_palette", Palette._linked(merged_sources(base.palette, sources), reference_lookup(self, "palette")))
         object.__setattr__(self, "_dimensions", MappingProxyType(resolve_typed(self, "dimensions")))
         object.__setattr__(self, "_motion", MappingProxyType(resolve_typed(self, "motion")))
         for key in own:

@@ -74,6 +74,14 @@ class Palette(Mapping[str, Color], Pictured):
 
     __slots__ = ("_groups", "_outside", "_resolving", "_sources", "_values")
 
+    @classmethod
+    def _linked(cls, sources: Mapping[str, PaletteSource | Mapping[str, Any]],
+                outside: Callable[[str], object] | None) -> Palette:
+        """A palette whose references outside ``palette`` go to *outside*, as a theme's palette reads its own tables."""
+        palette = cls.__new__(cls)
+        palette._setup(sources, outside)
+        return palette
+
     def __vecscript__(self) -> Any:
         """A chip, name and hex value for every color (``doc.add(palette)``, notebook display)."""
         from ..._internal._previews import palette_picture
@@ -182,7 +190,7 @@ class Palette(Mapping[str, Color], Pictured):
         >>> list(cat.replace(tiger={"light": "moccasin"}).tiger), list(cat.replace(tiger=None))
         (['base', 'shade', 'light'], [])
         """
-        return _linked(merged_sources(self._sources, sources), self._outside)
+        return Palette._linked(merged_sources(self._sources, sources), self._outside)
 
     def __getitem__(self, name: str) -> Color:
         return self._resolve(name)
@@ -315,11 +323,3 @@ class PaletteGroup(Mapping[str, Color], Pictured):
 
     def __repr__(self) -> str:
         return f"PaletteGroup({self._name!r}, {{" + ", ".join(f"{k!r}: {v.hex!r}" for k, v in self.items()) + "})"
-
-
-def _linked(sources: Mapping[str, PaletteSource | Mapping[str, Any]],
-            outside: Callable[[str], object] | None) -> Palette:
-    """A palette whose references outside ``palette`` go to *outside*, as a theme's palette reads its own tables."""
-    palette = Palette.__new__(Palette)
-    palette._setup(sources, outside)
-    return palette
