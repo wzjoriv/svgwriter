@@ -51,7 +51,7 @@ square, for its preview and `vecscript draw` (`@vs.registry.shape(sample={"x": 1
 
 ```python
 badges = vs.path(fill="gold", stroke="black").star(0, 0, 10).circle(30, 0, 6).heart(60, 0, 20)
-print(len(badges.d.subpaths()))   # 3 subpaths, one <path>
+print(len(badges.d.subpaths()))   # subpaths, in one <path>
 
 @vs.registry.shape
 def diamond(cx: float, cy: float, r: float, **kwargs) -> vs.Polygon:
@@ -78,10 +78,10 @@ only, a function returns what it always has (a `Polygon` from `star`, a `Circle`
 import numpy as np
 
 row = vs.paths.star(np.arange(5) * 30, 0, 10, tips=[4, 5, 6, 7, 8], fill="gold")
-print(row.tag, len(row.d.subpaths()))         # path 5
+print(row.tag, len(row.d.subpaths()))
 dots = vs.path(fill="teal").circle(np.linspace(0, 100, 11), 0, 2)
 grid = vs.path().rect(np.arange(3)[:, None] * 12, np.arange(3) * 12, 10, 10)   # 3 x 3 squares
-print(len(grid.d.subpaths()))                 # 9
+print(len(grid.d.subpaths()))
 vs.show(row, dots, grid)
 ```
 
@@ -98,7 +98,7 @@ still groups; `a += b` puts the joined path where `a` was in its parent.
 
 ```python
 icon = vs.rect(0, 0, 20, 20, fill="navy") + vs.circle(10, 10, 6) + vs.paths.star(30, 10, 8)
-print(icon.tag, len(icon.d.subpaths()))      # path 3
+print(icon.tag, len(icon.d.subpaths()))
 moved = vs.circle(0, 0, 5) + (10, 0)        # still a moved circle
 print(moved.tag)
 vs.show(icon, moved)
@@ -138,7 +138,7 @@ row = vs.Document()
 row += vs.HStack(*shapes, gap=12, align="center", padding=6)     # side by side, centered on one line
 star = vs.paths.Star(0, 0, 10)
 star.tips = 6                            # redrawn with six tips
-print(len(star.points))                  # 12: a tip and a notch each
+print(len(star.points))                  # a tip and a notch each
 vs.show(row, star)
 ```
 
@@ -156,7 +156,7 @@ for x in range(10, 101, 10):
 wave.nodes = wave.nodes + np.column_stack([np.zeros(11), 5 * np.sin(np.arange(11))])
 rng = np.random.default_rng(0)
 poly = vs.polyline(np.column_stack([np.linspace(0, 100, 50), rng.random(50) * 10]), fill="none", stroke="black")
-print(poly.points.shape)        # (50, 2), read-only
+print(poly.points.shape)        # read-only
 vs.show(wave, poly)
 ```
 

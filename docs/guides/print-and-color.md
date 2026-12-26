@@ -140,9 +140,9 @@ color)`, including gradient stops and paints in `style`:
 
 ```python no-picture
 brand = vs.Color(["#0b3d91", "gold", "#00c853", "tomato"])
-print(brand.in_gamut_of("coated-cmyk").tolist())          # [False, True, False, True]
+print(brand.in_gamut_of("coated-cmyk").tolist())
 for element, name, color in card.out_of_gamut(press):
-    print(element.tag, name, color.hex, "->", color.to_gamut("srgb").to(profile=press).hex)   # rect fill #0b3d91 -> #2e4391
+    print(element.tag, name, color.hex, "->", color.to_gamut("srgb").to(profile=press).hex)
 ```
 
 The test is the one the proof paints in magenta: each color goes to the press's ink and back, and it fits

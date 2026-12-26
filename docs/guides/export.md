@@ -89,7 +89,7 @@ card.link(vs.Text("Docs", font_size=14), href="https://example.com").right_of(ti
 with warnings.catch_warnings(record=True) as caught:
     warnings.simplefilter("always")
     card.save("card.png")
-print(caught[0].message)       # png: 1 hover interaction dropped (resting state); 1 link dropped
+print(caught[0].message)
 card
 ```
 
@@ -175,7 +175,7 @@ markup = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="20"><blink/
 try:
     vs.Document.from_string(markup, strictness=vs.types.Strictness.STRICT)
 except vs.errors.SvgParseError as error:
-    print(error)                                   # unknown SVG element <blink>
+    print(error)
 vs.Document.from_string(markup)                   # lenient: <blink> kept, the square drawn
 ```
 

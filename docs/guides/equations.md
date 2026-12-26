@@ -62,7 +62,7 @@ real TeX (`latex` and `dvisvgm`, exact, every package through `preamble`), then 
 the `math` extra), then matplotlib's mathtext. `vs.math.engines` lists the ones usable now:
 
 ```python
-print(vs.math.engines)   # ('tex', 'ziamath', 'mathtext') with all three installed
+print(vs.math.engines)   # all three when installed
 ```
 
 Pick one with `engine="tex"`, `"ziamath"` or `"mathtext"`: TeX for the exact look of a paper and any
@@ -111,9 +111,9 @@ between notations:
 
 ```python
 eq = vs.math.asciimath("a/sqrt(b)")
-print(eq.notation, eq.source)   # asciimath a/sqrt(b)
-print(eq.to_latex())            # \frac{a}{\sqrt{b}}
-print(eq.to_mathml()[:60])      # <math xmlns="http://www.w3.org/1998/Math/MathML"><mfrac>...
+print(eq.notation, eq.source)
+print(eq.to_latex())
+print(eq.to_mathml()[:60])
 eq
 ```
 

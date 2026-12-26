@@ -23,7 +23,7 @@ Path("photo.jpg").write_bytes(vs.Image(np.dstack([0.2 + 0.6 * x, 0.4 + 0.4 * y, 
 photo = vs.Image.open("photo.jpg", width=120)      # height 67.5, from the picture's shape
 fitted = vs.Image.open("photo.jpg", width=80, height=80, preserve_aspect_ratio="xMidYMid meet")    # all of it
 cropped = vs.Image.open("photo.jpg", width=80, height=80, preserve_aspect_ratio="xMidYMid slice")  # fills, cropped
-print(photo.height, photo.shape, photo.channels)    # 67.5 (90, 160) 3: rows and columns of pixels, channels
+print(photo.height, photo.shape, photo.channels)    # rows and columns of pixels, channels
 row = vs.Document()
 row += vs.HStack(photo, vs.Overlay(vs.rect(0, 0, 80, 80, fill="#e2e8f0"), fitted), cropped, gap=12, padding=6)
 row
@@ -76,7 +76,7 @@ doc.text("behind", x=100, y=58, font_size=28, text_anchor="middle")
 color = np.ones((60, 80, 3)) * (0.06, 0.46, 0.43)
 across = doc.add(vs.Image(color, 10, 20, alpha=np.linspace(0, 1, 80)))      # row (W,)
 down = doc.add(vs.Image(color, 110, 20, alpha=np.linspace(1, 0, 60)[:, None]))  # column (H, 1)
-print(np.shape(across.alpha), np.shape(down.alpha))  # (1, 80, 1) (60, 1, 1)
+print(np.shape(across.alpha), np.shape(down.alpha))
 doc
 ```
 
@@ -145,7 +145,7 @@ so it looks the same and later edits happen in that space. `np.asarray(img.color
 ```python
 img.color = img.color.mix("white", 0.3, space="oklch")      # mixed in OKLCH, kept in sRGB
 img.color = img.color.to("oklch")                           # same look, now stored as OKLCH
-print(img.color.space, img.to_array().shape)                # oklch (64, 64, 3)
+print(img.color.space, img.to_array().shape)
 softer = vs.Image(img.color.lighten(0.1))
 vs.show(img, softer)
 ```

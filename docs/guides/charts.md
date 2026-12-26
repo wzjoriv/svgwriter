@@ -89,7 +89,7 @@ if importlib.util.find_spec("pandas"):
 
     sales = pd.DataFrame({"north": [4, 7, 5], "south": [6, 3, 8]}, index=["Q1", "Q2", "Q3"])
     chart = vs.charts.Bar(sales)
-    print(chart.labels, chart.series_names())   # ['Q1', 'Q2', 'Q3'] ['north', 'south']
+    print(chart.labels, chart.series_names())
     chart.show()
 ```
 
@@ -111,7 +111,7 @@ exactly at the domain:
 import vecscript as vs
 
 axis = vs.charts.Axis((0, 87), size=240, label="Count")
-print([label.text_content for label in axis.find_all("text")][:3])   # ['0', '20', '40']
+print([label.text_content for label in axis.find_all("text")][:3])
 log = vs.charts.Axis((1, 5000), scale="log", side="left", size=160)
 vs.show(axis, log)
 ```

@@ -27,7 +27,7 @@ import vecscript as vs
 pixels = np.zeros((20, 40, 4))
 pixels[..., 0] = pixels[..., 3] = 1               # a red strip
 strip = vs.Document.from_object(pixels)
-print(strip.root.width, strip.root.height)        # 40.0 20.0
+print(strip.root.width, strip.root.height)
 strip
 ```
 
@@ -185,8 +185,8 @@ road = LineString([(-10, 20), (70, 20)])
 doc = vs.Document.from_object(field)
 doc.add(road)
 doc.fit_to_content()
-print(doc.to_object("shapely").geom_type)                # GeometryCollection
-print(vs.geo.draw(field, scale=2).tag)           # path
+print(doc.to_object("shapely").geom_type)
+print(vs.geo.draw(field, scale=2).tag)
 doc
 ```
 

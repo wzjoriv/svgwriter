@@ -86,7 +86,7 @@ import vecscript as vs
 
 column = vs.VStack(vs.text("Total", font_size=12), vs.text("1 280", font_size=22),
                     padding=8, gap=2, align="right", fill="box")
-print(column.align_items)          # end
+print(column.align_items)
 column.align_items = "left"
 column
 ```
@@ -136,7 +136,7 @@ board = vs.Grid(tab, q, w, caps, a, enter, columns=[24] * 4, rows=[24, 24], gap=
 board.span(tab, columns=1.5)
 board.span(caps, columns=1.75, row=1)
 board.span(enter, columns=1.25, column=2.75, row=1)
-print(round(q.bbox.x, 2), round(enter.bbox.x, 2))  # 39.5 and 72.0: on the key-unit lattice
+print(round(q.bbox.x, 2), round(enter.bbox.x, 2))  # on the key-unit lattice
 board
 ```
 
@@ -504,7 +504,7 @@ import vecscript as vs
 grid = vs.Grid(*(vs.rect(0, 0, 10, 10) for _ in range(200)), columns=20, gap=2)
 with vs.ops.settled(grid):
     corners = [(key.bbox.x, key.bbox.y) for key in grid]
-print(corners[21])                             # (12.0, 12.0)
+print(corners[21])
 grid
 ```
 
@@ -524,7 +524,7 @@ card = vs.rect(0, 0, 60, 30, rx=4, fill="white")
 card.filter = vs.filters.drop_shadow(dx=3, dy=3, blur=1)
 row = vs.HStack(card, vs.rect(0, 0, 60, 30, rx=4, fill="white"), gap=8)
 print(card.bbox, card.visual_bbox)
-print(row[1].bbox.x)                                     # 73: after the shadow, not at 68
+print(row[1].bbox.x)                                     # after the shadow, not at 68
 tight = vs.HStack(card.clone(), vs.rect(0, 0, 60, 30), gap=8, sizing="geometry")
 vs.show(row, tight)
 ```
@@ -551,8 +551,8 @@ def glowing_key(label: str, sizing: vs.types.SizingMode = "visual") -> vs.VStack
     return vs.VStack(legend, padding=6, align="center", fill="box", sizing=sizing)
 
 grown, kept = glowing_key("A"), glowing_key("A", sizing="geometry")
-print(round(grown.bbox.height, 1))                           # 37.4: grown by the glow
-print(round(kept.bbox.height, 1))                            # 25.4: the text and padding only
+print(round(grown.bbox.height, 1))                           # grown by the glow
+print(round(kept.bbox.height, 1))                            # the text and padding only
 
 def cap(**size):
     face = vs.rect(0, 0, 20, 20, fill="white")
@@ -560,8 +560,8 @@ def cap(**size):
     return vs.VStack(face, sizing="geometry", **size)
 
 loose, even = vs.HStack(cap(), cap(), gap=2), vs.HStack(cap(width=20), cap(width=20), gap=2)
-print(loose.bbox.width)                                      # 66: room for both glows
-print(even.bbox.width)                                       # 42: the glows paint over the gap
+print(loose.bbox.width)                                      # room for both glows
+print(even.bbox.width)                                       # the glows paint over the gap
 vs.show(grown, kept, loose, even)
 ```
 
