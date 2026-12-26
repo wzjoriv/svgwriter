@@ -125,7 +125,7 @@ docs = [
 ]
 dev = [
     "vecscript[test,docs,notebook]",
-    "stubpy>=1.50.3",
+    "stubpy>=1.53.0",
     "typer>=0.12",
     "pytest-cov",
     "pytest-xdist",
