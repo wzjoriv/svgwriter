@@ -12,6 +12,7 @@ from collections.abc import Callable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any, Final, Generic, TypeAlias, TypeVar, cast
 
 from ._component_behavior import mark_inherited
+from ._constants import COMPONENT_MODULES
 from ._keywords import Rename, renamed_keyword
 from ._pictured import Pictured
 from ._typing import P
@@ -40,11 +41,6 @@ _CATEGORY = "_component_category"
 _PREVIEW = "_component_preview"
 _TAGS = "_component_tags"
 _RECORDS = "_component_records"
-_BUILTIN_MODULES = ("vecscript.library.paths", "vecscript.library.charts", "vecscript.library.mockups",
-                    "vecscript.library.code", "vecscript.library.fonts._emoji", "vecscript.library.icons",
-                    "vecscript.library.ui", "vecscript.library.geo", "vecscript.model.layout",
-                    "vecscript.formats.export._office._pptx_text", "vecscript.library.scene3d.view",
-                    "vecscript.library.scene3d.model")
 CHILD_STATES: dict[str, tuple[Callable[[Any], Any], Callable[[Any, Any], None]]] = {}
 """Python-side state of an element that a component's parameters carry with it, by name: a reader returning
 the state (or None when there is none) and a writer applying it. Layout item options register here."""
@@ -129,7 +125,7 @@ def guard_renamed(cls: type) -> None:
     type.__setattr__(cls, "__init__", __init__ if "__init__" in cls.__dict__ else mark_inherited(__init__))
 
 def _load_builtins() -> None:
-    for module in _BUILTIN_MODULES:
+    for module in COMPONENT_MODULES:
         importlib.import_module(module)
 
 

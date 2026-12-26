@@ -496,6 +496,15 @@ class TestAttributeBrowsing:
             _ = vs.components.charts.barr
 
 
+def test_every_builtin_component_registers_from_a_listed_module(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A built-in component in a module missing from ``COMPONENT_MODULES`` (after a move) fails here."""
+    from ..conftest import ROOT
+
+    monkeypatch.syspath_prepend(str(ROOT / "scripts"))
+    names = pytest.importorskip("vecscript_tools._component_names")
+    assert names.unlisted() == {}, "add these modules to COMPONENT_MODULES in vecscript/_internal/_constants.py"
+
+
 def test_typed_names_match_the_builtins() -> None:
     """The generated names in components.py list every built-in (run `dev.py vecscript component-names write`)."""
     import re

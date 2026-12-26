@@ -99,6 +99,7 @@ __all__ = [
     "COMPLEX_SCRIPT_START",
     "COMPONENT_ATTRIBUTES",
     "COMPONENT_LIMITS",
+    "COMPONENT_MODULES",
     "COMPONENT_NS",
     "COMPONENT_NS_BASE",
     "COMPONENT_PREFIX",
@@ -1231,6 +1232,14 @@ SHEET_THEME_KEY: Final = f"{{{COMPONENT_NS}}}sheet-theme"
 """The attribute of the theme ``<style>`` holding the name of the theme that wrote it, so reopening finds it."""
 FILE_THEME_KEY: Final = f"{{{COMPONENT_NS}}}document-theme"
 """The root attribute naming the document's theme in a file with component data but no theme sheet."""
+COMPONENT_MODULES: Final = ("vecscript.library.paths", "vecscript.library.charts", "vecscript.library.mockups",
+                             "vecscript.library.code", "vecscript.library.fonts._emoji", "vecscript.library.icons",
+                             "vecscript.library.ui", "vecscript.library.geo", "vecscript.model.layout",
+                             "vecscript.formats.export._office._pptx_text", "vecscript.library.scene3d.view",
+                             "vecscript.library.scene3d.model")
+"""The modules that define the built-in components, imported when the component registry is first read. A module
+move updates this one list; ``python scripts/dev.py vecscript component-names write`` and
+``tests/library/test_components.py`` fail on a built-in component that registers outside it."""
 COMPONENT_LIMITS: Final = {
     "params": 1 << 20,
     "depth": 32,
