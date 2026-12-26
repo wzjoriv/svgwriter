@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib
+import importlib.util
 import os
 import pkgutil
 import re
@@ -19,7 +20,7 @@ from vecscript._internal._ids import IdFactory
 from vecscript._internal._registry import Registry, chainable
 from vecscript._internal._sentinels import MISSING, MissingType
 
-from .conftest import ROOT, wellformed
+from .conftest import ROOT, public_modules, wellformed
 
 
 def test_metadata() -> None:
@@ -28,10 +29,9 @@ def test_metadata() -> None:
 
 
 def test_all_names_resolve() -> None:
-    for module_name in ("vecscript", "vecscript.model.elements", "vecscript.formats.io", "vecscript.model.attributes", "vecscript.model.pathdata", "vecscript.formats.export", "vecscript.model.transform", "vecscript.model.color", "vecscript.library.paths", "vecscript.model.theme", "vecscript.model.elements.filters", "vecscript.model.elements.structure", "vecscript.model.elements.shapes", "vecscript._aliases", "vecscript.ops", "vecscript.motion.video", "vecscript.tools.cli", "vecscript.library.registry", "vecscript.tools.project", "vecscript.tools.widgets"):
-        module = importlib.import_module(module_name)
-        for name in module.__all__:
-            assert getattr(module, name) is not None, f"{module_name}.{name}"
+    for module in (*public_modules(), importlib.import_module("vecscript._aliases")):
+        for name in getattr(module, "__all__", ()):
+            assert getattr(module, name) is not None, f"{module.__name__}.{name}"
 
 
 def test_lazy_module_getattr() -> None:
@@ -62,6 +62,8 @@ def test_bare_import_skips_heavy_modules() -> None:
              "vecscript.model.elements.animation", "vecscript.model.elements._motion", "vecscript.model.layout",
              "vecscript.model.theme", "vecscript.model.batch", "vecscript.types", "subprocess",
              "vecscript.library.geo", "osmnx", "geopandas", "pyproj", "shapely")
+    moved = [name for name in heavy if name.startswith("vecscript.") and importlib.util.find_spec(name) is None]
+    assert not moved, f"heavy modules that no longer exist (update the list after a move): {moved}"
     assert _bare_import(f"print([name for name in {heavy!r} if name in sys.modules])").strip() == "[]"
 
 

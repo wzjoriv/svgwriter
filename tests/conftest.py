@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import functools
+import importlib
 import io
 import os
+import pkgutil
 import sys
 import types
 import xml.etree.ElementTree as ET
@@ -73,6 +76,17 @@ def box_font(family: str) -> bytes:
     buffer = io.BytesIO()
     fb.save(buffer)
     return buffer.getvalue()
+
+
+@functools.cache
+def public_modules() -> tuple[types.ModuleType, ...]:
+    """``vecscript`` and every module under it with no private part in its path, found by walking the package.
+
+    Tests that check every public module use this instead of a written list, so moving a module needs no edit.
+    """
+    names = [info.name for info in pkgutil.walk_packages(vs.__path__, "vecscript.")
+             if not any(part.startswith("_") for part in info.name.split(".")[1:])]
+    return (vs, *(importlib.import_module(name) for name in names))
 
 
 ALL_TAGS = sorted(vs.Element.registered())

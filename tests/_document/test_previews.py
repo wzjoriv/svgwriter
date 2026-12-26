@@ -1,9 +1,7 @@
 """Every public object shows a picture in notebooks and can be added to a document."""
 
 import enum
-import importlib
 import inspect
-import pkgutil
 import re
 import typing
 
@@ -21,6 +19,8 @@ from vecscript.model.transform import Point, Rotate
 from vecscript.motion.video import Frame
 from vecscript.ops import FaceMetrics, corners, frame_at_length
 from vecscript.ops._text_ops import layout_glyphs
+
+from ..conftest import public_modules
 
 # Objects that have no picture, and why. A new public class must preview or be listed here.
 SKIPPED = {
@@ -88,9 +88,7 @@ SKIPPED = {
 def _public_classes() -> dict[str, type]:
     """Every class a public module exports, except elements (which draw), errors, keywords and protocols."""
     found: dict[str, type] = {}
-    modules = [vs] + [importlib.import_module(info.name) for info in pkgutil.walk_packages(vs.__path__, "vecscript.")
-                       if not any(part.startswith("_") for part in info.name.split(".")[1:])]
-    for module in modules:
+    for module in public_modules():
         for name in getattr(module, "__all__", ()):
             item = getattr(module, name, None)
             if not inspect.isclass(item) or not item.__module__.startswith("vecscript"):

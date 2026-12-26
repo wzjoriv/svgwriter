@@ -18,6 +18,8 @@ import vecscript as vs
 from vecscript.model.elements._behavior._measure import Measurement
 from vecscript.model.transform.matrix import Matrix
 
+from .conftest import public_modules
+
 ALIASES = {
     "AlphaLike", "Anchor", "GroundShadow", "Cutter", "LayerOperation", "AngleLike", "ArrayLike", "AttributeType", "BlendModeName", "Cap", "Child", "ClipboardPlatform", "Clock", "Copyable", "CRSLike", "DataFrameLike", "TableRows", "TimelineEvents",
     "ColorLike", "ColorSpaceName", "ProfileLike", "Coordinates", "CornerFilter", "Drawable", "EaseLike", "EaseName", "EffectFunction",
@@ -187,17 +189,12 @@ def test_type_checkers_see_every_name():
 
 @pytest.mark.parametrize("name", sorted(ALIASES))
 def test_aliases_live_only_in_types(name):
-    import vecscript.model.attributes
-    import vecscript.model.color
-    import vecscript.model.elements
-    import vecscript.model.elements.filters
-    import vecscript.model.theme
-
-    modules = (vs, vecscript.model.attributes, vecscript.model.color, vecscript.model.elements,
-               vecscript.model.elements.filters, vs.ops, vs.video, vecscript.model.theme)
-    for module in modules:
-        assert name not in getattr(module, "__all__", ())
-        assert not hasattr(module, name)
+    alias = getattr(vs.types, name)
+    for module in public_modules():
+        if module is vs.types:
+            continue
+        assert name not in getattr(module, "__all__", ()), module.__name__
+        assert getattr(module, name, None) is not alias, module.__name__
 
 
 def test_role_type_is_what_theme_roles_gives():

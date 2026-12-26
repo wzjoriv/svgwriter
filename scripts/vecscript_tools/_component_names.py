@@ -9,17 +9,34 @@ dotted prefix (``charts``). The same names go into ``AddedComponents`` (``doc.co
 
 from __future__ import annotations
 
+import functools
 import importlib
+import json
+import os
 import re
+import subprocess
+import sys
 from pathlib import Path
 
-__all__ = ["block", "check", "write"]
+__all__ = ["block", "check", "unlisted", "write"]
 
 ROOT = Path(__file__).resolve().parents[2]
 TARGET = ROOT / "vecscript" / "library" / "components.py"
 VIEW = ROOT / "vecscript" / "model" / "elements" / "core" / "_adding.py"
 BEGIN = "# -- built-in component names for type checkers (python scripts/dev.py vecscript component-names write)"
 END = "# -- end of built-in component names"
+_UNLISTED = """
+import importlib, json, pkgutil
+import vecscript
+from vecscript._internal._component import COMPONENTS
+
+listed = set(COMPONENTS.list())
+for info in pkgutil.walk_packages(vecscript.__path__, "vecscript."):
+    if not info.name.endswith(".__main__"):
+        importlib.import_module(info.name)
+print(json.dumps({name: COMPONENTS.find(name).__module__ for name in set(COMPONENTS.list()) - listed
+                  if COMPONENTS.find(name).__module__.startswith("vecscript.")}))
+"""
 
 
 def _public_path(item: object) -> str | None:
@@ -48,9 +65,32 @@ def _key(name: str) -> str:
     return name.replace("_", "").lower()
 
 
+@functools.cache
+def unlisted() -> dict[str, str]:
+    """Built-in components that register only when a module outside ``COMPONENT_MODULES`` is imported.
+
+    A fresh interpreter reads the component registry, then imports every vecscript module; the names that appear
+    only after that are built-ins the registry misses.
+
+    Returns
+    -------
+    dict of str to str
+        Each missed component's name and the module it registers from; empty when the list is complete.
+    """
+    env = {**os.environ, "PYTHONPATH": os.pathsep.join(filter(None, (str(ROOT), os.environ.get("PYTHONPATH"))))}
+    found = subprocess.run([sys.executable, "-c", _UNLISTED], capture_output=True, text=True, check=True, cwd=ROOT,
+                           env=env)
+    return dict(sorted(json.loads(found.stdout.strip().splitlines()[-1]).items()))
+
+
 def _groups() -> dict[str, list[tuple[str, object]]]:
     from vecscript._internal._component import COMPONENTS
 
+    missed = unlisted()
+    if missed:
+        listing = ", ".join(f"{name} ({module})" for name, module in missed.items())
+        raise RuntimeError(f"built-in components outside COMPONENT_MODULES in vecscript/_internal/_constants.py: "
+                           f"{listing}; add their modules there")
     COMPONENTS.list()
     groups: dict[str, list[tuple[str, object]]] = {}
     for name in sorted(COMPONENTS.builtins):

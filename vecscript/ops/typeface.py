@@ -16,12 +16,12 @@ from .._internal._typography._bundled import BUNDLED_FAMILY, bundled_files
 from .._internal._typography._font_constants import (
     FONT_FILE_SUFFIXES,
 )
-from .._internal._typography._font_match import FontStyle, match_rank, style_of
+from .._internal._typography._font_match import match_rank, style_of
 from ._constants import DEFAULT_FONT_SIZE
 from ._text import Face, FaceMetrics, css_family, family_of, installed_faces, load, load_face
 
 if TYPE_CHECKING:
-    from ..types import FontSource, PathLike
+    from ..types import FontSource, FontStyle, PathLike
 
 __all__ = ["Face", "FaceMetrics", "Typeface", "font_families", "known_typefaces"]
 
