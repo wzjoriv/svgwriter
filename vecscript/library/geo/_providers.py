@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, ClassVar, Literal
 
+from ..._internal._pictured import Pictured
 from ._constants import DEFAULT_PROVIDER
 
 if TYPE_CHECKING:
@@ -25,7 +26,7 @@ SEED_DIR = Path(__file__).with_name("data")
 
 
 @dataclass
-class MapData:
+class MapData(Pictured):
     """The map data of one place, whichever provider gave it.
 
     Iterating gives the layers present, bottom first, so ``vs.geo.Map(*data)`` draws them all.
@@ -72,6 +73,11 @@ class MapData:
             layer = getattr(self, name)
             if layer is not None:
                 yield layer
+
+    def __vecscript__(self) -> Any:
+        from ._map import Map
+
+        return Map(*self, bounds=self.bounds)
 
 
 class MapProvider:
