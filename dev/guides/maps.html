@@ -555,25 +555,22 @@ properties kept as <code class="docutils literal notranslate"><span class="pre">
 <section id="routes-places-and-labels">
 <h2>Routes, places and labels<a class="headerlink" href="#routes-places-and-labels" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">m.route(waypoints)</span></code> draws a line through longitude and latitude pairs on a light halo. With
-<code class="docutils literal notranslate"><span class="pre">along=True</span></code> it follows the streets the map drew instead: each waypoint snaps to the nearest corner of the
-street graph and the route takes the shortest way between them, along each street’s curve (<code class="docutils literal notranslate"><span class="pre">along=graph</span></code>
-follows another street graph). <code class="docutils literal notranslate"><span class="pre">m.marker(point,</span> <span class="pre">&quot;name&quot;)</span></code> puts a dot with its name beside it, and
-<code class="docutils literal notranslate"><span class="pre">m.to_page((lon,</span> <span class="pre">lat))</span></code> gives the map position of any place, so you can place your own elements relative to
-the map. Here the places come from the data, found by their names:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">middle</span><span class="p">(</span><span class="n">features</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""A point inside the feature called `name`, as longitude and latitude."""</span>
-    <span class="n">point</span> <span class="o">=</span> <span class="n">features</span><span class="p">[</span><span class="n">features</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span> <span class="o">==</span> <span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">representative_point</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">point</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span>
-
-
-<span class="n">church</span> <span class="o">=</span> <span class="n">middle</span><span class="p">(</span><span class="n">town</span><span class="o">.</span><span class="n">buildings</span><span class="p">,</span> <span class="s2">"Saint Mary of the Assumption Church"</span><span class="p">)</span>
-<span class="n">hall</span> <span class="o">=</span> <span class="n">middle</span><span class="p">(</span><span class="n">town</span><span class="o">.</span><span class="n">buildings</span><span class="p">,</span> <span class="s2">"Lawrence City Hall"</span><span class="p">)</span>
-<span class="n">mill</span> <span class="o">=</span> <span class="n">middle</span><span class="p">(</span><span class="n">town</span><span class="o">.</span><span class="n">buildings</span><span class="p">,</span> <span class="s2">"Pacific Mills Lofts Building 1"</span><span class="p">)</span>
+<code class="docutils literal notranslate"><span class="pre">along=True</span></code> it follows the streets the map drew instead: each waypoint meets the street nearest it, and the
+route takes the shortest way between those points along each street’s curve, with a short straight piece from
+the street to a waypoint that is off it, so the line reaches every marker (<code class="docutils literal notranslate"><span class="pre">along=graph</span></code> follows another street
+graph). <code class="docutils literal notranslate"><span class="pre">m.marker(point,</span> <span class="pre">&quot;name&quot;)</span></code> puts a dot with its name beside it, and <code class="docutils literal notranslate"><span class="pre">m.to_page((lon,</span> <span class="pre">lat))</span></code> gives the
+map position of any place, so you can place your own elements relative to the map. <code class="docutils literal notranslate"><span class="pre">town.find(name)</span></code> gives a
+point on the feature of that name, as longitude and latitude: inside a building or park, halfway along a canal
+or street. A part of a name does when it is a part of no other name, and a misspelled one raises an error
+offering the closest names:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">church</span> <span class="o">=</span> <span class="n">town</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"Saint Mary of the Assumption Church"</span><span class="p">)</span>
+<span class="n">hall</span> <span class="o">=</span> <span class="n">town</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"City Hall"</span><span class="p">)</span>
+<span class="n">mill</span> <span class="o">=</span> <span class="n">town</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"Pacific Mills Lofts Building 1"</span><span class="p">)</span>
 <span class="n">walk</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">route</span><span class="p">([</span><span class="n">church</span><span class="p">,</span> <span class="n">hall</span><span class="p">,</span> <span class="n">mill</span><span class="p">],</span> <span class="n">along</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"Walk"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">place</span><span class="p">,</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">((</span><span class="n">church</span><span class="p">,</span> <span class="s2">"St. Mary's"</span><span class="p">),</span> <span class="p">(</span><span class="n">hall</span><span class="p">,</span> <span class="s2">"City Hall"</span><span class="p">),</span> <span class="p">(</span><span class="n">mill</span><span class="p">,</span> <span class="s2">"Pacific Mills"</span><span class="p">)):</span>
     <span class="n">m</span><span class="o">.</span><span class="n">marker</span><span class="p">(</span><span class="n">place</span><span class="p">,</span> <span class="n">name</span><span class="p">)</span>
 <span class="n">canal</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"North Canal"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">font_style</span><span class="o">=</span><span class="s2">"italic"</span><span class="p">))</span>
-<span class="n">canal</span><span class="o">.</span><span class="n">bottom_center</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">to_page</span><span class="p">(</span><span class="n">middle</span><span class="p">(</span><span class="n">town</span><span class="o">.</span><span class="n">water</span><span class="p">,</span> <span class="s2">"North Canal"</span><span class="p">))</span>
+<span class="n">canal</span><span class="o">.</span><span class="n">bottom_center</span> <span class="o">=</span> <span class="n">m</span><span class="o">.</span><span class="n">to_page</span><span class="p">(</span><span class="n">town</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"North Canal"</span><span class="p">))</span>
 <span class="n">m</span>
 </pre></div>
 </div>
@@ -589,7 +586,7 @@ another system, and arrays of shape <code class="docutils literal notranslate"><
 <h2>Scale bar, north arrow, legend<a class="headerlink" href="#scale-bar-north-arrow-legend" title="Link to this heading">¶</a></h2>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">m</span><span class="o">.</span><span class="n">scale_bar</span><span class="p">(</span><span class="n">at</span><span class="o">=</span><span class="s2">"bottom_right"</span><span class="p">)</span>
 <span class="n">m</span><span class="o">.</span><span class="n">north_arrow</span><span class="p">()</span>
-<span class="n">m</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">at</span><span class="o">=</span><span class="s2">"bottom_left"</span><span class="p">)</span>
+<span class="n">m</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
 <span class="n">m</span>
 </pre></div>
 </div>
@@ -600,8 +597,10 @@ another system, and arrays of shape <code class="docutils literal notranslate"><
 (<code class="docutils literal notranslate"><span class="pre">length=</span></code> in meters to choose, <code class="docutils literal notranslate"><span class="pre">units=&quot;imperial&quot;</span></code> for feet and miles). The north arrow turns when north is not
 straight up in the map’s projection. The legend lists each kind of feature drawn and each named route;
 <code class="docutils literal notranslate"><span class="pre">names={&quot;map.building&quot;:</span> <span class="pre">&quot;Houses&quot;,</span> <span class="pre">&quot;map.road.minor&quot;:</span> <span class="pre">None}</span></code> renames or leaves out entries. Each one takes <code class="docutils literal notranslate"><span class="pre">at=</span></code>,
-the corner it sits in (<code class="docutils literal notranslate"><span class="pre">&quot;bottom_left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;top_right&quot;</span></code>, …); here the legend leaves its usual top left corner to
-St. Mary’s and takes the scale bar’s bottom left, and the scale bar sits above the credit in the bottom right. They are components too, to build and place
+the corner it sits in (<code class="docutils literal notranslate"><span class="pre">&quot;bottom_left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;top_right&quot;</span></code>, …). The scale bar sits above the credit in the bottom
+right here. The legend, given no corner, takes the first of top left, bottom left, top right and bottom right
+where it covers the least of the markers and the other furniture, then of the routes: draw it last, after the
+markers, and it keeps clear of them (here St. Mary’s has the top left, so it goes bottom left). They are components too, to build and place
 yourself: <code class="docutils literal notranslate"><span class="pre">vs.geo.ScaleBar(500,</span> <span class="pre">&quot;m&quot;,</span> <span class="pre">size=120)</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.geo.NorthArrow(angle=12)</span></code>,
 <code class="docutils literal notranslate"><span class="pre">vs.geo.Legend([(&quot;Water&quot;,</span> <span class="pre">&quot;map.water&quot;,</span> <span class="pre">&quot;area&quot;)])</span></code>.</p>
 </section>

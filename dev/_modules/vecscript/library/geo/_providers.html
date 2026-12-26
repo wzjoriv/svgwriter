@@ -561,6 +561,50 @@
             <span class="k">if</span> <span class="n">layer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">yield</span> <span class="n">layer</span>
 
+<div class="viewcode-block" id="MapData.find">
+<a class="viewcode-back" href="../../../../reference/geo.html#vecscript.library.geo.MapData.find">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""Where the feature called *name* is: a point on it, as ``(longitude, latitude)``.</span>
+
+<span class="sd">        Buildings come first, then green areas, water and streets, by their ``name`` tag. The point is inside</span>
+<span class="sd">        an area (a building, a park), halfway along a line (a canal, a street, all its pieces together), so a</span>
+<span class="sd">        marker or a route's waypoint lands on the feature.</span>
+
+<span class="sd">        Parameters</span>
+<span class="sd">        ----------</span>
+<span class="sd">        name : str</span>
+<span class="sd">            The feature's name: exactly, else ignoring case, else a part of one name only (``"City Hall"``</span>
+<span class="sd">            finds ``"Lawrence City Hall"``).</span>
+
+<span class="sd">        Returns</span>
+<span class="sd">        -------</span>
+<span class="sd">        (float, float)</span>
+<span class="sd">            Longitude and latitude, ready for :meth:`Map.marker`, :meth:`Map.route` and :meth:`Map.to_page`.</span>
+
+<span class="sd">        Raises</span>
+<span class="sd">        ------</span>
+<span class="sd">        UnknownNameError</span>
+<span class="sd">            If no feature has the name (the error offers the closest names), or it is a part of several names.</span>
+
+<span class="sd">        Examples</span>
+<span class="sd">        --------</span>
+<span class="sd">        &gt;&gt;&gt; import vecscript as vs</span>
+<span class="sd">        &gt;&gt;&gt; town = vs.geo.fetch("Lawrence, Massachusetts", dist=400, network="walk")</span>
+<span class="sd">        &gt;&gt;&gt; hall = town.find("City Hall")</span>
+<span class="sd">        &gt;&gt;&gt; [round(value, 3) for value in hall]</span>
+<span class="sd">        [-71.16, 42.708]</span>
+<span class="sd">        &gt;&gt;&gt; town.find("Lawrense City Hall")</span>
+<span class="sd">        Traceback (most recent call last):</span>
+<span class="sd">        ...</span>
+<span class="sd">        vecscript.errors.UnknownNameError: nothing in the map data is called 'Lawrense City Hall'; did you mean 'Lawrence City Hall'?</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">._find</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_named</span><span class="p">,</span> <span class="n">frame_names</span><span class="p">,</span> <span class="n">named_point</span><span class="p">,</span> <span class="n">street_names</span>
+
+        <span class="n">layers</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">buildings</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">green</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">water</span><span class="p">)</span>
+        <span class="n">named</span> <span class="o">=</span> <span class="p">[</span><span class="n">pair</span> <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">layers</span> <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="n">frame_names</span><span class="p">(</span><span class="n">frame</span><span class="p">)]</span>
+        <span class="k">return</span> <span class="n">named_point</span><span class="p">(</span><span class="n">find_named</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="p">[</span><span class="o">*</span><span class="n">named</span><span class="p">,</span> <span class="o">*</span><span class="n">street_names</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">streets</span><span class="p">)],</span> <span class="s2">"the map data"</span><span class="p">))</span></div>
+
+
     <span class="k">def</span><span class="w"> </span><span class="nf">__vecscript__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">._map</span><span class="w"> </span><span class="kn">import</span> <span class="n">Map</span>
 

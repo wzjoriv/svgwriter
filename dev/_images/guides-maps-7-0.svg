@@ -1,21 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="216" height="216" viewBox="-8 -8 216 216" version="1.1">
-  <style id="safcf82_vecscript-theme" type="text/css">.safcf82_role-map-background { fill:#f6f3eb;stroke:none }
-.safcf82_role-map-building { fill:#dcd7d1;stroke:#beb7b0;stroke-width:0.4px }
-.safcf82_role-map-attribution { fill:#575e66;stroke:#ffffff;stroke-opacity:0.85;stroke-width:2px;stroke-linejoin:round;paint-order:stroke;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:8px }</style>
+  <style id="sb40012_vecscript-theme" type="text/css">.sb40012_role-map-background { fill:#f6f3eb;stroke:none }
+.sb40012_role-map-building { fill:#dcd7d1;stroke:#beb7b0;stroke-width:0.4px }
+.sb40012_role-map-attribution { fill:#575e66;stroke:#ffffff;stroke-opacity:0.85;stroke-width:2px;stroke-linejoin:round;paint-order:stroke;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:8px }</style>
   <defs>
-    <clipPath id="safcf82_clipPath1">
+    <clipPath id="sb40012_clipPath1">
       <rect x="0" y="0" width="200" height="200"/>
     </clipPath>
   </defs>
-  <g inkscape:groupmode="layer" inkscape:label="Map" clip-path="url(#safcf82_clipPath1)">
+  <g inkscape:groupmode="layer" inkscape:label="Map" clip-path="url(#sb40012_clipPath1)">
     <g inkscape:groupmode="layer" inkscape:label="Background" data-rank="0">
-      <rect x="0" y="0" width="200" height="200" fill="#f6f3eb" stroke="none" class="safcf82_role-map-background"/>
+      <rect x="0" y="0" width="200" height="200" fill="#f6f3eb" stroke="none" class="sb40012_role-map-background"/>
     </g>
-    <g inkscape:groupmode="layer" inkscape:label="Buildings" data-rank="7">
-      <path d="M132.68 133.36 L67.32 133.36 L67.32 66.64 L132.68 66.64 L132.68 133.36 Z" fill-rule="evenodd" fill="#dcd7d1" stroke="#beb7b0" stroke-width="0.4px" class="safcf82_role-map-building" data-building="yes" data-name="Town hall" inkscape:label="Town hall"/>
+    <g inkscape:groupmode="layer" inkscape:label="Buildings" data-rank="6">
+      <path d="M132.68 133.36 L67.32 133.36 L67.32 66.64 L132.68 66.64 L132.68 133.36 Z" fill-rule="evenodd" fill="#dcd7d1" stroke="#beb7b0" stroke-width="0.4px" class="sb40012_role-map-building" data-building="yes" data-name="Town hall" inkscape:label="Town hall"/>
     </g>
     <g inkscape:groupmode="layer" inkscape:label="Furniture" data-rank="11">
-      <text x="0" y="0" text-anchor="end" fill="#575e66" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2px" stroke-linejoin="round" paint-order="stroke" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="8px" class="safcf82_role-map-attribution" transform="translate(195.0156 193.3398)">&#169; City survey</text>
+      <text x="0" y="0" text-anchor="end" fill="#575e66" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2px" stroke-linejoin="round" paint-order="stroke" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="8px" class="sb40012_role-map-attribution" transform="translate(195.0156 193.3398)">&#169; City survey</text>
     </g>
   </g>
 </svg>

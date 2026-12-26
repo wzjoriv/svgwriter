@@ -945,6 +945,39 @@ the data reaches it.</p>
 <span class="sig-name descname"><span class="pre">attribution</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">''</span></span><a class="headerlink" href="#vecscript.library.geo.MapData.attribution" title="Link to this definition">¶</a></dt>
 <dd></dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="vecscript.library.geo.MapData.find">
+<span class="sig-name descname"><span class="pre">find</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="reference internal" href="../_modules/vecscript/library/geo/_providers.html#MapData.find"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.library.geo.MapData.find" title="Link to this definition">¶</a></dt>
+<dd><p>Where the feature called <em>name</em> is: a point on it, as <code class="docutils literal notranslate"><span class="pre">(longitude,</span> <span class="pre">latitude)</span></code>.</p>
+<p>Buildings come first, then green areas, water and streets, by their <code class="docutils literal notranslate"><span class="pre">name</span></code> tag. The point is inside
+an area (a building, a park), halfway along a line (a canal, a street, all its pieces together), so a
+marker or a route’s waypoint lands on the feature.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) – The feature’s name: exactly, else ignoring case, else a part of one name only (<code class="docutils literal notranslate"><span class="pre">&quot;City</span> <span class="pre">Hall&quot;</span></code>
+finds <code class="docutils literal notranslate"><span class="pre">&quot;Lawrence</span> <span class="pre">City</span> <span class="pre">Hall&quot;</span></code>).</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>(float, float)</em> – Longitude and latitude, ready for <code class="xref py py-meth docutils literal notranslate"><span class="pre">Map.marker()</span></code>, <code class="xref py py-meth docutils literal notranslate"><span class="pre">Map.route()</span></code> and <code class="xref py py-meth docutils literal notranslate"><span class="pre">Map.to_page()</span></code>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="errors.html#vecscript.errors.UnknownNameError" title="vecscript.errors.UnknownNameError"><strong>UnknownNameError</strong></a> – If no feature has the name (the error offers the closest names), or it is a part of several names.</p>
+</dd>
+</dl>
+<p class="rubric">Examples</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">town</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s2">"Lawrence, Massachusetts"</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="mi">400</span><span class="p">,</span> <span class="n">network</span><span class="o">=</span><span class="s2">"walk"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">hall</span> <span class="o">=</span> <span class="n">town</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"City Hall"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">hall</span><span class="p">]</span>
+<span class="go">[-71.16, 42.708]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">town</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="s2">"Lawrense City Hall"</span><span class="p">)</span>
+<span class="gt">Traceback (most recent call last):</span>
+<span class="c">...</span>
+<span class="gr">vecscript.errors.UnknownNameError</span>: <span class="n">nothing in the map data is called 'Lawrense City Hall'; did you mean 'Lawrence City Hall'?</span>
+</pre></div>
+</div>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py class">
@@ -1071,7 +1104,7 @@ and <code class="docutils literal notranslate"><span class="pre">letter</span></
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-14-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-15-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="vecscript.library.geo.NorthArrow.size">
@@ -1100,7 +1133,7 @@ and <code class="docutils literal notranslate"><span class="pre">letter</span></
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-15-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-16-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1138,7 +1171,7 @@ and <code class="docutils literal notranslate"><span class="pre">letter</span></
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-16-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-17-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -1179,7 +1212,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-17-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-18-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1235,7 +1268,7 @@ land, never a stretched one. <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-19-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-20-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="vecscript.library.geo.Projection.crs">
@@ -1281,7 +1314,7 @@ land, never a stretched one. <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-21-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-22-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1297,7 +1330,7 @@ land, never a stretched one. <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-22-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-23-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1313,7 +1346,7 @@ land, never a stretched one. <code class="docutils literal notranslate"><span cl
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-23-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-24-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1396,7 +1429,7 @@ yourself.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-26-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-27-0-0.svg" />
 </figure>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="vecscript.library.geo.ScaleBar.distance">
@@ -1438,7 +1471,7 @@ yourself.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-27-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-28-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1476,7 +1509,7 @@ yourself.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-28-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-29-0-0.svg" />
 </figure>
 <dl class="field-list simple">
 <dt class="field-odd">Type<span class="colon">:</span></dt>
@@ -1517,7 +1550,7 @@ replaced.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-29-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-30-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1597,7 +1630,7 @@ False keeps y as it is (image or screen coordinates).</p></li>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-31-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-32-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1629,7 +1662,7 @@ its label as the <code class="docutils literal notranslate"><span class="pre">na
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-geo-32-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-geo-32-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-geo-33-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-geo-33-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1686,7 +1719,7 @@ is © OpenStreetMap contributors, under the Open Database License (ODbL 1.0,
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-33-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-34-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1755,7 +1788,7 @@ skipped.</p>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<a class="reference internal image-reference" href="../_images/api-reference-geo-35-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-geo-35-0-0.svg" style="width: 60px;" />
+<a class="reference internal image-reference" href="../_images/api-reference-geo-36-0-0.svg"><img alt="What the code above draws" src="../_images/api-reference-geo-36-0-0.svg" style="width: 60px;" />
 </a>
 </figure>
 </dd></dl>
@@ -1885,7 +1918,7 @@ Massachusetts (<code class="docutils literal notranslate"><span class="pre">dist
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
-<img alt="What the code above draws" src="../_images/api-reference-geo-39-0-0.svg" />
+<img alt="What the code above draws" src="../_images/api-reference-geo-40-0-0.svg" />
 </figure>
 </dd></dl>
 
@@ -1998,6 +2031,7 @@ Massachusetts (<code class="docutils literal notranslate"><span class="pre">dist
 <li><a class="reference internal" href="#vecscript.library.geo.MapData.green"><code class="docutils literal notranslate"><span class="pre">MapData.green</span></code></a></li>
 <li><a class="reference internal" href="#vecscript.library.geo.MapData.buildings"><code class="docutils literal notranslate"><span class="pre">MapData.buildings</span></code></a></li>
 <li><a class="reference internal" href="#vecscript.library.geo.MapData.attribution"><code class="docutils literal notranslate"><span class="pre">MapData.attribution</span></code></a></li>
+<li><a class="reference internal" href="#vecscript.library.geo.MapData.find"><code class="docutils literal notranslate"><span class="pre">MapData.find()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#vecscript.library.geo.MapProvider"><code class="docutils literal notranslate"><span class="pre">MapProvider</span></code></a><ul>
