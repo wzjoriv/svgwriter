@@ -536,7 +536,7 @@
     <span class="k">return</span> <span class="n">render_frame</span><span class="p">(</span><span class="n">document</span><span class="p">,</span> <span class="n">seconds</span><span class="p">)</span>
 
 
-<span class="n">RENDERERS</span><span class="o">.</span><span class="n">_add_builtin</span><span class="p">(</span><span class="s2">"raster"</span><span class="p">,</span> <span class="n">_raster</span><span class="p">)</span>
+<span class="n">RENDERERS</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">_raster</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"raster"</span><span class="p">)</span>
 <span class="n">RENDERERS</span><span class="o">.</span><span class="n">renamed</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">skia</span><span class="o">=</span><span class="s2">"raster"</span><span class="p">)</span>
 
 
