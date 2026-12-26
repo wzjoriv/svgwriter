@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">0.1.0</span>
+  <span class="sidebar-versions-label">0.2.0</span>
   <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -491,6 +491,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">functools</span><span class="w"> </span><span class="kn">import</span> <span class="n">lru_cache</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">SCOPE_SCHEME_KEY</span><span class="p">,</span> <span class="n">SCOPE_SPECIFICITY</span><span class="p">,</span> <span class="n">SCOPE_THEME_KEY</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">FROZEN_RULES</span> <span class="k">as</span> <span class="n">_FROZEN</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._generation</span><span class="w"> </span><span class="kn">import</span> <span class="n">bump</span><span class="p">,</span> <span class="n">frozen_rules</span><span class="p">,</span> <span class="n">generation</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -505,6 +506,8 @@
     <span class="n">RULE_RE</span><span class="p">,</span>
     <span class="n">RULE_SET_CACHE_SIZE</span><span class="p">,</span>
     <span class="n">RULES_KEPT</span><span class="p">,</span>
+    <span class="n">SCOPE_LOOK</span><span class="p">,</span>
+    <span class="n">SCOPED_SET_CACHE_SIZE</span><span class="p">,</span>
     <span class="n">SHEET_CACHE_SIZE</span><span class="p">,</span>
     <span class="n">SIBLING_COMBINATORS</span><span class="p">,</span>
     <span class="n">TAG_KEY</span><span class="p">,</span>
@@ -514,8 +517,10 @@
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Theme</span>
 
-<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Rule"</span><span class="p">,</span> <span class="s2">"RuleSet"</span><span class="p">,</span> <span class="s2">"forget_rules"</span><span class="p">,</span> <span class="s2">"frozen_rules"</span><span class="p">,</span> <span class="s2">"parse_css"</span><span class="p">,</span> <span class="s2">"rule_set"</span><span class="p">,</span> <span class="s2">"rules_of"</span><span class="p">,</span> <span class="s2">"set_class_rules"</span><span class="p">]</span>
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Rule"</span><span class="p">,</span> <span class="s2">"RuleSet"</span><span class="p">,</span> <span class="s2">"forget_rules"</span><span class="p">,</span> <span class="s2">"frozen_rules"</span><span class="p">,</span> <span class="s2">"parse_css"</span><span class="p">,</span> <span class="s2">"note_scopes"</span><span class="p">,</span> <span class="s2">"rule_set"</span><span class="p">,</span> <span class="s2">"rules_for"</span><span class="p">,</span> <span class="s2">"rules_of"</span><span class="p">,</span>
+           <span class="s2">"set_class_rules"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="Rule">
@@ -813,6 +818,71 @@
 
 
 
+<div class="viewcode-block" id="rules_for">
+<a class="viewcode-back" href="../../../../reference/attributes.html#vecscript.model.attributes.rules.rules_for">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">rules_for</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">,</span> <span class="n">rules</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Rule</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">RuleSet</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The rules that style *element*: its tree's rules, with the role rules of the theme side its nearest scope</span>
+<span class="sd">    shows.</span>
+
+<span class="sd">    An element inside a scope (an :attr:`~vecscript.Element.theme` or :attr:`~vecscript.Element.color_scheme` of</span>
+<span class="sd">    its own or of an ancestor) takes its roles from the side that scope shows, as the written file does: the scope's</span>
+<span class="sd">    role rules outrank the document's. Outside any scope, and in a scope that shows the document's own theme, these</span>
+<span class="sd">    are the tree's rules (:func:`rules_of`). A document-wide :attr:`~vecscript.Document.color_scheme` is applied</span>
+<span class="sd">    when the document is written, so it does not change them.</span>
+
+<span class="sd">    Parameters</span>
+<span class="sd">    ----------</span>
+<span class="sd">    element : Element</span>
+<span class="sd">        The element to style.</span>
+<span class="sd">    rules : iterable of Rule, optional</span>
+<span class="sd">        The rules of its tree. Defaults to None, which collects them from its root.</span>
+
+<span class="sd">    Returns</span>
+<span class="sd">    -------</span>
+<span class="sd">    RuleSet</span>
+<span class="sd">        The indexed rules; the same set for every element shown in the same side of the same tree.</span>
+
+<span class="sd">    See Also</span>
+<span class="sd">    --------</span>
+<span class="sd">    rules_of : The rules of a whole tree.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; import vecscript as vs</span>
+<span class="sd">    &gt;&gt;&gt; from vecscript.model.attributes.rules import rules_for, rules_of</span>
+<span class="sd">    &gt;&gt;&gt; doc = vs.Document(theme="sketch")</span>
+<span class="sd">    &gt;&gt;&gt; plain = doc.text("a", x=0, y=10).as_role("caption")</span>
+<span class="sd">    &gt;&gt;&gt; dark = doc.group(vs.text("b", x=0, y=30).as_role("caption"), color_scheme="dark")[0]</span>
+<span class="sd">    &gt;&gt;&gt; rules_for(plain) is rules_of(doc.root), rules_for(dark) is rules_of(doc.root)</span>
+<span class="sd">    (True, False)</span>
+<span class="sd">    &gt;&gt;&gt; plain.computed("font-family") == dark.computed("font-family")</span>
+<span class="sd">    False</span>
+<span class="sd">    """</span>
+    <span class="n">base</span> <span class="o">=</span> <span class="n">rules_of</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">root</span><span class="p">)</span> <span class="k">if</span> <span class="n">rules</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">rule_set</span><span class="p">(</span><span class="n">rules</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_SCOPED</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+        <span class="k">return</span> <span class="n">base</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">_ScopedSet</span><span class="p">):</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="n">base</span><span class="o">.</span><span class="n">tree</span>
+    <span class="n">look</span> <span class="o">=</span> <span class="n">_look</span><span class="p">(</span><span class="n">element</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">base</span> <span class="k">if</span> <span class="n">look</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_scoped_set</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">look</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="note_scopes">
+<a class="viewcode-back" href="../../../../reference/attributes.html#vecscript.model.attributes.rules.note_scopes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">note_scopes</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Record that an element of some tree has a theme or color scheme of its own, so :func:`rules_for` looks for</span>
+<span class="sd">    scopes from now on.</span>
+
+<span class="sd">    Examples</span>
+<span class="sd">    --------</span>
+<span class="sd">    &gt;&gt;&gt; from vecscript.model.attributes.rules import note_scopes</span>
+<span class="sd">    &gt;&gt;&gt; note_scopes()</span>
+<span class="sd">    """</span>
+    <span class="n">_SCOPED</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span></div>
+
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_loose_rules</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="n">Rule</span><span class="p">]]:</span>
 <span class="w">    </span><span class="sd">"""The role rules of the theme in effect, for a tree that is not in a document."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..theme.sheet</span><span class="w"> </span><span class="kn">import</span> <span class="n">role_rules</span>
@@ -835,6 +905,84 @@
     <span class="k">for</span> <span class="n">css</span> <span class="ow">in</span> <span class="n">sheets</span><span class="p">:</span>
         <span class="n">rules</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">_parse_css</span><span class="p">(</span><span class="n">css</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">rules</span><span class="p">)))</span>
     <span class="k">return</span> <span class="n">rule_set</span><span class="p">(</span><span class="n">rules</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_look</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Theme</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The side whose role rules style *element* by its nearest scope, or None for its tree's own rules; kept on each</span>
+<span class="sd">    element walked until the tree changes; while a tree is written its theme sheet styles the scopes instead."""</span>
+    <span class="n">marker</span> <span class="o">=</span> <span class="n">generation</span><span class="p">()</span>
+    <span class="n">kept</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">SCOPE_LOOK</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">kept</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">kept</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="n">marker</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">kept</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>  <span class="c1"># type: ignore[no-any-return]</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..theme.scopes</span><span class="w"> </span><span class="kn">import</span> <span class="n">scopes_marked</span>
+
+    <span class="k">if</span> <span class="n">scopes_marked</span><span class="p">():</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">walked</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Element</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">found</span><span class="p">:</span> <span class="n">Theme</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">node</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="n">element</span>
+    <span class="k">while</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">kept</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">SCOPE_LOOK</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">kept</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">kept</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="n">marker</span><span class="p">:</span>
+            <span class="n">found</span> <span class="o">=</span> <span class="n">kept</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>
+            <span class="k">break</span>
+        <span class="n">walked</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">attributes</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">attributes</span>
+        <span class="k">if</span> <span class="n">SCOPE_THEME_KEY</span> <span class="ow">in</span> <span class="n">attributes</span> <span class="ow">or</span> <span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">SCOPE_SCHEME_KEY</span><span class="p">):</span>
+            <span class="n">found</span> <span class="o">=</span> <span class="n">_scope_look</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+            <span class="k">break</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">parent</span>
+    <span class="k">for</span> <span class="n">node</span> <span class="ow">in</span> <span class="n">walked</span><span class="p">:</span>
+        <span class="n">node</span><span class="o">.</span><span class="vm">__dict__</span><span class="p">[</span><span class="n">SCOPE_LOOK</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">marker</span><span class="p">,</span> <span class="n">found</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">found</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scope_look</span><span class="p">(</span><span class="n">scope</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Theme</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""The side *scope* shows (:func:`~vecscript.model.theme.theme.styled_side`), or None when its tree's attached</span>
+<span class="sd">    role rules are that side's already, or its tree has none."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..theme.sheet</span><span class="w"> </span><span class="kn">import</span> <span class="n">role_rules</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">styled_side</span>
+
+    <span class="n">root</span> <span class="o">=</span> <span class="n">scope</span><span class="o">.</span><span class="n">root</span>
+    <span class="n">attached</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ROOT_RULES</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">attached</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">root</span><span class="o">.</span><span class="n">tag</span> <span class="o">!=</span> <span class="s2">"svg"</span><span class="p">:</span>
+        <span class="n">attached</span> <span class="o">=</span> <span class="n">_loose_rules</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">attached</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
+    <span class="n">look</span> <span class="o">=</span> <span class="n">styled_side</span><span class="p">(</span><span class="n">scope</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">role_rules</span><span class="p">(</span><span class="n">look</span><span class="p">)</span> <span class="ow">is</span> <span class="n">attached</span> <span class="k">else</span> <span class="n">look</span>
+
+
+<span class="n">_SCOPED</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">bool</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="kc">False</span><span class="p">]</span>
+<span class="sd">"""Whether any element has had a theme or color scheme of its own: until then, :func:`rules_for` skips the search."""</span>
+<span class="n">_SCOPED_SETS</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">RuleSet</span><span class="p">,</span> <span class="n">Theme</span><span class="p">,</span> <span class="n">_ScopedSet</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="sd">"""Rule sets with a side's role rules added, by the ids of the tree's set and the side, which are kept with them."""</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_ScopedSet</span><span class="p">(</span><span class="n">RuleSet</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A tree's rules with a scope's role rules added; *tree* is the tree's own set."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">rules</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Rule</span><span class="p">],</span> <span class="n">tree</span><span class="p">:</span> <span class="n">RuleSet</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">rules</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tree</span> <span class="o">=</span> <span class="n">tree</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_scoped_set</span><span class="p">(</span><span class="n">base</span><span class="p">:</span> <span class="n">RuleSet</span><span class="p">,</span> <span class="n">look</span><span class="p">:</span> <span class="n">Theme</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">_ScopedSet</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""*base* with the role rules of *look*, each as specific as its rule in a written scope."""</span>
+    <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="nb">id</span><span class="p">(</span><span class="n">base</span><span class="p">),</span> <span class="nb">id</span><span class="p">(</span><span class="n">look</span><span class="p">))</span>
+    <span class="n">kept</span> <span class="o">=</span> <span class="n">_SCOPED_SETS</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">kept</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">kept</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">is</span> <span class="n">base</span> <span class="ow">and</span> <span class="n">kept</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="ow">is</span> <span class="n">look</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">kept</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">..theme.sheet</span><span class="w"> </span><span class="kn">import</span> <span class="n">role_rules</span>
+
+    <span class="n">scoped</span> <span class="o">=</span> <span class="p">[</span><span class="n">Rule</span><span class="p">(</span><span class="n">rule</span><span class="o">.</span><span class="n">selector</span><span class="p">,</span> <span class="p">(</span><span class="n">ids</span><span class="p">,</span> <span class="n">classes</span> <span class="o">+</span> <span class="n">SCOPE_SPECIFICITY</span><span class="p">,</span> <span class="n">types</span><span class="p">),</span> <span class="n">rule</span><span class="o">.</span><span class="n">order</span><span class="p">,</span> <span class="n">rule</span><span class="o">.</span><span class="n">declarations</span><span class="p">)</span>
+              <span class="k">for</span> <span class="n">group</span> <span class="ow">in</span> <span class="n">role_rules</span><span class="p">(</span><span class="n">look</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">for</span> <span class="n">rule</span> <span class="ow">in</span> <span class="n">group</span>
+              <span class="k">for</span> <span class="n">ids</span><span class="p">,</span> <span class="n">classes</span><span class="p">,</span> <span class="n">types</span> <span class="ow">in</span> <span class="p">(</span><span class="n">rule</span><span class="o">.</span><span class="n">specificity</span><span class="p">,)]</span>
+    <span class="n">made</span> <span class="o">=</span> <span class="n">_ScopedSet</span><span class="p">([</span><span class="o">*</span><span class="n">base</span><span class="p">,</span> <span class="o">*</span><span class="n">scoped</span><span class="p">],</span> <span class="n">base</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">_SCOPED_SETS</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="n">SCOPED_SET_CACHE_SIZE</span><span class="p">:</span>
+        <span class="n">_SCOPED_SETS</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+    <span class="n">_SCOPED_SETS</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">look</span><span class="p">,</span> <span class="n">made</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">made</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_imported</span><span class="p">(</span><span class="n">css</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">source</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -927,7 +1075,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../../../../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

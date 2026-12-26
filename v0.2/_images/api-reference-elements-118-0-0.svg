@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="100" height="40" viewBox="0 0 100 40" version="1.1">
+  <style id="sbf1d27_vecscript-theme" type="text/css">.sbf1d27_role-ink { stroke:#1f2933 }</style>
+  <rect id="sbf1d27_rect1" x="0" y="10" width="20" height="20"/>
+  <rect id="sbf1d27_rect2" x="80" y="10" width="20" height="20" transform="translate(0 10)"/>
+  <path d="M20 21.25 L80 28.75" fill="none" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#sbf1d27_rect1" inkscape:connection-end="#sbf1d27_rect2" class="sbf1d27_role-ink" stroke="#1f2933"/>
+</svg>

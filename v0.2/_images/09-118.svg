@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="520" height="420" viewBox="0 0 520 420" version="1.1">
+  <rect x="0" y="0" width="520" height="420" fill="#f8fafc"/>
+  <g transform="translate(119.2173 24)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[10,16]},&quot;fill&quot;:&quot;#dcfce7&quot;,&quot;stroke&quot;:&quot;#0369a1&quot;,&quot;stroke_width&quot;:1.5,&quot;corner_radius&quot;:20}" vecscript:hash="6905b7e65d1050b6">
+    <rect x="0" y="0" width="61.5654" height="35.6406" rx="20" fill="#dcfce7" stroke="#0369a1" stroke-width="1.5"/>
+    <text fill="#0c4a6e" font-family="Arial, Helvetica, sans-serif" font-size="14" transform="translate(16 22.6738)">Start</text>
+  </g>
+  <g transform="translate(90.0449 95.6406)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[10,16]},&quot;fill&quot;:&quot;#e0f2fe&quot;,&quot;stroke&quot;:&quot;#0369a1&quot;,&quot;stroke_width&quot;:1.5,&quot;corner_radius&quot;:6}" vecscript:hash="e5100b37738fb746">
+    <rect x="0" y="0" width="119.9102" height="35.6406" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+    <text fill="#0c4a6e" font-family="Arial, Helvetica, sans-serif" font-size="14" transform="translate(16 22.6738)">Fill in the form</text>
+  </g>
+  <g transform="translate(80 167.2812)">
+    <polygon points="70,0 140,40 70,80 0,40" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+    <text fill="#78350f" font-family="Arial, Helvetica, sans-serif" font-size="14" transform="translate(36.1519 43.7051)">Complete?</text>
+  </g>
+  <g transform="translate(290 189.4609)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[10,16]},&quot;fill&quot;:&quot;#e0f2fe&quot;,&quot;stroke&quot;:&quot;#0369a1&quot;,&quot;stroke_width&quot;:1.5,&quot;corner_radius&quot;:6}" vecscript:hash="ea39cc3d8efd5ff7">
+    <rect x="0" y="0" width="75.5859" height="35.6406" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+    <text fill="#0c4a6e" font-family="Arial, Helvetica, sans-serif" font-size="14" transform="translate(16 22.6738)">Send it</text>
+  </g>
+  <g transform="translate(295.0586 265.1016)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[10,16]},&quot;fill&quot;:&quot;#dcfce7&quot;,&quot;stroke&quot;:&quot;#0369a1&quot;,&quot;stroke_width&quot;:1.5,&quot;corner_radius&quot;:20}" vecscript:hash="9cba62d65b88347a">
+    <rect x="0" y="0" width="65.4688" height="35.6406" rx="20" fill="#dcfce7" stroke="#0369a1" stroke-width="1.5"/>
+    <text fill="#0c4a6e" font-family="Arial, Helvetica, sans-serif" font-size="14" transform="translate(16 22.6738)">Done</text>
+  </g>
+  <g transform="translate(95.8691 287.2812)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[10,16]},&quot;fill&quot;:&quot;#fee2e2&quot;,&quot;stroke&quot;:&quot;#0369a1&quot;,&quot;stroke_width&quot;:1.5,&quot;corner_radius&quot;:6}" vecscript:hash="fdd6377e8836822f">
+    <rect x="0" y="0" width="108.2617" height="35.6406" rx="6" fill="#fee2e2" stroke="#0369a1" stroke-width="1.5"/>
+    <text fill="#0c4a6e" font-family="Arial, Helvetica, sans-serif" font-size="14" transform="translate(16 22.6738)">Fix the gaps</text>
+  </g>
+</svg>

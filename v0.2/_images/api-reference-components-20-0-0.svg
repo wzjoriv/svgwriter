@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="841.08" height="914.08" viewBox="-66.54 -63.04 841.08 914.08" version="1.1">
+  <style id="s569f80_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s569f80_role-mockup-bezel { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s569f80_role-mockup-screen { fill:#ffffff;stroke:none }
+.s569f80_role-mockup-status { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:700 }
+.s569f80_role-mockup-control { fill:#bcbfc2;stroke:none }
+.s569f80_role-mockup-camera { fill:#0b0c0f;stroke:none }</style>
+  <defs>
+    <clipPath id="s569f80_clipPath1">
+      <rect x="14" y="14" width="680" height="760" rx="34"/>
+    </clipPath>
+    <symbol id="s569f80_icon-devices-signal" viewBox="0 0 24 24">
+      <path d="M4.5 19.5 V16 M9.5 19.5 V12.5 M14.5 19.5 V9 M19.5 19.5 V5.5"/>
+    </symbol>
+    <symbol id="s569f80_icon-devices-wifi" viewBox="0 0 24 24">
+      <path d="M8.82 16.32 A4.5 4.5 0 0 1 15.18 16.32 M5.64 13.14 A9 9 0 0 1 18.36 13.14 M2.45 9.95 A13.5 13.5 0 0 1 21.55 9.95"/>
+      <g>
+        <circle cx="12" cy="19.5" r="1.5" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+    <symbol id="s569f80_icon-devices-battery-filled" viewBox="0 0 24 24">
+      <path d="M5 7 H17 a2.5 2.5 0 0 1 2.5 2.5 V14.5 a2.5 2.5 0 0 1 -2.5 2.5 H5 a2.5 2.5 0 0 1 -2.5 -2.5 V9.5 A2.5 2.5 0 0 1 5 7 Z"/>
+      <path d="M22 10.5 V13.5"/>
+      <rect x="5.5" y="10" width="11" height="4" rx="0.75" fill="currentColor" stroke="none"/>
+    </symbol>
+  </defs>
+  <g>
+    <g>
+      <rect x="-3.5" y="135.6" width="7" height="26.6" rx="2.1" class="s569f80_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <rect x="-3.5" y="188.8" width="7" height="57" rx="2.1" class="s569f80_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <rect x="-3.5" y="261" width="7" height="57" rx="2.1" class="s569f80_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <rect x="704.5" y="219.2" width="7" height="83.6" rx="2.1" class="s569f80_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+    </g>
+    <rect x="0" y="0" width="708" height="788" rx="48" class="s569f80_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+    <rect x="3.5" y="3.5" width="701" height="781" rx="44.5" class="s569f80_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
+    <g clip-path="url(#s569f80_clipPath1)">
+      <rect x="14" y="14" width="680" height="760" rx="34" class="s569f80_role-mockup-screen" fill="#ffffff" stroke="none"/>
+      <g/>
+      <rect x="353.25" y="14" width="1.5" height="760" class="s569f80_role-mockup-control" style="opacity:0.55" fill="#bcbfc2" stroke="none" opacity="0.55"/>
+      <g>
+        <circle cx="524" cy="31" r="6.5" class="s569f80_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
+        <circle cx="524" cy="31" r="2.925" fill="#34486b"/>
+      </g>
+      <g class="s569f80_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700">
+        <text x="38" y="36.25" font-size="15" text-anchor="start">9:41</text>
+        <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(600 22)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;devices.signal&quot;,&quot;size&quot;:18.0,&quot;stroke_width&quot;:2.1333333333333337}" vecscript:hash="3184cffb8fa472a6">
+          <use width="18" height="18" xlink:href="#s569f80_icon-devices-signal"/>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="2.1333" stroke-linecap="round" stroke-linejoin="round" transform="translate(622 21.5)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;devices.wifi&quot;,&quot;size&quot;:18.0,&quot;stroke_width&quot;:2.1333333333333337}" vecscript:hash="3184cffb8fa472a6">
+          <use width="18" height="18" xlink:href="#s569f80_icon-devices-wifi"/>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="1.4769" stroke-linecap="round" stroke-linejoin="round" transform="translate(644 18)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;devices.battery&quot;,&quot;size&quot;:26.0,&quot;filled&quot;:true,&quot;stroke_width&quot;:1.4769230769230772}" vecscript:hash="980280e9577c99ed">
+          <use width="26" height="26" xlink:href="#s569f80_icon-devices-battery-filled"/>
+        </g>
+      </g>
+      <rect x="292.8" y="760" width="122.4" height="5" rx="2.5" class="s569f80_role-mockup-status" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="700"/>
+    </g>
+  </g>
+</svg>

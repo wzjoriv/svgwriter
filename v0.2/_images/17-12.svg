@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="500" height="464.1875" viewBox="0 0 500 464.1875" version="1.1">
+  <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]}],&quot;padding&quot;:20,&quot;fill&quot;:&quot;white&quot;,&quot;corner_radius&quot;:14,&quot;gap&quot;:14}" vecscript:hash="53f28fe9c164478f">
+    <rect x="0" y="0" width="500" height="464.1875" rx="14" fill="white"/>
+    <text fill="#0f172a" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="bold" transform="translate(20 38.1055)">Gamut card</text>
+    <g transform="translate(20 56.3438)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:16}" vecscript:hash="4d0486a22b5cab5d">
+      <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="ef86d35a1a0f1518">
+        <rect x="0" y="0" width="84" height="56" rx="8" fill="#00ff00"/>
+        <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(16.3154 69.958)">P3 clipped</text>
+        <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(25.4082 85.3418)">#00ff00</text>
+      </g>
+      <g transform="translate(100)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="4f025f5b6a6f3ebb">
+        <rect x="0" y="0" width="84" height="56" rx="8" fill="#00fb29"/>
+        <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(7.1497 69.958)">P3 to_gamut()</text>
+        <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(23.9263 85.3418)">#00fb29</text>
+      </g>
+    </g>
+    <g transform="translate(20 157.8047)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;gap&quot;:16}" vecscript:hash="c13231e4d4f12604">
+      <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:10}" vecscript:hash="85fa5165e82390e5">
+        <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="dda3192a835a3672">
+          <rect x="0" y="0" width="84" height="56" rx="8" fill="dodgerblue"/>
+          <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(25.4919 69.958)">screen</text>
+          <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(25.4082 85.3418)">#1e90ff</text>
+        </g>
+        <g transform="translate(0 97.4609)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="d2b9f66630947360">
+          <rect x="0" y="0" width="84" height="56" rx="8" fill="#0e71b5" vecscript:fill-ink="device-cmyk(0.9156 0.5114 0.0001 0)"/>
+          <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(28.5508 69.958)">press</text>
+          <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(22.5347 85.3418)">#0e71b5</text>
+        </g>
+      </g>
+      <g transform="translate(100)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:10}" vecscript:hash="867b3a1bb7aca1e7">
+        <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="99303ff154c9e6a3">
+          <rect x="0" y="0" width="84" height="56" rx="8" fill="gold"/>
+          <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(25.4919 69.958)">screen</text>
+          <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(25.4082 85.3418)">#ffd700</text>
+        </g>
+        <g transform="translate(0 97.4609)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="77893131d8ac5d8b">
+          <rect x="0" y="0" width="84" height="56" rx="8" fill="#fdd600" vecscript:fill-ink="device-cmyk(0.0307 0.1333 0.9699 0.0001)"/>
+          <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(28.5508 69.958)">press</text>
+          <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(23.9263 85.3418)">#fdd600</text>
+        </g>
+      </g>
+      <g transform="translate(200)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:10}" vecscript:hash="1c36a15fde02788a">
+        <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="9db77e3e189505b1">
+          <rect x="0" y="0" width="84" height="56" rx="8" fill="orangered"/>
+          <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(25.4919 69.958)">screen</text>
+          <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(25.4082 85.3418)">#ff4500</text>
+        </g>
+        <g transform="translate(0 97.4609)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="6bfa7537f89e4f1c">
+          <rect x="0" y="0" width="84" height="56" rx="8" fill="#eb4f23" vecscript:fill-ink="device-cmyk(0.0013 0.8533 0.9998 0)"/>
+          <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(28.5508 69.958)">press</text>
+          <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(23.9263 85.3418)">#eb4f23</text>
+        </g>
+      </g>
+      <g transform="translate(300)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:10}" vecscript:hash="b7fbca1a0b32422f">
+        <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="21b95545da7b0162">
+          <rect x="0" y="0" width="84" height="56" rx="8" fill="magenta"/>
+          <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(25.4919 69.958)">screen</text>
+          <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(28.2817 85.3418)">#ff00ff</text>
+        </g>
+        <g transform="translate(0 97.4609)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="c2763ae85a61de8f">
+          <rect x="0" y="0" width="84" height="56" rx="8" fill="#b42383" vecscript:fill-ink="device-cmyk(0.3268 1 0 0)"/>
+          <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(28.5508 69.958)">press</text>
+          <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(22.5347 85.3418)">#b42383</text>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(20 356.7266)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]}],&quot;gap&quot;:10}" vecscript:hash="b31e1e0828d8a55c">
+      <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="8d5433af4f2961e5">
+        <rect x="0" y="0" width="84" height="56" rx="8" fill="#2ed099"/>
+        <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(23.3542 69.958)">cr -0.30</text>
+        <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(22.5347 85.3418)">#2ed099</text>
+      </g>
+      <g transform="translate(94)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="e281ba374dc82050">
+        <rect x="0" y="0" width="84" height="56" rx="8" fill="#63b499"/>
+        <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(23.3542 69.958)">cr -0.15</text>
+        <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(22.5347 85.3418)">#63b499</text>
+      </g>
+      <g transform="translate(188)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="716719ead2dccf74">
+        <rect x="0" y="0" width="84" height="56" rx="8" fill="#999999"/>
+        <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(21.9739 69.958)">cr +0.00</text>
+        <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(22.5347 85.3418)">#999999</text>
+      </g>
+      <g transform="translate(282)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="914d4ef27ce61545">
+        <rect x="0" y="0" width="84" height="56" rx="8" fill="#cf7e99"/>
+        <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(21.9739 69.958)">cr +0.15</text>
+        <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(24.207 85.3418)">#cf7e99</text>
+      </g>
+      <g transform="translate(376)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="3129b34030a450ed">
+        <rect x="0" y="0" width="84" height="56" rx="8" fill="#ff6299"/>
+        <text fill="#334155" font-family="Arial, Helvetica, sans-serif" font-size="11" transform="translate(21.9739 69.958)">cr +0.30</text>
+        <text fill="#64748b" font-family="Arial, Helvetica, sans-serif" font-size="10" transform="translate(25.4082 85.3418)">#ff6299</text>
+      </g>
+    </g>
+  </g>
+</svg>

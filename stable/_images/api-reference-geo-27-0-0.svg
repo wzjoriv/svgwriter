@@ -1,6 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="114.2857" viewBox="-8 -8 56 32" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <g vecscript:component="__docs__.Tag" vecscript:params="{&quot;text&quot;:&quot;Sale&quot;,&quot;parts&quot;:{&quot;plate&quot;:{&quot;fill&quot;:&quot;tomato&quot;}}}" vecscript:hash="b27edebc06927f81">
-    <rect x="0" y="0" width="40" height="16" rx="8" fill="tomato"/>
-    <text fill="white" transform="translate(3.9805 13.7188)">Sale</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="40.2252" viewBox="-11.1511 -18.2842 152.0647 30.5842" version="1.1">
+  <style id="sb63c14_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.sb63c14_role-map-text { fill:#1f2933;stroke:#ffffff;stroke-opacity:0.85;stroke-width:2px;stroke-linejoin:round;paint-order:stroke;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px }
+.sb63c14_role-map-furniture { fill:#1f2933;stroke:#1f2933;stroke-width:1px }
+.sb63c14_role-map-furniture-light { fill:#ffffff;stroke:#1f2933;stroke-width:1px }</style>
+  <g vecscript:component="geo.scale_bar" vecscript:params="{&quot;distance&quot;:500,&quot;unit&quot;:&quot;m&quot;,&quot;size&quot;:120,&quot;segments&quot;:4}" vecscript:hash="54a7a8d21538d127">
+    <g>
+      <rect x="0" y="0" width="30" height="4" style="stroke-width:0.6" fill="#1f2933" stroke="#1f2933" class="sb63c14_role-map-furniture" stroke-width="0.6"/>
+      <rect x="30" y="0" width="30" height="4" style="stroke-width:0.6" fill="#ffffff" stroke="#1f2933" class="sb63c14_role-map-furniture-light" stroke-width="0.6"/>
+      <rect x="60" y="0" width="30" height="4" style="stroke-width:0.6" fill="#1f2933" stroke="#1f2933" class="sb63c14_role-map-furniture" stroke-width="0.6"/>
+      <rect x="90" y="0" width="30" height="4" style="stroke-width:0.6" fill="#ffffff" stroke="#1f2933" class="sb63c14_role-map-furniture-light" stroke-width="0.6"/>
+    </g>
+    <g>
+      <text x="0" y="-3" text-anchor="middle" fill="#1f2933" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2px" stroke-linejoin="round" paint-order="stroke" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" class="sb63c14_role-map-text">0</text>
+      <text x="120" y="-3" text-anchor="middle" fill="#1f2933" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2px" stroke-linejoin="round" paint-order="stroke" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" class="sb63c14_role-map-text">500 m</text>
+    </g>
   </g>
 </svg>

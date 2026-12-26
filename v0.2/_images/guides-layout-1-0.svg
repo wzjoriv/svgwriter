@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="316" height="38.4062" viewBox="-8 -8 316 38.4062" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s0024eb_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s0024eb_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s0024eb_role-lettering { fill:#1f2933 }</style>
+  <g>
+    <g transform="translate(0.5 0.5)">
+      <rect x="0" y="0" width="46.6777" height="21.4062" class="s0024eb_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="12" transform="translate(10 14.8633)" class="s0024eb_role-lettering" fill="#1f2933">Back</text>
+    </g>
+    <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+    <g transform="translate(193.127 0.5)">
+      <rect x="0" y="0" width="47.3516" height="21.4062" class="s0024eb_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="12" transform="translate(10 14.8633)" class="s0024eb_role-lettering" fill="#1f2933">Save</text>
+    </g>
+    <g transform="translate(247.4785 0.5)">
+      <rect x="0" y="0" width="52.0215" height="21.4062" class="s0024eb_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="12" transform="translate(10 14.8633)" class="s0024eb_role-lettering" fill="#1f2933">Share</text>
+    </g>
+  </g>
+</svg>

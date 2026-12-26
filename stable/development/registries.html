@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">0.1.0</span>
+  <span class="sidebar-versions-label">0.2.0</span>
   <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -507,7 +507,7 @@ walk through writing entries of each kind; this page is the map.</p>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['default', 'paper', 'print']
 35 formats
-&lt;function glow at 0x7fe703205940&gt;
+&lt;function glow at 0x7f781d222020&gt;
 </pre></div>
 </div>
 <p>The catalogs you browse (<code class="docutils literal notranslate"><span class="pre">vs.themes</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.formats</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.filters</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.effects</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.components</span></code>,
@@ -549,7 +549,7 @@ walk through writing entries of each kind; this page is the map.</p>
 <span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">effect</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"ember"</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function ember at 0x7fe6e897ba60&gt;
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>&lt;function ember at 0x7f78089c51c0&gt;
 </pre></div>
 </div>
 <p>A taken name raises <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming the function or module that owns it, built-ins included;
@@ -725,47 +725,52 @@ access stays flat (<code class="docutils literal notranslate"><span class="pre">
 <td><p><code class="docutils literal notranslate"><span class="pre">doc.save(&quot;x.ext&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">Document.open</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.formats</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/export.html#your-own-formats"><span class="std std-ref">Your own formats</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.mesh_format</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.map_provider</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">vs.geo.MapProvider</span></code> subclass: a source of map data with its <code class="docutils literal notranslate"><span class="pre">attribution</span></code> and <code class="docutils literal notranslate"><span class="pre">download</span></code> (<code class="docutils literal notranslate"><span class="pre">&#64;vs.registry.map_provider(name=)</span></code>); the built-in <code class="docutils literal notranslate"><span class="pre">osm</span></code> (OpenStreetMap through osmnx)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vs.geo.place(query,</span> <span class="pre">provider=)</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.geo.fetch(query,</span> <span class="pre">provider=)</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.geo.providers</span></code></p></td>
+<td><p><a class="reference internal" href="../guides/maps.html#other-map-providers"><span class="std std-ref">Other map providers</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.mesh_format</span></code></p></td>
 <td><p>an <code class="docutils literal notranslate"><span class="pre">vs.scene3d.MeshFormat</span></code> subclass: a 3D model file format with its extensions, <code class="docutils literal notranslate"><span class="pre">recognizes</span></code>, <code class="docutils literal notranslate"><span class="pre">read</span></code> and <code class="docutils literal notranslate"><span class="pre">write</span></code> (<code class="docutils literal notranslate"><span class="pre">&#64;vs.registry.mesh_format(name=)</span></code>); the built-in <code class="docutils literal notranslate"><span class="pre">glb</span></code>, <code class="docutils literal notranslate"><span class="pre">gltf</span></code>, <code class="docutils literal notranslate"><span class="pre">obj</span></code>, <code class="docutils literal notranslate"><span class="pre">stl</span></code>, <code class="docutils literal notranslate"><span class="pre">ply</span></code> and <code class="docutils literal notranslate"><span class="pre">off</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">vs.scene3d.load(path)</span></code>, <code class="docutils literal notranslate"><span class="pre">node.save(path)</span></code>, <code class="docutils literal notranslate"><span class="pre">node.export(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.scene3d.formats</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/3d.html#model-files"><span class="std std-ref">Model files</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.converter</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.converter</span></code></p></td>
 <td><p>an <code class="docutils literal notranslate"><span class="pre">vs.formats.Converter</span></code> subclass, for Python objects you don’t own</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.Document.from_object(obj)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.to_object(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.draw_on(target)</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.converters</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/python-objects.html#your-own-classes"><span class="std std-ref">Your own classes</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.renderer</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.renderer</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">f(document,</span> <span class="pre">seconds)</span></code> returning PNG bytes or an RGBA array</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">animate</span> <span class="pre">--renderer</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.renderers</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/extending/formats.html#renderers"><span class="std std-ref">Renderers</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.renderer3d</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.renderer3d</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">f(job)</span></code> turning an <code class="docutils literal notranslate"><span class="pre">vs.scene3d.renderers.RenderJob</span></code> (world, camera, size, options) into an <code class="docutils literal notranslate"><span class="pre">vs.scene3d.renderers.RenderResult</span></code> (the view’s children); the built-in <code class="docutils literal notranslate"><span class="pre">vector</span></code> and <code class="docutils literal notranslate"><span class="pre">raster</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">View3D(renderer=name)</span></code>, saved views, <code class="docutils literal notranslate"><span class="pre">vs.scene3d.renderers</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/3d.html#renderers"><span class="std std-ref">Renderers</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.video_backend</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.video_backend</span></code></p></td>
 <td><p>an <code class="docutils literal notranslate"><span class="pre">vs.video.VideoBackend</span></code>: a way to write frames into video files, read them back, or both, for the suffixes it names (<code class="docutils literal notranslate"><span class="pre">vs.registry.video_backend.register(backend)</span></code>); the built-in <code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code>, <code class="docutils literal notranslate"><span class="pre">pyav</span></code>, <code class="docutils literal notranslate"><span class="pre">webcodecs</span></code> and <code class="docutils literal notranslate"><span class="pre">builtin</span></code></p></td>
 <td><p>every <code class="docutils literal notranslate"><span class="pre">encoder=</span></code> and <code class="docutils literal notranslate"><span class="pre">decoder=</span></code>: <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;x.mp4&quot;)</span></code>, <code class="docutils literal notranslate"><span class="pre">to_video()</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.video.Footage</span></code>; <code class="docutils literal notranslate"><span class="pre">vs.video.backends</span></code>, <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">doctor</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/scenes-and-video.html#choosing-a-video-backend"><span class="std std-ref">Choosing a video backend</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.clipboard_format</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.clipboard_format</span></code></p></td>
 <td><p>an <code class="docutils literal notranslate"><span class="pre">vs.clipboard.ClipboardFormat</span></code>: a MIME type and its names on Windows, macOS and Linux, filled by the Format with that MIME type, by a Format in another envelope (<code class="docutils literal notranslate"><span class="pre">format=</span></code>, <code class="docutils literal notranslate"><span class="pre">options=</span></code>, <code class="docutils literal notranslate"><span class="pre">wrap=</span></code>, <code class="docutils literal notranslate"><span class="pre">unwrap=</span></code>) or by a writer and reader of its own (<code class="docutils literal notranslate"><span class="pre">write=</span></code>, <code class="docutils literal notranslate"><span class="pre">read=</span></code>); <code class="docutils literal notranslate"><span class="pre">platforms=()</span></code> for entries written only when named, such as the Excalidraw and draw.io data that share the plain-text slot</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">vs.clipboard.copy</span></code>, <code class="docutils literal notranslate"><span class="pre">clip.to(T)</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.clipboard.known</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/extending/formats.html#the-clipboard"><span class="std std-ref">Clipboard entries</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.font</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.font</span></code></p></td>
 <td><p>font families from files, folders or bytes (<code class="docutils literal notranslate"><span class="pre">vs.registry.font(path,</span> <span class="pre">name=None)</span></code>); <code class="docutils literal notranslate"><span class="pre">DejaVu</span> <span class="pre">Sans</span></code> is built in</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">font_family=</span></code>; measuring, outlines and PNG, PDF and EPS text; <code class="docutils literal notranslate"><span class="pre">vs.fonts</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/text.html#registering-fonts-by-name"><span class="std std-ref">Registering fonts by name</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.color_space</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.color_space</span></code></p></td>
 <td><p>an <code class="docutils literal notranslate"><span class="pre">vs.types.ColorSpaceDefinition</span></code>: conversions to and from CIE XYZ (D65) and channel names (<code class="docutils literal notranslate"><span class="pre">vs.registry.color_space(name,</span> <span class="pre">to_xyz=,</span> <span class="pre">from_xyz=,</span> <span class="pre">channels=)</span></code>), or a 3-channel ICC profile (<code class="docutils literal notranslate"><span class="pre">profile=</span></code>)</p></td>
 <td><p>every <code class="docutils literal notranslate"><span class="pre">space=</span></code>: <code class="docutils literal notranslate"><span class="pre">Color(...,</span> <span class="pre">space=)</span></code>, <code class="docutils literal notranslate"><span class="pre">color.to(name)</span></code>, <code class="docutils literal notranslate"><span class="pre">mix</span></code>, <code class="docutils literal notranslate"><span class="pre">tint</span></code>, <code class="docutils literal notranslate"><span class="pre">shade</span></code>, <code class="docutils literal notranslate"><span class="pre">convert_array</span></code>; <code class="docutils literal notranslate"><span class="pre">vs.colors.spaces</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/colors.html#your-own-color-spaces-and-profiles"><span class="std std-ref">Your own color spaces and profiles</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.profile</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.profile</span></code></p></td>
 <td><p>an ICC profile: a path, bytes or <code class="docutils literal notranslate"><span class="pre">lcms2.Profile</span></code>, read on first use (<code class="docutils literal notranslate"><span class="pre">vs.registry.profile(name,</span> <span class="pre">profile)</span></code>)</p></td>
 <td><p>every <code class="docutils literal notranslate"><span class="pre">profile=</span></code> and <code class="docutils literal notranslate"><span class="pre">icc=</span></code>: <code class="docutils literal notranslate"><span class="pre">Color(...,</span> <span class="pre">profile=)</span></code>, <code class="docutils literal notranslate"><span class="pre">color.to(profile=)</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.save(...,</span> <span class="pre">icc=)</span></code>, PDF/X output intents; <code class="docutils literal notranslate"><span class="pre">vs.colors.profiles</span></code></p></td>
 <td><p><a class="reference internal" href="../guides/colors.html#your-own-color-spaces-and-profiles"><span class="std std-ref">Your own color spaces and profiles</span></a></p></td>
@@ -931,26 +936,31 @@ new built-in wants a name an example uses, rename the example.</p>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/formats/export/_diagram/__init__.py"><code class="docutils literal notranslate"><span class="pre">vecscript/formats/export/_diagram/__init__.py</span></code></a> (4), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/formats/export/_drawio/__init__.py"><code class="docutils literal notranslate"><span class="pre">vecscript/formats/export/_drawio/__init__.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/formats/export/_geo/__init__.py"><code class="docutils literal notranslate"><span class="pre">vecscript/formats/export/_geo/__init__.py</span></code></a> (2), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/formats/export/_html.py"><code class="docutils literal notranslate"><span class="pre">vecscript/formats/export/_html.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/formats/export/_metafile/__init__.py"><code class="docutils literal notranslate"><span class="pre">vecscript/formats/export/_metafile/__init__.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/formats/export/_office/__init__.py"><code class="docutils literal notranslate"><span class="pre">vecscript/formats/export/_office/__init__.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/formats/export/_plotter/__init__.py"><code class="docutils literal notranslate"><span class="pre">vecscript/formats/export/_plotter/__init__.py</span></code></a> (4), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/formats/export/_raster/__init__.py"><code class="docutils literal notranslate"><span class="pre">vecscript/formats/export/_raster/__init__.py</span></code></a> (8), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/formats/export/_raster/_tiff.py"><code class="docutils literal notranslate"><span class="pre">vecscript/formats/export/_raster/_tiff.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/formats/export/_scene/__init__.py"><code class="docutils literal notranslate"><span class="pre">vecscript/formats/export/_scene/__init__.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/formats/export/_svg.py"><code class="docutils literal notranslate"><span class="pre">vecscript/formats/export/_svg.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/formats/export/_text.py"><code class="docutils literal notranslate"><span class="pre">vecscript/formats/export/_text.py</span></code></a> (2), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/formats/export/_vector/__init__.py"><code class="docutils literal notranslate"><span class="pre">vecscript/formats/export/_vector/__init__.py</span></code></a> (3), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/formats/export/_video.py"><code class="docutils literal notranslate"><span class="pre">vecscript/formats/export/_video.py</span></code></a> (1)</p></td>
 </tr>
 <tr class="row-odd"><td><p>platform</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.map_provider</span></code></p></td>
+<td><p>1</p></td>
+<td><p><a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/library/geo/_osm_provider.py"><code class="docutils literal notranslate"><span class="pre">vecscript/library/geo/_osm_provider.py</span></code></a></p></td>
+</tr>
+<tr class="row-even"><td><p>platform</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.mesh_format</span></code></p></td>
 <td><p>6</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/library/scene3d/formats/_gltf.py"><code class="docutils literal notranslate"><span class="pre">vecscript/library/scene3d/formats/_gltf.py</span></code></a> (2), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/library/scene3d/formats/_obj.py"><code class="docutils literal notranslate"><span class="pre">vecscript/library/scene3d/formats/_obj.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/library/scene3d/formats/_off.py"><code class="docutils literal notranslate"><span class="pre">vecscript/library/scene3d/formats/_off.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/library/scene3d/formats/_ply.py"><code class="docutils literal notranslate"><span class="pre">vecscript/library/scene3d/formats/_ply.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/library/scene3d/formats/_stl.py"><code class="docutils literal notranslate"><span class="pre">vecscript/library/scene3d/formats/_stl.py</span></code></a> (1)</p></td>
 </tr>
-<tr class="row-even"><td><p>platform</p></td>
+<tr class="row-odd"><td><p>platform</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.profile</span></code></p></td>
 <td><p>3</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/model/color/_registry.py"><code class="docutils literal notranslate"><span class="pre">vecscript/model/color/_registry.py</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>platform</p></td>
+<tr class="row-even"><td><p>platform</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.renderer</span></code></p></td>
 <td><p>1</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/motion/video/_animation.py"><code class="docutils literal notranslate"><span class="pre">vecscript/motion/video/_animation.py</span></code></a></p></td>
 </tr>
-<tr class="row-even"><td><p>platform</p></td>
+<tr class="row-odd"><td><p>platform</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.renderer3d</span></code></p></td>
 <td><p>2</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/library/scene3d/renderers/__init__.py"><code class="docutils literal notranslate"><span class="pre">vecscript/library/scene3d/renderers/__init__.py</span></code></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>platform</p></td>
+<tr class="row-even"><td><p>platform</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">vs.registry.video_backend</span></code></p></td>
 <td><p>4</p></td>
 <td><p><a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/motion/video/_ffmpeg.py"><code class="docutils literal notranslate"><span class="pre">vecscript/motion/video/_ffmpeg.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/motion/video/_pyav.py"><code class="docutils literal notranslate"><span class="pre">vecscript/motion/video/_pyav.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/motion/video/_webcodecs.py"><code class="docutils literal notranslate"><span class="pre">vecscript/motion/video/_webcodecs.py</span></code></a> (1), <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/vecscript/motion/video/_write.py"><code class="docutils literal notranslate"><span class="pre">vecscript/motion/video/_write.py</span></code></a> (1)</p></td>
@@ -1032,7 +1042,7 @@ new built-in wants a name an example uses, rename the example.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

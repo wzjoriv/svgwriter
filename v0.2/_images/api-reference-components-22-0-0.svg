@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="497" height="195" viewBox="-8.5 -8.5 497 195" version="1.1">
+  <style id="s8e9fa5_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s8e9fa5_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s8e9fa5_role-mockup-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s8e9fa5_role-mockup-screen { fill:#ffffff;stroke:none }
+.s8e9fa5_role-mockup-chrome { fill:#edeeef;stroke:none }
+.s8e9fa5_role-mockup-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.s8e9fa5_role-mockup-control { fill:#bcbfc2;stroke:none }
+.s8e9fa5_role-code-prompt { fill:#18623a;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:700 }
+.s8e9fa5_role-code-output { fill:#575e66;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+/* theme scopes */
+.s8e9fa5_theme-default-dark.s8e9fa5_theme-default-dark.s8e9fa5_role-scope { fill:#e5e7eb;color:#e5e7eb }
+.s8e9fa5_theme-default-dark.s8e9fa5_theme-default-dark.s8e9fa5_role-code { fill:#e5e7eb;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.s8e9fa5_theme-default-dark.s8e9fa5_theme-default-dark.s8e9fa5_role-mockup-edge { fill:none;stroke:#515662;stroke-width:1px }
+.s8e9fa5_theme-default-dark.s8e9fa5_theme-default-dark.s8e9fa5_role-mockup-screen { fill:#111827;stroke:none }
+.s8e9fa5_theme-default-dark.s8e9fa5_theme-default-dark.s8e9fa5_role-mockup-chrome { fill:#222937;stroke:none }
+.s8e9fa5_theme-default-dark.s8e9fa5_theme-default-dark.s8e9fa5_role-mockup-text { fill:#e5e7eb;color:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.s8e9fa5_theme-default-dark.s8e9fa5_theme-default-dark.s8e9fa5_role-mockup-control { fill:#515662;stroke:none }
+.s8e9fa5_theme-default-dark.s8e9fa5_theme-default-dark.s8e9fa5_role-code-prompt { fill:#80e1a5;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:700 }
+.s8e9fa5_theme-default-dark.s8e9fa5_theme-default-dark.s8e9fa5_role-code-output { fill:#b0b3ba;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }</style>
+  <defs>
+    <clipPath id="s8e9fa5_clipPath1">
+      <rect x="0" y="0" width="480" height="178" rx="10"/>
+    </clipPath>
+    <clipPath id="s8e9fa5_clipPath2">
+      <rect x="0" y="38" width="480" height="140"/>
+    </clipPath>
+  </defs>
+  <g vecscript:color-scheme="dark" class="s8e9fa5_role-scope s8e9fa5_theme-default-dark" fill="#e5e7eb" color="#e5e7eb">
+    <rect x="0" y="0" width="480" height="178" rx="10" class="s8e9fa5_role-mockup-chrome" fill="#edeeef" stroke="none"/>
+    <g clip-path="url(#s8e9fa5_clipPath1)">
+      <g clip-path="url(#s8e9fa5_clipPath2)">
+        <rect x="0" y="38" width="480" height="140" class="s8e9fa5_role-mockup-screen" fill="#ffffff" stroke="none"/>
+        <g transform="translate(0 38)">
+          <g>
+            <g vecscript:component="code_block" vecscript:params="{&quot;code&quot;:&quot;$ pip install vecscript\nInstalled vecscript\n$ &quot;,&quot;language&quot;:null,&quot;line_numbers&quot;:false,&quot;start&quot;:1,&quot;prompt&quot;:&quot;$ &quot;,&quot;highlight&quot;:{&quot;$tuple&quot;:[]},&quot;padding&quot;:14.0,&quot;line_height&quot;:1.45,&quot;tab_size&quot;:4,&quot;background&quot;:false,&quot;corner_radius&quot;:null,&quot;min_width&quot;:0.0}" vecscript:hash="9baf56e95fbd79dc">
+              <g class="s8e9fa5_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
+                <rect x="0" y="0" width="221.8604" height="88.9" fill="none" stroke="none"/>
+                <text x="14" y="29.05" xml:space="preserve"><tspan class="s8e9fa5_role-code-prompt" fill="#18623a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="700">$ </tspan>pip install vecscript</text>
+                <text x="14" y="49.35" xml:space="preserve"><tspan class="s8e9fa5_role-code-output" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">Installed vecscript</tspan></text>
+                <text x="14" y="69.65" xml:space="preserve"><tspan class="s8e9fa5_role-code-prompt" fill="#18623a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="700">$ </tspan></text>
+              </g>
+            </g>
+            <rect x="30.8574" y="56.35" width="8.4" height="16.8" class="s8e9fa5_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400"/>
+          </g>
+        </g>
+      </g>
+      <rect x="0" y="37" width="480" height="1" class="s8e9fa5_role-mockup-control" fill="#bcbfc2" stroke="none"/>
+      <g>
+        <g class="s8e9fa5_role-mockup-control" fill="#bcbfc2" stroke="none">
+          <circle cx="20" cy="19" r="6"/>
+          <circle cx="40" cy="19" r="6"/>
+          <circle cx="60" cy="19" r="6"/>
+        </g>
+        <text x="240" y="23.55" style="font-size:13px;text-anchor:middle" class="s8e9fa5_role-mockup-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0" text-anchor="middle">zsh</text>
+      </g>
+    </g>
+    <rect x="0" y="0" width="480" height="178" rx="10" class="s8e9fa5_role-mockup-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
+  </g>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="230.334" height="52.4" viewBox="6.6631 -8 230.334 52.4" version="1.1">
+  <style id="s29c4f8_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s29c4f8_role-ui-muted { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s29c4f8_role-ui-primary-soft { fill:#e2efee;stroke:none;color:#0f766e }
+.s29c4f8_role-ui-primary-ink { fill:#145f5c;stroke:none;color:#145f5c;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
+  <g>
+    <rect x="86.3447" y="0" width="78.5723" height="36.4" rx="7" class="s29c4f8_role-ui-primary-soft" fill="#e2efee" stroke="none" color="#0f766e"/>
+    <g>
+      <text x="43.1724" y="23.1" style="font-size:14px;text-anchor:middle" class="s29c4f8_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle">Overview</text>
+      <text x="125.6309" y="23.1" style="font-size:14px;text-anchor:middle;font-weight:bold" class="s29c4f8_role-ui-primary-ink" fill="#145f5c" stroke="none" color="#145f5c" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle" font-weight="bold">Activity</text>
+      <text x="204.21" y="23.1" style="font-size:14px;text-anchor:middle" class="s29c4f8_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle">Settings</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="300" height="60" viewBox="0 0 300 60" version="1.1">
+  <style id="s8db198_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s8db198_role-arrow-line { fill:none;stroke:#1f2933;stroke-width:2px }</style>
+  <defs>
+    <marker id="s8db198_marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <polygon points="0,0 10,5 0,10" fill="teal"/>
+    </marker>
+    <symbol id="s8db198_icon-arrows-right" viewBox="0 0 24 24">
+      <path d="M4.5 12 L19.5 12"/>
+      <path d="M13 5.5 L19.5 12 L13 18.5"/>
+    </symbol>
+    <marker id="s8db198_marker2" viewBox="2.4943 3.4905 19.0113 17.0095" fill="currentColor" refX="12" refY="11.9953" orient="auto" markerWidth="5" markerHeight="4.4735" color="crimson">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;ui.heart&quot;,&quot;filled&quot;:true}" vecscript:hash="2dfd8d6c8310fec5">
+        <use width="24" height="24" xlink:href="#s8db198_icon-ui-heart-filled"/>
+      </g>
+    </marker>
+    <symbol id="s8db198_icon-ui-heart-filled" viewBox="0 0 24 24">
+      <path d="M12 19.5 L4.79 12.15 A4.5 4.5 0 1 1 12 6.94 A4.5 4.5 0 1 1 19.21 12.15 Z" fill="currentColor"/>
+    </symbol>
+  </defs>
+  <path d="M10 30 L80 30 M71.3397 35 L80 30 M71.3397 25 L80 30" style="fill:none;stroke:teal;stroke-width:2" class="s8db198_role-arrow-line" fill="none" stroke="teal" stroke-width="2"/>
+  <line x1="110" y1="30" x2="170" y2="30" marker-end="url(#s8db198_marker1)" stroke="teal" stroke-width="2"/>
+  <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="teal" transform="translate(190 14)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;arrows.right&quot;,&quot;size&quot;:32,&quot;color&quot;:&quot;teal&quot;}" vecscript:hash="41aa1806ebdebbe8">
+    <use width="32" height="32" xlink:href="#s8db198_icon-arrows-right"/>
+  </g>
+  <line x1="240" y1="30" x2="280" y2="30" marker-end="url(#s8db198_marker2)" stroke="crimson" stroke-width="2"/>
+</svg>

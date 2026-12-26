@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="134.4262" viewBox="-8 -8 61 41" version="1.1">
+  <style type="text/css">.sc0a4da_filtered-1{filter:url(#sc0a4da_filter1)}</style>
+  <style id="sc0a4da_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.sc0a4da_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <defs>
+    <filter id="sc0a4da_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="sc0a4da_feGaussianBlur1" in="SourceAlpha" stdDeviation="1" result="feGaussianBlur1-out"/>
+      <feOffset id="sc0a4da_feOffset1" in="feGaussianBlur1-out" dx="3" dy="3" result="feOffset1-out"/>
+      <feFlood id="sc0a4da_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="sc0a4da_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="sc0a4da_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:40,&quot;height&quot;:20}" vecscript:hash="e7532901796146b1">
+    <rect x="0" y="0" width="40" height="20" class="sc0a4da_filtered-1"/>
+  </g>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-8 -8 96 96" version="1.1">
+  <style type="text/css">.sdfa81c_filtered-1{filter:url(#sdfa81c_filter1)}.sdfa81c_filtered-2{filter:url(#sdfa81c_filter1)}</style>
+  <g>
+    <filter id="sdfa81c_filter1" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feFlood id="sdfa81c_feFlood1" width="2" height="2" flood-color="black" result="feFlood1-out"/>
+      <feComposite id="sdfa81c_feComposite1" width="8" height="8" in="feFlood1-out" in2="feFlood1-out" operator="over" result="feComposite1-out"/>
+      <feTile id="sdfa81c_feTile1" in="feComposite1-out" result="feTile1-out"/>
+      <feOffset id="sdfa81c_feOffset1" in="feTile1-out" dx="3" dy="3" result="feOffset1-out"/>
+      <feGaussianBlur id="sdfa81c_feGaussianBlur1" in="feOffset1-out" stdDeviation="2.8" result="feGaussianBlur1-out"/>
+      <feComponentTransfer id="sdfa81c_feComponentTransfer1" in="feGaussianBlur1-out" result="feComponentTransfer1-out">
+        <feFuncA type="linear" slope="24.9314" intercept="-1.0986"/>
+      </feComponentTransfer>
+      <feColorMatrix id="sdfa81c_feColorMatrix1" in="SourceGraphic" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -0.2126 -0.7152 -0.0722 0 1" result="feColorMatrix1-out"/>
+      <feComposite id="sdfa81c_feComposite2" in="feComponentTransfer1-out" in2="feColorMatrix1-out" operator="arithmetic" k2="0.5" k3="0.5" result="feComposite2-out"/>
+      <feComponentTransfer id="sdfa81c_feComponentTransfer2" in="feComposite2-out" result="feComponentTransfer2-out">
+        <feFuncA type="linear" slope="40" intercept="-19.5"/>
+      </feComponentTransfer>
+      <feFlood id="sdfa81c_feFlood2" flood-color="navy" flood-opacity="1" result="feFlood2-out"/>
+      <feComposite id="sdfa81c_feComposite3" in="feFlood2-out" in2="feComponentTransfer2-out" operator="in" result="feComposite3-out"/>
+      <feComposite in="feComposite3-out" in2="SourceAlpha" operator="in"/>
+    </filter>
+    <rect x="0" y="0" width="80" height="80" fill="none"/>
+    <circle cx="40" cy="40" r="20" fill="steelblue" class="sdfa81c_filtered-1"/>
+    <text x="40" y="47.2" fill="white" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="20" font-weight="bold" text-anchor="middle" class="sdfa81c_filtered-2">Aa</text>
+  </g>
+</svg>

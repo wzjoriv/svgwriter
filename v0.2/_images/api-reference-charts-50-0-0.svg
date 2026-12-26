@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="233.5" height="233.5" viewBox="63.25 -6.75 233.5 233.5" version="1.1">
+  <style id="s1d934a_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s1d934a_role-chart-series-1 { fill:#0f766e;stroke:none }
+.s1d934a_role-chart-series-2 { fill:#4f46e5;stroke:none }
+.s1d934a_role-chart-series-3 { fill:#fbbf24;stroke:none }
+.s1d934a_role-chart-edge { stroke:#ffffff;stroke-width:1.5px }</style>
+  <g vecscript:component="charts.pie" vecscript:params="{&quot;data&quot;:[1,1,2],&quot;labels&quot;:null,&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;hole&quot;:0.0,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;names&quot;:false,&quot;start&quot;:0.0,&quot;format&quot;:null,&quot;caption&quot;:null,&quot;colors&quot;:null}" vecscript:hash="daf7a13477e1ba43">
+    <g>
+      <path d="M180 2 A108 108 0 0 1 288 110 L180 110 Z" fill="#0f766e" stroke="#ffffff" class="s1d934a_role-chart-series-1 s1d934a_role-chart-edge" stroke-width="1.5px"/>
+      <path d="M288 110 A108 108 0 0 1 180 218 L180 110 Z" fill="#4f46e5" stroke="#ffffff" class="s1d934a_role-chart-series-2 s1d934a_role-chart-edge" stroke-width="1.5px"/>
+      <path d="M180 218 A108 108 0 0 1 180 2 L180 110 Z" fill="#fbbf24" stroke="#ffffff" class="s1d934a_role-chart-series-3 s1d934a_role-chart-edge" stroke-width="1.5px"/>
+    </g>
+  </g>
+</svg>

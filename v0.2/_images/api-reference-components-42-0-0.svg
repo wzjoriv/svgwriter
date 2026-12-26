@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="200" viewBox="-8 -8 56 56" version="1.1">
+  <style id="s588ec2_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s588ec2_role-ui-success-soft { fill:#e3f0e8;stroke:none;color:#15803d }
+.s588ec2_role-ui-success-ink { fill:#1a5939;stroke:none;color:#1a5939;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
+  <g>
+    <circle cx="20" cy="20" r="20" class="s588ec2_role-ui-success-soft" fill="#e3f0e8" stroke="none" color="#15803d"/>
+    <text x="20" y="25.6" style="font-size:16px;text-anchor:middle;font-weight:bold" class="s588ec2_role-ui-success-ink" fill="#1a5939" stroke="none" color="#1a5939" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16.0" text-anchor="middle" font-weight="bold">GH</text>
+  </g>
+</svg>

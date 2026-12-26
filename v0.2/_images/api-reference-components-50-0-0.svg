@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="96.3645" viewBox="-7.0635 -4.3318 53.4814 25.7686" version="1.1">
+  <style id="s93fbdd_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s93fbdd_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
+  <g vecscript:component="ui.breadcrumbs" vecscript:params="{&quot;items&quot;:[&quot;Home&quot;],&quot;separator&quot;:&quot;chevron&quot;}" vecscript:hash="adb94b81e397ac3c">
+    <g>
+      <text x="0" y="13.3" style="font-size:14px;font-weight:bold" class="s93fbdd_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold">Home</text>
+    </g>
+    <g/>
+  </g>
+</svg>

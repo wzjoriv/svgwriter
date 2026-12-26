@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="216" height="31.4074" viewBox="-8 -8.5 216 31.4074" version="1.1">
+  <style id="s7715ec_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s7715ec_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
+.s7715ec_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }</style>
+  <g vecscript:component="charts.axis" vecscript:params="{&quot;domain&quot;:[&quot;a&quot;,&quot;b&quot;,&quot;c&quot;],&quot;size&quot;:200.0,&quot;side&quot;:&quot;bottom&quot;,&quot;scale&quot;:&quot;linear&quot;,&quot;ticks&quot;:5,&quot;grid&quot;:0.0,&quot;label&quot;:null,&quot;format&quot;:null,&quot;baseline&quot;:true,&quot;nice&quot;:true,&quot;label_every&quot;:null}" vecscript:hash="f21de0a467ca8f2b">
+    <line x1="0" y1="0" x2="200" y2="0" fill="none" stroke="#575e66" stroke-width="1px" class="s7715ec_role-chart-axis"/>
+    <text x="33.3333" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s7715ec_role-chart-tick">a</text>
+    <text x="100" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s7715ec_role-chart-tick">b</text>
+    <text x="166.6667" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s7715ec_role-chart-tick">c</text>
+  </g>
+</svg>

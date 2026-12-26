@@ -198,7 +198,7 @@
   <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">0.1.0</span>
+  <span class="sidebar-versions-label">0.2.0</span>
   <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
@@ -743,7 +743,7 @@ under <code class="docutils literal notranslate"><span class="pre">vs.registry.&
 <p id="module-vecscript.library.registry">Registries of presets, one per kind, each preset found by name.</p>
 <p>Every kind is a registry: animations (keyframe and per-frame), shapes, patterns, filters, gradients, markers,
 effects, interactions, path effects, interpolators, converters, renderers, 3D shapes (<code class="docutils literal notranslate"><span class="pre">shape3d</span></code>),
-materials, 3D model file formats (<code class="docutils literal notranslate"><span class="pre">mesh_format</span></code>) and 3D renderers (<code class="docutils literal notranslate"><span class="pre">renderer3d</span></code>) register by decorator (bare, or with <code class="docutils literal notranslate"><span class="pre">name=</span></code> and <code class="docutils literal notranslate"><span class="pre">replace=</span></code>), themes, project presets and formats by a call with
+materials, 3D model file formats (<code class="docutils literal notranslate"><span class="pre">mesh_format</span></code>), map data providers (<code class="docutils literal notranslate"><span class="pre">map_provider</span></code>) and 3D renderers (<code class="docutils literal notranslate"><span class="pre">renderer3d</span></code>) register by decorator (bare, or with <code class="docutils literal notranslate"><span class="pre">name=</span></code> and <code class="docutils literal notranslate"><span class="pre">replace=</span></code>), themes, project presets and formats by a call with
 the instance (<code class="docutils literal notranslate"><span class="pre">vs.registry.theme(theme)</span></code>; a <a class="reference internal" href="formats.html#vecscript.formats.Format" title="vecscript.formats.Format"><code class="xref py py-class docutils literal notranslate"><span class="pre">Format</span></code></a> subclass registers itself), sizes by a call (<code class="docutils literal notranslate"><span class="pre">vs.registry.size(name,</span> <span class="pre">width,</span> <span class="pre">height)</span></code>), color spaces by a call
 (<code class="docutils literal notranslate"><span class="pre">vs.registry.color_space(name,</span> <span class="pre">to_xyz=,</span> <span class="pre">from_xyz=,</span> <span class="pre">channels=)</span></code>), clipboard formats by a call
 (<code class="docutils literal notranslate"><span class="pre">vs.registry.clipboard_format(mime,</span> <span class="pre">windows=,</span> <span class="pre">format=,</span> <span class="pre">wrap=)</span></code>), ICC profiles by a call
@@ -1008,7 +1008,7 @@ is a path, bytes or profile.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

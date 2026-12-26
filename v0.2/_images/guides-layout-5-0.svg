@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="238.0183" height="103.75" viewBox="0 0 238.0183 103.75" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s6da904_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s6da904_role-overlay { fill:#ffffff;stroke:#d7d8da;stroke-width:1px }
+.s6da904_role-shape { fill:#0f766e;stroke:none }
+.s6da904_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }
+.s6da904_role-lettering { fill:#1f2933 }</style>
+  <defs/>
+  <g>
+    <g transform="translate(20.5 20.5)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:12,&quot;fill&quot;:&quot;white&quot;,&quot;stroke&quot;:&quot;#d4d4d8&quot;,&quot;stroke_width&quot;:1,&quot;corner_radius&quot;:10,&quot;gap&quot;:4}" vecscript:hash="ff28e6ea4729599d">
+      <rect x="0" y="0" width="58.248" height="55.9297" rx="10" fill="white" stroke="#d4d4d8" stroke-width="1"/>
+      <text font-size="14" transform="translate(12 24.6738)" class="s6da904_role-lettering" fill="#1f2933">Inbox</text>
+      <text font-size="11" transform="translate(12 41.5986)" class="s6da904_role-lettering" fill="#1f2933">3 new</text>
+    </g>
+    <g transform="translate(99.748 20.5)">
+      <rect x="0" y="0" width="59.1406" height="61.75" class="s6da904_role-overlay" fill="#ffffff" stroke="#d7d8da" stroke-width="1px"/>
+      <text transform="translate(10 24.4844)" class="s6da904_role-lettering" fill="#1f2933">Open</text>
+      <text transform="translate(10 48.3594)" class="s6da904_role-lettering" fill="#1f2933">Save</text>
+    </g>
+    <g transform="translate(179.3887 20)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:6,&quot;fill&quot;:&quot;white&quot;,&quot;corner_radius&quot;:4}" vecscript:hash="b015a90c8e7ba7f3">
+      <rect x="0" y="0" width="38.6296" height="37.3262" rx="4" fill="white"/>
+      <polygon points="0,-14 3.5267,-4.8541 13.3148,-4.3262 5.7063,1.8541 8.229,11.3262 0,6 -8.229,11.3262 -5.7063,1.8541 -13.3148,-4.3262 -3.5267,-4.8541" class="s6da904_role-shape" transform="translate(19.3148 20)" fill="#0f766e" stroke="none"/>
+    </g>
+  </g>
+</svg>

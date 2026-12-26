@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="210.3555" height="51.8125" viewBox="-0.5 -0.5 210.3555 51.8125" version="1.1">
+  <style type="text/css">.s4a2fcd_filtered-1{filter:url(#s4a2fcd_filter1)}</style>
+  <style id="s4a2fcd_vecscript-theme" type="text/css" vecscript:sheet-theme="paper">.s4a2fcd_role-surface { fill:#f3ecdf;stroke:none }
+.s4a2fcd_role-title { fill:#8c4a2f;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:24px;font-weight:700 }
+/* theme scopes */
+.s4a2fcd_theme-dracula.s4a2fcd_theme-dracula.s4a2fcd_role-surface { fill:#44475a;stroke:none }
+.s4a2fcd_theme-dracula.s4a2fcd_theme-dracula.s4a2fcd_role-scope { fill:#f8f8f2;color:#f8f8f2 }
+.s4a2fcd_theme-dracula.s4a2fcd_theme-dracula.s4a2fcd_role-title { fill:#bd93f9;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }</style>
+  <defs>
+    <filter id="s4a2fcd_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s4a2fcd_feGaussianBlur1" in="SourceAlpha" stdDeviation="5" result="feGaussianBlur1-out"/>
+      <feFlood id="s4a2fcd_feFlood1" flood-color="#bd93f9" flood-opacity="0.35" result="feFlood1-out"/>
+      <feComposite id="s4a2fcd_feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g>
+    <rect x="0" y="0" width="85.3125" height="50.5781" style="stroke:#8c4a2f" class="s4a2fcd_role-surface" fill="#f3ecdf" stroke="#8c4a2f"/>
+    <text class="s4a2fcd_role-title" transform="translate(12 33.3867)" fill="#8c4a2f" stroke="none" font-family="Georgia, 'Times New Roman', serif" font-size="24px" font-weight="700">Paper</text>
+  </g>
+  <g transform="translate(97.3125)" vecscript:theme="dracula" class="s4a2fcd_role-scope s4a2fcd_theme-dracula" fill="#f8f8f2" color="#f8f8f2">
+    <rect x="0" y="0" width="112.043" height="50.8125" class="s4a2fcd_role-surface s4a2fcd_theme-dracula" style="stroke:#bd93f9" fill="#44475a" stroke="#bd93f9"/>
+    <text class="s4a2fcd_role-title s4a2fcd_theme-dracula s4a2fcd_filtered-1" transform="translate(12 33.7266)" fill="#bd93f9" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="24px" font-weight="700">Dracula</text>
+  </g>
+</svg>

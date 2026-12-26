@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="141.6058" viewBox="-8.5 -8.5 137 97" version="1.1">
+  <style type="text/css">.s4363d6_filtered-1{filter:url(#s4363d6_filter1)}</style>
+  <defs>
+    <filter id="s4363d6_filter1" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence id="s4363d6_feTurbulence1" baseFrequency="0.0156 0.0156" numOctaves="5" seed="0" stitchTiles="stitch" type="fractalNoise" result="feTurbulence1-out"/>
+      <feColorMatrix id="s4363d6_feColorMatrix1" in="feTurbulence1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 0 0 0" result="feColorMatrix1-out"/>
+      <feComponentTransfer id="s4363d6_feComponentTransfer1" in="feColorMatrix1-out" result="feComponentTransfer1-out">
+        <feFuncA type="linear" slope="3.2" intercept="-1.35"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="feComponentTransfer1-out" operator="in"/>
+    </filter>
+  </defs>
+  <g>
+    <pattern id="s4363d6_pattern1" x="0" y="0" width="512" height="512" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="512" height="512" fill="#4a8fd8"/>
+      <rect x="0" y="0" width="512" height="512" fill="#ffffff" class="s4363d6_filtered-1"/>
+    </pattern>
+    <rect x="0" y="0" width="120" height="80" fill="url(#s4363d6_pattern1) #4a8fd8" stroke="#bbbbbb" stroke-width="1"/>
+  </g>
+</svg>

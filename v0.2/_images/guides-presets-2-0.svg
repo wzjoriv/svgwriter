@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="402" height="118" viewBox="0 0 402 118" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s60bca9_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s60bca9_role-lettering { fill:#1f2933 }</style>
+  <defs>
+    <linearGradient id="s60bca9_linearGradient1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="navy"/>
+      <stop offset="1" stop-color="gold"/>
+    </linearGradient>
+    <linearGradient id="s60bca9_linearGradient2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0ea5e9"/>
+      <stop offset="1" stop-color="#f0f9ff"/>
+    </linearGradient>
+    <linearGradient id="s60bca9_linearGradient3">
+      <stop offset="0" stop-color="crimson"/>
+      <stop offset="0.5" stop-color="crimson" stop-opacity="0.2"/>
+      <stop offset="1" stop-color="crimson"/>
+    </linearGradient>
+    <radialGradient id="s60bca9_radialGradient1" fx="0.3" fy="0.3">
+      <stop offset="0" stop-color="white"/>
+      <stop offset="1" stop-color="teal"/>
+    </radialGradient>
+    <linearGradient id="s60bca9_linearGradient4" x2="0.25" spreadMethod="reflect">
+      <stop offset="0" stop-color="tomato"/>
+      <stop offset="1" stop-color="gold"/>
+    </linearGradient>
+  </defs>
+  <g vecscript:component="grid" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]}],&quot;padding&quot;:6,&quot;columns&quot;:5,&quot;gap&quot;:{&quot;$tuple&quot;:[10,6]},&quot;justify&quot;:&quot;center&quot;}" vecscript:hash="ead2bb6e682ab2ea">
+    <rect x="0" y="0" width="70" height="50" rx="6" fill="url(#s60bca9_linearGradient1) #806c40" transform="translate(6 6)"/>
+    <rect x="0" y="0" width="70" height="50" rx="6" fill="url(#s60bca9_linearGradient2) #7fcff4" transform="translate(86 6)"/>
+    <rect x="0" y="0" width="70" height="50" rx="6" fill="url(#s60bca9_linearGradient3) #dc143c" transform="translate(166 6)"/>
+    <rect x="0" y="0" width="70" height="50" rx="6" fill="url(#s60bca9_radialGradient1) #80c0c0" transform="translate(246 6)"/>
+    <rect x="0" y="0" width="70" height="50" rx="6" fill="url(#s60bca9_linearGradient4) #ff9d24" transform="translate(326 6)"/>
+    <text font-size="10" transform="translate(19.3203 71.0527)" class="s60bca9_role-lettering" fill="#1f2933">horizontal</text>
+    <text font-size="10" transform="translate(105.1626 71.0527)" class="s60bca9_role-lettering" fill="#1f2933">vertical</text>
+    <text font-size="10" transform="translate(176.2686 71.0527)" class="s60bca9_role-lettering" fill="#1f2933">from_stops</text>
+    <text font-size="10" transform="translate(254.042 71.0527)" class="s60bca9_role-lettering" fill="#1f2933">radial, focus</text>
+    <text font-size="10" transform="translate(347.3843 71.0527)" class="s60bca9_role-lettering" fill="#1f2933">reflect</text>
+  </g>
+</svg>

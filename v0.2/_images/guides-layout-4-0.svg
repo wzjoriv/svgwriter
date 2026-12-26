@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="111.8644" viewBox="-8 -8 118 66" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s06b838_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s06b838_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s06b838_role-lettering { fill:#1f2933 }</style>
+  <g>
+    <g transform="translate(0.5 0.5)">
+      <rect x="0" y="0" width="36" height="23" class="s06b838_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="10" transform="translate(9.9385 13.0527)" class="s06b838_role-lettering" fill="#1f2933">Tab</text>
+    </g>
+    <g transform="translate(39.5 0.5)">
+      <rect x="0" y="0" width="23" height="23" class="s06b838_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="10" transform="translate(7.6108 13.0527)" class="s06b838_role-lettering" fill="#1f2933">Q</text>
+    </g>
+    <g transform="translate(65.5 0.5)">
+      <rect x="0" y="0" width="23" height="23" class="s06b838_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="10" transform="translate(6.7808 13.0527)" class="s06b838_role-lettering" fill="#1f2933">W</text>
+    </g>
+    <g transform="translate(0.5 26.5)">
+      <rect x="0" y="0" width="42.5" height="23" class="s06b838_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="10" transform="translate(9.5776 13.0527)" class="s06b838_role-lettering" fill="#1f2933">Caps</text>
+    </g>
+    <g transform="translate(46 26.5)">
+      <rect x="0" y="0" width="23" height="23" class="s06b838_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="10" transform="translate(8.165 13.0527)" class="s06b838_role-lettering" fill="#1f2933">A</text>
+    </g>
+    <g transform="translate(72 26.5)">
+      <rect x="0" y="0" width="29.5" height="23" class="s06b838_role-box" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <text font-size="10" transform="translate(2.7993 13.0527)" class="s06b838_role-lettering" fill="#1f2933">Enter</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="420" height="170" viewBox="0 0 420 170" version="1.1">
+  <style id="s9b89ed_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s9b89ed_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s9b89ed_role-ui-muted { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s9b89ed_role-ui-track { fill:#dddfe0;stroke:none;color:#dddfe0 }
+.s9b89ed_role-ui-field { fill:#ffffff;stroke:#bcbfc2;stroke-width:1px }
+.s9b89ed_role-ui-line { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s9b89ed_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }
+.s9b89ed_role-ui-primary-on { fill:#ffffff;stroke:none;color:#ffffff;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s9b89ed_role-ui-primary-soft { fill:#e2efee;stroke:none;color:#0f766e }
+.s9b89ed_role-ui-primary-ink { fill:#145f5c;stroke:none;color:#145f5c;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s9b89ed_role-ui-primary-edge { fill:none;stroke:#0f766e;color:#0f766e;stroke-width:1px }</style>
+  <g transform="translate(16 16)">
+    <line x1="0" y1="35.9" x2="243.5029" y2="35.9" class="s9b89ed_role-ui-line" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
+    <rect x="86.3447" y="34.4" width="78.5723" height="2" class="s9b89ed_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+    <g>
+      <text x="43.1724" y="23.1" style="font-size:14px;text-anchor:middle" class="s9b89ed_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle">Overview</text>
+      <text x="125.6309" y="23.1" style="font-size:14px;text-anchor:middle;font-weight:bold" class="s9b89ed_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle" font-weight="bold">Activity</text>
+      <text x="204.21" y="23.1" style="font-size:14px;text-anchor:middle" class="s9b89ed_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle">Settings</text>
+    </g>
+  </g>
+  <g transform="translate(51.6586 65.2445)" vecscript:component="ui.breadcrumbs" vecscript:params="{&quot;items&quot;:[&quot;Home&quot;,&quot;Projects&quot;,&quot;Poster&quot;],&quot;separator&quot;:&quot;chevron&quot;}" vecscript:hash="1869f34b51a97676">
+    <g>
+      <text x="0" y="13.3" style="font-size:14px" class="s9b89ed_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Home</text>
+      <text x="57.2247" y="13.3" style="font-size:14px" class="s9b89ed_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Projects</text>
+      <text x="127.677" y="13.3" style="font-size:14px;font-weight:bold" class="s9b89ed_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold">Poster</text>
+    </g>
+    <g>
+      <path d="M45.0447 3.92 L49.5247 8.4 L45.0447 12.88" style="fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round" class="s9b89ed_role-ui-muted" fill="none" color="#575e66" stroke="currentColor" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M115.497 3.92 L119.977 8.4 L115.497 12.88" style="fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round" class="s9b89ed_role-ui-muted" fill="none" color="#575e66" stroke="currentColor" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g transform="translate(-1.0721 101.4498)" vecscript:component="ui.steps" vecscript:params="{&quot;steps&quot;:[&quot;Cart&quot;,&quot;Shipping&quot;,&quot;Payment&quot;,&quot;Done&quot;],&quot;current&quot;:2,&quot;spacing&quot;:null,&quot;tone&quot;:&quot;primary&quot;}" vecscript:hash="36a9daa1c2cf1b18">
+    <g>
+      <line x1="27.3034" y1="13.3" x2="82.9794" y2="13.3" style="stroke:currentColor;stroke-width:2;stroke-linecap:round" class="s9b89ed_role-ui-primary" fill="#0f766e" stroke="currentColor" color="#0f766e" stroke-width="2.0" stroke-linecap="round"/>
+      <line x1="109.5794" y1="13.3" x2="165.2554" y2="13.3" style="stroke:currentColor;stroke-width:2;stroke-linecap:round" class="s9b89ed_role-ui-primary" fill="#0f766e" stroke="currentColor" color="#0f766e" stroke-width="2.0" stroke-linecap="round"/>
+      <line x1="191.8554" y1="13.3" x2="247.5313" y2="13.3" style="stroke:currentColor;stroke-width:2;stroke-linecap:round" class="s9b89ed_role-ui-track" fill="#dddfe0" stroke="currentColor" color="#dddfe0" stroke-width="2.0" stroke-linecap="round"/>
+    </g>
+    <g>
+      <g>
+        <circle cx="14.0034" cy="13.3" r="13.3" class="s9b89ed_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+        <path d="M9.3857 13.7948 L12.6841 16.9282 L18.6212 10.0016" style="fill:none;stroke:currentColor;stroke-width:2.52;stroke-linecap:round;stroke-linejoin:round" class="s9b89ed_role-ui-primary-on" fill="none" stroke="currentColor" color="#ffffff" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" stroke-width="2.52" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g>
+        <circle cx="96.2794" cy="13.3" r="13.3" class="s9b89ed_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+        <path d="M91.6616 13.7948 L94.96 16.9282 L100.897 10.0016" style="fill:none;stroke:currentColor;stroke-width:2.52;stroke-linecap:round;stroke-linejoin:round" class="s9b89ed_role-ui-primary-on" fill="none" stroke="currentColor" color="#ffffff" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" stroke-width="2.52" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g>
+        <circle cx="178.5554" cy="13.3" r="13.3" class="s9b89ed_role-ui-primary-soft" fill="#e2efee" stroke="none" color="#0f766e"/>
+        <circle cx="178.5554" cy="13.3" r="12.3" style="stroke-width:2" class="s9b89ed_role-ui-primary-edge" fill="none" stroke="#0f766e" color="#0f766e" stroke-width="2.0"/>
+        <text x="178.5554" y="18.2" style="font-size:14px;text-anchor:middle;font-weight:bold" class="s9b89ed_role-ui-primary-ink" fill="#145f5c" stroke="none" color="#145f5c" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle" font-weight="bold">3</text>
+      </g>
+      <g>
+        <circle cx="260.8313" cy="13.3" r="12.8" class="s9b89ed_role-ui-field" fill="#ffffff" stroke="#bcbfc2" stroke-width="1px"/>
+        <text x="260.8313" y="18.2" style="font-size:14px;text-anchor:middle" class="s9b89ed_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle">4</text>
+      </g>
+    </g>
+    <g>
+      <text x="14.0034" y="48.3" style="font-size:14px;text-anchor:middle" class="s9b89ed_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle">Cart</text>
+      <text x="96.2794" y="48.3" style="font-size:14px;text-anchor:middle" class="s9b89ed_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle">Shipping</text>
+      <text x="178.5554" y="48.3" style="font-size:14px;text-anchor:middle;font-weight:bold" class="s9b89ed_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle" font-weight="bold">Payment</text>
+      <text x="260.8313" y="48.3" style="font-size:14px;text-anchor:middle" class="s9b89ed_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" text-anchor="middle">Done</text>
+    </g>
+  </g>
+</svg>

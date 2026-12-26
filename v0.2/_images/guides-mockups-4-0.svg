@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="958" height="225.2734" viewBox="-30 -30 958 225.2734" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style type="text/css">.s4dae2d_filtered-1{filter:url(#s4dae2d_filter1)}.s4dae2d_filtered-2{filter:url(#s4dae2d_filter1)}</style>
+  <style id="s4dae2d_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s4dae2d_role-card { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
+.s4dae2d_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }
+.s4dae2d_role-lettering { fill:#1f2933 }
+.s4dae2d_role-caption { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
+.s4dae2d_role-mockup-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s4dae2d_role-mockup-screen { fill:#ffffff;stroke:none }
+.s4dae2d_role-mockup-chrome { fill:#edeeef;stroke:none }
+.s4dae2d_role-mockup-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.s4dae2d_role-mockup-icon { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.s4dae2d_role-mockup-control { fill:#bcbfc2;stroke:none }
+/* theme scopes */
+.s4dae2d_theme-default-dark.s4dae2d_theme-default-dark.s4dae2d_role-card { fill:#1f2937;stroke:#3d4451;stroke-width:1px }
+.s4dae2d_theme-default-dark.s4dae2d_theme-default-dark.s4dae2d_role-filter-shadow { flood-color:#000000;flood-opacity:0.6 }
+.s4dae2d_theme-default-dark.s4dae2d_theme-default-dark.s4dae2d_role-lettering { fill:#e5e7eb }
+.s4dae2d_theme-default-dark.s4dae2d_theme-default-dark.s4dae2d_role-scope { fill:#e5e7eb;color:#e5e7eb }
+.s4dae2d_theme-default-dark.s4dae2d_theme-default-dark.s4dae2d_role-caption { fill:#b0b3ba;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
+.s4dae2d_theme-default-dark.s4dae2d_theme-default-dark.s4dae2d_role-mockup-edge { fill:none;stroke:#515662;stroke-width:1px }
+.s4dae2d_theme-default-dark.s4dae2d_theme-default-dark.s4dae2d_role-mockup-screen { fill:#111827;stroke:none }
+.s4dae2d_theme-default-dark.s4dae2d_theme-default-dark.s4dae2d_role-mockup-chrome { fill:#222937;stroke:none }
+.s4dae2d_theme-default-dark.s4dae2d_theme-default-dark.s4dae2d_role-mockup-text { fill:#e5e7eb;color:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.s4dae2d_theme-default-dark.s4dae2d_theme-default-dark.s4dae2d_role-mockup-icon { fill:#b0b3ba;color:#b0b3ba;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.s4dae2d_theme-default-dark.s4dae2d_theme-default-dark.s4dae2d_role-mockup-control { fill:#515662;stroke:none }</style>
+  <defs>
+    <clipPath id="s4dae2d_clipPath5">
+      <rect x="0" y="0" width="428" height="164.2734" rx="10"/>
+    </clipPath>
+    <clipPath id="s4dae2d_clipPath6">
+      <rect x="0" y="38" width="428" height="126.2734"/>
+    </clipPath>
+    <clipPath id="s4dae2d_clipPath3">
+      <rect x="0" y="0" width="428" height="164.2734" rx="10"/>
+    </clipPath>
+    <clipPath id="s4dae2d_clipPath4">
+      <rect x="0" y="38" width="428" height="126.2734"/>
+    </clipPath>
+    <symbol id="s4dae2d_icon-ui-minus" viewBox="0 0 24 24">
+      <path d="M5 12 H19"/>
+    </symbol>
+    <symbol id="s4dae2d_icon-layout-maximize" viewBox="0 0 24 24">
+      <rect x="5" y="5" width="14" height="14" rx="1.5"/>
+    </symbol>
+    <symbol id="s4dae2d_icon-ui-close" viewBox="0 0 24 24">
+      <path d="M6 6 L18 18 M18 6 L6 18"/>
+    </symbol>
+    <filter id="s4dae2d_filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s4dae2d_feGaussianBlur1" in="SourceAlpha" stdDeviation="0.75" result="feGaussianBlur1-out"/>
+      <feOffset id="s4dae2d_feOffset1" in="feGaussianBlur1-out" dx="0" dy="0.5" result="feOffset1-out"/>
+      <feColorMatrix id="s4dae2d_feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
+      <feFlood id="s4dae2d_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s4dae2d_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="s4dae2d_feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="s4dae2d_feGaussianBlur2" in="SourceAlpha" stdDeviation="2.5" result="feGaussianBlur2-out"/>
+      <feOffset id="s4dae2d_feOffset2" in="feGaussianBlur2-out" dx="0" dy="2" result="feOffset2-out"/>
+      <feFlood id="s4dae2d_feFlood2" flood-opacity="0.2" flood-color="#1f2933" class="s4dae2d_role-filter-shadow" result="feFlood2-out"/>
+      <feComposite id="s4dae2d_feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="feComposite2-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g>
+    <g transform="translate(0.5 0.5)">
+      <g rx="8" class="s4dae2d_role-card s4dae2d_filtered-1" fill="#f4f6f8" stroke="#d2d5d7" stroke-width="1px">
+        <rect x="0" y="0" width="428" height="164.2734" rx="10" class="s4dae2d_role-mockup-chrome" fill="#edeeef" stroke="none"/>
+      </g>
+      <g clip-path="url(#s4dae2d_clipPath5)">
+        <g clip-path="url(#s4dae2d_clipPath6)">
+          <rect x="0" y="38" width="428" height="126.2734" class="s4dae2d_role-mockup-screen" fill="#ffffff" stroke="none"/>
+          <g transform="translate(0 38)">
+            <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:24,&quot;width&quot;:428,&quot;gap&quot;:14}" vecscript:hash="77ca6d38e6173d4d">
+              <g transform="translate(24 24)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:380}" vecscript:hash="1a3c12ee1f51bba6">
+                <text font-size="15" transform="translate(0 13.5791)" class="s4dae2d_role-lettering" fill="#1f2933">Theme</text>
+                <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+                <text style="font-size:15px" class="s4dae2d_role-caption" transform="translate(347.4731 13.5791)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15px" font-weight="400">Light</text>
+              </g>
+              <g transform="translate(24 54.7578)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:380}" vecscript:hash="a657332581289f97">
+                <text font-size="15" transform="translate(0 13.5791)" class="s4dae2d_role-lettering" fill="#1f2933">Font size</text>
+                <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+                <text style="font-size:15px" class="s4dae2d_role-caption" transform="translate(363.3154 13.5791)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15px" font-weight="400">14</text>
+              </g>
+              <g transform="translate(24 85.5156)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:380}" vecscript:hash="b25d391bb62f9ccb">
+                <text font-size="15" transform="translate(0 13.5791)" class="s4dae2d_role-lettering" fill="#1f2933">Autosave</text>
+                <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+                <text style="font-size:15px" class="s4dae2d_role-caption" transform="translate(359.9902 13.5791)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15px" font-weight="400">On</text>
+              </g>
+            </g>
+          </g>
+        </g>
+        <rect x="0" y="37" width="428" height="1" class="s4dae2d_role-mockup-control" fill="#bcbfc2" stroke="none"/>
+        <g>
+          <g class="s4dae2d_role-mockup-control" fill="#bcbfc2" stroke="none">
+            <circle cx="20" cy="19" r="6"/>
+            <circle cx="40" cy="19" r="6"/>
+            <circle cx="60" cy="19" r="6"/>
+          </g>
+          <text x="214" y="23.55" style="font-size:13px;text-anchor:middle" class="s4dae2d_role-mockup-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0" text-anchor="middle">Settings</text>
+        </g>
+      </g>
+      <rect x="0" y="0" width="428" height="164.2734" rx="10" class="s4dae2d_role-mockup-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
+    </g>
+    <g vecscript:color-scheme="dark" transform="translate(469.5 0.5)" class="s4dae2d_role-scope s4dae2d_theme-default-dark" fill="#e5e7eb" color="#e5e7eb">
+      <g rx="8" class="s4dae2d_role-card s4dae2d_filtered-2" fill="#f4f6f8" stroke="#d2d5d7" stroke-width="1px">
+        <rect x="0" y="0" width="428" height="164.2734" rx="10" class="s4dae2d_role-mockup-chrome" fill="#edeeef" stroke="none"/>
+      </g>
+      <g clip-path="url(#s4dae2d_clipPath3)">
+        <g clip-path="url(#s4dae2d_clipPath4)">
+          <rect x="0" y="38" width="428" height="126.2734" class="s4dae2d_role-mockup-screen" fill="#ffffff" stroke="none"/>
+          <g transform="translate(0 38)">
+            <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:24,&quot;width&quot;:428,&quot;gap&quot;:14}" vecscript:hash="114b9aad1357463d">
+              <g transform="translate(24 24)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:380}" vecscript:hash="9a7871f3366752c0">
+                <text font-size="15" transform="translate(0 13.5791)" class="s4dae2d_role-lettering s4dae2d_theme-default-dark" fill="#e5e7eb">Theme</text>
+                <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+                <text style="font-size:15px" class="s4dae2d_role-caption s4dae2d_theme-default-dark" transform="translate(348.3301 13.5791)" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15px" font-weight="400">Dark</text>
+              </g>
+              <g transform="translate(24 54.7578)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:380}" vecscript:hash="a657332581289f97">
+                <text font-size="15" transform="translate(0 13.5791)" class="s4dae2d_role-lettering s4dae2d_theme-default-dark" fill="#e5e7eb">Font size</text>
+                <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+                <text style="font-size:15px" class="s4dae2d_role-caption s4dae2d_theme-default-dark" transform="translate(363.3154 13.5791)" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15px" font-weight="400">14</text>
+              </g>
+              <g transform="translate(24 85.5156)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:380}" vecscript:hash="b25d391bb62f9ccb">
+                <text font-size="15" transform="translate(0 13.5791)" class="s4dae2d_role-lettering s4dae2d_theme-default-dark" fill="#e5e7eb">Autosave</text>
+                <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+                <text style="font-size:15px" class="s4dae2d_role-caption s4dae2d_theme-default-dark" transform="translate(359.9902 13.5791)" fill="#b0b3ba" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="15px" font-weight="400">On</text>
+              </g>
+            </g>
+          </g>
+        </g>
+        <rect x="0" y="37" width="428" height="1" class="s4dae2d_role-mockup-control" fill="#bcbfc2" stroke="none"/>
+        <g>
+          <g class="s4dae2d_role-mockup-icon" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400">
+            <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(307 13)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;ui.minus&quot;,&quot;size&quot;:12.0,&quot;stroke_width&quot;:2.5}" vecscript:hash="5afab52a2d16942a">
+              <use width="12" height="12" xlink:href="#s4dae2d_icon-ui-minus"/>
+            </g>
+            <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(353 13)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;layout.maximize&quot;,&quot;size&quot;:12.0,&quot;stroke_width&quot;:2.5}" vecscript:hash="5afab52a2d16942a">
+              <use width="12" height="12" xlink:href="#s4dae2d_icon-layout-maximize"/>
+            </g>
+            <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(399 13)" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;ui.close&quot;,&quot;size&quot;:12.0,&quot;stroke_width&quot;:2.5}" vecscript:hash="5afab52a2d16942a">
+              <use width="12" height="12" xlink:href="#s4dae2d_icon-ui-close"/>
+            </g>
+          </g>
+          <text x="14" y="23.55" style="font-size:13px" class="s4dae2d_role-mockup-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0">Settings</text>
+        </g>
+      </g>
+      <rect x="0" y="0" width="428" height="164.2734" rx="10" class="s4dae2d_role-mockup-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="113.0435" viewBox="-8 -8 46 26" version="1.1">
+  <g vecscript:component="cascade" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;offset&quot;:{&quot;$tuple&quot;:[20,0]},&quot;seed&quot;:586518357}" vecscript:hash="44cb8af398abc095">
+    <rect x="0" y="0" width="10" height="10"/>
+    <rect x="0" y="0" width="10" height="10" transform="translate(20)"/>
+  </g>
+</svg>

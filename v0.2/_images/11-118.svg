@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="520" height="420" viewBox="0 0 520 420" version="1.1" font-family="sans-serif">
+  <defs>
+    <marker id="s76e22d_marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <polygon points="0,0 10,5 0,10" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="520" height="420" fill="#f8fafc"/>
+  <g id="s76e22d_g1" transform="translate(119.2173 24)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[10,16]},&quot;fill&quot;:&quot;#dcfce7&quot;,&quot;stroke&quot;:&quot;#0369a1&quot;,&quot;stroke_width&quot;:1.5,&quot;corner_radius&quot;:20}" vecscript:hash="6905b7e65d1050b6">
+    <rect x="0" y="0" width="61.5654" height="35.6406" rx="20" fill="#dcfce7" stroke="#0369a1" stroke-width="1.5"/>
+    <text fill="#0c4a6e" font-family="Arial, Helvetica, sans-serif" font-size="14" transform="translate(16 22.6738)">Start</text>
+  </g>
+  <g id="s76e22d_g2" transform="translate(90.0449 95.6406)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[10,16]},&quot;fill&quot;:&quot;#e0f2fe&quot;,&quot;stroke&quot;:&quot;#0369a1&quot;,&quot;stroke_width&quot;:1.5,&quot;corner_radius&quot;:6}" vecscript:hash="e5100b37738fb746">
+    <rect x="0" y="0" width="119.9102" height="35.6406" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+    <text fill="#0c4a6e" font-family="Arial, Helvetica, sans-serif" font-size="14" transform="translate(16 22.6738)">Fill in the form</text>
+  </g>
+  <g id="s76e22d_g3" transform="translate(80 167.2812)">
+    <polygon points="70,0 140,40 70,80 0,40" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+    <text fill="#78350f" font-family="Arial, Helvetica, sans-serif" font-size="14" transform="translate(36.1519 43.7051)">Complete?</text>
+  </g>
+  <g id="s76e22d_g4" transform="translate(290 189.4609)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[10,16]},&quot;fill&quot;:&quot;#e0f2fe&quot;,&quot;stroke&quot;:&quot;#0369a1&quot;,&quot;stroke_width&quot;:1.5,&quot;corner_radius&quot;:6}" vecscript:hash="ea39cc3d8efd5ff7">
+    <rect x="0" y="0" width="75.5859" height="35.6406" rx="6" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.5"/>
+    <text fill="#0c4a6e" font-family="Arial, Helvetica, sans-serif" font-size="14" transform="translate(16 22.6738)">Send it</text>
+  </g>
+  <g id="s76e22d_g6" transform="translate(295.0586 265.1016)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[10,16]},&quot;fill&quot;:&quot;#dcfce7&quot;,&quot;stroke&quot;:&quot;#0369a1&quot;,&quot;stroke_width&quot;:1.5,&quot;corner_radius&quot;:20}" vecscript:hash="9cba62d65b88347a">
+    <rect x="0" y="0" width="65.4688" height="35.6406" rx="20" fill="#dcfce7" stroke="#0369a1" stroke-width="1.5"/>
+    <text fill="#0c4a6e" font-family="Arial, Helvetica, sans-serif" font-size="14" transform="translate(16 22.6738)">Done</text>
+  </g>
+  <g id="s76e22d_g5" transform="translate(95.8691 287.2812)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[10,16]},&quot;fill&quot;:&quot;#fee2e2&quot;,&quot;stroke&quot;:&quot;#0369a1&quot;,&quot;stroke_width&quot;:1.5,&quot;corner_radius&quot;:6}" vecscript:hash="fdd6377e8836822f">
+    <rect x="0" y="0" width="108.2617" height="35.6406" rx="6" fill="#fee2e2" stroke="#0369a1" stroke-width="1.5"/>
+    <text fill="#0c4a6e" font-family="Arial, Helvetica, sans-serif" font-size="14" transform="translate(16 22.6738)">Fix the gaps</text>
+  </g>
+  <path d="M150 59.6406 L150 95.6406" marker-end="url(#s76e22d_marker1)" fill="none" stroke="#334155" stroke-width="2" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#s76e22d_g1" inkscape:connection-end="#s76e22d_g2"/>
+  <path d="M150 131.2812 L150 167.2812" marker-end="url(#s76e22d_marker1)" fill="none" stroke="#334155" stroke-width="2" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#s76e22d_g2" inkscape:connection-end="#s76e22d_g3"/>
+  <path d="M220 207.2812 H255 V207.2812 H290" marker-end="url(#s76e22d_marker1)" fill="none" stroke="#334155" stroke-width="2" inkscape:connector-type="orthogonal" inkscape:connector-curvature="0" inkscape:connection-start="#s76e22d_g3" inkscape:connection-end="#s76e22d_g4"/>
+  <text transform="translate(242.7305 199.9141)">yes</text>
+  <path d="M150 247.2812 L150 287.2812" marker-end="url(#s76e22d_marker1)" fill="none" stroke="#334155" stroke-width="2" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#s76e22d_g3" inkscape:connection-end="#s76e22d_g5"/>
+  <text transform="translate(152.9453 271.4297)">no</text>
+  <path d="M327.793 225.1016 L327.793 265.1016" marker-end="url(#s76e22d_marker1)" fill="none" stroke="#334155" stroke-width="2" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#s76e22d_g4" inkscape:connection-end="#s76e22d_g6"/>
+  <path d="M95.8691 305.1016 C0.0046 305.1016 -5.8196 113.4609 90.0449 113.4609" marker-end="url(#s76e22d_marker1)" fill="none" stroke="#334155" stroke-width="2" inkscape:connector-type="polyline" inkscape:connector-curvature="1" inkscape:connection-start="#s76e22d_g5" inkscape:connection-end="#s76e22d_g2"/>
+</svg>

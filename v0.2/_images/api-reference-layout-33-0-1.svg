@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="92.8" height="56" viewBox="-6.4 -6.4 92.8 56" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="se60e19_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.se60e19_role-lettering { fill:#1f2933 }</style>
+  <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:80}" vecscript:hash="be592e2d8b4fcde8">
+    <g font-size="10" vecscript:component="text_block" vecscript:params="{&quot;text&quot;:&quot;a rather long caption under a picture&quot;}" vecscript:hash="ab3cf16abe2aee5b">
+      <text><tspan x="0" y="9.4668">a rather long</tspan><tspan x="0" y="21.4668">caption under a</tspan><tspan x="0" y="33.4668">picture</tspan></text>
+    </g>
+  </g>
+</svg>

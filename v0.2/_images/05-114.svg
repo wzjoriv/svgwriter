@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="540" height="120" viewBox="0 0 540 120" version="1.1">
+  <rect x="0" y="0" width="540" height="120" data-vecscript-background="true" fill="white"/>
+  <rect x="0" y="0" width="150" height="88" fill="none" stroke="#d6d3d1" stroke-dasharray="3 3" transform="translate(20 16)"/>
+  <g font-style="italic" font-family="Georgia, serif" font-size="14" transform="translate(20 24)" vecscript:component="text_block" vecscript:params="{&quot;width&quot;:150,&quot;text&quot;:&quot;The river does not hurry, yet it always arrives.&quot;,&quot;line_height&quot;:1.5,&quot;text_fill&quot;:&quot;#78350f&quot;}" vecscript:hash="ecc0620e866e7764">
+    <text fill="#78350f"><tspan x="0" y="15.3843">The river does not</tspan><tspan x="0" y="36.3843">hurry, yet it always</tspan><tspan x="0" y="57.3843">arrives.</tspan></text>
+  </g>
+  <rect x="0" y="0" width="150" height="88" fill="none" stroke="#d6d3d1" stroke-dasharray="3 3" transform="translate(195 16)"/>
+  <g font-style="italic" font-family="Georgia, serif" font-size="14" transform="translate(195 24)" vecscript:component="text_block" vecscript:params="{&quot;width&quot;:150,&quot;text&quot;:&quot;The river does not hurry, yet it always arrives.&quot;,&quot;line_height&quot;:1.5,&quot;align&quot;:&quot;center&quot;,&quot;text_fill&quot;:&quot;#78350f&quot;}" vecscript:hash="163093f93306b2aa">
+    <text fill="#78350f" text-anchor="middle"><tspan x="75" y="15.3843">The river does not</tspan><tspan x="75" y="36.3843">hurry, yet it always</tspan><tspan x="75" y="57.3843">arrives.</tspan></text>
+  </g>
+  <rect x="0" y="0" width="150" height="88" fill="none" stroke="#d6d3d1" stroke-dasharray="3 3" transform="translate(370 16)"/>
+  <g font-style="italic" font-family="Georgia, serif" font-size="14" transform="translate(370 24)" vecscript:component="text_block" vecscript:params="{&quot;width&quot;:150,&quot;text&quot;:&quot;The river does not hurry, yet it always arrives.&quot;,&quot;line_height&quot;:1.5,&quot;align&quot;:&quot;end&quot;,&quot;text_fill&quot;:&quot;#78350f&quot;}" vecscript:hash="f8c33d7fcd8facc0">
+    <text fill="#78350f" text-anchor="end"><tspan x="150" y="15.3843">The river does not</tspan><tspan x="150" y="36.3843">hurry, yet it always</tspan><tspan x="150" y="57.3843">arrives.</tspan></text>
+  </g>
+</svg>

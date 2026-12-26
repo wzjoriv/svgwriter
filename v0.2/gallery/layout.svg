@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="1048.1094" height="504.4688" viewBox="0 0 1048.1094 504.4688" version="1.1">
+  <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}],&quot;padding&quot;:48,&quot;fill&quot;:&quot;#e2e8f0&quot;,&quot;gap&quot;:24,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="23a7925c9531b7f1">
+    <rect x="0" y="0" width="1048.1094" height="504.4688" fill="#e2e8f0"/>
+    <g transform="translate(48 68)">
+      <svg width="259.1328" height="368.4688" viewBox="0 0 259.1328 368.4688">
+        <defs/>
+        <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:16,&quot;fill&quot;:&quot;background&quot;,&quot;corner_radius&quot;:20,&quot;gap&quot;:12,&quot;align&quot;:&quot;stretch&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#111827;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="2ff393f67412961d">
+          <rect x="0" y="0" width="259.1328" height="368.4688" rx="20" style="fill:#111827;stroke:none"/>
+          <g transform="translate(16 16)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[10,14]},&quot;fill&quot;:&quot;surface&quot;,&quot;corner_radius&quot;:10,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="2fa9e42e6ea142f4">
+            <rect x="0" y="0" width="227.1328" height="55.75" rx="10" style="fill:#1f2937;stroke:none"/>
+            <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+            <text style="font-size:32px;fill:#99f6e4;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:700" transform="translate(106.3672 38.9688)">1,234.5</text>
+          </g>
+          <g transform="translate(16 83.75)" vecscript:component="grid" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16],&quot;state&quot;:{&quot;span&quot;:[2,1,null,null]}},{&quot;$child&quot;:[17]},{&quot;$child&quot;:[18]}],&quot;columns&quot;:4,&quot;gap&quot;:8}" vecscript:hash="c2a9d41203cdb5d5">
+            <g transform="translate(0.5 0.5)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="436be2d357554bbf">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(17.6699 30.1055)">C</text>
+            </g>
+            <g transform="translate(59.2832 0.5)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="88b170b4a5513d2a">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.4033 30.1055)">±</text>
+            </g>
+            <g transform="translate(118.0664 0.5)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="e43927f0caa28cee">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(16 30.1055)">%</text>
+            </g>
+            <g transform="translate(176.3496)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="fc6f1fab6c7e8b58">
+              <rect x="0" y="0" width="50.7832" height="47.3438" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.9033 30.1055)">÷</text>
+            </g>
+            <g transform="translate(0.5 55.8438)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="d556c3a2fa25c39d">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.3301 30.1055)">7</text>
+            </g>
+            <g transform="translate(59.2832 55.8438)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="1d3ca8af623ac16e">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.3301 30.1055)">8</text>
+            </g>
+            <g transform="translate(118.0664 55.8438)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="4ee87ad1d93101cb">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.3301 30.1055)">9</text>
+            </g>
+            <g transform="translate(176.3496 55.3438)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="9251003dbdbe92e1">
+              <rect x="0" y="0" width="50.7832" height="47.3438" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.5518 30.1055)">×</text>
+            </g>
+            <g transform="translate(0.5 111.1875)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="d79112b77a65d7d2">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.3301 30.1055)">4</text>
+            </g>
+            <g transform="translate(59.2832 111.1875)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="a6f1a2093296b4f5">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.3301 30.1055)">5</text>
+            </g>
+            <g transform="translate(118.0664 111.1875)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="f8e55887f50b12ad">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.3301 30.1055)">6</text>
+            </g>
+            <g transform="translate(176.3496 110.6875)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="4170d7a4ad2fd329">
+              <rect x="0" y="0" width="50.7832" height="47.3438" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.5518 30.1055)">−</text>
+            </g>
+            <g transform="translate(0.5 166.5312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="e8d4f2d9a14af08a">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.3301 30.1055)">1</text>
+            </g>
+            <g transform="translate(59.2832 166.5312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="9b1ebe8b60e0f621">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.3301 30.1055)">2</text>
+            </g>
+            <g transform="translate(118.0664 166.5312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="973e896de43510a6">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.3301 30.1055)">3</text>
+            </g>
+            <g transform="translate(176.3496 166.0312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="335f67b0a6cd8c2a">
+              <rect x="0" y="0" width="50.7832" height="47.3438" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.5518 30.1055)">+</text>
+            </g>
+            <g transform="translate(0.5 221.875)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="09157b5b6f9a2b06">
+              <rect x="0" y="0" width="108.5664" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(48.7217 30.1055)">0</text>
+            </g>
+            <g transform="translate(118.0664 221.875)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="451fe6dca7d3a401">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(22.1133 30.1055)">.</text>
+            </g>
+            <g transform="translate(176.3496 221.375)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="3091f362fa2e0638">
+              <rect x="0" y="0" width="50.7832" height="47.3438" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.5518 30.1055)">=</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g transform="translate(331.1328 48)">
+      <svg width="293.1328" height="408.4688" viewBox="0 0 293.1328 408.4688">
+        <defs/>
+        <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:24,&quot;fill&quot;:&quot;background&quot;,&quot;corner_radius&quot;:20,&quot;gap&quot;:12,&quot;align&quot;:&quot;stretch&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#111827;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="18a3bc5b5f258eca">
+          <rect x="0" y="0" width="293.1328" height="408.4688" rx="20" style="fill:#111827;stroke:none"/>
+          <g transform="translate(24 24)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[10,14]},&quot;fill&quot;:&quot;surface&quot;,&quot;corner_radius&quot;:10,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="1eaa7ee092a678f6">
+            <rect x="0" y="0" width="245.1328" height="55.75" rx="10" style="fill:#1f2937;stroke:none"/>
+            <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+            <text style="font-size:32px;fill:#99f6e4;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:700" transform="translate(124.3672 38.9688)">1,234.5</text>
+          </g>
+          <g transform="translate(24 91.75)" vecscript:component="grid" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16],&quot;state&quot;:{&quot;span&quot;:[2,1,null,null]}},{&quot;$child&quot;:[17]},{&quot;$child&quot;:[18]}],&quot;columns&quot;:4,&quot;gap&quot;:14}" vecscript:hash="175a6c17da83da7a">
+            <g transform="translate(0.5 0.5)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="436be2d357554bbf">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(17.6699 30.1055)">C</text>
+            </g>
+            <g transform="translate(65.2832 0.5)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="88b170b4a5513d2a">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.4033 30.1055)">±</text>
+            </g>
+            <g transform="translate(130.0664 0.5)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="e43927f0caa28cee">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(16 30.1055)">%</text>
+            </g>
+            <g transform="translate(194.3496)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="fc6f1fab6c7e8b58">
+              <rect x="0" y="0" width="50.7832" height="47.3438" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.9033 30.1055)">÷</text>
+            </g>
+            <g transform="translate(0.5 61.8438)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="d556c3a2fa25c39d">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.3301 30.1055)">7</text>
+            </g>
+            <g transform="translate(65.2832 61.8438)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="1d3ca8af623ac16e">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.3301 30.1055)">8</text>
+            </g>
+            <g transform="translate(130.0664 61.8438)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="4ee87ad1d93101cb">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.3301 30.1055)">9</text>
+            </g>
+            <g transform="translate(194.3496 61.3438)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="9251003dbdbe92e1">
+              <rect x="0" y="0" width="50.7832" height="47.3438" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.5518 30.1055)">×</text>
+            </g>
+            <g transform="translate(0.5 123.1875)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="d79112b77a65d7d2">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.3301 30.1055)">4</text>
+            </g>
+            <g transform="translate(65.2832 123.1875)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="a6f1a2093296b4f5">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.3301 30.1055)">5</text>
+            </g>
+            <g transform="translate(130.0664 123.1875)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="f8e55887f50b12ad">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.3301 30.1055)">6</text>
+            </g>
+            <g transform="translate(194.3496 122.6875)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="4170d7a4ad2fd329">
+              <rect x="0" y="0" width="50.7832" height="47.3438" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.5518 30.1055)">−</text>
+            </g>
+            <g transform="translate(0.5 184.5312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="e8d4f2d9a14af08a">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.3301 30.1055)">1</text>
+            </g>
+            <g transform="translate(65.2832 184.5312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="9b1ebe8b60e0f621">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.3301 30.1055)">2</text>
+            </g>
+            <g transform="translate(130.0664 184.5312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="973e896de43510a6">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.3301 30.1055)">3</text>
+            </g>
+            <g transform="translate(194.3496 184.0312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="335f67b0a6cd8c2a">
+              <rect x="0" y="0" width="50.7832" height="47.3438" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.5518 30.1055)">+</text>
+            </g>
+            <g transform="translate(0.5 245.875)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="50aa7360be037590">
+              <rect x="0" y="0" width="114.5664" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(51.7217 30.1055)">0</text>
+            </g>
+            <g transform="translate(130.0664 245.875)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="451fe6dca7d3a401">
+              <rect x="0" y="0" width="49.7832" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(22.1133 30.1055)">.</text>
+            </g>
+            <g transform="translate(194.3496 245.375)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="3091f362fa2e0638">
+              <rect x="0" y="0" width="50.7832" height="47.3438" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(19.5518 30.1055)">=</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </g>
+    <g transform="translate(648.2656 48)">
+      <svg width="351.8438" height="408.4688" viewBox="0 0 351.8438 408.4688">
+        <defs/>
+        <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:24,&quot;fill&quot;:&quot;background&quot;,&quot;corner_radius&quot;:20,&quot;gap&quot;:12,&quot;align&quot;:&quot;stretch&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#111827;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="7fda03f7c6d25c42">
+          <rect x="0" y="0" width="351.8438" height="408.4688" rx="20" style="fill:#111827;stroke:none"/>
+          <g transform="translate(24 24)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[10,14]},&quot;fill&quot;:&quot;surface&quot;,&quot;corner_radius&quot;:10,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="ed9e1f7496a6eb5e">
+            <rect x="0" y="0" width="303.8438" height="55.75" rx="10" style="fill:#1f2937;stroke:none"/>
+            <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+            <text style="font-size:32px;fill:#99f6e4;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:700" transform="translate(14 38.9688)">3.14159265358979</text>
+          </g>
+          <g transform="translate(24 91.75)" vecscript:component="grid" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16],&quot;state&quot;:{&quot;span&quot;:[2,1,null,null]}},{&quot;$child&quot;:[17]},{&quot;$child&quot;:[18]}],&quot;columns&quot;:4,&quot;gap&quot;:14}" vecscript:hash="725756dbd2979e0d">
+            <g transform="translate(0.5 0.5)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="24b041f82cdbf790">
+              <rect x="0" y="0" width="64.4609" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(25.0088 30.1055)">C</text>
+            </g>
+            <g transform="translate(79.9609 0.5)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="aacfd552223b56ad">
+              <rect x="0" y="0" width="64.4609" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(26.7422 30.1055)">±</text>
+            </g>
+            <g transform="translate(159.4219 0.5)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="acfed79b70c9a5b7">
+              <rect x="0" y="0" width="64.4609" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(23.3389 30.1055)">%</text>
+            </g>
+            <g transform="translate(238.3828)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="2c2709b0fc89d480">
+              <rect x="0" y="0" width="65.4609" height="47.3438" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(27.2422 30.1055)">÷</text>
+            </g>
+            <g transform="translate(0.5 61.8438)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="f1d23224085c13eb">
+              <rect x="0" y="0" width="64.4609" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(26.6689 30.1055)">7</text>
+            </g>
+            <g transform="translate(79.9609 61.8438)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="3a7b0bc7051d87f0">
+              <rect x="0" y="0" width="64.4609" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(26.6689 30.1055)">8</text>
+            </g>
+            <g transform="translate(159.4219 61.8438)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="d0a8d6cbe730a753">
+              <rect x="0" y="0" width="64.4609" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(26.6689 30.1055)">9</text>
+            </g>
+            <g transform="translate(238.3828 61.3438)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="7a39fb5cb05c3a3a">
+              <rect x="0" y="0" width="65.4609" height="47.3438" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(26.8906 30.1055)">×</text>
+            </g>
+            <g transform="translate(0.5 123.1875)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="7e758182e4c3b53a">
+              <rect x="0" y="0" width="64.4609" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(26.6689 30.1055)">4</text>
+            </g>
+            <g transform="translate(79.9609 123.1875)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="4c2a3e03fed78546">
+              <rect x="0" y="0" width="64.4609" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(26.6689 30.1055)">5</text>
+            </g>
+            <g transform="translate(159.4219 123.1875)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="6c2414b3e2d7a1a5">
+              <rect x="0" y="0" width="64.4609" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(26.6689 30.1055)">6</text>
+            </g>
+            <g transform="translate(238.3828 122.6875)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="f5c1699941aab035">
+              <rect x="0" y="0" width="65.4609" height="47.3438" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(26.8906 30.1055)">−</text>
+            </g>
+            <g transform="translate(0.5 184.5312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="8e7e4e5a914eaff1">
+              <rect x="0" y="0" width="64.4609" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(26.6689 30.1055)">1</text>
+            </g>
+            <g transform="translate(79.9609 184.5312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="d7c095714ce99e0e">
+              <rect x="0" y="0" width="64.4609" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(26.6689 30.1055)">2</text>
+            </g>
+            <g transform="translate(159.4219 184.5312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="ee83c4271d9570dc">
+              <rect x="0" y="0" width="64.4609" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(26.6689 30.1055)">3</text>
+            </g>
+            <g transform="translate(238.3828 184.0312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="f1f3f83b100a2fd8">
+              <rect x="0" y="0" width="65.4609" height="47.3438" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(26.8906 30.1055)">+</text>
+            </g>
+            <g transform="translate(0.5 245.875)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="247c01cb369fc573">
+              <rect x="0" y="0" width="143.9219" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(66.3994 30.1055)">0</text>
+            </g>
+            <g transform="translate(159.4219 245.875)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;box&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#1f2937;stroke:#515662;stroke-width:1px&quot;,&quot;class&quot;:null}}}" vecscript:hash="612e04e3fce4b15b">
+              <rect x="0" y="0" width="64.4609" height="46.3438" rx="10" style="fill:#1f2937;stroke:#515662;stroke-width:1px"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(29.4521 30.1055)">.</text>
+            </g>
+            <g transform="translate(238.3828 245.375)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[12,16]},&quot;fill&quot;:&quot;accent&quot;,&quot;corner_radius&quot;:10,&quot;align&quot;:&quot;center&quot;,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;fill:#b45309;stroke:none&quot;,&quot;class&quot;:null}}}" vecscript:hash="69759fb58ef233ac">
+              <rect x="0" y="0" width="65.4609" height="47.3438" rx="10" style="fill:#b45309;stroke:none"/>
+              <text style="font-size:20px;fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400" transform="translate(26.8906 30.1055)">=</text>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </g>
+  </g>
+</svg>

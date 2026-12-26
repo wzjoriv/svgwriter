@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="40" viewBox="0 0 200 40" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="sb889ea_vecscript-theme" type="text/css">.sb889ea_role-lettering { fill:#1f2933 }</style>
+  <text x="0" y="30" class="sb889ea_role-lettering" fill="#1f2933"><tspan visibility="hidden">H</tspan>ello <tspan visibility="hidden">w</tspan>orld</text>
+  <text x="0" y="30" class="sb889ea_role-lettering" fill="#1f2933"><tspan visibility="hidden">Hello </tspan>w<tspan visibility="hidden">orld</tspan></text>
+  <text x="0" y="30" class="sb889ea_role-lettering" fill="#1f2933">H<tspan visibility="hidden">ello world</tspan></text>
+</svg>

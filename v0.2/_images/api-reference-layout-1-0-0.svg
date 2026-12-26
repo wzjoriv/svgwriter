@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="121.9969" viewBox="-8.5 -8.5 104.5928 63.8" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="sfbb432_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.sfbb432_role-surface { fill:#f4f6f8;stroke:none }
+.sfbb432_role-lettering { fill:#1f2933 }</style>
+  <g font-size="14">
+    <path d="M0 8 A8 8 0 0 1 8 0 L79.5928 0 A8 8 0 0 1 87.5928 8 L87.5928 24.8 A8 8 0 0 1 79.5928 32.8 L20.92 32.8 L16 46.8 L11.08 32.8 L8 32.8 A8 8 0 0 1 0 24.8 Z" class="sfbb432_role-surface" style="stroke:#334155" fill="#f4f6f8" stroke="#334155"/>
+    <g transform="translate(8 8)" vecscript:component="text_block" vecscript:params="{&quot;text&quot;:&quot;Hello there!&quot;}" vecscript:hash="c5d19c47237db4a8">
+      <text><tspan x="0" y="13.2535">Hello there!</tspan></text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="113.6926" viewBox="-8 -6.28 77.3256 43.9567" version="1.1">
+  <style id="sc067fa_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.sc067fa_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.sc067fa_role-ui-muted { fill:#575e66;color:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.sc067fa_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }</style>
+  <g vecscript:component="ui.timeline" vecscript:params="{&quot;events&quot;:[{&quot;$tuple&quot;:[&quot;Mon&quot;,&quot;Start&quot;]}],&quot;direction&quot;:&quot;vertical&quot;,&quot;current&quot;:null,&quot;spacing&quot;:140.0,&quot;tone&quot;:&quot;primary&quot;}" vecscript:hash="06d588180aab863e">
+    <g/>
+    <g>
+      <circle cx="5" cy="6.72" r="5" class="sc067fa_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+    </g>
+    <g>
+      <text x="29.6" y="10.64" style="font-size:11.2px" class="sc067fa_role-ui-muted" fill="#575e66" color="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11.200000000000001">Mon</text>
+    </g>
+    <g>
+      <text x="29.6" y="29.54" style="font-size:14px;font-weight:bold" class="sc067fa_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold">Start</text>
+    </g>
+    <g/>
+  </g>
+</svg>

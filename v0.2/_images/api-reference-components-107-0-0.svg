@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="57.384" viewBox="-8 -8 108.8 31.2169" version="1.1">
+  <style id="s76d357_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s76d357_role-ui-star { fill:#fbbf24;stroke:none }
+.s76d357_role-ui-star-empty { fill:#dddfe0;stroke:none }</style>
+  <g>
+    <g class="s76d357_role-ui-star-empty" fill="#dddfe0" stroke="none">
+      <polygon points="8,0 10.2249,5.3494 16,5.8123 11.6,9.5814 12.9443,15.2169 8,12.197 3.0557,15.2169 4.4,9.5814 0,5.8123 5.7751,5.3494"/>
+      <polygon points="27.2,0 29.4249,5.3494 35.2,5.8123 30.8,9.5814 32.1443,15.2169 27.2,12.197 22.2557,15.2169 23.6,9.5814 19.2,5.8123 24.9751,5.3494"/>
+      <polygon points="46.4,0 48.6249,5.3494 54.4,5.8123 50,9.5814 51.3443,15.2169 46.4,12.197 41.4557,15.2169 42.8,9.5814 38.4,5.8123 44.1751,5.3494"/>
+      <polygon points="65.6,0 67.8249,5.3494 73.6,5.8123 69.2,9.5814 70.5443,15.2169 65.6,12.197 60.6557,15.2169 62,9.5814 57.6,5.8123 63.3751,5.3494"/>
+      <polygon points="84.8,0 87.0249,5.3494 92.8,5.8123 88.4,9.5814 89.7443,15.2169 84.8,12.197 79.8557,15.2169 81.2,9.5814 76.8,5.8123 82.5751,5.3494"/>
+    </g>
+    <g class="s76d357_role-ui-star" fill="#fbbf24" stroke="none"/>
+  </g>
+</svg>

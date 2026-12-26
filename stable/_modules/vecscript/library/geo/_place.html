@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">vecscript</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">0.1.0</span>
+  <span class="sidebar-versions-label">0.2.0</span>
   <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -480,133 +480,94 @@
         <article role="main" id="furo-main-content">
           <h1>Source code for vecscript.library.geo._place</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">``vs.geo.place``: a map of a named place or a point, fetched from OpenStreetMap through osmnx.</span>
+<span class="sd">``vs.geo.place``: a map of a named place or a point, its data from a map provider (OpenStreetMap by default).</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">Literal</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">OSM_PLACE_TAGS</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">DEFAULT_PROVIDER</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._providers</span><span class="w"> </span><span class="kn">import</span> <span class="n">LAYERS</span><span class="p">,</span> <span class="n">PlaceLayer</span><span class="p">,</span> <span class="n">fetch</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._map</span><span class="w"> </span><span class="kn">import</span> <span class="n">Map</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"place"</span><span class="p">]</span>
 
-<span class="n">PlaceLayer</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"water"</span><span class="p">,</span> <span class="s2">"green"</span><span class="p">,</span> <span class="s2">"streets"</span><span class="p">,</span> <span class="s2">"buildings"</span><span class="p">]</span>
-<span class="n">_LAYERS</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"water"</span><span class="p">,</span> <span class="s2">"green"</span><span class="p">,</span> <span class="s2">"streets"</span><span class="p">,</span> <span class="s2">"buildings"</span><span class="p">)</span>
-<span class="n">_AREAS_AND_LINES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Polygon"</span><span class="p">,</span> <span class="s2">"MultiPolygon"</span><span class="p">,</span> <span class="s2">"LineString"</span><span class="p">,</span> <span class="s2">"MultiLineString"</span><span class="p">)</span>
-
 
 <div class="viewcode-block" id="place">
 <a class="viewcode-back" href="../../../../reference/geo.html#vecscript.library.geo.place">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">place</span><span class="p">(</span><span class="n">query</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">dist</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-          <span class="n">layers</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">PlaceLayer</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"water"</span><span class="p">,</span> <span class="s2">"green"</span><span class="p">,</span> <span class="s2">"streets"</span><span class="p">,</span> <span class="s2">"buildings"</span><span class="p">),</span> <span class="n">network</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"all"</span><span class="p">,</span>
-          <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Map</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""A map of a place from OpenStreetMap: its water, green areas, streets and buildings, credited.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">place</span><span class="p">(</span><span class="n">query</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">],</span> <span class="o">*</span><span class="p">,</span> <span class="n">dist</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">layers</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">PlaceLayer</span><span class="p">]</span> <span class="o">=</span> <span class="n">LAYERS</span><span class="p">,</span>
+          <span class="n">network</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"all"</span><span class="p">,</span> <span class="n">provider</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">DEFAULT_PROVIDER</span><span class="p">,</span> <span class="n">cache</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Map</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A map of a place: its water, green areas, streets and buildings from a map provider, credited.</span>
 
-<span class="sd">    Fetches the data with osmnx (cached by osmnx between runs) and draws it as a :class:`Map`, one layer per</span>
-<span class="sd">    kind, in the theme's map colors.</span>
+<span class="sd">    Fetches the data with :func:`fetch` (OpenStreetMap through osmnx unless `provider` names another; cached</span>
+<span class="sd">    on disk, so a request seen before needs no network) and draws it as a :class:`Map`, one layer per kind, in</span>
+<span class="sd">    the theme's map colors.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    query : str or (float, float)</span>
-<span class="sd">        A place name (``"Heidelberg, Germany"``), looked up in OpenStreetMap, or ``(longitude, latitude)``.</span>
+<span class="sd">        A place name (``"Lawrence, Massachusetts"``), or ``(longitude, latitude)``.</span>
 <span class="sd">    dist : float, optional</span>
 <span class="sd">        Meters from the place's point to each side of the map. Defaults to None: the place's own outline (a</span>
 <span class="sd">        town's boundary), which needs a name.</span>
 <span class="sd">    layers : sequence of {"water", "green", "streets", "buildings"}, optional</span>
-<span class="sd">        What to fetch and draw, bottom first. Defaults to all four.</span>
+<span class="sd">        What to fetch and draw. Defaults to all four.</span>
 <span class="sd">    network : str, optional</span>
-<span class="sd">        The osmnx ``network_type`` of the streets: ``"all"``, ``"drive"``, ``"walk"``, ``"bike"``, ...</span>
-<span class="sd">        Defaults to ``"all"``.</span>
+<span class="sd">        The kind of street network: ``"all"``, ``"drive"``, ``"walk"``, ``"bike"``, ... Defaults to ``"all"``.</span>
+<span class="sd">    provider : str, optional</span>
+<span class="sd">        The map data provider, by its name in ``vs.registry.map_provider``. Defaults to ``"osm"``.</span>
+<span class="sd">    cache : bool, optional</span>
+<span class="sd">        Read and write the provider's disk cache. Defaults to True.</span>
 <span class="sd">    **options</span>
 <span class="sd">        Passed to :class:`Map` (``width=``, ``height=``, ``crs=``, ``attribution=``, ...).</span>
 
 <span class="sd">    Returns</span>
 <span class="sd">    -------</span>
 <span class="sd">    Map</span>
-<span class="sd">        The map, ``center`` and ``dist`` (or the place's outline) as its region.</span>
+<span class="sd">        The map, ``center`` and ``dist`` (or the place's outline) as its region, crediting the provider.</span>
 
 <span class="sd">    Raises</span>
 <span class="sd">    ------</span>
 <span class="sd">    ImportError</span>
-<span class="sd">        If osmnx is not installed (``pip install 'vecscript[geo]'``).</span>
+<span class="sd">        If the provider needs a package that is missing (osmnx: ``pip install "vecscript[geo]"``).</span>
 <span class="sd">    ValueError</span>
 <span class="sd">        If a layer name is unknown, or a point comes without `dist`.</span>
+<span class="sd">    UnknownNameError</span>
+<span class="sd">        If no provider has that name.</span>
 
 <span class="sd">    See Also</span>
 <span class="sd">    --------</span>
+<span class="sd">    fetch : The data without the map.</span>
 <span class="sd">    Map : Draw data you already have.</span>
+<span class="sd">    MapProvider : Add a provider.</span>
 
 <span class="sd">    Notes</span>
 <span class="sd">    -----</span>
-<span class="sd">    This reads from the network (OpenStreetMap's Nominatim and Overpass services); a layer with nothing in the</span>
-<span class="sd">    area is left out. The map credits "© OpenStreetMap contributors", as the OSM license asks.</span>
+<span class="sd">    A request not in the cache reads from the network (for OpenStreetMap, its Nominatim and Overpass</span>
+<span class="sd">    services); a layer with nothing in the area is left out. vecscript ships downtown Lawrence,</span>
+<span class="sd">    Massachusetts (``dist=400, network="walk"``), which works offline.</span>
 
 <span class="sd">    Examples</span>
 <span class="sd">    --------</span>
 <span class="sd">    &gt;&gt;&gt; import vecscript as vs</span>
-<span class="sd">    &gt;&gt;&gt; town = vs.geo.place("Heidelberg, Germany", dist=900, width=600)  # doctest: +SKIP</span>
-<span class="sd">    &gt;&gt;&gt; list(town.layers)  # doctest: +SKIP</span>
-<span class="sd">    ['Background', 'Water', 'Land use', 'Roads', 'Buildings', 'Furniture']</span>
+<span class="sd">    &gt;&gt;&gt; town = vs.geo.place("Lawrence, Massachusetts", dist=400, network="walk", width=400)</span>
+<span class="sd">    &gt;&gt;&gt; list(town.layers)</span>
+<span class="sd">    ['Background', 'Land use', 'Water', 'Roads', 'Buildings', 'Furniture']</span>
 <span class="sd">    """</span>
-    <span class="n">unknown</span> <span class="o">=</span> <span class="p">[</span><span class="n">name</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">layers</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_LAYERS</span><span class="p">]</span>
-    <span class="k">if</span> <span class="n">unknown</span><span class="p">:</span>
-        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown place layer(s) </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">unknown</span><span class="p">))</span><span class="si">}</span><span class="s2">; choose from </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_LAYERS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-    <span class="n">ox</span> <span class="o">=</span> <span class="n">_osmnx</span><span class="p">()</span>
-    <span class="n">polygon</span> <span class="o">=</span> <span class="kc">None</span>
-    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
-        <span class="k">if</span> <span class="n">dist</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">polygon</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">geocode_to_gdf</span><span class="p">(</span><span class="n">query</span><span class="p">)</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
-            <span class="n">lon</span><span class="p">,</span> <span class="n">lat</span> <span class="o">=</span> <span class="n">polygon</span><span class="o">.</span><span class="n">centroid</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">polygon</span><span class="o">.</span><span class="n">centroid</span><span class="o">.</span><span class="n">y</span>
-        <span class="k">else</span><span class="p">:</span>
-            <span class="n">lat</span><span class="p">,</span> <span class="n">lon</span> <span class="o">=</span> <span class="n">ox</span><span class="o">.</span><span class="n">geocode</span><span class="p">(</span><span class="n">query</span><span class="p">)</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">dist</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"a (longitude, latitude) place needs dist=&lt;meters to each side&gt;"</span><span class="p">)</span>
-        <span class="n">lon</span><span class="p">,</span> <span class="n">lat</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">query</span><span class="p">[</span><span class="mi">0</span><span class="p">]),</span> <span class="nb">float</span><span class="p">(</span><span class="n">query</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
-    <span class="n">data</span> <span class="o">=</span> <span class="p">[</span><span class="n">found</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">layers</span> <span class="k">if</span> <span class="p">(</span><span class="n">found</span> <span class="o">:=</span> <span class="n">_fetch</span><span class="p">(</span><span class="n">ox</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">polygon</span><span class="p">,</span> <span class="p">(</span><span class="n">lat</span><span class="p">,</span> <span class="n">lon</span><span class="p">),</span> <span class="n">dist</span><span class="p">,</span> <span class="n">network</span><span class="p">))</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">]</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">fetch</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="n">dist</span><span class="p">,</span> <span class="n">layers</span><span class="o">=</span><span class="n">layers</span><span class="p">,</span> <span class="n">network</span><span class="o">=</span><span class="n">network</span><span class="p">,</span> <span class="n">provider</span><span class="o">=</span><span class="n">provider</span><span class="p">,</span> <span class="n">cache</span><span class="o">=</span><span class="n">cache</span><span class="p">)</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._map</span><span class="w"> </span><span class="kn">import</span> <span class="n">Map</span>
 
-    <span class="k">if</span> <span class="n">polygon</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="n">options</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"bounds"</span><span class="p">,</span> <span class="n">polygon</span><span class="o">.</span><span class="n">bounds</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">data</span><span class="o">.</span><span class="n">center</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">data</span><span class="o">.</span><span class="n">dist</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">center</span><span class="p">)</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"dist"</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">dist</span><span class="p">)</span>
     <span class="k">else</span><span class="p">:</span>
-        <span class="n">options</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"center"</span><span class="p">,</span> <span class="p">(</span><span class="n">lon</span><span class="p">,</span> <span class="n">lat</span><span class="p">))</span>
-        <span class="n">options</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"dist"</span><span class="p">,</span> <span class="n">dist</span><span class="p">)</span>
+        <span class="n">options</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s2">"bounds"</span><span class="p">,</span> <span class="n">data</span><span class="o">.</span><span class="n">bounds</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">Map</span><span class="p">(</span><span class="o">*</span><span class="n">data</span><span class="p">,</span> <span class="o">**</span><span class="n">options</span><span class="p">)</span></div>
 
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_fetch</span><span class="p">(</span><span class="n">ox</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">polygon</span><span class="p">:</span> <span class="n">Any</span><span class="p">,</span> <span class="n">point</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="n">dist</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">network</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""One layer's data from OpenStreetMap, or None when the area has none."""</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"streets"</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">polygon</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="k">return</span> <span class="n">ox</span><span class="o">.</span><span class="n">graph_from_polygon</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="n">network</span><span class="p">,</span> <span class="n">retain_all</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-            <span class="k">return</span> <span class="n">ox</span><span class="o">.</span><span class="n">graph_from_point</span><span class="p">(</span><span class="n">point</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="n">dist</span><span class="p">,</span> <span class="n">network_type</span><span class="o">=</span><span class="n">network</span><span class="p">,</span> <span class="n">retain_all</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
-                                       <span class="n">truncate_by_edge</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-        <span class="n">tags</span> <span class="o">=</span> <span class="n">OSM_PLACE_TAGS</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
-        <span class="n">found</span> <span class="o">=</span> <span class="p">(</span><span class="n">ox</span><span class="o">.</span><span class="n">features_from_polygon</span><span class="p">(</span><span class="n">polygon</span><span class="p">,</span> <span class="n">tags</span><span class="p">)</span> <span class="k">if</span> <span class="n">polygon</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
-                 <span class="k">else</span> <span class="n">ox</span><span class="o">.</span><span class="n">features_from_point</span><span class="p">(</span><span class="n">point</span><span class="p">,</span> <span class="n">tags</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="n">dist</span><span class="p">))</span>
-    <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-        <span class="k">if</span> <span class="nb">type</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"InsufficientResponseError"</span><span class="p">,</span> <span class="s2">"EmptyOverpassResponse"</span><span class="p">):</span>
-            <span class="k">return</span> <span class="kc">None</span>
-        <span class="k">raise</span>
-    <span class="n">found</span> <span class="o">=</span> <span class="n">found</span><span class="p">[</span><span class="n">found</span><span class="o">.</span><span class="n">geometry</span><span class="o">.</span><span class="n">geom_type</span><span class="o">.</span><span class="n">isin</span><span class="p">(</span><span class="n">_AREAS_AND_LINES</span><span class="p">)]</span>
-    <span class="k">return</span> <span class="n">found</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">found</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">_osmnx</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
-    <span class="k">try</span><span class="p">:</span>
-        <span class="kn">import</span><span class="w"> </span><span class="nn">osmnx</span>
-    <span class="k">except</span> <span class="ne">ImportError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._platform</span><span class="w"> </span><span class="kn">import</span> <span class="n">missing</span>
-
-        <span class="k">raise</span> <span class="n">missing</span><span class="p">(</span><span class="s2">"osmnx"</span><span class="p">,</span> <span class="s2">"vs.geo.place"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">error</span>
-    <span class="k">return</span> <span class="n">osmnx</span>
 </pre></div>
         </article>
       </div>
@@ -639,7 +600,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../../../../_static/documentation_options.js?v=95e61db4"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

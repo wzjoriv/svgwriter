@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="94.4444" viewBox="-8 -8 72 34" version="1.1">
+  <style id="s41159e_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s41159e_role-card { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
+.s41159e_role-surface { fill:#f4f6f8;stroke:none }
+.s41159e_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <defs/>
+  <g>
+    <rect x="0" y="0" width="56" height="18" class="s41159e_role-card s41159e_role-surface" fill="#f4f6f8" stroke="none" stroke-width="1px"/>
+    <rect x="0" y="0" width="40" height="10" transform="translate(8 4)"/>
+  </g>
+</svg>

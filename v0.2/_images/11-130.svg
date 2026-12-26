@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="436" height="335.9126" viewBox="-8 -8 436 335.9126" version="1.1">
+  <style id="s44f97f_vecscript-theme" type="text/css">.s44f97f_role-map-background { fill:#f6f3eb;stroke:none }
+.s44f97f_role-map-park { fill:#cee6c7;stroke:#b0d2a6;stroke-width:0.5px }
+.s44f97f_role-map-waterway { fill:none;stroke:#aed1ec;stroke-width:2px;stroke-linecap:round;stroke-linejoin:round }
+.s44f97f_role-map-marker { fill:#b91c1c;stroke:#ffffff;stroke-width:1.5px }
+.s44f97f_role-map-label { fill:#1f2933;stroke:#ffffff;stroke-opacity:0.85;stroke-width:2.5px;stroke-linejoin:round;paint-order:stroke;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:700 }
+.s44f97f_role-map-text { fill:#1f2933;stroke:#ffffff;stroke-opacity:0.85;stroke-width:2px;stroke-linejoin:round;paint-order:stroke;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px }
+.s44f97f_role-map-furniture { fill:#1f2933;stroke:#1f2933;stroke-width:1px }
+.s44f97f_role-map-furniture-light { fill:#ffffff;stroke:#1f2933;stroke-width:1px }</style>
+  <defs>
+    <clipPath id="s44f97f_clipPath1">
+      <rect x="0" y="0" width="420" height="319.9126"/>
+    </clipPath>
+  </defs>
+  <g inkscape:groupmode="layer" inkscape:label="Map" clip-path="url(#s44f97f_clipPath1)">
+    <g inkscape:groupmode="layer" inkscape:label="Background" data-rank="0">
+      <rect x="0" y="0" width="420" height="319.9126" fill="#f6f3eb" stroke="none" class="s44f97f_role-map-background"/>
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Land use" data-rank="2">
+      <path d="M41.56 272.18 L218.89 295.91 L366.64 236.72 L396 118.43 L301.41 24 L136.3 47.66 L24 142.08 L41.56 272.18 Z M171.63 177.71 L230.7 189.53 L248.41 142.25 L195.27 118.61 L171.63 177.71 Z" fill-rule="evenodd" fill="#cee6c7" stroke="#b0d2a6" stroke-width="0.5px" class="s44f97f_role-map-park" data-name="Pebble Island" inkscape:label="Pebble Island"/>
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Water" data-rank="3">
+      <path d="M248.41 142.25 L289.76 154.04 L313.43 201.31 L384.32 189.4" style="fill:none" stroke="#aed1ec" stroke-width="2px" stroke-linecap="round" stroke-linejoin="round" class="s44f97f_role-map-waterway" data-name="Reed River" inkscape:label="Reed River" fill="none"/>
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Markers" data-rank="10">
+      <g inkscape:label="Northport">
+        <circle cx="159.8784" cy="65.411" r="4.5" fill="#b91c1c" stroke="#ffffff" stroke-width="1.5px" class="s44f97f_role-map-marker"/>
+        <text x="0" y="0" fill="#1f2933" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2.5px" stroke-linejoin="round" paint-order="stroke" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="700" class="s44f97f_role-map-label" transform="translate(167.1673 68.2255)">Northport</text>
+      </g>
+      <g inkscape:label="Mill End">
+        <circle cx="331.1695" cy="219.0249" r="4.5" fill="#b91c1c" stroke="#ffffff" stroke-width="1.5px" class="s44f97f_role-map-marker"/>
+        <text x="0" y="0" fill="#1f2933" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2.5px" stroke-linejoin="round" paint-order="stroke" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="700" class="s44f97f_role-map-label" transform="translate(338.4584 222.9163)">Mill End</text>
+      </g>
+      <g inkscape:label="Saltby">
+        <circle cx="100.6888" cy="236.7687" r="4.5" fill="#b91c1c" stroke="#ffffff" stroke-width="1.5px" class="s44f97f_role-map-marker"/>
+        <text x="0" y="0" fill="#1f2933" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2.5px" stroke-linejoin="round" paint-order="stroke" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="700" class="s44f97f_role-map-label" transform="translate(108.3323 239.6637)">Saltby</text>
+      </g>
+    </g>
+    <g inkscape:groupmode="layer" inkscape:label="Furniture" data-rank="11">
+      <g transform="translate(12.2214 305.9126)" vecscript:component="geo.scale_bar" vecscript:params="{&quot;distance&quot;:100.0,&quot;unit&quot;:&quot;km&quot;,&quot;size&quot;:53.148926421245456,&quot;segments&quot;:4}" vecscript:hash="b39693c01690d9ca">
+        <g>
+          <rect x="0" y="0" width="13.2872" height="4" style="stroke-width:0.6" fill="#1f2933" stroke="#1f2933" class="s44f97f_role-map-furniture" stroke-width="0.6"/>
+          <rect x="13.2872" y="0" width="13.2872" height="4" style="stroke-width:0.6" fill="#ffffff" stroke="#1f2933" class="s44f97f_role-map-furniture-light" stroke-width="0.6"/>
+          <rect x="26.5745" y="0" width="13.2872" height="4" style="stroke-width:0.6" fill="#1f2933" stroke="#1f2933" class="s44f97f_role-map-furniture" stroke-width="0.6"/>
+          <rect x="39.8617" y="0" width="13.2872" height="4" style="stroke-width:0.6" fill="#ffffff" stroke="#1f2933" class="s44f97f_role-map-furniture-light" stroke-width="0.6"/>
+        </g>
+        <g>
+          <text x="0" y="-3" text-anchor="middle" fill="#1f2933" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2px" stroke-linejoin="round" paint-order="stroke" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" class="s44f97f_role-map-text">0</text>
+          <text x="53.1489" y="-3" text-anchor="middle" fill="#1f2933" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2px" stroke-linejoin="round" paint-order="stroke" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" class="s44f97f_role-map-text">100 km</text>
+        </g>
+      </g>
+      <g transform="translate(402.96 19.4556)">
+        <g transform="">
+          <path d="M0 0 L-7.04 22 L0 15.84 Z" style="stroke-width:0.8" fill="#1f2933" stroke="#1f2933" class="s44f97f_role-map-furniture" stroke-width="0.8"/>
+          <path d="M0 0 L7.04 22 L0 15.84 Z" style="stroke-width:0.8" fill="#ffffff" stroke="#1f2933" class="s44f97f_role-map-furniture-light" stroke-width="0.8"/>
+        </g>
+        <text x="0" y="-3" text-anchor="middle" fill="#1f2933" stroke="#ffffff" stroke-opacity="0.85" stroke-width="2px" stroke-linejoin="round" paint-order="stroke" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" class="s44f97f_role-map-text" transform="">N</text>
+      </g>
+    </g>
+  </g>
+</svg>

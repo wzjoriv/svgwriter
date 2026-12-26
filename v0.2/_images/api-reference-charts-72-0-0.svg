@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="748" height="236" viewBox="-8 -8 748 236" version="1.1">
+  <style id="s4a19cc_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s4a19cc_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s4a19cc_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
+.s4a19cc_role-chart-line-1 { fill:none;stroke:#0f766e;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }</style>
+  <g vecscript:component="grid" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;columns&quot;:2,&quot;gap&quot;:12}" vecscript:hash="a1548eefc6716240">
+    <g vecscript:component="charts.plot" vecscript:params="{&quot;layers&quot;:[{&quot;$child&quot;:[2,0]}],&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;right&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;right_label&quot;:null,&quot;x_range&quot;:null,&quot;y_range&quot;:{&quot;$tuple&quot;:[0.0,40.0]},&quot;right_range&quot;:null,&quot;x_scale&quot;:&quot;linear&quot;,&quot;y_scale&quot;:&quot;linear&quot;,&quot;x_format&quot;:null,&quot;y_format&quot;:null,&quot;right_format&quot;:null,&quot;ticks&quot;:null,&quot;label_every&quot;:null}" vecscript:hash="03e1734d053e6d4f">
+      <g transform="translate(18.2354 203)">
+        <text x="55.2941" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s4a19cc_role-chart-tick">1</text>
+        <text x="165.8823" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s4a19cc_role-chart-tick">2</text>
+        <text x="276.4705" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s4a19cc_role-chart-tick">3</text>
+      </g>
+      <g transform="translate(18.2354 7.7)">
+        <line x1="0" y1="195.3" x2="331.7646" y2="195.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s4a19cc_role-chart-grid"/>
+        <line x1="0" y1="146.475" x2="331.7646" y2="146.475" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s4a19cc_role-chart-grid"/>
+        <line x1="0" y1="97.65" x2="331.7646" y2="97.65" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s4a19cc_role-chart-grid"/>
+        <line x1="0" y1="48.825" x2="331.7646" y2="48.825" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s4a19cc_role-chart-grid"/>
+        <line x1="0" y1="0" x2="331.7646" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s4a19cc_role-chart-grid"/>
+        <text x="-6" y="199.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s4a19cc_role-chart-tick">0</text>
+        <text x="-6" y="150.325" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s4a19cc_role-chart-tick">10</text>
+        <text x="-6" y="101.5" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s4a19cc_role-chart-tick">20</text>
+        <text x="-6" y="52.675" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s4a19cc_role-chart-tick">30</text>
+        <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s4a19cc_role-chart-tick">40</text>
+      </g>
+      <g>
+        <g vecscript:component="charts.line" vecscript:params="{&quot;data&quot;:[1,2,3],&quot;x&quot;:null,&quot;labels&quot;:null,&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;markers&quot;:false,&quot;curve&quot;:&quot;linear&quot;,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;value_scale&quot;:&quot;linear&quot;,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;label_every&quot;:null,&quot;colors&quot;:null}" vecscript:hash="7e9241a76c4df986">
+          <g>
+            <path d="M73.53 198.12 L184.12 193.24 L294.71 188.35" fill="none" stroke="#0f766e" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="s4a19cc_role-chart-line-1"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(372)" vecscript:component="charts.plot" vecscript:params="{&quot;layers&quot;:[{&quot;$child&quot;:[2,0]}],&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;right&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;right_label&quot;:null,&quot;x_range&quot;:null,&quot;y_range&quot;:{&quot;$tuple&quot;:[0.0,40.0]},&quot;right_range&quot;:null,&quot;x_scale&quot;:&quot;linear&quot;,&quot;y_scale&quot;:&quot;linear&quot;,&quot;x_format&quot;:null,&quot;y_format&quot;:null,&quot;right_format&quot;:null,&quot;ticks&quot;:null,&quot;label_every&quot;:null}" vecscript:hash="84a9a98a4eb50c29">
+      <g transform="translate(18.2354 203)">
+        <text x="55.2941" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s4a19cc_role-chart-tick">1</text>
+        <text x="165.8823" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s4a19cc_role-chart-tick">2</text>
+        <text x="276.4705" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s4a19cc_role-chart-tick">3</text>
+      </g>
+      <g transform="translate(18.2354 7.7)">
+        <line x1="0" y1="195.3" x2="331.7646" y2="195.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s4a19cc_role-chart-grid"/>
+        <line x1="0" y1="146.475" x2="331.7646" y2="146.475" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s4a19cc_role-chart-grid"/>
+        <line x1="0" y1="97.65" x2="331.7646" y2="97.65" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s4a19cc_role-chart-grid"/>
+        <line x1="0" y1="48.825" x2="331.7646" y2="48.825" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s4a19cc_role-chart-grid"/>
+        <line x1="0" y1="0" x2="331.7646" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s4a19cc_role-chart-grid"/>
+        <text x="-6" y="199.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s4a19cc_role-chart-tick">0</text>
+        <text x="-6" y="150.325" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s4a19cc_role-chart-tick">10</text>
+        <text x="-6" y="101.5" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s4a19cc_role-chart-tick">20</text>
+        <text x="-6" y="52.675" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s4a19cc_role-chart-tick">30</text>
+        <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s4a19cc_role-chart-tick">40</text>
+      </g>
+      <g>
+        <g vecscript:component="charts.line" vecscript:params="{&quot;data&quot;:[10,40,20],&quot;x&quot;:null,&quot;labels&quot;:null,&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;markers&quot;:false,&quot;curve&quot;:&quot;linear&quot;,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;value_scale&quot;:&quot;linear&quot;,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;label_every&quot;:null,&quot;colors&quot;:null}" vecscript:hash="50040e10b46cacef">
+          <g>
+            <path d="M73.53 154.18 L184.12 7.7 L294.71 105.35" fill="none" stroke="#0f766e" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="s4a19cc_role-chart-line-1"/>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>
