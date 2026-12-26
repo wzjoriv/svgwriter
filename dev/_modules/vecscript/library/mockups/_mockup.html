@@ -490,7 +490,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterator</span><span class="p">,</span> <span class="n">Mapping</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Generic</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">overload</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">ClassVar</span><span class="p">,</span> <span class="n">Generic</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">TypeVar</span><span class="p">,</span> <span class="n">overload</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._boxes</span><span class="w"> </span><span class="kn">import</span> <span class="n">measured_box</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">ELEVATION_ROLES</span>
@@ -504,14 +504,18 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.units.sizes</span><span class="w"> </span><span class="kn">import</span> <span class="n">PageSize</span><span class="p">,</span> <span class="n">resolve_size</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CONTENT</span><span class="p">,</span> <span class="n">FITS</span><span class="p">,</span> <span class="n">PART</span><span class="p">,</span> <span class="n">SCREEN</span>
 
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">RoleLike</span>
+
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"FitMode"</span><span class="p">,</span> <span class="s2">"Mockup"</span><span class="p">,</span> <span class="s2">"Option"</span><span class="p">,</span> <span class="s2">"ScreenSize"</span><span class="p">,</span> <span class="s2">"Shadow"</span><span class="p">,</span> <span class="s2">"content_size"</span><span class="p">,</span> <span class="s2">"device_size"</span><span class="p">,</span> <span class="s2">"role"</span><span class="p">,</span> <span class="s2">"sample"</span><span class="p">]</span>
 
 <span class="n">FitMode</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"contain"</span><span class="p">,</span> <span class="s2">"cover"</span><span class="p">,</span> <span class="s2">"fill"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">]</span>
 <span class="sd">"""How content is scaled to a mockup's screen (see :attr:`Mockup.content_fit`)."""</span>
 <span class="n">ScreenSize</span> <span class="o">=</span> <span class="s2">"str | PageSize | tuple[float, float]"</span>
 <span class="sd">"""A screen size: a name from ``vs.sizes``, a :class:`~vecscript.PageSize` or a width and height in user units."""</span>
-<span class="n">Shadow</span> <span class="o">=</span> <span class="s2">"str | float | None"</span>
-<span class="sd">"""A mockup's shadow: an elevation token of the theme (``"card"``, ``"raised"``, ``"overlay"``) or a level."""</span>
+<span class="n">Shadow</span> <span class="o">=</span> <span class="s2">"RoleLike | float | None"</span>
+<span class="sd">"""A mockup's shadow: an elevation role of the theme (``"card"``, ``"raised"``, ``"overlay"``, or its :class:`~vecscript.Role`) or a</span>
+<span class="sd">level."""</span>
 <span class="n">T</span> <span class="o">=</span> <span class="n">TypeVar</span><span class="p">(</span><span class="s2">"T"</span><span class="p">)</span>
 <span class="n">_MISSING</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
 <span class="n">_LAYOUT_ONLY</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"padding"</span><span class="p">,</span> <span class="s2">"width"</span><span class="p">,</span> <span class="s2">"height"</span><span class="p">,</span> <span class="s2">"min_width"</span><span class="p">,</span> <span class="s2">"max_width"</span><span class="p">,</span> <span class="s2">"min_height"</span><span class="p">,</span> <span class="s2">"max_height"</span><span class="p">,</span> <span class="s2">"aspect_ratio"</span><span class="p">)</span>
@@ -563,6 +567,9 @@
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_check_shadow</span><span class="p">(</span><span class="n">mockup</span><span class="p">:</span> <span class="n">Mockup</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme.roles</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_role_name</span>
+
+    <span class="n">value</span> <span class="o">=</span> <span class="n">as_role_name</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">value</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">ELEVATION_ROLES</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">value</span>  <span class="c1"># type: ignore[no-any-return]</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="ow">and</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">)</span> <span class="ow">and</span> <span class="n">value</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
@@ -655,9 +662,9 @@
 <span class="sd">        or kept at its size at the top left (:attr:`content_fit`). Defaults to ``"contain"``.</span>
 <span class="sd">    corner_radius : float, optional</span>
 <span class="sd">        Corner radius of the screen or the window. Defaults to None: the mockup's own default.</span>
-<span class="sd">    shadow : str or float, optional</span>
-<span class="sd">        How high the mockup floats over the page: a theme elevation token (``"card"``, ``"raised"``,</span>
-<span class="sd">        ``"overlay"``, as for a layout's box, restyled by the theme) or an elevation level (1 for a card, 3 for an</span>
+<span class="sd">    shadow : str, Role or float, optional</span>
+<span class="sd">        How high the mockup floats over the page: a theme elevation role (``"card"``, ``"raised"``,</span>
+<span class="sd">        ``"overlay"`` or its :class:`~vecscript.Role`, as for a layout's box, restyled by the theme) or an elevation level (1 for a card, 3 for an</span>
 <span class="sd">        overlay). Defaults to None, no shadow.</span>
 <span class="sd">    parts : mapping, optional</span>
 <span class="sd">        Attribute edits per named part (``{"bezel": {"opacity": 0.5}}``), as a saved mockup records them; None</span>
@@ -726,7 +733,7 @@
         <span class="n">_check_shadow</span><span class="p">,</span> <span class="s2">"The shadow: a theme elevation token, a level, or None for none."</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">content</span><span class="p">:</span> <span class="n">Element</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">PageSize</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span>
-                 <span class="n">fit</span><span class="p">:</span> <span class="n">FitMode</span> <span class="o">=</span> <span class="s2">"contain"</span><span class="p">,</span> <span class="n">corner_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">shadow</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">fit</span><span class="p">:</span> <span class="n">FitMode</span> <span class="o">=</span> <span class="s2">"contain"</span><span class="p">,</span> <span class="n">corner_radius</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">shadow</span><span class="p">:</span> <span class="n">RoleLike</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">parts</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_LAYOUT_ONLY</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">kwargs</span><span class="p">:</span>
