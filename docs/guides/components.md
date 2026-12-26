@@ -230,8 +230,11 @@ doc
 ```
 
 A class without its own `__init__` gets a constructor taking the parameters in order or by name, plus the
-element's attributes by name (`Gauge(30, opacity=0.8)`); type checkers see the parameters as the
-constructor's. `draw()` returns an element, several, or None after adding them with `self.add`.
+element's attributes by name (`Gauge(30, opacity=0.8)`). Type checkers see only the parameters as the
+constructor's: they check each one and report an element attribute, because the typing rules for generated
+constructors have no `**attributes`. In type-checked code, set attributes afterwards
+(`Gauge(30).update(opacity=0.8)`), or give the class its own `__init__` that takes `**attributes: Any` and passes
+them to `super().__init__`. `draw()` returns an element, several, or None after adding them with `self.add`.
 `Gauge.parameters` names the parameters and `gauge.redraw()` draws again by hand. Subclasses add their own annotated parameters after the inherited ones.
 
 It works on any element class. An element that holds no children sets its own attributes in `draw()`:
