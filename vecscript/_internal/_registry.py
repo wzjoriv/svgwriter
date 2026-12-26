@@ -184,7 +184,7 @@ class Registry(Generic[T], Pictured):
         """
         if not name.startswith("_") and hasattr(Catalog, name):
             raise ValueError(f"{self.kind} name {name!r} is reserved: it is a method of the catalog "
-                             f"(svg.<catalog>.{name}), so the entry could not be reached as an attribute; pick another name")
+                             f"(vs.<catalog>.{name}), so the entry could not be reached as an attribute; pick another name")
         if (self._loading or importing_library(item)) and name not in self.builtins:
             return self._add_builtin(name, item, origin=_origin())
         self._builtins()
