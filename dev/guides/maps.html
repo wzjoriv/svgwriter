@@ -598,9 +598,10 @@ another system, and arrays of shape <code class="docutils literal notranslate"><
 straight up in the map’s projection. The legend lists each kind of feature drawn and each named route;
 <code class="docutils literal notranslate"><span class="pre">names={&quot;map.building&quot;:</span> <span class="pre">&quot;Houses&quot;,</span> <span class="pre">&quot;map.road.minor&quot;:</span> <span class="pre">None}</span></code> renames or leaves out entries. Each one takes <code class="docutils literal notranslate"><span class="pre">at=</span></code>,
 the corner it sits in (<code class="docutils literal notranslate"><span class="pre">&quot;bottom_left&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;top_right&quot;</span></code>, …). The scale bar sits above the credit in the bottom
-right here. The legend, given no corner, takes the first of top left, bottom left, top right and bottom right
-where it covers the least of the markers and the other furniture, then of the routes: draw it last, after the
-markers, and it keeps clear of them (here St. Mary’s has the top left, so it goes bottom left). They are components too, to build and place
+right here. Given no corner, each piece takes a free one: where it covers the least of the markers and the
+other furniture, then of the routes. Between equally free corners the scale bar prefers bottom left, the north
+arrow top right and the legend top left, so draw furniture last, after the markers, and it keeps clear of them
+(here St. Mary’s has the top left, so the legend goes bottom left). They are components too, to build and place
 yourself: <code class="docutils literal notranslate"><span class="pre">vs.geo.ScaleBar(500,</span> <span class="pre">&quot;m&quot;,</span> <span class="pre">size=120)</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.geo.NorthArrow(angle=12)</span></code>,
 <code class="docutils literal notranslate"><span class="pre">vs.geo.Legend([(&quot;Water&quot;,</span> <span class="pre">&quot;map.water&quot;,</span> <span class="pre">&quot;area&quot;)])</span></code>.</p>
 </section>
@@ -624,7 +625,8 @@ the town’s box:</p>
 <img alt="What the code above draws" src="../_images/guides-maps-4-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">hillshade</span></code> darkens slopes facing away from the light (<code class="docutils literal notranslate"><span class="pre">azimuth=315</span></code>, the north-west, <code class="docutils literal notranslate"><span class="pre">altitude=45</span></code>) and
-leaves flat ground clear; <code class="docutils literal notranslate"><span class="pre">strength=</span></code> sets the darkest shade. <code class="docutils literal notranslate"><span class="pre">contours</span></code> draws about <code class="docutils literal notranslate"><span class="pre">levels</span></code> lines at a round
+leaves flat ground clear; <code class="docutils literal notranslate"><span class="pre">strength=</span></code> sets the darkest shade. On a dark theme the lit slopes are kept faint
+(the <code class="docutils literal notranslate"><span class="pre">map.hillshade.light</span></code> role), so the relief reads as shadow. <code class="docutils literal notranslate"><span class="pre">contours</span></code> draws about <code class="docutils literal notranslate"><span class="pre">levels</span></code> lines at a round
 interval (or the levels you list), every <code class="docutils literal notranslate"><span class="pre">major</span></code>-th one bolder with its height written along it. Both take
 <code class="docutils literal notranslate"><span class="pre">crs=</span></code> for a grid in another system and <code class="docutils literal notranslate"><span class="pre">origin=&quot;lower&quot;</span></code> for a grid whose first row is the south edge.</p>
 </section>
@@ -687,10 +689,13 @@ furniture) come from the nearest theme when the map is built:</p>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">map.contour</span></code>, <code class="docutils literal notranslate"><span class="pre">map.contour.major</span></code>, <code class="docutils literal notranslate"><span class="pre">map.contour.label</span></code></p></td>
 <td><p>contour lines and their heights</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">map.route</span></code>, <code class="docutils literal notranslate"><span class="pre">map.route.halo</span></code>, <code class="docutils literal notranslate"><span class="pre">map.marker</span></code>, <code class="docutils literal notranslate"><span class="pre">map.label</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">map.hillshade.shadow</span></code>, <code class="docutils literal notranslate"><span class="pre">map.hillshade.light</span></code></p></td>
+<td><p>the shadowed and the lit slopes of hill shading (their <code class="docutils literal notranslate"><span class="pre">opacity</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">map.route</span></code>, <code class="docutils literal notranslate"><span class="pre">map.route.halo</span></code>, <code class="docutils literal notranslate"><span class="pre">map.marker</span></code>, <code class="docutils literal notranslate"><span class="pre">map.label</span></code></p></td>
 <td><p>routes and their halos; markers and their names</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">map.text</span></code>, <code class="docutils literal notranslate"><span class="pre">map.attribution</span></code>, <code class="docutils literal notranslate"><span class="pre">map.furniture</span></code>, <code class="docutils literal notranslate"><span class="pre">map.furniture.light</span></code>, <code class="docutils literal notranslate"><span class="pre">map.panel</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">map.text</span></code>, <code class="docutils literal notranslate"><span class="pre">map.attribution</span></code>, <code class="docutils literal notranslate"><span class="pre">map.furniture</span></code>, <code class="docutils literal notranslate"><span class="pre">map.furniture.light</span></code>, <code class="docutils literal notranslate"><span class="pre">map.panel</span></code></p></td>
 <td><p>scale bar, legend and credit text; the dark and light blocks of the scale bar and north arrow; the legend’s panel</p></td>
 </tr>
 </tbody>
