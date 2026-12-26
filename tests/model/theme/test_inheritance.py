@@ -1,4 +1,4 @@
-"""Nested role mappings, dotted roles inheriting from their parents, and ``Theme.resolve``."""
+"""Nested role mappings, dotted roles inheriting from their parents, and where a role's values come from."""
 
 from __future__ import annotations
 
@@ -43,7 +43,7 @@ def test_dotted_roles_inherit_at_any_depth(role: str, expected: str) -> None:
 
 def test_missing_middle_parent_is_skipped() -> None:
     theme = LIGHT.replace(roles={"tree": {"fill": "#00ff00"}, "tree.trunk.bark": {"stroke": "#8b4513"}})
-    assert theme.resolve("tree.trunk.bark").chain == ("tree", "tree.trunk.bark")
+    assert theme.roles["tree.trunk.bark"].chain == ("tree", "tree.trunk.bark")
     assert theme.style("tree.trunk.bark")["fill"] == "#00ff00"
 
 
@@ -54,7 +54,7 @@ def test_parent_with_only_children_adds_no_role() -> None:
 
 def test_replace_nested_merges_into_standard_child() -> None:
     theme = LIGHT.replace(roles={"arrow": {"stroke-width": 3, "head": {"fill": "#ff0000"}}})
-    head = theme.resolve("arrow.head")
+    head = theme.roles["arrow.head"]
     assert head.style["fill"] == "#ff0000" and head.style["stroke-width"] == "3px"
     assert head.origins["stroke-width"] == "arrow" and head.origins["fill"] == "arrow.head"
 
@@ -65,7 +65,7 @@ def test_effects_and_paints_are_style_not_children() -> None:
     assert "tile.effect" not in theme.roles and "tile.fill" not in theme.roles
     assert theme.effect("tile.badge") == theme.effect("tile")
     assert theme.style("tile.badge")["fill"] == "url(#role-tile-badge-fill)"
-    assert theme.resolve("tile.badge").origins["effect"] == "tile"
+    assert theme.roles["tile.badge"].origins["effect"] == "tile"
 
 
 def test_child_drops_inherited_effect() -> None:
@@ -82,35 +82,34 @@ def test_state_roles_do_not_inherit_and_keep_their_selector() -> None:
     theme = LIGHT.replace(roles={"button": {"fill": "#0000ff", "stroke": "#000000",
                                             "hover": {"fill": "#ff0000"}, "icon": {"stroke": "#ffffff"}}})
     assert str(theme.style("button.hover")) == "fill:#ff0000"
-    assert theme.resolve("button.hover").chain == ("button.hover",)
+    assert theme.roles["button.hover"].chain == ("button.hover",)
     css = theme.to_css(["button", "button.hover", "button.icon"]).to_css()
     assert ".role-button:hover { fill:#ff0000 }" in css
     assert ".role-button-icon { fill:#0000ff;stroke:#ffffff }" in css
 
 
-def test_resolve_plain_role_and_errors() -> None:
-    found = LIGHT.resolve("line")
+def test_plain_role_origins_and_errors() -> None:
+    found = LIGHT.roles["line"]
     assert found.chain == ("line",) and set(found.origins.values()) == {"line"}
     assert found.style == LIGHT.style("line")
-    with pytest.raises(ThemeError, match="no role"):
-        LIGHT.resolve("nope")
+    with pytest.raises(KeyError, match="no role 'nope'"):
+        _ = LIGHT.roles["nope"]
 
 
-def test_resolve_gives_the_role_that_roles_gives() -> None:
+def test_roles_by_name_by_dots_and_by_role_are_one() -> None:
     theme = LIGHT.replace(roles=MAN)
-    smile = theme.resolve("man.head.smile")
-    assert type(smile) is type(theme.roles.man) and smile == theme.roles.man.head.smile
+    smile = theme.roles["man.head.smile"]
+    assert smile == theme.roles.man.head.smile == theme.roles[smile]
+    assert theme.roles[vs.themes.get("sketch").replace(roles=MAN).roles.man.head] == theme.roles.man.head
     assert smile.chain == ("man", "man.head", "man.head.smile")
     assert dict(smile.origins) == {"stroke": "man.head.smile", "stroke-width": "man", "fill": "man.head"}
-    assert theme.resolve(smile) == smile
 
 
-def test_a_group_has_no_resolve_nor_origins() -> None:
-    theme = LIGHT.replace(roles={"kit.part": {"fill": "red"}})
-    with pytest.raises(ThemeError, match="no role"):
-        theme.resolve("kit")
-    with pytest.raises(ThemeError, match="group of roles"):
-        _ = theme.roles.kit.origins
+@pytest.mark.parametrize("read", ["style", "origins", "chain"])
+def test_a_group_reads_raise_naming_its_roles(read: str) -> None:
+    group = LIGHT.replace(roles={"kit.part": {"fill": "red"}, "kit.knob": {"fill": "blue"}}).roles.kit
+    with pytest.raises(ThemeError, match=r"'kit' is a group of roles.*kit\.part, kit\.knob"):
+        getattr(group, read)
 
 
 def test_invalid_nested_name_is_reported() -> None:

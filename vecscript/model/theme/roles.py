@@ -56,8 +56,8 @@ class Roles(Mapping[str, "Role"]):
     >>> note = theme.roles.sheet.note
     >>> note.name, str(note.fill), str(note.stroke)
     ('sheet.note', 'white', 'gold')
-    >>> theme.roles["sheet.note"] == note, "sheet.note" in theme.roles
-    (True, True)
+    >>> theme.roles["sheet.note"] == note, theme.roles[note] == note, "sheet.note" in theme.roles
+    (True, True, True)
     >>> theme.roles.sheet.nte
     Traceback (most recent call last):
     ...
@@ -81,8 +81,10 @@ class Roles(Mapping[str, "Role"]):
         """
         return self._theme._roles
 
-    def __getitem__(self, name: str) -> Role:
+    def __getitem__(self, name: str | Role) -> Role:
         theme = self._theme
+        if isinstance(name, Role):
+            name = name.name
         if name in theme._roles:
             return Role(theme, name)
         raise KeyError(f"theme {theme.name!r} has no role {name!r}{role_hint(name, theme._roles)}")
@@ -106,7 +108,7 @@ class Roles(Mapping[str, "Role"]):
 
 
 class Role(Pictured):
-    """One role of a theme, read with dots (``theme.roles.sheet.note``) or from :meth:`Theme.resolve <vecscript.Theme.resolve>`.
+    """One role of a theme, read with dots (``theme.roles.sheet.note``) or by name (``theme.roles["sheet.note"]``).
 
     A role is a name in a theme's vocabulary. Its properties read its look in that theme, and where each value
     of it comes from (``origins``, ``chain``); wherever a role
@@ -128,7 +130,6 @@ class Role(Pictured):
     See Also
     --------
     Roles : Every role of a theme.
-    vecscript.Theme.resolve : The role of a name, as ``theme.roles[name]`` but for roles only, not groups.
 
     Notes
     -----

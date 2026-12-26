@@ -466,7 +466,7 @@ doc
 ```
 
 Each role's rule in the output holds its whole merged style, so an element needs only its own class and
-every renderer and exporter sees the same look. A role read from `theme.roles` (or `theme.resolve(name)`)
+every renderer and exporter sees the same look. A role read from `theme.roles`
 gives the merged `style`, the role each property came from (`origins`) and the roles merged (`chain`), for
 finding where a value is set. The effect a parent
 names is inherited too; `"effect": "none"` on the child drops it. State roles (below) do not inherit: their
@@ -477,12 +477,14 @@ rules apply over the role's own rule.
 `theme.roles` holds every role, and dots walk the nested names the way they walk
 [palette groups](#palette-groups): `people.roles.man.head` is the role `man.head`, as is
 `people.roles["man.head"]`. A role reads its look in that theme, inherited values included: `fill`, `stroke`,
-`style`, `effect`, `path_effect` and `attributes`, with `source` for what the theme gives it as written and
-`name` for its dotted name. A name that is not a Python word, such as `chart.series.1`, reads by key.
+`style`, `effect`, `path_effect` and `attributes`, with `origins` and `chain` for where each value comes
+from, `source` for what the theme gives it as written and `name` for its dotted name. A name that is not a
+Python word, such as `chart.series.1`, reads by key; `theme.roles[role]` takes a role read from another theme
+too, and `vs.types.Role` annotates code that takes one.
 
 `as_role` takes a role as it takes its name, and so does every parameter that takes a role name: a layout's
 `fill`, `stroke` and `shadow`, `Document(background=)`, the `role=` of markers, patterns, filters and
-`vs.ops.text_width`, and the theme's own `style`, `resolve` and `to_css`. A role stands for its name, so the
+`vs.ops.text_width`, and the theme's own `roles[...]`, `style` and `to_css`. A role stands for its name, so the
 element follows the theme in effect where it is drawn, whichever theme the role was read from: a role read from
 `paper` marks a card that a `default` document draws in `default`'s look, and the look changes with
 `doc.theme`. A theme that lacks the role raises, as for the name.

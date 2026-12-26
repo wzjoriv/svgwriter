@@ -116,7 +116,7 @@ def test_theme_methods_take_roles(theme: vs.Theme) -> None:
     assert vs.Theme.class_name(note) == "role-sheet-note" and vs.Theme.selector(note) == ".role-sheet-note"
     assert vs.Theme.selector(theme.roles.button.hover) == ".role-button:hover"
     assert theme.to_css([note]).to_css() == theme.to_css(["sheet.note"]).to_css()
-    assert theme.resolve(note).chain == ("sheet", "sheet.note")
+    assert theme.roles[note].chain == ("sheet", "sheet.note")
     assert theme.effect(note) is None and theme.path_effect(note) is None
     assert role_font(vs.themes.default, vs.themes.default.roles.chart.title) == role_font(
         vs.themes.default, "chart.title")

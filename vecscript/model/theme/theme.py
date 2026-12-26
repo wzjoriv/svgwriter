@@ -61,7 +61,7 @@ from ._validate import renamed_role, role_hint
 from .data import ThemeData
 from .fonts import Fonts
 from .palette import Palette
-from .roles import Role, Roles, as_role_name
+from .roles import Roles, as_role_name
 
 if TYPE_CHECKING:
     from ...types import FontStyle, FontWeight, PaletteSource, RoleLike, RoleSource, StyleLike
@@ -814,47 +814,6 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         if role not in self._styles:
             raise ThemeError(f"theme {self._name!r} has no role {role!r}{role_hint(role, self._styles)}")
         return Style(self._styles[role])
-
-    def resolve(self, role: RoleLike) -> Role:
-        """*role* read from this theme: its style after inheritance, the role each value came from and its chain.
-
-        Parameters
-        ----------
-        role : str or Role
-            The role, by name (``"arrow.head"``) or as a :class:`Role`.
-
-        Returns
-        -------
-        Role
-            The role, as ``theme.roles`` gives it: its ``style``, each property's source role (``origins``) and
-            the roles merged (``chain``).
-
-        Raises
-        ------
-        ThemeError
-            If the theme has no such role.
-
-        Notes
-        -----
-        A dotted role inherits from each dotted prefix the theme has as a role, outermost first, so
-        the nearest value wins. State roles (``.hover``, ``.active``, ``.focus``) do not inherit: CSS
-        applies them over their parent's rule.
-
-        Examples
-        --------
-        >>> import vecscript as vs
-        >>> man = vs.themes.get("default").replace(roles={
-        ...     "man": {"stroke": "black", "stroke-width": 2, "head": {"fill": "tan", "smile": {"stroke": "red"}}}})
-        >>> found = man.resolve("man.head.smile")
-        >>> str(found.style)
-        'stroke:red;stroke-width:2px;fill:tan'
-        >>> dict(found.origins)
-        {'stroke': 'man.head.smile', 'stroke-width': 'man', 'fill': 'man.head'}
-        """
-        role = as_role_name(role)
-        if role not in self._styles:
-            raise ThemeError(f"theme {self._name!r} has no role {role!r}{role_hint(role, self._styles)}")
-        return Role(self, role)
 
     @staticmethod
     def class_name(role: RoleLike) -> str:
