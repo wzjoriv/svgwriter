@@ -65,6 +65,11 @@ class ColorMatrixShortcuts:
         FeColorMatrix
             The new primitive.
 
+        Notes
+        -----
+        The matrix works on the values in the filter's ``color-interpolation-filters`` space, ``linearRGB``
+        unless the ``<filter>`` says otherwise; :func:`vecscript.filters.hue_rotate` asks for ``sRGB``.
+
         Examples
         --------
         >>> import vecscript as vs

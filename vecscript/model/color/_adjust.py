@@ -87,6 +87,11 @@ class ColorAdjustments:
         Color
             The color with the same saturation, lightness and alpha.
 
+        Notes
+        -----
+        The turn happens in HSL (of sRGB), so ``hue-rotate()`` filters, which apply a color matrix to the
+        sRGB channels, give different colors for the same angle.
+
         Examples
         --------
         >>> from vecscript.model.color import Color
