@@ -365,7 +365,7 @@ def theme_picture(theme: Any) -> Any:
     return group
 
 
-def resolved_role_picture(found: Any) -> Any:
+def role_picture(found: Any) -> Any:
     """A sample styled with the merged style, the chain (``arrow → arrow.head``) and a property, value, origin table."""
     group = _group()
     style = found.style
@@ -386,7 +386,7 @@ def resolved_role_picture(found: Any) -> Any:
     for prop, value in style.items():
         y += LABEL_SIZE * 1.4
         text = value.svg_value() if hasattr(value, "svg_value") else str(value)
-        for x, cell in zip(columns, (prop, text, found.origins.get(prop, found.role)), strict=True):
+        for x, cell in zip(columns, (prop, text, found.origins.get(prop, found.name)), strict=True):
             _label(group, cell, x, y)
     return group
 

@@ -96,6 +96,23 @@ def test_resolve_plain_role_and_errors() -> None:
         LIGHT.resolve("nope")
 
 
+def test_resolve_gives_the_role_that_roles_gives() -> None:
+    theme = LIGHT.replace(roles=MAN)
+    smile = theme.resolve("man.head.smile")
+    assert type(smile) is type(theme.roles.man) and smile == theme.roles.man.head.smile
+    assert smile.chain == ("man", "man.head", "man.head.smile")
+    assert dict(smile.origins) == {"stroke": "man.head.smile", "stroke-width": "man", "fill": "man.head"}
+    assert theme.resolve(smile) == smile
+
+
+def test_a_group_has_no_resolve_nor_origins() -> None:
+    theme = LIGHT.replace(roles={"kit.part": {"fill": "red"}})
+    with pytest.raises(ThemeError, match="no role"):
+        theme.resolve("kit")
+    with pytest.raises(ThemeError, match="group of roles"):
+        _ = theme.roles.kit.origins
+
+
 def test_invalid_nested_name_is_reported() -> None:
     with pytest.raises(ThemeError, match="child role.*lower-case words"):
         LIGHT.replace(roles={"man": {"Head": {"fill": "#000000"}}})

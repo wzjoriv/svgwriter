@@ -6,7 +6,6 @@ from __future__ import annotations
 
 from collections.abc import Callable, Generator, Iterable, Mapping
 from contextlib import contextmanager
-from dataclasses import dataclass
 from types import MappingProxyType, TracebackType
 from typing import TYPE_CHECKING, Any, Final
 
@@ -62,7 +61,7 @@ from ._validate import renamed_role, role_hint
 from .data import ThemeData
 from .fonts import Fonts
 from .palette import Palette
-from .roles import Roles, as_role_name
+from .roles import Role, Roles, as_role_name
 
 if TYPE_CHECKING:
     from ...types import FontStyle, FontWeight, PaletteSource, RoleLike, RoleSource, StyleLike
@@ -70,7 +69,7 @@ if TYPE_CHECKING:
     from ._schema import KeySpec
     from ._specs import RoleEffect, RolePaint, RolePathEffect
 
-__all__ = ["THEMES", "themes", "ResolvedRole", "Theme", "active_theme", "apply_effect", "block_scopes", "build_for", "check_roles",
+__all__ = ["THEMES", "themes", "Theme", "active_theme", "apply_effect", "block_scopes", "build_for", "check_roles",
            "document_theme", "drawing", "follow_theme", "forget_redraw", "motion_defaults", "motion_of", "note_theme_read", "remember_definition", "remember_effect",
            "remember_redraw", "role_font", "role_state", "scope_theme", "scoped_side", "set_document_scheme", "set_document_theme", "styled_side", "styling",
            "theme_for",
@@ -143,42 +142,6 @@ def role_chain(role: str, roles: Mapping[str, object]) -> tuple[str, ...]:
     parts = role.split(".")
     found = (".".join(parts[:end]) for end in range(1, len(parts)))
     return (*(name for name in found if name in roles and role_state(name) is None), role)
-
-
-@dataclass(frozen=True)
-class ResolvedRole(Pictured):
-    """A role's style after inheritance, with the role each value came from (:meth:`Theme.resolve`).
-
-    Attributes
-    ----------
-    role : str
-        The role name.
-    style : Style
-        The resolved style, as :meth:`Theme.style` gives it.
-    origins : mapping of str to str
-        Each property (``effect`` and ``path-effect`` included) to the role that set it.
-    chain : tuple of str
-        The roles merged, outermost first and *role* last.
-
-    Examples
-    --------
-    >>> import vecscript as vs
-    >>> theme = vs.themes.get("default").replace(roles={"badge": {"stroke": "red", "icon": {"fill": "blue"}}})
-    >>> found = theme.resolve("badge.icon")
-    >>> found.chain, dict(found.origins)
-    (('badge', 'badge.icon'), {'stroke': 'badge', 'fill': 'badge.icon'})
-    """
-
-    role: str
-    style: Style
-    origins: Mapping[str, str]
-    chain: tuple[str, ...]
-
-    def __vecscript__(self) -> Any:
-        """A sample in the merged style, the chain and a table of each property, its value and its role (notebook display)."""
-        from ..._internal._previews import resolved_role_picture
-
-        return resolved_role_picture(self)
 
 
 def _side_source(scheme: str, value: Theme | str | Mapping[str, Any] | None) -> dict[str, Any] | None:
@@ -852,8 +815,8 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
             raise ThemeError(f"theme {self._name!r} has no role {role!r}{role_hint(role, self._styles)}")
         return Style(self._styles[role])
 
-    def resolve(self, role: RoleLike) -> ResolvedRole:
-        """*role*'s style after inheritance and the role each value came from, for finding where a value is set.
+    def resolve(self, role: RoleLike) -> Role:
+        """*role* read from this theme: its style after inheritance, the role each value came from and its chain.
 
         Parameters
         ----------
@@ -862,8 +825,9 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
 
         Returns
         -------
-        ResolvedRole
-            The style, each property's source role and the chain of roles merged.
+        Role
+            The role, as ``theme.roles`` gives it: its ``style``, each property's source role (``origins``) and
+            the roles merged (``chain``).
 
         Raises
         ------
@@ -888,12 +852,9 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         {'stroke': 'man.head.smile', 'stroke-width': 'man', 'fill': 'man.head'}
         """
         role = as_role_name(role)
-        style = self.style(role)
-        origins = self._origins.get(role)
-        if origins is None:
-            origins = dict.fromkeys(role_source(self, f"roles.{role}", self._roles[role]), role)
-            self._origins[role] = origins
-        return ResolvedRole(role, style, MappingProxyType(dict(origins)), role_chain(role, self._roles))
+        if role not in self._styles:
+            raise ThemeError(f"theme {self._name!r} has no role {role!r}{role_hint(role, self._styles)}")
+        return Role(self, role)
 
     @staticmethod
     def class_name(role: RoleLike) -> str:

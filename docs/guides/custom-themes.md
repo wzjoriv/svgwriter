@@ -459,15 +459,16 @@ doc.circle(60, 40, 24).as_role("man.head")
 doc.path("M 48 46 Q 60 56 72 46").as_role("man.head.smile")
 doc.line(60, 64, 60, 100).as_role("man")
 
-found = people.resolve("man.head.smile")      # where each value comes from
+found = people.roles.man.head.smile           # where each value comes from
 print(found.chain)                            # ('man', 'man.head', 'man.head.smile')
 print(dict(found.origins))                    # {'stroke': 'man.head.smile', 'stroke-width': 'man', 'fill': 'man.head.smile'}
 doc
 ```
 
 Each role's rule in the output holds its whole merged style, so an element needs only its own class and
-every renderer and exporter sees the same look. `theme.resolve(role)` gives the merged style, the role each
-property came from and the chain of roles merged, for finding where a value is set. The effect a parent
+every renderer and exporter sees the same look. A role read from `theme.roles` (or `theme.resolve(name)`)
+gives the merged `style`, the role each property came from (`origins`) and the roles merged (`chain`), for
+finding where a value is set. The effect a parent
 names is inherited too; `"effect": "none"` on the child drops it. State roles (below) do not inherit: their
 rules apply over the role's own rule.
 
