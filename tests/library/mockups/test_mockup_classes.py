@@ -211,6 +211,17 @@ def test_a_shadow_token_takes_the_theme_role_and_a_level_the_elevation_filter() 
         vs.mockups.Phone(shadow="huge")  # type: ignore[arg-type]
 
 
+def test_a_shadow_takes_a_role_object_as_its_name() -> None:
+    roles = vs.Theme.current().roles
+    by_role, by_name = vs.mockups.Phone(shadow=roles.raised), vs.mockups.Phone(shadow="raised")
+    assert by_role.shadow == "raised" and by_role.parts.shadow.classes == by_name.parts.shadow.classes
+    window = vs.mockups.Window()
+    window.shadow = roles.card
+    assert window.shadow == "card" and (window.to_params() or {})["shadow"] == "card"
+    with pytest.raises(ValueError, match="'card', 'raised', 'overlay'"):
+        vs.mockups.Window(shadow=roles.label)
+
+
 def test_a_terminal_is_dark_by_its_class_default() -> None:
     assert vs.mockups.Terminal.default_color_scheme == "dark" and vs.mockups.Window.default_color_scheme is None
     assert vs.mockups.Terminal().color_scheme == "dark" and vs.mockups.Window().color_scheme == "auto"

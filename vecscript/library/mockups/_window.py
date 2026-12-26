@@ -25,6 +25,7 @@ from ._mockup import FitMode, Mockup, Option, content_size, role, sample
 
 if TYPE_CHECKING:
     from ...model.units.sizes import PageSize
+    from ...types import RoleLike
 
 __all__ = ["Chrome", "Window", "Windowed", "title_bar"]
 
@@ -148,7 +149,7 @@ class Window(Windowed):
         ``"contain"``.
     corner_radius : float, optional
         Corner radius of the window. Defaults to 10.
-    shadow : str or float, optional
+    shadow : str, Role or float, optional
         A theme elevation token or an elevation level. Defaults to None.
     **kwargs
         Attributes of the window's group; ``color_scheme="dark"`` draws a dark window, and the content's roles and
@@ -191,7 +192,7 @@ class Window(Windowed):
 
     def __init__(self, content: Element | None = None, size: str | PageSize | tuple[float, float] | None = None, *,
                  title: str | None = None, chrome: Chrome = "mac", fit: FitMode = "contain",
-                 corner_radius: float = WINDOW_RADIUS, shadow: str | float | None = None,
+                 corner_radius: float = WINDOW_RADIUS, shadow: RoleLike | float | None = None,
                  parts: Mapping[str, Mapping[str, Any]] | None = None, **kwargs: Any) -> None:
         self._preset(title=title, chrome=chrome)
         super().__init__(content, size, fit=fit, corner_radius=corner_radius, shadow=shadow, parts=parts, **kwargs)
