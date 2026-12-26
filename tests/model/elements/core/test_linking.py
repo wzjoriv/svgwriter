@@ -119,3 +119,15 @@ def test_pptx_export_keeps_the_links():
     addresses = [s.click_action.hyperlink.address for s in shapes]
     assert "https://example.com" in addresses
     assert any(s.click_action.target_slide is not None for s in shapes)
+
+
+def test_document_link_target_reaches_links_that_leave_the_document() -> None:
+    doc = vs.Document(100, 100, link_target="_top")
+    doc.rect(0, 0, 5, 5).link("https://a.example")
+    doc.rect(0, 0, 5, 5).link("#a")
+    doc.rect(0, 0, 5, 5, id="a").link("https://b.example", target="_blank")
+    for copy in (doc, doc.clone(), doc.plain()):
+        written = vs.Document.from_string(copy.to_string())
+        assert [link.get("target") for link in written.find_all("a")] == ["_top", None, "_blank"]
+    assert [link.get("target") for link in doc.find_all("a")] == [None, None, "_blank"]
+    assert 'target="_top"' in doc.export("html")

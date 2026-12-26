@@ -17,6 +17,7 @@ __all__ = [
     "GUIDE_VERTICAL",
     "HEADING_LEVELS",
     "LINETO",
+    "LINK_TARGET_KEY",
     "MATPLOTLIB_CAPS",
     "MATPLOTLIB_FONTS",
     "MATPLOTLIB_JOINS",
@@ -65,3 +66,6 @@ SHARP_RENDERING: Final = frozenset({"pixelated", "crisp-edges", "optimizeSpeed"}
 """``image-rendering`` values that keep enlarged pixels sharp (nearest sampling)."""
 SVGCANVAS_FEATURE: Final = "svgcanvas"
 """The backend feature (``Backend.features``) reading a skia picture back as SVG needs."""
+
+LINK_TARGET_KEY: Final = "_link_target"
+"""The root's instance field holding ``Document.link_target``, so copies of the root keep it."""

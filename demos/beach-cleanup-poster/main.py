@@ -60,6 +60,7 @@ def poster(doc: vs.Document, *, theme: vs.Theme | None = None, hue: float = 0, t
         doc.theme = doc.theme.replace(palette={name: palette[name].hue_rotate(hue) for name in ACCENTS})
     width, height = doc.view_box.width, doc.view_box.height
     doc.background = True
+    doc.link_target = "_top"
 
     doc += landscape(width, horizon=HORIZON, shore=SHORE, sand=SAND)
     doc.add(header(title, date=date, time=time, place=place, display=DISPLAY, family=TEXT)).place(

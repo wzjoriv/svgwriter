@@ -67,6 +67,7 @@ class HomePage(vs.video.Scene):
 
     def build(self, doc: vs.Document) -> None:
         doc.background = True
+        doc.link_target = "_top"
         inner = self.width - 2 * SIDE
         copy = hero_copy(self.headline, TAGLINE, self.action, href=SITE, learn="Read the docs")
         hero = vs.Overlay(copy, width=self.width, height=HERO, align="left", padding=(0, SIDE))

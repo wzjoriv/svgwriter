@@ -5,7 +5,8 @@ Document output: text, notebook display, rendering, files, formats and animation
 from __future__ import annotations
 
 import os
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Generator, Iterable
+from contextlib import contextmanager
 from pathlib import Path as FilePath
 from typing import TYPE_CHECKING, Any, Literal, TypeVar, cast, overload
 
@@ -14,7 +15,7 @@ from .._internal._keywords import FFMPEG_ENCODER, renamed_keywords
 from .._internal._lazy import lazy_numpy
 from .._internal._pictured import inline_html, notebook_markup
 from ..model.elements.core import Element
-from ._constants import SVG_SUFFIX
+from ._constants import LINK_TARGET_KEY, SVG_SUFFIX
 
 if TYPE_CHECKING:
     from contextlib import AbstractContextManager
@@ -53,6 +54,47 @@ class Output:
 
     if TYPE_CHECKING:
         def _prepared(self) -> AbstractContextManager[None]: ...
+
+    @property
+    def link_target(self) -> str | None:
+        """Where a browser opens the links of the written document that name no ``target`` of their own.
+
+        ``"_top"`` makes the links of an SVG embedded in a page replace the whole page; links within the
+        document (``"#id"``) stay in place, and a link's own ``target`` wins. The written file carries the
+        target on each link. None (the default) leaves them without one.
+
+        Examples
+        --------
+        >>> import vecscript as vs
+        >>> doc = vs.Document(40, 20, link_target="_top")
+        >>> _ = doc.rect(0, 0, 40, 20).link("https://example.com")
+        >>> 'target="_top"' in doc.to_string()
+        True
+        >>> doc.link_target = None
+        >>> 'target="_top"' in doc.to_string()
+        False
+        """
+        return self.root.__dict__.get(LINK_TARGET_KEY)
+
+    @link_target.setter
+    def link_target(self, value: str | None) -> None:
+        self.root.__dict__[LINK_TARGET_KEY] = value
+
+    @contextmanager
+    def _targeted(self) -> Generator[None, None, None]:
+        """Give each outward link without a ``target`` the :attr:`link_target` while the block writes."""
+        given: list[Element] = []
+        if self.link_target is not None:
+            for element in self.root.iter("a"):
+                href = str(element.get("href") or element.get("xlink:href") or "")
+                if href and not href.startswith("#") and "target" not in element.attributes:
+                    element.attributes["target"] = self.link_target
+                    given.append(element)
+        try:
+            yield
+        finally:
+            for element in given:
+                element.attributes.pop("target", None)
 
     def to_string(self, **options: Any) -> str:
         """Serialize; see :class:`vecscript.formats.io.SerializeOptions`. Auto-sized documents get their size here.
