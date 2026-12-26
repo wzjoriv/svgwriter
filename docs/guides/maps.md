@@ -142,7 +142,8 @@ geopandas reprojects into it:
 
 ```python
 print(m.crs)
-print(town.buildings.to_crs(m.crs).total_bounds.round())
+if town.buildings is not None:  # a layer the place has none of is None
+    print(town.buildings.to_crs(m.crs).total_bounds.round())
 ```
 
 Data that names no CRS (shapely geometries, GeoJSON) is taken as longitude and latitude, as GeoJSON is;
@@ -211,11 +212,13 @@ class Survey(vs.geo.MapProvider):
     attribution = "© City survey"
 
     def download(self, query, *, dist, layers, network):
+        if isinstance(query, str):
+            raise ValueError("the survey takes a point, not a place name")
         lon, lat = query
         footprint = box(lon - 0.0004, lat - 0.0003, lon + 0.0004, lat + 0.0003)
         houses = gpd.GeoDataFrame({"building": ["yes"], "name": ["Town hall"]}, geometry=[footprint],
                                   crs="EPSG:4326")
-        return vs.geo.MapData(tuple(houses.total_bounds), center=query, dist=dist, buildings=houses)
+        return vs.geo.MapData(footprint.bounds, center=(lon, lat), dist=dist, buildings=houses)
 
 
 survey = vs.geo.place(hall, dist=100, provider="survey", cache=False, width=200)
