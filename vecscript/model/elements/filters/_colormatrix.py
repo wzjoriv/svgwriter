@@ -123,8 +123,8 @@ class ColorMatrixShortcuts:
         Examples
         --------
         >>> import vecscript as vs
-        >>> vs.elements.FeColorMatrix.grayscale().get("type").value
-        'matrix'
+        >>> vs.elements.FeColorMatrix.grayscale().get("type") is None  # SVG's matrix
+        True
         """
         row = (LUMA_RED, LUMA_GREEN, LUMA_BLUE, 0.0, 0.0)
         return cls(values=row * 3 + (0.0, 0.0, 0.0, 1.0, 0.0), **kwargs)

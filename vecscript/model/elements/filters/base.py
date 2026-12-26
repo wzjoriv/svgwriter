@@ -92,7 +92,7 @@ class FilterPrimitive(FilterOperators, Positioned, PresentationAttributes, CoreA
     --------
     >>> import vecscript as vs
     >>> str(vs.elements.FeOffset(result="shifted"))
-    '<feOffset result="shifted" dx="0" dy="0"/>'
+    '<feOffset result="shifted"/>'
     """
 
     def __init__(self, *args: Child, result: str | None = None, **kwargs: Any) -> None:
@@ -196,7 +196,7 @@ class SingleInput(FilterPrimitive):
     --------
     >>> import vecscript as vs
     >>> str(vs.elements.FeOffset(in_="SourceAlpha"))
-    '<feOffset in="SourceAlpha" dx="0" dy="0"/>'
+    '<feOffset in="SourceAlpha"/>'
     """
 
     def __init__(self, *args: Child, in_: FilterInput | None = None, **kwargs: Any) -> None:

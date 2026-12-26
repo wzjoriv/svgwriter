@@ -83,7 +83,7 @@ class Marker(
     *children : Element
         The marker graphics.
     ref_x, ref_y : float, optional
-        The point aligned with the vertex. Defaults to 0.
+        The point aligned with the vertex. Defaults to None (SVG's 0).
     marker_width, marker_height : length, optional
         Viewport size.
     marker_units : {"strokeWidth", "userSpaceOnUse"}, optional
@@ -138,8 +138,8 @@ class Marker(
     def __init__(
         self,
         *children: Child,
-        ref_x: float = 0,
-        ref_y: float = 0,
+        ref_x: float | None = None,
+        ref_y: float | None = None,
         marker_width: LengthLike | None = None,
         marker_height: LengthLike | None = None,
         marker_units: Literal["strokeWidth", "userSpaceOnUse"] | None = None,

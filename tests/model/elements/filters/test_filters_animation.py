@@ -211,3 +211,16 @@ class TestFilterGraph:
         doc = vs.Document(40, 40)
         doc.rect(10, 10, 20, 20, fill="red", filter=vs.Filter(vs.elements.FeGaussianBlur(1)) >> vs.Filter(vs.elements.FeOffset(2, 2)))
         assert doc.rasterize()[..., 3].max() > 0
+
+
+@pytest.mark.parametrize("name", ["FeGaussianBlur", "FeTurbulence", "FeOffset", "FeMorphology", "FeDisplacementMap",
+                                  "FeColorMatrix", "FeComposite", "FeConvolveMatrix", "FeDistantLight", "FePointLight",
+                                  "FeSpotLight"])
+def test_unset_parameters_leave_svg_defaults_unwritten(name: str) -> None:
+    element = getattr(vs.elements, name)()
+    assert str(element) == f"<{element.tag}/>"
+
+
+def test_marker_reference_point_is_written_only_when_given() -> None:
+    assert str(vs.Marker()) == "<marker/>"
+    assert str(vs.Marker(ref_x=0)) == '<marker refX="0"/>'
