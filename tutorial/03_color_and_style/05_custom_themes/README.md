@@ -78,11 +78,11 @@ card(brand)
 
 <p align="center"><img src="outputs/05-1.png" alt="Figure 2 of Custom themes" width="320"></p>
 
-When a nested role looks wrong, ask the theme where its values come from. `resolve` merges the role with its
+When a nested role looks wrong, ask the role where its values come from. Its style merges it with its
 parents: `chain` lists the roles it read, nearest last, and `origins` names the role that set each value.
 
 ```python
-head = brand.resolve("arrow.head")
+head = brand.roles.arrow.head
 print(head.chain)
 print(dict(head.origins))
 head

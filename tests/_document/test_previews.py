@@ -157,7 +157,7 @@ def _objects() -> dict[str, object]:
         "font_builder": fonts,
         "theme": dark,
         "palette": dark.palette,
-        "resolved_role": dark.replace(roles={"arrow": {"stroke-width": 3}}).resolve("arrow.head"),
+        "role": dark.replace(roles={"arrow": {"stroke-width": 3}}).roles.arrow.head,
         "fonts": dark.fonts,
         "typeface": Typeface("Arial"),
         "face": Typeface("Arial").faces[0],

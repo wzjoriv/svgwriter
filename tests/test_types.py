@@ -145,9 +145,12 @@ ENTRY_TYPES = {"ColorSpaceDefinition", "Event"}
 KEYWORD_TYPES = {"StyleKeywords"}
 """Typed dicts of keyword arguments, defined beside the elements that take them."""
 
+THEME_TYPES = {"Role"}
+"""Objects a theme hands out, for annotating code that takes them."""
+
 
 def test_types_exports_every_alias():
-    assert set(vs.types.__all__) == ALIASES | ENTRY_TYPES | KEYWORD_TYPES
+    assert set(vs.types.__all__) == ALIASES | ENTRY_TYPES | KEYWORD_TYPES | THEME_TYPES
     assert "types" in vs.__all__
     for name in ALIASES:
         assert getattr(vs.types, name) is not None
@@ -195,6 +198,10 @@ def test_aliases_live_only_in_types(name):
     for module in modules:
         assert name not in getattr(module, "__all__", ())
         assert not hasattr(module, name)
+
+
+def test_role_type_is_what_theme_roles_gives():
+    assert type(vs.themes.get("default").roles.line) is vs.types.Role
 
 
 def test_point_alias_covers_point():

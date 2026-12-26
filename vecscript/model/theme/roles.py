@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 from collections.abc import Iterator, Mapping
+from types import MappingProxyType
 from typing import TYPE_CHECKING, Any, TypeVar, overload
 
 from ..._internal._pictured import Pictured
@@ -55,8 +56,8 @@ class Roles(Mapping[str, "Role"]):
     >>> note = theme.roles.sheet.note
     >>> note.name, str(note.fill), str(note.stroke)
     ('sheet.note', 'white', 'gold')
-    >>> theme.roles["sheet.note"] == note, "sheet.note" in theme.roles
-    (True, True)
+    >>> theme.roles["sheet.note"] == note, theme.roles[note] == note, "sheet.note" in theme.roles
+    (True, True, True)
     >>> theme.roles.sheet.nte
     Traceback (most recent call last):
     ...
@@ -80,8 +81,10 @@ class Roles(Mapping[str, "Role"]):
         """
         return self._theme._roles
 
-    def __getitem__(self, name: str) -> Role:
+    def __getitem__(self, name: str | Role) -> Role:
         theme = self._theme
+        if isinstance(name, Role):
+            name = name.name
         if name in theme._roles:
             return Role(theme, name)
         raise KeyError(f"theme {theme.name!r} has no role {name!r}{role_hint(name, theme._roles)}")
@@ -105,9 +108,10 @@ class Roles(Mapping[str, "Role"]):
 
 
 class Role(Pictured):
-    """One role of a theme, read with dots: ``theme.roles.sheet.note``.
+    """One role of a theme, read with dots (``theme.roles.sheet.note``) or by name (``theme.roles["sheet.note"]``).
 
-    A role is a name in a theme's vocabulary. Its properties read its look in that theme; wherever a role
+    A role is a name in a theme's vocabulary. Its properties read its look in that theme, and where each value
+    of it comes from (``origins``, ``chain``); wherever a role
     name goes (``el.as_role``, ``role=`` keywords, a layout's ``fill``), the role stands for its name, so what
     it marks follows the theme in effect there, as a name does.
 
@@ -126,7 +130,6 @@ class Role(Pictured):
     See Also
     --------
     Roles : Every role of a theme.
-    vecscript.Theme.resolve : Where each value of a role's style comes from.
 
     Notes
     -----
@@ -145,6 +148,8 @@ class Role(Pictured):
     >>> head = vs.themes.default.replace(roles={"man": {"stroke": "black", "head": {"fill": "tan"}}}).roles.man.head
     >>> head.name, str(head.fill), str(head.stroke), str(head.style)
     ('man.head', 'tan', 'black', 'stroke:black;fill:tan')
+    >>> head.chain, dict(head.origins)
+    (('man', 'man.head'), {'stroke': 'man', 'fill': 'man.head'})
     >>> vs.circle(0, 0, 5).as_role(head).classes
     ['role-man-head']
     """
@@ -153,9 +158,9 @@ class Role(Pictured):
 
     def __vecscript__(self) -> Any:
         """A sample in the role's style, the roles it inherits from and a table of its properties (notebook display)."""
-        from ..._internal._previews import resolved_role_picture
+        from ..._internal._previews import role_picture
 
-        return resolved_role_picture(self._theme.resolve(self._name))
+        return role_picture(self)
 
     def __init__(self, theme: Theme, name: str) -> None:
         if name not in theme._roles and name not in Role._groups(theme):
@@ -197,6 +202,47 @@ class Role(Pictured):
         'fill:none;stroke:#0f766e;stroke-width:2px'
         """
         return self._theme.style(self._check())
+
+    @property
+    def origins(self) -> Mapping[str, str]:
+        """Each property of :attr:`style` (``effect`` and ``path-effect`` included) to the role that set it.
+
+        Examples
+        --------
+        >>> import vecscript as vs
+        >>> theme = vs.themes.default.replace(roles={"badge": {"stroke": "red", "icon": {"fill": "blue"}}})
+        >>> dict(theme.roles.badge.icon.origins)
+        {'stroke': 'badge', 'fill': 'badge.icon'}
+        """
+        from ._resolve import role_source
+
+        name = self._check()
+        theme = self._theme
+        found = theme._origins.get(name)
+        if found is None and theme._styles.get(name) is not None:
+            found = theme._origins.get(name)
+        if found is None:
+            found = dict.fromkeys(role_source(theme, f"roles.{name}", theme._roles[name]), name)
+            theme._origins[name] = found
+        return MappingProxyType(found)
+
+    @property
+    def chain(self) -> tuple[str, ...]:
+        """The roles merged into :attr:`style`, outermost first and this role last.
+
+        A dotted role inherits from each dotted prefix the theme has as a role; a state role (``button.hover``)
+        is its own chain, as CSS applies it over its parent's rule.
+
+        Examples
+        --------
+        >>> import vecscript as vs
+        >>> theme = vs.themes.default.replace(roles={"badge": {"stroke": "red", "icon": {"fill": "blue"}}})
+        >>> theme.roles.badge.icon.chain
+        ('badge', 'badge.icon')
+        """
+        from .theme import role_chain
+
+        return role_chain(self._check(), self._theme._roles)
 
     @property
     def fill(self) -> Color | str | None:
