@@ -215,9 +215,10 @@ def example_script(name: str) -> Path:
 
 def _run_tree(command: list[str], folder: Path, env: dict[str, str]) -> subprocess.CompletedProcess[str]:
     """Run *command*; past ``EXAMPLE_TIMEOUT`` stop it with every process it started (a venv launcher's child too)."""
-    group = {"creationflags": subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == "nt" else {"start_new_session": True}
+    flags = getattr(subprocess, "CREATE_NEW_PROCESS_GROUP", 0)  # Windows' own process groups
     with subprocess.Popen(command, cwd=folder, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                          stderr=subprocess.PIPE, text=True, **group) as process:
+                          stderr=subprocess.PIPE, text=True, creationflags=flags,
+                          start_new_session=os.name != "nt") as process:
         try:
             out, err = process.communicate(timeout=EXAMPLE_TIMEOUT)
         except subprocess.TimeoutExpired:

@@ -14,6 +14,7 @@ from __future__ import annotations
 import ast
 import io
 import re
+import sys
 import tokenize
 from collections import Counter
 from dataclasses import dataclass, field
@@ -324,7 +325,7 @@ class _Module:
         if unit.name in HOOK_NAMES:
             unit.group = HOOKS
         elif unit.block:
-            unit.group = PUBLIC if _public(primary.name, self.exported) else PRIVATE
+            unit.group = PUBLIC if _public(unit.name, self.exported) else PRIVATE
         elif names and not any(_public(name, self.exported) or CONSTANT_NAME.fullmatch(name) for name in names):
             unit.group = PRIVATE
 
@@ -466,7 +467,7 @@ def _has_effect(node: ast.stmt, primary: ast.stmt) -> bool:
     if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
         impure = any(_decorator_name(decorator) not in PURE_DECORATORS for decorator in node.decorator_list)
         return impure or bool(getattr(node, "keywords", None))
-    return not isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign, ast.TypeAlias))
+    return not isinstance(node, (ast.Assign, ast.AnnAssign, ast.AugAssign, *_type_alias_nodes()))
 
 
 def _type_checking(test: ast.expr) -> bool:
@@ -490,6 +491,13 @@ def _eager_nodes(node: ast.AST) -> list[ast.AST]:
     return found
 
 
+def _type_alias_nodes() -> tuple[type[ast.stmt], ...]:
+    """The ``type X = ...`` statement's node class, which Python has from 3.12."""
+    if sys.version_info >= (3, 12):
+        return (ast.TypeAlias,)
+    return ()
+
+
 def _defines(node: ast.stmt) -> set[str]:
     if isinstance(node, BLOCKS):
         return {node.name}
@@ -501,7 +509,8 @@ def _defines(node: ast.stmt) -> set[str]:
             names.add(child.id)
         elif isinstance(child, (ast.Import, ast.ImportFrom)):
             names |= {(alias.asname or alias.name).partition(".")[0] for alias in child.names}
-        elif isinstance(child, ast.TypeAlias) and isinstance(child.name, ast.Name):
+        elif (sys.version_info >= (3, 12) and isinstance(child, ast.TypeAlias)
+              and isinstance(child.name, ast.Name)):
             names.add(child.name.id)
     return names - {"*"}
 

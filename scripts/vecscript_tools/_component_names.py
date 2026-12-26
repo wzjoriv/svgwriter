@@ -26,7 +26,7 @@ def _public_path(item: object) -> str | None:
     """A dotted path through public modules that reaches *item*, or None."""
     name = getattr(item, "__name__", None)
     parts = getattr(item, "__module__", "").split(".")
-    while parts:
+    while name and parts:
         if not parts[-1].startswith("_"):
             module = importlib.import_module(".".join(parts))
             if getattr(module, name, None) is item:

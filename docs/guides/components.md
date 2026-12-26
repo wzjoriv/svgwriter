@@ -245,7 +245,8 @@ class Thumb(vs.Image):
         self.width = self.height = self.size
 
 
-thumb = Thumb(48, href="logo.png")
+thumb = Thumb(48)
+thumb.href = "logo.png"
 thumb.size = 64           # width and height follow
 thumb
 ```
@@ -344,7 +345,7 @@ doc = vs.Document(120, 20)
 load = doc.add(Load(0.2))
 load.parts.bar.fill = "crimson"                      # part edits stay through the animation
 load.animate.value(0.9, 1, ease="ease-out").value(0.5, 0.5, begin=1.5)
-print(doc.snapshot(1.0)[0][1].get("width"))               # 72: the end of the first tween
+print(doc.snapshot(1.0).root.find_all(vs.Rect)[1].width)  # 72.0: the end of the first tween
 chart = vs.charts.Bar([3, 1, 2])
 chart.animate.data([1, 2, 3], 0.8)                   # the bars grow and shrink into place
 vs.show(doc, chart)
@@ -381,7 +382,7 @@ class Fill(vs.video.Scene):
         self.meter.animate.value(1.0, 1)
 
 
-print(Fill().snapshot(0.5)[0][1].get("width"))              # 40.0: drawn at value 0.5
+print(Fill().snapshot(0.5).root.find_all(vs.Rect)[1].width)    # 40.0: drawn at value 0.5
 ```
 
 ## Native writers
@@ -401,7 +402,7 @@ naming its owner, and `replace=True` takes the name over. `@vs.component` takes 
 preview for the sheet:
 
 ```python
-@vs.component("brand.pill", category="labels", preview=lambda: pill("Draft"))
+@vs.component("brand.pill", category="labels", preview={"text": "Draft"})
 def pill(text: str) -> vs.Group:
     return vs.group(vs.rect(0, 0, 50, 16, rx=8, fill="#e2e8f0"), vs.text(text, x=25, y=12, text_anchor="middle"))
 

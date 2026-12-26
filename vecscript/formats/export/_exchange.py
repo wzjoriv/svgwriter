@@ -255,7 +255,7 @@ def read_file(path: str | os.PathLike[str], format: str | None = None) -> tuple[
         found = FORMATS.detect(data)
         if found is None and suffix:
             FORMATS.reader(path)
-        return found or FORMATS._identify(data), data
+        return found or FORMATS.identify(data), data
     if named.recognizes(data):
         return named, data
     plain = FORMATS.reader(suffix)

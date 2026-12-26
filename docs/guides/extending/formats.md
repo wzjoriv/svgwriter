@@ -131,17 +131,17 @@ Excalidraw. Readable formats are asked in descending `priority=` (0 by default; 
 ```python
 data = open("badge.shapes.json", "rb").read()
 open("copy.json", "wb").write(data)
-print(vs.formats.detect(data, name="copy.json").name)  # shapes
-print(vs.formats.detect(b'{"type": "excalidraw", "elements": []}', name="copy.json").name)  # excalidraw
+print(vs.formats.identify(data, name="copy.json").name)  # shapes
+print(vs.formats.identify(b'{"type": "excalidraw", "elements": []}', name="copy.json").name)  # excalidraw
 vs.Document.open("copy.json")
 ```
 
-`detect(data, name=, mime=)` weighs the content first, then the MIME type, then the extension. The MIME type
-finds the format too:
+`identify(data, name=, mime=)` weighs the content first, then the MIME type, then the extension, and raises
+when none of them decides (`vs.formats.detect` returns None instead). The MIME type finds the format too:
 
 ```python
 print(vs.formats.get(mime="application/vnd.example.shapes+json").name)  # shapes
-print(vs.formats.detect(b"{}", mime="application/vnd.example.shapes+json").name)  # shapes
+print(vs.formats.identify(b"{}", mime="application/vnd.example.shapes+json").name)  # shapes
 ```
 
 ## The clipboard
@@ -167,7 +167,7 @@ The built-in SVG, PNG, JPEG, TIFF, GIF, WebP, PDF and EMF entries are this kind:
 ```python
 vs.registry.clipboard_format("application/vnd.example.shapes+json", windows=("Example Shapes",),
                               macos=("com.example.shapes",), platforms=())
-print(vs.clipboard.known.get("application/vnd.example.shapes+json").target.name)  # shapes
+print(vs.clipboard.known.get("application/vnd.example.shapes+json").target)  # <format shapes .shapes.json (read/write)>
 ```
 
 **The same data in another envelope.** Some applications put a format on the clipboard wrapped differently

@@ -54,12 +54,9 @@ def build(source: Path, target: Path = TARGET) -> list[Path]:
     """Subset each face in *source* into *target* and copy the license; the written files."""
     from fontTools import subset
 
-    options = subset.Options()
-    options.layout_features = list(FEATURES)
-    options.hinting = False
+    options = subset.Options(layout_features=list(FEATURES), hinting=False, name_IDs=["*"],
+                             name_languages=["*"])
     options.drop_tables += list(DROPPED_TABLES)
-    options.name_IDs = ["*"]
-    options.name_languages = ["*"]
     unicodes = [code for start, end in RANGES.values() for code in range(start, end + 1)]
     target.mkdir(parents=True, exist_ok=True)
     written = []

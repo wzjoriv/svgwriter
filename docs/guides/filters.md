@@ -212,7 +212,9 @@ and `|`.
 ```python
 card = vs.rect(10, 10, 60, 40, fill="gold")
 softened = card.filtered(vs.filters.blur(2))   # card itself stays sharp
-print(card.get("filter"), softened.get("filter").element.tag)
+applied = softened.get("filter")
+assert applied is not None
+print(card.get("filter"), applied.element.tag)
 vs.show(card, softened)
 ```
 

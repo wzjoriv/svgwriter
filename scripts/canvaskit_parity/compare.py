@@ -118,7 +118,7 @@ def compare_outputs(expected: dict[str, str], found: dict) -> int:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description=__doc__.strip().splitlines()[0])
+    parser = argparse.ArgumentParser(description=(__doc__ or "").strip().splitlines()[0])
     parser.add_argument("modules", type=Path, help="node_modules holding pyodide and canvaskit-wasm")
     parser.add_argument("--node", default="node", help="the Node executable")
     parser.add_argument("--fonts", type=Path, help="a folder holding DejaVuSans*.ttf; defaults to matplotlib's")

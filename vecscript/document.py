@@ -328,7 +328,7 @@ class Document(Building, Sizing, Theming, Typography, Output, Access, DrawingAid
         if format is None:
             found = detect(data)
             if found is None and not data.lstrip().startswith(b"<"):
-                found = formats._identify(data)
+                found = formats.identify(data)
             format = "svg" if found is None else found.name
         if format.lower() != "svg":
             if strictness is not None or plain:

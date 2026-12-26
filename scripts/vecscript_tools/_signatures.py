@@ -719,7 +719,8 @@ def targets() -> list[type]:
 
     for info in pkgutil.walk_packages(elements.__path__, "vecscript.model.elements."):
         importlib.import_module(info.name)
-    found = {cls for cls in Element._registry.values() if cls.__module__.startswith("vecscript.model.elements.")}
+    found = {cls for cls in vars(Element)["_registry"].values()
+             if cls.__module__.startswith("vecscript.model.elements.")}
     for module in ELEMENT_MODULES:
         loaded = importlib.import_module(module)
         found |= {cls for cls in vars(loaded).values()

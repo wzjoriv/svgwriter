@@ -88,7 +88,7 @@ doc.rect(150, 68, 40, 24, fill="tomato", id="logo")
 print(doc[0].tag, doc[-1].tag, len(doc))    # top-level content
 print(doc["logo"])                          # any element by id
 print("logo" in doc)
-print(doc.find(vs.Circle).cx, len(doc.find_all("rect")))   # the first circle; every rect
+print(doc.find_all(vs.Circle)[0].cx, len(doc.find_all("rect")))   # the first circle; every rect
 for element in doc:
     print(element.tag)
 for element in doc.root.iter("circle"):     # walk the whole tree

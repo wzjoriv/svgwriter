@@ -49,7 +49,7 @@ world.add(vs.geo.draw(river, scale=60)).update(fill="none", stroke="#0284c7", st
 places = world.add(vs.geo.draw(towns, scale=60, radius=5))
 for town in places:
     town.update(fill="#b91c1c", stroke="white", stroke_width=1.5)
-    name = world.text(town.label, font_size=12, fill="#1f2937", font_family=FONT)
+    name = world.text(town.label or "", font_size=12, fill="#1f2937", font_family=FONT)
     name.center_left = town.center_right + (4, 0)
 world.fit_to_content(padding=30)
 box = world.view_box

@@ -710,6 +710,10 @@ class FormatRegistry(Registry[Format]):
         Format or None
             The format, or None when nothing recognizes the content and neither hint names a readable format.
 
+        See Also
+        --------
+        identify : The same choice, raising instead of returning None.
+
         Notes
         -----
         Formats are asked in descending :attr:`~Format.priority`, then registration order, so a binary
@@ -741,9 +745,41 @@ class FormatRegistry(Registry[Format]):
                 return None
         return None
 
-    def _identify(self, data: bytes) -> Format:
-        """The readable format of *data*, like :meth:`detect`, but raising with what the content looks like."""
-        found = self.detect(data)
+    def identify(self, data: bytes, *, name: str | os.PathLike[str] | None = None,
+                 mime: str | None = None) -> Format:
+        """The readable format of *data*, like :meth:`detect`, but raising when there is none.
+
+        Parameters
+        ----------
+        data : bytes
+            The contents.
+        name : str or path-like, optional
+            The file name or path the data came with. Defaults to None.
+        mime : str, optional
+            The MIME type the data came with. Defaults to None.
+
+        Returns
+        -------
+        Format
+            The format.
+
+        Raises
+        ------
+        UnknownNameError
+            If nothing recognizes the content and neither hint names a readable format; the message says what
+            the data looks like and lists the readers.
+
+        See Also
+        --------
+        detect : The same choice, returning None when there is no format.
+
+        Examples
+        --------
+        >>> import vecscript as vs
+        >>> vs.formats.identify(b"%PDF-1.7").name, vs.formats.identify(b"x", name="a.txt").name
+        ('pdf', 'text')
+        """
+        found = self.detect(data, name=name, mime=mime)
         if found is not None:
             return found
         from ._sniff import text_head

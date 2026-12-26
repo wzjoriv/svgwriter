@@ -262,13 +262,13 @@ def _run(block: str, label: str, namespace: dict[str, Any]) -> tuple[Any, bool]:
     """
     tree = ast.parse(block)
     tail = tree.body[-1] if tree.body else None
-    shows = isinstance(tail, ast.Expr) and not _silenced(block, tail)
-    if shows:
+    shown = tail if isinstance(tail, ast.Expr) and not _silenced(block, tail) else None
+    if shown:
         tree.body.pop()
     _await(eval(compile(tree, label, "exec", flags=AWAIT), namespace))
-    if not shows:
+    if not shown:
         return None, False
-    code = compile(ast.Expression(tail.value), label, "eval", flags=AWAIT)
+    code = compile(ast.Expression(shown.value), label, "eval", flags=AWAIT)
     value = eval(code, namespace)
     if code.co_flags & inspect.CO_COROUTINE:
         value = _await(value)
@@ -281,7 +281,7 @@ def _await(result: Any) -> Any:
 
 def _silenced(block: str, tail: ast.stmt) -> bool:
     """Whether the last statement ends in ``;``, which keeps a notebook from showing its value."""
-    line = block.splitlines()[tail.end_lineno - 1]
+    line = block.splitlines()[(tail.end_lineno or tail.lineno) - 1]
     return line[tail.end_col_offset:].lstrip().startswith(";")
 
 
@@ -424,8 +424,8 @@ def _on_one_canvas(drawn: list[tuple[Any, str]]) -> list[str]:
     try:
         boxes = [value.bbox for value, _ in drawn]
     except Exception:  # noqa: BLE001 - elements without bounds keep their own frames
-        boxes = [None]
-    if any(box is None or box.empty for box in boxes):
+        return [picture for _, picture in drawn]
+    if any(box.empty for box in boxes):
         return [picture for _, picture in drawn]
     left, top = min(box.x for box in boxes), min(box.y for box in boxes)
     right, bottom = max(box.x + box.width for box in boxes), max(box.y + box.height for box in boxes)

@@ -76,7 +76,7 @@ doc.text("behind", x=100, y=58, font_size=28, text_anchor="middle")
 color = np.ones((60, 80, 3)) * (0.06, 0.46, 0.43)
 across = doc.add(vs.Image(color, 10, 20, alpha=np.linspace(0, 1, 80)))      # row (W,)
 down = doc.add(vs.Image(color, 110, 20, alpha=np.linspace(1, 0, 60)[:, None]))  # column (H, 1)
-print(across.alpha.shape, down.alpha.shape)  # (1, 80, 1) (60, 1, 1)
+print(np.shape(across.alpha), np.shape(down.alpha))  # (1, 80, 1) (60, 1, 1)
 doc
 ```
 
