@@ -48,7 +48,7 @@ from .model.elements.filters import StandardInput as _StandardInput
 from .model.elements.paint import Marker as _Marker
 from .model.pathdata.commands import PathCommand as _PathCommand
 from .model.pathdata.data import PathData as _PathData
-from .model.theme.roles import Role
+from .model.theme.roles import Role as Role
 from .model.transform.matrix import Matrix as _Matrix
 from .model.transform.matrix import Point as _Point
 from .model.transform.ops import TransformOp as _TransformOp
@@ -94,7 +94,7 @@ if TYPE_CHECKING:
     from .model.elements.filters import TurbulenceType as TurbulenceType
     from .model.elements.text import Character, CharacterRange
     from .model.pathdata.data import PathData
-    from .model.theme import Palette, Role, Theme
+    from .model.theme import Palette, Theme
     from .model.units import Quantity as Quantity
     from .motion.video import RGBAArray, VideoBackend
     from .ops import Corner
