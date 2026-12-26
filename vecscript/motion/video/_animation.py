@@ -51,7 +51,7 @@ def _raster(document: Document, seconds: float) -> FrameData:
     return render_frame(document, seconds)
 
 
-RENDERERS._add_builtin("raster", _raster)
+RENDERERS.register(_raster, name="raster")
 RENDERERS.renamed.update(skia="raster")
 
 

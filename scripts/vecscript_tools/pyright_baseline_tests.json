@@ -586,7 +586,7 @@
   "reportOptionalMemberAccess": 1
  },
  "tests/test_types.py": {
-  "reportArgumentType": 3,
+  "reportArgumentType": 2,
   "reportAttributeAccessIssue": 1,
   "reportCallIssue": 2
  },
