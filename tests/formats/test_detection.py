@@ -63,7 +63,7 @@ def test_each_sample_is_recognized_by_exactly_its_reader(samples: dict[str, tupl
     assert sorted(hits) == sorted([reader, *ALSO_READ_BY.get(name, [])])
     assert all(vs.formats.get(reader).priority > vs.formats.get(other).priority for other in ALSO_READ_BY.get(name, []))
     assert vs.formats.detect(data).name == reader
-    assert vs.registry.format._identify(data).name == reader
+    assert vs.formats.identify(data).name == reader
 
 
 @pytest.mark.parametrize("writer", ["svg", "svgz", "sprite", "png", "pdf", "eps", "tikz", "excalidraw", "drawio", "dxf",
@@ -116,10 +116,10 @@ def test_priority_resolves_overlaps() -> None:
 
 def test_unknown_data_raises_with_suggestions() -> None:
     with pytest.raises(UnknownNameError, match="format='text'") as caught:
-        vs.registry.format._identify(b"just some words")
+        vs.formats.identify(b"just some words")
     assert "pass format=" in str(caught.value) and "mermaid" in str(caught.value)
     with pytest.raises(UnknownNameError, match="binary"):
-        vs.registry.format._identify(b"\x00\x01\x02")
+        vs.formats.identify(b"\x00\x01\x02")
     with pytest.raises(ValueError, match="cannot tell the format"):
         vs.Document.from_string("just some words")
 
@@ -232,3 +232,8 @@ def test_a_sprite_is_told_from_plain_svg_by_its_content_before_any_mime_or_name(
 def _name(found: vs.formats.Format | None) -> str:
     assert found is not None, "nothing recognized"
     return found.name
+
+
+def test_identify_weighs_the_hints_detect_does() -> None:
+    assert vs.formats.identify(b"plain words", name="notes.md").name == "markdown"
+    assert vs.formats.identify(b"plain words", mime="text/plain").name == "text"

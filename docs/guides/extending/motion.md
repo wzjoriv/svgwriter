@@ -44,7 +44,7 @@ class Drifting(vs.video.Scene):
         doc.circle(10, 20, 6).animate.drift(speed=30)
 
 
-print(Drifting().bake().snapshot(1.0).root.find(vs.Circle).bbox.x)   # moved 30 to the right
+print(Drifting().bake().snapshot(1.0).root.find_all(vs.Circle)[0].bbox.x)   # moved 30 to the right
 print({"rise", "drift", "fade_in", "wiggle"} <= set(vs.registry.animation.list()))
 vs.registry.animation.unregister("rise")
 vs.registry.animation.unregister("drift")
@@ -68,7 +68,7 @@ class Growing(vs.video.Scene):
         doc.rect(0, 5, 10, 10).animate.lengthen(begin=1, duration=2, ease="ease-in-out")
 
 
-print(Growing().snapshot(progress=0.5).root.find(vs.Rect).width)   # 2 s in: halfway, 30
+print(Growing().snapshot(progress=0.5).root.find_all(vs.Rect)[0].width)   # 2 s in: halfway, 30
 vs.registry.animation.unregister("lengthen")
 ```
 

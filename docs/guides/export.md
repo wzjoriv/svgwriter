@@ -288,7 +288,7 @@ requirement:
 
 ```python
 data = doc.export("pdf")
-vs.formats.detect(data).name                         # 'pdf'; None when nothing recognizes the data
+vs.formats.identify(data).name                       # 'pdf'; raises when nothing recognizes the data
 again = vs.Document.from_string(data)                # no format needed for bytes or text
 chart = vs.Document.from_string("flowchart LR\n  A --> B")   # Mermaid, from its first keyword
 vs.show(again, chart)
@@ -305,8 +305,8 @@ vs.show(again, chart)
    a `UserWarning` naming both, since a renamed file is more likely than content that lies.
 
 `Document.from_string(data)` without a format detects the same way and reads unrecognized markup as SVG,
-so SVG parse errors stay as they were; other unrecognized text raises. `vs.formats.detect(data)` returns the
-format, or `None` when nothing recognizes the content.
+so SVG parse errors stay as they were; other unrecognized text raises. `vs.formats.identify(data)` returns the
+format and raises when nothing recognizes the content; `vs.formats.detect(data)` returns `None` instead.
 
 Formats are asked by `priority`, highest first: binary signatures (100); markup and structured text
 (SVG, HTML, Excalidraw, draw.io, DXF: 80); TikZ (60); Mermaid, DOT, PlantUML, HPGL and G-code (40); D2 (-10, a weak

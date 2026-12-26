@@ -15,7 +15,8 @@ inkscape
 The catalog
 -------------
 The package looks formats up: ``list()``, ``get(name)``, ``find(name)``, ``writer(path)``,
-``reader(path)``, ``writers()`` and ``readers()``; ``detect(data)`` finds the reader from the
+``reader(path)``, ``writers()`` and ``readers()``; ``detect(data)`` (or ``identify(data)``, which
+raises) finds the reader from the
 content itself, ``get(mime=...)`` by MIME type, ``report_loss`` lets a writer say what it could not
 keep, and ``expect_losses`` leaves the losses known by design out of the warnings. A :class:`~vecscript.formats.Format` subclass registers
 itself in the registry, ``vs.registry.format``, which also takes ``register(instance)`` and
@@ -43,7 +44,8 @@ from ._format import FORMATS as _FORMATS
 from ._format import Format, FormatRegistry
 from ._report import expect_losses, report_loss
 
-__all__ = ["Converter", "Format", "FormatRegistry", "detect", "expect_losses", "find", "get", "list", "reader",
+__all__ = ["Converter", "Format", "FormatRegistry", "detect", "expect_losses", "find", "get", "identify", "list",
+           "reader",
            "readers", "report_loss", "writer", "writers"]
 
 list = _FORMATS.list  # noqa: A001
@@ -52,6 +54,7 @@ find = _FORMATS.find
 writer = _FORMATS.writer
 reader = _FORMATS.reader
 detect = _FORMATS.detect
+identify = _FORMATS.identify
 writers = _FORMATS.writers
 readers = _FORMATS.readers
 

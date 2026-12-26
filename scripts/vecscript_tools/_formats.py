@@ -18,6 +18,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 from PIL import Image, ImageDraw
+from PIL.IcoImagePlugin import IcoImageFile
 
 if TYPE_CHECKING:
     from vecscript import Document
@@ -99,7 +100,7 @@ def _picture(data: bytes) -> np.ndarray:
     image = Image.open(io.BytesIO(data))
     if getattr(image, "n_frames", 1) > 1:
         image.seek(0)
-    if image.format == "ICO":
+    if isinstance(image, IcoImageFile):
         image.size = max(image.ico.sizes())
     return np.asarray(image.convert("RGBA"))
 

@@ -17,7 +17,7 @@ def _night_sky(icon: vs.Group, ink: vs.Color) -> None:
     moon = vs.circle(11, 13, 9)
     bite = moon.copy().update(r=moon.r * 0.8).translate(moon.r * 0.55, -moon.r * 0.45)
     icon.add(vs.path(moon - bite, fill=ink))
-    icon.add(vs.paths.star(*bite.center + (bite.r * 0.3, bite.r * 0.1), 3.4, 1.5, tips=4, fill=ink))
+    icon.add(vs.paths.star(bite.center + (bite.r * 0.3, bite.r * 0.1), 3.4, 1.5, tips=4, fill=ink))
 
 
 def _pond(icon: vs.Group, ink: vs.Color) -> None:

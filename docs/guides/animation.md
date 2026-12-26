@@ -274,7 +274,9 @@ PowerPoint) keeps the resting state and is listed in the export's loss warning:
 ```python
 vs.registry.event("longpress", svg_event="mousedown")      # SVG and HTML start it on mousedown
 key.animate.on("longpress").fade_out(0.5, begin=0.6)
-print(key.children[-1].get("begin").event)           # longpress: your own format can map it
+start = key.find_all(vs.Animate)[-1].get("begin")
+assert start is not None
+print(start.event)                                   # longpress: your own format can map it
 vs.registry.event.unregister("longpress")
 key
 ```

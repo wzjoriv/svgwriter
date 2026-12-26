@@ -125,7 +125,7 @@ class Outcome:
 def _box_blur(img: np.ndarray) -> np.ndarray:
     padded = np.pad(img.astype(np.float32), ((1, 1), (1, 1), (0, 0)), mode="edge")
     h, w = img.shape[:2]
-    return sum(padded[dy:dy + h, dx:dx + w] for dy in range(3) for dx in range(3)) / 9.0
+    return np.asarray(sum(padded[dy:dy + h, dx:dx + w] for dy in range(3) for dx in range(3))) / 9.0
 
 
 def mismatch(rendered: np.ndarray, reference: np.ndarray) -> float:
@@ -148,7 +148,7 @@ def _rgb(pixels: np.ndarray) -> np.ndarray:
     return rgba[..., :3] * alpha + CHANNEL_MAX * (1 - alpha)
 
 
-def _bbox(doc: vs.Document, name: str) -> object | None:
+def _bbox(doc: vs.Document, name: str) -> vs.BBox | None:
     label = doc.get_element_by_id(name)
     try:
         return label.exact_bbox if label is not None else None

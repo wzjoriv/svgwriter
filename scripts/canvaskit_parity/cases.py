@@ -13,6 +13,7 @@ from __future__ import annotations
 import base64
 import json
 import time
+from collections.abc import Callable
 
 import numpy as np
 
@@ -260,6 +261,7 @@ def _outline():
 
     font = font_for("g", FAMILY, 31)
     outline = glyph_outline(font, font.textToGlyphs("g")[0])
+    assert outline is not None, "the font has no outline for g"
     return ops.exact_bbox(outline), round(ops.length(outline), 3)
 
 
@@ -317,6 +319,7 @@ def _filter_raster() -> dict:
         primitive_document,
     )
 
+    found: dict[str, Callable[[], object]]
     found = {f"filter {name}": (lambda name=name: preset_document(name).export("png")) for name in vs.filters.list()}
     for name in PRIMITIVES:
         found[f"primitive {name}"] = lambda name=name: primitive_document(name).export("png")

@@ -12,6 +12,7 @@ The settings come from ``[tool.pyright]`` in pyproject.toml.
 
 from __future__ import annotations
 
+import importlib
 import json
 import shutil
 import subprocess
@@ -27,13 +28,12 @@ BASELINES = {"sources": Path(__file__).with_name("pyright_baseline.json"),
              "user": Path(__file__).with_name("pyright_baseline_user.json")}
 USER_FOLDERS = ("demos", "tutorial", "scripts", "docs")
 """The folders ``user`` checks; ``docs`` adds its pages' Python blocks as ``docs/<page>.py``."""
+PYODIDE_STUB = "async def install(requirements: str) -> None: ...\n"
+"""``micropip``, which only Pyodide has."""
 
 
 def _settings() -> dict:
-    try:
-        import tomllib
-    except ModuleNotFoundError:  # Python 3.10
-        import tomli as tomllib
+    tomllib = importlib.import_module("tomllib" if sys.version_info >= (3, 11) else "tomli")
     with open(ROOT / "pyproject.toml", "rb") as handle:
         return dict(tomllib.load(handle).get("tool", {}).get("pyright", {}))
 
@@ -61,6 +61,8 @@ def run(kind: str) -> list[dict]:
                 shutil.copyfile(path, target)
         if kind == "user":
             _write_doc_pages(work)
+            (work / "micropip.pyi").write_text(PYODIDE_STUB, encoding="utf-8")  # the Pyodide install snippet
+            shutil.copytree(ROOT / "tests", work / "tests")  # scripts import fixtures from it; not checked
         config = {**_settings(), "include": list(folders) or [PACKAGE]}
         (work / "pyrightconfig.json").write_text(json.dumps(config), encoding="utf-8")
         done = subprocess.run([sys.executable, "-m", "pyright", "--outputjson", "--pythonpath", sys.executable],
