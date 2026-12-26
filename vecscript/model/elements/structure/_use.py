@@ -26,8 +26,24 @@ _VISIBLE = frozenset({"visible", "auto"})
 """``overflow`` values that let a symbol's drawing show past its viewport."""
 
 
+def _viewport_size(symbol: Element, use: Element) -> tuple[float, float] | None:
+    """The viewport a ``<use>`` gives a ``<symbol>``: its own width and height, else the symbol's, else 100%."""
+    from ...._internal._render._layers import viewport_size
+
+    around = viewport_size(use)
+    sizes = []
+    for index, (name, axis) in enumerate((("width", "x"), ("height", "y"))):
+        value = use.get(name)
+        value = symbol.get(name) if value is None else value
+        if value is not None:
+            sizes.append(user_units(value, use, axis))
+        elif around is not None:
+            sizes.append(around[index])
+    return (sizes[0], sizes[1]) if len(sizes) == 2 else None
+
+
 def _viewport_matrix(symbol: Element, use: Element) -> Matrix:
-    """The map from a ``<symbol>``'s ``viewBox`` into the ``<use>``'s width and height (identity without one)."""
+    """The map from a ``<symbol>``'s ``viewBox`` into its viewport in *use* (identity without one)."""
     from ...._internal._render._layers import fit_box
     from ...attributes.viewbox import PreserveAspectRatio, ViewBox
 
@@ -35,8 +51,7 @@ def _viewport_matrix(symbol: Element, use: Element) -> Matrix:
     if box is None:
         return IDENTITY
     view = box if isinstance(box, ViewBox) else ViewBox.from_string(str(box))
-    width = user_units(use.get("width"), use, "x") or view.width
-    height = user_units(use.get("height"), use, "y") or view.height
+    width, height = _viewport_size(symbol, use) or (view.width, view.height)
     ratio_text = symbol.get("preserveAspectRatio")
     ratio = ratio_text if isinstance(ratio_text, PreserveAspectRatio) else (
         PreserveAspectRatio.from_string(str(ratio_text)) if ratio_text is not None else PreserveAspectRatio())
@@ -48,6 +63,23 @@ def _symbol_outline(symbol: Element, use: Element) -> PathData:
     from .._behavior import union_outline
 
     return union_outline(symbol).transformed(_viewport_matrix(symbol, use))
+
+
+def _symbol_box(symbol: Element, use: Element) -> BBox | None:
+    """The box of what a ``<symbol>`` draws in *use*, before ``x``/``y``, cut to the viewport unless it overflows."""
+    from .._behavior._transformable import children_bbox
+
+    content = children_bbox(symbol)
+    if content is None:
+        return None
+    matrix = _viewport_matrix(symbol, use)
+    box = BBox.from_points([matrix.map(content.x, content.y), matrix.map(content.x + content.width, content.y + content.height)])
+    size = _viewport_size(symbol, use)
+    if size is None or str(symbol.get("overflow") or "hidden") in _VISIBLE:
+        return box
+    left, top = max(box.x, 0.0), max(box.y, 0.0)
+    right, bottom = min(box.x + box.width, size[0]), min(box.y + box.height, size[1])
+    return BBox(left, top, right - left, bottom - top) if right >= left and bottom >= top else None
 
 if TYPE_CHECKING:
     from .._behavior import PathOperand as _Host
@@ -174,7 +206,10 @@ class UseGeometry(_Host):
         return holder
 
     def _local_bbox(self) -> BBox | None:
-        """Box of the referenced element, moved by ``x``/``y``.
+        """Box of what the reference draws, moved by ``x``/``y``.
+
+        A ``<symbol>`` counts its drawing, fitted from its ``viewBox`` into the ``<use>``'s viewport and cut to
+        it unless the symbol's overflow is visible, not the viewport itself.
 
         Returns
         -------
@@ -187,14 +222,20 @@ class UseGeometry(_Host):
         >>> import vecscript as vs
         >>> vs.Use(vs.circle(0, 0, 2), x=10, y=20).local_bbox
         BBox(x=8.0, y=18.0, width=4.0, height=4.0)
+        >>> mark = vs.Symbol(vs.circle(12, 12, 6), view_box=(0, 0, 24, 24))
+        >>> vs.Use(mark, width=48, height=48).local_bbox
+        BBox(x=12.0, y=12.0, width=24.0, height=24.0)
         """
-        box = positioned_bbox(self)
-        if box is not None:
-            return box
         from .._behavior import Transformable
 
         target = self.referenced()
-        inner = measured_box(target.bbox) if isinstance(target, Transformable) else None
+        if target is not None and target.tag == "symbol":
+            inner = _symbol_box(target, self)
+        else:
+            box = positioned_bbox(self)
+            if box is not None:
+                return box
+            inner = measured_box(target.bbox) if isinstance(target, Transformable) else None
         if inner is None:
             return None
         return BBox(inner.x + user_units(self.get("x"), self, "x"), inner.y + user_units(self.get("y"), self, "y"), inner.width, inner.height)
