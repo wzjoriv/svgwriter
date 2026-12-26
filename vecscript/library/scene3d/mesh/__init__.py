@@ -26,6 +26,7 @@ from .._math import (
 from ..materials import Material, as_material
 from ..world import Node
 from ._smooth import smooth_normals
+from ._winding import MeshNormals
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
@@ -39,7 +40,7 @@ if TYPE_CHECKING:
 __all__ = ["Mesh"]
 
 
-class Mesh(Node):
+class Mesh(MeshNormals, Node):
     """A surface made of flat polygons, painted with a material.
 
     Faces list vertex indices counter-clockwise as seen from outside; that side is the front, and
