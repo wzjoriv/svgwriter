@@ -461,7 +461,8 @@ named points. Every drawn element is one (shapes, text, groups, images); annotat
 SortKey: TypeAlias = Callable[[_Element], Any] | str
 """A drawing-order key: a function of each element, or an attribute name (``"y"``, ``"opacity"``)."""
 
-EaseName: TypeAlias = Literal["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end"]
+EaseName: TypeAlias = Literal["linear", "ease", "ease-in", "ease-out", "ease-in-out", "step-start", "step-end",
+                              "ease_in", "ease_out", "ease_in_out", "step_start", "step_end"]
 """A named ease (``-`` or ``_``): the CSS curves and the one-step jumps."""
 if TYPE_CHECKING:  # built on first use (see __getattr__), so vs.types does not load the animation elements
     EaseLike: TypeAlias = (Ease | EaseName | tuple[float, float, float, float] | tuple[Any, ...]

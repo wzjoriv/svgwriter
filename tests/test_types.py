@@ -124,6 +124,11 @@ def test_new_aliases_cover_their_forms():
     assert "LengthLike" in str(inspect.signature(vs.Document).parameters["width"].annotation)
 
 
+def test_every_ease_name_the_type_lists_makes_an_ease():
+    for name in typing.get_args(vs.types.EaseName):
+        assert vs.Ease(name)(1.0) == 1.0
+
+
 def test_named_eases_take_underscores():
     assert vs.Ease("ease_in_out")(0.5) == vs.Ease("ease-in-out")(0.5)
 
