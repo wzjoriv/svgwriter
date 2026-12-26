@@ -166,3 +166,27 @@ def test_the_legend_keeps_clear_of_markers(streets) -> None:
     legend = m.legend()
     assert legend.bbox.y > m.height / 2 and legend.bbox.x < m.width / 2
     assert m.legend(at="top_right").bbox.x > m.width / 2
+
+
+@pytest.mark.parametrize(("piece", "default", "taken"), [
+    ("scale_bar", "bottom_left", "bottom_right"), ("north_arrow", "top_right", "top_left")])
+def test_furniture_takes_a_free_corner(streets, piece: str, default: str, taken: str) -> None:
+    def corner(element) -> tuple[str, str]:
+        box = element.bbox
+        return ("top" if box.y < m.height / 2 else "bottom", "left" if box.x < m.width / 2 else "right")
+
+    m = vs.geo.Map(streets, width=300)
+    assert "_".join(corner(getattr(m, piece)())) == default
+    assert "_".join(corner(getattr(m, piece)())) == taken
+    assert "_".join(corner(getattr(m, piece)(at=default))) == default
+
+
+@pytest.mark.parametrize(("piece", "point", "expected"), [
+    ("scale_bar", (20, -20), "right"), ("north_arrow", (-20, 20), "left")])
+def test_furniture_keeps_clear_of_markers(streets, piece: str, point: tuple[int, int], expected: str) -> None:
+    m = vs.geo.Map(streets, width=300)
+    page = (point[0] % m.width, point[1] % m.height)
+    lon, lat = m.from_page(page)
+    m.marker((float(lon), float(lat)), "Here")
+    box = getattr(m, piece)().bbox
+    assert (box.x > m.width / 2) == (expected == "right")

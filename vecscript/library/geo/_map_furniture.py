@@ -10,7 +10,15 @@ from typing import TYPE_CHECKING, Any, cast
 import numpy as np
 
 from ..._internal._roles import themed_role
-from ._constants import ATTRIBUTION_ROLE, LEGEND_NAMES, MARKER_ROLE, ROUTE_ROLE
+from ._constants import (
+    ATTRIBUTION_ROLE,
+    LEGEND_CORNERS,
+    LEGEND_NAMES,
+    MARKER_ROLE,
+    NORTH_ARROW_CORNERS,
+    ROUTE_ROLE,
+    SCALE_BAR_CORNERS,
+)
 from ._furniture import Legend, NorthArrow, ScaleBar, Units, nice_distance
 
 if TYPE_CHECKING:
@@ -24,7 +32,6 @@ __all__ = ["FurnitureMixin"]
 _LINES = ("map.waterway", "map.road.major", "map.road.secondary", "map.road.minor", "map.road.path", "map.railway",
           "map.contour", ROUTE_ROLE)
 _BAR_SHARE = 0.25
-_LEGEND_CORNERS = ("top_left", "bottom_left", "top_right", "bottom_right")
 
 
 class FurnitureMixin:
@@ -66,7 +73,7 @@ class FurnitureMixin:
         self._extra_credit = value
         self._credit()
 
-    def scale_bar(self, *, length: float | None = None, units: Units = "metric", at: str = "bottom_left",
+    def scale_bar(self, *, length: float | None = None, units: Units = "metric", at: str | None = None,
                   segments: int = 4) -> ScaleBar:
         """A scale bar for the map's middle, placed inside a corner.
 
@@ -78,7 +85,9 @@ class FurnitureMixin:
             Label in meters and kilometers, or feet and miles. Defaults to ``"metric"``.
         at : str, optional
             The corner or side it sits in (``"bottom_left"``, ``"top_right"``, ...; see ``BBox.point``), the
-            theme's ``map.margin`` in from the edges. Defaults to ``"bottom_left"``.
+            theme's ``map.margin`` in from the edges. Defaults to None: the first corner of bottom left, bottom
+            right, top left and top right where it covers the least of the markers and the other furniture, then
+            of the routes.
         segments : int, optional
             Alternating blocks along the bar. Defaults to 4.
 
@@ -102,9 +111,9 @@ class FurnitureMixin:
             meters = float(length)
             distance, unit = _in_unit(meters, units)
         bar = ScaleBar(distance, unit, size=meters / meters_per_unit, segments=segments)
-        return self._place_furniture(bar, at)
+        return self._place_furniture(bar, at, SCALE_BAR_CORNERS)
 
-    def north_arrow(self, *, size: float = 22.0, at: str = "top_right") -> NorthArrow:
+    def north_arrow(self, *, size: float = 22.0, at: str | None = None) -> NorthArrow:
         """A north arrow, turned to where north is on the map, placed inside a corner.
 
         Parameters
@@ -112,7 +121,8 @@ class FurnitureMixin:
         size : float, optional
             Height of the arrowhead in user units. Defaults to 22.
         at : str, optional
-            Where it sits, as in :meth:`scale_bar`. Defaults to ``"top_right"``.
+            Where it sits, as in :meth:`scale_bar`. Defaults to None: a free corner chosen the same way, trying
+            top right, top left, bottom right and bottom left.
 
         Returns
         -------
@@ -126,7 +136,7 @@ class FurnitureMixin:
         0.0
         """
         angle = round(self.projection.north_angle, 6) + 0.0
-        return self._place_furniture(NorthArrow(size, angle=angle), at)
+        return self._place_furniture(NorthArrow(size, angle=angle), at, NORTH_ARROW_CORNERS)
 
     def legend(self, *, names: Mapping[str, str | None] | None = None, at: str | None = None) -> Legend:
         """A key to what the map draws: each kind of feature drawn, then each named route.
@@ -136,9 +146,8 @@ class FurnitureMixin:
         names : mapping of str to str or None, optional
             Other names for roles (``{"map.building": "Houses"}``); None leaves a role out. Defaults to None.
         at : str, optional
-            Where it sits, as in :meth:`scale_bar`. Defaults to None: the first corner of top left, bottom
-            left, top right and bottom right where it covers the least of the markers, routes and the other
-            furniture.
+            Where it sits, as in :meth:`scale_bar`. Defaults to None: a free corner chosen the same way, trying
+            top left, bottom left, top right and bottom right.
 
         Returns
         -------
@@ -168,11 +177,10 @@ class FurnitureMixin:
         entries.extend((label, ROUTE_ROLE, "line") for label in self._routes)
         if not entries:
             raise ValueError("the map draws nothing a legend lists yet: add data or named routes first")
-        legend = self._layer("Furniture").add(Legend(entries))
-        return self._align_furniture(legend, self._free_corner(legend) if at is None else at)
+        return self._place_furniture(Legend(entries), at, LEGEND_CORNERS)
 
-    def _free_corner(self, element: Any) -> str:
-        """The corner where *element* covers the least of the map's markers and furniture, then of its routes."""
+    def _free_corner(self, element: Any, corners: tuple[str, ...]) -> str:
+        """The first of *corners* where *element* covers the least of the markers and furniture, then of the routes."""
         from ...model.elements.core import Element
 
         layers = self.layers
@@ -189,11 +197,11 @@ class FurnitureMixin:
             inside = (route[:, 0] >= x) & (route[:, 0] <= x + width) & (route[:, 1] >= y) & (route[:, 1] <= y + height)
             return round(area, 6), int(inside.sum())
 
-        return min(_LEGEND_CORNERS, key=cover)
+        return min(corners, key=cover)
 
-    def _place_furniture(self, element: Any, at: str) -> Any:
+    def _place_furniture(self, element: Any, at: str | None, corners: tuple[str, ...]) -> Any:
         self._layer("Furniture").add(element)
-        return self._align_furniture(element, at)
+        return self._align_furniture(element, self._free_corner(element, corners) if at is None else at)
 
     def _align_furniture(self, element: Any, at: str) -> Any:
         from ...model.pathdata import BBox

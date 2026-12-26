@@ -122,6 +122,12 @@ paint-order = "stroke"
 font-family = "{fonts.family}"
 font-size = 7
 
+[roles."map.hillshade.shadow"]
+opacity = 1.0
+
+[roles."map.hillshade.light"]
+opacity = "=if(is_dark({palette.background}), 0.15, 1.0)"
+
 [roles."map.route"]
 fill = "none"
 stroke = "{palette.primary}"

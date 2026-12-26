@@ -102,9 +102,10 @@ The scale bar is a round distance near a quarter of the map's width, measured at
 straight up in the map's projection. The legend lists each kind of feature drawn and each named route;
 `names={"map.building": "Houses", "map.road.minor": None}` renames or leaves out entries. Each one takes `at=`,
 the corner it sits in (`"bottom_left"`, `"top_right"`, ...). The scale bar sits above the credit in the bottom
-right here. The legend, given no corner, takes the first of top left, bottom left, top right and bottom right
-where it covers the least of the markers and the other furniture, then of the routes: draw it last, after the
-markers, and it keeps clear of them (here St. Mary's has the top left, so it goes bottom left). They are components too, to build and place
+right here. Given no corner, each piece takes a free one: where it covers the least of the markers and the
+other furniture, then of the routes. Between equally free corners the scale bar prefers bottom left, the north
+arrow top right and the legend top left, so draw furniture last, after the markers, and it keeps clear of them
+(here St. Mary's has the top left, so the legend goes bottom left). They are components too, to build and place
 yourself: `vs.geo.ScaleBar(500, "m", size=120)`, `vs.geo.NorthArrow(angle=12)`,
 `vs.geo.Legend([("Water", "map.water", "area")])`.
 
@@ -127,7 +128,8 @@ hills
 ```
 
 `hillshade` darkens slopes facing away from the light (`azimuth=315`, the north-west, `altitude=45`) and
-leaves flat ground clear; `strength=` sets the darkest shade. `contours` draws about `levels` lines at a round
+leaves flat ground clear; `strength=` sets the darkest shade. On a dark theme the lit slopes are kept faint
+(the `map.hillshade.light` role), so the relief reads as shadow. `contours` draws about `levels` lines at a round
 interval (or the levels you list), every `major`-th one bolder with its height written along it. Both take
 `crs=` for a grid in another system and `origin="lower"` for a grid whose first row is the south edge.
 
@@ -169,6 +171,7 @@ doc
 | `map.road.major`, `map.road.secondary`, `map.road.minor`, `map.road.path`, `map.road.casing` | roads by class (motorway to primary, secondary and tertiary, streets, paths) and their darker edges |
 | `map.railway`, `map.building` | railways; buildings |
 | `map.contour`, `map.contour.major`, `map.contour.label` | contour lines and their heights |
+| `map.hillshade.shadow`, `map.hillshade.light` | the shadowed and the lit slopes of hill shading (their `opacity`) |
 | `map.route`, `map.route.halo`, `map.marker`, `map.label` | routes and their halos; markers and their names |
 | `map.text`, `map.attribution`, `map.furniture`, `map.furniture.light`, `map.panel` | scale bar, legend and credit text; the dark and light blocks of the scale bar and north arrow; the legend's panel |
 
