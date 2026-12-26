@@ -78,7 +78,7 @@ clip                         # in a notebook: the format table beside a thumbnai
 clip.formats                 # [ClipItem(mime='image/svg+xml', name='image/svg+xml', size=694), ...]
 "image/png" in clip          # True
 clip["image/png"]            # the raw PNG bytes (read once, then reused)
-clip.as_dict()               # {'image/svg+xml': 694, 'image/png': 3645, ...}
+clip.as_dict()
 ```
 
 `clip.to(T)` converts the richest format that can become `T`, so a drawing copied from Inkscape,

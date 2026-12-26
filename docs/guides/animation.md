@@ -276,7 +276,7 @@ vs.registry.event("longpress", svg_event="mousedown")      # SVG and HTML start 
 key.animate.on("longpress").fade_out(0.5, begin=0.6)
 start = key.find_all(vs.Animate)[-1].get("begin")
 assert start is not None
-print(start.event)                                   # longpress: your own format can map it
+print(start.event)                                   # your own format can map it
 vs.registry.event.unregister("longpress")
 key
 ```
