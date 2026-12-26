@@ -8,12 +8,13 @@ from collections.abc import Iterable
 from functools import lru_cache
 from typing import TYPE_CHECKING, Final
 
-from ..._internal._constants import COMPUTED_MEMO
-from ..._internal._generation import generation
+from ..._internal._constants import COMPUTED_MEMO, MOVED_ATTRIBUTES
+from ..._internal._generation import shape_generation
 from ._constants import (
     CSS_DIMENSION_RE,
     INLINE_CACHE_SIZE,
     MARKER_LONGHANDS,
+    MATCHED_CACHE_SIZE,
     ROOT_RULES,
     STYLE_MEMO,
 )
@@ -122,6 +123,10 @@ def _declarations(element: Element, rules: RuleSet) -> dict[str, str]:
     memo = element.__dict__.get(STYLE_MEMO)
     if memo is not None and memo[0] is rules and memo[1] == key:
         return memo[2]  # type: ignore[no-any-return]
+    shared = rules.matched.get(key)
+    if shared is not None:
+        object.__setattr__(element, STYLE_MEMO, (rules, key, shared))
+        return shared
     candidates = rules.candidates(element.tag, ident, dict.fromkeys(classes.split()))
     winners: dict[str, tuple[tuple[bool, tuple[int, int, int], int], str]] = {}
     local = True
@@ -136,6 +141,9 @@ def _declarations(element: Element, rules: RuleSet) -> dict[str, str]:
     found = {name: value for name, (_, value) in winners.items()}
     if local:
         object.__setattr__(element, STYLE_MEMO, (rules, key, found))
+        if len(rules.matched) >= MATCHED_CACHE_SIZE:
+            rules.matched.clear()
+        rules.matched[key] = found
     return found
 
 
@@ -251,7 +259,7 @@ def computed(element: Element, name: str, default: object = None, rules: Iterabl
     '1'
     """
     tree = rules_of(element.root) if rules is None else rule_set(rules)
-    marker = generation()
+    marker = shape_generation()
     visited: list[dict[str, object]] = []
     found: object = _UNSET
     positional = tree.positional
@@ -278,7 +286,7 @@ def computed(element: Element, name: str, default: object = None, rules: Iterabl
         node = node.parent
     if found is _UNSET:
         found = None
-    if not positional:
+    if not positional and name not in MOVED_ATTRIBUTES:
         for values in visited:
             values[name] = found
     return default if found is None else found

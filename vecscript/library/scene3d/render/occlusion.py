@@ -98,7 +98,7 @@ def hidden(polygons: Polygons, opaque: np.ndarray, epsilon: float) -> np.ndarray
             others = np.flatnonzero(mask)
             if not len(others):
                 continue
-            mine = polygons.polygon(row)
+            mine = polygons.points[starts[row]:starts[row] + polygons.counts[row]]
             inside = lines[others] @ np.column_stack([mine, np.ones(len(mine))]).T
             apart = (inside <= epsilon).all(axis=2).any(axis=1)
             apart |= (vertices[others] @ lines[row].T <= epsilon).all(axis=1).any(axis=1)

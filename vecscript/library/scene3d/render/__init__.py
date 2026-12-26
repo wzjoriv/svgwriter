@@ -27,7 +27,7 @@ import numpy as np
 
 from ....model.color import Color
 from .._constants import FLAT_CACHE_SIZE, JOIN_CHECKS, KEY_LIGHT, PLANE_TOLERANCE, SEAM_WIDTH
-from .._math import as_point_3d, transform_points, unit
+from .._math import as_point_3d, columns, transform_points, unit
 from .bsp import build, cached, convex, face_planes, geometry_key
 from .clip import clip, view_planes
 from .polygons import Polygons
@@ -328,8 +328,8 @@ def _join_runs(flat: Polygons, polygons: list[np.ndarray], epsilon: float) -> li
 
     def clear(run: list[int], first: int, last: int) -> bool:
         lo, hi = low[run].min(axis=0), high[run].max(axis=0)
-        near = np.flatnonzero((place > first) & (place < last) & (low < hi - epsilon).all(axis=1)
-                              & (high > lo + epsilon).all(axis=1))
+        between = np.flatnonzero((place > first) & (place < last))
+        near = between[(low[between] < hi - epsilon).all(axis=1) & (high[between] > lo + epsilon).all(axis=1)]
         if len(near) * len(run) > JOIN_CHECKS:
             return False
         return all(apart(polygons[i], polygons[j], epsilon) for i in near.tolist() for j in run)
@@ -404,7 +404,7 @@ def to_viewport(points: np.ndarray, camera: Camera, aspect: float, width: float,
     [[50.0, 50.0]]
     """
     flat = camera.project(points, aspect)
-    return np.stack([(flat[:, 0] + 1.0) / 2.0 * width, (1.0 - flat[:, 1]) / 2.0 * height], axis=-1)
+    return columns((flat[:, 0] + 1.0) / 2.0 * width, (1.0 - flat[:, 1]) / 2.0 * height)
 
 
 def _whole_faces(world: Polygons, sources: list[int], view: np.ndarray, camera: Camera, aspect: float, width: float,

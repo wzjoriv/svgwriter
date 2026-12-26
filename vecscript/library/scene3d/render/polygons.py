@@ -143,6 +143,20 @@ class Polygons:
         start = int(self.counts[:index].sum())
         return self.points[start:start + int(self.counts[index])]
 
+    def polygons(self, index: np.ndarray) -> list[np.ndarray]:
+        """The corners ``(K, D)`` of each polygon at the indices *index*, in that order.
+
+        Examples
+        --------
+        >>> import numpy as np
+        >>> from vecscript.library.scene3d.render.polygons import Polygons
+        >>> both = Polygons.from_list([np.zeros((3, 2)), np.ones((4, 2))], np.array([0, 1]), 2)
+        >>> [part.shape for part in both.polygons(np.array([1, 0]))]
+        [(4, 2), (3, 2)]
+        """
+        starts, counts = self.starts[index].tolist(), self.counts[index].tolist()
+        return [self.points[start:start + count] for start, count in zip(starts, counts, strict=True)]
+
     def split_list(self) -> list[np.ndarray]:
         """Every polygon as its own ``(K, D)`` array.
 
@@ -167,7 +181,9 @@ class Polygons:
         >>> picked.counts.tolist(), picked.points[0].tolist()
         ([4, 3], [1.0, 1.0])
         """
-        index = np.flatnonzero(index) if np.asarray(index).dtype == bool else np.asarray(index, dtype=np.intp)
+        if np.asarray(index).dtype == bool:
+            return Polygons(self.points[np.repeat(index, self.counts)], self.counts[index], self.source[index])
+        index = np.asarray(index, dtype=np.intp)
         counts = self.counts[index]
         offsets = np.cumsum(counts) - counts
         corners = np.repeat(self.starts[index] - offsets, counts) + np.arange(int(counts.sum()))

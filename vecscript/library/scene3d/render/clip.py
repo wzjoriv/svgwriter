@@ -69,8 +69,7 @@ def clip(polygons: Polygons, planes: np.ndarray, epsilon: float) -> Polygons:
         return polygons.take(inside)
     pieces: list[np.ndarray] = []
     kept: list[int] = []
-    for index in cut.tolist():
-        piece = polygons.polygon(index)
+    for index, piece in zip(cut.tolist(), polygons.polygons(cut), strict=True):
         for plane in planes[low[index] < -epsilon]:
             piece = split(piece, piece @ plane[:3] + plane[3], epsilon)[0]
             if not len(piece):

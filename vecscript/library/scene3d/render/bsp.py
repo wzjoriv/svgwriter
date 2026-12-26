@@ -296,8 +296,7 @@ def build(faces: Polygons, clusters: np.ndarray, ranks: np.ndarray, epsilon: flo
         ahead: list[np.ndarray] = []
         behind: list[np.ndarray] = []
         cut = np.flatnonzero(across)
-        for index in cut.tolist():
-            polygon = group.polygon(index)
+        for polygon in group.polygons(cut):
             part_ahead, part_behind = split(polygon, polygon @ plane[:3] + plane[3], epsilon)
             ahead.append(part_ahead)
             behind.append(part_behind)
