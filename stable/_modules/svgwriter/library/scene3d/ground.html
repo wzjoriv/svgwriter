@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
+  <span class="sidebar-versions-label">2.52.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -492,14 +492,14 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">._math</span><span class="w"> </span><span class="kn">import</span> <span class="n">world_length</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">GroundShadow</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">GroundShadow</span><span class="p">,</span> <span class="n">LengthLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Ground"</span><span class="p">]</span>
 
 
 <div class="viewcode-block" id="Ground">
 <a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Ground">[docs]</a>
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">init</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">Ground</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A level floor at height ``y`` that catches the shadows of what stands over it, for :attr:`World.ground`.</span>
 
@@ -518,8 +518,9 @@
 <span class="sd">        stands; None casts nothing. Defaults to ``"planar"``.</span>
 <span class="sd">    opacity : float, optional</span>
 <span class="sd">        Darkness of the shadows, 0 to 1. Defaults to 0.3.</span>
-<span class="sd">    blur : float, optional</span>
-<span class="sd">        Softness: the standard deviation of the blur in user units of the view; 0 for sharp edges.</span>
+<span class="sd">    blur : float or length, optional</span>
+<span class="sd">        Softness: the standard deviation of the blur in user units of the view (or a length such as ``"1mm"``);</span>
+<span class="sd">        0 for sharp edges.</span>
 <span class="sd">        Defaults to 2.</span>
 <span class="sd">    color : color, optional</span>
 <span class="sd">        Shadow color: any color or a palette name. Defaults to ``"shadow"``, the theme's shadow color.</span>
@@ -548,19 +549,21 @@
     <span class="n">blur</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SHADOW_BLUR</span>
     <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">=</span> <span class="s2">"shadow"</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="n">world_length</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="s2">"ground height"</span><span class="p">))</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">shadow</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="n">kind</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">shadow</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="s2">"_"</span><span class="p">)</span>
-            <span class="k">if</span> <span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SHADOW_KINDS</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"shadow is one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">SHADOW_KINDS</span><span class="p">))</span><span class="si">}</span><span class="s2"> or None, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">shadow</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
-            <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"shadow"</span><span class="p">,</span> <span class="n">kind</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">opacity</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"opacity is between 0 and 1, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">opacity</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">blur</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"blur is 0 or more, got </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">blur</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"opacity"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">opacity</span><span class="p">))</span>
-        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"blur"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">blur</span><span class="p">))</span></div>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">shadow</span><span class="p">:</span> <span class="n">GroundShadow</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="s2">"planar"</span><span class="p">,</span> <span class="n">opacity</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SHADOW_OPACITY</span><span class="p">,</span>
+                 <span class="n">blur</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">=</span> <span class="n">SHADOW_BLUR</span><span class="p">,</span> <span class="n">color</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">=</span> <span class="s2">"shadow"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">kind</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">shadow</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">str</span><span class="p">(</span><span class="n">shadow</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"-"</span><span class="p">,</span> <span class="s2">"_"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">kind</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">kind</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">SHADOW_KINDS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"shadow is one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">map</span><span class="p">(</span><span class="nb">repr</span><span class="p">,</span><span class="w"> </span><span class="n">SHADOW_KINDS</span><span class="p">))</span><span class="si">}</span><span class="s2"> or None, got </span><span class="si">{</span><span class="n">shadow</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">opacity</span> <span class="o">&lt;=</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"opacity is between 0 and 1, got </span><span class="si">{</span><span class="n">opacity</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">softness</span> <span class="o">=</span> <span class="n">world_length</span><span class="p">(</span><span class="n">blur</span><span class="p">,</span> <span class="s2">"shadow blur"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">softness</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"blur is 0 or more, got </span><span class="si">{</span><span class="n">softness</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">,</span> <span class="n">world_length</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="s2">"ground height"</span><span class="p">))</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"shadow"</span><span class="p">,</span> <span class="n">kind</span><span class="p">)</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"opacity"</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">opacity</span><span class="p">))</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"blur"</span><span class="p">,</span> <span class="n">softness</span><span class="p">)</span>
+        <span class="nb">object</span><span class="o">.</span><span class="fm">__setattr__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="s2">"color"</span><span class="p">,</span> <span class="n">color</span><span class="p">)</span></div>
 
 
 
@@ -599,7 +602,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../../../../_static/documentation_options.js?v=8a7e390f"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

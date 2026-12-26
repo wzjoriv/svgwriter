@@ -1,6 +1,6 @@
 # 5.6 Project: a book cover
 
-**Files:** [`book_cover.ipynb`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/05_text/06_project_book_cover/book_cover.ipynb) · [`book_cover.py`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/05_text/06_project_book_cover/book_cover.py) · [the lesson folder](https://github.com/wzjoriv/vecscript/tree/main/tutorial/05_text/06_project_book_cover)
+**Files:** [`book_cover.ipynb`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/05_text/06_project_book_cover/book_cover.ipynb) · [`book_cover.py`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/05_text/06_project_book_cover/book_cover.py) · [the lesson folder](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/05_text/06_project_book_cover)
 
 You will build: the front cover of a novel, with a heavy title that wraps to the cover's width, a wavy line of
 letters, a short blurb that never overflows and a stenciled label.
@@ -13,7 +13,7 @@ variable font weights (lesson 3).
 ```python
 import math
 
-import vecscript as vs
+import svgwriter as svg
 ```
 
 The words of the cover, and a variable font if this computer has one (as in lesson 3).
@@ -31,7 +31,7 @@ def heavy_family() -> tuple[str, float]:
     """A variable family and its heaviest weight, or a bold serif."""
     for name in ("Roboto Flex", "Bahnschrift", "Segoe UI Variable Text", "Inter"):
         try:
-            axes = vs.Typeface(name).face().axes
+            axes = svg.Typeface(name).face().axes
         except LookupError:
             continue
         if "wght" in axes:
@@ -51,8 +51,8 @@ A deep green cover with a moon rising just above a river of three soft waves, lo
 of the cover to the title.
 
 ```python
-cover = vs.Document(WIDTH, HEIGHT)
-cover.rect(0, 0, WIDTH, HEIGHT, fill=vs.LinearGradient.vertical("#064e3b", INK))
+cover = svg.Document(WIDTH, HEIGHT)
+cover.rect(0, 0, WIDTH, HEIGHT, fill=svg.LinearGradient.vertical("#064e3b", INK))
 cover.circle(WIDTH * 0.66, 244, 52, fill=GOLD, opacity=0.9)
 with cover.group() as river:
     for index in range(3):
@@ -72,7 +72,7 @@ The title is a `TextBlock`, so it wraps to the cover's width; its heaviest weigh
 font.
 
 ```python
-title = vs.TextBlock(TITLE, width=WIDTH - 60, font_size=58, line_height=1.0, font_family=FAMILY,
+title = svg.TextBlock(TITLE, width=WIDTH - 60, font_size=58, line_height=1.0, font_family=FAMILY,
                       font_variation_settings={"wght": HEAVIEST}, text_fill=PAPER)
 cover.add(title).place(30, 40, at="top_left")
 cover
@@ -104,7 +104,7 @@ The blurb goes 16 units under the tagline and stops after three lines with an el
 never spill off the cover.
 
 ```python
-blurb = vs.TextBlock(BLURB, width=WIDTH - 80, max_lines=3, align="center", font_size=12, line_height=1.4,
+blurb = svg.TextBlock(BLURB, width=WIDTH - 80, max_lines=3, align="center", font_size=12, line_height=1.4,
                       font_family=SERIF, text_fill="#a7f3d0")
 cover.add(blurb).below(tagline, gap=16)
 cover
@@ -120,8 +120,8 @@ The author's name is centered on a gold bar along the bottom and cut out of it l
 shows through the letters.
 
 ```python
-bar = vs.rect(0, HEIGHT - 48, WIDTH, 48)
-name = vs.text(AUTHOR, font_size=20, letter_spacing=4, font_family=FAMILY, font_weight="bold")
+bar = svg.rect(0, HEIGHT - 48, WIDTH, 48)
+name = svg.text(AUTHOR, font_size=20, letter_spacing=4, font_family=FAMILY, font_weight="bold")
 name.center = bar.center
 cover += (bar - name).update(fill=GOLD)
 cover

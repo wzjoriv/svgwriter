@@ -16,7 +16,7 @@ After this module you can:
 | 5.5 | [Math](05_math/index.md) | A card of famous formulas and a formula sheet whose equations stay text |
 | 5.6 | [Project: book cover](06_project_book_cover/index.md) | The front cover of a novel |
 
-**Needs:** `pip install "vecscript[fonts]"` for making fonts and `[math]` for formulas. Lesson 3 looks for a variable font on your computer and still runs without one. Builds on the modules before it.
+**Needs:** `pip install "pysvgwriter[fonts]"` for making fonts and `[math]` for formulas. Lesson 3 looks for a variable font on your computer and still runs without one. Builds on the modules before it.
 
 Next module: [6 Layout](../06_layout/index.md).
 

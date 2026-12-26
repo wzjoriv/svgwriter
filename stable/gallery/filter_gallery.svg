@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="1376" height="936.4375" viewBox="0 0 1376 936.4375" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="vecscript-theme" type="text/css" vecscript:sheet-theme="default">.role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="1376" height="936.4375" viewBox="0 0 1376 936.4375" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }
 .role-filter-ink { flood-color:#1f2933 }</style>
   <defs>
     <linearGradient id="linearGradient1" x1="0.5" y1="0" x2="0.5" y2="1">
@@ -444,9 +444,9 @@
       <feColorMatrix type="matrix" values="-0.1658 -0.5579 -0.0563 0 0.78 -0.1913 -0.6437 -0.065 0 0.9 -0.2126 -0.7152 -0.0722 0 1 0 0 0 1 0"/>
     </filter>
   </defs>
-  <g vecscript:component="grid" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16]},{&quot;$child&quot;:[17]},{&quot;$child&quot;:[18]},{&quot;$child&quot;:[19]},{&quot;$child&quot;:[20]},{&quot;$child&quot;:[21]},{&quot;$child&quot;:[22]},{&quot;$child&quot;:[23]},{&quot;$child&quot;:[24]},{&quot;$child&quot;:[25]},{&quot;$child&quot;:[26]},{&quot;$child&quot;:[27]},{&quot;$child&quot;:[28]},{&quot;$child&quot;:[29]},{&quot;$child&quot;:[30]},{&quot;$child&quot;:[31]},{&quot;$child&quot;:[32]},{&quot;$child&quot;:[33]},{&quot;$child&quot;:[34]},{&quot;$child&quot;:[35]},{&quot;$child&quot;:[36]},{&quot;$child&quot;:[37]},{&quot;$child&quot;:[38]},{&quot;$child&quot;:[39]},{&quot;$child&quot;:[40]},{&quot;$child&quot;:[41]},{&quot;$child&quot;:[42]},{&quot;$child&quot;:[43]},{&quot;$child&quot;:[44]},{&quot;$child&quot;:[45]},{&quot;$child&quot;:[46]},{&quot;$child&quot;:[47]},{&quot;$child&quot;:[48]},{&quot;$child&quot;:[49]},{&quot;$child&quot;:[50]},{&quot;$child&quot;:[51]},{&quot;$child&quot;:[52]},{&quot;$child&quot;:[53]},{&quot;$child&quot;:[54]},{&quot;$child&quot;:[55]},{&quot;$child&quot;:[56]},{&quot;$child&quot;:[57]},{&quot;$child&quot;:[58]},{&quot;$child&quot;:[59]}],&quot;padding&quot;:16,&quot;fill&quot;:&quot;white&quot;,&quot;sizing&quot;:&quot;geometry&quot;,&quot;columns&quot;:10,&quot;gap&quot;:16,&quot;align&quot;:&quot;start&quot;,&quot;justify&quot;:&quot;center&quot;}" vecscript:hash="c48d3217e2c0548e">
+  <g svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]},{&quot;$child&quot;:[11]},{&quot;$child&quot;:[12]},{&quot;$child&quot;:[13]},{&quot;$child&quot;:[14]},{&quot;$child&quot;:[15]},{&quot;$child&quot;:[16]},{&quot;$child&quot;:[17]},{&quot;$child&quot;:[18]},{&quot;$child&quot;:[19]},{&quot;$child&quot;:[20]},{&quot;$child&quot;:[21]},{&quot;$child&quot;:[22]},{&quot;$child&quot;:[23]},{&quot;$child&quot;:[24]},{&quot;$child&quot;:[25]},{&quot;$child&quot;:[26]},{&quot;$child&quot;:[27]},{&quot;$child&quot;:[28]},{&quot;$child&quot;:[29]},{&quot;$child&quot;:[30]},{&quot;$child&quot;:[31]},{&quot;$child&quot;:[32]},{&quot;$child&quot;:[33]},{&quot;$child&quot;:[34]},{&quot;$child&quot;:[35]},{&quot;$child&quot;:[36]},{&quot;$child&quot;:[37]},{&quot;$child&quot;:[38]},{&quot;$child&quot;:[39]},{&quot;$child&quot;:[40]},{&quot;$child&quot;:[41]},{&quot;$child&quot;:[42]},{&quot;$child&quot;:[43]},{&quot;$child&quot;:[44]},{&quot;$child&quot;:[45]},{&quot;$child&quot;:[46]},{&quot;$child&quot;:[47]},{&quot;$child&quot;:[48]},{&quot;$child&quot;:[49]},{&quot;$child&quot;:[50]},{&quot;$child&quot;:[51]},{&quot;$child&quot;:[52]},{&quot;$child&quot;:[53]},{&quot;$child&quot;:[54]},{&quot;$child&quot;:[55]},{&quot;$child&quot;:[56]},{&quot;$child&quot;:[57]},{&quot;$child&quot;:[58]},{&quot;$child&quot;:[59]}],&quot;padding&quot;:16,&quot;fill&quot;:&quot;white&quot;,&quot;sizing&quot;:&quot;geometry&quot;,&quot;columns&quot;:10,&quot;gap&quot;:16,&quot;align&quot;:&quot;start&quot;,&quot;justify&quot;:&quot;center&quot;}" svgwriter:hash="c48d3217e2c0548e">
     <rect x="0" y="0" width="1376" height="936.4375" fill="white"/>
-    <g transform="translate(16 16)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="b781268f1f14746b">
+    <g transform="translate(16 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b781268f1f14746b">
       <g>
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -456,7 +456,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(46.6523 134.8633)">none</text>
     </g>
-    <g transform="translate(152 16)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="abdd45a81c118166">
+    <g transform="translate(152 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="abdd45a81c118166">
       <g filter="url(#filter1)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -466,7 +466,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(45.6562 134.8633)">bevel</text>
     </g>
-    <g transform="translate(288 16)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="21a1f80de1e0948d">
+    <g transform="translate(288 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="21a1f80de1e0948d">
       <g filter="url(#filter2)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -476,7 +476,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(43.6582 134.8633)">bloom</text>
     </g>
-    <g transform="translate(424 16)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="54ebca6cbe840cae">
+    <g transform="translate(424 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="54ebca6cbe840cae">
       <g filter="url(#filter3)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -486,7 +486,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(49.9951 134.8633)">blur</text>
     </g>
-    <g transform="translate(560 16)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="794e0199d4f00944">
+    <g transform="translate(560 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="794e0199d4f00944">
       <g filter="url(#filter4)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -496,7 +496,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(32.3174 134.8633)">brightness</text>
     </g>
-    <g transform="translate(696 16)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="fb9ad140af36b598">
+    <g transform="translate(696 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="fb9ad140af36b598">
       <g filter="url(#filter5)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -506,7 +506,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(39.9873 134.8633)">cartoon</text>
     </g>
-    <g transform="translate(832 16)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="de4d6521ddd34373">
+    <g transform="translate(832 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="de4d6521ddd34373">
       <g filter="url(#filter6)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -516,7 +516,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(3.6387 134.8633)">chromatic_aberration</text>
     </g>
-    <g transform="translate(968 16)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="58f6962902430ba4">
+    <g transform="translate(968 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="58f6962902430ba4">
       <g filter="url(#filter7)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -526,7 +526,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(38.6572 134.8633)">contrast</text>
     </g>
-    <g transform="translate(1104 16)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="d09bb32da7f25ffc">
+    <g transform="translate(1104 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="d09bb32da7f25ffc">
       <g filter="url(#filter8)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -536,7 +536,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(48.9932 134.8633)">cool</text>
     </g>
-    <g transform="translate(1240 16)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="f8e4f30707d3e974">
+    <g transform="translate(1240 16)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f8e4f30707d3e974">
       <g filter="url(#filter9)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -546,7 +546,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(45.6562 134.8633)">dilate</text>
     </g>
-    <g transform="translate(16 169.4062)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="a8770a33df6ca25c">
+    <g transform="translate(16 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="a8770a33df6ca25c">
       <g filter="url(#filter10)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -556,7 +556,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(37.9863 134.8633)">displace</text>
     </g>
-    <g transform="translate(152 169.4062)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="ec88c67957abcb53">
+    <g transform="translate(152 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ec88c67957abcb53">
       <g filter="url(#filter11)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -566,7 +566,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(23.9736 134.8633)">drop_shadow</text>
     </g>
-    <g transform="translate(288 169.4062)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="388af2006fca9293">
+    <g transform="translate(288 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="388af2006fca9293">
       <g filter="url(#filter12)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -576,7 +576,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(38.3115 134.8633)">duotone</text>
     </g>
-    <g transform="translate(424 169.4062)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="eddd13184bc26614">
+    <g transform="translate(424 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="eddd13184bc26614">
       <g filter="url(#filter13)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -586,7 +586,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(35.9824 134.8633)">elevation</text>
     </g>
-    <g transform="translate(560 169.4062)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="808228ddf7b01f67">
+    <g transform="translate(560 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="808228ddf7b01f67">
       <g filter="url(#filter14)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -596,7 +596,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(38.9912 134.8633)">emboss</text>
     </g>
-    <g transform="translate(696 169.4062)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="bc5d4f10f0d56151">
+    <g transform="translate(696 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="bc5d4f10f0d56151">
       <g filter="url(#filter15)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -606,7 +606,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(38.3174 134.8633)">engrave</text>
     </g>
-    <g transform="translate(832 169.4062)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="03d9fd7a9d117b0e">
+    <g transform="translate(832 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="03d9fd7a9d117b0e">
       <g filter="url(#filter16)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -616,7 +616,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(44.6543 134.8633)">erode</text>
     </g>
-    <g transform="translate(968 169.4062)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="8bae8818ea9febaa">
+    <g transform="translate(968 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8bae8818ea9febaa">
       <g filter="url(#filter17)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -626,7 +626,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(44.9854 134.8633)">faded</text>
     </g>
-    <g transform="translate(1104 169.4062)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="fa8f3a26482fdfe4">
+    <g transform="translate(1104 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="fa8f3a26482fdfe4">
       <g filter="url(#filter18)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -636,7 +636,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(41.6572 134.8633)">frosted</text>
     </g>
-    <g transform="translate(1240 169.4062)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="4db452bf1372463c">
+    <g transform="translate(1240 169.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4db452bf1372463c">
       <g filter="url(#filter19)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -646,7 +646,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(45.9932 134.8633)">glitch</text>
     </g>
-    <g transform="translate(16 322.8125)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="161a92e6d3e07eb4">
+    <g transform="translate(16 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="161a92e6d3e07eb4">
       <g filter="url(#filter20)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -656,7 +656,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(47.6602 134.8633)">glow</text>
     </g>
-    <g transform="translate(152 322.8125)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="7c95eaf1c0c01f1d">
+    <g transform="translate(152 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="7c95eaf1c0c01f1d">
       <g filter="url(#filter21)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -666,7 +666,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(49.9893 134.8633)">goo</text>
     </g>
-    <g transform="translate(288 322.8125)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="58c028d7f93fa003">
+    <g transform="translate(288 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="58c028d7f93fa003">
       <g filter="url(#filter22)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -676,7 +676,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(46.6582 134.8633)">grain</text>
     </g>
-    <g transform="translate(424 322.8125)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="dc85d77f7bbd93ee">
+    <g transform="translate(424 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="dc85d77f7bbd93ee">
       <g filter="url(#filter23)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -686,7 +686,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(34.3213 134.8633)">grayscale</text>
     </g>
-    <g transform="translate(560 322.8125)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="2b78d7763ba92b1c">
+    <g transform="translate(560 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="2b78d7763ba92b1c">
       <g filter="url(#filter24)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -696,7 +696,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(38.6484 134.8633)">halftone</text>
     </g>
-    <g transform="translate(696 322.8125)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="b0565b71bfc2f157">
+    <g transform="translate(696 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b0565b71bfc2f157">
       <g filter="url(#filter25)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -706,7 +706,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(31.3096 134.8633)">hue_rotate</text>
     </g>
-    <g transform="translate(832 322.8125)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="46201f0f443287e0">
+    <g transform="translate(832 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="46201f0f443287e0">
       <g filter="url(#filter26)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -716,7 +716,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(30.9814 134.8633)">inner_glow</text>
     </g>
-    <g transform="translate(968 322.8125)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="c5ec4bc73baf39ff">
+    <g transform="translate(968 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="c5ec4bc73baf39ff">
       <g filter="url(#filter27)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -726,7 +726,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(22.6406 134.8633)">inner_shadow</text>
     </g>
-    <g transform="translate(1104 322.8125)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="4ac3ac8d718f5e39">
+    <g transform="translate(1104 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4ac3ac8d718f5e39">
       <g filter="url(#filter28)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -736,7 +736,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(45.3281 134.8633)">invert</text>
     </g>
-    <g transform="translate(1240 322.8125)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="18554d641223e7b4">
+    <g transform="translate(1240 322.8125)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="18554d641223e7b4">
       <g filter="url(#filter29)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -746,7 +746,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(24.6387 134.8633)">long_shadow</text>
     </g>
-    <g transform="translate(16 476.2188)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="593510b706a59684">
+    <g transform="translate(16 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="593510b706a59684">
       <g filter="url(#filter30)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -756,7 +756,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(40.9951 134.8633)">mosaic</text>
     </g>
-    <g transform="translate(152 476.2188)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="f5a59d2e88e1b56a">
+    <g transform="translate(152 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f5a59d2e88e1b56a">
       <g filter="url(#filter31)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -766,7 +766,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(46.6523 134.8633)">neon</text>
     </g>
-    <g transform="translate(288 476.2188)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="c3836b83a6505d99">
+    <g transform="translate(288 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="c3836b83a6505d99">
       <g filter="url(#filter32)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -776,7 +776,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(28.3125 134.8633)">night_vision</text>
     </g>
-    <g transform="translate(424 476.2188)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="416eb22801e37e44">
+    <g transform="translate(424 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="416eb22801e37e44">
       <g filter="url(#filter33)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -786,7 +786,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(49.9951 134.8633)">noir</text>
     </g>
-    <g transform="translate(560 476.2188)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="3d5e98635bfa11c4">
+    <g transform="translate(560 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="3d5e98635bfa11c4">
       <g filter="url(#filter34)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -796,7 +796,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(45.6562 134.8633)">noise</text>
     </g>
-    <g transform="translate(696 476.2188)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="97c1b25cfb7298b2">
+    <g transform="translate(696 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="97c1b25cfb7298b2">
       <g filter="url(#filter35)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -806,7 +806,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(40.9893 134.8633)">opacity</text>
     </g>
-    <g transform="translate(832 476.2188)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="05fc4feda1a471da">
+    <g transform="translate(832 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="05fc4feda1a471da">
       <g filter="url(#filter36)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -816,7 +816,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(42.3193 134.8633)">outline</text>
     </g>
-    <g transform="translate(968 476.2188)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="70d8c256db3904f9">
+    <g transform="translate(968 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="70d8c256db3904f9">
       <g filter="url(#filter37)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -826,7 +826,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(44.6543 134.8633)">paper</text>
     </g>
-    <g transform="translate(1104 476.2188)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="3b715c0655410a46">
+    <g transform="translate(1104 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="3b715c0655410a46">
       <g filter="url(#filter38)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -836,7 +836,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(32.6455 134.8633)">point_light</text>
     </g>
-    <g transform="translate(1240 476.2188)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="445e00a293d1cabc">
+    <g transform="translate(1240 476.2188)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="445e00a293d1cabc">
       <g filter="url(#filter39)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -846,7 +846,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(35.6543 134.8633)">posterize</text>
     </g>
-    <g transform="translate(16 629.625)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="e19ac81df950b61a">
+    <g transform="translate(16 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e19ac81df950b61a">
       <g filter="url(#filter40)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -856,7 +856,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(46.9951 134.8633)">relief</text>
     </g>
-    <g transform="translate(152 629.625)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="5cfef43b1944b5fb">
+    <g transform="translate(152 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="5cfef43b1944b5fb">
       <g filter="url(#filter41)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -866,7 +866,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(45.3252 134.8633)">ripple</text>
     </g>
-    <g transform="translate(288 629.625)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="c20896588e59cf32">
+    <g transform="translate(288 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="c20896588e59cf32">
       <g filter="url(#filter42)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -876,7 +876,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(38.3203 134.8633)">saturate</text>
     </g>
-    <g transform="translate(424 629.625)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="65e6a500eb5b0c42">
+    <g transform="translate(424 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="65e6a500eb5b0c42">
       <g filter="url(#filter43)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -886,7 +886,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(34.9863 134.8633)">scanlines</text>
     </g>
-    <g transform="translate(560 629.625)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="1cf7cbcd25def051">
+    <g transform="translate(560 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="1cf7cbcd25def051">
       <g filter="url(#filter44)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -896,7 +896,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(45.6562 134.8633)">sepia</text>
     </g>
-    <g transform="translate(696 629.625)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="8befd02dfd4ccd44">
+    <g transform="translate(696 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8befd02dfd4ccd44">
       <g filter="url(#filter45)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -906,7 +906,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(38.3174 134.8633)">sharpen</text>
     </g>
-    <g transform="translate(832 629.625)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="f66615a8a8f6503c">
+    <g transform="translate(832 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f66615a8a8f6503c">
       <g filter="url(#filter46)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -916,7 +916,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(42.6592 134.8633)">sketch</text>
     </g>
-    <g transform="translate(968 629.625)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="1ebee2b66d45ea55">
+    <g transform="translate(968 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="1ebee2b66d45ea55">
       <g filter="url(#filter47)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -926,7 +926,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(32.6514 134.8633)">soft_focus</text>
     </g>
-    <g transform="translate(1104 629.625)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="6a4d4607fc175220">
+    <g transform="translate(1104 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="6a4d4607fc175220">
       <g filter="url(#filter48)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -936,7 +936,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(39.3252 134.8633)">solarize</text>
     </g>
-    <g transform="translate(1240 629.625)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="b9b5b1d40d823426">
+    <g transform="translate(1240 629.625)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b9b5b1d40d823426">
       <g filter="url(#filter49)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -946,7 +946,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(34.3154 134.8633)">spot_light</text>
     </g>
-    <g transform="translate(16 783.0312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="c2a558a68053e782">
+    <g transform="translate(16 783.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="c2a558a68053e782">
       <g filter="url(#filter50)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -956,7 +956,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(39.9932 134.8633)">thermal</text>
     </g>
-    <g transform="translate(152 783.0312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="5f438fe1c0ed390e">
+    <g transform="translate(152 783.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="5f438fe1c0ed390e">
       <g filter="url(#filter51)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -966,7 +966,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(35.3174 134.8633)">threshold</text>
     </g>
-    <g transform="translate(288 783.0312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="40fe4446453586f5">
+    <g transform="translate(288 783.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="40fe4446453586f5">
       <g filter="url(#filter52)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -976,7 +976,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(51.9961 134.8633)">tint</text>
     </g>
-    <g transform="translate(424 783.0312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="e3b438edde0c06bf">
+    <g transform="translate(424 783.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e3b438edde0c06bf">
       <g filter="url(#filter53)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -986,7 +986,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(38.9854 134.8633)">vignette</text>
     </g>
-    <g transform="translate(560 783.0312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="fae75711a0acd6a5">
+    <g transform="translate(560 783.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="fae75711a0acd6a5">
       <g filter="url(#filter54)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -996,7 +996,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(40.6523 134.8633)">vintage</text>
     </g>
-    <g transform="translate(696 783.0312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="f645be01b88a2d7a">
+    <g transform="translate(696 783.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f645be01b88a2d7a">
       <g filter="url(#filter55)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -1006,7 +1006,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(45.334 134.8633)">warm</text>
     </g>
-    <g transform="translate(832 783.0312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="eb23c80c989ddf1a">
+    <g transform="translate(832 783.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="eb23c80c989ddf1a">
       <g filter="url(#filter56)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -1016,7 +1016,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(32.3232 134.8633)">watercolor</text>
     </g>
-    <g transform="translate(968 783.0312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="0dadee48f93a6e97">
+    <g transform="translate(968 783.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="0dadee48f93a6e97">
       <g filter="url(#filter57)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>
@@ -1026,7 +1026,7 @@
       </g>
       <text fill="#475569" font-size="12" transform="translate(45.9932 134.8633)">wave</text>
     </g>
-    <g transform="translate(1104 783.0312)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="5818dc332f607524">
+    <g transform="translate(1104 783.0312)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="5818dc332f607524">
       <g filter="url(#filter58)">
         <rect x="0" y="0" width="120" height="120" fill="url(#linearGradient1)"/>
         <circle cx="84" cy="46" r="16" fill="#fde68a"/>

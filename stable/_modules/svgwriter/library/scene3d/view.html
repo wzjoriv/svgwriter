@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
+  <span class="sidebar-versions-label">2.52.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -493,6 +493,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._component</span><span class="w"> </span><span class="kn">import</span> <span class="n">component</span><span class="p">,</span> <span class="n">keeps_constructor</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Group</span><span class="p">,</span> <span class="n">Path</span><span class="p">,</span> <span class="n">Rect</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._changes</span><span class="w"> </span><span class="kn">import</span> <span class="n">count</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._constants</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">CREASE_ANGLE</span><span class="p">,</span>
     <span class="n">DEFAULT_HEIGHT</span><span class="p">,</span>
@@ -506,7 +507,7 @@
     <span class="n">RASTER_DPI</span><span class="p">,</span>
     <span class="n">SEAM_WIDTH</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._math</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_point_3d</span><span class="p">,</span> <span class="n">transform_points</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._math</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_degrees</span><span class="p">,</span> <span class="n">as_point_3d</span><span class="p">,</span> <span class="n">transform_points</span><span class="p">,</span> <span class="n">world_length</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span>
@@ -514,10 +515,14 @@
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...model.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">AngleLike</span><span class="p">,</span>
+        <span class="n">AttrValue</span><span class="p">,</span>
+        <span class="n">Child</span><span class="p">,</span>
         <span class="n">ColorLike</span><span class="p">,</span>
         <span class="n">EdgeLines</span><span class="p">,</span>
         <span class="n">HiddenEdges</span><span class="p">,</span>
         <span class="n">HiddenFaces</span><span class="p">,</span>
+        <span class="n">LengthLike</span><span class="p">,</span>
         <span class="n">Point3DLike</span><span class="p">,</span>
         <span class="n">View3DExport</span><span class="p">,</span>
         <span class="n">Visibility3D</span><span class="p">,</span>
@@ -543,10 +548,13 @@
 <span class="sd">    The view is a group: one ``&lt;path&gt;`` per visible face, painted back to front, over a rectangle the size</span>
 <span class="sd">    of the view when a background paints it (a view with nothing to draw keeps an unpainted one, so it still has</span>
 <span class="sd">    its size), so it places, aligns, scales and exports like any element; without a background it measures as the</span>
-<span class="sd">    faces it shows. It renders once, when made; make a new view to see later changes to the world. Materials</span>
-<span class="sd">    named by palette color (``Lambert("accent")``) follow the theme of the document the view is written in, so a</span>
-<span class="sd">    view made before that theme is in effect (in :meth:`Scene.build &lt;svgwriter.video.Scene.build&gt;`) paints with it,</span>
-<span class="sd">    even with a name only that theme's palette has.</span>
+<span class="sd">    faces it shows. It draws when it is first written, measured, shown or read (its children, faces or</span>
+<span class="sd">    attributes), and draws again the next time after its world, camera or materials change, so later moves show:</span>
+<span class="sd">    edits to the face paths last until then. A copy (:meth:`clone`) gets its own copy of the world and camera,</span>
+<span class="sd">    and stays as it was. Materials named by palette color (``Lambert("accent")``) follow the theme of the</span>
+<span class="sd">    document the view is written in, so a view made before that theme is in effect (in</span>
+<span class="sd">    :meth:`Scene.build &lt;svgwriter.video.Scene.build&gt;`) paints with it, even with a name only that theme's</span>
+<span class="sd">    palette has.</span>
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
@@ -554,8 +562,8 @@
 <span class="sd">        What to draw: a :class:`~svgwriter.scene3d.World`, or any node with what is below it.</span>
 <span class="sd">    camera : Camera</span>
 <span class="sd">        Where to look from.</span>
-<span class="sd">    width, height : float, optional</span>
-<span class="sd">        Size of the view in user units. Default to 400 by 300.</span>
+<span class="sd">    width, height : float or length, optional</span>
+<span class="sd">        Size of the view in user units, or lengths with an absolute unit (``"8cm"``). Default to 400 by 300.</span>
 <span class="sd">    background : color, optional</span>
 <span class="sd">        Paint behind the world. Defaults to None, the world's own background (none if it has none).</span>
 <span class="sd">    visibility : {"exact", "sort"}, optional</span>
@@ -567,7 +575,7 @@
 <span class="sd">    hidden : {"drop", "keep"}, optional</span>
 <span class="sd">        Faces wholly covered by opaque faces in front are left out (``"drop"``), or kept beneath them,</span>
 <span class="sd">        for editing the drawing later (``"keep"``). Defaults to ``"drop"``.</span>
-<span class="sd">    seam : float, optional</span>
+<span class="sd">    seam : float or length, optional</span>
 <span class="sd">        Width in user units of the same-color stroke around opaque faces that hides hairline gaps</span>
 <span class="sd">        between neighbors; 0 for none. See-through faces never get it. The width and joins are set once on</span>
 <span class="sd">        the view (its ``stroke_width``), each face only names its color; a view drawn smaller than its</span>
@@ -577,9 +585,9 @@
 <span class="sd">        (``(1, 0, 0)``: light from the right of the world). Defaults to None, the key light that moves with</span>
 <span class="sd">        the camera (above, to the left of and in front of it).</span>
 <span class="sd">    fit : bool, Node or list of Node, optional</span>
-<span class="sd">        Move the camera before drawing so the world (``True``) or the given nodes fill the view, looking the</span>
-<span class="sd">        same way it does (see :meth:`Camera.fit_to &lt;svgwriter.scene3d.Camera.fit_to&gt;`; it changes the camera).</span>
-<span class="sd">        Defaults to False.</span>
+<span class="sd">        Move the camera now, when the view is made, so the world (``True``) or the given nodes fill the view,</span>
+<span class="sd">        looking the same way it does (see :meth:`Camera.fit_to &lt;svgwriter.scene3d.Camera.fit_to&gt;`; it changes</span>
+<span class="sd">        the camera, once). Defaults to False.</span>
 <span class="sd">    renderer : str, optional</span>
 <span class="sd">        How the faces become SVG: ``"vector"`` draws a path per visible face (sharp, editable), ``"raster"``</span>
 <span class="sd">        one picture of them at `dpi`, hidden surfaces resolved per pixel, with labels drawn on top as paths;</span>
@@ -596,7 +604,7 @@
 <span class="sd">        ``"all"`` every edge (a wireframe of what shows). Lines hidden by opaque faces are left out, or</span>
 <span class="sd">        dashed with *hidden_edges*. They paint in the theme's text color; restyle :attr:`edges`.</span>
 <span class="sd">        Defaults to None, no lines.</span>
-<span class="sd">    crease : float, optional</span>
+<span class="sd">    crease : float or angle, optional</span>
 <span class="sd">        The angle in degrees between two faces beyond which their shared edge is a crease. Defaults to 30.</span>
 <span class="sd">    hidden_edges : {"dashed"}, optional</span>
 <span class="sd">        Also draw the hidden parts of the edge lines, dashed and faint (a technical drawing's hidden lines).</span>
@@ -629,10 +637,17 @@
 <span class="sd">    &gt;&gt;&gt; filled.bbox</span>
 <span class="sd">    BBox(x=0.0, y=0.0, width=200.0, height=150.0)</span>
 
+<span class="sd">    Moving things after the view is made shows in it:</span>
+
+<span class="sd">    &gt;&gt;&gt; narrow = view.bbox.width</span>
+<span class="sd">    &gt;&gt;&gt; crate = world.add(scene3d.box()).right_of(world.children[0], gap=0.5)</span>
+<span class="sd">    &gt;&gt;&gt; view.bbox.width &gt; narrow</span>
+<span class="sd">    True</span>
+
 <span class="sd">    ``fit=True`` frames the world from the camera's direction, however far away it stood:</span>
 
 <span class="sd">    &gt;&gt;&gt; far = scene3d.PerspectiveCamera().orbit(azimuth=30, elevation=25, distance=40)</span>
-<span class="sd">    &gt;&gt;&gt; framed = scene3d.View3D(world, far, width=200, height=150, fit=True)</span>
+<span class="sd">    &gt;&gt;&gt; framed = scene3d.View3D(scene3d.box(), far, width=200, height=150, fit=True)</span>
 <span class="sd">    &gt;&gt;&gt; round(framed.bbox.height)   # 150 less the 5% margin above and below</span>
 <span class="sd">    135</span>
 
@@ -650,66 +665,45 @@
     <span class="n">_options</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span>
     <span class="n">_renderer</span><span class="p">:</span> <span class="nb">str</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">world</span><span class="p">:</span> <span class="n">Node</span><span class="p">,</span> <span class="n">camera</span><span class="p">:</span> <span class="n">Camera</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_WIDTH</span><span class="p">,</span>
-                 <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_HEIGHT</span><span class="p">,</span> <span class="n">background</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-                 <span class="n">visibility</span><span class="p">:</span> <span class="n">Visibility3D</span> <span class="o">=</span> <span class="s2">"exact"</span><span class="p">,</span> <span class="n">hidden</span><span class="p">:</span> <span class="n">HiddenFaces</span> <span class="o">=</span> <span class="s2">"drop"</span><span class="p">,</span> <span class="n">seam</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">SEAM_WIDTH</span><span class="p">,</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">world</span><span class="p">:</span> <span class="n">Node</span><span class="p">,</span> <span class="n">camera</span><span class="p">:</span> <span class="n">Camera</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">width</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">=</span> <span class="n">DEFAULT_WIDTH</span><span class="p">,</span>
+                 <span class="n">height</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">=</span> <span class="n">DEFAULT_HEIGHT</span><span class="p">,</span> <span class="n">background</span><span class="p">:</span> <span class="n">ColorLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">visibility</span><span class="p">:</span> <span class="n">Visibility3D</span> <span class="o">=</span> <span class="s2">"exact"</span><span class="p">,</span> <span class="n">hidden</span><span class="p">:</span> <span class="n">HiddenFaces</span> <span class="o">=</span> <span class="s2">"drop"</span><span class="p">,</span> <span class="n">seam</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">=</span> <span class="n">SEAM_WIDTH</span><span class="p">,</span>
                  <span class="n">fit</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">|</span> <span class="n">Node</span> <span class="o">|</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Node</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span> <span class="n">light</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">renderer</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">max_vector_faces</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">MAX_VECTOR_FACES</span><span class="p">,</span> <span class="n">dpi</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">RASTER_DPI</span><span class="p">,</span>
-                 <span class="n">edges</span><span class="p">:</span> <span class="n">EdgeLines</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">crease</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CREASE_ANGLE</span><span class="p">,</span> <span class="n">hidden_edges</span><span class="p">:</span> <span class="n">HiddenEdges</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+                 <span class="n">edges</span><span class="p">:</span> <span class="n">EdgeLines</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">crease</span><span class="p">:</span> <span class="n">AngleLike</span> <span class="o">=</span> <span class="n">CREASE_ANGLE</span><span class="p">,</span> <span class="n">hidden_edges</span><span class="p">:</span> <span class="n">HiddenEdges</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="o">**</span><span class="n">kwargs</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">remember_redraw</span><span class="p">,</span> <span class="n">theme_probe</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">.materials</span><span class="w"> </span><span class="kn">import</span> <span class="n">later_names</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.render</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_modes</span>
         <span class="kn">from</span><span class="w"> </span><span class="nn">.render.edges</span><span class="w"> </span><span class="kn">import</span> <span class="n">check_edge_modes</span>
-        <span class="kn">from</span><span class="w"> </span><span class="nn">.renderers</span><span class="w"> </span><span class="kn">import</span> <span class="n">RenderJob</span>
 
-        <span class="n">across</span><span class="p">,</span> <span class="n">down</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">width</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="n">height</span><span class="p">)</span>
+        <span class="n">across</span><span class="p">,</span> <span class="n">down</span> <span class="o">=</span> <span class="n">world_length</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="s2">"view width"</span><span class="p">),</span> <span class="n">world_length</span><span class="p">(</span><span class="n">height</span><span class="p">,</span> <span class="s2">"view height"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">across</span> <span class="o">&gt;</span> <span class="mi">0</span> <span class="ow">and</span> <span class="n">down</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a view needs a positive size, got </span><span class="si">{</span><span class="n">width</span><span class="si">}</span><span class="s2"> by </span><span class="si">{</span><span class="n">height</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">seam</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">stroke</span> <span class="o">=</span> <span class="n">world_length</span><span class="p">(</span><span class="n">seam</span><span class="p">,</span> <span class="s2">"seam"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">stroke</span> <span class="o">&gt;=</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"seam is a width of 0 or more, got </span><span class="si">{</span><span class="n">seam</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">dpi</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"dpi is a positive number, got </span><span class="si">{</span><span class="n">dpi</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">check_modes</span><span class="p">(</span><span class="n">visibility</span><span class="p">,</span> <span class="n">hidden</span><span class="p">)</span>
+        <span class="n">crease</span> <span class="o">=</span> <span class="n">as_degrees</span><span class="p">(</span><span class="n">crease</span><span class="p">,</span> <span class="s2">"crease"</span><span class="p">)</span>
         <span class="n">check_edge_modes</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">hidden_edges</span><span class="p">,</span> <span class="n">crease</span><span class="p">)</span>
-        <span class="n">render</span> <span class="o">=</span> <span class="n">_renderer</span><span class="p">(</span><span class="n">renderer</span><span class="p">)</span>
+        <span class="n">_renderer</span><span class="p">(</span><span class="n">renderer</span><span class="p">)</span>
+        <span class="n">direction</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">light</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">as_point_3d</span><span class="p">(</span><span class="n">light</span><span class="p">,</span> <span class="s2">"light direction"</span><span class="p">)]</span>
         <span class="k">if</span> <span class="n">fit</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">False</span><span class="p">:</span>
             <span class="n">camera</span><span class="o">.</span><span class="n">fit_to</span><span class="p">(</span><span class="n">world</span> <span class="k">if</span> <span class="n">fit</span> <span class="ow">is</span> <span class="kc">True</span> <span class="k">else</span> <span class="n">fit</span><span class="p">,</span> <span class="n">aspect</span><span class="o">=</span><span class="n">across</span> <span class="o">/</span> <span class="n">down</span><span class="p">)</span>  <span class="c1"># type: ignore[arg-type]</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
-        <span class="n">name</span> <span class="o">=</span> <span class="n">renderer</span> <span class="k">if</span> <span class="n">renderer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_automatic</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">max_vector_faces</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">renderer</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">name</span> <span class="o">!=</span> <span class="s2">"vector"</span><span class="p">:</span>
-            <span class="n">render</span> <span class="o">=</span> <span class="n">_renderer</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
-        <span class="n">paint</span> <span class="o">=</span> <span class="n">background</span> <span class="k">if</span> <span class="n">background</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="s2">"background"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
-        <span class="n">job</span> <span class="o">=</span> <span class="n">RenderJob</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">across</span><span class="p">,</span> <span class="n">down</span><span class="p">,</span> <span class="n">visibility</span><span class="o">=</span><span class="n">visibility</span><span class="p">,</span> <span class="n">hidden</span><span class="o">=</span><span class="n">hidden</span><span class="p">,</span> <span class="n">seam</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">seam</span><span class="p">),</span> <span class="n">light</span><span class="o">=</span><span class="n">light</span><span class="p">,</span>
-                        <span class="n">ground</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="s2">"ground"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">dpi</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">dpi</span><span class="p">))</span>
-        <span class="k">with</span> <span class="n">theme_probe</span><span class="p">()</span> <span class="k">as</span> <span class="n">themed</span><span class="p">,</span> <span class="n">later_names</span><span class="p">()</span> <span class="k">as</span> <span class="n">waiting</span><span class="p">:</span>
-            <span class="n">drawn</span> <span class="o">=</span> <span class="n">render</span><span class="p">(</span><span class="n">job</span><span class="p">)</span>
-            <span class="n">lines</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">edges</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_edge_group</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">across</span><span class="p">,</span> <span class="n">down</span><span class="p">,</span> <span class="n">edges</span><span class="p">,</span> <span class="n">crease</span><span class="p">,</span> <span class="n">hidden_edges</span><span class="p">)</span>
-        <span class="n">backdrop</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="k">if</span> <span class="n">paint</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">drawn</span><span class="o">.</span><span class="n">children</span><span class="p">:</span>
-            <span class="n">backdrop</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">across</span><span class="p">,</span> <span class="n">down</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span> <span class="k">if</span> <span class="n">paint</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">paint</span><span class="p">))</span>
-        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">drawn</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
-        <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">drawn</span><span class="o">.</span><span class="n">children</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">lines</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_edge_stroke</span> <span class="o">=</span> <span class="n">lines</span><span class="o">.</span><span class="n">stroke</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_shadow</span> <span class="o">=</span> <span class="n">drawn</span><span class="o">.</span><span class="n">shadow</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_edges</span> <span class="o">=</span> <span class="n">lines</span>
-        <span class="k">if</span> <span class="n">themed</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
-            <span class="n">redraw</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"Callable[[Element], None]"</span><span class="p">,</span> <span class="n">drawn</span><span class="o">.</span><span class="n">repaint</span> <span class="ow">or</span> <span class="n">partial</span><span class="p">(</span><span class="n">_rerender</span><span class="p">,</span> <span class="n">render</span><span class="p">,</span> <span class="n">job</span><span class="p">,</span> <span class="n">backdrop</span><span class="p">))</span>
-            <span class="k">if</span> <span class="n">lines</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-                <span class="n">redraw</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">_with_edges</span><span class="p">,</span> <span class="n">redraw</span><span class="p">)</span>
-            <span class="n">remember_redraw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">redraw</span><span class="p">,</span> <span class="n">always</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">waiting</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_world</span> <span class="o">=</span> <span class="n">world</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_camera</span> <span class="o">=</span> <span class="n">camera</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_size</span> <span class="o">=</span> <span class="p">(</span><span class="n">across</span><span class="p">,</span> <span class="n">down</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_background</span> <span class="o">=</span> <span class="n">background</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span> <span class="o">=</span> <span class="n">name</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_options</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"visibility"</span><span class="p">:</span> <span class="n">visibility</span><span class="p">,</span> <span class="s2">"hidden"</span><span class="p">:</span> <span class="n">hidden</span><span class="p">,</span> <span class="s2">"seam"</span><span class="p">:</span> <span class="nb">float</span><span class="p">(</span><span class="n">seam</span><span class="p">)}</span>
-        <span class="k">if</span> <span class="n">light</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s2">"light"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">value</span><span class="p">)</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">as_point_3d</span><span class="p">(</span><span class="n">light</span><span class="p">,</span> <span class="s2">"light direction"</span><span class="p">)]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_asked</span> <span class="o">=</span> <span class="n">renderer</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_max_vector_faces</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">max_vector_faces</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_dpi</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">dpi</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_lines</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">edges</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="n">crease</span><span class="p">),</span> <span class="n">hidden_edges</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_light</span> <span class="o">=</span> <span class="n">light</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span> <span class="o">=</span> <span class="n">renderer</span> <span class="k">if</span> <span class="n">renderer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_automatic</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_max_vector_faces</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_options</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"visibility"</span><span class="p">:</span> <span class="n">visibility</span><span class="p">,</span> <span class="s2">"hidden"</span><span class="p">:</span> <span class="n">hidden</span><span class="p">,</span> <span class="s2">"seam"</span><span class="p">:</span> <span class="n">stroke</span><span class="p">}</span>
+        <span class="k">if</span> <span class="n">direction</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s2">"light"</span><span class="p">]</span> <span class="o">=</span> <span class="n">direction</span>
         <span class="k">if</span> <span class="n">renderer</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s2">"renderer"</span><span class="p">]</span> <span class="o">=</span> <span class="n">renderer</span>
         <span class="k">if</span> <span class="n">max_vector_faces</span> <span class="o">!=</span> <span class="n">MAX_VECTOR_FACES</span><span class="p">:</span>
@@ -718,6 +712,103 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s2">"dpi"</span><span class="p">]</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">dpi</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">edges</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">_options</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">edges</span><span class="o">=</span><span class="n">edges</span><span class="p">,</span> <span class="n">crease</span><span class="o">=</span><span class="nb">float</span><span class="p">(</span><span class="n">crease</span><span class="p">),</span> <span class="n">hidden_edges</span><span class="o">=</span><span class="n">hidden_edges</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_drawn_state</span> <span class="o">=</span> <span class="kc">None</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_refresh</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Draw the view again if its world, its camera or what they hold changed since it was last drawn."""</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">fields</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_seen"</span><span class="p">)</span> <span class="o">==</span> <span class="n">count</span><span class="p">()</span> <span class="ow">or</span> <span class="n">fields</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_drawing"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">"_drawn_state"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">now</span> <span class="o">=</span> <span class="n">_state</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">now</span> <span class="o">!=</span> <span class="n">fields</span><span class="p">[</span><span class="s2">"_drawn_state"</span><span class="p">]:</span>
+            <span class="n">fields</span><span class="p">[</span><span class="s2">"_drawing"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">True</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_draw</span><span class="p">()</span>
+            <span class="k">finally</span><span class="p">:</span>
+                <span class="n">fields</span><span class="p">[</span><span class="s2">"_drawing"</span><span class="p">]</span> <span class="o">=</span> <span class="kc">False</span>
+            <span class="n">now</span> <span class="o">=</span> <span class="n">_state</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+        <span class="n">fields</span><span class="p">[</span><span class="s2">"_drawn_state"</span><span class="p">]</span> <span class="o">=</span> <span class="n">now</span>
+        <span class="n">fields</span><span class="p">[</span><span class="s2">"_seen"</span><span class="p">]</span> <span class="o">=</span> <span class="n">count</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_draw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">remember</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Render the world into the view's children, replacing what was drawn before.</span>
+
+<span class="sd">        With *remember*, a drawing that read the theme is marked to be drawn again under a document's theme.</span>
+<span class="sd">        """</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">...model.theme.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">forget_redraw</span><span class="p">,</span> <span class="n">remember_redraw</span><span class="p">,</span> <span class="n">theme_probe</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.materials</span><span class="w"> </span><span class="kn">import</span> <span class="n">later_names</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.renderers</span><span class="w"> </span><span class="kn">import</span> <span class="n">RenderJob</span>
+
+        <span class="n">world</span><span class="p">,</span> <span class="n">camera</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_world</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_camera</span>
+        <span class="n">across</span><span class="p">,</span> <span class="n">down</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_size</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_asked</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_drawn_state"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="n">name</span> <span class="o">=</span> <span class="n">_automatic</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_max_vector_faces</span><span class="p">,</span> <span class="n">warn</span><span class="o">=</span><span class="n">name</span> <span class="o">!=</span> <span class="s2">"raster"</span><span class="p">)</span>
+        <span class="n">render</span> <span class="o">=</span> <span class="n">_renderer</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">paint</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_background</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_background</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="s2">"background"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">job</span> <span class="o">=</span> <span class="n">RenderJob</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">across</span><span class="p">,</span> <span class="n">down</span><span class="p">,</span> <span class="n">visibility</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s2">"visibility"</span><span class="p">],</span>
+                        <span class="n">hidden</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s2">"hidden"</span><span class="p">],</span> <span class="n">seam</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_options</span><span class="p">[</span><span class="s2">"seam"</span><span class="p">],</span> <span class="n">light</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_light</span><span class="p">,</span>
+                        <span class="n">ground</span><span class="o">=</span><span class="nb">getattr</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="s2">"ground"</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="n">dpi</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_dpi</span><span class="p">)</span>
+        <span class="k">with</span> <span class="n">theme_probe</span><span class="p">()</span> <span class="k">as</span> <span class="n">themed</span><span class="p">,</span> <span class="n">later_names</span><span class="p">()</span> <span class="k">as</span> <span class="n">waiting</span><span class="p">:</span>
+            <span class="n">drawn</span> <span class="o">=</span> <span class="n">render</span><span class="p">(</span><span class="n">job</span><span class="p">)</span>
+            <span class="n">lines</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lines</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">_edge_group</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">,</span> <span class="n">across</span><span class="p">,</span> <span class="n">down</span><span class="p">,</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_lines</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+        <span class="n">backdrop</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="k">if</span> <span class="n">paint</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">drawn</span><span class="o">.</span><span class="n">children</span><span class="p">:</span>
+            <span class="n">backdrop</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">across</span><span class="p">,</span> <span class="n">down</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"none"</span> <span class="k">if</span> <span class="n">paint</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">paint</span><span class="p">))</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_paint_attributes</span><span class="p">(</span><span class="n">drawn</span><span class="o">.</span><span class="n">attributes</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">child</span> <span class="ow">in</span> <span class="n">drawn</span><span class="o">.</span><span class="n">children</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">child</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">lines</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_edge_stroke</span> <span class="o">=</span> <span class="n">lines</span><span class="o">.</span><span class="n">stroke</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_shadow</span> <span class="o">=</span> <span class="n">drawn</span><span class="o">.</span><span class="n">shadow</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_edges</span> <span class="o">=</span> <span class="n">lines</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">remember</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="k">if</span> <span class="n">themed</span><span class="p">[</span><span class="mi">0</span><span class="p">]:</span>
+            <span class="n">redraw</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"Callable[[Element], None]"</span><span class="p">,</span> <span class="n">drawn</span><span class="o">.</span><span class="n">repaint</span> <span class="ow">or</span> <span class="n">partial</span><span class="p">(</span><span class="n">_rerender</span><span class="p">,</span> <span class="n">render</span><span class="p">,</span> <span class="n">job</span><span class="p">,</span> <span class="n">backdrop</span><span class="p">))</span>
+            <span class="k">if</span> <span class="n">lines</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">redraw</span> <span class="o">=</span> <span class="n">partial</span><span class="p">(</span><span class="n">_with_edges</span><span class="p">,</span> <span class="n">redraw</span><span class="p">)</span>
+            <span class="n">token</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_drawn_by</span> <span class="o">=</span> <span class="nb">object</span><span class="p">()</span>
+            <span class="n">remember_redraw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">partial</span><span class="p">(</span><span class="n">_redraw_themed</span><span class="p">,</span> <span class="n">token</span><span class="p">,</span> <span class="n">redraw</span><span class="p">),</span> <span class="n">always</span><span class="o">=</span><span class="nb">bool</span><span class="p">(</span><span class="n">waiting</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">forget_redraw</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_paint_attributes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">wanted</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Set the renderer's group attributes the view was not given, taking back first the ones a former</span>
+<span class="sd">        drawing set that nobody changed since."""</span>
+        <span class="n">attributes</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">attributes</span>
+        <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_drawn_attributes"</span><span class="p">,</span> <span class="p">{})</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="n">attributes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span> <span class="ow">is</span> <span class="n">value</span><span class="p">:</span>
+                <span class="k">del</span> <span class="n">attributes</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+        <span class="n">added</span> <span class="o">=</span> <span class="p">{</span><span class="n">key</span><span class="p">:</span> <span class="n">value</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">wanted</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">attributes</span><span class="p">}</span>
+        <span class="n">attributes</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">added</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_drawn_attributes</span> <span class="o">=</span> <span class="n">added</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_duplicate</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Element</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""A copy drawn as this view is now, with its own copy of the world and camera.</span>
+
+<span class="sd">        Later changes to this view's world leave the copy as it was, as with any copy of an element.</span>
+<span class="sd">        """</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">copy</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_refresh</span><span class="p">()</span>
+        <span class="n">twin</span> <span class="o">=</span> <span class="n">cast</span><span class="p">(</span><span class="s2">"View3D"</span><span class="p">,</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">_duplicate</span><span class="p">())</span>
+        <span class="n">world</span><span class="p">,</span> <span class="n">camera</span> <span class="o">=</span> <span class="n">copy</span><span class="o">.</span><span class="n">deepcopy</span><span class="p">((</span><span class="bp">self</span><span class="o">.</span><span class="n">_world</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_camera</span><span class="p">))</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="nb">vars</span><span class="p">(</span><span class="n">twin</span><span class="p">)</span>
+        <span class="n">fields</span><span class="p">[</span><span class="s2">"_world"</span><span class="p">],</span> <span class="n">fields</span><span class="p">[</span><span class="s2">"_camera"</span><span class="p">]</span> <span class="o">=</span> <span class="n">world</span><span class="p">,</span> <span class="n">camera</span>
+        <span class="n">fields</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"_drawn_by"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"_shadow"</span><span class="p">,</span> <span class="s2">"_edges"</span><span class="p">):</span>
+            <span class="n">mine</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">mine</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">fields</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="n">copied</span> <span class="k">for</span> <span class="n">original</span><span class="p">,</span> <span class="n">copied</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">iter</span><span class="p">(),</span> <span class="n">twin</span><span class="o">.</span><span class="n">iter</span><span class="p">(),</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+                                    <span class="k">if</span> <span class="n">original</span> <span class="ow">is</span> <span class="n">mine</span><span class="p">)</span>
+        <span class="k">if</span> <span class="s2">"_drawn_state"</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">:</span>
+            <span class="n">fields</span><span class="p">[</span><span class="s2">"_drawn_state"</span><span class="p">]</span> <span class="o">=</span> <span class="n">_state</span><span class="p">(</span><span class="n">twin</span><span class="p">)</span>
+            <span class="n">fields</span><span class="p">[</span><span class="s2">"_seen"</span><span class="p">]</span> <span class="o">=</span> <span class="n">count</span><span class="p">()</span>
+        <span class="k">return</span> <span class="n">twin</span>
 
 <div class="viewcode-block" id="View3D.to_params">
 <a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.View3D.to_params">[docs]</a>
@@ -823,6 +914,7 @@
 <span class="sd">        &gt;&gt;&gt; scene3d.View3D(scene3d.box(), scene3d.PerspectiveCamera()).renderer</span>
 <span class="sd">        'vector'</span>
 <span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_refresh</span><span class="p">()</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_renderer</span>
 
     <span class="nd">@property</span>
@@ -852,6 +944,7 @@
 <span class="sd">        &gt;&gt;&gt; scene3d.View3D(scene3d.sphere(), camera).shadow is None</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_refresh</span><span class="p">()</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_shadow</span>
 
     <span class="nd">@property</span>
@@ -871,6 +964,7 @@
 <span class="sd">        &gt;&gt;&gt; scene3d.View3D(scene3d.box(), camera).edges is None</span>
 <span class="sd">        True</span>
 <span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_refresh</span><span class="p">()</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_edges"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="View3D.silhouette">
@@ -986,6 +1080,30 @@
 
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_children</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="n">View3D</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Child</span><span class="p">]:</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">_refresh</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)[</span><span class="s2">"children"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_write_children</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="n">View3D</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Child</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)[</span><span class="s2">"children"</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_read_attributes</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="n">View3D</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">AttrValue</span><span class="p">]:</span>
+    <span class="bp">self</span><span class="o">.</span><span class="n">_refresh</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)[</span><span class="s2">"attributes"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_write_attributes</span><span class="p">(</span><span class="bp">self</span><span class="p">:</span> <span class="n">View3D</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">AttrValue</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">vars</span><span class="p">(</span><span class="bp">self</span><span class="p">)[</span><span class="s2">"attributes"</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+
+
+<span class="nb">setattr</span><span class="p">(</span><span class="n">View3D</span><span class="p">,</span> <span class="s2">"children"</span><span class="p">,</span> <span class="nb">property</span><span class="p">(</span><span class="n">_read_children</span><span class="p">,</span> <span class="n">_write_children</span><span class="p">,</span>  <span class="c1"># noqa: B010</span>
+                                     <span class="n">doc</span><span class="o">=</span><span class="s2">"The drawn children, drawn first when the world or camera changed since."</span><span class="p">))</span>
+<span class="nb">setattr</span><span class="p">(</span><span class="n">View3D</span><span class="p">,</span> <span class="s2">"attributes"</span><span class="p">,</span> <span class="nb">property</span><span class="p">(</span><span class="n">_read_attributes</span><span class="p">,</span> <span class="n">_write_attributes</span><span class="p">,</span>  <span class="c1"># noqa: B010</span>
+                                       <span class="n">doc</span><span class="o">=</span><span class="s2">"The group's attributes, the renderer's included, drawn first as children are."</span><span class="p">))</span>
+
+
 <span class="k">def</span><span class="w"> </span><span class="nf">_renderer</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">RenderJob</span><span class="p">],</span> <span class="n">RenderResult</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""The registered 3D renderer called *name* (the vector one for None); unknown names raise with the closest ones."""</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">RENDERERS3D</span>
@@ -995,20 +1113,44 @@
     <span class="k">return</span> <span class="n">RENDERERS3D</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"vector"</span> <span class="k">if</span> <span class="n">name</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">name</span><span class="p">)</span>
 
 
-<span class="k">def</span><span class="w"> </span><span class="nf">_automatic</span><span class="p">(</span><span class="n">world</span><span class="p">:</span> <span class="n">Node</span><span class="p">,</span> <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">"""``"vector"`` for a world of at most *limit* faces, else ``"raster"``, warning once that the view switched."""</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">_automatic</span><span class="p">(</span><span class="n">world</span><span class="p">:</span> <span class="n">Node</span><span class="p">,</span> <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">warn</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""``"vector"`` for a world of at most *limit* faces, else ``"raster"``, warning (with *warn*) that the view switched."""</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._errors</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExportLossWarning</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..._internal._losses</span><span class="w"> </span><span class="kn">import</span> <span class="n">outside_stacklevel</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">.render.project</span><span class="w"> </span><span class="kn">import</span> <span class="n">face_count</span>
 
-    <span class="n">count</span> <span class="o">=</span> <span class="n">face_count</span><span class="p">(</span><span class="n">world</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">count</span> <span class="o">&lt;=</span> <span class="n">limit</span><span class="p">:</span>
+    <span class="n">faces</span> <span class="o">=</span> <span class="n">face_count</span><span class="p">(</span><span class="n">world</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">faces</span> <span class="o">&lt;=</span> <span class="n">limit</span><span class="p">:</span>
         <span class="k">return</span> <span class="s2">"vector"</span>
-    <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"View3D: </span><span class="si">{</span><span class="n">count</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> faces, drawn as raster; pass renderer=</span><span class="se">\"</span><span class="s2">vector</span><span class="se">\"</span><span class="s2"> to keep paths"</span><span class="p">,</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">warn</span><span class="p">:</span>
+        <span class="k">return</span> <span class="s2">"raster"</span>
+    <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="sa">f</span><span class="s2">"View3D: </span><span class="si">{</span><span class="n">faces</span><span class="si">:</span><span class="s2">,</span><span class="si">}</span><span class="s2"> faces, drawn as raster; pass renderer=</span><span class="se">\"</span><span class="s2">vector</span><span class="se">\"</span><span class="s2"> to keep paths"</span><span class="p">,</span>
                   <span class="n">ExportLossWarning</span><span class="p">,</span> <span class="n">stacklevel</span><span class="o">=</span><span class="n">outside_stacklevel</span><span class="p">())</span>
     <span class="k">return</span> <span class="s2">"raster"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_state</span><span class="p">(</span><span class="n">view</span><span class="p">:</span> <span class="n">View3D</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""What *view* draws from now: its world, and its camera with the nodes the camera hangs from."""</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">._changes</span><span class="w"> </span><span class="kn">import</span> <span class="n">state</span><span class="p">,</span> <span class="n">version</span>
+
+    <span class="n">camera</span> <span class="o">=</span> <span class="n">view</span><span class="o">.</span><span class="n">camera</span>
+    <span class="n">holders</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">node</span> <span class="o">=</span> <span class="n">camera</span><span class="o">.</span><span class="n">parent</span>
+    <span class="k">while</span> <span class="n">node</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">holders</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">node</span><span class="p">)</span>
+        <span class="n">node</span> <span class="o">=</span> <span class="n">node</span><span class="o">.</span><span class="n">parent</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">state</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">world</span><span class="p">,</span> <span class="n">camera</span><span class="p">),</span> <span class="nb">tuple</span><span class="p">((</span><span class="nb">id</span><span class="p">(</span><span class="n">holder</span><span class="p">),</span> <span class="n">version</span><span class="p">(</span><span class="n">holder</span><span class="p">))</span> <span class="k">for</span> <span class="n">holder</span> <span class="ow">in</span> <span class="n">holders</span><span class="p">))</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_redraw_themed</span><span class="p">(</span><span class="n">token</span><span class="p">:</span> <span class="nb">object</span><span class="p">,</span> <span class="n">redraw</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Element</span><span class="p">],</span> <span class="kc">None</span><span class="p">],</span> <span class="n">view</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Paint *view* again under the theme in effect: with *redraw* when it is the drawing that made it, else (a copy)</span>
+<span class="sd">    by drawing the copy's own world again."""</span>
+    <span class="k">if</span> <span class="n">view</span><span class="o">.</span><span class="vm">__dict__</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"_drawn_by"</span><span class="p">)</span> <span class="ow">is</span> <span class="n">token</span><span class="p">:</span>
+        <span class="n">redraw</span><span class="p">(</span><span class="n">view</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">cast</span><span class="p">(</span><span class="s2">"View3D"</span><span class="p">,</span> <span class="n">view</span><span class="p">)</span><span class="o">.</span><span class="n">_draw</span><span class="p">(</span><span class="n">remember</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_rerender</span><span class="p">(</span><span class="n">render</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">RenderJob</span><span class="p">],</span> <span class="n">RenderResult</span><span class="p">],</span> <span class="n">job</span><span class="p">:</span> <span class="n">RenderJob</span><span class="p">,</span> <span class="n">backdrop</span><span class="p">:</span> <span class="n">Rect</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">view</span><span class="p">:</span> <span class="n">Element</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
@@ -1198,7 +1340,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../../../../_static/documentation_options.js?v=8a7e390f"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

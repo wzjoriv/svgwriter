@@ -1,6 +1,6 @@
 # 2.1 Paths
 
-**Files:** [`paths.ipynb`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/02_shapes_and_paths/01_paths/paths.ipynb) · [`paths.py`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/02_shapes_and_paths/01_paths/paths.py) · [the lesson folder](https://github.com/wzjoriv/vecscript/tree/main/tutorial/02_shapes_and_paths/01_paths)
+**Files:** [`paths.ipynb`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/02_shapes_and_paths/01_paths/paths.ipynb) · [`paths.py`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/02_shapes_and_paths/01_paths/paths.py) · [the lesson folder](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/02_shapes_and_paths/01_paths)
 
 You will build: a trail map with a winding route and an arrow at its end, and a pie chart drawn with arcs.
 
@@ -9,7 +9,7 @@ Run it from this folder with ``python paths.py``, or open ``paths.ipynb``.
 ```python
 import math
 
-import vecscript as vs
+import svgwriter as svg
 ```
 
 A map background: grass, a lake and a few trees.
@@ -17,11 +17,11 @@ A map background: grass, a lake and a few trees.
 ```python
 WIDTH, HEIGHT = 360, 224
 FONT = "Arial, Helvetica, sans-serif"
-trail = vs.Document(WIDTH, HEIGHT)
+trail = svg.Document(WIDTH, HEIGHT)
 trail.rect(0, 0, WIDTH, HEIGHT, rx=16, fill="#ecfccb")
 trail.ellipse(260, 55, 60, 30, fill="#7dd3fc")
 for x, y in ((60, 60), (90, 45), (120, 70), (250, 190), (290, 175)):
-    trail.add(vs.paths.regular_polygon(x, y, 12, 3, fill="#4d7c0f"))
+    trail.add(svg.paths.regular_polygon(x, y, 12, 3, fill="#4d7c0f"))
 trail
 ```
 
@@ -57,7 +57,7 @@ show where the route goes.
 ```python
 path.marker_end = "arrow"
 trail.circle(30, 200, 7, fill="#b45309")
-summit = trail.add(vs.paths.star(306, 124, 12, tips=5, fill="#dc2626"))
+summit = trail.add(svg.paths.star(306, 124, 12, tips=5, fill="#dc2626"))
 trail.text("Summit", font_size=13, font_family=FONT, fill="#7f1d1d").above(summit, gap=4)
 trail
 ```
@@ -86,7 +86,7 @@ def rim(fraction: float) -> tuple[float, float]:
     return CX + R * math.cos(angle), CY + R * math.sin(angle)
 
 
-pie = vs.Document(360, 240, background="white")
+pie = svg.Document(360, 240, background="white")
 pie.background.rx = 16
 slices = pie.group()
 start = 0.0

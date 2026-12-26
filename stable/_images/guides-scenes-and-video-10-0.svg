@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="320" height="180" viewBox="0 0 320 180" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <g vecscript:video="footage.mp4" vecscript:start="5" vecscript:play="controls autoplay loop muted">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="320" height="180" viewBox="0 0 320 180" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <g svgwriter:video="footage.mp4" svgwriter:start="5" svgwriter:play="controls autoplay loop muted">
     <image x="0" y="0" width="320" height="180" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAkCAYAAAA5DDySAAAABHNCSVQICAgIfAhkiAAAAGVJREFUaIHt0EERwCAAwDDAG77whMAhI481Cnqd+9xv/NjSAVoDdIDWAB2gNUAHaA3QAVoDdIDWAB2gNUAHaA3QAVoDdIDWAB2gNUAHaA3QAVoDdIDWAB2gNUAHaA3QAVoDdID2AEwYAr9Y+f/NAAAAAElFTkSuQmCC"/>
     <foreignObject x="0" y="0" width="320" height="180">
       <video xmlns="http://www.w3.org/1999/xhtml" src="footage.mp4#t=5" controls="controls" autoplay="autoplay" loop="loop" muted="muted" playsinline="playsinline" style="display:block;width:100%;height:100%;object-fit:contain"></video>

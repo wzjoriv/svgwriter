@@ -8,7 +8,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Print at real size and in press colors - vecscript</title>
+        <title>Print at real size and in press colors - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -172,7 +172,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">vecscript</div></a>
+      <a href="../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -196,12 +196,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">vecscript</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">0.1.0</span>
-  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">2.52.0</span>
+  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -438,7 +438,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -468,12 +468,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/guides/print-and-color.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/print-and-color.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/guides/print-and-color.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/print-and-color.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -500,15 +500,15 @@ name in <a class="reference internal" href="images.html#channel-names"><span cla
 <h2>Physical size<a class="headerlink" href="#physical-size" title="Link to this heading">¶</a></h2>
 <p>A user unit is a CSS pixel, 96 to the inch, so a point is 4/3 of a unit and a millimeter is
 96/25.4. Formats with a physical page keep the document’s true size: a
-<code class="docutils literal notranslate"><span class="pre">vs.Document(210</span> <span class="pre">*</span> <span class="pre">vs.mm,</span> <span class="pre">297</span> <span class="pre">*</span> <span class="pre">vs.mm)</span></code> exports as a 595.28 × 841.89 pt A4 PDF page and EPS
+<code class="docutils literal notranslate"><span class="pre">svg.Document(210</span> <span class="pre">*</span> <span class="pre">svg.mm,</span> <span class="pre">297</span> <span class="pre">*</span> <span class="pre">svg.mm)</span></code> exports as a 595.28 × 841.89 pt A4 PDF page and EPS
 bounding box, and as a 7560000 × 10692000 EMU PowerPoint slide, and an 8.5 × 11 inch document as a
 612 × 792 pt Letter page. TikZ pictures are drawn at 0.75 bp per unit, Word drawings at 9525 EMU
 per unit, and DXF, HPGL and G-code at 25.4/96 mm per unit. A raster has no physical size: <code class="docutils literal notranslate"><span class="pre">dpi=</span></code>
 sets how many pixels an inch of the document becomes (96 is <code class="docutils literal notranslate"><span class="pre">scale=1</span></code>), and <code class="docutils literal notranslate"><span class="pre">pixels=</span></code> asks for an
 exact pixel size instead.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
-<span class="n">a4</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">210</span> <span class="o">*</span> <span class="n">vs</span><span class="o">.</span><span class="n">mm</span><span class="p">,</span> <span class="mi">297</span> <span class="o">*</span> <span class="n">vs</span><span class="o">.</span><span class="n">mm</span><span class="p">)</span>   <span class="c1"># user units are millimeters through the viewBox</span>
+<span class="n">a4</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">210</span> <span class="o">*</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">,</span> <span class="mi">297</span> <span class="o">*</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">)</span>   <span class="c1"># user units are millimeters through the viewBox</span>
 <span class="n">band</span> <span class="o">=</span> <span class="n">a4</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">170</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
 <span class="n">a4</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A4"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">band</span><span class="p">,</span> <span class="s2">"center_left"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
 <span class="n">a4</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"a4.pdf"</span><span class="p">)</span>                               <span class="c1"># prints at 100% on A4</span>
@@ -525,7 +525,7 @@ back as 793.7 × 1122.5 units with no <code class="docutils literal notranslate"
 <p>A drawing made in plain numbers is in CSS pixels, so a 144-unit-wide figure prints 1.5 inches wide.
 When the numbers are meant as points (one unit, one point, as in many plotting tools), pass
 <code class="docutils literal notranslate"><span class="pre">units_per_inch=72</span></code> to <code class="docutils literal notranslate"><span class="pre">pdf</span></code>, <code class="docutils literal notranslate"><span class="pre">eps</span></code>, <code class="docutils literal notranslate"><span class="pre">tikz</span></code> or, together with <code class="docutils literal notranslate"><span class="pre">dpi=</span></code>, to a raster format; sizes in <code class="docutils literal notranslate"><span class="pre">mm</span></code>, <code class="docutils literal notranslate"><span class="pre">cm</span></code>, <code class="docutils literal notranslate"><span class="pre">in</span></code>, <code class="docutils literal notranslate"><span class="pre">pt</span></code> or <code class="docutils literal notranslate"><span class="pre">pc</span></code> stay as they are:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">chart</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">144</span><span class="p">,</span> <span class="mi">72</span><span class="p">)</span>                     <span class="c1"># meant as 2 x 1 inches</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">chart</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">144</span><span class="p">,</span> <span class="mi">72</span><span class="p">)</span>                     <span class="c1"># meant as 2 x 1 inches</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">144</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"aliceblue"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"2 × 1 in"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">chart</span><span class="p">)</span>
 <span class="n">chart</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"chart.pdf"</span><span class="p">,</span> <span class="n">units_per_inch</span><span class="o">=</span><span class="mi">72</span><span class="p">)</span>          <span class="c1"># 144 x 72 pt</span>
@@ -546,7 +546,7 @@ and profile colors keep their values where the format can hold them (see
 <a class="reference internal" href="#ink-colors-in-exports">Ink colors in exports</a>). <code class="docutils literal notranslate"><span class="pre">icc=</span></code>
 attaches an ICC profile, converting the pixels when it is not sRGB (LittleCMS does it in one pass and
 profiles are parsed once):</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">swatch</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">swatch</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
 <span class="n">swatch</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#00c853"</span><span class="p">)</span>        <span class="c1"># a saturated green: it shifts most between profiles</span>
 <span class="n">swatch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"swatch.png"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="s2">"srgb"</span><span class="p">)</span>               <span class="c1"># tagged sRGB, pixels unchanged</span>
 <span class="n">swatch</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"swatch.png"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="s2">"display-p3"</span><span class="p">)</span>         <span class="c1"># pixels converted to Display P3, profile in iCCP</span>
@@ -584,8 +584,8 @@ correctly tagged Display P3 image of the sRGB rendering, not one that reaches th
 </table>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">icc=</span></code> takes a profile name, the profile’s bytes or an <code class="docutils literal notranslate"><span class="pre">lcms2.Profile</span></code>. Three names are built in: <code class="docutils literal notranslate"><span class="pre">&quot;srgb&quot;</span></code>,
-<code class="docutils literal notranslate"><span class="pre">&quot;display-p3&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;coated-cmyk&quot;</span></code>, a standard coated press (ISO 12647-2). <code class="docutils literal notranslate"><span class="pre">vs.registry.profile(name,</span> <span class="pre">&quot;press.icc&quot;)</span></code> registers a profile file under a name of your own, read the first time it is used, and
-<code class="docutils literal notranslate"><span class="pre">vs.colors.profiles.list()</span></code> lists the names (see
+<code class="docutils literal notranslate"><span class="pre">&quot;display-p3&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;coated-cmyk&quot;</span></code>, a standard coated press (ISO 12647-2). <code class="docutils literal notranslate"><span class="pre">svg.registry.profile(name,</span> <span class="pre">&quot;press.icc&quot;)</span></code> registers a profile file under a name of your own, read the first time it is used, and
+<code class="docutils literal notranslate"><span class="pre">svg.colors.profiles.list()</span></code> lists the names (see
 <a class="reference internal" href="colors.html#your-own-color-spaces-and-profiles"><span class="std std-ref">Your own color spaces and profiles</span></a>). Other raster formats have
 no place for a profile, and <code class="docutils literal notranslate"><span class="pre">icc=</span></code> there raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming the formats that take one (<code class="docutils literal notranslate"><span class="pre">bmp</span> <span class="pre">cannot</span> <span class="pre">embed</span> <span class="pre">an</span> <span class="pre">ICC</span> <span class="pre">profile;</span> <span class="pre">use</span> <span class="pre">one</span> <span class="pre">of</span> <span class="pre">png,</span> <span class="pre">jpeg</span> <span class="pre">or</span> <span class="pre">tiff</span></code>); vector formats other than PDF have no <code class="docutils literal notranslate"><span class="pre">icc=</span></code> option.</p>
 </section>
@@ -595,17 +595,17 @@ no place for a profile, and <code class="docutils literal notranslate"><span cla
 the shop for its ICC profile (or use the standard one it names, such as FOGRA39 for coated paper in
 Europe or GRACoL in North America), register it by name and pass the name as <code class="docutils literal notranslate"><span class="pre">icc=</span></code>. The built-in
 <code class="docutils literal notranslate"><span class="pre">&quot;coated-cmyk&quot;</span></code> stands in for it here; its first use takes a few seconds to build:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">press</span> <span class="o">=</span> <span class="s2">"coated-cmyk"</span>            <span class="c1"># or vs.registry.profile("press", "press.icc"), then press = "press"</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">press</span> <span class="o">=</span> <span class="s2">"coated-cmyk"</span>            <span class="c1"># or svg.registry.profile("press", "press.icc"), then press = "press"</span>
 
-<span class="n">card</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"business-card"</span><span class="p">)</span>
+<span class="n">card</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="s2">"business-card"</span><span class="p">)</span>
 <span class="n">card</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">3.5</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0b3d91"</span><span class="p">)</span>
-<span class="n">card</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">3.1</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">LinearGradient</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">),</span> <span class="n">vs</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"tomato"</span><span class="p">)))</span>
+<span class="n">card</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">3.1</span><span class="p">,</span> <span class="mf">1.6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Stop</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"tomato"</span><span class="p">)))</span>
 <span class="n">card</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Ada Lovelace"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mf">1.1</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mf">0.3</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">)</span>
 <span class="n">card</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"card.pdf"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="n">press</span><span class="p">)</span>                      <span class="c1"># CMYK PDF, ready for the press</span>
 <span class="n">card</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"card.tif"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="n">press</span><span class="p">,</span> <span class="n">dpi</span><span class="o">=</span><span class="mi">300</span><span class="p">)</span>             <span class="c1"># CMYK TIFF at print resolution</span>
 <span class="n">preview</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">proof</span><span class="p">(</span><span class="n">press</span><span class="p">,</span> <span class="n">gamut_warning</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>       <span class="c1"># what the paper will show, unprintable colors in magenta</span>
 <span class="n">preview</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"card-proof.png"</span><span class="p">)</span>
-<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">preview</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">card</span><span class="p">,</span> <span class="n">preview</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -646,7 +646,7 @@ paper, converts it to the press’s ink and back, and returns a document of the 
 preview. <code class="docutils literal notranslate"><span class="pre">gamut_warning=True</span></code> paints every color the press cannot reproduce in flat magenta (or
 pass a color), so you can adjust them while they are still yours to choose; <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> renders it at
 print resolution (or <code class="docutils literal notranslate"><span class="pre">scale=</span></code> multiplies the screen size), and <code class="docutils literal notranslate"><span class="pre">intent=</span></code> is the one the print will use.</p>
-<p>Photos keep their print data. An image opened with <code class="docutils literal notranslate"><span class="pre">vs.Image.open</span></code> from a CMYK JPEG and left
+<p>Photos keep their print data. An image opened with <code class="docutils literal notranslate"><span class="pre">svg.Image.open</span></code> from a CMYK JPEG and left
 unedited goes into the PDF as the original file: its ink values reach the press unchanged, with its
 own profile attached when it came from another press. An unedited JPEG with its own RGB profile
 (Adobe RGB, Display P3) is converted from that profile directly, so none of its colors are
@@ -656,7 +656,7 @@ squeezed through sRGB on the way. Editing the pixels turns the image into ordina
 <p><code class="docutils literal notranslate"><span class="pre">doc.proof(gamut_warning=True)</span></code> shows where a page leaves the press’s gamut; two checks find the colors
 themselves, before anything is rendered. <code class="docutils literal notranslate"><span class="pre">color.in_gamut_of(icc)</span></code> answers for one color or a whole palette,
 and <code class="docutils literal notranslate"><span class="pre">doc.out_of_gamut(icc)</span></code> lists every paint of a document the press cannot reach, as <code class="docutils literal notranslate"><span class="pre">(element,</span> <span class="pre">property,</span> <span class="pre">color)</span></code>, including gradient stops and paints in <code class="docutils literal notranslate"><span class="pre">style</span></code>:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">brand</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="s2">"#0b3d91"</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">,</span> <span class="s2">"#00c853"</span><span class="p">,</span> <span class="s2">"tomato"</span><span class="p">])</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">brand</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="s2">"#0b3d91"</span><span class="p">,</span> <span class="s2">"gold"</span><span class="p">,</span> <span class="s2">"#00c853"</span><span class="p">,</span> <span class="s2">"tomato"</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">brand</span><span class="o">.</span><span class="n">in_gamut_of</span><span class="p">(</span><span class="s2">"coated-cmyk"</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>          <span class="c1"># [False, True, False, True]</span>
 <span class="k">for</span> <span class="n">element</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">card</span><span class="o">.</span><span class="n">out_of_gamut</span><span class="p">(</span><span class="n">press</span><span class="p">):</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">element</span><span class="o">.</span><span class="n">tag</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">hex</span><span class="p">,</span> <span class="s2">"-&gt;"</span><span class="p">,</span> <span class="n">color</span><span class="o">.</span><span class="n">to_gamut</span><span class="p">(</span><span class="s2">"srgb"</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">profile</span><span class="o">=</span><span class="n">press</span><span class="p">)</span><span class="o">.</span><span class="n">hex</span><span class="p">)</span>   <span class="c1"># rect fill #0b3d91 -&gt; #2e4391</span>
@@ -691,10 +691,10 @@ builds of the same drawing are byte for byte the same. <code class="docutils lit
 <section id="ink-colors-in-exports">
 <h3>Ink colors in exports<a class="headerlink" href="#ink-colors-in-exports" title="Link to this heading">¶</a></h3>
 <p>Colors you choose as ink (<code class="docutils literal notranslate"><span class="pre">space=&quot;cmyk&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">profile=</span></code>) reach the press unchanged. Pure ink stays on its
-plates: <code class="docutils literal notranslate"><span class="pre">vs.Color([0,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">1],</span> <span class="pre">space=&quot;cmyk&quot;)</span></code> is black ink only, at every tint.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plates</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
-<span class="n">plates</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"cmyk"</span><span class="p">))</span>
-<span class="n">plates</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"cmyk"</span><span class="p">))</span>   <span class="c1"># a 40% black tint</span>
+plates: <code class="docutils literal notranslate"><span class="pre">svg.Color([0,</span> <span class="pre">0,</span> <span class="pre">0,</span> <span class="pre">1],</span> <span class="pre">space=&quot;cmyk&quot;)</span></code> is black ink only, at every tint.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">plates</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<span class="n">plates</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"cmyk"</span><span class="p">))</span>
+<span class="n">plates</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">],</span> <span class="n">space</span><span class="o">=</span><span class="s2">"cmyk"</span><span class="p">))</span>   <span class="c1"># a 40% black tint</span>
 <span class="n">plates</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"plates.pdf"</span><span class="p">,</span> <span class="n">icc</span><span class="o">=</span><span class="n">press</span><span class="p">)</span>                   <span class="c1"># written as 0 0.6 0.9 0 k and 0 0 0 0.4 k</span>
 <span class="n">plates</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"plates-screen.pdf"</span><span class="p">)</span>                       <span class="c1"># DeviceCMYK on screen too</span>
 <span class="n">plates</span>
@@ -728,7 +728,7 @@ plates: <code class="docutils literal notranslate"><span class="pre">vs.Color([0
 <td><p><code class="docutils literal notranslate"><span class="pre">\definecolor{...}{cmyk}{...}</span></code> for ink colors</p></td>
 </tr>
 <tr class="row-odd"><td><p>SVG</p></td>
-<td><p>the sRGB fallback in the paint, and <code class="docutils literal notranslate"><span class="pre">device-cmyk(...)</span></code> or <code class="docutils literal notranslate"><span class="pre">icc-color(...)</span></code> in <code class="docutils literal notranslate"><span class="pre">vecscript:&lt;paint&gt;-ink</span></code>; <code class="docutils literal notranslate"><span class="pre">plain=True</span></code> keeps the fallback</p></td>
+<td><p>the sRGB fallback in the paint, and <code class="docutils literal notranslate"><span class="pre">device-cmyk(...)</span></code> or <code class="docutils literal notranslate"><span class="pre">icc-color(...)</span></code> in <code class="docutils literal notranslate"><span class="pre">svgwriter:&lt;paint&gt;-ink</span></code>; <code class="docutils literal notranslate"><span class="pre">plain=True</span></code> keeps the fallback</p></td>
 </tr>
 <tr class="row-even"><td><p>PNG, JPEG, WebP, GIF, PPTX, DOCX, DXF, HPGL, G-code, HTML</p></td>
 <td><p>the sRGB preview: these formats have no ink</p></td>
@@ -821,15 +821,15 @@ the file holds no RGB at all.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../_static/documentation_options.js?v=8a7e390f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=6d11a48d"></script>
-    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
-    <script src="../_static/navigation.js?v=d064fb50"></script>
+    <script src="../_static/replay.js?v=416ed1e6"></script>
+    <script src="../_static/sidebar.js?v=ba92317a"></script>
+    <script src="../_static/navigation.js?v=6ccee884"></script>
     </body>
 </html>

@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="148mm" height="105mm" viewBox="0 0 148 105" version="1.1">
-  <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;padding&quot;:&quot;5mm&quot;,&quot;gap&quot;:{&quot;$length&quot;:[3.0,&quot;mm&quot;]}}" vecscript:hash="eeac006454076ab2">
-    <rect x="0" y="0" width="40" height="10" transform="translate(5 5)"/>
-    <rect x="0" y="0" width="40" height="10" transform="translate(5 18)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="85.7143" viewBox="-8 -8 84 36" version="1.1">
+  <g>
+    <rect x="0" y="0" width="20" height="20" fill="gold" transform="translate(48)"/>
+    <rect x="0" y="0" width="20" height="20" fill="teal"/>
+    <rect x="0" y="0" width="20" height="20" fill="tomato" transform="translate(24)"/>
   </g>
 </svg>

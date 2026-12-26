@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
+  <span class="sidebar-versions-label">2.52.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -507,11 +507,11 @@
     <span class="n">FIT_MARGIN</span><span class="p">,</span>
     <span class="n">FIT_STEPS</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">._math</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_point_3d</span><span class="p">,</span> <span class="n">frame_at</span><span class="p">,</span> <span class="n">world_length</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._math</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_degrees</span><span class="p">,</span> <span class="n">as_point_3d</span><span class="p">,</span> <span class="n">frame_at</span><span class="p">,</span> <span class="n">world_length</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.world</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span><span class="p">,</span> <span class="n">mesh_points</span>
 
 <span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point3DLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">...types</span><span class="w"> </span><span class="kn">import</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="n">LengthLike</span><span class="p">,</span> <span class="n">Point3DLike</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Camera"</span><span class="p">,</span> <span class="s2">"OrthographicCamera"</span><span class="p">,</span> <span class="s2">"PerspectiveCamera"</span><span class="p">]</span>
 
@@ -533,7 +533,7 @@
 <span class="sd">        The point it looks at. Defaults to the origin.</span>
 <span class="sd">    up : (float, float, float), optional</span>
 <span class="sd">        The direction that shows as up in the picture. Defaults to y up.</span>
-<span class="sd">    near, far : float, optional</span>
+<span class="sd">    near, far : float or length, optional</span>
 <span class="sd">        Nearest and farthest distance drawn. Default to 0.1 and 1000.</span>
 <span class="sd">    name : str, optional</span>
 <span class="sd">        A name to find the camera by. Defaults to None.</span>
@@ -546,13 +546,14 @@
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">position</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="n">_FRONT</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
-                 <span class="n">up</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="n">DEFAULT_UP</span><span class="p">,</span> <span class="n">near</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_NEAR</span><span class="p">,</span> <span class="n">far</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_FAR</span><span class="p">,</span>
+                 <span class="n">up</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="n">DEFAULT_UP</span><span class="p">,</span> <span class="n">near</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">=</span> <span class="n">DEFAULT_NEAR</span><span class="p">,</span> <span class="n">far</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">=</span> <span class="n">DEFAULT_FAR</span><span class="p">,</span>
                  <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">near</span> <span class="o">&lt;</span> <span class="n">far</span><span class="p">:</span>
+        <span class="n">closest</span><span class="p">,</span> <span class="n">farthest</span> <span class="o">=</span> <span class="n">world_length</span><span class="p">(</span><span class="n">near</span><span class="p">,</span> <span class="s2">"near distance"</span><span class="p">),</span> <span class="n">world_length</span><span class="p">(</span><span class="n">far</span><span class="p">,</span> <span class="s2">"far distance"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">closest</span> <span class="o">&lt;</span> <span class="n">farthest</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"a camera needs 0 &lt; near &lt; far, got near=</span><span class="si">{</span><span class="n">near</span><span class="si">}</span><span class="s2">, far=</span><span class="si">{</span><span class="n">far</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">near</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">near</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">far</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">far</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">near</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">closest</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">far</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">farthest</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">up</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">as_point_3d</span><span class="p">(</span><span class="n">up</span><span class="p">,</span> <span class="s2">"up direction"</span><span class="p">))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">as_point_3d</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="s2">"position"</span><span class="p">)))</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">look_at</span><span class="p">(</span><span class="n">target</span><span class="p">,</span> <span class="n">up</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">up</span><span class="p">)</span>
@@ -609,18 +610,18 @@
 <div class="viewcode-block" id="Camera.orbit">
 <a class="viewcode-back" href="../../../../reference/scene3d.html#svgwriter.library.scene3d.Camera.orbit">[docs]</a>
     <span class="nd">@chainable</span>
-    <span class="k">def</span><span class="w"> </span><span class="nf">orbit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">azimuth</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">elevation</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">distance</span><span class="p">:</span> <span class="nb">float</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">orbit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">azimuth</span><span class="p">:</span> <span class="n">AngleLike</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">elevation</span><span class="p">:</span> <span class="n">AngleLike</span> <span class="o">=</span> <span class="mf">0.0</span><span class="p">,</span> <span class="n">distance</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
               <span class="n">target</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""Stand on a sphere around the target and look at it; return ``self``.</span>
 
 <span class="sd">        Parameters</span>
 <span class="sd">        ----------</span>
-<span class="sd">        azimuth : float, optional</span>
+<span class="sd">        azimuth : float or angle, optional</span>
 <span class="sd">            Degrees around the vertical axis: 0 looks from the front (+z), 90 from the right (+x).</span>
 <span class="sd">            Defaults to 0.</span>
-<span class="sd">        elevation : float, optional</span>
+<span class="sd">        elevation : float or angle, optional</span>
 <span class="sd">            Degrees above the horizontal plane (negative looks from below). Defaults to 0.</span>
-<span class="sd">        distance : float, optional</span>
+<span class="sd">        distance : float or length, optional</span>
 <span class="sd">            Distance from the target. Defaults to None, which keeps the current distance.</span>
 <span class="sd">        target : (float, float, float), optional</span>
 <span class="sd">            The point to circle. Defaults to None, which keeps :attr:`target`.</span>
@@ -640,7 +641,7 @@
         <span class="n">radius</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">norm</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">position</span><span class="p">)</span> <span class="o">-</span> <span class="n">center</span><span class="p">))</span> <span class="k">if</span> <span class="n">distance</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">world_length</span><span class="p">(</span><span class="n">distance</span><span class="p">,</span> <span class="s2">"distance"</span><span class="p">)</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">radius</span> <span class="o">&gt;</span> <span class="n">EPSILON</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"orbit needs a positive distance, got </span><span class="si">{</span><span class="n">radius</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="n">turn</span><span class="p">,</span> <span class="n">rise</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">azimuth</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">elevation</span><span class="p">)</span>
+        <span class="n">turn</span><span class="p">,</span> <span class="n">rise</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">as_degrees</span><span class="p">(</span><span class="n">azimuth</span><span class="p">,</span> <span class="s2">"azimuth"</span><span class="p">)),</span> <span class="n">math</span><span class="o">.</span><span class="n">radians</span><span class="p">(</span><span class="n">as_degrees</span><span class="p">(</span><span class="n">elevation</span><span class="p">,</span> <span class="s2">"elevation"</span><span class="p">))</span>
         <span class="n">offset</span> <span class="o">=</span> <span class="n">radius</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">rise</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">turn</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="n">rise</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">rise</span><span class="p">)</span> <span class="o">*</span> <span class="n">math</span><span class="o">.</span><span class="n">cos</span><span class="p">(</span><span class="n">turn</span><span class="p">)])</span>
         <span class="n">eye</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">center</span> <span class="o">+</span> <span class="n">offset</span><span class="p">,</span> <span class="mi">12</span><span class="p">)</span> <span class="o">+</span> <span class="mf">0.0</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">t</span> <span class="o">=</span> <span class="n">Matrix3D</span><span class="o">.</span><span class="n">translate</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">eye</span><span class="p">))</span>
@@ -764,15 +765,15 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    fov : float, optional</span>
-<span class="sd">        Vertical field of view in degrees. Defaults to 50.</span>
+<span class="sd">    fov : float or angle, optional</span>
+<span class="sd">        Vertical field of view in degrees, or an angle (``svg.Angle(0.15, "turn")``). Defaults to 50.</span>
 <span class="sd">    position : (float, float, float), optional</span>
 <span class="sd">        Where the camera stands. Defaults to ``(0, 0, 5)``.</span>
 <span class="sd">    target : (float, float, float), optional</span>
 <span class="sd">        The point it looks at. Defaults to the origin.</span>
 <span class="sd">    up : (float, float, float), optional</span>
 <span class="sd">        The direction that shows as up. Defaults to y up.</span>
-<span class="sd">    near, far : float, optional</span>
+<span class="sd">    near, far : float or length, optional</span>
 <span class="sd">        Nearest and farthest distance drawn. Default to 0.1 and 1000.</span>
 <span class="sd">    name : str, optional</span>
 <span class="sd">        A name to find the camera by. Defaults to None.</span>
@@ -791,12 +792,13 @@
 <span class="sd">    [[1.0, 0.0], [0.5, 0.0]]</span>
 <span class="sd">    """</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">fov</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_FOV</span><span class="p">,</span> <span class="n">position</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="n">_FRONT</span><span class="p">,</span>
-                 <span class="n">target</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">up</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="n">DEFAULT_UP</span><span class="p">,</span> <span class="n">near</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_NEAR</span><span class="p">,</span>
-                 <span class="n">far</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_FAR</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">fov</span> <span class="o">&lt;</span> <span class="mi">180</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">fov</span><span class="p">:</span> <span class="n">AngleLike</span> <span class="o">=</span> <span class="n">DEFAULT_FOV</span><span class="p">,</span> <span class="n">position</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="n">_FRONT</span><span class="p">,</span>
+                 <span class="n">target</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">up</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="n">DEFAULT_UP</span><span class="p">,</span> <span class="n">near</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">=</span> <span class="n">DEFAULT_NEAR</span><span class="p">,</span>
+                 <span class="n">far</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">=</span> <span class="n">DEFAULT_FAR</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">degrees</span> <span class="o">=</span> <span class="n">as_degrees</span><span class="p">(</span><span class="n">fov</span><span class="p">,</span> <span class="s2">"fov"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="mi">0</span> <span class="o">&lt;</span> <span class="n">degrees</span> <span class="o">&lt;</span> <span class="mi">180</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"fov is in degrees between 0 and 180, got </span><span class="si">{</span><span class="n">fov</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">fov</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">fov</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fov</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">degrees</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">target</span><span class="p">,</span> <span class="n">up</span><span class="o">=</span><span class="n">up</span><span class="p">,</span> <span class="n">near</span><span class="o">=</span><span class="n">near</span><span class="p">,</span> <span class="n">far</span><span class="o">=</span><span class="n">far</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_fit_distance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">across</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">rise</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">ahead</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">aspect</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
@@ -828,7 +830,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    height : float, optional</span>
+<span class="sd">    height : float or length, optional</span>
 <span class="sd">        World units shown from the bottom to the top of the view. Defaults to 4.</span>
 <span class="sd">    position : (float, float, float), optional</span>
 <span class="sd">        Where the camera stands. Defaults to ``(0, 0, 5)``.</span>
@@ -836,7 +838,7 @@
 <span class="sd">        The point it looks at. Defaults to the origin.</span>
 <span class="sd">    up : (float, float, float), optional</span>
 <span class="sd">        The direction that shows as up. Defaults to y up.</span>
-<span class="sd">    near, far : float, optional</span>
+<span class="sd">    near, far : float or length, optional</span>
 <span class="sd">        Nearest and farthest distance drawn. Default to 0.1 and 1000.</span>
 <span class="sd">    name : str, optional</span>
 <span class="sd">        A name to find the camera by. Defaults to None.</span>
@@ -853,12 +855,13 @@
 <span class="sd">    10.0</span>
 <span class="sd">    """</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_ORTHOGRAPHIC_HEIGHT</span><span class="p">,</span> <span class="n">position</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="n">_FRONT</span><span class="p">,</span>
-                 <span class="n">target</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">up</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="n">DEFAULT_UP</span><span class="p">,</span> <span class="n">near</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_NEAR</span><span class="p">,</span>
-                 <span class="n">far</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">DEFAULT_FAR</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="ow">not</span> <span class="n">height</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">height</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">=</span> <span class="n">DEFAULT_ORTHOGRAPHIC_HEIGHT</span><span class="p">,</span> <span class="n">position</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="n">_FRONT</span><span class="p">,</span>
+                 <span class="n">target</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span> <span class="n">up</span><span class="p">:</span> <span class="n">Point3DLike</span> <span class="o">=</span> <span class="n">DEFAULT_UP</span><span class="p">,</span> <span class="n">near</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">=</span> <span class="n">DEFAULT_NEAR</span><span class="p">,</span>
+                 <span class="n">far</span><span class="p">:</span> <span class="n">LengthLike</span> <span class="o">=</span> <span class="n">DEFAULT_FAR</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">shown</span> <span class="o">=</span> <span class="n">world_length</span><span class="p">(</span><span class="n">height</span><span class="p">,</span> <span class="s2">"camera height"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">shown</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"an orthographic camera needs a positive height, got </span><span class="si">{</span><span class="n">height</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">height</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">shown</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">position</span><span class="o">=</span><span class="n">position</span><span class="p">,</span> <span class="n">target</span><span class="o">=</span><span class="n">target</span><span class="p">,</span> <span class="n">up</span><span class="o">=</span><span class="n">up</span><span class="p">,</span> <span class="n">near</span><span class="o">=</span><span class="n">near</span><span class="p">,</span> <span class="n">far</span><span class="o">=</span><span class="n">far</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_fit_distance</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">across</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">rise</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">ahead</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">aspect</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span>
@@ -914,7 +917,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../../../../_static/documentation_options.js?v=8a7e390f"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

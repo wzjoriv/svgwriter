@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Render to pixels - vecscript</title>
+        <title>Render to pixels - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">vecscript</div></a>
+      <a href="../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">vecscript</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">0.1.0</span>
-  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">2.52.0</span>
+  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/guides/rendering.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/rendering.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/guides/rendering.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/rendering.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,11 +491,11 @@
         <article role="main" id="furo-main-content">
           <section id="render-to-pixels">
 <h1>Render to pixels<a class="headerlink" href="#render-to-pixels" title="Link to this heading">¶</a></h1>
-<p>To get the pixels of a drawing, call <code class="docutils literal notranslate"><span class="pre">rasterize</span></code>: vecscript renders with skia and returns a numpy array of
+<p>To get the pixels of a drawing, call <code class="docutils literal notranslate"><span class="pre">rasterize</span></code>: svgwriter renders with skia and returns a numpy array of
 shape <code class="docutils literal notranslate"><span class="pre">(height,</span> <span class="pre">width,</span> <span class="pre">4)</span></code>, RGBA floats from 0 to 1.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
 
 <span class="n">pixels</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rasterize</span><span class="p">()</span>                          <span class="c1"># float32 RGBA in 0..1, shape (100, 200, 4)</span>
@@ -545,20 +545,20 @@ shape <code class="docutils literal notranslate"><span class="pre">(height,</spa
 <p><code class="docutils literal notranslate"><span class="pre">rasterize</span></code> gives an array to compute with. For a file, <code class="docutils literal notranslate"><span class="pre">doc.export(&quot;png&quot;,</span> <span class="pre">scale=2)</span></code> returns PNG bytes and
 <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;page.png&quot;)</span></code> writes one; JPEG, WebP, TIFF and the other raster formats take <code class="docutils literal notranslate"><span class="pre">dpi=</span></code>, <code class="docutils literal notranslate"><span class="pre">quality=</span></code>
 and their own options (see the <a class="reference internal" href="export.html#what-each-format-keeps"><span class="std std-ref">export guide</span></a>). For a picture to place
-in a drawing, <code class="docutils literal notranslate"><span class="pre">doc.to_image(scale=2)</span></code> returns an <code class="docutils literal notranslate"><span class="pre">vs.Image</span></code> element, and <code class="docutils literal notranslate"><span class="pre">vs.Image(array)</span></code> wraps any
+in a drawing, <code class="docutils literal notranslate"><span class="pre">doc.to_image(scale=2)</span></code> returns an <code class="docutils literal notranslate"><span class="pre">svg.Image</span></code> element, and <code class="docutils literal notranslate"><span class="pre">svg.Image(array)</span></code> wraps any
 array, so pixels you computed can be placed, saved or rendered again
 (see <a class="reference internal" href="images.html"><span class="std std-doc">Images</span></a>):</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">png</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"png"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>                  <span class="c1"># PNG bytes</span>
 <span class="n">picture</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">to_image</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>                   <span class="c1"># an &lt;image&gt; element of the page, 200 by 100 units</span>
-<span class="n">dimmed</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">pixels</span> <span class="o">*</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>       <span class="c1"># pixels you changed, as an element again</span>
-<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">picture</span><span class="p">,</span> <span class="n">dimmed</span><span class="p">)</span>
+<span class="n">dimmed</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">pixels</span> <span class="o">*</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>       <span class="c1"># pixels you changed, as an element again</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">picture</span><span class="p">,</span> <span class="n">dimmed</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-rendering-1-0.svg" />
 </figure>
 <p>Single elements render on their own, over their stroke-inclusive bounds, with the same options:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">star</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">star</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">star</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"gold"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"black"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">star</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 <span class="n">star</span>
 </pre></div>
@@ -571,14 +571,14 @@ array, so pixels you computed can be placed, saved or rendered again
 </figure>
 <section id="animated-drawings">
 <h2>Animated drawings<a class="headerlink" href="#animated-drawings" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">rasterize</span></code> draws the drawing as written, without its animation. <code class="docutils literal notranslate"><span class="pre">vs.ops.rasterize(doc,</span> <span class="pre">seconds=1.5)</span></code>
+<p><code class="docutils literal notranslate"><span class="pre">rasterize</span></code> draws the drawing as written, without its animation. <code class="docutils literal notranslate"><span class="pre">svg.ops.rasterize(doc,</span> <span class="pre">seconds=1.5)</span></code>
 renders the moment 1.5 seconds in (the same as <code class="docutils literal notranslate"><span class="pre">doc.snapshot(1.5).rasterize()</span></code>), and also takes SVG text
 in place of a document:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">clock</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">clock</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
 <span class="n">hand</span> <span class="o">=</span> <span class="n">clock</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">29</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="s2">"bottom"</span><span class="p">)</span>
 <span class="n">hand</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">spin</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
-<span class="n">quarter</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">clock</span><span class="p">,</span> <span class="n">seconds</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>     <span class="c1"># the hand a quarter of the way round</span>
-<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">quarter</span><span class="p">),</span> <span class="n">clock</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="n">quarter</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">rasterize</span><span class="p">(</span><span class="n">clock</span><span class="p">,</span> <span class="n">seconds</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>     <span class="c1"># the hand a quarter of the way round</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">(</span><span class="n">quarter</span><span class="p">),</span> <span class="n">clock</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
@@ -589,7 +589,7 @@ in place of a document:</p>
 </section>
 <section id="what-the-renderer-handles">
 <h2>What the renderer handles<a class="headerlink" href="#what-the-renderer-handles" title="Link to this heading">¶</a></h2>
-<p>skia’s SVG renderer does not load images, draw text or apply <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> sheets. vecscript renders a working
+<p>skia’s SVG renderer does not load images, draw text or apply <code class="docutils literal notranslate"><span class="pre">&lt;style&gt;</span></code> sheets. svgwriter renders a working
 copy of the document in which:</p>
 <ul class="simple">
 <li><p>CSS rules are resolved into attributes,</p></li>
@@ -602,7 +602,7 @@ pixels and the same file bytes.</p>
 </section>
 <section id="fonts">
 <h2>Fonts<a class="headerlink" href="#fonts" title="Link to this heading">¶</a></h2>
-<p>Text renders with the fonts vecscript measures with: families registered in <code class="docutils literal notranslate"><span class="pre">vs.registry.font</span></code> first,
+<p>Text renders with the fonts svgwriter measures with: families registered in <code class="docutils literal notranslate"><span class="pre">svg.registry.font</span></code> first,
 then installed ones, with per-character fallback for scripts and emoji the chosen font lacks
 (see <a class="reference internal" href="text.html#fonts-and-scripts"><span class="std std-ref">Fonts and scripts</span></a>). <code class="docutils literal notranslate"><span class="pre">font-family</span></code> may list fallbacks
 (<code class="docutils literal notranslate"><span class="pre">&quot;Inter,</span> <span class="pre">Arial,</span> <span class="pre">sans-serif&quot;</span></code>); the first one found wins, and a warning names the substitute when none is
@@ -612,7 +612,7 @@ found. For pixels that are the same on every machine, use the bundled DejaVu San
 <section id="many-documents-at-once">
 <h2>Many documents at once<a class="headerlink" href="#many-documents-at-once" title="Link to this heading">¶</a></h2>
 <p>skia holds Python’s global lock, so threads do not speed up rendering; processes do.
-<code class="docutils literal notranslate"><span class="pre">vs.ops.rasterize_many(documents,</span> <span class="pre">processes=None,</span> <span class="pre">dtype=numpy.float32,</span> <span class="pre">**options)</span></code> renders a batch in
+<code class="docutils literal notranslate"><span class="pre">svg.ops.rasterize_many(documents,</span> <span class="pre">processes=None,</span> <span class="pre">dtype=numpy.float32,</span> <span class="pre">**options)</span></code> renders a batch in
 worker processes (each document travels as SVG text) and returns the arrays in order; <code class="docutils literal notranslate"><span class="pre">options</span></code> are those
 of <code class="docutils literal notranslate"><span class="pre">rasterize</span></code>, and <code class="docutils literal notranslate"><span class="pre">dtype=numpy.uint8</span></code> returns 0 to 255 values, four times less data to move between
 processes. Animated exports take <code class="docutils literal notranslate"><span class="pre">processes=</span></code> too: <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;clip.gif&quot;,</span> <span class="pre">processes=None)</span></code>. Pools start
@@ -621,9 +621,9 @@ this process); scripts on Windows and macOS need the usual <code class="docutils
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="n">frames</span> <span class="o">=</span> <span class="p">[</span><span class="n">clock</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="n">seconds</span><span class="p">)</span> <span class="k">for</span> <span class="n">seconds</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">endpoint</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span>
-<span class="n">arrays</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">rasterize_many</span><span class="p">(</span><span class="n">frames</span><span class="p">,</span> <span class="n">processes</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>   <span class="c1"># processes=None: one per CPU</span>
+<span class="n">arrays</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">ops</span><span class="o">.</span><span class="n">rasterize_many</span><span class="p">(</span><span class="n">frames</span><span class="p">,</span> <span class="n">processes</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint8</span><span class="p">)</span>   <span class="c1"># processes=None: one per CPU</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">arrays</span><span class="p">),</span> <span class="n">arrays</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">dtype</span><span class="p">,</span> <span class="n">arrays</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
-<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="o">*</span><span class="n">frames</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="o">*</span><span class="n">frames</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>8 uint8 (60, 60, 4)
@@ -707,15 +707,15 @@ this process); scripts on Windows and macOS need the usual <code class="docutils
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../_static/documentation_options.js?v=8a7e390f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=6d11a48d"></script>
-    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
-    <script src="../_static/navigation.js?v=d064fb50"></script>
+    <script src="../_static/replay.js?v=416ed1e6"></script>
+    <script src="../_static/sidebar.js?v=ba92317a"></script>
+    <script src="../_static/navigation.js?v=6ccee884"></script>
     </body>
 </html>

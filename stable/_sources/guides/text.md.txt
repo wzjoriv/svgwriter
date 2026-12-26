@@ -2,15 +2,15 @@
 
 Write labels, titles and running text, style words inside them, set text along a curve, and measure or
 outline it, with every font installed or shipped with the drawing. Text stays real, selectable text in the
-SVG; it becomes outlines only when you ask. Text that wraps to a width is `vs.TextBlock`
+SVG; it becomes outlines only when you ask. Text that wraps to a width is `svg.TextBlock`
 ([Wrapped text](layout.md#wrapped-text)); building a font of your own is [Make a font](fonts.md).
 
 ## Text, runs and styles
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-doc = vs.Document(300, 80)
+doc = svg.Document(300, 80)
 title = doc.text("Hello ", x=10, y=50, font_size=32, font_family="Georgia, serif")
 title.span("world", fill="crimson", font_weight="bold")
 print(title.characters)          # 'Hello world'
@@ -23,7 +23,7 @@ it; `span(text, **style)` appends a `<tspan>` run with its own style.
 Fonts come from the computed style: attributes on the text and its `tspan`s, inherited values from
 ancestors, and CSS from `<style>` elements all apply, as in a browser. Whitespace follows SVG's
 `xml:space` rules, so a newline in the string is dropped, not a line break: for several lines use
-`vs.TextBlock` or one text per line in a `vs.VStack` ([Layout](layout.md#wrapped-text)).
+`svg.TextBlock` or one text per line in a `svg.VStack` ([Layout](layout.md#wrapped-text)).
 
 ## Placing and spacing text
 
@@ -31,18 +31,18 @@ The usual CSS text properties work as keywords on any text, span or group:
 
 ```python
 lines = [
-    vs.text("letter_spacing=4", font_size=16, letter_spacing=4),
-    vs.text("word_spacing=12 between words", font_size=16, word_spacing=12),
-    vs.text("text_decoration='underline'", font_size=16, text_decoration="underline"),
-    vs.text("line-through", font_size=16, text_decoration="line-through"),
+    svg.text("letter_spacing=4", font_size=16, letter_spacing=4),
+    svg.text("word_spacing=12 between words", font_size=16, word_spacing=12),
+    svg.text("text_decoration='underline'", font_size=16, text_decoration="underline"),
+    svg.text("line-through", font_size=16, text_decoration="line-through"),
 ]
-note = vs.text("H", font_size=16)
+note = svg.text("H", font_size=16)
 note.span("2", baseline_shift="sub", font_size=11)       # raised or lowered: "sub", "super" or a length
 note.span("O and x", font_size=16)
 note.span("2", baseline_shift="super", font_size=11)
-upright = vs.text("縦書き", font_size=18, writing_mode="vertical-rl")   # top to bottom, as in Japanese
-sheet = vs.Document()
-sheet += vs.HStack(vs.VStack(*lines, note, gap=8, align="start"), upright, gap=30, padding=10)
+upright = svg.text("縦書き", font_size=18, writing_mode="vertical-rl")   # top to bottom, as in Japanese
+sheet = svg.Document()
+sheet += svg.HStack(svg.VStack(*lines, note, gap=8, align="start"), upright, gap=30, padding=10)
 sheet
 ```
 
@@ -51,7 +51,7 @@ sheet
 beside other elements without working out coordinates, place it by its named points: `baseline_left`,
 `baseline_center` and `baseline_right` lie on its baseline, and `right_of(..., align="baseline")` sets two
 texts on one line ([Placing and aligning](geometry.md#placing-and-aligning)). Measurement, outlines and PNG
-output apply all of these, and `vs.ops.text_width` and `vs.ops.text_outline` take `letter_spacing=` and
+output apply all of these, and `svg.ops.text_width` and `svg.ops.text_outline` take `letter_spacing=` and
 `word_spacing=` too, so a measured string matches the spaced text drawn.
 
 ## Titles, headings and body text
@@ -61,9 +61,9 @@ output apply all of these, and `vs.ops.text_width` and `vs.ops.text_outline` tak
 take the same keywords as `doc.text`, and changing `doc.theme` restyles them all.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-doc = vs.Document(320, 158, theme="paper", background=True)
+doc = svg.Document(320, 158, theme="paper", background=True)
 doc.title("Quarterly report", x=16, y=38)
 doc.heading("Revenue", level=2, x=16, y=74)
 doc.body("Up 12% on the last quarter.", x=16, y=98)
@@ -77,7 +77,7 @@ The `<title>` element that screen readers announce is `doc.accessible_title("...
 
 ## Characters as handles
 
-`text[i]` is a live {class}`~vecscript.model.elements.text.Character` and `text[a:b]` a `CharacterRange`. Moving and
+`text[i]` is a live {class}`~svgwriter.model.elements.text.Character` and `text[a:b]` a `CharacterRange`. Moving and
 rotating them edits SVG's per-character `dx`/`dy`/`rotate` lists, so the result is still real,
 selectable text. Indexes count user-perceived characters (grapheme clusters): `"é"` written as `e` plus a combining
 accent, a ZWJ emoji family, a flag or a keycap is one character. Runs in complex scripts (Arabic joining, Hebrew,
@@ -85,7 +85,7 @@ Indic conjuncts, Thai, ...) are shaped; Latin text keeps glyph-by-glyph layout. 
 character of each cluster carries its glyphs.
 
 ```python
-wavy = vs.Document(300, 60)
+wavy = svg.Document(300, 60)
 t = wavy.text("wavy text", x=10, y=40, font_size=36)
 for i, glyph in enumerate(t):
     glyph.translate(0, (-1) ** i * 3)
@@ -97,7 +97,7 @@ wavy
 Setting a presentation attribute on a range wraps it in a `<tspan>`:
 
 ```python
-note = vs.text("Status: OK", x=0, y=20)
+note = svg.text("Status: OK", x=0, y=20)
 note[8:].fill = "green"
 note[0:6].wrap(font_weight="bold")
 print(note)
@@ -108,7 +108,7 @@ A list of positions, a mask with one bool per character, or a stepped slice pick
 once as a `CharacterSelection`; setting an attribute styles every run:
 
 ```python
-word = vs.text("Mississippi", x=0, y=20)
+word = svg.text("Mississippi", x=0, y=20)
 word[[c == "s" for c in word.characters]].fill = "crimson"   # every s
 word[[0, -1]].font_weight = "bold"                           # first and last letters
 print(word[::2].chars)
@@ -125,22 +125,22 @@ about the whole line. `path_effect` reshapes the characters' outlines
 into a new `<path>` and leaves the text as it is.
 
 ```python
-banner = vs.Document(320, 60)
-line = vs.text("into the cold night", x=10, y=40, font_size=28)
+banner = svg.Document(320, 60)
+line = svg.text("into the cold night", x=10, y=40, font_size=28)
 line[9:13].effect.ice(animate=False)              # before the text joins the document
 banner.add(line)
 line[9:13].animate.fade_in(1)                     # the same layer, now animated
 line[14:19].interact.hover(fill="crimson")        # only "night" reacts to the pointer
 line[[0, 1, 2, 3]].animate.spin(4)                # turns about "into", not the line
 scribble = line[0:4].path_effect.roughen(seed=1)  # a new <path>
-vs.show(banner, scribble)
+svg.show(banner, scribble)
 ```
 
 Scaling or skewing one character has no SVG text form; those calls raise and point to
 `text.glyphs()`, which returns one outline `<path>` per character, styled like its run:
 
 ```python
-outlines = vs.text("BIG", x=0, y=40, font_size=40).glyphs()
+outlines = svg.text("BIG", x=0, y=40, font_size=40).glyphs()
 outlines[1].scale(1.5)
 outlines
 ```
@@ -148,12 +148,12 @@ outlines
 ## Outlines and measurement
 
 ```python
-word = vs.text("Outline", x=0, y=40, font_size=36)
+word = svg.text("Outline", x=0, y=40, font_size=36)
 path = word.to_path()                       # glyph outlines as a <path>
 path.update(fill="none", stroke="crimson", stroke_width=1.5)      # drawn as outlines only
 print(word.exact_bbox)
-print(vs.ops.text_width("Outline", font_family="sans-serif", font_size=36))
-vs.show(word, path)
+print(svg.ops.text_width("Outline", font_family="sans-serif", font_size=36))
+svg.show(word, path)
 ```
 
 `role=` measures in a theme role's font: its family, size, weight and style in the theme in effect, or
@@ -162,9 +162,9 @@ with the same font the theme draws them in. Without `role=` or `font_family=`, t
 theme's `fonts.family`, the family plain text is drawn in.
 
 ```python
-print(vs.ops.text_width("Revenue", role="chart.title"))
-print(vs.ops.text_width("Revenue", role="chart.title", theme="paper", font_weight="normal"))
-print(vs.ops.text_width("REVENUE", role="chart.title", letter_spacing="0.1em"))  # tracked capitals
+print(svg.ops.text_width("Revenue", role="chart.title"))
+print(svg.ops.text_width("Revenue", role="chart.title", theme="paper", font_weight="normal"))
+print(svg.ops.text_width("REVENUE", role="chart.title", letter_spacing="0.1em"))  # tracked capitals
 ```
 
 Text takes part in boolean operations (`rect - text`) and clipping (`art.clip(text)`) through its
@@ -178,10 +178,10 @@ sit closer than their plain advances and measured widths match what a browser dr
 `layout_glyphs` take `font_kerning="none"`.
 
 ```python
-tight = vs.text("AVATAR", x=0, y=40, font_size=36)
-loose = vs.text("AVATAR", x=0, y=80, font_size=36, font_kerning="none")
-print(vs.ops.text_width("AVATAR", font_size=36) < vs.ops.text_width("AVATAR", font_size=36, font_kerning="none"))
-vs.show(tight, loose)
+tight = svg.text("AVATAR", x=0, y=40, font_size=36)
+loose = svg.text("AVATAR", x=0, y=80, font_size=36, font_kerning="none")
+print(svg.ops.text_width("AVATAR", font_size=36) < svg.ops.text_width("AVATAR", font_size=36, font_kerning="none"))
+svg.show(tight, loose)
 ```
 
 Ligatures join letters such as `fi`, `ffl` and `ff` into one glyph in fonts that have them (Calibri,
@@ -194,23 +194,23 @@ Word gets its ligature setting, EPS in the standard PostScript fonts and PowerPo
 one by one at the same width; `text_width` and `text_outline` take the keyword too.
 
 ```python
-plain = vs.text("office affine fluffy", x=0, y=40, font_family="Calibri", font_size=36)
-joined = vs.text("office affine fluffy", x=0, y=80, font_family="Calibri", font_size=36,
+plain = svg.text("office affine fluffy", x=0, y=40, font_family="Calibri", font_size=36)
+joined = svg.text("office affine fluffy", x=0, y=80, font_family="Calibri", font_size=36,
                   font_variant_ligatures="normal")
-vs.show(plain, joined)
+svg.show(plain, joined)
 ```
 
 ## Text along a path
 
-`vs.text_path(...)` inside a text sets its characters along a path: each letter sits on the curve, turned to
+`svg.text_path(...)` inside a text sets its characters along a path: each letter sits on the curve, turned to
 follow it. `href=` is the path element (it gets an id by itself), `start_offset=` where along the path the
 text starts (a length or a percentage of the path's length), and `text_anchor="middle"` with
 `start_offset="50%"` centers the text on the path:
 
 ```python
-doc = vs.Document(300, 120)
+doc = svg.Document(300, 120)
 arc = doc.path("M20 100 Q150 0 280 100", fill="none", stroke="#cbd5e1")
-label = doc.text(vs.text_path("Text that follows a curve", href=arc, start_offset="50%"),
+label = doc.text(svg.text_path("Text that follows a curve", href=arc, start_offset="50%"),
                  font_size=18, text_anchor="middle", fill="#0f766e")
 print(label.bbox)                          # measured along the curve
 doc
@@ -232,28 +232,28 @@ Bengali, Urdu, Chinese, Japanese and other scripts render with any family; `xml:
 
 A family that is neither registered nor installed warns and uses the system's sans-serif instead
 (`UserWarning: font 'Brand' not found; using 'Segoe UI'`): register the font files
-([Registering fonts by name](#registering-fonts-by-name)) or install them. `vs.fonts.list()` names the
-registered families, `vs.fonts.get(name)` gives one as a typeface and `vs.fonts.swatches()` shows them.
+([Registering fonts by name](#registering-fonts-by-name)) or install them. `svg.fonts.list()` names the
+registered families, `svg.fonts.get(name)` gives one as a typeface and `svg.fonts.swatches()` shows them.
 
 ### The bundled font
 
-vecscript ships one font family, DejaVu Sans in regular and bold, cut down to Latin, Greek, punctuation,
+svgwriter ships one font family, DejaVu Sans in regular and bold, cut down to Latin, Greek, punctuation,
 arrows, currency, math and geometric symbols, with its kerning and ligatures kept. It is a built-in entry
-of `vs.registry.font`, so `font_family="DejaVu Sans"` draws the same glyphs on Windows, macOS, Linux and
+of `svg.registry.font`, so `font_family="DejaVu Sans"` draws the same glyphs on Windows, macOS, Linux and
 in the browser. Use it for output that must not depend on the fonts a machine has installed, such as
 tests, image comparisons or files built on several machines. Text without a `font_family` is set in the
 theme's `fonts.family` (Helvetica, then Arial, then DejaVu Sans in the `default` theme), and `sans-serif`
 still uses the system's sans-serif. The font files are read the first time text uses the family.
 
 ```python
-label = vs.text("Total: 42 °C", x=0, y=40, font_family="DejaVu Sans", font_size=32)
+label = svg.text("Total: 42 °C", x=0, y=40, font_family="DejaVu Sans", font_size=32)
 print(label.bbox.width > 0)
 label
 ```
 
 In the browser no fonts are installed, so DejaVu Sans is the default there: it draws unstyled text,
 generic names (`sans-serif`, `serif`, `monospace`) and families that are not registered, and it is the
-first fallback for characters a registered family lacks. A family loaded with `await vs.fonts.fetch(url)`
+first fallback for characters a registered family lacks. A family loaded with `await svg.fonts.fetch(url)`
 is used wherever its name is given. Characters outside the bundled set (Cyrillic, Arabic, CJK, emoji)
 need a font that has them, registered or fetched.
 
@@ -274,15 +274,15 @@ has the base character, so 1️⃣ stays one color glyph.
 
 ### Emoji as shapes
 
-`vs.fonts.emoji()` draws emoji as editable shapes: each color layer becomes a path filled with its
+`svg.fonts.emoji()` draws emoji as editable shapes: each color layer becomes a path filled with its
 color or gradient, which you can recolor, move or delete like any other path.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-doc = vs.Document(240, 120)
+doc = svg.Document(240, 120)
 card = doc.rect(0, 0, 240, 120, rx=16, fill="#fef3c7")
-fox = doc.add(vs.fonts.emoji("🦊", size=72)).place(card.center, at="center")
+fox = doc.add(svg.fonts.emoji("🦊", size=72)).place(card.center, at="center")
 fox[0].set("fill", "#94a3b8")                     # recolor one layer
 label = doc.text("fox", font_size=14).place(fox.bottom_center + (0, 4), at="top_center")
 doc
@@ -299,9 +299,9 @@ What a layer becomes depends on the font's color table:
 
 Layers drawn in the text color take `color=` (or the group's inherited `color`). With `font=None` the
 installed emoji font is used when it draws vectors (Segoe UI Emoji does). Otherwise, on macOS, where
-Apple Color Emoji is a bitmap font, and on Linux without an emoji font, vecscript downloads Noto
+Apple Color Emoji is a bitmap font, and on Linux without an emoji font, svgwriter downloads Noto
 Color Emoji once (COLRv1, about 5 MB, SIL Open Font License 1.1) into its cache folder;
-`vs.fonts.emoji_font()` fetches it ahead of time and returns it as a typeface. Once it is cached,
+`svg.fonts.emoji_font()` fetches it ahead of time and returns it as a typeface. Once it is cached,
 text also uses it for emoji that no installed font draws in color. Text never downloads by itself.
 Drawing layers as shapes needs fontTools (the `fonts` extra).
 
@@ -327,18 +327,18 @@ outlines leave emoji out with a warning.
 ## Typography
 
 `font_family` takes names of installed fonts. For a family you ship with the drawing, or to measure and
-embed one, make an `vs.Typeface`: a font family made of faces (regular, bold, italic, condensed, or one
+embed one, make an `svg.Typeface`: a font family made of faces (regular, bold, italic, condensed, or one
 variable font covering a whole range). It works like a CSS `@font-face` family.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-sans = vs.Typeface("sans-serif")      # an installed family; generic names pick an installed one
-# inter = vs.Typeface.from_files("Inter-Regular.ttf", "Inter-Bold.ttf", "Inter-Italic.ttf")
-# brand = vs.Typeface.from_folder("assets/fonts", "Inter")
-# custom = vs.Typeface("Brand", {(400, "normal"): "brand.ttf", (700, "italic"): "brand-heavy.ttf"})
+sans = svg.Typeface("sans-serif")      # an installed family; generic names pick an installed one
+# inter = svg.Typeface.from_files("Inter-Regular.ttf", "Inter-Bold.ttf", "Inter-Italic.ttf")
+# brand = svg.Typeface.from_folder("assets/fonts", "Inter")
+# custom = svg.Typeface("Brand", {(400, "normal"): "brand.ttf", (700, "italic"): "brand-heavy.ttf"})
 
-doc = vs.Document(240, 60)
+doc = svg.Document(240, 60)
 doc.text("Regular", x=10, y=25, font_family=sans, font_size=18)
 doc.text("Bold italic", x=10, y=50, font=sans, font_size=18, font_weight="bold", font_style="italic")
 doc
@@ -379,10 +379,10 @@ small text gets the sturdier shapes made for it. `"none"` keeps the font's defau
 `opsz` value in `font_variation_settings` wins over both.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
 family = "'Roboto Flex', Bahnschrift, 'Segoe UI Variable Text', sans-serif"
-doc = vs.Document(340, 100)
+doc = svg.Document(340, 100)
 doc.text("Regular", x=10, y=30, font_family=family, font_size=22)
 doc.text("Bold and narrow", x=10, y=60, font_family=family, font_size=22,
          font_variation_settings={"wght": 700, "wdth": 80, "GRAD": 50})
@@ -403,7 +403,7 @@ A face takes axis values too, for measuring before drawing. `face.axes` lists ea
 `(minimum, default, maximum)`; asking for an axis the face lacks raises `ValueError`:
 
 ```python
-sans = vs.Typeface("sans-serif")
+sans = svg.Typeface("sans-serif")
 face = sans.face()
 narrow = face.at(axes={"wdth": face.axes["wdth"][0]}) if "wdth" in face.axes else face
 narrow.measure("Total", font_size=18) <= face.measure("Total", font_size=18)
@@ -413,8 +413,8 @@ narrow.measure("Total", font_size=18) <= face.measure("Total", font_size=18)
 and `face.variation` holds the values a face is set to.
 
 Making a static copy of a variable font for PDF takes a while for large fonts, so each copy is kept: in
-memory for the session and as a file in vecscript's user cache folder (`%LOCALAPPDATA%\vecscript\Cache`
-on Windows, `~/Library/Caches/vecscript` on macOS, `~/.cache/vecscript` elsewhere), named after the font's
+memory for the session and as a file in svgwriter's user cache folder (`%LOCALAPPDATA%\svgwriter\Cache`
+on Windows, `~/Library/Caches/svgwriter` on macOS, `~/.cache/svgwriter` elsewhere), named after the font's
 contents and the axis values. A changed font file gets new copies; delete the `font-instances` folder to
 clear the cache.
 
@@ -431,7 +431,7 @@ subsets it too); `typeface.to_css(embed=False)` refers to the fonts instead (`lo
 faces, the file path for file faces), for SVG kept next to its fonts.
 
 ```python no-picture
-page = vs.Document(240, 40)
+page = svg.Document(240, 40)
 page.text("Embedded", x=10, y=28, font_family=sans, font_size=18)
 print([face.family for face in page.used_faces()])   # the faces the text uses
 page.embed_fonts()                                    # one @font-face rule per face, just its glyphs
@@ -455,7 +455,7 @@ Projects register every file in `assets/fonts` when they build, so those familie
 
 ### Registering fonts by name
 
-`vs.registry.font` is the registry of font families every renderer and exporter consults: measuring,
+`svg.registry.font` is the registry of font families every renderer and exporter consults: measuring,
 outlines, PNG and PDF text, and `embed_fonts`. Give it font files, folders of them, their contents,
 `{(weight, style): file}` mappings or typefaces; faces group by the family stored in each file unless
 `name=` is given, and the call returns the family names. A registered family wins over an installed one
@@ -463,26 +463,26 @@ of the same name, and every `Typeface` made from files registers itself here. On
 DejaVu Sans (see [the bundled font](#the-bundled-font)).
 
 ```python
-data = vs.Typeface("sans-serif").faces[0].data          # any .ttf/.otf path, folder or bytes
-[family] = vs.registry.font(data, name="Brand Sans")
-print(vs.ops.text_width("Hello", font_family=family, font_size=32) > 0)
-outlined = vs.text("Hello", x=0, y=40, font_family=family, font_size=32).to_path()   # outlines: any viewer shows them
-vs.registry.font.unregister("Brand Sans")
+data = svg.Typeface("sans-serif").faces[0].data          # any .ttf/.otf path, folder or bytes
+[family] = svg.registry.font(data, name="Brand Sans")
+print(svg.ops.text_width("Hello", font_family=family, font_size=32) > 0)
+outlined = svg.text("Hello", x=0, y=40, font_family=family, font_size=32).to_path()   # outlines: any viewer shows them
+svg.registry.font.unregister("Brand Sans")
 outlined
 ```
 
 A viewer draws text by family name, so a registered font that the viewer's machine lacks shows in its
 fallback font. Embed it (above) or convert the text to outlines when the file leaves your machine.
 
-Packages ship fonts through the `vecscript.font` entry-point group: the object is a path, a list of
+Packages ship fonts through the `svgwriter.font` entry-point group: the object is a path, a list of
 paths or a function returning them, registered under the entry point's name when a family is first
 looked up.
 
 ```toml
-[project.entry-points."vecscript.font"]
+[project.entry-points."svgwriter.font"]
 "Brand Sans" = "brand_fonts:files"
 ```
 
-`vs.Typeface` is not `vs.elements.Font`. `vs.elements.Font` is the SVG 1.1 `<font>` element, which defines glyphs as
-paths inside the document; browsers no longer draw SVG fonts, so vecscript keeps the element for reading
+`svg.Typeface` is not `svg.elements.Font`. `svg.elements.Font` is the SVG 1.1 `<font>` element, which defines glyphs as
+paths inside the document; browsers no longer draw SVG fonts, so svgwriter keeps the element for reading
 and writing such files. A `Typeface` is a real font family (TrueType or OpenType files) that text is set in.

@@ -1,6 +1,6 @@
 # 9.2 Events
 
-**Files:** [`events.ipynb`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/09_interactivity/02_events/events.ipynb) · [`events.py`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/09_interactivity/02_events/events.py) · [the lesson folder](https://github.com/wzjoriv/vecscript/tree/main/tutorial/09_interactivity/02_events)
+**Files:** [`events.ipynb`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/09_interactivity/02_events/events.ipynb) · [`events.py`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/09_interactivity/02_events/events.py) · [the lesson folder](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/09_interactivity/02_events)
 
 You will build: a little control panel whose buttons switch a lamp on and off when clicked and change when
 the pointer is over them, checked frame by frame in Python, and saved as an SVG that reacts in a browser.
@@ -9,7 +9,7 @@ Run it from this folder with ``python events.py``, or open ``events.ipynb``. Ope
 in a browser and click the buttons.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 ```
 
 The panel: two buttons on the left and a lamp on the right, all drawn as usual. The lamp starts dim. Each
@@ -17,7 +17,7 @@ label lets the pointer through (`pointer_events="none"`), so a click on the word
 
 ```python
 FONT = "Arial, Helvetica, sans-serif"
-doc = vs.Document(260, 130)
+doc = svg.Document(260, 130)
 panel = doc.rect(0, 0, 260, 130, rx=14, fill="#f8fafc", stroke="#cbd5e1")
 on = doc.rect(24, 22, 96, 36, rx=10, fill="#2563eb", id="on")
 off = doc.rect(24, 72, 96, 36, rx=10, fill="#64748b", id="off")
@@ -49,13 +49,13 @@ print(len(lamp.children), "animations wait for clicks")
 ```
 
 `interact.hover` gives a style that holds only while the pointer is over a shape. `interact.button()` is a
-ready-made bundle that dims a shape under the pointer and flashes it when pressed; `@vs.registry.interaction`
+ready-made bundle that dims a shape under the pointer and flashes it when pressed; `@svg.registry.interaction`
 adds bundles of your own.
 
 ```python
 on.interact.hover(fill="#1d4ed8", stroke="#93c5fd", stroke_width=3)
 off.interact.button()
-print(vs.registry.interaction.list())
+print(svg.registry.interaction.list())
 ```
 
 ```text
@@ -73,7 +73,7 @@ frames = [doc.snapshot(0.5),
           doc.snapshot(2, events=[(on, "click", 1)]),
           doc.snapshot(3, events=[(on, "click", 1), (off, "click", 2)])]
 print([frame["lamp"].opacity for frame in frames])
-vs.show(*frames)
+svg.show(*frames)
 ```
 
 ```text

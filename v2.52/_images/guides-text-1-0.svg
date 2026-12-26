@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="329.9531" height="143.6154" viewBox="0 0 329.9531 143.6154" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="sa56211_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sa56211_role-lettering { fill:#1f2933 }</style>
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;padding&quot;:10,&quot;gap&quot;:30}" svgwriter:hash="feaf42fac17cf3bc">
+    <g transform="translate(10.0234 10)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]}],&quot;gap&quot;:8}" svgwriter:hash="0964a158e3d292ab">
+      <text letter-spacing="4" font-size="16" transform="translate(0 14.4844)" class="sa56211_role-lettering" fill="#1f2933">letter_spacing=4</text>
+      <text word-spacing="12" font-size="16" transform="translate(0 40.3594)" class="sa56211_role-lettering" fill="#1f2933">word_spacing=12 between words</text>
+      <text text-decoration="underline" font-size="16" transform="translate(0 66.2344)" class="sa56211_role-lettering" fill="#1f2933">text_decoration='underline'</text>
+      <text text-decoration="line-through" font-size="16" transform="translate(0 92.1094)" class="sa56211_role-lettering" fill="#1f2933">line-through</text>
+      <text font-size="16" transform="translate(0 117.9844)" class="sa56211_role-lettering" fill="#1f2933">H<tspan baseline-shift="sub" font-size="11">2</tspan><tspan font-size="16">O and x</tspan><tspan baseline-shift="super" font-size="11">2</tspan></text>
+    </g>
+    <text writing-mode="vertical-rl" font-size="18" transform="translate(308.7031 10.4549)" class="sa56211_role-lettering" fill="#1f2933">&#32294;&#26360;&#12365;</text>
+  </g>
+</svg>

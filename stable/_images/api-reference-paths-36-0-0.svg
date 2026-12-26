@@ -1,125 +1,125 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="505.5547" height="366.4614" viewBox="0 0 505.5547 366.4614" version="1.1">
-  <style id="s43629e_vecscript-theme" type="text/css">.s43629e_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
-.s43629e_role-shape { fill:#0f766e;stroke:none }
-.s43629e_role-line { fill:none;stroke:#0f766e;stroke-width:2px }
-.s43629e_role-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
-.s43629e_role-arrow-line { fill:none;stroke:#1f2933;stroke-width:2px }
-.s43629e_role-text { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400 }</style>
+  <style id="s27972c_svgwriter-theme" type="text/css">.s27972c_role-box { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s27972c_role-shape { fill:#0f766e;stroke:none }
+.s27972c_role-line { fill:none;stroke:#0f766e;stroke-width:2px }
+.s27972c_role-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.s27972c_role-arrow-line { fill:none;stroke:#1f2933;stroke-width:2px }
+.s27972c_role-text { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400 }</style>
   <g transform="translate(7.5547 19.5938)">
-    <text x="0" y="0" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:16px" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16px" font-weight="400">shape (19)</text>
+    <text x="0" y="0" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:16px" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="16px" font-weight="400">shape (19)</text>
     <g>
       <g transform="translate(7.8537 9.8537) scale(0.6829)">
-        <path d="M10 10 L90 10 M10 30 L90 30 M10 50 L90 50 M10 70 L90 70 M10 90 L90 90 M10 10 L10 90 M30 10 L30 90 M50 10 L50 90 M70 10 L70 90 M90 10 L90 90" style="fill:none;stroke:#1e1e1e;stroke-width:2" class="s43629e_role-grid" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+        <path d="M10 10 L90 10 M10 30 L90 30 M10 50 L90 50 M10 70 L90 70 M10 90 L90 90 M10 10 L10 90 M30 10 L30 90 M50 10 L50 90 M70 10 L70 90 M90 10 L90 90" style="fill:none;stroke:#1e1e1e;stroke-width:2" class="s27972c_role-grid" fill="none" stroke="#1e1e1e" stroke-width="2"/>
       </g>
-      <text x="42" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">grid</text>
+      <text x="42" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">grid</text>
     </g>
     <g>
       <g transform="translate(86.4144 9.3358) scale(0.7427)">
-        <path d="M50 50 C51.172 50 51.8409 52.1613 50 53.3333 C48.1591 54.5053 44.5053 53.6819 43.3333 50 C42.1613 46.3181 44.4772 41.172 50 40 C55.5228 38.828 62.1613 42.6362 63.3333 50 C64.5053 57.3638 59.2047 65.4947 50 66.6667 C40.7953 67.8387 31.172 61.0457 30 50 C28.828 38.9543 37.1134 27.8387 50 26.6667 C62.8866 25.4947 75.4947 35.2724 76.6667 50 C77.8387 64.7276 66.5685 78.828 50 80 C33.4315 81.172 17.8387 68.4095 16.6667 50 C15.4947 31.5905 29.7496 14.5053 50 13.3333 C70.2504 12.1613 88.828 27.9086 90 50" style="fill:none;stroke:#1e1e1e;stroke-width:2" class="s43629e_role-line" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+        <path d="M50 50 C51.172 50 51.8409 52.1613 50 53.3333 C48.1591 54.5053 44.5053 53.6819 43.3333 50 C42.1613 46.3181 44.4772 41.172 50 40 C55.5228 38.828 62.1613 42.6362 63.3333 50 C64.5053 57.3638 59.2047 65.4947 50 66.6667 C40.7953 67.8387 31.172 61.0457 30 50 C28.828 38.9543 37.1134 27.8387 50 26.6667 C62.8866 25.4947 75.4947 35.2724 76.6667 50 C77.8387 64.7276 66.5685 78.828 50 80 C33.4315 81.172 17.8387 68.4095 16.6667 50 C15.4947 31.5905 29.7496 14.5053 50 13.3333 C70.2504 12.1613 88.828 27.9086 90 50" style="fill:none;stroke:#1e1e1e;stroke-width:2" class="s27972c_role-line" fill="none" stroke="#1e1e1e" stroke-width="2"/>
       </g>
-      <text x="126" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">spiral</text>
+      <text x="126" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">spiral</text>
     </g>
     <g>
       <g transform="translate(175.8537 9.8537) scale(0.6829)">
-        <path d="M10 50 C18.4883 34 21.5117 34 30 50 C38.4883 66 41.5117 66 50 50 C58.4883 34 61.5117 34 70 50 C78.4883 66 81.5117 66 90 50" style="fill:none;stroke:#1e1e1e;stroke-width:2" class="s43629e_role-line" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+        <path d="M10 50 C18.4883 34 21.5117 34 30 50 C38.4883 66 41.5117 66 50 50 C58.4883 34 61.5117 34 70 50 C78.4883 66 81.5117 66 90 50" style="fill:none;stroke:#1e1e1e;stroke-width:2" class="s27972c_role-line" fill="none" stroke="#1e1e1e" stroke-width="2"/>
       </g>
-      <text x="210" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">wave</text>
+      <text x="210" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">wave</text>
     </g>
     <g>
       <g transform="translate(257.1988 10.0102) scale(0.736)">
-        <polygon points="50,10 61.7557,33.8197 88.0423,37.6393 69.0211,56.1803 73.5114,82.3607 50,70 26.4886,82.3607 30.9789,56.1803 11.9577,37.6393 38.2443,33.8197" style="fill:steelblue" class="s43629e_role-shape" fill="steelblue" stroke="none"/>
+        <polygon points="50,10 61.7557,33.8197 88.0423,37.6393 69.0211,56.1803 73.5114,82.3607 50,70 26.4886,82.3607 30.9789,56.1803 11.9577,37.6393 38.2443,33.8197" style="fill:steelblue" class="s27972c_role-shape" fill="steelblue" stroke="none"/>
       </g>
-      <text x="294" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">star</text>
+      <text x="294" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">star</text>
     </g>
     <g>
       <g transform="matrix(0.7 0 0 0.7 343 9)">
-        <polygon points="90,50 89.6578,55.221 82.8415,58.7998 81.4119,63.0112 84.641,70 81.7341,74.3505 74.0416,74.0416 70.6979,76.974 70,84.641 65.3073,86.9552 58.7998,82.8415 54.4379,83.7091 50,90 44.779,89.6578 41.2002,82.8415 36.9888,81.4119 30,84.641 25.6495,81.7341 25.9584,74.0416 23.026,70.6979 15.359,70 13.0448,65.3073 17.1585,58.7998 16.2909,54.4379 10,50 10.3422,44.779 17.1585,41.2002 18.5881,36.9888 15.359,30 18.2659,25.6495 25.9584,25.9584 29.3021,23.026 30,15.359 34.6927,13.0448 41.2002,17.1585 45.5621,16.2909 50,10 55.221,10.3422 58.7998,17.1585 63.0112,18.5881 70,15.359 74.3505,18.2659 74.0416,25.9584 76.974,29.3021 84.641,30 86.9552,34.6927 82.8415,41.2002 83.7091,45.5621" style="fill:steelblue" class="s43629e_role-shape" fill="steelblue" stroke="none"/>
+        <polygon points="90,50 89.6578,55.221 82.8415,58.7998 81.4119,63.0112 84.641,70 81.7341,74.3505 74.0416,74.0416 70.6979,76.974 70,84.641 65.3073,86.9552 58.7998,82.8415 54.4379,83.7091 50,90 44.779,89.6578 41.2002,82.8415 36.9888,81.4119 30,84.641 25.6495,81.7341 25.9584,74.0416 23.026,70.6979 15.359,70 13.0448,65.3073 17.1585,58.7998 16.2909,54.4379 10,50 10.3422,44.779 17.1585,41.2002 18.5881,36.9888 15.359,30 18.2659,25.6495 25.9584,25.9584 29.3021,23.026 30,15.359 34.6927,13.0448 41.2002,17.1585 45.5621,16.2909 50,10 55.221,10.3422 58.7998,17.1585 63.0112,18.5881 70,15.359 74.3505,18.2659 74.0416,25.9584 76.974,29.3021 84.641,30 86.9552,34.6927 82.8415,41.2002 83.7091,45.5621" style="fill:steelblue" class="s27972c_role-shape" fill="steelblue" stroke="none"/>
       </g>
-      <text x="378" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">gear</text>
+      <text x="378" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">gear</text>
     </g>
     <g>
       <g transform="translate(427.8537 9.8537) scale(0.6829)">
-        <path d="M10 50 L90 50 M81.3397 55 L90 50 M81.3397 45 L90 50" style="fill:none;stroke:#1e1e1e;stroke-width:2" class="s43629e_role-arrow-line" fill="none" stroke="#1e1e1e" stroke-width="2"/>
+        <path d="M10 50 L90 50 M81.3397 55 L90 50 M81.3397 45 L90 50" style="fill:none;stroke:#1e1e1e;stroke-width:2" class="s27972c_role-arrow-line" fill="none" stroke="#1e1e1e" stroke-width="2"/>
       </g>
-      <text x="462" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">arrow</text>
+      <text x="462" y="85" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">arrow</text>
     </g>
     <g>
       <g transform="matrix(0.7 0 0 0.7 7 93)">
-        <polygon points="50,10 84.641,30 84.641,70 50,90 15.359,70 15.359,30" style="fill:steelblue" class="s43629e_role-shape" fill="steelblue" stroke="none"/>
+        <polygon points="50,10 84.641,30 84.641,70 50,90 15.359,70 15.359,30" style="fill:steelblue" class="s27972c_role-shape" fill="steelblue" stroke="none"/>
       </g>
-      <text x="42" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">regular_polygon</text>
+      <text x="42" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">regular_polygon</text>
     </g>
     <g>
       <g transform="matrix(1.4 0 0 1.4 56 58)">
-        <path d="M39.7896 60.2395 A7.0474 6.5506 90 1 1 38.7488 47.4751 A4.2999 3.9968 90 1 1 45.7024 45.2046 A5.0859 4.7274 90 1 1 54.2976 45.2046 A4.2999 3.9968 90 1 1 61.2512 47.4751 A7.0474 6.5506 90 1 1 60.2104 60.2395 A35.1513 32.6734 90 0 1 39.7896 60.2395 Z" style="fill:steelblue" class="s43629e_role-shape" fill="steelblue" stroke="none"/>
+        <path d="M39.7896 60.2395 A7.0474 6.5506 90 1 1 38.7488 47.4751 A4.2999 3.9968 90 1 1 45.7024 45.2046 A5.0859 4.7274 90 1 1 54.2976 45.2046 A4.2999 3.9968 90 1 1 61.2512 47.4751 A7.0474 6.5506 90 1 1 60.2104 60.2395 A35.1513 32.6734 90 0 1 39.7896 60.2395 Z" style="fill:steelblue" class="s27972c_role-shape" fill="steelblue" stroke="none"/>
       </g>
-      <text x="126" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">cloud</text>
+      <text x="126" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">cloud</text>
     </g>
     <g>
       <g transform="matrix(1.4 0 0 1.4 140 58)">
-        <path d="M50 32.7133 A3.3725 3.3725 0 0 1 56.6153 34.0292 A3.3725 3.3725 0 0 1 62.2235 37.7765 A3.3725 3.3725 0 0 1 65.9708 43.3847 A3.3725 3.3725 0 0 1 67.2867 50 A3.3725 3.3725 0 0 1 65.9708 56.6153 A3.3725 3.3725 0 0 1 62.2235 62.2235 A3.3725 3.3725 0 0 1 56.6153 65.9708 A3.3725 3.3725 0 0 1 50 67.2867 A3.3725 3.3725 0 0 1 43.3847 65.9708 A3.3725 3.3725 0 0 1 37.7765 62.2235 A3.3725 3.3725 0 0 1 34.0292 56.6153 A3.3725 3.3725 0 0 1 32.7133 50 A3.3725 3.3725 0 0 1 34.0292 43.3847 A3.3725 3.3725 0 0 1 37.7765 37.7765 A3.3725 3.3725 0 0 1 43.3847 34.0292 A3.3725 3.3725 0 0 1 50 32.7133 Z" style="fill:steelblue" class="s43629e_role-shape" fill="steelblue" stroke="none"/>
+        <path d="M50 32.7133 A3.3725 3.3725 0 0 1 56.6153 34.0292 A3.3725 3.3725 0 0 1 62.2235 37.7765 A3.3725 3.3725 0 0 1 65.9708 43.3847 A3.3725 3.3725 0 0 1 67.2867 50 A3.3725 3.3725 0 0 1 65.9708 56.6153 A3.3725 3.3725 0 0 1 62.2235 62.2235 A3.3725 3.3725 0 0 1 56.6153 65.9708 A3.3725 3.3725 0 0 1 50 67.2867 A3.3725 3.3725 0 0 1 43.3847 65.9708 A3.3725 3.3725 0 0 1 37.7765 62.2235 A3.3725 3.3725 0 0 1 34.0292 56.6153 A3.3725 3.3725 0 0 1 32.7133 50 A3.3725 3.3725 0 0 1 34.0292 43.3847 A3.3725 3.3725 0 0 1 37.7765 37.7765 A3.3725 3.3725 0 0 1 43.3847 34.0292 A3.3725 3.3725 0 0 1 50 32.7133 Z" style="fill:steelblue" class="s27972c_role-shape" fill="steelblue" stroke="none"/>
       </g>
-      <text x="210" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">seal</text>
+      <text x="210" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">seal</text>
     </g>
     <g>
       <g transform="translate(259.4321 93.4321) scale(0.6914)">
-        <polygon points="10,25 90,25 70,50 90,75 10,75 30,50" style="fill:steelblue" class="s43629e_role-box" fill="steelblue" stroke="#bcbfc2" stroke-width="1px"/>
+        <polygon points="10,25 90,25 70,50 90,75 10,75 30,50" style="fill:steelblue" class="s27972c_role-box" fill="steelblue" stroke="#bcbfc2" stroke-width="1px"/>
       </g>
-      <text x="294" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">ribbon</text>
+      <text x="294" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">ribbon</text>
     </g>
     <g>
       <g transform="translate(343.4321 93.4321) scale(0.6914)">
-        <path d="M10 25 L90 25 L90 71.9859 C70 61.5446 30 82.4272 10 71.9859 Z" style="fill:steelblue" class="s43629e_role-box" fill="steelblue" stroke="#bcbfc2" stroke-width="1px"/>
+        <path d="M10 25 L90 25 L90 71.9859 C70 61.5446 30 82.4272 10 71.9859 Z" style="fill:steelblue" class="s27972c_role-box" fill="steelblue" stroke="#bcbfc2" stroke-width="1px"/>
       </g>
-      <text x="378" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">page</text>
+      <text x="378" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">page</text>
     </g>
     <g>
       <g transform="translate(427.4321 93.4321) scale(0.6914)">
-        <path d="M10 32.5 A40 7.5 0 0 1 90 32.5 L90 67.5 A40 7.5 0 0 1 10 67.5 Z M90 32.5 A40 7.5 0 0 1 10 32.5" style="fill:steelblue" class="s43629e_role-box" fill="steelblue" stroke="#bcbfc2" stroke-width="1px"/>
+        <path d="M10 32.5 A40 7.5 0 0 1 90 32.5 L90 67.5 A40 7.5 0 0 1 10 67.5 Z M90 32.5 A40 7.5 0 0 1 10 32.5" style="fill:steelblue" class="s27972c_role-box" fill="steelblue" stroke="#bcbfc2" stroke-width="1px"/>
       </g>
-      <text x="462" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">cylinder</text>
+      <text x="462" y="169" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">cylinder</text>
     </g>
     <g>
       <g transform="translate(7.4321 177.4321) scale(0.6914)">
-        <polygon points="50,25 90,50 50,75 10,50" style="fill:steelblue" class="s43629e_role-box" fill="steelblue" stroke="#bcbfc2" stroke-width="1px"/>
+        <polygon points="50,25 90,50 50,75 10,50" style="fill:steelblue" class="s27972c_role-box" fill="steelblue" stroke="#bcbfc2" stroke-width="1px"/>
       </g>
-      <text x="42" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">decision</text>
+      <text x="42" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">decision</text>
     </g>
     <g>
       <g transform="translate(91.4321 177.4321) scale(0.6914)">
-        <polygon points="30,25 90,25 70,75 10,75" style="fill:steelblue" class="s43629e_role-box" fill="steelblue" stroke="#bcbfc2" stroke-width="1px"/>
+        <polygon points="30,25 90,25 70,75 10,75" style="fill:steelblue" class="s27972c_role-box" fill="steelblue" stroke="#bcbfc2" stroke-width="1px"/>
       </g>
-      <text x="126" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">parallelogram</text>
+      <text x="126" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">parallelogram</text>
     </g>
     <g>
       <g transform="matrix(1.4 0 0 1.4 140 142)">
-        <path d="M50 40.2 C48.8 33.8 45.2 31 40 31 C34.4 31 30 35.8 30 41 C30 52.2 42 60.2 50 69 C58 60.2 70 52.2 70 41 C70 35.8 65.6 31 60 31 C54.8 31 51.2 33.8 50 40.2 Z" style="fill:steelblue" class="s43629e_role-shape" fill="steelblue" stroke="none"/>
+        <path d="M50 40.2 C48.8 33.8 45.2 31 40 31 C34.4 31 30 35.8 30 41 C30 52.2 42 60.2 50 69 C58 60.2 70 52.2 70 41 C70 35.8 65.6 31 60 31 C54.8 31 51.2 33.8 50 40.2 Z" style="fill:steelblue" class="s27972c_role-shape" fill="steelblue" stroke="none"/>
       </g>
-      <text x="210" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">heart</text>
+      <text x="210" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">heart</text>
     </g>
     <g>
       <g transform="translate(259.4321 177.4321) scale(0.6914)">
-        <path d="M10 23 A8 8 0 0 1 18 15 L82 15 A8 8 0 0 1 90 23 L90 47 A8 8 0 0 1 82 55 L31 55 L25 85 L19 55 L18 55 A8 8 0 0 1 10 47 Z" style="fill:steelblue" class="s43629e_role-box" fill="steelblue" stroke="#bcbfc2" stroke-width="1px"/>
+        <path d="M10 23 A8 8 0 0 1 18 15 L82 15 A8 8 0 0 1 90 23 L90 47 A8 8 0 0 1 82 55 L31 55 L25 85 L19 55 L18 55 A8 8 0 0 1 10 47 Z" style="fill:steelblue" class="s27972c_role-box" fill="steelblue" stroke="#bcbfc2" stroke-width="1px"/>
       </g>
-      <text x="294" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">callout</text>
+      <text x="294" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">callout</text>
     </g>
     <g>
       <g transform="matrix(1.4 0 0 1.4 308 142)">
-        <polygon points="56.6667,30 56.6667,43.3333 70,43.3333 70,56.6667 56.6667,56.6667 56.6667,70 43.3333,70 43.3333,56.6667 30,56.6667 30,43.3333 43.3333,43.3333 43.3333,30" style="fill:steelblue" class="s43629e_role-shape" fill="steelblue" stroke="none"/>
+        <polygon points="56.6667,30 56.6667,43.3333 70,43.3333 70,56.6667 56.6667,56.6667 56.6667,70 43.3333,70 43.3333,56.6667 30,56.6667 30,43.3333 43.3333,43.3333 43.3333,30" style="fill:steelblue" class="s27972c_role-shape" fill="steelblue" stroke="none"/>
       </g>
-      <text x="378" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">cross</text>
+      <text x="378" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">cross</text>
     </g>
     <g>
       <g transform="translate(427.4321 177.4321) scale(0.6914)">
-        <path d="M22 25 L78 25 A12 12 0 0 1 90 37 L90 63 A12 12 0 0 1 78 75 L22 75 A12 12 0 0 1 10 63 L10 37 A12 12 0 0 1 22 25 Z" style="fill:steelblue" class="s43629e_role-box" fill="steelblue" stroke="#bcbfc2" stroke-width="1px"/>
+        <path d="M22 25 L78 25 A12 12 0 0 1 90 37 L90 63 A12 12 0 0 1 78 75 L22 75 A12 12 0 0 1 10 63 L10 37 A12 12 0 0 1 22 25 Z" style="fill:steelblue" class="s27972c_role-box" fill="steelblue" stroke="#bcbfc2" stroke-width="1px"/>
       </g>
-      <text x="462" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">rounded_rect</text>
+      <text x="462" y="253" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">rounded_rect</text>
     </g>
     <g>
       <g transform="matrix(0.7 0 0 0.7 7 261)">
-        <polygon points="50,10 84.641,30 84.641,70 50,90 15.359,70 15.359,30" style="fill:steelblue" class="s43629e_role-shape" fill="steelblue" stroke="none"/>
+        <polygon points="50,10 84.641,30 84.641,70 50,90 15.359,70 15.359,30" style="fill:steelblue" class="s27972c_role-shape" fill="steelblue" stroke="none"/>
       </g>
-      <text x="42" y="337" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s43629e_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">polygon</text>
+      <text x="42" y="337" style="font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:9px;text-anchor:middle" fill="#1f2933" class="s27972c_role-text" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="9px" font-weight="400" text-anchor="middle">polygon</text>
     </g>
   </g>
 </svg>

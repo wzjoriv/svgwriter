@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="316" height="316" viewBox="-8 -8 316 316" version="1.1">
-  <style id="safbc1e_vecscript-theme" type="text/css">.safbc1e_role-map-background { fill:#f6f3eb;stroke:none }</style>
+  <style id="s263980_svgwriter-theme" type="text/css">.s263980_role-map-background { fill:#f6f3eb;stroke:none }</style>
   <defs>
-    <clipPath id="safbc1e_clipPath1">
+    <clipPath id="s263980_clipPath1">
       <rect x="0" y="0" width="300" height="300"/>
     </clipPath>
   </defs>
-  <g inkscape:groupmode="layer" inkscape:label="Map" clip-path="url(#safbc1e_clipPath1)">
+  <g inkscape:groupmode="layer" inkscape:label="Map" clip-path="url(#s263980_clipPath1)">
     <g inkscape:groupmode="layer" inkscape:label="Background" data-rank="0">
-      <rect x="0" y="0" width="300" height="300" fill="#f6f3eb" stroke="none" class="safbc1e_role-map-background"/>
+      <rect x="0" y="0" width="300" height="300" fill="#f6f3eb" stroke="none" class="s263980_role-map-background"/>
     </g>
   </g>
 </svg>

@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="118.6062" viewBox="-31.542 -20.2682 130.6309 77.4682" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="s350555_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s350555_role-surface { fill:#f4f6f8;stroke:none }
-.s350555_role-lettering { fill:#1f2933 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="118.6062" viewBox="-31.542 -20.2682 130.6309 77.4682" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s43b8d9_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s43b8d9_role-surface { fill:#f4f6f8;stroke:none }
+.s43b8d9_role-lettering { fill:#1f2933 }</style>
   <g>
-    <path d="M91.0889 17.6 L80.6185 22.4558 L86.726 29.0301 L73.4868 31.4282 L74.3016 38.72 L60.3091 38.2954 L55.7071 45.1946 L43.0915 42.0119 L33.7734 47.4682 L24.4554 42.0119 L16 49.2 L7.2378 38.2954 L-6.7547 38.72 L-5.9399 31.4282 L-19.1791 29.0301 L-13.0717 22.4558 L-23.542 17.6 L-13.0717 12.7442 L-19.1791 6.1699 L-5.9399 3.7718 L-6.7547 -3.52 L7.2378 -3.0954 L11.8398 -9.9946 L24.4554 -6.8119 L33.7734 -12.2682 L43.0915 -6.8119 L55.7071 -9.9946 L60.3091 -3.0954 L74.3016 -3.52 L73.4868 3.7718 L86.726 6.1699 L80.6185 12.7442 Z" class="s350555_role-surface" fill="#f4f6f8" stroke="none"/>
-    <g transform="translate(8 8)" vecscript:component="text_block" vecscript:params="{&quot;text&quot;:&quot;Hmm...&quot;}" vecscript:hash="325ebea349be82e6">
+    <path d="M91.0889 17.6 L80.6185 22.4558 L86.726 29.0301 L73.4868 31.4282 L74.3016 38.72 L60.3091 38.2954 L55.7071 45.1946 L43.0915 42.0119 L33.7734 47.4682 L24.4554 42.0119 L16 49.2 L7.2378 38.2954 L-6.7547 38.72 L-5.9399 31.4282 L-19.1791 29.0301 L-13.0717 22.4558 L-23.542 17.6 L-13.0717 12.7442 L-19.1791 6.1699 L-5.9399 3.7718 L-6.7547 -3.52 L7.2378 -3.0954 L11.8398 -9.9946 L24.4554 -6.8119 L33.7734 -12.2682 L43.0915 -6.8119 L55.7071 -9.9946 L60.3091 -3.0954 L74.3016 -3.52 L73.4868 3.7718 L86.726 6.1699 L80.6185 12.7442 Z" class="s43b8d9_role-surface" fill="#f4f6f8" stroke="none"/>
+    <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Hmm...&quot;}" svgwriter:hash="325ebea349be82e6">
       <text><tspan x="0" y="15.1469">Hmm...</tspan></text>
     </g>
   </g>

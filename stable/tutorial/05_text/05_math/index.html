@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>5.5 Math - vecscript</title>
+        <title>5.5 Math - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">vecscript</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">vecscript</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">0.1.0</span>
-  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">2.52.0</span>
+  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/05_text/05_math/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/05_text/05_math/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/05_text/05_math/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/05_text/05_math/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,19 +491,19 @@
         <article role="main" id="furo-main-content">
           <section id="math">
 <span id="55-math"></span><h1>5.5 Math<a class="headerlink" href="#math" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/05_text/05_math/math_text.ipynb"><code class="docutils literal notranslate"><span class="pre">math_text.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/05_text/05_math/math_text.py"><code class="docutils literal notranslate"><span class="pre">math_text.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/05_text/05_math">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/05_text/05_math/math_text.ipynb"><code class="docutils literal notranslate"><span class="pre">math_text.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/05_text/05_math/math_text.py"><code class="docutils literal notranslate"><span class="pre">math_text.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/05_text/05_math">the lesson folder</a></p>
 <p>You will build: a card of famous formulas typeset from LaTeX, the same kind of formula written in AsciiMath
 and MathML, and a formula sheet whose equations stay selectable text.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">math_text.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">math_text.ipynb</span></code>. For the best results install
-the math extra: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;vecscript[math]&quot;</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+the math extra: <code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[math]&quot;</span></code>.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">vs.math.latex</span></code> typesets a LaTeX formula into a group of shapes you can color, scale and place like any
-other. <code class="docutils literal notranslate"><span class="pre">display=True</span></code> uses the larger display style, as for a formula on its own line. <code class="docutils literal notranslate"><span class="pre">vs.math.engines</span></code>
+<p><code class="docutils literal notranslate"><span class="pre">svg.math.latex</span></code> typesets a LaTeX formula into a group of shapes you can color, scale and place like any
+other. <code class="docutils literal notranslate"><span class="pre">display=True</span></code> uses the larger display style, as for a formula on its own line. <code class="docutils literal notranslate"><span class="pre">svg.math.engines</span></code>
 lists the typesetters found on this computer; the first one is used.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">engines</span><span class="p">)</span>
-<span class="n">euler</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="sa">r</span><span class="s2">"e^{i\pi} + 1 = 0"</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">engines</span><span class="p">)</span>
+<span class="n">euler</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="sa">r</span><span class="s2">"e^{i\pi} + 1 = 0"</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="n">euler</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -520,8 +520,8 @@ lists the typesetters found on this computer; the first one is used.</p>
     <span class="p">(</span><span class="sa">r</span><span class="s2">"\sum_{n=1}^{\infty} \frac</span><span class="si">{1}</span><span class="s2">{n^2} = \frac{\pi^2}</span><span class="si">{6}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"#1d4ed8"</span><span class="p">),</span>
 <span class="p">)</span>
 
-<span class="n">formulas</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
-<span class="n">formulas</span> <span class="o">+=</span> <span class="n">vs</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">)</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">2.1</span><span class="p">)</span>
+<span class="n">formulas</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">formulas</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">)</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">2.1</span><span class="p">)</span>
                          <span class="k">for</span> <span class="n">source</span><span class="p">,</span> <span class="n">color</span> <span class="ow">in</span> <span class="n">FORMULAS</span><span class="p">),</span>
                        <span class="n">gap</span><span class="o">=</span><span class="mi">30</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="n">WIDTH</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f8fafc"</span><span class="p">,</span> <span class="n">corner_radius</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span>
 <span class="n">formulas</span>
@@ -533,9 +533,9 @@ lists the typesetters found on this computer; the first one is used.</p>
 <h2>Other ways to write math<a class="headerlink" href="#other-ways-to-write-math" title="Link to this heading">¶</a></h2>
 <p>AsciiMath is quick to type: <code class="docutils literal notranslate"><span class="pre">sqrt</span></code>, <code class="docutils literal notranslate"><span class="pre">/</span></code> for fractions, <code class="docutils literal notranslate"><span class="pre">+-</span></code> for plus or minus. MathML is the XML that web
 pages and many tools exchange. Both give the same kind of equation.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">quadratic</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">asciimath</span><span class="p">(</span><span class="s2">"x = (-b +- sqrt(b^2 - 4ac))/(2a)"</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="n">energy</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">mathml</span><span class="p">(</span><span class="s2">"&lt;math&gt;&lt;mi&gt;E&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;m&lt;/mi&gt;&lt;msup&gt;&lt;mi&gt;c&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;/math&gt;"</span><span class="p">)</span>
-<span class="n">vs</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">quadratic</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">),</span> <span class="n">energy</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">quadratic</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">asciimath</span><span class="p">(</span><span class="s2">"x = (-b +- sqrt(b^2 - 4ac))/(2a)"</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">energy</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">mathml</span><span class="p">(</span><span class="s2">"&lt;math&gt;&lt;mi&gt;E&lt;/mi&gt;&lt;mo&gt;=&lt;/mo&gt;&lt;mi&gt;m&lt;/mi&gt;&lt;msup&gt;&lt;mi&gt;c&lt;/mi&gt;&lt;mn&gt;2&lt;/mn&gt;&lt;/msup&gt;&lt;/math&gt;"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">quadratic</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">),</span> <span class="n">energy</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.6</span><span class="p">),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/07-118.svg"><img alt="Figure 3 of Math" class="align-center" src="../../../_images/07-118.svg" style="width: 265px;" />
@@ -544,7 +544,7 @@ pages and many tools exchange. Both give the same kind of equation.</p>
 AsciiMath can go into a LaTeX paper or a web page.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">quadratic</span><span class="o">.</span><span class="n">notation</span><span class="p">,</span> <span class="n">energy</span><span class="o">.</span><span class="n">notation</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">energy</span><span class="o">.</span><span class="n">to_latex</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">asciimath</span><span class="p">(</span><span class="s2">"a/sqrt(b)"</span><span class="p">)</span><span class="o">.</span><span class="n">to_latex</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">asciimath</span><span class="p">(</span><span class="s2">"a/sqrt(b)"</span><span class="p">)</span><span class="o">.</span><span class="n">to_latex</span><span class="p">())</span>
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>asciimath mathml
@@ -566,11 +566,11 @@ a reader can then select, copy and search the formula.</p>
 <span class="p">)</span>
 <span class="n">cells</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">source</span> <span class="ow">in</span> <span class="n">RULES</span><span class="p">:</span>
-    <span class="n">cells</span> <span class="o">+=</span> <span class="p">[</span><span class="n">vs</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#475569"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">),</span>
-              <span class="n">vs</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">as_text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)]</span>
-<span class="n">table</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="n">cells</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">24</span><span class="p">),</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">justify</span><span class="o">=</span><span class="s2">"start"</span><span class="p">)</span>
-<span class="n">sheet</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
-<span class="n">sheet</span> <span class="o">+=</span> <span class="n">vs</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Formula sheet"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0f172a"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">),</span>
+    <span class="n">cells</span> <span class="o">+=</span> <span class="p">[</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#475569"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">),</span>
+              <span class="n">svg</span><span class="o">.</span><span class="n">math</span><span class="o">.</span><span class="n">latex</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">display</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">as_text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)]</span>
+<span class="n">table</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Grid</span><span class="p">(</span><span class="o">*</span><span class="n">cells</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">24</span><span class="p">),</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">,</span> <span class="n">justify</span><span class="o">=</span><span class="s2">"start"</span><span class="p">)</span>
+<span class="n">sheet</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">sheet</span> <span class="o">+=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Formula sheet"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">22</span><span class="p">,</span> <span class="n">font_weight</span><span class="o">=</span><span class="s2">"bold"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0f172a"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">),</span>
                     <span class="n">table</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">18</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"start"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">corner_radius</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#cbd5e1"</span><span class="p">)</span>
 <span class="n">sheet</span>
 </pre></div>
@@ -655,15 +655,15 @@ a book cover.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../../../_static/documentation_options.js?v=8a7e390f"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=6d11a48d"></script>
-    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
-    <script src="../../../_static/navigation.js?v=d064fb50"></script>
+    <script src="../../../_static/replay.js?v=416ed1e6"></script>
+    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
+    <script src="../../../_static/navigation.js?v=6ccee884"></script>
     </body>
 </html>

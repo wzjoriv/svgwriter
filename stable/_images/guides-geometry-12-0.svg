@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="240" height="140" viewBox="0 0 240 140" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="s42de85_vecscript-theme" type="text/css">.s42de85_role-shape { fill:#0f766e;stroke:none }
-.s42de85_role-lettering { fill:#1f2933 }</style>
+  <style id="s75e9d2_svgwriter-theme" type="text/css">.s75e9d2_role-shape { fill:#0f766e;stroke:none }
+.s75e9d2_role-lettering { fill:#1f2933 }</style>
   <rect x="100.6187" y="103.8555" width="38.7627" height="14.2812" rx="4" fill="tomato"/>
   <rect x="10" y="10" width="220" height="120" rx="8" fill="none" stroke="steelblue" stroke-width="2"/>
-  <polygon points="5,18 8.5267,25.1459 16.4127,26.2918 10.7063,31.8541 12.0534,39.7082 5,36 -2.0534,39.7082 -0.7063,31.8541 -6.4127,26.2918 1.4733,25.1459" style="fill:gold" class="s42de85_role-shape" transform="translate(103.4164 -37.7009) scale(3.3167)" fill="gold" stroke="none"/>
-  <text font-size="14" transform="translate(105.9829 116)" class="s42de85_role-lettering" fill="#1f2933">Sale</text>
+  <polygon points="5,18 8.5267,25.1459 16.4127,26.2918 10.7063,31.8541 12.0534,39.7082 5,36 -2.0534,39.7082 -0.7063,31.8541 -6.4127,26.2918 1.4733,25.1459" style="fill:gold" class="s75e9d2_role-shape" transform="translate(103.4164 -37.7009) scale(3.3167)" fill="gold" stroke="none"/>
+  <text font-size="14" transform="translate(105.9829 116)" class="s75e9d2_role-lettering" fill="#1f2933">Sale</text>
 </svg>

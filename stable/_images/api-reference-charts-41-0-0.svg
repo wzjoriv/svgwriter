@@ -1,38 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="405.7072" height="269.9977" viewBox="-27.7274 -24.1105 405.7072 269.9977" version="1.1">
-  <style id="s340fdd_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s340fdd_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
-.s340fdd_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
-.s340fdd_role-chart-series-1 { fill:#0f766e;stroke:none }
-.s340fdd_role-chart-series-2 { fill:#4f46e5;stroke:none }
-.s340fdd_role-chart-line-1 { fill:none;stroke:#0f766e;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }
-.s340fdd_role-chart-line-2 { fill:none;stroke:#4f46e5;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }
-.s340fdd_role-chart-edge { stroke:#ffffff;stroke-width:1.5px }</style>
-  <g vecscript:component="charts.line" vecscript:params="{&quot;data&quot;:{&quot;north&quot;:[3,5,4],&quot;south&quot;:[2,4,6]},&quot;x&quot;:null,&quot;labels&quot;:[&quot;Jan&quot;,&quot;Feb&quot;,&quot;Mar&quot;],&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;markers&quot;:true,&quot;curve&quot;:&quot;linear&quot;,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;value_scale&quot;:&quot;linear&quot;,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;label_every&quot;:null,&quot;colors&quot;:null}" vecscript:hash="038ceb854a796364">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="405.7072" height="269.9977" viewBox="-27.7274 -24.1105 405.7072 269.9977" version="1.1">
+  <style id="sec37f1_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sec37f1_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.sec37f1_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
+.sec37f1_role-chart-series-1 { fill:#0f766e;stroke:none }
+.sec37f1_role-chart-series-2 { fill:#4f46e5;stroke:none }
+.sec37f1_role-chart-line-1 { fill:none;stroke:#0f766e;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }
+.sec37f1_role-chart-line-2 { fill:none;stroke:#4f46e5;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }
+.sec37f1_role-chart-edge { stroke:#ffffff;stroke-width:1.5px }</style>
+  <g svgwriter:component="charts.line" svgwriter:params="{&quot;data&quot;:{&quot;north&quot;:[3,5,4],&quot;south&quot;:[2,4,6]},&quot;x&quot;:null,&quot;labels&quot;:[&quot;Jan&quot;,&quot;Feb&quot;,&quot;Mar&quot;],&quot;width&quot;:360.0,&quot;height&quot;:220.0,&quot;markers&quot;:true,&quot;curve&quot;:&quot;linear&quot;,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;value_scale&quot;:&quot;linear&quot;,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;label_every&quot;:null,&quot;colors&quot;:null}" svgwriter:hash="038ceb854a796364">
     <g transform="translate(12.1177 203)">
-      <text x="56.3137" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s340fdd_role-chart-tick">Jan</text>
-      <text x="168.9412" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s340fdd_role-chart-tick">Feb</text>
-      <text x="281.5686" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s340fdd_role-chart-tick">Mar</text>
+      <text x="56.3137" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sec37f1_role-chart-tick">Jan</text>
+      <text x="168.9412" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sec37f1_role-chart-tick">Feb</text>
+      <text x="281.5686" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sec37f1_role-chart-tick">Mar</text>
     </g>
     <g transform="translate(12.1177 7.7)">
-      <line x1="0" y1="195.3" x2="337.8823" y2="195.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s340fdd_role-chart-grid"/>
-      <line x1="0" y1="146.475" x2="337.8823" y2="146.475" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s340fdd_role-chart-grid"/>
-      <line x1="0" y1="97.65" x2="337.8823" y2="97.65" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s340fdd_role-chart-grid"/>
-      <line x1="0" y1="48.825" x2="337.8823" y2="48.825" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s340fdd_role-chart-grid"/>
-      <line x1="0" y1="0" x2="337.8823" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="s340fdd_role-chart-grid"/>
-      <text x="-6" y="199.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s340fdd_role-chart-tick">2</text>
-      <text x="-6" y="150.325" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s340fdd_role-chart-tick">3</text>
-      <text x="-6" y="101.5" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s340fdd_role-chart-tick">4</text>
-      <text x="-6" y="52.675" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s340fdd_role-chart-tick">5</text>
-      <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s340fdd_role-chart-tick">6</text>
+      <line x1="0" y1="195.3" x2="337.8823" y2="195.3" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sec37f1_role-chart-grid"/>
+      <line x1="0" y1="146.475" x2="337.8823" y2="146.475" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sec37f1_role-chart-grid"/>
+      <line x1="0" y1="97.65" x2="337.8823" y2="97.65" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sec37f1_role-chart-grid"/>
+      <line x1="0" y1="48.825" x2="337.8823" y2="48.825" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sec37f1_role-chart-grid"/>
+      <line x1="0" y1="0" x2="337.8823" y2="0" fill="none" stroke="#bcbfc2" stroke-width="1px" class="sec37f1_role-chart-grid"/>
+      <text x="-6" y="199.15" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sec37f1_role-chart-tick">2</text>
+      <text x="-6" y="150.325" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sec37f1_role-chart-tick">3</text>
+      <text x="-6" y="101.5" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sec37f1_role-chart-tick">4</text>
+      <text x="-6" y="52.675" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sec37f1_role-chart-tick">5</text>
+      <text x="-6" y="3.85" text-anchor="end" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="sec37f1_role-chart-tick">6</text>
     </g>
     <g>
-      <path d="M68.43 154.18 L181.06 56.52 L293.69 105.35" fill="none" stroke="#0f766e" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="s340fdd_role-chart-line-1"/>
-      <path d="M68.43 203 L181.06 105.35 L293.69 7.7" fill="none" stroke="#4f46e5" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="s340fdd_role-chart-line-2"/>
-      <circle cx="68.4314" cy="154.175" r="3.5" fill="#0f766e" stroke="#ffffff" class="s340fdd_role-chart-series-1 s340fdd_role-chart-edge" stroke-width="1.5px"/>
-      <circle cx="181.0588" cy="56.525" r="3.5" fill="#0f766e" stroke="#ffffff" class="s340fdd_role-chart-series-1 s340fdd_role-chart-edge" stroke-width="1.5px"/>
-      <circle cx="293.6863" cy="105.35" r="3.5" fill="#0f766e" stroke="#ffffff" class="s340fdd_role-chart-series-1 s340fdd_role-chart-edge" stroke-width="1.5px"/>
-      <circle cx="68.4314" cy="203" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s340fdd_role-chart-series-2 s340fdd_role-chart-edge" stroke-width="1.5px"/>
-      <circle cx="181.0588" cy="105.35" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s340fdd_role-chart-series-2 s340fdd_role-chart-edge" stroke-width="1.5px"/>
-      <circle cx="293.6863" cy="7.7" r="3.5" fill="#4f46e5" stroke="#ffffff" class="s340fdd_role-chart-series-2 s340fdd_role-chart-edge" stroke-width="1.5px"/>
+      <path d="M68.43 154.18 L181.06 56.52 L293.69 105.35" fill="none" stroke="#0f766e" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="sec37f1_role-chart-line-1"/>
+      <path d="M68.43 203 L181.06 105.35 L293.69 7.7" fill="none" stroke="#4f46e5" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="sec37f1_role-chart-line-2"/>
+      <circle cx="68.4314" cy="154.175" r="3.5" fill="#0f766e" stroke="#ffffff" class="sec37f1_role-chart-series-1 sec37f1_role-chart-edge" stroke-width="1.5px"/>
+      <circle cx="181.0588" cy="56.525" r="3.5" fill="#0f766e" stroke="#ffffff" class="sec37f1_role-chart-series-1 sec37f1_role-chart-edge" stroke-width="1.5px"/>
+      <circle cx="293.6863" cy="105.35" r="3.5" fill="#0f766e" stroke="#ffffff" class="sec37f1_role-chart-series-1 sec37f1_role-chart-edge" stroke-width="1.5px"/>
+      <circle cx="68.4314" cy="203" r="3.5" fill="#4f46e5" stroke="#ffffff" class="sec37f1_role-chart-series-2 sec37f1_role-chart-edge" stroke-width="1.5px"/>
+      <circle cx="181.0588" cy="105.35" r="3.5" fill="#4f46e5" stroke="#ffffff" class="sec37f1_role-chart-series-2 sec37f1_role-chart-edge" stroke-width="1.5px"/>
+      <circle cx="293.6863" cy="7.7" r="3.5" fill="#4f46e5" stroke="#ffffff" class="sec37f1_role-chart-series-2 sec37f1_role-chart-edge" stroke-width="1.5px"/>
     </g>
   </g>
 </svg>

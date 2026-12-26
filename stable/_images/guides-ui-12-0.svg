@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="40" viewBox="0 0 200 40" version="1.1">
-  <style id="sbe83a4_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.sbe83a4_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
-.sbe83a4_role-ui-knob { fill:#ffffff;stroke:none }
-.sbe83a4_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="40" viewBox="0 0 200 40" version="1.1">
+  <style id="s32baab_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s32baab_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s32baab_role-ui-knob { fill:#ffffff;stroke:none }
+.s32baab_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }</style>
   <g transform="translate(10 10)">
-    <rect x="0" y="0" width="36.4" height="20.3" rx="10.15" class="sbe83a4_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
-    <circle cx="26.25" cy="10.15" r="8.05" class="sbe83a4_role-ui-knob" style="opacity:0.9" fill="#ffffff" stroke="none" opacity="0.9"/>
-    <text x="44.8" y="15.05" style="font-size:14px" class="sbe83a4_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Dark mode</text>
+    <rect x="0" y="0" width="36.4" height="20.3" rx="10.15" class="s32baab_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+    <circle cx="26.25" cy="10.15" r="8.05" class="s32baab_role-ui-knob" style="opacity:0.9" fill="#ffffff" stroke="none" opacity="0.9"/>
+    <text x="44.8" y="15.05" style="font-size:14px" class="s32baab_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Dark mode</text>
   </g>
 </svg>

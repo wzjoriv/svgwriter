@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="1052" height="239" viewBox="-30 -30 1052 239" version="1.1">
+  <style id="sbcd09e_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sbcd09e_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.sbcd09e_role-mockup-edge { fill:none;stroke:#bcbfc2;stroke-width:1px }
+.sbcd09e_role-mockup-screen { fill:#ffffff;stroke:none }
+.sbcd09e_role-mockup-chrome { fill:#edeeef;stroke:none }
+.sbcd09e_role-mockup-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.sbcd09e_role-mockup-control { fill:#bcbfc2;stroke:none }
+.sbcd09e_role-code-prompt { fill:#18623a;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:700 }
+.sbcd09e_role-code-output { fill:#575e66;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+/* theme scopes */
+.sbcd09e_theme-default-dark.sbcd09e_theme-default-dark.sbcd09e_role-scope { fill:#e5e7eb;color:#e5e7eb }
+.sbcd09e_theme-default-dark.sbcd09e_theme-default-dark.sbcd09e_role-code { fill:#e5e7eb;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }
+.sbcd09e_theme-default-dark.sbcd09e_theme-default-dark.sbcd09e_role-mockup-edge { fill:none;stroke:#515662;stroke-width:1px }
+.sbcd09e_theme-default-dark.sbcd09e_theme-default-dark.sbcd09e_role-mockup-screen { fill:#111827;stroke:none }
+.sbcd09e_theme-default-dark.sbcd09e_theme-default-dark.sbcd09e_role-mockup-chrome { fill:#222937;stroke:none }
+.sbcd09e_theme-default-dark.sbcd09e_theme-default-dark.sbcd09e_role-mockup-text { fill:#e5e7eb;color:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-weight:400 }
+.sbcd09e_theme-default-dark.sbcd09e_theme-default-dark.sbcd09e_role-mockup-control { fill:#515662;stroke:none }
+.sbcd09e_theme-default-dark.sbcd09e_theme-default-dark.sbcd09e_role-code-prompt { fill:#80e1a5;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:700 }
+.sbcd09e_theme-default-dark.sbcd09e_theme-default-dark.sbcd09e_role-code-output { fill:#b0b3ba;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }</style>
+  <defs>
+    <clipPath id="sbcd09e_clipPath5">
+      <rect x="0" y="0" width="480" height="178" rx="10"/>
+    </clipPath>
+    <clipPath id="sbcd09e_clipPath6">
+      <rect x="0" y="38" width="480" height="140"/>
+    </clipPath>
+    <clipPath id="sbcd09e_clipPath3">
+      <rect x="0" y="0" width="480" height="178" rx="10"/>
+    </clipPath>
+    <clipPath id="sbcd09e_clipPath4">
+      <rect x="0" y="38" width="480" height="140"/>
+    </clipPath>
+  </defs>
+  <g>
+    <g svgwriter:color-scheme="dark" transform="translate(0.5 0.5)" class="sbcd09e_role-scope sbcd09e_theme-default-dark" fill="#e5e7eb" color="#e5e7eb">
+      <rect x="0" y="0" width="480" height="178" rx="10" class="sbcd09e_role-mockup-chrome" fill="#edeeef" stroke="none"/>
+      <g clip-path="url(#sbcd09e_clipPath5)">
+        <g clip-path="url(#sbcd09e_clipPath6)">
+          <rect x="0" y="38" width="480" height="140" class="sbcd09e_role-mockup-screen" fill="#ffffff" stroke="none"/>
+          <g transform="translate(0 38)">
+            <g>
+              <g svgwriter:component="code_block" svgwriter:params="{&quot;code&quot;:&quot;$ python greet.py --name mockups\nHi mockups!\n$ ls\ngreet.py  notes.md\n$ &quot;,&quot;language&quot;:null,&quot;line_numbers&quot;:false,&quot;start&quot;:1,&quot;prompt&quot;:&quot;$ &quot;,&quot;highlight&quot;:{&quot;$tuple&quot;:[]},&quot;padding&quot;:14.0,&quot;line_height&quot;:1.45,&quot;tab_size&quot;:4,&quot;background&quot;:false,&quot;corner_radius&quot;:null,&quot;min_width&quot;:0.0}" svgwriter:hash="5bea3027ebe9e54a">
+                <g class="sbcd09e_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
+                  <rect x="0" y="0" width="297.7188" height="129.5" fill="none" stroke="none"/>
+                  <text x="14" y="29.05" xml:space="preserve"><tspan class="sbcd09e_role-code-prompt" fill="#18623a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="700">$ </tspan>python greet.py --name mockups</text>
+                  <text x="14" y="49.35" xml:space="preserve"><tspan class="sbcd09e_role-code-output" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">Hi mockups!</tspan></text>
+                  <text x="14" y="69.65" xml:space="preserve"><tspan class="sbcd09e_role-code-prompt" fill="#18623a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="700">$ </tspan>ls</text>
+                  <text x="14" y="89.95" xml:space="preserve"><tspan class="sbcd09e_role-code-output" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">greet.py  notes.md</tspan></text>
+                  <text x="14" y="110.25" xml:space="preserve"><tspan class="sbcd09e_role-code-prompt" fill="#18623a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="700">$ </tspan></text>
+                </g>
+              </g>
+              <rect x="30.8574" y="96.95" width="8.4" height="16.8" class="sbcd09e_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400"/>
+            </g>
+          </g>
+        </g>
+        <rect x="0" y="37" width="480" height="1" class="sbcd09e_role-mockup-control" fill="#bcbfc2" stroke="none"/>
+        <g>
+          <g class="sbcd09e_role-mockup-control" fill="#bcbfc2" stroke="none">
+            <circle cx="20" cy="19" r="6"/>
+            <circle cx="40" cy="19" r="6"/>
+            <circle cx="60" cy="19" r="6"/>
+          </g>
+          <text x="240" y="23.55" style="font-size:13px;text-anchor:middle" class="sbcd09e_role-mockup-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0" text-anchor="middle">shell</text>
+        </g>
+      </g>
+      <rect x="0" y="0" width="480" height="178" rx="10" class="sbcd09e_role-mockup-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
+    </g>
+    <g transform="translate(511.5 0.5)">
+      <rect x="0" y="0" width="480" height="178" rx="10" class="sbcd09e_role-mockup-chrome" fill="#edeeef" stroke="none"/>
+      <g clip-path="url(#sbcd09e_clipPath3)">
+        <g clip-path="url(#sbcd09e_clipPath4)">
+          <rect x="0" y="38" width="480" height="140" class="sbcd09e_role-mockup-screen" fill="#ffffff" stroke="none"/>
+          <g transform="translate(0 38)">
+            <g>
+              <g font-size="13">
+                <g class="sbcd09e_role-code" style="font-size:13px" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="13.0" font-weight="400">
+                  <rect x="0" y="0" width="278.4531" height="122.25" fill="none" stroke="none"/>
+                  <text x="14" y="27.975" xml:space="preserve"><tspan class="sbcd09e_role-code-prompt" fill="#18623a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="700">$ </tspan>python greet.py --name mockups</text>
+                  <text x="14" y="46.825" xml:space="preserve"><tspan class="sbcd09e_role-code-output" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">Hi mockups!</tspan></text>
+                  <text x="14" y="65.675" xml:space="preserve"><tspan class="sbcd09e_role-code-prompt" fill="#18623a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="700">$ </tspan>ls</text>
+                  <text x="14" y="84.525" xml:space="preserve"><tspan class="sbcd09e_role-code-output" fill="#575e66" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">greet.py  notes.md</tspan></text>
+                  <text x="14" y="103.375" xml:space="preserve"><tspan class="sbcd09e_role-code-prompt" fill="#18623a" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="700">$ </tspan></text>
+                </g>
+              </g>
+              <rect x="29.6533" y="91.025" width="7.8" height="15.6" class="sbcd09e_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400"/>
+            </g>
+          </g>
+        </g>
+        <rect x="0" y="37" width="480" height="1" class="sbcd09e_role-mockup-control" fill="#bcbfc2" stroke="none"/>
+        <g>
+          <g/>
+          <text x="240" y="23.55" style="font-size:13px;text-anchor:middle" class="sbcd09e_role-mockup-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-weight="400" font-size="13.0" text-anchor="middle">shell</text>
+        </g>
+      </g>
+      <rect x="0" y="0" width="480" height="178" rx="10" class="sbcd09e_role-mockup-edge" fill="none" stroke="#bcbfc2" stroke-width="1px"/>
+    </g>
+  </g>
+</svg>

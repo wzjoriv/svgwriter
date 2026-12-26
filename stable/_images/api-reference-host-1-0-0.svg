@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" viewBox="0 0 0 0">
-  <style type="text/css">.s8e4458_filtered-1{filter:url(#s8e4458_filter1)}</style>
-  <style id="s8e4458_vecscript-theme" type="text/css">.s8e4458_role-accent { fill:#a4c2f4;stroke:none }</style>
+  <style type="text/css">.s318d1d_filtered-1{filter:url(#s318d1d_filter1)}</style>
+  <style id="s318d1d_svgwriter-theme" type="text/css">.s318d1d_role-accent { fill:#a4c2f4;stroke:none }</style>
   <defs>
-    <filter id="s8e4458_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="s8e4458_feGaussianBlur1" in="SourceAlpha" stdDeviation="3" result="feGaussianBlur1-out"/>
-      <feFlood id="s8e4458_feFlood1" flood-color="#a4c2f4" flood-opacity="0.45" result="feFlood1-out"/>
-      <feComposite id="s8e4458_feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
+    <filter id="s318d1d_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s318d1d_feGaussianBlur1" in="SourceAlpha" stdDeviation="3" result="feGaussianBlur1-out"/>
+      <feFlood id="s318d1d_feFlood1" flood-color="#a4c2f4" flood-opacity="0.45" result="feFlood1-out"/>
+      <feComposite id="s318d1d_feComposite1" in="feFlood1-out" in2="feGaussianBlur1-out" operator="in" result="feComposite1-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
   </defs>
-  <rect id="s8e4458_a" class="s8e4458_role-accent s8e4458_filtered-1" fill="#a4c2f4" stroke="none"/>
+  <rect id="s318d1d_a" class="s318d1d_role-accent s318d1d_filtered-1" fill="#a4c2f4" stroke="none"/>
 </svg>

@@ -3,15 +3,15 @@
 viewBox, styles, CSS cascade and attribute names. Lengths and angles are in [Units](units.md).
 
 ```{eval-rst}
-.. automodule:: vecscript.model.attributes
+.. automodule:: svgwriter.model.attributes
    :members:
 
-.. automodule:: vecscript.model.attributes.dimensions
+.. automodule:: svgwriter.model.attributes.dimensions
    :members: check_dimension
 
-.. automodule:: vecscript.model.attributes.cascade
+.. automodule:: svgwriter.model.attributes.cascade
    :members:
 
-.. automodule:: vecscript.model.attributes.rules
+.. automodule:: svgwriter.model.attributes.rules
    :members:
 ```

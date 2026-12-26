@@ -3,27 +3,27 @@
 Matrices, transform lists, path data and bounding boxes.
 
 ```{eval-rst}
-.. automodule:: vecscript.model.transform
+.. automodule:: svgwriter.model.transform
    :members:
    :exclude-members: Matrix, Transform
 
-.. autoclass:: vecscript.model.transform.Matrix
+.. autoclass:: svgwriter.model.transform.Matrix
    :members:
    :inherited-members: Pictured
 
-.. autoclass:: vecscript.model.transform.Transform
+.. autoclass:: svgwriter.model.transform.Transform
    :members:
    :inherited-members:
 
-.. automodule:: vecscript.model.pathdata
+.. automodule:: svgwriter.model.pathdata
    :members:
    :exclude-members: PathCommand, PathData
 
-.. autoclass:: vecscript.model.pathdata.PathCommand
+.. autoclass:: svgwriter.model.pathdata.PathCommand
    :members:
    :inherited-members: ABC
 
-.. autoclass:: vecscript.model.pathdata.PathData
+.. autoclass:: svgwriter.model.pathdata.PathData
    :members:
    :inherited-members: Pictured
 ```

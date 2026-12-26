@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="1912.4224" height="1223.7824" viewBox="-220.2112 -131.8912 1912.4224 1223.7824" version="1.1">
+  <style id="s53d6ac_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s53d6ac_role-mockup-bezel { fill:#f4f6f8;stroke:#bcbfc2;stroke-width:1px }
+.s53d6ac_role-mockup-screen { fill:#ffffff;stroke:none }
+.s53d6ac_role-mockup-control { fill:#bcbfc2;stroke:none }
+.s53d6ac_role-mockup-camera { fill:#0b0c0f;stroke:none }</style>
+  <defs>
+    <clipPath id="s53d6ac_clipPath1">
+      <rect x="16" y="22" width="1440" height="900"/>
+    </clipPath>
+  </defs>
+  <g>
+    <g>
+      <rect x="0" y="0" width="1472" height="944" rx="16" class="s53d6ac_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+      <g>
+        <path d="M-88.32 944 H1560.32 V950 Q1560.32 960 1550.32 960 H-78.32 Q-88.32 960 -88.32 950 Z" class="s53d6ac_role-mockup-bezel" fill="#f4f6f8" stroke="#bcbfc2" stroke-width="1px"/>
+        <path d="M632.96 944 Q632.96 949 637.96 949 H834.04 Q839.04 949 839.04 944 Z" class="s53d6ac_role-mockup-control" fill="#bcbfc2" stroke="none"/>
+      </g>
+    </g>
+    <rect x="3" y="3" width="1466" height="938" rx="13" class="s53d6ac_role-mockup-camera" fill="#0b0c0f" stroke="none"/>
+    <g>
+      <circle cx="736" cy="11" r="3" fill="#1c2230"/>
+      <circle cx="736" cy="11" r="1.35" fill="#34486b"/>
+    </g>
+    <g clip-path="url(#s53d6ac_clipPath1)">
+      <rect x="16" y="22" width="1440" height="900" class="s53d6ac_role-mockup-screen" fill="#ffffff" stroke="none"/>
+      <g/>
+    </g>
+  </g>
+</svg>

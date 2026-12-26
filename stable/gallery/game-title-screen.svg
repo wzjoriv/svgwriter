@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="960" height="540" viewBox="0 0 960 540" version="1.1">
-  <style id="vecscript-hover" type="text/css">#g1:hover { opacity:0.85 !important } #g2:hover { opacity:0.85 !important } #g3:hover { opacity:0.85 !important }</style>
-  <style id="vecscript-theme" type="text/css" vecscript:sheet-theme="game-title-screen">.role-background { fill:#05060f;stroke:none }
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="960" height="540" viewBox="0 0 960 540" version="1.1">
+  <style id="svgwriter-hover" type="text/css">#g1:hover { opacity:0.85 !important } #g2:hover { opacity:0.85 !important } #g3:hover { opacity:0.85 !important }</style>
+  <style id="svgwriter-theme" type="text/css" svgwriter:sheet-theme="game-title-screen">.role-background { fill:#05060f;stroke:none }
 .role-title { fill:#99f6e4;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:88px;font-weight:bold }
 .role-caption { fill:#a59fc8;stroke:none;font-family:Georgia, 'Times New Roman', serif;font-size:13px;font-weight:400 }
 .role-tagline { font-family:Georgia, 'Times New Roman', serif;fill:#a59fc8;font-size:20px;font-style:italic }
@@ -100,7 +100,7 @@
       </feMerge>
     </filter>
   </defs>
-  <rect x="0" y="0" width="960" height="540" data-vecscript-background="true" class="role-background"/>
+  <rect x="0" y="0" width="960" height="540" data-svgwriter-background="true" class="role-background"/>
   <g clip-path="url(#clipPath1)" transform="translate(16 16)">
     <g>
       <rect x="0" y="0" width="928" height="508" fill="url(#linearGradient1)"/>
@@ -596,8 +596,8 @@
       <animateTransform attributeName="transform" from="0 0" to="-480 0" additive="sum" begin="0s" dur="6s" repeatCount="indefinite" type="translate"/>
     </g>
   </g>
-  <g transform="translate(185.7754 100.8467)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:30,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="856a2a68cc102e59">
-    <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:14,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="732968dbcc08161e">
+  <g transform="translate(185.7754 100.8467)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:30,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="856a2a68cc102e59">
+    <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:14,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="732968dbcc08161e">
       <g transform="translate(294.2676 66.5156)">
         <text style="letter-spacing:4px;text-anchor:middle" class="role-title"><tspan visibility="hidden">Ember</tspan> <tspan visibility="hidden">Keep</tspan></text>
         <text style="letter-spacing:4px;text-anchor:middle;fill:url(#linearGradient2);stroke:#2f3338;stroke-width:1.501;filter:url(#filter1)" class="role-title"><tspan visibility="hidden">Ember </tspan>Keep</text>
@@ -611,8 +611,8 @@
         <rect x="-26.5" y="-16.5" width="166.3105" height="127.9912" style="stroke-width:3" class="role-window_outer"/>
         <rect x="-20.5" y="-10.5" width="154.3105" height="115.9912" style="stroke-width:2" class="role-window_inner"/>
       </g>
-      <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:10}" vecscript:hash="b5b71a9ac39fa61d">
-        <g id="g1" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:12,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="8fee60b661451a92">
+      <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:10}" svgwriter:hash="b5b71a9ac39fa61d">
+        <g id="g1" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:12,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8fee60b661451a92">
           <g shape-rendering="crispEdges">
             <animate attributeName="opacity" values="1;1;1;0" calcMode="discrete" dur="1s" repeatCount="indefinite"/>
             <rect x="0" y="0" width="3" height="3" fill="#ffd166" transform="translate(0 1.9985)"/>
@@ -626,12 +626,12 @@
           <text style="font-size:22px" class="role-menu_selected" transform="translate(24 20.1738)">Start</text>
           <animate attributeName="opacity" from="1" to="0.6" begin="g1.mousedown" dur="0.15s"/>
         </g>
-        <g id="g2" transform="translate(0 34.9971)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:12,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="78e3936f3a6505db">
+        <g id="g2" transform="translate(0 34.9971)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:12,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="78e3936f3a6505db">
           <rect x="0" y="0" width="12" height="21" opacity="0" transform="translate(0 1.9985)"/>
           <text style="font-size:22px" class="role-menu" transform="translate(24 20.1738)">Continue</text>
           <animate attributeName="opacity" from="1" to="0.6" begin="g2.mousedown" dur="0.15s"/>
         </g>
-        <g id="g3" transform="translate(0 69.9941)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:12,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="7cc215576d0040cf">
+        <g id="g3" transform="translate(0 69.9941)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:12,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="7cc215576d0040cf">
           <rect x="0" y="0" width="12" height="21" opacity="0" transform="translate(0 1.9985)"/>
           <text style="font-size:22px" class="role-menu" transform="translate(24 20.1738)">Options</text>
           <animate attributeName="opacity" from="1" to="0.6" begin="g3.mousedown" dur="0.15s"/>
@@ -849,7 +849,7 @@
     </g>
   </g>
   <text class="role-caption" transform="translate(40.1206 503.6514)">v0.9.3</text>
-  <a xlink:href="https://wzjoriv.github.io/vecscript" target="_top">
-    <text class="role-caption" transform="translate(803.0952 503.1816)">made with vecscript</text>
+  <a xlink:href="https://wzjoriv.github.io/svgwriter" target="_top">
+    <text class="role-caption" transform="translate(803.0952 503.1816)">made with svgwriter</text>
   </a>
 </svg>

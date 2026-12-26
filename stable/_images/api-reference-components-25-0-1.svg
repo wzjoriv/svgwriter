@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="135.3904" height="84.6745" viewBox="-9.3373 -9.3373 135.3904 84.6745" version="1.1">
-  <style id="s32bc13_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s32bc13_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }</style>
-  <g vecscript:component="code_block" vecscript:params="{&quot;code&quot;:&quot;plain words&quot;,&quot;language&quot;:null,&quot;line_numbers&quot;:false,&quot;start&quot;:1,&quot;prompt&quot;:null,&quot;highlight&quot;:{&quot;$tuple&quot;:[]},&quot;padding&quot;:null,&quot;line_height&quot;:null,&quot;tab_size&quot;:4,&quot;background&quot;:false,&quot;corner_radius&quot;:null,&quot;min_width&quot;:0.0}" vecscript:hash="be5135f0f9499777">
-    <g class="s32bc13_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="135.3904" height="84.6745" viewBox="-9.3373 -9.3373 135.3904 84.6745" version="1.1">
+  <style id="s15aa5f_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s15aa5f_role-code { fill:#1f2933;stroke:none;font-family:Consolas, Menlo, 'DejaVu Sans Mono', monospace;font-size:14px;font-weight:400 }</style>
+  <g svgwriter:component="code_block" svgwriter:params="{&quot;code&quot;:&quot;plain words&quot;,&quot;language&quot;:null,&quot;line_numbers&quot;:false,&quot;start&quot;:1,&quot;prompt&quot;:null,&quot;highlight&quot;:{&quot;$tuple&quot;:[]},&quot;padding&quot;:null,&quot;line_height&quot;:null,&quot;tab_size&quot;:4,&quot;background&quot;:false,&quot;corner_radius&quot;:null,&quot;min_width&quot;:0.0}" svgwriter:hash="be5135f0f9499777">
+    <g class="s15aa5f_role-code" fill="#1f2933" stroke="none" font-family="Consolas, Menlo, 'DejaVu Sans Mono', monospace" font-size="14px" font-weight="400">
       <rect x="0" y="0" width="116.7158" height="45" fill="none" stroke="none"/>
       <text x="12" y="27.4" xml:space="preserve">plain words</text>
     </g>

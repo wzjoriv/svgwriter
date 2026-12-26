@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Python objects in and out - vecscript</title>
+        <title>Python objects in and out - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">vecscript</div></a>
+      <a href="../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">vecscript</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">0.1.0</span>
-  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">2.52.0</span>
+  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/guides/python-objects.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/python-objects.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/guides/python-objects.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/python-objects.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -493,10 +493,10 @@
 <span id="python-objects-in-and-out"></span><h1>Python objects in and out<a class="headerlink" href="#python-objects" title="Link to this heading">¶</a></h1>
 <p>Put plots, maps, images, graphs and your own classes into a drawing, and turn a drawing into a figure, an
 array or a picture another library can use. Files and bytes are formats (<code class="docutils literal notranslate"><span class="pre">doc.save</span></code>, <code class="docutils literal notranslate"><span class="pre">doc.export</span></code>,
-<code class="docutils literal notranslate"><span class="pre">vs.Document.open</span></code>, see <a class="reference internal" href="export.html"><span class="doc">Export and import</span></a>); live Python objects go through converters, in both directions.</p>
+<code class="docutils literal notranslate"><span class="pre">svg.Document.open</span></code>, see <a class="reference internal" href="export.html"><span class="doc">Export and import</span></a>); live Python objects go through converters, in both directions.</p>
 <section id="in-from-python-objects">
 <h2>In from Python objects<a class="headerlink" href="#in-from-python-objects" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code> and <code class="docutils literal notranslate"><span class="pre">vs.Document.from_object(obj)</span></code> take objects from other libraries. Anything with
+<p><code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(obj)</span></code> take objects from other libraries. Anything with
 <code class="docutils literal notranslate"><span class="pre">_repr_svg_</span></code> (diagrams, formulas) or a matplotlib-style <code class="docutils literal notranslate"><span class="pre">savefig</span></code> becomes a <code class="docutils literal notranslate"><span class="pre">&lt;g&gt;</span></code> holding its <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>, so
 it can be moved and scaled; networkx, igraph and rustworkx graphs are drawn (see <a class="reference internal" href="diagrams.html#graphs"><span class="std std-ref">Graphs</span></a>); PIL
 images, numpy pixel arrays and objects with only <code class="docutils literal notranslate"><span class="pre">_repr_png_</span></code> or <code class="docutils literal notranslate"><span class="pre">_repr_jpeg_</span></code> (the IPython display
@@ -505,14 +505,14 @@ and geopandas geometries are drawn as shapes (see <a class="reference internal" 
 graphs and GeoDataFrames with a CRS as maps (see <a class="reference internal" href="maps.html"><span class="std std-doc">Maps</span></a>).
 <code class="docutils literal notranslate"><span class="pre">from_object</span></code> makes a new document: one the size of the object’s own <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code>, or fitted to the content.
 An object nothing can draw raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> naming what <code class="docutils literal notranslate"><span class="pre">add</span></code> and <code class="docutils literal notranslate"><span class="pre">from_object</span></code> take
-(<code class="docutils literal notranslate"><span class="pre">cannot</span> <span class="pre">draw</span> <span class="pre">float</span> <span class="pre">objects:</span> <span class="pre">add()</span> <span class="pre">takes</span> <span class="pre">elements,</span> <span class="pre">documents,</span> <span class="pre">...</span></code>); give your class a <a class="reference internal" href="#your-own-classes"><code class="docutils literal notranslate"><span class="pre">__vecscript__</span></code> method</a>, or register a
+(<code class="docutils literal notranslate"><span class="pre">cannot</span> <span class="pre">draw</span> <span class="pre">float</span> <span class="pre">objects:</span> <span class="pre">add()</span> <span class="pre">takes</span> <span class="pre">elements,</span> <span class="pre">documents,</span> <span class="pre">...</span></code>); give your class a <a class="reference internal" href="#your-own-classes"><code class="docutils literal notranslate"><span class="pre">__svgwriter__</span></code> method</a>, or register a
 converter.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">pixels</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">20</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
 <span class="n">pixels</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">pixels</span><span class="p">[</span><span class="o">...</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="mi">1</span>               <span class="c1"># a red strip</span>
-<span class="n">strip</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="n">pixels</span><span class="p">)</span>
+<span class="n">strip</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="n">pixels</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">strip</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="n">strip</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">height</span><span class="p">)</span>        <span class="c1"># 40.0 20.0</span>
 <span class="n">strip</span>
 </pre></div>
@@ -549,12 +549,12 @@ converter.</p>
 <td><p>a <code class="docutils literal notranslate"><span class="pre">skia.Picture</span></code> recorded at the document’s size, to replay onto any skia canvas</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;shapely&quot;,</span> <span class="pre">tolerance=0.1)</span></code></p></td>
-<td><p>one shapely geometry of every shape (needs <code class="docutils literal notranslate"><span class="pre">vecscript[geo]</span></code>)</p></td>
+<td><p>one shapely geometry of every shape (needs <code class="docutils literal notranslate"><span class="pre">pysvgwriter[geo]</span></code>)</p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">vs.converters.list()</span></code> names every converter. A misspelled name raises <code class="docutils literal notranslate"><span class="pre">vs.errors.UnknownNameError</span></code>
+<p><code class="docutils literal notranslate"><span class="pre">svg.converters.list()</span></code> names every converter. A misspelled name raises <code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownNameError</span></code>
 with the closest one, and an option the target does not take raises a <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> suggesting the right
 spelling (<code class="docutils literal notranslate"><span class="pre">to_object(&quot;numpy&quot;,</span> <span class="pre">sclae=2)</span></code> asks for <code class="docutils literal notranslate"><span class="pre">scale</span></code>).</p>
 </section>
@@ -598,7 +598,7 @@ like <code class="docutils literal notranslate"><span class="pre">imshow</span><
 proportions on screen and centers it in the extent; <code class="docutils literal notranslate"><span class="pre">zorder=</span></code> stacks it among the plot’s artists:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
 
-<span class="n">badge</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
+<span class="n">badge</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
 <span class="n">badge</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
 <span class="n">badge</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"peak"</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">60</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">38</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">24</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"white"</span><span class="p">,</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">)</span>
 
@@ -614,7 +614,7 @@ proportions on screen and centers it in the extent; <code class="docutils litera
 </a>
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;matplotlib&quot;)</span></code> makes the figure for you: it is as large as the document (a physical size such as
-<code class="docutils literal notranslate"><span class="pre">210</span> <span class="pre">*</span> <span class="pre">vs.mm</span></code> stays in inches, plain user units count 100 per inch) and the drawing sits on the figure itself,
+<code class="docutils literal notranslate"><span class="pre">210</span> <span class="pre">*</span> <span class="pre">svg.mm</span></code> stays in inches, plain user units count 100 per inch) and the drawing sits on the figure itself,
 in figure fractions, with no axes (<code class="docutils literal notranslate"><span class="pre">fig.axes</span></code> is empty). It takes <code class="docutils literal notranslate"><span class="pre">keep_aspect=</span></code>, <code class="docutils literal notranslate"><span class="pre">zorder=</span></code>, <code class="docutils literal notranslate"><span class="pre">fallback=</span></code> and <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> like <code class="docutils literal notranslate"><span class="pre">draw_on</span></code>:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">badge</span><span class="o">.</span><span class="n">to_object</span><span class="p">(</span><span class="s2">"matplotlib"</span><span class="p">)</span>
 <span class="n">fig</span><span class="o">.</span><span class="n">savefig</span><span class="p">(</span><span class="s2">"badge.pdf"</span><span class="p">)</span>                          <span class="c1"># vector</span>
@@ -624,30 +624,30 @@ in figure fractions, with no axes (<code class="docutils literal notranslate"><s
 picture of how they look (<code class="docutils literal notranslate"><span class="pre">fallback=&quot;drop&quot;</span></code> keeps them as plain shapes, <code class="docutils literal notranslate"><span class="pre">dpi=</span></code> sets the picture’s
 resolution). Text is drawn above the shapes with matplotlib’s fonts. Anything matplotlib cannot show is
 named in one <code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code>.</p>
-<p>Add a converter of your own by decorating a <code class="docutils literal notranslate"><span class="pre">vs.formats.Converter</span></code> subclass with <code class="docutils literal notranslate"><span class="pre">&#64;vs.registry.converter</span></code> (see
-<a class="reference internal" href="extending/formats.html"><span class="std std-doc">Formats, converters and renderers</span></a>; <code class="docutils literal notranslate"><span class="pre">vs.converters.list()</span></code> lists them,
-<code class="docutils literal notranslate"><span class="pre">vs.registry.converter.unregister(name)</span></code> removes one, and packages ship them through the <code class="docutils literal notranslate"><span class="pre">vecscript.converter</span></code>
+<p>Add a converter of your own by decorating a <code class="docutils literal notranslate"><span class="pre">svg.formats.Converter</span></code> subclass with <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.converter</span></code> (see
+<a class="reference internal" href="extending/formats.html"><span class="std std-doc">Formats, converters and renderers</span></a>; <code class="docutils literal notranslate"><span class="pre">svg.converters.list()</span></code> lists them,
+<code class="docutils literal notranslate"><span class="pre">svg.registry.converter.unregister(name)</span></code> removes one, and packages ship them through the <code class="docutils literal notranslate"><span class="pre">svgwriter.converter</span></code>
 entry-point group (see <a class="reference internal" href="extending/packages.html"><span class="std std-doc">Write an extension</span></a>)); one that overrides <code class="docutils literal notranslate"><span class="pre">draws_on(target)</span></code> and <code class="docutils literal notranslate"><span class="pre">draw_on(document,</span> <span class="pre">target,</span> <span class="pre">**options)</span></code>
-adds a target to <code class="docutils literal notranslate"><span class="pre">doc.draw_on</span></code>. For an element, <code class="docutils literal notranslate"><span class="pre">vs.Document.from_object(element).to_object(&quot;pil&quot;)</span></code> makes a picture
+adds a target to <code class="docutils literal notranslate"><span class="pre">doc.draw_on</span></code>. For an element, <code class="docutils literal notranslate"><span class="pre">svg.Document.from_object(element).to_object(&quot;pil&quot;)</span></code> makes a picture
 of just that element.</p>
 </section>
 <section id="your-own-classes">
 <h2>Your own classes<a class="headerlink" href="#your-own-classes" title="Link to this heading">¶</a></h2>
-<p>Give any class a <code class="docutils literal notranslate"><span class="pre">__vecscript__(self)</span></code> method that returns an element, a document or anything else
+<p>Give any class a <code class="docutils literal notranslate"><span class="pre">__svgwriter__(self)</span></code> method that returns an element, a document or anything else
 <code class="docutils literal notranslate"><span class="pre">add</span></code> accepts, and <code class="docutils literal notranslate"><span class="pre">doc.add(obj)</span></code> and <code class="docutils literal notranslate"><span class="pre">group.add(obj)</span></code> draw it. A neural network, a graph or a circuit
 can describe its own picture this way:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Network</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">layers</span><span class="p">):</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">layers</span> <span class="o">=</span> <span class="n">layers</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">__vecscript__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-        <span class="n">picture</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">group</span><span class="p">()</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">__svgwriter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="n">picture</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">column</span><span class="p">,</span> <span class="n">size</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">layers</span><span class="p">):</span>
             <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">size</span><span class="p">):</span>
                 <span class="n">picture</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">20</span> <span class="o">+</span> <span class="mi">60</span> <span class="o">*</span> <span class="n">column</span><span class="p">,</span> <span class="mi">20</span> <span class="o">+</span> <span class="mi">25</span> <span class="o">*</span> <span class="n">row</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">picture</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">150</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">150</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">Network</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">]))</span>
 <span class="n">doc</span>
 </pre></div>
@@ -671,12 +671,12 @@ can describe its own picture this way:</p>
 <section id="matplotlib-both-ways">
 <h2>matplotlib, both ways<a class="headerlink" href="#matplotlib-both-ways" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;matplotlib&quot;)</span></code> makes a figure of a drawing, and <code class="docutils literal notranslate"><span class="pre">doc.draw_on(ax)</span></code> draws onto axes you already have
-(see <a class="reference internal" href="#drawing-onto-targets">Drawing onto targets</a>), so vecscript shapes can annotate plots and stay editable there.
+(see <a class="reference internal" href="#drawing-onto-targets">Drawing onto targets</a>), so svgwriter shapes can annotate plots and stay editable there.
 In the other direction, <code class="docutils literal notranslate"><span class="pre">doc.add(fig)</span></code> puts a figure into a drawing as vector shapes, a group at the
 figure’s size (96 user units per inch) that places like any element:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
-<span class="n">page</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">420</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+<span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">420</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
 <span class="n">plot</span> <span class="o">=</span> <span class="n">page</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>                                        <span class="c1"># 288 by 192 units</span>
 <span class="n">page</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"peak at x = 2"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">plot</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
 <span class="n">page</span>
@@ -691,7 +691,7 @@ figure’s size (96 user units per inch) that places like any element:</p>
 <p><code class="docutils literal notranslate"><span class="pre">doc.add(geom)</span></code> draws a shapely (or geopandas, or any <code class="docutils literal notranslate"><span class="pre">__geo_interface__</span></code>) geometry with its coordinates
 kept: points become small circles, line strings polylines, a polygon one path with its holes (filled
 even-odd), and the <code class="docutils literal notranslate"><span class="pre">Multi</span></code> types and collections groups. Map y points up and SVG y points down, so y is
-negated and north stays up; <code class="docutils literal notranslate"><span class="pre">vs.geo.draw(geom,</span> <span class="pre">flip=False)</span></code> keeps y as it is, <code class="docutils literal notranslate"><span class="pre">scale=</span></code> enlarges a map in
+negated and north stays up; <code class="docutils literal notranslate"><span class="pre">svg.geo.draw(geom,</span> <span class="pre">flip=False)</span></code> keeps y as it is, <code class="docutils literal notranslate"><span class="pre">scale=</span></code> enlarges a map in
 degrees and <code class="docutils literal notranslate"><span class="pre">radius=</span></code> sizes the points. GeoJSON mappings work too, and a Feature keeps its id as the
 element id and its properties as <code class="docutils literal notranslate"><span class="pre">data-*</span></code> attributes (<code class="docutils literal notranslate"><span class="pre">name</span></code> also as the label). The colors are the theme’s
 <code class="docutils literal notranslate"><span class="pre">geo.area</span></code>, <code class="docutils literal notranslate"><span class="pre">geo.line</span></code> and <code class="docutils literal notranslate"><span class="pre">geo.point</span></code> roles; colors set on the drawn elements win over them.</p>
@@ -700,16 +700,16 @@ instead: projected onto the page, north up, each kind of feature in its own laye
 (<a class="reference internal" href="maps.html"><span class="std std-doc">Maps</span></a>).</p>
 <p><code class="docutils literal notranslate"><span class="pre">doc.to_object(&quot;shapely&quot;)</span></code> goes back: filled shapes become polygons, unfilled strokes line strings, transforms
 applied and curves flattened to within <code class="docutils literal notranslate"><span class="pre">tolerance=</span></code> user units; it takes the same <code class="docutils literal notranslate"><span class="pre">flip=</span></code> and <code class="docutils literal notranslate"><span class="pre">scale=</span></code>.
-<code class="docutils literal notranslate"><span class="pre">vs.geo.geometry(doc)</span></code> gives the same as a GeoJSON mapping without shapely.</p>
+<code class="docutils literal notranslate"><span class="pre">svg.geo.geometry(doc)</span></code> gives the same as a GeoJSON mapping without shapely.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">shapely.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">LineString</span><span class="p">,</span> <span class="n">Polygon</span>
 
 <span class="n">field</span> <span class="o">=</span> <span class="n">Polygon</span><span class="p">([(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">40</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">40</span><span class="p">)],</span> <span class="p">[[(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">30</span><span class="p">),</span> <span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">)]])</span>
 <span class="n">road</span> <span class="o">=</span> <span class="n">LineString</span><span class="p">([(</span><span class="o">-</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="p">(</span><span class="mi">70</span><span class="p">,</span> <span class="mi">20</span><span class="p">)])</span>
-<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="n">field</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_object</span><span class="p">(</span><span class="n">field</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">road</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">fit_to_content</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">doc</span><span class="o">.</span><span class="n">to_object</span><span class="p">(</span><span class="s2">"shapely"</span><span class="p">)</span><span class="o">.</span><span class="n">geom_type</span><span class="p">)</span>                <span class="c1"># GeometryCollection</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tag</span><span class="p">)</span>           <span class="c1"># path</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">geo</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">field</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">tag</span><span class="p">)</span>           <span class="c1"># path</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
@@ -722,7 +722,7 @@ path
 </a>
 </figure>
 <p>Files go through the <code class="docutils literal notranslate"><span class="pre">geojson</span></code> and <code class="docutils literal notranslate"><span class="pre">wkt</span></code> formats (<a class="reference internal" href="export.html"><span class="std std-doc">Export</span></a>), which need no shapely:
-<code class="docutils literal notranslate"><span class="pre">vs.Document.open(&quot;parks.geojson&quot;)</span></code> draws each Feature as one element, and <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;parks.geojson&quot;)</span></code>
+<code class="docutils literal notranslate"><span class="pre">svg.Document.open(&quot;parks.geojson&quot;)</span></code> draws each Feature as one element, and <code class="docutils literal notranslate"><span class="pre">doc.save(&quot;parks.geojson&quot;)</span></code>
 writes each top-level element as a Feature.</p>
 </section>
 </section>
@@ -800,15 +800,15 @@ writes each top-level element as a Feature.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../_static/documentation_options.js?v=8a7e390f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=6d11a48d"></script>
-    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
-    <script src="../_static/navigation.js?v=d064fb50"></script>
+    <script src="../_static/replay.js?v=416ed1e6"></script>
+    <script src="../_static/sidebar.js?v=ba92317a"></script>
+    <script src="../_static/navigation.js?v=6ccee884"></script>
     </body>
 </html>

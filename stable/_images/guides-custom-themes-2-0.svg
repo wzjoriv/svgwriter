@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="160" height="60" viewBox="0 0 160 60" version="1.1">
-  <style id="s123b42_vecscript-theme" type="text/css">.s123b42_role-background { fill:#fafafa;stroke:none }
-.s123b42_role-box { fill:#f4f6f8;stroke:#b4b6bb;stroke-width:1px }
-.s123b42_role-title { fill:#2563eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }</style>
-  <rect x="0" y="0" width="160" height="60" class="s123b42_role-background" fill="#fafafa" stroke="none"/>
-  <rect x="10" y="10" width="60" height="40" rx="6" class="s123b42_role-box" fill="#f4f6f8" stroke="#b4b6bb" stroke-width="1px"/>
-  <text class="s123b42_role-title" transform="translate(80.3945 38.5781)" fill="#2563eb" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="24px" font-weight="700">Plain</text>
+  <style id="s83aca4_svgwriter-theme" type="text/css">.s83aca4_role-background { fill:#fafafa;stroke:none }
+.s83aca4_role-box { fill:#f4f6f8;stroke:#b4b6bb;stroke-width:1px }
+.s83aca4_role-title { fill:#2563eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:24px;font-weight:700 }</style>
+  <rect x="0" y="0" width="160" height="60" class="s83aca4_role-background" fill="#fafafa" stroke="none"/>
+  <rect x="10" y="10" width="60" height="40" rx="6" class="s83aca4_role-box" fill="#f4f6f8" stroke="#b4b6bb" stroke-width="1px"/>
+  <text class="s83aca4_role-title" transform="translate(80.3945 38.5781)" fill="#2563eb" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="24px" font-weight="700">Plain</text>
 </svg>

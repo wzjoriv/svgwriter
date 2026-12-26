@@ -1,6 +1,6 @@
 # 10.1 Formats
 
-**Files:** [`formats.ipynb`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/10_export_and_interop/01_formats/formats.ipynb) · [`formats.py`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/10_export_and_interop/01_formats/formats.py) · [the lesson folder](https://github.com/wzjoriv/vecscript/tree/main/tutorial/10_export_and_interop/01_formats)
+**Files:** [`formats.ipynb`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/10_export_and_interop/01_formats/formats.ipynb) · [`formats.py`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/10_export_and_interop/01_formats/formats.py) · [the lesson folder](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/10_export_and_interop/01_formats)
 
 You will build: one small landscape picture saved as SVG, PNG, PDF, EPS, TikZ, PowerPoint and DXF, then opened again.
 
@@ -11,16 +11,16 @@ import importlib.util
 import warnings
 from pathlib import Path
 
-import vecscript as vs
+import svgwriter as svg
 ```
 
 A small drawing with a gradient, shapes and text. Everything below is saved from this one document.
 
 ```python
 WIDTH, HEIGHT = 320, 180
-doc = vs.Document(WIDTH, HEIGHT)
+doc = svg.Document(WIDTH, HEIGHT)
 doc.accessible_title("Formats")
-doc.rect(0, 0, WIDTH, HEIGHT, rx=12, fill=vs.LinearGradient.vertical("#e0f2fe", "#bae6fd"))
+doc.rect(0, 0, WIDTH, HEIGHT, rx=12, fill=svg.LinearGradient.vertical("#e0f2fe", "#bae6fd"))
 doc.circle(80, 95, 46, fill="#f59e0b", stroke="#92400e", stroke_width=3)
 doc.polygon([(150, 140), (210, 50), (270, 140)], fill="#10b981", stroke="#065f46", stroke_width=3)
 doc.polyline([(20, 160), (90, 150), (160, 165), (300, 150)], fill="none", stroke="#1e3a8a", stroke_width=2)
@@ -69,7 +69,7 @@ print("text in PDF:", b"/Font" in (formats / "drawing.pdf").read_bytes())
 text in PDF: True
 ```
 
-PowerPoint gives editable shapes and text boxes (needs `pip install "vecscript[office]"`).
+PowerPoint gives editable shapes and text boxes (needs `pip install "pysvgwriter[office]"`).
 DXF is for CAD programs.
 
 ```python
@@ -94,7 +94,7 @@ with warnings.catch_warnings():
     for path in sorted(formats.iterdir()):
         if path.suffix == ".tikz":
             continue
-        back = vs.Document.open(path)
+        back = svg.Document.open(path)
         texts = back.root.find_all("text")
         shapes = sum(len(back.root.find_all(tag)) for tag in ("path", "polygon", "polyline", "rect", "circle", "line"))
         images = len(back.root.find_all("image"))
@@ -116,7 +116,7 @@ The PDF opens as a drawing again, ready to edit. Next: [10.2 Print sizes and uni
 measures in millimeters for print.
 
 ```python
-vs.Document.open(formats / "drawing.pdf")
+svg.Document.open(formats / "drawing.pdf")
 ```
 
 ```{image} outputs/13-1.svg

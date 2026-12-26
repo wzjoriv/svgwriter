@@ -6,49 +6,49 @@
 :sync: pip
 
 ```console
-$ pip install vecscript
+$ pip install pysvgwriter
 ```
 :::
 :::{tab-item} uv
 :sync: uv
 
 ```console
-$ uv add vecscript
+$ uv add pysvgwriter
 ```
 :::
 ::::
 
-`uv add` adds vecscript to a uv project; outside a project, use `uv pip install vecscript`.
+`uv add` adds svgwriter to a uv project; outside a project, use `uv pip install pysvgwriter`.
 
-The package installs as `vecscript` and imports as `vecscript`:
+The package installs as `pysvgwriter` and imports as `svgwriter`:
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 ```
 
-vecscript needs Python 3.10 or newer; everything else it needs installs with it. (The core
+svgwriter needs Python 3.10 or newer; everything else it needs installs with it. (The core
 dependencies are skia-python for drawing and text (everywhere but the browser, see [Pyodide](#pyodide-in-the-browser)), numpy, uharfbuzz for text shaping, tomlkit, click and
 python-lcms2 for color profiles.)
 Nothing else is needed at runtime.
 
-Optional extras add libraries for one area each (`pip install "vecscript[office]"`); {doc}`extras` has
+Optional extras add libraries for one area each (`pip install "pysvgwriter[office]"`); {doc}`extras` has
 the install commands and what works in the browser:
 
 | Extra | Enables |
 |---|---|
 | `3d` | 3D worlds drawn as vector SVG, or as one picture by the raster renderer |
-| `cli` | arrow-key prompts in `vecscript new` |
-| `clipboard` | `vs.clipboard` on macOS |
+| `cli` | arrow-key prompts in `svgwriter new` |
+| `clipboard` | `svg.clipboard` on macOS |
 | `code` | syntax highlighting in code blocks |
 | `fonts` | making and subsetting fonts, WOFF2, web fonts in `@font-face` |
 | `geo` | maps from OpenStreetMap (osmnx, geopandas), map projections, contours, shapely geometries in and out |
 | `graph` | networkx, igraph and rustworkx graphs |
-| `math` | `vs.latex` without TeX |
+| `math` | `svg.latex` without TeX |
 | `notebook` | notebook projects |
 | `office` | PowerPoint, Word and Excel files |
 | `plot` | matplotlib figures and mathtext, ziaplot plots |
 | `video` | MP4, WebM, MOV and MKV video without the ffmpeg program (PyAV) |
-| `widget` | notebook panels (`vs.explore`) |
+| `widget` | notebook panels (`svg.explore`) |
 
 To have every optional feature, install the `full` extra, which holds all of the above:
 
@@ -58,34 +58,34 @@ To have every optional feature, install the `full` extra, which holds all of the
 :sync: pip
 
 ```console
-$ pip install "vecscript[full]"
+$ pip install "pysvgwriter[full]"
 ```
 :::
 :::{tab-item} uv
 :sync: uv
 
 ```console
-$ uv add "vecscript[full]"
+$ uv add "pysvgwriter[full]"
 ```
 :::
 ::::
 
-Optional external programs, found on `PATH` or through `VECSCRIPT_<NAME>` (for example
-`VECSCRIPT_FFMPEG=/opt/ffmpeg/bin/ffmpeg`). Inkscape is also found in its standard install folder
+Optional external programs, found on `PATH` or through `SVGWRITER_<NAME>` (for example
+`SVGWRITER_FFMPEG=/opt/ffmpeg/bin/ffmpeg`). Inkscape is also found in its standard install folder
 (Program Files, `/Applications`, flatpak or snap) and Graphviz in Program Files when they are not on `PATH`:
 
 - **ffmpeg** for {doc}`video export <../guides/scenes-and-video>`. Without it (or the `av` package, below),
   `to_video()` and saving as MP4, WebM or MOV raise `FFmpegNotFoundError` before doing any work; GIF, APNG
   and PNG frames have built-in encoders.
-- **LaTeX** with **dvisvgm** for `vs.latex` with real TeX (otherwise Ziamath or matplotlib's mathtext).
+- **LaTeX** with **dvisvgm** for `svg.latex` with real TeX (otherwise Ziamath or matplotlib's mathtext).
 - **Graphviz** (`dot`), the **Mermaid CLI** (`mmdc`), **PlantUML** and **D2** for diagram files.
 
-Without the ffmpeg program, the `video` extra (`pip install "vecscript[video]"`, PyAV) writes and reads MP4, WebM, MOV and MKV video in
-Python; vecscript uses it when ffmpeg is missing ([Choosing a video backend](../guides/scenes-and-video.md#choosing-a-video-backend)).
+Without the ffmpeg program, the `video` extra (`pip install "pysvgwriter[video]"`, PyAV) writes and reads MP4, WebM, MOV and MKV video in
+Python; svgwriter uses it when ffmpeg is missing ([Choosing a video backend](../guides/scenes-and-video.md#choosing-a-video-backend)).
 
 ## The command line on its own
 
-To use the `vecscript` command without adding vecscript to a Python environment, install it as a
+To use the `svgwriter` command without adding svgwriter to a Python environment, install it as a
 standalone tool:
 
 ::::{tab-set}
@@ -94,15 +94,15 @@ standalone tool:
 :sync: pip
 
 ```console
-$ pipx install vecscript
+$ pipx install pysvgwriter
 ```
 :::
 :::{tab-item} uvx
 :sync: uv
 
 ```console
-$ uv tool install vecscript
-$ uvx --from vecscript vecscript doctor   # or run once without installing
+$ uv tool install pysvgwriter
+$ uvx --from pysvgwriter svgwriter doctor   # or run once without installing
 ```
 :::
 ::::
@@ -110,7 +110,7 @@ $ uvx --from vecscript vecscript doctor   # or run once without installing
 ## Check a machine
 
 ```console
-$ vecscript doctor
+$ svgwriter doctor
 ```
 
 prints what is installed, what is missing and the command that adds each missing piece on this OS,
@@ -119,7 +119,7 @@ plus the installed font families and what `sans-serif`, `serif`, `monospace` and
 
 ## Per operating system
 
-vecscript draws text with the system's fonts, so the fonts installed decide what `sans-serif`, emoji,
+svgwriter draws text with the system's fonts, so the fonts installed decide what `sans-serif`, emoji,
 Devanagari, Arabic or CJK text looks like. Each generic family tries common faces in order (Arial,
 Helvetica, Liberation Sans, Arimo, DejaVu Sans, Noto Sans for `sans-serif`), and characters a font
 lacks fall back to any installed font that has them. For text that must look the same on every
@@ -197,22 +197,22 @@ $ sudo zypper install ffmpeg-7 graphviz texlive-latex texlive-standalone texlive
 
 ### Alpine and other musl distributions
 
-Unsupported: skia-python ships no musllinux wheels, so vecscript cannot be installed there until it
+Unsupported: skia-python ships no musllinux wheels, so svgwriter cannot be installed there until it
 does. Use a glibc-based image (`debian:stable-slim`, `python:3.13-slim`).
 
 ### Pyodide (in the browser)
 
-vecscript runs in [Pyodide](https://pyodide.org/) 314 or newer, on a web page. Install it with micropip,
+svgwriter runs in [Pyodide](https://pyodide.org/) 314 or newer, on a web page. Install it with micropip,
 which brings its dependencies along (numpy from Pyodide, uharfbuzz and python-lcms2 as browser wheels):
 
 ```python
 import micropip
-await micropip.install("vecscript")
+await micropip.install("pysvgwriter")
 
-import vecscript as vs
+import svgwriter as svg
 ```
 
-skia-python has no browser build, so there vecscript draws through
+skia-python has no browser build, so there svgwriter draws through
 [CanvasKit](https://skia.org/docs/user/modules/canvaskit/), Skia compiled for the web. It is fetched from
 jsDelivr (a few megabytes) the first time something is drawn into pixels, not on import; building and saving
 SVG never needs it.
@@ -221,16 +221,16 @@ SVG never needs it.
 |---|---|
 | Building documents, themes, layout and colors, saving SVG | yes |
 | `rasterize()`, saving PNG, JPEG and WebP, filters, path operations | yes, through CanvasKit |
-| Text: measuring, layout, drawing into pixels | yes, with the bundled font and fonts loaded with `await vs.fonts.fetch(url)` ({doc}`../guides/text`); there are no installed fonts |
+| Text: measuring, layout, drawing into pixels | yes, with the bundled font and fonts loaded with `await svg.fonts.fetch(url)` ({doc}`../guides/text`); there are no installed fonts |
 | Video: MP4 and WebM | yes, with `await doc.save_async("clip.webm")`, through the browser's WebCodecs encoder |
 | Video: GIF, APNG, numbered PNG frames, animated SVG | yes |
-| `vs.clipboard.copy` | yes, from a click or key press (PNG, HTML, text, and SVG where the browser takes it) |
-| `vs.clipboard.paste` | with `await vs.clipboard.paste_async()`; the browser may ask the user to allow it first ({doc}`../guides/clipboard`) |
+| `svg.clipboard.copy` | yes, from a click or key press (PNG, HTML, text, and SVG where the browser takes it) |
+| `svg.clipboard.paste` | with `await svg.clipboard.paste_async()`; the browser may ask the user to allow it first ({doc}`../guides/clipboard`) |
 | PDF export | no: save SVG, PNG or JPEG instead |
-| External programs (ffmpeg, LaTeX, Graphviz, the Mermaid CLI, Inkscape), the `vecscript` command | no |
+| External programs (ffmpeg, LaTeX, Graphviz, the Mermaid CLI, Inkscape), the `svgwriter` command | no |
 
 A few steps wait for the page: fetching CanvasKit, encoding MP4 or WebM, and pasting. The asynchronous calls
-(`await doc.save_async(...)`, `await vs.clipboard.paste_async()`) work in every browser; after the first
+(`await doc.save_async(...)`, `await svg.clipboard.paste_async()`) work in every browser; after the first
 `save_async` of a picture, `rasterize()` and `save()` draw synchronously too. Code run with
 `pyodide.runPythonAsync` in a browser with JavaScript Promise Integration (current Chrome and Edge) can also
 use the synchronous calls for all of these, and CanvasKit is then fetched on the first drawing by itself.

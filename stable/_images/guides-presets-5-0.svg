@@ -1,20 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="220" height="60" viewBox="0 0 220 60" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="220" height="60" viewBox="0 0 220 60" version="1.1">
   <defs>
-    <marker id="sfbe0ff_marker1" viewBox="2.4943 3.4905 19.0113 17.0095" fill="currentColor" refX="12" refY="11.9953" orient="auto" markerWidth="5" markerHeight="4.4735" color="#be123c">
-      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" vecscript:component="icon" vecscript:params="{&quot;name&quot;:&quot;ui.heart&quot;,&quot;filled&quot;:true}" vecscript:hash="2dfd8d6c8310fec5">
-        <use width="24" height="24" xlink:href="#sfbe0ff_icon-ui-heart-filled"/>
+    <marker id="sc77096_marker1" viewBox="2.4943 3.4905 19.0113 17.0095" fill="currentColor" refX="12" refY="11.9953" orient="auto" markerWidth="5" markerHeight="4.4735" color="#be123c">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" svgwriter:component="icon" svgwriter:params="{&quot;name&quot;:&quot;ui.heart&quot;,&quot;filled&quot;:true}" svgwriter:hash="2dfd8d6c8310fec5">
+        <use width="24" height="24" xlink:href="#sc77096_icon-ui-heart-filled"/>
       </g>
     </marker>
-    <symbol id="sfbe0ff_icon-ui-heart-filled" viewBox="0 0 24 24">
+    <symbol id="sc77096_icon-ui-heart-filled" viewBox="0 0 24 24">
       <path d="M12 19.5 L4.79 12.15 A4.5 4.5 0 1 1 12 6.94 A4.5 4.5 0 1 1 19.21 12.15 Z" fill="currentColor"/>
     </symbol>
-    <marker id="sfbe0ff_marker2" viewBox="-1 -1 2 2" fill="currentColor" refX="0" refY="0" orient="auto" markerWidth="5" markerHeight="5" color="#be123c">
+    <marker id="sc77096_marker2" viewBox="-1 -1 2 2" fill="currentColor" refX="0" refY="0" orient="auto" markerWidth="5" markerHeight="5" color="#be123c">
       <circle cx="0" cy="0" r="1"/>
     </marker>
-    <marker id="sfbe0ff_marker3" viewBox="0 0 6 6" refX="6" refY="3" orient="auto" markerWidth="4" markerHeight="4">
+    <marker id="sc77096_marker3" viewBox="0 0 6 6" refX="6" refY="3" orient="auto" markerWidth="4" markerHeight="4">
       <polygon points="0,0 6,3 0,6" fill="teal"/>
     </marker>
   </defs>
-  <path d="M10 50 C60 0 120 60 200 14" marker-end="url(#sfbe0ff_marker1)" marker-start="url(#sfbe0ff_marker2)" fill="none" stroke="#be123c" stroke-width="2"/>
-  <line x1="10" y1="56" x2="200" y2="56" marker-end="url(#sfbe0ff_marker3)" stroke="teal" stroke-width="1.5"/>
+  <path d="M10 50 C60 0 120 60 200 14" marker-end="url(#sc77096_marker1)" marker-start="url(#sc77096_marker2)" fill="none" stroke="#be123c" stroke-width="2"/>
+  <line x1="10" y1="56" x2="200" y2="56" marker-end="url(#sc77096_marker3)" stroke="teal" stroke-width="1.5"/>
 </svg>

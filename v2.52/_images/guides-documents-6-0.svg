@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="90" viewBox="0 0 220 90" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s49df3c_svgwriter-theme" type="text/css">.s49df3c_role-lettering { fill:#1f2933 }</style>
+  <text x="20" y="52" font-size="28" font-weight="bold" class="s49df3c_role-lettering" fill="#1f2933">Behind?</text>
+  <circle cx="40" cy="45" r="30" fill="gold"/>
+  <circle cx="90" cy="45" r="30" fill="tomato"/>
+  <circle cx="140" cy="45" r="30" fill="teal"/>
+</svg>

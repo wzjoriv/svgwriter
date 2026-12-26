@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>7.2 Per-frame animations - vecscript</title>
+        <title>7.2 Per-frame animations - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">vecscript</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">vecscript</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">0.1.0</span>
-  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">2.52.0</span>
+  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/07_motion/02_per_frame/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/07_motion/02_per_frame/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/07_motion/02_per_frame/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/07_motion/02_per_frame/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,15 +491,15 @@
         <article role="main" id="furo-main-content">
           <section id="per-frame-animations">
 <span id="72-per-frame-animations"></span><h1>7.2 Per-frame animations<a class="headerlink" href="#per-frame-animations" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/07_motion/02_per_frame/per_frame.ipynb"><code class="docutils literal notranslate"><span class="pre">per_frame.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/07_motion/02_per_frame/per_frame.py"><code class="docutils literal notranslate"><span class="pre">per_frame.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/07_motion/02_per_frame">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/07_motion/02_per_frame/per_frame.ipynb"><code class="docutils literal notranslate"><span class="pre">per_frame.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/07_motion/02_per_frame/per_frame.py"><code class="docutils literal notranslate"><span class="pre">per_frame.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/07_motion/02_per_frame">the lesson folder</a></p>
 <p>You will build: a workshop of turning gears, a wobbling sign and a counter, written once in Python and saved
 as an SVG that plays in any browser.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">per_frame.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">per_frame.ipynb</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 </pre></div>
 </div>
 <p>A per-frame animation is a function that sets up a shape for a given time; a scene runs it before every
-frame. <code class="docutils literal notranslate"><span class="pre">&#64;vs.registry.animation(per_frame=True)</span></code> gives it a name, so any shape can use it as
+frame. <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.animation(per_frame=True)</span></code> gives it a name, so any shape can use it as
 <code class="docutils literal notranslate"><span class="pre">shape.animate.turn()</span></code>, beside the ready-made animations. <code class="docutils literal notranslate"><span class="pre">element.home</span></code> is the shape as it started.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">INK</span> <span class="o">=</span> <span class="s2">"#1f2937"</span>
 <span class="n">PAPER</span> <span class="o">=</span> <span class="s2">"#f8fafc"</span>
@@ -507,8 +507,8 @@ frame. <code class="docutils literal notranslate"><span class="pre">&#64;vs.regi
 <span class="n">BRASS</span> <span class="o">=</span> <span class="s2">"#d97706"</span>
 
 
-<span class="nd">@vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="p">(</span><span class="n">per_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">turn</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Drawable</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">speed</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">90.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="nd">@svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">animation</span><span class="p">(</span><span class="n">per_frame</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">turn</span><span class="p">(</span><span class="n">element</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">types</span><span class="o">.</span><span class="n">Drawable</span><span class="p">,</span> <span class="n">seconds</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">speed</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">90.0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Turn about the anchor at *speed* degrees per second."""</span>
     <span class="n">element</span><span class="o">.</span><span class="n">matrix</span> <span class="o">=</span> <span class="n">element</span><span class="o">.</span><span class="n">home</span><span class="o">.</span><span class="n">matrix</span>
     <span class="n">element</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">speed</span> <span class="o">*</span> <span class="n">seconds</span><span class="p">)</span>
@@ -516,14 +516,14 @@ frame. <code class="docutils literal notranslate"><span class="pre">&#64;vs.regi
 </div>
 <p>The scene gives each shape its animation in <code class="docutils literal notranslate"><span class="pre">build</span></code>: the gears turn, and the sign uses the built-in
 <code class="docutils literal notranslate"><span class="pre">wiggle</span></code>. <code class="docutils literal notranslate"><span class="pre">step</span></code> still runs on every frame for anything else, here a clock showing the time.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Workshop</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">class</span><span class="w"> </span><span class="nc">Workshop</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">video</span><span class="o">.</span><span class="n">Scene</span><span class="p">):</span>
     <span class="n">width</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="n">fps</span><span class="p">,</span> <span class="n">duration</span> <span class="o">=</span> <span class="mi">320</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mf">2.0</span>
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">doc</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">PAPER</span><span class="p">)</span>
-        <span class="n">big</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">gear</span><span class="p">(</span><span class="mi">110</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">STEEL</span><span class="p">))</span>
+        <span class="n">big</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">gear</span><span class="p">(</span><span class="mi">110</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">STEEL</span><span class="p">))</span>
         <span class="n">big</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">turn</span><span class="p">(</span><span class="n">speed</span><span class="o">=</span><span class="mi">90</span><span class="p">)</span>
-        <span class="n">small</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">gear</span><span class="p">(</span><span class="mi">185</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">STEEL</span><span class="p">))</span>
+        <span class="n">small</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">paths</span><span class="o">.</span><span class="n">gear</span><span class="p">(</span><span class="mi">185</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">STEEL</span><span class="p">))</span>
         <span class="n">small</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">turn</span><span class="p">(</span><span class="n">speed</span><span class="o">=-</span><span class="mi">160</span><span class="p">)</span>
         <span class="n">sign</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">244</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">BRASS</span><span class="p">)</span>
         <span class="n">sign</span><span class="o">.</span><span class="n">animate</span><span class="o">.</span><span class="n">wiggle</span><span class="p">(</span><span class="n">angle</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">period</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
@@ -605,15 +605,15 @@ and renders video.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../../../_static/documentation_options.js?v=8a7e390f"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=6d11a48d"></script>
-    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
-    <script src="../../../_static/navigation.js?v=d064fb50"></script>
+    <script src="../../../_static/replay.js?v=416ed1e6"></script>
+    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
+    <script src="../../../_static/navigation.js?v=6ccee884"></script>
     </body>
 </html>

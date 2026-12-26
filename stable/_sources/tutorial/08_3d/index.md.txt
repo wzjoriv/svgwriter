@@ -14,8 +14,8 @@ After this module you can:
 | 8.3 | [Layout in 3D](03_layout_3d/index.md) | A pile and a shelf of books, a 3D bar chart of a month of running and a hand of cards |
 | 8.4 | [Project: podium](04_project_podium/index.md) | A science fair podium with medals and names, circled by the camera |
 
-**Needs:** `pip install "vecscript[3d]"`. Builds on the modules before it; the project uses scenes from
-module 7. The [Solar System lesson](https://github.com/wzjoriv/vecscript/tree/main/demos/solar-system-lesson)
+**Needs:** `pip install "pysvgwriter[3d]"`. Builds on the modules before it; the project uses scenes from
+module 7. The [Solar System lesson](https://github.com/wzjoriv/svgwriter/tree/main/demos/solar-system-lesson)
 demo shows 3D planets in a full classroom deck.
 
 Next module: [9 Interactivity](../09_interactivity/index.md).

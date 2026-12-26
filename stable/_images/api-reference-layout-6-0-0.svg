@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="116.033" height="200" viewBox="-8 -8 47.1094 81.2" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="s62e12a_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s62e12a_role-surface { fill:#f4f6f8;stroke:none }
-.s62e12a_role-lettering { fill:#1f2933 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="116.033" height="200" viewBox="-8 -8 47.1094 81.2" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="se970a1_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.se970a1_role-surface { fill:#f4f6f8;stroke:none }
+.se970a1_role-lettering { fill:#1f2933 }</style>
   <g>
-    <path d="M0 8 A8 8 0 0 1 8 0 L23.1094 0 A8 8 0 0 1 31.1094 8 L31.1094 27.2 A8 8 0 0 1 23.1094 35.2 L17.3328 35.2 L10 65.2 L8 35.2 L8 35.2 A8 8 0 0 1 0 27.2 Z" class="s62e12a_role-surface" fill="#f4f6f8" stroke="none"/>
-    <g transform="translate(8 8)" vecscript:component="text_block" vecscript:params="{&quot;text&quot;:&quot;Hi&quot;}" vecscript:hash="ed4d9c08fca24e18">
+    <path d="M0 8 A8 8 0 0 1 8 0 L23.1094 0 A8 8 0 0 1 31.1094 8 L31.1094 27.2 A8 8 0 0 1 23.1094 35.2 L17.3328 35.2 L10 65.2 L8 35.2 L8 35.2 A8 8 0 0 1 0 27.2 Z" class="se970a1_role-surface" fill="#f4f6f8" stroke="none"/>
+    <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Hi&quot;}" svgwriter:hash="ed4d9c08fca24e18">
       <text><tspan x="0" y="15.1469">Hi</tspan></text>
     </g>
   </g>

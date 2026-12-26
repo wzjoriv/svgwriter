@@ -1,26 +1,26 @@
 # 3.4 Themes
 
-**Files:** [`themes.ipynb`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/03_color_and_style/04_themes/themes.ipynb) · [`themes.py`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/03_color_and_style/04_themes/themes.py) · [the lesson folder](https://github.com/wzjoriv/vecscript/tree/main/tutorial/03_color_and_style/04_themes)
+**Files:** [`themes.ipynb`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/03_color_and_style/04_themes/themes.ipynb) · [`themes.py`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/03_color_and_style/04_themes/themes.py) · [the lesson folder](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/03_color_and_style/04_themes)
 
 You will build: one small diagram drawn in every built-in theme, and a sheet showing them all side by side.
 
 Run it from this folder with ``python themes.py``, or open ``themes.ipynb``.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 ```
 
 Instead of colors, give shapes a role such as `as_role("box")` or `as_role("title")`. The theme decides
-how each role looks, so one drawing can wear many looks. Shapes from `vs.paths` come with a role already.
+how each role looks, so one drawing can wear many looks. Shapes from `svg.paths` come with a role already.
 Roles bring effects too: `card` floats on the theme's elevation shadow, so no shadow is drawn by hand.
 
 ```python
 WIDTH, HEIGHT = 320, 220
 
 
-def card(theme: vs.Theme | str = "default", color_scheme: str | None = None) -> vs.Document:
+def card(theme: svg.Theme | str = "default", color_scheme: str | None = None) -> svg.Document:
     """A small diagram drawn only with roles, in one side of a theme."""
-    doc = vs.Document(WIDTH, HEIGHT, theme=theme, color_scheme=color_scheme, background=True)
+    doc = svg.Document(WIDTH, HEIGHT, theme=theme, color_scheme=color_scheme, background=True)
     shown = doc.theme if color_scheme is None else doc.theme.side(color_scheme)
     frame = doc.background.update(rx=12)
     title = doc.text("Pipeline", x=20, y=38).as_role("title")
@@ -32,19 +32,19 @@ def card(theme: vs.Theme | str = "default", color_scheme: str | None = None) -> 
             box.below(caption, gap=34, align="left")
         else:
             box.right_of(previous, gap=28)
-            doc += vs.paths.arrow(previous.center_right + (5, 0), box.center_left - (5, 0), head=6)
+            doc += svg.paths.arrow(previous.center_right + (5, 0), box.center_left - (5, 0), head=6)
         doc.text(label).as_role("text").center = box.center
         previous = box
     dot = frame
     for index in range(3):
-        previous, dot = dot, doc.add(vs.paths.dot(0, 0, 5))
+        previous, dot = dot, doc.add(svg.paths.dot(0, 0, 5))
         if index == 0:
             dot.align(frame, "bottom_left", offset=(21, -23))
         else:
             dot.right_of(previous, gap=6)
     pill = doc.rect(width=80, height=24, rx=12).as_role("shape").align(frame, "bottom_right", offset=(-20, -16))
     doc.text("done").as_role("label").center = pill.center
-    doc.add(vs.paths.star(0, 0, 14, 6)).align(frame, "top_right", offset=(-16, 20))
+    doc.add(svg.paths.star(0, 0, 14, 6)).align(frame, "top_right", offset=(-16, 20))
     return doc
 
 
@@ -118,13 +118,13 @@ the dark sides put a soft halo on `accent`, `sketch` draws outlines with a wobbl
 through their box: `shadow="card"`, `"raised"` or `"overlay"` floats the whole stack.
 
 ```python
-def panel(theme: str) -> vs.Document:
+def panel(theme: str) -> svg.Document:
     """A stack floating on the theme's `raised` elevation, with a glowing accent bar."""
-    doc = vs.Document(theme=theme)
-    doc += vs.VStack(
-        vs.text("Storage").as_role("title"),
-        vs.text("42 GB of 64 GB used").as_role("caption"),
-        vs.rect(width=0, height=8, rx=4).as_role("accent"),
+    doc = svg.Document(theme=theme)
+    doc += svg.VStack(
+        svg.text("Storage").as_role("title"),
+        svg.text("42 GB of 64 GB used").as_role("caption"),
+        svg.rect(width=0, height=8, rx=4).as_role("accent"),
         gap=8, padding=18, align="stretch", shadow="raised", width=220,
     )
     return doc
@@ -139,7 +139,7 @@ panel("dracula")
 :align: center
 ```
 
-Every theme side by side. `vs.themes.list()` names the families, `theme.side("dark")` gives a family's
+Every theme side by side. `svg.themes.list()` names the families, `theme.side("dark")` gives a family's
 dark side and its `label` the name to show (`Noir`, `One Dark`); themes with no dark side of their own
 borrow `default`'s, so each look appears once. A `Grid` (module 6) lays the cards out, four to a row.
 Each card is a whole document, and keeps its own theme on the sheet.
@@ -151,16 +151,16 @@ COLUMNS, GAP = 4, 12
 def looks(names: list[str] | None = None) -> dict[str, tuple[str, str]]:
     """Each distinct look, by label: its theme and side, in registration order."""
     found: dict[str, tuple[str, str]] = {}
-    for name in names or vs.themes.list():
+    for name in names or svg.themes.list():
         for side in ("light", "dark"):
-            found.setdefault(vs.themes.get(name).side(side).label, (name, side))
+            found.setdefault(svg.themes.get(name).side(side).label, (name, side))
     return found
 
 
-def sheet(names: list[str] | None = None) -> vs.Document:
+def sheet(names: list[str] | None = None) -> svg.Document:
     """One card per look in a grid."""
-    doc = vs.Document()
-    doc += vs.Grid(*(card(*look) for look in looks(names).values()), columns=COLUMNS, gap=GAP)
+    doc = svg.Document()
+    doc += svg.Grid(*(card(*look) for look in looks(names).values()), columns=COLUMNS, gap=GAP)
     return doc
 
 

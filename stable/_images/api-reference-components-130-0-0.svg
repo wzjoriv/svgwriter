@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="114.2857" viewBox="-8 -8 56 32" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <g vecscript:component="__docs__.Tag" vecscript:params="{&quot;text&quot;:&quot;Sale&quot;,&quot;parts&quot;:{&quot;plate&quot;:{&quot;fill&quot;:&quot;tomato&quot;}}}" vecscript:hash="b27edebc06927f81">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="114.2857" viewBox="-8 -8 56 32" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <g svgwriter:component="__docs__.Tag" svgwriter:params="{&quot;text&quot;:&quot;Sale&quot;,&quot;parts&quot;:{&quot;plate&quot;:{&quot;fill&quot;:&quot;tomato&quot;}}}" svgwriter:hash="b27edebc06927f81">
     <rect x="0" y="0" width="40" height="16" rx="8" fill="tomato"/>
     <text fill="white" transform="translate(3.9805 13.7188)">Sale</text>
   </g>

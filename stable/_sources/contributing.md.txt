@@ -1,14 +1,14 @@
 # Contributing
 
-How to work on vecscript itself: the development install, the developer commands, the house
-conventions, the rules every public name follows and how closely vecscript follows SVG. For how the
+How to work on svgwriter itself: the development install, the developer commands, the house
+conventions, the rules every public name follows and how closely svgwriter follows SVG. For how the
 package is organized, see {doc}`development/architecture`.
 
 ## Developer tools
 
 Every developer command runs through one entry point, `python scripts/dev.py`, a devkit application
 configured in the `[tool.devkit*]` tables of `pyproject.toml`. The project's own commands live in
-`scripts/vecscript_tools` and sit under `dev.py vecscript`. Add `--help` to any command for its options.
+`scripts/svgwriter_tools` and sit under `dev.py svgwriter`. Add `--help` to any command for its options.
 
 ```console
 $ pip install -e ".[dev,test]"         # a development install from a clone of the repository
@@ -21,11 +21,11 @@ $ python scripts/dev.py --help
 |---|---|
 | `dev.py check` | Lint (ruff), the tests, the docs build with warnings as errors and the project's own checks; exits 1 when a check finds problems, 2 on a usage or config error. `--no-docs` skips the docs. |
 | `dev.py test [tier] [-- pytest args]` | Runs a test tier, memory-capped and logged to `build/test-logs`. |
-| `dev.py vecscript signatures check` | Fails when a generated element `__init__` is out of date; `write` regenerates them. |
-| `dev.py vecscript order check` | Lists modules whose private helpers come before their public names; `write` reorders them, keeping what import time needs above. |
-| `dev.py vecscript typing sources` | Pyright (basic) on the `.py` files: no errors beyond `scripts/vecscript_tools/pyright_baseline.json`. `--update` rewrites the baseline. |
-| `dev.py vecscript typing stubs` | Pyright on the generated `.pyi` files: no errors allowed. |
-| `dev.py vecscript typing tests` | Pyright on the test files: no errors beyond `scripts/vecscript_tools/pyright_baseline_tests.json`. `--update` rewrites the baseline. |
+| `dev.py svgwriter signatures check` | Fails when a generated element `__init__` is out of date; `write` regenerates them. |
+| `dev.py svgwriter order check` | Lists modules whose private helpers come before their public names; `write` reorders them, keeping what import time needs above. |
+| `dev.py svgwriter typing sources` | Pyright (basic) on the `.py` files: no errors beyond `scripts/svgwriter_tools/pyright_baseline.json`. `--update` rewrites the baseline. |
+| `dev.py svgwriter typing stubs` | Pyright on the generated `.pyi` files: no errors allowed. |
+| `dev.py svgwriter typing tests` | Pyright on the test files: no errors beyond `scripts/svgwriter_tools/pyright_baseline_tests.json`. `--update` rewrites the baseline. |
 | `dev.py stub generate` | Writes the `.pyi` stubs (git-ignored; the release workflow builds the shipped ones). `stub check` fails on stale stubs; `stub docstrings` syncs docstrings into hand-written stubs. |
 | `dev.py stub check` | Regenerates the stubs in memory and fails on any `.pyi` that differs (stale) or has no `.py` left (orphan). Run it when an editor shows types that do not match the code: old `.pyi` files beside the sources win over them, and `stub generate` rewrites the stale ones and deletes the orphans. |
 
@@ -68,11 +68,11 @@ a change touches what that job covers (the diagram importers, the Inkscape exten
 | Command | What it does |
 |---|---|
 | `dev.py notebooks build` / `check` | Builds the tutorial notebooks from the `# %%` cell scripts in `tutorial/`, run so outputs are saved; `check` fails when a notebook's cells differ from its script. |
-| `dev.py vecscript demo-notebooks build` / `check` | The same for the demos: `demos/<name>/<name>.ipynb`. |
-| `dev.py vecscript demo-outputs` | The demos' committed outputs (SVG, PDF, PNG, PPTX). |
-| `dev.py vecscript gallery` | Renders each tutorial step's picture and each demo's tile as a PNG (animations as GIF). |
-| `dev.py vecscript snippets` | What the docs' code snippets show: their pictures and printed text. |
-| `dev.py vecscript inkscape-install` | Copies `plugins/inkscape` into Inkscape's user extensions folder (`%APPDATA%/inkscape/extensions/vecscript` on Windows, `~/.config/inkscape/extensions/vecscript` on Linux); `--dry-run` lists the files, `--target DIR` picks another folder. |
+| `dev.py svgwriter demo-notebooks build` / `check` | The same for the demos: `demos/<name>/<name>.ipynb`. |
+| `dev.py svgwriter demo-outputs` | The demos' committed outputs (SVG, PDF, PNG, PPTX). |
+| `dev.py svgwriter gallery` | Renders each tutorial step's picture and each demo's tile as a PNG (animations as GIF). |
+| `dev.py svgwriter snippets` | What the docs' code snippets show: their pictures and printed text. |
+| `dev.py svgwriter inkscape-install` | Copies `plugins/inkscape` into Inkscape's user extensions folder (`%APPDATA%/inkscape/extensions/svgwriter` on Windows, `~/.config/inkscape/extensions/svgwriter` on Linux); `--dry-run` lists the files, `--target DIR` picks another folder. |
 | `dev.py logo` | Renders the logo assets from the source function configured in `[tool.devkit.logo]`. |
 
 ### Documentation
@@ -85,47 +85,47 @@ a change touches what that job covers (the diagram importers, the Inkscape exten
 
 | Command | What it does |
 |---|---|
-| `dev.py vecscript bench` | Times building, writing, parsing, geometry, rendering and exporting. |
-| `dev.py vecscript formats` | Exports the feature drawing to every format, renders each export and round trip, and scores them (`build/formats`). |
-| `dev.py vecscript fetch-suite` | Downloads the W3C SVG 1.1 test suite. |
-| `dev.py vecscript conformance` | Scores round-trip fidelity and rendering against that suite. |
+| `dev.py svgwriter bench` | Times building, writing, parsing, geometry, rendering and exporting. |
+| `dev.py svgwriter formats` | Exports the feature drawing to every format, renders each export and round trip, and scores them (`build/formats`). |
+| `dev.py svgwriter fetch-suite` | Downloads the W3C SVG 1.1 test suite. |
+| `dev.py svgwriter conformance` | Scores round-trip fidelity and rendering against that suite. |
 
 ### Project upkeep
 
 | Command | What it does |
 |---|---|
-| `dev.py version` | Shows, bumps or sets the version in `vecscript/__init__.py`. |
+| `dev.py version` | Shows, bumps or sets the version in `svgwriter/__init__.py`. |
 | `dev.py deps` | Lists what the enabled tools need and prints a ready-to-paste dev extra. |
 
 ## Conventions
 
-- Code lives in the `vecscript` package; modules whose names start with `_` are private and imported only
+- Code lives in the `svgwriter` package; modules whose names start with `_` are private and imported only
   inside their own package. Public names are re-exported with an explicit `__all__`.
 - NumPy-style docstrings with type hints, and runnable examples for public functions.
 - A guide's Python blocks run in order as cells of one notebook, and the docs show under each block what
   the notebook would: printed text, the pictures `show()` draws, and the value of the last bare expression.
-  A block that draws ends with what it shows (`doc`, `doc.show()`, `vs.show(a, b)`); a fragment that draws
+  A block that draws ends with what it shows (`doc`, `doc.show()`, `svg.show(a, b)`); a fragment that draws
   nothing worth showing adds `no-picture` after `python` on its opening fence. `tests/docs/test_snippets.py`
   checks both.
 - Named constants live in `_constants.py` modules.
 - Each module puts its public names first and its private `_helpers` after them. A helper that a
   public name needs while the module loads (a decorator, a default value, a base class, a table of
   handlers) stays above it; when many public names need one, move it to a private module instead.
-  `dev.py vecscript order check` lists modules out of order and `order write` reorders them.
-- The live page of `explore()`, `show()` and `vecscript preview` is plain files, not Python strings: edit
-  `vecscript/tools/_live/assets/page.html`, `page.css` and `page.js`. Python only fills the `{name}`
+  `dev.py svgwriter order check` lists modules out of order and `order write` reorders them.
+- The live page of `explore()`, `show()` and `svgwriter preview` is plain files, not Python strings: edit
+  `svgwriter/tools/_live/assets/page.html`, `page.css` and `page.js`. Python only fills the `{name}`
   places of `page.html` (title, state, controls). The notebook gallery and drawing styles are
   `tools/project/assets/gallery.css` and `tools/widgets/assets/drawing.css`. `asset()` in
-  `vecscript/tools/_assets.py` reads them; `pyproject.toml` ships `tools/**/assets/*`.
+  `svgwriter/tools/_assets.py` reads them; `pyproject.toml` ships `tools/**/assets/*`.
 - Each change has tests next to the code it touches. `tests/` mirrors the package tree: the tests of
-  `vecscript/<sub>/<subsub>/_mod.py` live in `tests/<sub>/<subsub>/test_mod.py` (for example
+  `svgwriter/<sub>/<subsub>/_mod.py` live in `tests/<sub>/<subsub>/test_mod.py` (for example
   `tests/model/elements/text/`, `tests/formats/export/_office/`, `tests/_internal/_color/`), and a file
   that checks several modules sits in the folder where most of it belongs. Folders that test no single
   package are `tests/integration/` (features working together), `tests/demos/`, `tests/docs/`, and the
   `tests/test_*.py` files for the top-level modules. Shared helpers go in the nearest `conftest.py`.
 - Element classes get a generated `__init__` that lists every attribute they take, between
   `# region generated` and `# endregion` markers. Change an attribute group's `__init__` (or
-  `PresentationKeywords`), then run `vecscript signatures write`; a class's own construction code goes
+  `PresentationKeywords`), then run `svgwriter signatures write`; a class's own construction code goes
   after the `# endregion` line inside its `__init__`.
 - One branch per change; pull requests describe the user-visible change and how it was checked.
 
@@ -138,7 +138,7 @@ on arrival.
 
 - **Words.** Full English words; abbreviations only where they are the established spelling (`bbox`, `rgb`,
   `id`, `svg`, `pptx`, `dpi`, `url`, `iri`). `snake_case` for functions, methods, properties and modules,
-  `PascalCase` for classes, `UPPER_CASE` for constants. Common spellings stay short (`vs.mm`, `el.t`).
+  `PascalCase` for classes, `UPPER_CASE` for constants. Common spellings stay short (`svg.mm`, `el.t`).
 - **Property or method.** A property for a side-effect-free value with no arguments (`length`, `bbox`,
   `position`); a method for anything that takes arguments or may fail (`rasterize()`, `stroked()`). A
   property may do real work when it is cached and invalidated on change (`exact_bbox`).
@@ -148,9 +148,9 @@ on arrival.
   element's own coordinates before its transform. Kind: none is the geometry, `visual_` what is painted
   (stroke, markers, filter effects), `exact_` the tight outline from the curves. All four (`bbox`,
   `local_bbox`, `visual_bbox`, `exact_bbox`) are properties, kept per element until anything changes;
-  `vs.ops.exact_bbox(item)` is the function form. Text also keeps a box of its visible characters only (hidden ones left out), cached the same way.
-- **Collections.** Plural module names for catalogs (`vs.paths`, `vs.gradients`, `vs.themes`); inside
-  them, don't repeat the module name (`vs.graphs.draw`, not `draw_graph`).
+  `svg.ops.exact_bbox(item)` is the function form. Text also keeps a box of its visible characters only (hidden ones left out), cached the same way.
+- **Collections.** Plural module names for catalogs (`svg.paths`, `svg.gradients`, `svg.themes`); inside
+  them, don't repeat the module name (`svg.graphs.draw`, not `draw_graph`).
 - **Preset names** name the look, so adjectives are fine (`"dashed"`, `"rounded"`).
 
 ### Mutating or returning a new object
@@ -181,8 +181,8 @@ Methods that return a new element are named as follows:
   type (`as_color`, `as_transform`), like `np.asarray`. `el.as_role` is the one method with the prefix.
 - **`from_<x>()`** classmethods are alternative constructors (`Rect.from_corners`, `Matrix.from_array`).
 
-An element method and its `vs.ops` function share one name and meaning (`el.stroked()` and
-`vs.ops.stroked(item)`); ops take the item first and return path data or arrays.
+An element method and its `svg.ops` function share one name and meaning (`el.stroked()` and
+`svg.ops.stroked(item)`); ops take the item first and return path data or arrays.
 
 ### Positions along a path
 
@@ -191,26 +191,26 @@ forms. The point probe has an empty prefix: `at(t)` and `at_length(d)`, next to 
 
 ### Inputs and keywords
 
-- Flexible inputs are typed with the aliases in `vs.types` (`PointLike`, `ColorLike`, `LengthLike`, ...);
+- Flexible inputs are typed with the aliases in `svg.types` (`PointLike`, `ColorLike`, `LengthLike`, ...);
   where the result type depends on the input form, `typing.overload` sets say so.
 - Never `*args` for coordinates; `*args` is for repeated values such as dash intervals. Lengths accept
-  numbers (user units) or unit values (`3 * vs.mm`); angles are in degrees.
+  numbers (user units) or unit values (`3 * svg.mm`); angles are in degrees.
 - Options are keyword-only. Keyword names are SVG/CSS attribute names in snake_case (`stroke_width`), and
   dashed spellings are accepted where precedent exists. Choice strings are `Literal` types and accept `-`
   or `_`. A Python-keyword clash takes a trailing underscore (`class_`, `in_`).
 
 ### Extending
 
-Every extension point is a `Registry` reached as `vs.registry.<kind>`, with the entry-point group
-`vecscript.<kind>`. Register with `@vs.registry.<kind>` or `vs.registry.<kind>(item, name=...)`; formats
-register by subclassing `Format`, and components (`vs.registry.component`) with `@vs.component` on an
+Every extension point is a `Registry` reached as `svg.registry.<kind>`, with the entry-point group
+`svgwriter.<kind>`. Register with `@svg.registry.<kind>` or `svg.registry.<kind>(item, name=...)`; formats
+register by subclassing `Format`, and components (`svg.registry.component`) with `@svg.component` on an
 element class or a function (any element subclass still saves and reopens as itself, unlisted). There are no ad-hoc `register_x` functions. The plural catalogs
-(`vs.filters`, `vs.effects`, `vs.themes`, ...) are for browsing, registries for extending. See
+(`svg.filters`, `svg.effects`, `svg.themes`, ...) are for browsing, registries for extending. See
 {doc}`development/architecture`.
 
 ### Aliases and renames
 
-Aliases exist only for spellings users will genuinely expect (`vs.circle` for `vs.Circle`, `copy` for
+Aliases exist only for spellings users will genuinely expect (`svg.circle` for `svg.Circle`, `copy` for
 `clone`), never to keep an old name alive.
 
 Before 3.0 a breaking rename is allowed only when a name breaks this policy, it happens outright with no
@@ -226,16 +226,16 @@ alias, and it is listed in the release notes. From 3.0:
 
 ## Conformance
 
-vecscript is measured against the W3C SVG 1.1 Second Edition test suite (526 files):
+svgwriter is measured against the W3C SVG 1.1 Second Edition test suite (526 files):
 
 ```console
-$ python scripts/dev.py vecscript fetch-suite
-$ python scripts/dev.py vecscript conformance --report build/conformance/report.md
+$ python scripts/dev.py svgwriter fetch-suite
+$ python scripts/dev.py svgwriter conformance --report build/conformance/report.md
 ```
 
 **Round-trip fidelity: 388 / 389.** Each file is parsed, written back, and both versions are rendered
 by skia; the pictures must match. The one difference is a namespace test where skia ignores XML
-namespaces and vecscript's output is the correct one. Files skia cannot read and out-of-scope files are excluded.
+namespaces and svgwriter's output is the correct one. Files skia cannot read and out-of-scope files are excluded.
 
 **Rendering: 360 / 381 (94 %)** against the reference PNGs. A test passes when at most 1 % of its
 pixels differ. The suite's `$Revision$` label and `DRAFT` watermark are bookkeeping, often newer than
@@ -269,7 +269,7 @@ ICC color profiles (`<color-profile>`, `icc-color(...)`, profiled images) go thr
 `color-prof-01-f` passes.
 
 Many of the remaining misses differ by 1-5 % in text: the suite sets its labels in its own SVG font,
-which vecscript draws with the nearest installed sans-serif face.
+which svgwriter draws with the nearest installed sans-serif face.
 
 ### Out of scope
 

@@ -84,7 +84,7 @@
       old.replaceWith(script);
     }
     try { if (typeof addCopyButtonToCodeCells === "function") addCopyButtonToCodeCells(); } catch (error) { /* buttons are optional */ }
-    if (window.vecscriptReplay) window.vecscriptReplay(scope);
+    if (window.svgwriterReplay) window.svgwriterReplay(scope);
     if (window.MathJax && window.MathJax.typesetPromise) window.MathJax.typesetPromise([scope]);
     watchSections();
   };
@@ -120,7 +120,7 @@
       }
       if (!swap(next, url)) throw new Error("unexpected page");
       scrollFor(url, state);
-      document.dispatchEvent(new CustomEvent("vecscript:page", { detail: { url: url.href } }));
+      document.dispatchEvent(new CustomEvent("svgwriter:page", { detail: { url: url.href } }));
     } catch (error) {
       location.href = url.href;
     }

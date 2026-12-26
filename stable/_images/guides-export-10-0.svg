@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="100" viewBox="0 0 200 100" version="1.1">
-  <style type="text/css">.se274d0_filtered-1{filter:url(#se274d0_filter1)}</style>
-  <style id="se274d0_vecscript-theme" type="text/css">.se274d0_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
+  <style type="text/css">.s70b3f0_filtered-1{filter:url(#s70b3f0_filter1)}</style>
+  <style id="s70b3f0_svgwriter-theme" type="text/css">.s70b3f0_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }</style>
   <defs>
-    <filter id="se274d0_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="se274d0_feGaussianBlur1" in="SourceAlpha" stdDeviation="2" result="feGaussianBlur1-out"/>
-      <feOffset id="se274d0_feOffset1" in="feGaussianBlur1-out" dx="2" dy="2" result="feOffset1-out"/>
-      <feFlood id="se274d0_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="se274d0_role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="se274d0_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
+    <filter id="s70b3f0_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s70b3f0_feGaussianBlur1" in="SourceAlpha" stdDeviation="2" result="feGaussianBlur1-out"/>
+      <feOffset id="s70b3f0_feOffset1" in="feGaussianBlur1-out" dx="2" dy="2" result="feOffset1-out"/>
+      <feFlood id="s70b3f0_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s70b3f0_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="s70b3f0_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
   </defs>
-  <rect x="10" y="10" width="80" height="50" rx="8" fill="teal" class="se274d0_filtered-1"/>
+  <rect x="10" y="10" width="80" height="50" rx="8" fill="teal" class="s70b3f0_filtered-1"/>
 </svg>

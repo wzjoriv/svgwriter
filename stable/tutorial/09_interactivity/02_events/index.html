@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>9.2 Events - vecscript</title>
+        <title>9.2 Events - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">vecscript</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">vecscript</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">0.1.0</span>
-  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">2.52.0</span>
+  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/09_interactivity/02_events/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/09_interactivity/02_events/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/09_interactivity/02_events/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/09_interactivity/02_events/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,18 +491,18 @@
         <article role="main" id="furo-main-content">
           <section id="events">
 <span id="92-events"></span><h1>9.2 Events<a class="headerlink" href="#events" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/09_interactivity/02_events/events.ipynb"><code class="docutils literal notranslate"><span class="pre">events.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/09_interactivity/02_events/events.py"><code class="docutils literal notranslate"><span class="pre">events.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/09_interactivity/02_events">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/09_interactivity/02_events/events.ipynb"><code class="docutils literal notranslate"><span class="pre">events.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/09_interactivity/02_events/events.py"><code class="docutils literal notranslate"><span class="pre">events.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/09_interactivity/02_events">the lesson folder</a></p>
 <p>You will build: a little control panel whose buttons switch a lamp on and off when clicked and change when
 the pointer is over them, checked frame by frame in Python, and saved as an SVG that reacts in a browser.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">events.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">events.ipynb</span></code>. Open the saved <code class="docutils literal notranslate"><span class="pre">02_panel.svg</span></code>
 in a browser and click the buttons.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 </pre></div>
 </div>
 <p>The panel: two buttons on the left and a lamp on the right, all drawn as usual. The lamp starts dim. Each
 label lets the pointer through (<code class="docutils literal notranslate"><span class="pre">pointer_events=&quot;none&quot;</span></code>), so a click on the word reaches its button.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">FONT</span> <span class="o">=</span> <span class="s2">"Arial, Helvetica, sans-serif"</span>
-<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">260</span><span class="p">,</span> <span class="mi">130</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">260</span><span class="p">,</span> <span class="mi">130</span><span class="p">)</span>
 <span class="n">panel</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">260</span><span class="p">,</span> <span class="mi">130</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f8fafc"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#cbd5e1"</span><span class="p">)</span>
 <span class="n">on</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">22</span><span class="p">,</span> <span class="mi">96</span><span class="p">,</span> <span class="mi">36</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#2563eb"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"on"</span><span class="p">)</span>
 <span class="n">off</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">24</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">96</span><span class="p">,</span> <span class="mi">36</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#64748b"</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"off"</span><span class="p">)</span>
@@ -527,11 +527,11 @@ plays them by itself.</p>
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">interact.hover</span></code> gives a style that holds only while the pointer is over a shape. <code class="docutils literal notranslate"><span class="pre">interact.button()</span></code> is a
-ready-made bundle that dims a shape under the pointer and flashes it when pressed; <code class="docutils literal notranslate"><span class="pre">&#64;vs.registry.interaction</span></code>
+ready-made bundle that dims a shape under the pointer and flashes it when pressed; <code class="docutils literal notranslate"><span class="pre">&#64;svg.registry.interaction</span></code>
 adds bundles of your own.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">on</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">hover</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"#1d4ed8"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#93c5fd"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="n">off</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">button</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interaction</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">interaction</span><span class="o">.</span><span class="n">list</span><span class="p">())</span>
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>['hover', 'button', 'highlight', 'elevate', 'brighten', 'underline', 'halo', 'reveal', 'lift', 'zoom', 'tilt', 'scrub']
@@ -546,7 +546,7 @@ click the lamp is dim; with the pointer resting on “On” the button shows its
           <span class="n">doc</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="p">[(</span><span class="n">on</span><span class="p">,</span> <span class="s2">"click"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)]),</span>
           <span class="n">doc</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="n">events</span><span class="o">=</span><span class="p">[(</span><span class="n">on</span><span class="p">,</span> <span class="s2">"click"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="n">off</span><span class="p">,</span> <span class="s2">"click"</span><span class="p">,</span> <span class="mi">2</span><span class="p">)])]</span>
 <span class="nb">print</span><span class="p">([</span><span class="n">frame</span><span class="p">[</span><span class="s2">"lamp"</span><span class="p">]</span><span class="o">.</span><span class="n">opacity</span> <span class="k">for</span> <span class="n">frame</span> <span class="ow">in</span> <span class="n">frames</span><span class="p">])</span>
-<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="o">*</span><span class="n">frames</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="o">*</span><span class="n">frames</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[0.25, 0.25, 1.0, 0.25]
@@ -610,15 +610,15 @@ sliders and buttons beside a drawing.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../../../_static/documentation_options.js?v=8a7e390f"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=6d11a48d"></script>
-    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
-    <script src="../../../_static/navigation.js?v=d064fb50"></script>
+    <script src="../../../_static/replay.js?v=416ed1e6"></script>
+    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
+    <script src="../../../_static/navigation.js?v=6ccee884"></script>
     </body>
 </html>

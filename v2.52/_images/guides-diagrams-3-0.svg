@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="536" height="90" viewBox="0 0 536 90" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="scd4dc3_svgwriter-theme" type="text/css">.scd4dc3_role-lettering { fill:#1f2933 }</style>
+  <defs>
+    <marker id="scd4dc3_marker3" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <polygon points="0,0 10,5 0,10" fill="#1e1e1e"/>
+    </marker>
+  </defs>
+  <g>
+    <svg x="0" y="0" width="260" height="90" viewBox="0 0 260 90" version="1.1">
+      <defs>
+        <marker id="scd4dc3_marker1" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <polygon points="0,0 10,5 0,10" fill="#1e1e1e"/>
+        </marker>
+      </defs>
+      <rect id="scd4dc3_rect1" x="10" y="25" width="80" height="40" rx="6" fill="#a5d8ff" stroke="#1e1e1e"/>
+      <text font-size="14" text-anchor="middle" transform="translate(49.9761 50.0039)" class="scd4dc3_role-lettering" fill="#1f2933">Ask</text>
+      <ellipse id="scd4dc3_ellipse1" cx="0" cy="0" rx="40" ry="22" fill="#b2f2bb" stroke="#1e1e1e" transform="translate(210 45)"/>
+      <path d="M90 45 L170 45" marker-end="url(#scd4dc3_marker3)" fill="none" stroke="#1e1e1e" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#scd4dc3_rect1" inkscape:connection-end="#scd4dc3_ellipse1"/>
+      <text transform="translate(117.8203 37.6797)" class="scd4dc3_role-lettering" fill="#1f2933">yes</text>
+    </svg>
+    <svg x="276" y="0" width="260" height="90" viewBox="0 0 260 90" version="1.1">
+      <defs>
+        <marker id="scd4dc3_marker2" viewBox="0 0 10 10" refX="7.7639" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <polygon points="0,0 10,5 0,10" fill="#1e1e1e"/>
+        </marker>
+      </defs>
+      <rect id="scd4dc3_rect1-2" x="10" y="25" width="80" height="40" rx="6" fill="#a5d8ff" stroke="#1e1e1e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="49.9761" y="50.0039" xml:space="preserve" fill="#1f2933" font-family="Helvetica, Arial, sans-serif" font-size="14" text-anchor="middle">Ask</text>
+      <path d="M90 45 L170 45" marker-end="url(#scd4dc3_marker2)" fill="none" stroke="#1e1e1e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" inkscape:connector-type="polyline" inkscape:connector-curvature="0" inkscape:connection-start="#scd4dc3_rect1-2" inkscape:connection-end="#scd4dc3_ellipse1-2"/>
+      <text x="130.2695" y="37.6797" xml:space="preserve" fill="#1f2933" font-family="Helvetica, Arial, sans-serif" font-size="16" text-anchor="middle">yes</text>
+      <ellipse id="scd4dc3_ellipse1-2" cx="210" cy="45" rx="40" ry="22" fill="#b2f2bb" stroke="#1e1e1e" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </g>
+</svg>

@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="140" viewBox="0 0 360 140" version="1.1">
-  <style id="s5f2338_vecscript-theme" type="text/css">.s5f2338_role-body { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:12px;font-weight:400 }
-.s5f2338_role-heading-1 { fill:#0f766e;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:60.75px;font-weight:700 }
-.s5f2338_role-heading-3 { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:27px;font-weight:700 }</style>
-  <text x="12" y="62" class="s5f2338_role-heading-1" fill="#0f766e" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="60.75px" font-weight="700">Bold claim</text>
-  <text x="12" y="100" class="s5f2338_role-heading-3" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="27px" font-weight="700">Supporting point</text>
-  <text x="12" y="126" class="s5f2338_role-body" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12px" font-weight="400">Details in body text.</text>
+  <style id="s841c7a_svgwriter-theme" type="text/css">.s841c7a_role-body { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:12px;font-weight:400 }
+.s841c7a_role-heading-1 { fill:#0f766e;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:60.75px;font-weight:700 }
+.s841c7a_role-heading-3 { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:27px;font-weight:700 }</style>
+  <text x="12" y="62" class="s841c7a_role-heading-1" fill="#0f766e" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="60.75px" font-weight="700">Bold claim</text>
+  <text x="12" y="100" class="s841c7a_role-heading-3" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="27px" font-weight="700">Supporting point</text>
+  <text x="12" y="126" class="s841c7a_role-body" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12px" font-weight="400">Details in body text.</text>
 </svg>

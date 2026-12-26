@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Errors - vecscript</title>
+        <title>Errors - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">vecscript</div></a>
+      <a href="../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">vecscript</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">0.1.0</span>
-  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">2.52.0</span>
+  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/reference/errors.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/reference/errors.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/reference/errors.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/reference/errors.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,49 +491,49 @@
         <article role="main" id="furo-main-content">
           <section id="errors">
 <h1>Errors<a class="headerlink" href="#errors" title="Link to this heading">¶</a></h1>
-<p>Every error vecscript raises on purpose lives in <code class="docutils literal notranslate"><span class="pre">vecscript.errors</span></code> (<code class="docutils literal notranslate"><span class="pre">vs.errors.ThemeError</span></code>, …). Each
+<p>Every error svgwriter raises on purpose lives in <code class="docutils literal notranslate"><span class="pre">svgwriter.errors</span></code> (<code class="docutils literal notranslate"><span class="pre">svg.errors.ThemeError</span></code>, …). Each
 subclasses the built-in exception a caller would expect, so <code class="docutils literal notranslate"><span class="pre">except</span> <span class="pre">ValueError</span></code> keeps working.</p>
-<p id="module-vecscript.errors">Every error vecscript raises on purpose, in one place: <code class="docutils literal notranslate"><span class="pre">vs.errors.&lt;Name&gt;</span></code>.</p>
+<p id="module-svgwriter.errors">Every error svgwriter raises on purpose, in one place: <code class="docutils literal notranslate"><span class="pre">svg.errors.&lt;Name&gt;</span></code>.</p>
 <p>Each subclasses the built-in exception a caller would expect (<code class="docutils literal notranslate"><span class="pre">ValueError</span></code> for bad values, <code class="docutils literal notranslate"><span class="pre">KeyError</span></code>
 for failed lookups, <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code> and <code class="docutils literal notranslate"><span class="pre">TypeError</span></code> for misspelled names), so <code class="docutils literal notranslate"><span class="pre">except</span> <span class="pre">ValueError</span></code>
 keeps working.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">vs</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"papr"</span><span class="p">)</span>
-<span class="gp">... </span><span class="k">except</span> <span class="n">vs</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">UnknownNameError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"papr"</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">except</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">UnknownNameError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="vm">__module__</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
-<span class="go">vecscript.errors unknown theme 'papr'; did you mean 'paper'? (vs.registry.theme adds one)</span>
+<span class="go">svgwriter.errors unknown theme 'papr'; did you mean 'paper'? (svg.registry.theme adds one)</span>
 </pre></div>
 </div>
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.ClipboardError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ClipboardError</span></span><a class="headerlink" href="#vecscript.errors.ClipboardError" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.ClipboardError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ClipboardError</span></span><a class="headerlink" href="#svgwriter.errors.ClipboardError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></a></p>
 <p>The system clipboard can’t be used: no display, no clipboard program, or another program holds it.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">issubclass</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">ClipboardError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">issubclass</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">ClipboardError</span><span class="p">,</span> <span class="ne">RuntimeError</span><span class="p">)</span>
 <span class="go">True</span>
 </pre></div>
 </div>
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.ComponentWarning">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ComponentWarning</span></span><a class="headerlink" href="#vecscript.errors.ComponentWarning" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.ComponentWarning">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ComponentWarning</span></span><a class="headerlink" href="#svgwriter.errors.ComponentWarning" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#UserWarning" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">UserWarning</span></code></a></p>
 <p>A component that could not be saved or opened as itself, so plain SVG was used instead.</p>
 <p>The drawing is never lost: the plain elements show exactly what was saved. The message says which class
 it was and what brings it back (usually importing the module that defines it).</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">text</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'&lt;svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2"&gt;'</span>
-<span class="gp">... </span>        <span class="s1">'&lt;g vecscript:component="missing.Badge" vecscript:params="</span><span class="si">{}</span><span class="s1">"/&gt;&lt;/svg&gt;'</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">text</span> <span class="o">=</span> <span class="p">(</span><span class="s1">'&lt;svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2"&gt;'</span>
+<span class="gp">... </span>        <span class="s1">'&lt;g svgwriter:component="missing.Badge" svgwriter:params="</span><span class="si">{}</span><span class="s1">"/&gt;&lt;/svg&gt;'</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">caught</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"always"</span><span class="p">)</span>
-<span class="gp">... </span>    <span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="o">.</span><span class="n">from_string</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">type</span><span class="p">(</span><span class="n">doc</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="n">caught</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">category</span><span class="o">.</span><span class="vm">__name__</span>
 <span class="go">('Group', 'ComponentWarning')</span>
 </pre></div>
@@ -544,23 +544,23 @@ it was and what brings it back (usually importing the module that defines it).</
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.DiagramToolError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DiagramToolError</span></span><a class="headerlink" href="#vecscript.errors.DiagramToolError" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.DiagramToolError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DiagramToolError</span></span><a class="headerlink" href="#svgwriter.errors.DiagramToolError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></a></p>
 <p>A diagram tool (Graphviz, Mermaid, PlantUML, D2, LaTeX) is missing or rejected the input.</p>
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.DuplicateIdWarning">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DuplicateIdWarning</span></span><a class="headerlink" href="#vecscript.errors.DuplicateIdWarning" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.DuplicateIdWarning">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">DuplicateIdWarning</span></span><a class="headerlink" href="#svgwriter.errors.DuplicateIdWarning" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#UserWarning" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">UserWarning</span></code></a></p>
 <p>An added element carries an id that another element of the document already holds.</p>
 <p>The file then holds the id twice, and <code class="docutils literal notranslate"><span class="pre">#id</span></code> references and <code class="docutils literal notranslate"><span class="pre">get_element_by_id</span></code> find the first. A copy
 (<code class="docutils literal notranslate"><span class="pre">el.copy()</span></code>) gets a fresh id by itself; elements made with <code class="docutils literal notranslate"><span class="pre">id=</span></code> keep theirs as given.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"tile"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">caught</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"always"</span><span class="p">)</span>
@@ -576,59 +576,59 @@ it was and what brings it back (usually importing the module that defines it).</
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.ExportLossWarning">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ExportLossWarning</span></span><a class="headerlink" href="#vecscript.errors.ExportLossWarning" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.ExportLossWarning">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ExportLossWarning</span></span><a class="headerlink" href="#svgwriter.errors.ExportLossWarning" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#UserWarning" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">UserWarning</span></code></a></p>
 <p>What a format could not keep, said once per export: effects drawn as images, things dropped.</p>
 <p>One warning lists every loss of the export, grouped and counted, so a filter <code class="docutils literal notranslate"><span class="pre">warnings.filterwarnings(</span>
-<span class="pre">&quot;ignore&quot;,</span> <span class="pre">category=vs.errors.ExportLossWarning)</span></code> silences exactly these reports.</p>
+<span class="pre">&quot;ignore&quot;,</span> <span class="pre">category=svg.errors.ExportLossWarning)</span></code> silences exactly these reports.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"b"</span><span class="p">)</span><span class="o">.</span><span class="n">interact</span><span class="o">.</span><span class="n">hover</span><span class="p">(</span><span class="n">fill</span><span class="o">=</span><span class="s2">"red"</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">caught</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"always"</span><span class="p">)</span>
 <span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">export</span><span class="p">(</span><span class="s2">"pdf"</span><span class="p">)</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">message</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">caught</span> <span class="k">if</span> <span class="n">w</span><span class="o">.</span><span class="n">category</span> <span class="ow">is</span> <span class="n">vs</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">ExportLossWarning</span><span class="p">]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="p">[</span><span class="nb">str</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">message</span><span class="p">)</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">caught</span> <span class="k">if</span> <span class="n">w</span><span class="o">.</span><span class="n">category</span> <span class="ow">is</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">ExportLossWarning</span><span class="p">]</span>
 <span class="go">['pdf: 1 hover interaction dropped (resting state)']</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <div class="snippet-inline"><svg style="width: 120px; height: auto" role="img" aria-label="What the code above draws" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" version="1.1">
-  <style id="sf11fea_vecscript-hover" type="text/css">#sf11fea_b:hover { fill:red !important }</style>
-  <rect id="sf11fea_b" x="0" y="0" width="10" height="10"/>
+  <style id="saf93c9_svgwriter-hover" type="text/css">#saf93c9_b:hover { fill:red !important }</style>
+  <rect id="saf93c9_b" x="0" y="0" width="10" height="10"/>
 </svg>
 </div></figure>
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.FFmpegError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FFmpegError</span></span><a class="headerlink" href="#vecscript.errors.FFmpegError" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.FFmpegError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FFmpegError</span></span><a class="headerlink" href="#svgwriter.errors.FFmpegError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></a></p>
 <p><code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code> ran but failed; the message carries the exit status and the tail of its error output.</p>
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.FFmpegNotFoundError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FFmpegNotFoundError</span></span><a class="headerlink" href="#vecscript.errors.FFmpegNotFoundError" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.FFmpegNotFoundError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FFmpegNotFoundError</span></span><a class="headerlink" href="#svgwriter.errors.FFmpegNotFoundError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></a></p>
 <p><code class="docutils literal notranslate"><span class="pre">ffmpeg</span></code> is not installed or not on <code class="docutils literal notranslate"><span class="pre">PATH</span></code>.</p>
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.FollowCycleError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FollowCycleError</span></span><a class="headerlink" href="#vecscript.errors.FollowCycleError" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.FollowCycleError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FollowCycleError</span></span><a class="headerlink" href="#svgwriter.errors.FollowCycleError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
 <p>Elements set to follow each other in a loop (a kept placement or connector that ends up following itself).</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">_</span> <span class="o">=</span> <span class="n">b</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="s2">"center_left"</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s2">"center_right"</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">a</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="s2">"center_left"</span><span class="p">,</span> <span class="n">to</span><span class="o">=</span><span class="s2">"center_right"</span><span class="p">,</span> <span class="n">keep</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="gp">... </span><span class="k">except</span> <span class="n">vs</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">FollowCycleError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<span class="gp">... </span><span class="k">except</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">FollowCycleError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
 <span class="go">&lt;rect&gt; follows itself through &lt;rect&gt;; drop keep=True on one of them</span>
 </pre></div>
@@ -640,15 +640,15 @@ it was and what brings it back (usually importing the module that defines it).</
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.FollowWarning">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FollowWarning</span></span><a class="headerlink" href="#vecscript.errors.FollowWarning" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.FollowWarning">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">FollowWarning</span></span><a class="headerlink" href="#svgwriter.errors.FollowWarning" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#UserWarning" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">UserWarning</span></code></a></p>
 <p>Something an element follows (a connector’s end, a kept placement’s target) left its document.</p>
 <p>The follower stays where it was drawn last; give it a new end or place it again.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">wire</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">doc</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
@@ -667,16 +667,16 @@ it was and what brings it back (usually importing the module that defines it).</
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.HostError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">HostError</span></span><a class="reference internal" href="../_modules/vecscript/_internal/_errors.html#HostError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#vecscript.errors.HostError" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.HostError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">HostError</span></span><a class="reference internal" href="../_modules/svgwriter/_internal/_errors.html#HostError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#svgwriter.errors.HostError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">RuntimeError</span></code></a></p>
 <p>An action run from another application (an Inkscape extension, …) that failed; the message is for its user.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">vecscript.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">host</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.tools</span><span class="w"> </span><span class="kn">import</span> <span class="n">host</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="n">host</span><span class="o">.</span><span class="n">parse_options</span><span class="p">(</span><span class="s2">"dpi"</span><span class="p">)</span>
-<span class="gp">... </span><span class="k">except</span> <span class="n">vs</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">HostError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<span class="gp">... </span><span class="k">except</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">HostError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
 <span class="go">option 'dpi' needs the form name=value</span>
 </pre></div>
@@ -684,8 +684,8 @@ it was and what brings it back (usually importing the module that defines it).</
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.LayoutOverflowWarning">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LayoutOverflowWarning</span></span><a class="headerlink" href="#vecscript.errors.LayoutOverflowWarning" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.LayoutOverflowWarning">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">LayoutOverflowWarning</span></span><a class="headerlink" href="#svgwriter.errors.LayoutOverflowWarning" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#UserWarning" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">UserWarning</span></code></a></p>
 <p>Children of a layout with a fixed width or height that need more room than it has, said once per layout.</p>
 <p>The children still draw, past the layout’s edge (reaching into the padding is not overflow, and a clipped
@@ -694,10 +694,10 @@ message names the layout, the size the children
 need and the size it was given; shrink or wrap the children, lower the gap, or give the layout more room.</p>
 <p class="rubric">Examples</p>
 <div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">with</span> <span class="n">warnings</span><span class="o">.</span><span class="n">catch_warnings</span><span class="p">(</span><span class="n">record</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">caught</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"always"</span><span class="p">)</span>
-<span class="gp">... </span>    <span class="n">row</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">vs</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">50</span><span class="p">))</span>
+<span class="gp">... </span>    <span class="n">row</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">50</span><span class="p">))</span>
 <span class="gp">... </span>    <span class="n">_</span> <span class="o">=</span> <span class="n">row</span><span class="o">.</span><span class="n">bbox</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">print</span><span class="p">(</span><span class="n">caught</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">message</span><span class="p">)</span>
 <span class="go">HStack overflows its width: the children need 60 but it is 50</span>
@@ -709,26 +709,26 @@ need and the size it was given; shrink or wrap the children, lower the gap, or g
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.OfficeExtraError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OfficeExtraError</span></span><a class="headerlink" href="#vecscript.errors.OfficeExtraError" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.OfficeExtraError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OfficeExtraError</span></span><a class="headerlink" href="#svgwriter.errors.OfficeExtraError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ImportError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ImportError</span></code></a></p>
-<p>The library for an Office format is not installed (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;vecscript[office]&quot;</span></code>).</p>
+<p>The library for an Office format is not installed (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[office]&quot;</span></code>).</p>
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.OtherDocumentError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OtherDocumentError</span></span><a class="headerlink" href="#vecscript.errors.OtherDocumentError" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.OtherDocumentError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">OtherDocumentError</span></span><a class="headerlink" href="#svgwriter.errors.OtherDocumentError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
 <p>An element added to one document while it already lives in another; add a clone instead.</p>
 <p>Definitions (gradients, filters, markers, …) are shared between documents by reference, but a
 drawn element lives in one place.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">first</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">first</span><span class="p">,</span> <span class="n">second</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">dot</span> <span class="o">=</span> <span class="n">first</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="n">second</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">dot</span><span class="p">)</span>
-<span class="gp">... </span><span class="k">except</span> <span class="n">vs</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">OtherDocumentError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<span class="gp">... </span><span class="k">except</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">OtherDocumentError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
 <span class="go">&lt;circle&gt; is already in another document; add circle.clone() for a copy, or remove it from the other document first</span>
 </pre></div>
@@ -743,8 +743,8 @@ drawn element lives in one place.</p>
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.PathSyntaxError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PathSyntaxError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#vecscript.errors.PathSyntaxError" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.PathSyntaxError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">PathSyntaxError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">message</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#svgwriter.errors.PathSyntaxError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
 <p>Malformed path data; records where in the text parsing failed.</p>
 <dl class="field-list simple">
@@ -756,10 +756,10 @@ drawn element lives in one place.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">vs</span><span class="o">.</span><span class="n">PathData</span><span class="p">(</span><span class="s2">"L1 1"</span><span class="p">)</span>
-<span class="gp">... </span><span class="k">except</span> <span class="n">vs</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">PathSyntaxError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">PathData</span><span class="p">(</span><span class="s2">"L1 1"</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">except</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">PathSyntaxError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
 <span class="go">path data must start with a moveto at offset 0</span>
 </pre></div>
@@ -767,31 +767,31 @@ drawn element lives in one place.</p>
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.ProjectError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProjectError</span></span><a class="headerlink" href="#vecscript.errors.ProjectError" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.ProjectError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ProjectError</span></span><a class="headerlink" href="#svgwriter.errors.ProjectError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
 <p>A project file is missing or invalid, or its entry cannot be loaded; the message names the file.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">issubclass</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">ProjectError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">issubclass</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">ProjectError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span>
 <span class="go">True</span>
 </pre></div>
 </div>
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.RelativeLengthError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RelativeLengthError</span></span><a class="headerlink" href="#vecscript.errors.RelativeLengthError" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.RelativeLengthError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">RelativeLengthError</span></span><a class="headerlink" href="#svgwriter.errors.RelativeLengthError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
 <p>A percentage length read where there is no viewport to resolve it against.</p>
 <p>Percentages resolve against the nearest sized viewport: a <code class="docutils literal notranslate"><span class="pre">Document</span></code> or nested <code class="docutils literal notranslate"><span class="pre">&lt;svg&gt;</span></code> with a
 <code class="docutils literal notranslate"><span class="pre">width</span></code> and <code class="docutils literal notranslate"><span class="pre">height</span></code> or a <code class="docutils literal notranslate"><span class="pre">viewBox</span></code>. A detached element, or one in an auto-sized document, has
 none. Box properties (<code class="docutils literal notranslate"><span class="pre">bbox</span></code> and the rest) return None for such elements instead of raising.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">vs</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"50%"</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">to_path</span><span class="p">()</span>
-<span class="gp">... </span><span class="k">except</span> <span class="n">vs</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">RelativeLengthError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"50%"</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">to_path</span><span class="p">()</span>
+<span class="gp">... </span><span class="k">except</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">RelativeLengthError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
 <span class="go">50% needs a viewport to resolve against; add the element to a document with a width and height (or a viewBox), or give an absolute length</span>
 </pre></div>
@@ -799,15 +799,15 @@ none. Box properties (<code class="docutils literal notranslate"><span class="pr
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.SvgParseError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SvgParseError</span></span><a class="headerlink" href="#vecscript.errors.SvgParseError" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.SvgParseError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SvgParseError</span></span><a class="headerlink" href="#svgwriter.errors.SvgParseError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
 <p>Malformed SVG input or, when strict, unsupported content.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">vs</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s2">"&lt;svg"</span><span class="p">)</span>
-<span class="gp">... </span><span class="k">except</span> <span class="n">vs</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">SvgParseError</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">io</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="s2">"&lt;svg"</span><span class="p">)</span>
+<span class="gp">... </span><span class="k">except</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">SvgParseError</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"malformed"</span><span class="p">)</span>
 <span class="go">malformed</span>
 </pre></div>
@@ -815,29 +815,29 @@ none. Box properties (<code class="docutils literal notranslate"><span class="pr
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.SceneError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SceneError</span></span><a class="headerlink" href="#vecscript.errors.SceneError" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.SceneError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">SceneError</span></span><a class="headerlink" href="#svgwriter.errors.SceneError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
 <p>A source defines no scene, or no scene with a requested name.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">issubclass</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">SceneError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">issubclass</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">SceneError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)</span>
 <span class="go">True</span>
 </pre></div>
 </div>
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.ThemeError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ThemeError</span></span><a class="headerlink" href="#vecscript.errors.ThemeError" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.ThemeError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">ThemeError</span></span><a class="headerlink" href="#svgwriter.errors.ThemeError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
 <p>A theme that cannot be resolved: an unknown role or reference, a cycle, or a malformed value.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">vecscript.model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Palette</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">svgwriter.model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Palette</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="n">Palette</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="s2">"</span><span class="si">{palette.b}</span><span class="s2">"</span><span class="p">})</span>
-<span class="gp">... </span><span class="k">except</span> <span class="n">vs</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">ThemeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<span class="gp">... </span><span class="k">except</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">ThemeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
 <span class="go">palette.a: unknown reference {palette.b}</span>
 </pre></div>
@@ -845,8 +845,8 @@ none. Box properties (<code class="docutils literal notranslate"><span class="pr
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.UnknownAttributeError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UnknownAttributeError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">owner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">members</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#vecscript.errors.UnknownAttributeError" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.UnknownAttributeError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UnknownAttributeError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">owner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">members</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#svgwriter.errors.UnknownAttributeError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#AttributeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AttributeError</span></code></a></p>
 <p>An attribute that is neither a Python member nor a known SVG attribute.</p>
 <p>The “did you mean” suggestion is computed only when the message is shown,
@@ -861,24 +861,24 @@ so <code class="docutils literal notranslate"><span class="pre">getattr(element,
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">vs</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">widht</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">widht</span>
 <span class="gp">... </span><span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="s2">"did you mean 'width'?"</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">))</span>
 <span class="go">True</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">vs</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A"</span><span class="p">)</span><span class="o">.</span><span class="n">fade_out</span><span class="p">()</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A"</span><span class="p">)</span><span class="o">.</span><span class="n">fade_out</span><span class="p">()</span>
 <span class="gp">... </span><span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">": "</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
 <span class="go">fade_out is an animation; use element.animate.fade_out(...)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">vs</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A"</span><span class="p">)</span><span class="o">.</span><span class="n">text</span> <span class="o">=</span> <span class="s2">"B"</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"A"</span><span class="p">)</span><span class="o">.</span><span class="n">text</span> <span class="o">=</span> <span class="s2">"B"</span>
 <span class="gp">... </span><span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
 <span class="go">Text has no attribute 'text'; use 'text_content' to read or set it</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">vs</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">move_to</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
 <span class="gp">... </span><span class="k">except</span> <span class="ne">AttributeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="n">error</span><span class="p">)</span>
 <span class="go">Rect has no method 'move_to'; use place(...) to move it</span>
@@ -887,9 +887,9 @@ so <code class="docutils literal notranslate"><span class="pre">getattr(element,
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.UnknownKeywordError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UnknownKeywordError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">owner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">members</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#vecscript.errors.UnknownKeywordError" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="#vecscript.errors.UnknownAttributeError" title="vecscript.errors.UnknownAttributeError"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnknownAttributeError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TypeError</span></code></a></p>
+<dt class="sig sig-object py" id="svgwriter.errors.UnknownKeywordError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UnknownKeywordError</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">owner</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span></em>, <em class="sig-param"><span class="n"><span class="pre">members</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#svgwriter.errors.UnknownKeywordError" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#svgwriter.errors.UnknownAttributeError" title="svgwriter.errors.UnknownAttributeError"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnknownAttributeError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">TypeError</span></code></a></p>
 <p>An unknown keyword argument (likely a typo); custom attributes go in <code class="docutils literal notranslate"><span class="pre">attributes={...}</span></code>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -900,9 +900,9 @@ so <code class="docutils literal notranslate"><span class="pre">getattr(element,
 </dd>
 </dl>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">vs</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">widht</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">widht</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
 <span class="gp">... </span><span class="k">except</span> <span class="ne">TypeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>
 <span class="go">UnknownKeywordError</span>
@@ -911,19 +911,19 @@ so <code class="docutils literal notranslate"><span class="pre">getattr(element,
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.UnknownMemberError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UnknownMemberError</span></span><a class="headerlink" href="#vecscript.errors.UnknownMemberError" title="Link to this definition">¶</a></dt>
-<dd><p>Bases: <a class="reference internal" href="#vecscript.errors.UnknownNameError" title="vecscript.errors.UnknownNameError"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnknownNameError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#AttributeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AttributeError</span></code></a></p>
-<p>An unknown name read as an attribute of a catalog (<code class="docutils literal notranslate"><span class="pre">vs.icons.hart</span></code>, <code class="docutils literal notranslate"><span class="pre">element.effect.neonn</span></code>).</p>
-<p>It is an <a class="reference internal" href="#vecscript.errors.UnknownNameError" title="vecscript.errors.UnknownNameError"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnknownNameError</span></code></a> and an <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>, so <code class="docutils literal notranslate"><span class="pre">hasattr</span></code> and <code class="docutils literal notranslate"><span class="pre">getattr</span></code> with a
+<dt class="sig sig-object py" id="svgwriter.errors.UnknownMemberError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UnknownMemberError</span></span><a class="headerlink" href="#svgwriter.errors.UnknownMemberError" title="Link to this definition">¶</a></dt>
+<dd><p>Bases: <a class="reference internal" href="#svgwriter.errors.UnknownNameError" title="svgwriter.errors.UnknownNameError"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnknownNameError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#AttributeError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">AttributeError</span></code></a></p>
+<p>An unknown name read as an attribute of a catalog (<code class="docutils literal notranslate"><span class="pre">svg.icons.hart</span></code>, <code class="docutils literal notranslate"><span class="pre">element.effect.neonn</span></code>).</p>
+<p>It is an <a class="reference internal" href="#svgwriter.errors.UnknownNameError" title="svgwriter.errors.UnknownNameError"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnknownNameError</span></code></a> and an <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>, so <code class="docutils literal notranslate"><span class="pre">hasattr</span></code> and <code class="docutils literal notranslate"><span class="pre">getattr</span></code> with a
 default treat the name as missing.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">hasattr</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">icons</span><span class="p">,</span> <span class="s2">"hart"</span><span class="p">),</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">icons</span><span class="p">,</span> <span class="s2">"heart"</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">hasattr</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icons</span><span class="p">,</span> <span class="s2">"hart"</span><span class="p">),</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">icons</span><span class="p">,</span> <span class="s2">"heart"</span><span class="p">)</span>
 <span class="go">(False, True)</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="k">try</span><span class="p">:</span>
-<span class="gp">... </span>    <span class="n">vs</span><span class="o">.</span><span class="n">icons</span><span class="o">.</span><span class="n">hart</span>
-<span class="gp">... </span><span class="k">except</span> <span class="n">vs</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">UnknownNameError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">icons</span><span class="o">.</span><span class="n">hart</span>
+<span class="gp">... </span><span class="k">except</span> <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">UnknownNameError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
 <span class="gp">... </span>    <span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">error</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">,</span> <span class="s2">"did you mean"</span> <span class="ow">in</span> <span class="nb">str</span><span class="p">(</span><span class="n">error</span><span class="p">))</span>
 <span class="go">UnknownMemberError True</span>
 </pre></div>
@@ -931,18 +931,18 @@ default treat the name as missing.</p>
 </dd></dl>
 
 <dl class="py exception">
-<dt class="sig sig-object py" id="vecscript.errors.UnknownNameError">
-<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UnknownNameError</span></span><a class="headerlink" href="#vecscript.errors.UnknownNameError" title="Link to this definition">¶</a></dt>
+<dt class="sig sig-object py" id="svgwriter.errors.UnknownNameError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">UnknownNameError</span></span><a class="headerlink" href="#svgwriter.errors.UnknownNameError" title="Link to this definition">¶</a></dt>
 <dd><p>Bases: <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">KeyError</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">ValueError</span></code></a></p>
 <p>A name that no registry entry has; the message suggests the closest names and what adds one.</p>
 <p>It is a <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> (a failed lookup) and a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> (a bad argument value). It is not an
 <code class="docutils literal notranslate"><span class="pre">AttributeError</span></code>, so a property that looks a name up does not vanish into <code class="docutils literal notranslate"><span class="pre">getattr(obj,</span> <span class="pre">name,</span>
-<span class="pre">default)</span></code>; a name read as an attribute (<code class="docutils literal notranslate"><span class="pre">vs.icons.hart</span></code>, <code class="docutils literal notranslate"><span class="pre">element.effect.neonn</span></code>) raises the
-<a class="reference internal" href="#vecscript.errors.UnknownMemberError" title="vecscript.errors.UnknownMemberError"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnknownMemberError</span></code></a> subclass, which is one.</p>
+<span class="pre">default)</span></code>; a name read as an attribute (<code class="docutils literal notranslate"><span class="pre">svg.icons.hart</span></code>, <code class="docutils literal notranslate"><span class="pre">element.effect.neonn</span></code>) raises the
+<a class="reference internal" href="#svgwriter.errors.UnknownMemberError" title="svgwriter.errors.UnknownMemberError"><code class="xref py py-class docutils literal notranslate"><span class="pre">UnknownMemberError</span></code></a> subclass, which is one.</p>
 <p class="rubric">Examples</p>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="nb">isinstance</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">UnknownNameError</span><span class="p">(</span><span class="s2">"x"</span><span class="p">),</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)),</span> <span class="nb">isinstance</span><span class="p">(</span>
-<span class="gp">... </span>    <span class="n">vs</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">UnknownNameError</span><span class="p">(</span><span class="s2">"x"</span><span class="p">),</span> <span class="ne">AttributeError</span><span class="p">)</span>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="nb">isinstance</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">UnknownNameError</span><span class="p">(</span><span class="s2">"x"</span><span class="p">),</span> <span class="p">(</span><span class="ne">KeyError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">)),</span> <span class="nb">isinstance</span><span class="p">(</span>
+<span class="gp">... </span>    <span class="n">svg</span><span class="o">.</span><span class="n">errors</span><span class="o">.</span><span class="n">UnknownNameError</span><span class="p">(</span><span class="s2">"x"</span><span class="p">),</span> <span class="ne">AttributeError</span><span class="p">)</span>
 <span class="go">(True, False)</span>
 </pre></div>
 </div>
@@ -1006,29 +1006,29 @@ default treat the name as missing.</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Errors</a><ul>
-<li><a class="reference internal" href="#vecscript.errors.ClipboardError"><code class="docutils literal notranslate"><span class="pre">ClipboardError</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.ComponentWarning"><code class="docutils literal notranslate"><span class="pre">ComponentWarning</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.DiagramToolError"><code class="docutils literal notranslate"><span class="pre">DiagramToolError</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.DuplicateIdWarning"><code class="docutils literal notranslate"><span class="pre">DuplicateIdWarning</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.ExportLossWarning"><code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.FFmpegError"><code class="docutils literal notranslate"><span class="pre">FFmpegError</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.FFmpegNotFoundError"><code class="docutils literal notranslate"><span class="pre">FFmpegNotFoundError</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.FollowCycleError"><code class="docutils literal notranslate"><span class="pre">FollowCycleError</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.FollowWarning"><code class="docutils literal notranslate"><span class="pre">FollowWarning</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.HostError"><code class="docutils literal notranslate"><span class="pre">HostError</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.LayoutOverflowWarning"><code class="docutils literal notranslate"><span class="pre">LayoutOverflowWarning</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.OfficeExtraError"><code class="docutils literal notranslate"><span class="pre">OfficeExtraError</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.OtherDocumentError"><code class="docutils literal notranslate"><span class="pre">OtherDocumentError</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.PathSyntaxError"><code class="docutils literal notranslate"><span class="pre">PathSyntaxError</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.ProjectError"><code class="docutils literal notranslate"><span class="pre">ProjectError</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.RelativeLengthError"><code class="docutils literal notranslate"><span class="pre">RelativeLengthError</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.SvgParseError"><code class="docutils literal notranslate"><span class="pre">SvgParseError</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.SceneError"><code class="docutils literal notranslate"><span class="pre">SceneError</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.ThemeError"><code class="docutils literal notranslate"><span class="pre">ThemeError</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.UnknownAttributeError"><code class="docutils literal notranslate"><span class="pre">UnknownAttributeError</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.UnknownKeywordError"><code class="docutils literal notranslate"><span class="pre">UnknownKeywordError</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.UnknownMemberError"><code class="docutils literal notranslate"><span class="pre">UnknownMemberError</span></code></a></li>
-<li><a class="reference internal" href="#vecscript.errors.UnknownNameError"><code class="docutils literal notranslate"><span class="pre">UnknownNameError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.ClipboardError"><code class="docutils literal notranslate"><span class="pre">ClipboardError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.ComponentWarning"><code class="docutils literal notranslate"><span class="pre">ComponentWarning</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.DiagramToolError"><code class="docutils literal notranslate"><span class="pre">DiagramToolError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.DuplicateIdWarning"><code class="docutils literal notranslate"><span class="pre">DuplicateIdWarning</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.ExportLossWarning"><code class="docutils literal notranslate"><span class="pre">ExportLossWarning</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.FFmpegError"><code class="docutils literal notranslate"><span class="pre">FFmpegError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.FFmpegNotFoundError"><code class="docutils literal notranslate"><span class="pre">FFmpegNotFoundError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.FollowCycleError"><code class="docutils literal notranslate"><span class="pre">FollowCycleError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.FollowWarning"><code class="docutils literal notranslate"><span class="pre">FollowWarning</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.HostError"><code class="docutils literal notranslate"><span class="pre">HostError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.LayoutOverflowWarning"><code class="docutils literal notranslate"><span class="pre">LayoutOverflowWarning</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.OfficeExtraError"><code class="docutils literal notranslate"><span class="pre">OfficeExtraError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.OtherDocumentError"><code class="docutils literal notranslate"><span class="pre">OtherDocumentError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.PathSyntaxError"><code class="docutils literal notranslate"><span class="pre">PathSyntaxError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.ProjectError"><code class="docutils literal notranslate"><span class="pre">ProjectError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.RelativeLengthError"><code class="docutils literal notranslate"><span class="pre">RelativeLengthError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.SvgParseError"><code class="docutils literal notranslate"><span class="pre">SvgParseError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.SceneError"><code class="docutils literal notranslate"><span class="pre">SceneError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.ThemeError"><code class="docutils literal notranslate"><span class="pre">ThemeError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.UnknownAttributeError"><code class="docutils literal notranslate"><span class="pre">UnknownAttributeError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.UnknownKeywordError"><code class="docutils literal notranslate"><span class="pre">UnknownKeywordError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.UnknownMemberError"><code class="docutils literal notranslate"><span class="pre">UnknownMemberError</span></code></a></li>
+<li><a class="reference internal" href="#svgwriter.errors.UnknownNameError"><code class="docutils literal notranslate"><span class="pre">UnknownNameError</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1040,15 +1040,15 @@ default treat the name as missing.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../_static/documentation_options.js?v=8a7e390f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=6d11a48d"></script>
-    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
-    <script src="../_static/navigation.js?v=d064fb50"></script>
+    <script src="../_static/replay.js?v=416ed1e6"></script>
+    <script src="../_static/sidebar.js?v=ba92317a"></script>
+    <script src="../_static/navigation.js?v=6ccee884"></script>
     </body>
 </html>

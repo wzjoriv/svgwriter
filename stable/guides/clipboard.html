@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Copy and paste through the clipboard - vecscript</title>
+        <title>Copy and paste through the clipboard - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">vecscript</div></a>
+      <a href="../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">vecscript</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">0.1.0</span>
-  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">2.52.0</span>
+  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/guides/clipboard.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/clipboard.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/guides/clipboard.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/clipboard.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,17 +491,17 @@
         <article role="main" id="furo-main-content">
           <section id="copy-and-paste-through-the-clipboard">
 <h1>Copy and paste through the clipboard<a class="headerlink" href="#copy-and-paste-through-the-clipboard" title="Link to this heading">¶</a></h1>
-<p><code class="docutils literal notranslate"><span class="pre">vs.clipboard.copy(drawing)</span></code> puts a drawing on the system clipboard so you can paste it straight into
-PowerPoint, Word, Inkscape, a browser or a chat; <code class="docutils literal notranslate"><span class="pre">vs.clipboard.paste()</span></code> reads back whatever another
+<p><code class="docutils literal notranslate"><span class="pre">svg.clipboard.copy(drawing)</span></code> puts a drawing on the system clipboard so you can paste it straight into
+PowerPoint, Word, Inkscape, a browser or a chat; <code class="docutils literal notranslate"><span class="pre">svg.clipboard.paste()</span></code> reads back whatever another
 application copied.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
 <span class="n">box</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"tomato"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">)</span><span class="o">.</span><span class="n">right_of</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">30</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Hello"</span><span class="p">)</span><span class="o">.</span><span class="n">below</span><span class="p">(</span><span class="n">box</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">))</span>   <span class="c1"># the formats written, richest first</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">))</span>   <span class="c1"># the formats written, richest first</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
@@ -514,7 +514,7 @@ application copied.</p>
 <section id="copying">
 <h2>Copying<a class="headerlink" href="#copying" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">copy</span></code> takes a document, an element (an image included), a list of elements (copied as one group), anything
-<a class="reference internal" href="../reference/document.html#vecscript.Document.from_object" title="vecscript.Document.from_object"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Document.from_object</span></code></a> reads (a matplotlib figure, a pixel array), or
+<a class="reference internal" href="../reference/document.html#svgwriter.Document.from_object" title="svgwriter.Document.from_object"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Document.from_object</span></code></a> reads (a matplotlib figure, a pixel array), or
 a <code class="docutils literal notranslate"><span class="pre">str</span></code>. It writes every format that fits at once, and each application pastes its favorite:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -587,8 +587,8 @@ default would replace it:</p>
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"application/vnd.excalidraw.clipboard+json"</span><span class="p">])</span>  <span class="c1"># then paste in Excalidraw</span>
-<span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"application/vnd.jgraph.mxfile"</span><span class="p">])</span>              <span class="c1"># then paste in draw.io</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"application/vnd.excalidraw.clipboard+json"</span><span class="p">])</span>  <span class="c1"># then paste in Excalidraw</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"application/vnd.jgraph.mxfile"</span><span class="p">])</span>              <span class="c1"># then paste in draw.io</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['application/vnd.jgraph.mxfile']
@@ -596,13 +596,13 @@ default would replace it:</p>
 </div>
 <p>Copy them on their own: Excalidraw and draw.io paste a picture first whenever the clipboard has one, and
 two formats that share a slot can’t go together (<code class="docutils literal notranslate"><span class="pre">copy</span></code> raises <code class="docutils literal notranslate"><span class="pre">ClipboardError</span></code> naming both). Pasting goes
-the other way without asking: what Excalidraw or draw.io copied arrives as text, and <code class="docutils literal notranslate"><span class="pre">clip.to(vs.Document)</span></code>
+the other way without asking: what Excalidraw or draw.io copied arrives as text, and <code class="docutils literal notranslate"><span class="pre">clip.to(svg.Document)</span></code>
 recognizes it and reads their shapes.</p>
 <p>Pick formats with <code class="docutils literal notranslate"><span class="pre">formats=</span></code>, a list of MIME types; the order does not matter, since they are always
-written richest first. A name vecscript does not know raises <code class="docutils literal notranslate"><span class="pre">vs.errors.UnknownNameError</span></code> with the
+written richest first. A name svgwriter does not know raises <code class="docutils literal notranslate"><span class="pre">svg.errors.UnknownNameError</span></code> with the
 closest ones (<code class="docutils literal notranslate"><span class="pre">unknown</span> <span class="pre">clipboard_format</span> <span class="pre">'image/pngg';</span> <span class="pre">did</span> <span class="pre">you</span> <span class="pre">mean</span> <span class="pre">'image/png'</span> <span class="pre">...</span></code>):</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"image/png"</span><span class="p">])</span>          <span class="c1"># a picture only</span>
-<span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="s2">"plain words"</span><span class="p">)</span>                       <span class="c1"># text only</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">formats</span><span class="o">=</span><span class="p">[</span><span class="s2">"image/png"</span><span class="p">])</span>          <span class="c1"># a picture only</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="s2">"plain words"</span><span class="p">)</span>                       <span class="c1"># text only</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['text/plain']
@@ -614,10 +614,10 @@ on (SVG for a drawing).</p>
 </section>
 <section id="pasting">
 <h2>Pasting<a class="headerlink" href="#pasting" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">paste()</span></code> returns a <a class="reference internal" href="../reference/clipboard.html#vecscript.tools.clipboard.Clip" title="vecscript.tools.clipboard.Clip"><code class="xref py py-class docutils literal notranslate"><span class="pre">Clip</span></code></a>: every format on offer, raw, nothing converted
-and nothing read until you ask. Formats vecscript does not know are there too, under the system’s name.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>      <span class="c1"># or copy something in another application</span>
-<span class="n">clip</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span>
+<p><code class="docutils literal notranslate"><span class="pre">paste()</span></code> returns a <a class="reference internal" href="../reference/clipboard.html#svgwriter.tools.clipboard.Clip" title="svgwriter.tools.clipboard.Clip"><code class="xref py py-class docutils literal notranslate"><span class="pre">Clip</span></code></a>: every format on offer, raw, nothing converted
+and nothing read until you ask. Formats svgwriter does not know are there too, under the system’s name.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="n">doc</span><span class="p">)</span>      <span class="c1"># or copy something in another application</span>
+<span class="n">clip</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span>
 <span class="n">clip</span>                         <span class="c1"># in a notebook: the format table beside a thumbnail</span>
 <span class="n">clip</span><span class="o">.</span><span class="n">formats</span>                 <span class="c1"># [ClipItem(mime='image/svg+xml', name='image/svg+xml', size=694), ...]</span>
 <span class="s2">"image/png"</span> <span class="ow">in</span> <span class="n">clip</span>          <span class="c1"># True</span>
@@ -634,22 +634,22 @@ and nothing read until you ask. Formats vecscript does not know are there too, u
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">clip.to(T)</span></code> converts the richest format that can become <code class="docutils literal notranslate"><span class="pre">T</span></code>, so a drawing copied from Inkscape,
 Excalidraw, draw.io or PowerPoint comes back as a document and a screenshot as an image:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">drawing</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span>                         <span class="c1"># SVG, then PDF, PNG, ..., then text it recognizes</span>
-<span class="n">photo</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Image</span><span class="p">)</span>                              <span class="c1"># PNG, JPEG, TIFF, GIF, a Windows bitmap</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">drawing</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span>                         <span class="c1"># SVG, then PDF, PNG, ..., then text it recognizes</span>
+<span class="n">photo</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Image</span><span class="p">)</span>                              <span class="c1"># PNG, JPEG, TIFF, GIF, a Windows bitmap</span>
 <span class="n">words</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="nb">str</span><span class="p">)</span>                                    <span class="c1"># text</span>
-<span class="n">picture</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">,</span> <span class="n">mime</span><span class="o">=</span><span class="s2">"image/png"</span><span class="p">)</span>       <span class="c1"># this format only</span>
-<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">drawing</span><span class="p">,</span> <span class="n">photo</span><span class="p">,</span> <span class="n">picture</span><span class="p">)</span>
+<span class="n">picture</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">,</span> <span class="n">mime</span><span class="o">=</span><span class="s2">"image/png"</span><span class="p">)</span>       <span class="c1"># this format only</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">drawing</span><span class="p">,</span> <span class="n">photo</span><span class="p">,</span> <span class="n">picture</span><span class="p">)</span>
 </pre></div>
 </div>
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-clipboard-4-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">clip[mime]</span></code> for a format that is not on offer raises <code class="docutils literal notranslate"><span class="pre">KeyError</span></code> listing what is, and when nothing on
-offer converts, <code class="docutils literal notranslate"><span class="pre">clip.to(T)</span></code> raises <code class="docutils literal notranslate"><span class="pre">vs.errors.ClipboardError</span></code> listing each format and what it can become
+offer converts, <code class="docutils literal notranslate"><span class="pre">clip.to(T)</span></code> raises <code class="docutils literal notranslate"><span class="pre">svg.errors.ClipboardError</span></code> listing each format and what it can become
 (<code class="docutils literal notranslate"><span class="pre">nothing</span> <span class="pre">on</span> <span class="pre">the</span> <span class="pre">clipboard</span> <span class="pre">becomes</span> <span class="pre">Image;</span> <span class="pre">...</span> <span class="pre">On</span> <span class="pre">offer:</span> <span class="pre">text/plain</span> <span class="pre">-&gt;</span> <span class="pre">Document,</span> <span class="pre">str</span></code>). <code class="docutils literal notranslate"><span class="pre">clip.show()</span></code> shows
 the clip’s picture now, as <code class="docutils literal notranslate"><span class="pre">doc.show()</span></code> does. A <code class="docutils literal notranslate"><span class="pre">Clip</span></code> is a snapshot:
-if the clipboard changes before a format is read, reading it raises <code class="docutils literal notranslate"><span class="pre">vs.errors.ClipboardError</span></code>; paste
-again. <code class="docutils literal notranslate"><span class="pre">vs.clipboard.clear()</span></code> empties the clipboard.</p>
+if the clipboard changes before a format is read, reading it raises <code class="docutils literal notranslate"><span class="pre">svg.errors.ClipboardError</span></code>; paste
+again. <code class="docutils literal notranslate"><span class="pre">svg.clipboard.clear()</span></code> empties the clipboard.</p>
 </section>
 <section id="platforms">
 <h2>Platforms<a class="headerlink" href="#platforms" title="Link to this heading">¶</a></h2>
@@ -665,26 +665,26 @@ again. <code class="docutils literal notranslate"><span class="pre">vs.clipboard
 <td><p>nothing</p></td>
 </tr>
 <tr class="row-odd"><td><p>macOS</p></td>
-<td><p>the <code class="docutils literal notranslate"><span class="pre">clipboard</span></code> extra (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;vecscript[clipboard]&quot;</span></code>, pyobjc)</p></td>
+<td><p>the <code class="docutils literal notranslate"><span class="pre">clipboard</span></code> extra (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;pysvgwriter[clipboard]&quot;</span></code>, pyobjc)</p></td>
 </tr>
 <tr class="row-even"><td><p>Linux</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">wl-clipboard</span></code> (Wayland) or <code class="docutils literal notranslate"><span class="pre">xclip</span></code> (X11), found at runtime</p></td>
 </tr>
 <tr class="row-odd"><td><p>Browser (Pyodide)</p></td>
-<td><p>a page served over HTTPS or from <code class="docutils literal notranslate"><span class="pre">localhost</span></code>; paste with <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">vs.clipboard.paste_async()</span></code></p></td>
+<td><p>a page served over HTTPS or from <code class="docutils literal notranslate"><span class="pre">localhost</span></code>; paste with <code class="docutils literal notranslate"><span class="pre">await</span> <span class="pre">svg.clipboard.paste_async()</span></code></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p>Without a display (a server, a container, <code class="docutils literal notranslate"><span class="pre">VECSCRIPT_HEADLESS</span></code> set) every call raises
-<code class="docutils literal notranslate"><span class="pre">vs.errors.ClipboardError</span></code> at once rather than waiting.</p>
+<p>Without a display (a server, a container, <code class="docutils literal notranslate"><span class="pre">SVGWRITER_HEADLESS</span></code> set) every call raises
+<code class="docutils literal notranslate"><span class="pre">svg.errors.ClipboardError</span></code> at once rather than waiting.</p>
 <section id="in-the-browser">
 <h3>In the browser<a class="headerlink" href="#in-the-browser" title="Link to this heading">¶</a></h3>
 <p>In a Pyodide page the clipboard is the page’s own (<code class="docutils literal notranslate"><span class="pre">navigator.clipboard</span></code>). Browsers let a page copy only
 while it handles a click or key press, so call <code class="docutils literal notranslate"><span class="pre">copy</span></code> from one; it writes PNG, HTML and text, and SVG where
 the browser takes it. Pasting waits for the page, so await it:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">clip</span> <span class="o">=</span> <span class="k">await</span> <span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste_async</span><span class="p">()</span>
-<span class="n">drawing</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">clip</span> <span class="o">=</span> <span class="k">await</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste_async</span><span class="p">()</span>
+<span class="n">drawing</span> <span class="o">=</span> <span class="n">clip</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">)</span>
 <span class="n">drawing</span>
 </pre></div>
 </div>
@@ -692,7 +692,7 @@ the browser takes it. Pasting waits for the page, so await it:</p>
 <img alt="What the code above draws" src="../_images/guides-clipboard-5-0.svg" />
 </figure>
 <p>The browser may ask the user to allow pasting first (a permission prompt in Chrome and Edge, a “Paste”
-button in Firefox and Safari); <code class="docutils literal notranslate"><span class="pre">paste_async</span></code> waits for the answer and raises <code class="docutils literal notranslate"><span class="pre">vs.errors.ClipboardError</span></code> if
+button in Firefox and Safari); <code class="docutils literal notranslate"><span class="pre">paste_async</span></code> waits for the answer and raises <code class="docutils literal notranslate"><span class="pre">svg.errors.ClipboardError</span></code> if
 pasting is refused. It reads every format at once, so the <code class="docutils literal notranslate"><span class="pre">Clip</span></code> it returns reads and converts without
 waiting again. The plain <code class="docutils literal notranslate"><span class="pre">paste()</span></code> works only where Pyodide can wait synchronously (code run with
 <code class="docutils literal notranslate"><span class="pre">pyodide.runPythonAsync</span></code> in a browser with JavaScript Promise Integration) and otherwise raises, naming
@@ -701,12 +701,12 @@ waiting again. The plain <code class="docutils literal notranslate"><span class=
 </section>
 <section id="formats-of-your-own">
 <h2>Formats of your own<a class="headerlink" href="#formats-of-your-own" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">vs.clipboard.known</span></code> lists the clipboard entries, richest first; show it in a notebook for a table of what
-each becomes and where <code class="docutils literal notranslate"><span class="pre">copy</span></code> writes it. Every format vecscript reads and writes travels on the clipboard
+<p><code class="docutils literal notranslate"><span class="pre">svg.clipboard.known</span></code> lists the clipboard entries, richest first; show it in a notebook for a table of what
+each becomes and where <code class="docutils literal notranslate"><span class="pre">copy</span></code> writes it. Every format svgwriter reads and writes travels on the clipboard
 through its MIME type: a format of your own with <code class="docutils literal notranslate"><span class="pre">mime=</span></code> copies and pastes with no clipboard code at all
-(<code class="docutils literal notranslate"><span class="pre">vs.clipboard.copy(doc,</span> <span class="pre">formats=[&quot;application/vnd.example.shapes+json&quot;])</span></code>), and pasting reads every format
-through the same reader <code class="docutils literal notranslate"><span class="pre">vs.Document.open</span></code> uses.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">clip</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span>
+(<code class="docutils literal notranslate"><span class="pre">svg.clipboard.copy(doc,</span> <span class="pre">formats=[&quot;application/vnd.example.shapes+json&quot;])</span></code>), and pasting reads every format
+through the same reader <code class="docutils literal notranslate"><span class="pre">svg.Document.open</span></code> uses.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">clip</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">clipboard</span><span class="o">.</span><span class="n">paste</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">([</span><span class="n">item</span><span class="o">.</span><span class="n">mime</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">clip</span><span class="o">.</span><span class="n">formats</span><span class="p">])</span>
 <span class="n">clip</span>
 </pre></div>
@@ -717,7 +717,7 @@ through the same reader <code class="docutils literal notranslate"><span class="
 <figure class="snippet-result align-default">
 <img alt="What the code above draws" src="../_images/guides-clipboard-6-0.svg" />
 </figure>
-<p>An entry in <code class="docutils literal notranslate"><span class="pre">vs.registry.clipboard_format</span></code> adds the names other systems give a format, the systems <code class="docutils literal notranslate"><span class="pre">copy</span></code>
+<p>An entry in <code class="docutils literal notranslate"><span class="pre">svg.registry.clipboard_format</span></code> adds the names other systems give a format, the systems <code class="docutils literal notranslate"><span class="pre">copy</span></code>
 writes it on (<code class="docutils literal notranslate"><span class="pre">platforms=</span></code>, <code class="docutils literal notranslate"><span class="pre">()</span></code> for only when named), a different envelope around the format’s bytes
 (<code class="docutils literal notranslate"><span class="pre">format=</span></code>, <code class="docutils literal notranslate"><span class="pre">wrap=</span></code>, <code class="docutils literal notranslate"><span class="pre">unwrap=</span></code>), or a writer and reader of its own for content with no file format.
 <a class="reference internal" href="extending/formats.html#the-clipboard"><span class="std std-ref">Formats of your own: the clipboard</span></a> builds each kind on one example
@@ -800,15 +800,15 @@ fit.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../_static/documentation_options.js?v=8a7e390f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=6d11a48d"></script>
-    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
-    <script src="../_static/navigation.js?v=d064fb50"></script>
+    <script src="../_static/replay.js?v=416ed1e6"></script>
+    <script src="../_static/sidebar.js?v=ba92317a"></script>
+    <script src="../_static/navigation.js?v=6ccee884"></script>
     </body>
 </html>

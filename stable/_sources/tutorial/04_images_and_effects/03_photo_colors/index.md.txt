@@ -1,6 +1,6 @@
 # 4.3 Photo colors
 
-**Files:** [`photo_colors.ipynb`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/04_images_and_effects/03_photo_colors/photo_colors.ipynb) · [`photo_colors.py`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/04_images_and_effects/03_photo_colors/photo_colors.py) · [the lesson folder](https://github.com/wzjoriv/vecscript/tree/main/tutorial/04_images_and_effects/03_photo_colors)
+**Files:** [`photo_colors.ipynb`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/04_images_and_effects/03_photo_colors/photo_colors.ipynb) · [`photo_colors.py`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/04_images_and_effects/03_photo_colors/photo_colors.py) · [the lesson folder](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/04_images_and_effects/03_photo_colors)
 
 You will build: a strip of five versions of an astronaut's portrait, made by changing its colors in OKLCH:
 gray, bolder, softer, hue-turned and one color kept while the rest turns gray.
@@ -11,13 +11,13 @@ portrait of astronaut Eileen Collins and is in the public domain; see ``assets/C
 ```python
 import numpy as np
 
-import vecscript as vs
+import svgwriter as svg
 ```
 
 Open the photo. Like every picture, it is a grid of red, green and blue values.
 
 ```python
-astronaut = vs.Image.open("assets/astronaut.jpg")
+astronaut = svg.Image.open("assets/astronaut.jpg")
 ROWS, COLUMNS = astronaut.shape
 print(astronaut.shape, astronaut.channels, "channels")
 astronaut
@@ -54,15 +54,15 @@ most colorful pixel: 0.193
 gray = astronaut.grayscale()
 ```
 
-Multiply the chroma to make the colors bolder or softer, then `vs.Image(array, space="oklch")` turns the
+Multiply the chroma to make the colors bolder or softer, then `svg.Image(array, space="oklch")` turns the
 numbers back into a picture. Lightness is untouched, so nothing gets darker or brighter.
 
 ```python
-def with_chroma(factor: float) -> vs.Image:
+def with_chroma(factor: float) -> svg.Image:
     """The portrait with its chroma times *factor*."""
     changed = lch.copy()
     changed[..., 1] *= factor
-    return vs.Image(changed, space="oklch")
+    return svg.Image(changed, space="oklch")
 
 
 bold, soft = with_chroma(1.8), with_chroma(0.4)
@@ -73,7 +73,7 @@ Adding to the hue turns every color round the wheel: the orange suit becomes gre
 ```python
 turned = lch.copy()
 turned[..., 2] = (turned[..., 2] + 150) % 360
-turned = vs.Image(turned, space="oklch")
+turned = svg.Image(turned, space="oklch")
 ```
 
 Keep one color: pixels whose hue is near orange keep their chroma, all others lose it.
@@ -82,7 +82,7 @@ Keep one color: pixels whose hue is near orange keep their chroma, all others lo
 orange = lch.copy()
 distance = np.abs((orange[..., 2] - 55 + 180) % 360 - 180)
 orange[..., 1] *= np.clip(1 - (distance - 15) / 20, 0, 1)
-only_orange = vs.Image(orange, space="oklch")
+only_orange = svg.Image(orange, space="oklch")
 ```
 
 All five side by side, 192 units wide each, with its name 5 units under it. A `VStack` (module 6) puts a
@@ -92,10 +92,10 @@ picture above its name, and an `HStack` lines the five up on a light strip, 10 u
 LABEL = {"font_size": 12, "fill": "#334155", "font_family": "Arial, Helvetica, sans-serif"}
 
 
-def strip_of(pictures: dict[str, vs.Image], width: float, gap: float = 10) -> vs.Document:
+def strip_of(pictures: dict[str, svg.Image], width: float, gap: float = 10) -> svg.Document:
     """The pictures in a row, each scaled to *width* and named underneath, *gap* apart."""
-    doc = vs.Document()
-    doc += vs.HStack(*(vs.VStack(picture.clone().scale(width / picture.shape[1]), vs.text(name, **LABEL), gap=5,
+    doc = svg.Document()
+    doc += svg.HStack(*(svg.VStack(picture.clone().scale(width / picture.shape[1]), svg.text(name, **LABEL), gap=5,
                                    align="center") for name, picture in pictures.items()),
                       gap=gap, padding=gap, fill="#f8fafc")
     return doc

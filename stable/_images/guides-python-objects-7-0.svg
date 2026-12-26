@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="81" height="41" viewBox="-10.5 -40.5 81 41" version="1.1">
-  <style id="s7754f6_vecscript-theme" type="text/css">.s7754f6_role-geo-area { fill:#b7d6d3;stroke:#0f766e;stroke-width:1px }
-.s7754f6_role-geo-line { fill:none;stroke:#0f766e;stroke-width:1px }</style>
-  <path d="M0 0 L60 0 L60 -40 L0 -40 L0 0 Z M20 -10 L40 -10 L40 -30 L20 -30 L20 -10 Z" style="fill-rule:evenodd" class="s7754f6_role-geo-area" fill="#b7d6d3" stroke="#0f766e" stroke-width="1px" fill-rule="evenodd"/>
-  <polyline points="-10,-20 70,-20" style="fill:none" class="s7754f6_role-geo-line" fill="none" stroke="#0f766e" stroke-width="1px"/>
+  <style id="se36167_svgwriter-theme" type="text/css">.se36167_role-geo-area { fill:#b7d6d3;stroke:#0f766e;stroke-width:1px }
+.se36167_role-geo-line { fill:none;stroke:#0f766e;stroke-width:1px }</style>
+  <path d="M0 0 L60 0 L60 -40 L0 -40 L0 0 Z M20 -10 L40 -10 L40 -30 L20 -30 L20 -10 Z" style="fill-rule:evenodd" class="se36167_role-geo-area" fill="#b7d6d3" stroke="#0f766e" stroke-width="1px" fill-rule="evenodd"/>
+  <polyline points="-10,-20 70,-20" style="fill:none" class="se36167_role-geo-line" fill="none" stroke="#0f766e" stroke-width="1px"/>
 </svg>

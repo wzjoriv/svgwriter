@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="48.7261" viewBox="-8 -8 131.757 32.1" version="1.1">
-  <style id="sc4fc33_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.sc4fc33_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
-.sc4fc33_role-ui-field { fill:#ffffff;stroke:#bcbfc2;stroke-width:1px }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="48.7261" viewBox="-8 -8 131.757 32.1" version="1.1">
+  <style id="s7345ab_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s7345ab_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s7345ab_role-ui-field { fill:#ffffff;stroke:#bcbfc2;stroke-width:1px }</style>
   <g>
-    <rect x="0.5" y="0.5" width="15.1" height="15.1" rx="3.5" class="sc4fc33_role-ui-field" fill="#ffffff" stroke="#bcbfc2" stroke-width="1px"/>
-    <text x="23.8" y="12.95" style="font-size:14px" class="sc4fc33_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Remember me</text>
+    <rect x="0.5" y="0.5" width="15.1" height="15.1" rx="3.5" class="s7345ab_role-ui-field" fill="#ffffff" stroke="#bcbfc2" stroke-width="1px"/>
+    <text x="23.8" y="12.95" style="font-size:14px" class="s7345ab_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Remember me</text>
   </g>
 </svg>

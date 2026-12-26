@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>1.2 Units - vecscript</title>
+        <title>1.2 Units - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">vecscript</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">vecscript</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">0.1.0</span>
-  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">2.52.0</span>
+  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/01_basics/02_units/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/01_basics/02_units/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/01_basics/02_units/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/01_basics/02_units/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,18 +491,18 @@
         <article role="main" id="furo-main-content">
           <section id="units">
 <span id="12-units"></span><h1>1.2 Units<a class="headerlink" href="#units" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/01_basics/02_units/units.ipynb"><code class="docutils literal notranslate"><span class="pre">units.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/01_basics/02_units/units.py"><code class="docutils literal notranslate"><span class="pre">units.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/01_basics/02_units">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/01_basics/02_units/units.ipynb"><code class="docutils literal notranslate"><span class="pre">units.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/01_basics/02_units/units.py"><code class="docutils literal notranslate"><span class="pre">units.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/01_basics/02_units">the lesson folder</a></p>
 <p>You will build: a 10 cm ruler drawn in millimeters, with a label in points and a little compass turned in
 fractions of a turn.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">units.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">units.ipynb</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 </pre></div>
 </div>
-<p>A plain number is a user unit: one CSS pixel, 96 to the inch. <code class="docutils literal notranslate"><span class="pre">vs.mm</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.cm</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.inch</span></code> and <code class="docutils literal notranslate"><span class="pre">vs.pt</span></code>
+<p>A plain number is a user unit: one CSS pixel, 96 to the inch. <code class="docutils literal notranslate"><span class="pre">svg.mm</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.cm</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.inch</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.pt</span></code>
 make lengths that remember their unit. They add up across units, and <code class="docutils literal notranslate"><span class="pre">to</span></code> converts.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">width</span> <span class="o">=</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">vs</span><span class="o">.</span><span class="n">cm</span> <span class="o">+</span> <span class="mi">12</span> <span class="o">*</span> <span class="n">vs</span><span class="o">.</span><span class="n">mm</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">width</span> <span class="o">=</span> <span class="mi">5</span> <span class="o">*</span> <span class="n">svg</span><span class="o">.</span><span class="n">cm</span> <span class="o">+</span> <span class="mi">12</span> <span class="o">*</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">width</span><span class="p">,</span> <span class="s2">"="</span><span class="p">,</span> <span class="n">width</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"mm"</span><span class="p">),</span> <span class="s2">"="</span><span class="p">,</span> <span class="n">width</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"px"</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">inch</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="n">vs</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mf">25.4</span><span class="p">),</span> <span class="n">vs</span><span class="o">.</span><span class="n">pt</span><span class="p">(</span><span class="mi">72</span><span class="p">)</span> <span class="o">==</span> <span class="n">vs</span><span class="o">.</span><span class="n">inch</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">inch</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">(</span><span class="mf">25.4</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">pt</span><span class="p">(</span><span class="mi">72</span><span class="p">)</span> <span class="o">==</span> <span class="n">svg</span><span class="o">.</span><span class="n">inch</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>6.2cm = 62mm = 234.3307px
@@ -511,7 +511,7 @@ True True
 </div>
 <p>Give a document a size in millimeters and every plain number inside it counts millimeters too. This page
 is 120 by 40 mm, so the ruler body below is 110 mm long wherever the file is shown or printed.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span> <span class="o">*</span> <span class="n">vs</span><span class="o">.</span><span class="n">mm</span><span class="p">,</span> <span class="mi">40</span> <span class="o">*</span> <span class="n">vs</span><span class="o">.</span><span class="n">mm</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span> <span class="o">*</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">,</span> <span class="mi">40</span> <span class="o">*</span> <span class="n">svg</span><span class="o">.</span><span class="n">mm</span><span class="p">)</span>
 <span class="n">ruler</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">110</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#fef9c3"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#a16207"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
 <span class="n">doc</span>
 </pre></div>
@@ -519,32 +519,32 @@ is 120 by 40 mm, so the ruler body below is 110 mm long wherever the file is sho
 <a class="reference internal image-reference" href="../../../_images/05-11.svg"><img alt="Figure 1 of Units" class="align-center" src="../../../_images/05-11.svg" style="width: 480px;" />
 </a>
 <p>Ticks every millimeter, longer every 5 mm, with a number every centimeter. A length in another unit still
-fits in: the numbers are 7 points tall and the tick lines 0.5 points thick, and vecscript converts both to
+fits in: the numbers are 7 points tall and the tick lines 0.5 points thick, and svgwriter converts both to
 the page’s millimeters.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">FONT</span> <span class="o">=</span> <span class="s2">"Arial, Helvetica, sans-serif"</span>
 <span class="k">for</span> <span class="n">mm</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">101</span><span class="p">):</span>
     <span class="n">tall</span> <span class="o">=</span> <span class="mi">7</span> <span class="k">if</span> <span class="n">mm</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">4.5</span> <span class="k">if</span> <span class="n">mm</span> <span class="o">%</span> <span class="mi">5</span> <span class="o">==</span> <span class="mi">0</span> <span class="k">else</span> <span class="mf">2.5</span>
-    <span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">((</span><span class="mi">10</span> <span class="o">+</span> <span class="n">mm</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span> <span class="o">+</span> <span class="n">mm</span><span class="p">,</span> <span class="mi">8</span> <span class="o">+</span> <span class="n">tall</span><span class="p">),</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#713f12"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">pt</span><span class="p">(</span><span class="mf">0.5</span><span class="p">))</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">((</span><span class="mi">10</span> <span class="o">+</span> <span class="n">mm</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="p">(</span><span class="mi">10</span> <span class="o">+</span> <span class="n">mm</span><span class="p">,</span> <span class="mi">8</span> <span class="o">+</span> <span class="n">tall</span><span class="p">),</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#713f12"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">pt</span><span class="p">(</span><span class="mf">0.5</span><span class="p">))</span>
     <span class="k">if</span> <span class="n">mm</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">mm</span> <span class="o">//</span> <span class="mi">10</span><span class="p">),</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span> <span class="o">+</span> <span class="n">mm</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">21</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">pt</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#713f12"</span><span class="p">,</span>
+        <span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">mm</span> <span class="o">//</span> <span class="mi">10</span><span class="p">),</span> <span class="n">x</span><span class="o">=</span><span class="mi">10</span> <span class="o">+</span> <span class="n">mm</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">21</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">pt</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span> <span class="n">text_anchor</span><span class="o">=</span><span class="s2">"middle"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#713f12"</span><span class="p">,</span>
                  <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">)</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"cm"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">pt</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#713f12"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">ruler</span><span class="p">,</span> <span class="s2">"bottom_right"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">))</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"cm"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">pt</span><span class="p">(</span><span class="mi">7</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#713f12"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">)</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">ruler</span><span class="p">,</span> <span class="s2">"bottom_right"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">))</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/07-11.svg"><img alt="Figure 2 of Units" class="align-center" src="../../../_images/07-11.svg" style="width: 480px;" />
 </a>
-<p>Angles have units as well: <code class="docutils literal notranslate"><span class="pre">vs.deg</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.rad</span></code> and <code class="docutils literal notranslate"><span class="pre">vs.turn</span></code>, where one turn is a full circle. A plain
+<p>Angles have units as well: <code class="docutils literal notranslate"><span class="pre">svg.deg</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.rad</span></code> and <code class="docutils literal notranslate"><span class="pre">svg.turn</span></code>, where one turn is a full circle. A plain
 number in <code class="docutils literal notranslate"><span class="pre">rotate</span></code> is degrees; any angle works too. The compass needle turns an eighth of a turn, 45 degrees,
 to point north-east.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">turn</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"deg"</span><span class="p">),</span> <span class="n">vs</span><span class="o">.</span><span class="n">rad</span><span class="p">(</span><span class="mf">3.14159</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"deg"</span><span class="p">))</span>
-<span class="n">compass</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">130</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">turn</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"deg"</span><span class="p">),</span> <span class="n">svg</span><span class="o">.</span><span class="n">rad</span><span class="p">(</span><span class="mf">3.14159</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"deg"</span><span class="p">))</span>
+<span class="n">compass</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">130</span><span class="p">)</span>
 <span class="n">dial</span> <span class="o">=</span> <span class="n">compass</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f8fafc"</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#334155"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 <span class="n">compass</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"N"</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#334155"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="s2">"Arial, Helvetica, sans-serif"</span><span class="p">)</span><span class="o">.</span><span class="n">above</span><span class="p">(</span><span class="n">dial</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
 <span class="k">with</span> <span class="n">compass</span><span class="o">.</span><span class="n">group</span><span class="p">()</span> <span class="k">as</span> <span class="n">needle</span><span class="p">:</span>
     <span class="n">compass</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">28</span><span class="p">),</span> <span class="p">(</span><span class="mi">66</span><span class="p">,</span> <span class="mi">70</span><span class="p">),</span> <span class="p">(</span><span class="mi">54</span><span class="p">,</span> <span class="mi">70</span><span class="p">)],</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#dc2626"</span><span class="p">)</span>
     <span class="n">compass</span><span class="o">.</span><span class="n">polygon</span><span class="p">([(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">112</span><span class="p">),</span> <span class="p">(</span><span class="mi">66</span><span class="p">,</span> <span class="mi">70</span><span class="p">),</span> <span class="p">(</span><span class="mi">54</span><span class="p">,</span> <span class="mi">70</span><span class="p">)],</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#94a3b8"</span><span class="p">)</span>
-<span class="n">needle</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">turn</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">8</span><span class="p">),</span> <span class="n">about</span><span class="o">=</span><span class="n">dial</span><span class="o">.</span><span class="n">center</span><span class="p">)</span>
+<span class="n">needle</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">turn</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="mi">8</span><span class="p">),</span> <span class="n">about</span><span class="o">=</span><span class="n">dial</span><span class="o">.</span><span class="n">center</span><span class="p">)</span>
 <span class="n">compass</span>
 </pre></div>
 </div>
@@ -553,12 +553,12 @@ to point north-east.</p>
 </div>
 <a class="reference internal image-reference" href="../../../_images/09-11.svg"><img alt="Figure 3 of Units" class="align-center" src="../../../_images/09-11.svg" style="width: 120px;" />
 </a>
-<p><code class="docutils literal notranslate"><span class="pre">vs.units.default</span></code> changes what a plain number means next to a length or an angle. Inside a <code class="docutils literal notranslate"><span class="pre">with</span></code> block
+<p><code class="docutils literal notranslate"><span class="pre">svg.units.default</span></code> changes what a plain number means next to a length or an angle. Inside a <code class="docutils literal notranslate"><span class="pre">with</span></code> block
 it applies only there, which suits a calculation done in one unit.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">vs</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">default</span><span class="p">(</span><span class="s2">"mm"</span><span class="p">):</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">cm</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)</span>         <span class="c1"># 5 here is 5 mm</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">inch</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">20</span><span class="p">)</span>      <span class="c1"># 1 inch is more than 20 mm</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">cm</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)</span>             <span class="c1"># outside the block, 5 is 5 user units</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">with</span> <span class="n">svg</span><span class="o">.</span><span class="n">units</span><span class="o">.</span><span class="n">default</span><span class="p">(</span><span class="s2">"mm"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">cm</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)</span>         <span class="c1"># 5 here is 5 mm</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">inch</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">20</span><span class="p">)</span>      <span class="c1"># 1 inch is more than 20 mm</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">cm</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span> <span class="o">+</span> <span class="mi">5</span><span class="p">)</span>             <span class="c1"># outside the block, 5 is 5 user units</span>
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>1.5cm
@@ -623,15 +623,15 @@ moves shapes.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../../../_static/documentation_options.js?v=8a7e390f"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=6d11a48d"></script>
-    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
-    <script src="../../../_static/navigation.js?v=d064fb50"></script>
+    <script src="../../../_static/replay.js?v=416ed1e6"></script>
+    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
+    <script src="../../../_static/navigation.js?v=6ccee884"></script>
     </body>
 </html>

@@ -91,7 +91,7 @@
       if (await isAnimated(url)) setUp(el);
     }
   };
-  window.vecscriptReplay = (scope) => scan(scope.querySelector("article") || scope);
+  window.svgwriterReplay = (scope) => scan(scope.querySelector("article") || scope);
 
   document.addEventListener("DOMContentLoaded", () => scan(document.querySelector("article") || document.body));
 })();

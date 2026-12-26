@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>6.3 Shared definitions - vecscript</title>
+        <title>6.3 Shared definitions - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">vecscript</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">vecscript</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">0.1.0</span>
-  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">2.52.0</span>
+  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/06_layout/03_shared_definitions/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/06_layout/03_shared_definitions/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/06_layout/03_shared_definitions/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/06_layout/03_shared_definitions/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,18 +491,18 @@
         <article role="main" id="furo-main-content">
           <section id="shared-definitions">
 <span id="63-shared-definitions"></span><h1>6.3 Shared definitions<a class="headerlink" href="#shared-definitions" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/06_layout/03_shared_definitions/shared_definitions.ipynb"><code class="docutils literal notranslate"><span class="pre">shared_definitions.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/06_layout/03_shared_definitions/shared_definitions.py"><code class="docutils literal notranslate"><span class="pre">shared_definitions.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/06_layout/03_shared_definitions">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/06_layout/03_shared_definitions/shared_definitions.ipynb"><code class="docutils literal notranslate"><span class="pre">shared_definitions.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/06_layout/03_shared_definitions/shared_definitions.py"><code class="docutils literal notranslate"><span class="pre">shared_definitions.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/06_layout/03_shared_definitions">the lesson folder</a></p>
 <p>You will build: a small flowchart whose arrows and box gradients are written once in the file and shared by
 every shape that uses them.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">shared_definitions.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">shared_definitions.ipynb</span></code>.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 </pre></div>
 </div>
 <p>Arrow heads, gradients and patterns are <em>definitions</em>: SVG writes them once in a <code class="docutils literal notranslate"><span class="pre">&lt;defs&gt;</span></code> block and shapes
 point at them. <code class="docutils literal notranslate"><span class="pre">marker_end=&quot;arrow&quot;</span></code> puts a ready-made arrow head on the end of a line.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">FONT</span> <span class="o">=</span> <span class="s2">"Arial, Helvetica, sans-serif"</span>
 <span class="n">INK</span> <span class="o">=</span> <span class="s2">"#334155"</span>
-<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f8fafc"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">140</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">INK</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">marker_end</span><span class="o">=</span><span class="s2">"arrow"</span><span class="p">)</span>
 <span class="n">doc</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">160</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">280</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">INK</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">marker_start</span><span class="o">=</span><span class="s2">"dot"</span><span class="p">,</span> <span class="n">marker_end</span><span class="o">=</span><span class="s2">"open_arrow"</span><span class="p">)</span>
@@ -511,9 +511,9 @@ point at them. <code class="docutils literal notranslate"><span class="pre">mark
 </div>
 <a class="reference internal image-reference" href="../../../_images/03-117.svg"><img alt="Figure 1 of Shared definitions" class="align-center" src="../../../_images/03-117.svg" style="width: 300px;" />
 </a>
-<p>Ten lines with the same arrow still write one arrow definition: vecscript notices they are equal and shares
+<p>Ten lines with the same arrow still write one arrow definition: svgwriter notices they are equal and shares
 it. <code class="docutils literal notranslate"><span class="pre">to_string()</span></code> shows the file, so you can count.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fan</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">160</span><span class="p">)</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">fan</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">160</span><span class="p">)</span>
 <span class="n">fan</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">300</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f8fafc"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">index</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">10</span><span class="p">):</span>
     <span class="n">fan</span><span class="o">.</span><span class="n">line</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">270</span><span class="p">,</span> <span class="mi">10</span> <span class="o">+</span> <span class="n">index</span> <span class="o">*</span> <span class="mf">15.5</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="n">INK</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">marker_end</span><span class="o">=</span><span class="s2">"arrow"</span><span class="p">)</span>
@@ -529,16 +529,16 @@ it. <code class="docutils literal notranslate"><span class="pre">to_string()</sp
 <p>The same goes for gradients: every box below gets its own <code class="docutils literal notranslate"><span class="pre">LinearGradient</span></code>, made fresh each time, but
 equal gradients are written once. The boxes are placed as you would say it: Sketch right of Idea, Draw right
 of Sketch, Review under Sketch and Ship under Draw.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">box</span><span class="p">(</span><span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">vs</span><span class="o">.</span><span class="n">Group</span><span class="p">:</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">box</span><span class="p">(</span><span class="n">label</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">svg</span><span class="o">.</span><span class="n">Group</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""A rounded box with a soft gradient and a centered label."""</span>
-    <span class="n">shape</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">44</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#0369a1"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
-                     <span class="n">fill</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">vertical</span><span class="p">(</span><span class="s2">"#e0f2fe"</span><span class="p">,</span> <span class="s2">"#bae6fd"</span><span class="p">))</span>
-    <span class="n">words</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0c4a6e"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">)</span>
+    <span class="n">shape</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="mi">100</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">44</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">stroke</span><span class="o">=</span><span class="s2">"#0369a1"</span><span class="p">,</span> <span class="n">stroke_width</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span>
+                     <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">LinearGradient</span><span class="o">.</span><span class="n">vertical</span><span class="p">(</span><span class="s2">"#e0f2fe"</span><span class="p">,</span> <span class="s2">"#bae6fd"</span><span class="p">))</span>
+    <span class="n">words</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">font_size</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#0c4a6e"</span><span class="p">,</span> <span class="n">font_family</span><span class="o">=</span><span class="n">FONT</span><span class="p">)</span>
     <span class="n">words</span><span class="o">.</span><span class="n">center</span> <span class="o">=</span> <span class="n">shape</span><span class="o">.</span><span class="n">center</span>
-    <span class="k">return</span> <span class="n">vs</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">words</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">svg</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="n">shape</span><span class="p">,</span> <span class="n">words</span><span class="p">)</span>
 
 
-<span class="n">chart</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">460</span><span class="p">,</span> <span class="mi">180</span><span class="p">)</span>
+<span class="n">chart</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">460</span><span class="p">,</span> <span class="mi">180</span><span class="p">)</span>
 <span class="n">page</span> <span class="o">=</span> <span class="n">chart</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">460</span><span class="p">,</span> <span class="mi">180</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"#f8fafc"</span><span class="p">)</span>
 <span class="n">boxes</span> <span class="o">=</span> <span class="p">{</span><span class="n">name</span><span class="p">:</span> <span class="n">chart</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">box</span><span class="p">(</span><span class="n">name</span><span class="p">))</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"Idea"</span><span class="p">,</span> <span class="s2">"Sketch"</span><span class="p">,</span> <span class="s2">"Draw"</span><span class="p">,</span> <span class="s2">"Review"</span><span class="p">,</span> <span class="s2">"Ship"</span><span class="p">)}</span>
 <span class="n">boxes</span><span class="p">[</span><span class="s2">"Idea"</span><span class="p">]</span><span class="o">.</span><span class="n">align</span><span class="p">(</span><span class="n">page</span><span class="p">,</span> <span class="s2">"top_left"</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
@@ -629,15 +629,15 @@ when they move.</p>
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../../../_static/documentation_options.js?v=8a7e390f"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=6d11a48d"></script>
-    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
-    <script src="../../../_static/navigation.js?v=d064fb50"></script>
+    <script src="../../../_static/replay.js?v=416ed1e6"></script>
+    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
+    <script src="../../../_static/navigation.js?v=6ccee884"></script>
     </body>
 </html>

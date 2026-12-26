@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="79.9722" viewBox="-8 -8 129.4199 51.75" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="s688a1e_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s688a1e_role-lettering { fill:#1f2933 }
-.s688a1e_role-caption { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }</style>
-  <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:6,&quot;align&quot;:&quot;baseline&quot;}" vecscript:hash="d7d99e49f2393be0">
-    <text font-size="32" font-weight="bold" transform="translate(0 28.9688)" class="s688a1e_role-lettering" fill="#1f2933">$19</text>
-    <text style="font-size:12px" class="s688a1e_role-caption" transform="translate(59.3906 28.9688)" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="12px" font-weight="400">per month</text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="148mm" height="105mm" viewBox="0 0 148 105" version="1.1">
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;padding&quot;:&quot;5mm&quot;,&quot;gap&quot;:{&quot;$length&quot;:[3.0,&quot;mm&quot;]}}" svgwriter:hash="eeac006454076ab2">
+    <rect x="0" y="0" width="40" height="10" transform="translate(5 5)"/>
+    <rect x="0" y="0" width="40" height="10" transform="translate(5 18)"/>
   </g>
 </svg>

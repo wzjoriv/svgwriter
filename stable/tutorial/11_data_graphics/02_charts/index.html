@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>11.2 Charts - vecscript</title>
+        <title>11.2 Charts - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">vecscript</div></a>
+      <a href="../../../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">vecscript</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">0.1.0</span>
-  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">2.52.0</span>
+  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/tutorial/11_data_graphics/02_charts/index.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/tutorial/11_data_graphics/02_charts/index.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/tutorial/11_data_graphics/02_charts/index.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/tutorial/11_data_graphics/02_charts/index.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,7 +491,7 @@
         <article role="main" id="furo-main-content">
           <section id="charts">
 <span id="112-charts"></span><h1>11.2 Charts<a class="headerlink" href="#charts" title="Link to this heading">¶</a></h1>
-<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/11_data_graphics/02_charts/charts.ipynb"><code class="docutils literal notranslate"><span class="pre">charts.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/blob/main/tutorial/11_data_graphics/02_charts/charts.py"><code class="docutils literal notranslate"><span class="pre">charts.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/vecscript/tree/main/tutorial/11_data_graphics/02_charts">the lesson folder</a></p>
+<p><strong>Files:</strong> <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/11_data_graphics/02_charts/charts.ipynb"><code class="docutils literal notranslate"><span class="pre">charts.ipynb</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/blob/main/tutorial/11_data_graphics/02_charts/charts.py"><code class="docutils literal notranslate"><span class="pre">charts.py</span></code></a> · <a class="reference external" href="https://github.com/wzjoriv/svgwriter/tree/main/tutorial/11_data_graphics/02_charts">the lesson folder</a></p>
 <p>You will build: a small dashboard of native charts with a title and a legend, restyled in the dark side of its theme
 (edited through the charts’ parameters and named parts), and a matplotlib figure dropped into a drawing.</p>
 <p>Run it from this folder with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">charts.py</span></code>, or open <code class="docutils literal notranslate"><span class="pre">charts.ipynb</span></code>. The matplotlib cell is skipped
@@ -500,13 +500,13 @@ when matplotlib is not installed.</p>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 </pre></div>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">vs.charts</span></code> draws charts as plain shapes and real text. A bar chart takes a dict of categories to values;
+<p><code class="docutils literal notranslate"><span class="pre">svg.charts</span></code> draws charts as plain shapes and real text. A bar chart takes a dict of categories to values;
 <code class="docutils literal notranslate"><span class="pre">values=True</span></code> writes each bar’s value and <code class="docutils literal notranslate"><span class="pre">highlight=</span></code> picks one bar out in the theme’s accent color.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">sales</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"Q1"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span> <span class="s2">"Q2"</span><span class="p">:</span> <span class="mi">18</span><span class="p">,</span> <span class="s2">"Q3"</span><span class="p">:</span> <span class="mi">9</span><span class="p">,</span> <span class="s2">"Q4"</span><span class="p">:</span> <span class="mi">15</span><span class="p">}</span>
-<span class="n">bars</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">(</span><span class="n">sales</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">highlight</span><span class="o">=</span><span class="s2">"Q2"</span><span class="p">,</span> <span class="n">y_label</span><span class="o">=</span><span class="s2">"Orders"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">320</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+<span class="n">bars</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Bar</span><span class="p">(</span><span class="n">sales</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">highlight</span><span class="o">=</span><span class="s2">"Q2"</span><span class="p">,</span> <span class="n">y_label</span><span class="o">=</span><span class="s2">"Orders"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">320</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
 <span class="n">bars</span>
 </pre></div>
 </div>
@@ -546,48 +546,48 @@ copy: ordinary shapes that no longer redraw.</p>
 and a title, put together with the layouts.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">months</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Jan"</span><span class="p">,</span> <span class="s2">"Feb"</span><span class="p">,</span> <span class="s2">"Mar"</span><span class="p">,</span> <span class="s2">"Apr"</span><span class="p">,</span> <span class="s2">"May"</span><span class="p">,</span> <span class="s2">"Jun"</span><span class="p">]</span>
 <span class="n">visits</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"web"</span><span class="p">:</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">8</span><span class="p">],</span> <span class="s2">"app"</span><span class="p">:</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">7</span><span class="p">]}</span>
-<span class="n">line</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">visits</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">months</span><span class="p">,</span> <span class="n">markers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">320</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+<span class="n">line</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Line</span><span class="p">(</span><span class="n">visits</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="n">months</span><span class="p">,</span> <span class="n">markers</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">320</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
 <span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<span class="n">spread</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">400</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">400</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="mi">400</span><span class="p">),</span>
+<span class="n">spread</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span><span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">400</span><span class="p">),</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">400</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="n">rng</span><span class="o">.</span><span class="n">random</span><span class="p">(</span><span class="mi">400</span><span class="p">),</span>
                             <span class="n">x_label</span><span class="o">=</span><span class="s2">"Height"</span><span class="p">,</span> <span class="n">y_label</span><span class="o">=</span><span class="s2">"Weight"</span><span class="p">,</span> <span class="n">width</span><span class="o">=</span><span class="mi">320</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
-<span class="n">board</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span>
-    <span class="n">vs</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Title</span><span class="p">(</span><span class="s2">"Shop dashboard"</span><span class="p">,</span> <span class="n">subtitle</span><span class="o">=</span><span class="s2">"Orders, visits and customers, 2026"</span><span class="p">),</span>
-    <span class="n">vs</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">bars</span><span class="p">,</span> <span class="n">vs</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">legend</span><span class="p">(),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">),</span> <span class="n">spread</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">24</span><span class="p">),</span>
+<span class="n">board</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">VStack</span><span class="p">(</span>
+    <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Title</span><span class="p">(</span><span class="s2">"Shop dashboard"</span><span class="p">,</span> <span class="n">subtitle</span><span class="o">=</span><span class="s2">"Orders, visits and customers, 2026"</span><span class="p">),</span>
+    <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">bars</span><span class="p">,</span> <span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">line</span><span class="o">.</span><span class="n">legend</span><span class="p">(),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">),</span> <span class="n">spread</span><span class="p">,</span> <span class="n">gap</span><span class="o">=</span><span class="mi">24</span><span class="p">),</span>
     <span class="n">gap</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span>
 <span class="p">)</span>
-<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
-<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Overlay</span><span class="p">(</span><span class="n">board</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"background"</span><span class="p">))</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">()</span>
+<span class="n">doc</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Overlay</span><span class="p">(</span><span class="n">board</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"background"</span><span class="p">))</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/11-129.svg"><img alt="Figure 5 of Charts" class="align-center" src="../../../_images/11-129.svg" style="width: 480px;" />
 </a>
 <p>Colors come from the document’s theme, so one line switches the whole board to the theme’s dark side.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">dark</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">doc</span><span class="o">.</span><span class="n">theme</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">themes</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"default"</span><span class="p">)</span><span class="o">.</span><span class="n">dark</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/13-118.svg"><img alt="Figure 6 of Charts" class="align-center" src="../../../_images/13-118.svg" style="width: 480px;" />
 </a>
-<p>Charts with axes are also layers: <code class="docutils literal notranslate"><span class="pre">vs.charts.Plot</span></code> draws several on one pair of axes. Here daily orders
+<p>Charts with axes are also layers: <code class="docutils literal notranslate"><span class="pre">svg.charts.Plot</span></code> draws several on one pair of axes. Here daily orders
 as dots, their average over the last seven days as a line, and a <code class="docutils literal notranslate"><span class="pre">Rule</span></code> marking the target. The layers stay
 themselves: when a correction adds four orders a day, give the line its new numbers and the whole plot,
 axes included, follows.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">days</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">29</span><span class="p">)</span>
 <span class="n">orders</span> <span class="o">=</span> <span class="mi">40</span> <span class="o">+</span> <span class="n">days</span> <span class="o">*</span> <span class="mf">1.5</span> <span class="o">+</span> <span class="n">rng</span><span class="o">.</span><span class="n">normal</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="n">days</span><span class="o">.</span><span class="n">size</span><span class="p">)</span>
 <span class="n">weekly</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">convolve</span><span class="p">(</span><span class="n">orders</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="mi">7</span><span class="p">)</span> <span class="o">/</span> <span class="mi">7</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="s2">"valid"</span><span class="p">)</span>
-<span class="n">trend</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Line</span><span class="p">({</span><span class="s2">"7-day average"</span><span class="p">:</span> <span class="n">weekly</span><span class="p">},</span> <span class="n">x</span><span class="o">=</span><span class="n">days</span><span class="p">[</span><span class="mi">6</span><span class="p">:],</span> <span class="n">x_label</span><span class="o">=</span><span class="s2">"Day"</span><span class="p">,</span> <span class="n">y_label</span><span class="o">=</span><span class="s2">"Orders"</span><span class="p">)</span>
-<span class="n">plot</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Plot</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span><span class="n">days</span><span class="p">,</span> <span class="n">orders</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"daily"</span><span class="p">),</span> <span class="n">trend</span><span class="p">,</span>
-                       <span class="n">vs</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Rule</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">70</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"target"</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">420</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">240</span><span class="p">)</span>
+<span class="n">trend</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Line</span><span class="p">({</span><span class="s2">"7-day average"</span><span class="p">:</span> <span class="n">weekly</span><span class="p">},</span> <span class="n">x</span><span class="o">=</span><span class="n">days</span><span class="p">[</span><span class="mi">6</span><span class="p">:],</span> <span class="n">x_label</span><span class="o">=</span><span class="s2">"Day"</span><span class="p">,</span> <span class="n">y_label</span><span class="o">=</span><span class="s2">"Orders"</span><span class="p">)</span>
+<span class="n">plot</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Plot</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Scatter</span><span class="p">(</span><span class="n">days</span><span class="p">,</span> <span class="n">orders</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"daily"</span><span class="p">),</span> <span class="n">trend</span><span class="p">,</span>
+                       <span class="n">svg</span><span class="o">.</span><span class="n">charts</span><span class="o">.</span><span class="n">Rule</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">70</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"target"</span><span class="p">),</span> <span class="n">width</span><span class="o">=</span><span class="mi">420</span><span class="p">,</span> <span class="n">height</span><span class="o">=</span><span class="mi">240</span><span class="p">)</span>
 <span class="n">trend</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"7-day average"</span><span class="p">:</span> <span class="n">weekly</span> <span class="o">+</span> <span class="mi">4</span><span class="p">}</span>
-<span class="n">vs</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">plot</span><span class="p">,</span> <span class="n">plot</span><span class="o">.</span><span class="n">legend</span><span class="p">(),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">HStack</span><span class="p">(</span><span class="n">plot</span><span class="p">,</span> <span class="n">plot</span><span class="o">.</span><span class="n">legend</span><span class="p">(),</span> <span class="n">gap</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">align</span><span class="o">=</span><span class="s2">"center"</span><span class="p">)</span>
 </pre></div>
 </div>
 <a class="reference internal image-reference" href="../../../_images/15-18.svg"><img alt="Figure 7 of Charts" class="align-center" src="../../../_images/15-18.svg" style="width: 480px;" />
 </a>
 <p>A matplotlib figure still goes straight into <code class="docutils literal notranslate"><span class="pre">add</span></code>, and becomes shapes and text like the rest of the
-drawing: handy for a plot type <code class="docutils literal notranslate"><span class="pre">vs.charts</span></code> does not draw.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">figure_doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">220</span><span class="p">)</span>
+drawing: handy for a plot type <code class="docutils literal notranslate"><span class="pre">svg.charts</span></code> does not draw.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">figure_doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">300</span><span class="p">,</span> <span class="mi">220</span><span class="p">)</span>
 <span class="k">if</span> <span class="n">importlib</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">find_spec</span><span class="p">(</span><span class="s2">"matplotlib"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
     <span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib</span>
 
@@ -660,15 +660,15 @@ drawing: handy for a plot type <code class="docutils literal notranslate"><span 
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../../../_static/documentation_options.js?v=8a7e390f"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../../_static/replay.js?v=6d11a48d"></script>
-    <script src="../../../_static/sidebar.js?v=b6fd86d6"></script>
-    <script src="../../../_static/navigation.js?v=d064fb50"></script>
+    <script src="../../../_static/replay.js?v=416ed1e6"></script>
+    <script src="../../../_static/sidebar.js?v=ba92317a"></script>
+    <script src="../../../_static/navigation.js?v=6ccee884"></script>
     </body>
 </html>

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="260" height="320" viewBox="0 0 260 320" version="1.1">
-  <style id="s7b12fc_vecscript-theme" type="text/css">.s7b12fc_role-background { fill:#111827;stroke:none }
+  <style id="s7b12fc_svgwriter-theme" type="text/css">.s7b12fc_role-background { fill:#111827;stroke:none }
 .s7b12fc_role-box { fill:#1f2937;stroke:#515662;stroke-width:1px }
 .s7b12fc_role-text { fill:#e5e7eb;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:14px;font-weight:400 }
 .s7b12fc_role-caption { fill:#b0b3ba;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }</style>
@@ -12,7 +12,7 @@
       <stop offset="1" stop-color="#538a7f"/>
     </linearGradient>
   </defs>
-  <rect x="0" y="0" width="260" height="320" rx="18" data-vecscript-background="true" class="s7b12fc_role-background" fill="#111827" stroke="none"/>
+  <rect x="0" y="0" width="260" height="320" rx="18" data-svgwriter-background="true" class="s7b12fc_role-background" fill="#111827" stroke="none"/>
   <rect x="0" y="0" width="260" height="110" fill="url(#s7b12fc_linearGradient1) #76c0b2" clip-path="url(#s7b12fc_clipPath1)"/>
   <text x="20" y="60" fill="#042f2e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="26" font-weight="bold">Tomato soup</text>
   <text fill="#042f2e" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="13" transform="translate(19.7909 85.0249)">Serves 4  &#183;  30 min</text>

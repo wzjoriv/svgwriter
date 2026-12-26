@@ -1,6 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="105.2632" viewBox="-8 -8 38 20" version="1.1">
-  <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:2}" vecscript:hash="738d7492e6588776">
-    <rect x="0" y="0" width="10" height="4"/>
-    <rect x="0" y="0" width="10" height="4" transform="translate(12)"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="189.1278" height="200" viewBox="-8.5 -8.5 48.1094 50.875" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s552276_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s552276_role-raised { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
+.s552276_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }
+.s552276_role-lettering { fill:#1f2933 }</style>
+  <defs/>
+  <g>
+    <rect x="0" y="0" width="31.1094" height="33.875" class="s552276_role-raised" fill="#f4f6f8" stroke="#d2d5d7" stroke-width="1px"/>
+    <text transform="translate(8 22.4844)" class="s552276_role-lettering" fill="#1f2933">Hi</text>
   </g>
 </svg>

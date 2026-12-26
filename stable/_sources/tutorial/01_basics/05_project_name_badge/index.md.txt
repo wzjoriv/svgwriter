@@ -1,6 +1,6 @@
 # 1.5 Project: a name badge
 
-**Files:** [`name_badge.ipynb`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/01_basics/05_project_name_badge/name_badge.ipynb) · [`name_badge.py`](https://github.com/wzjoriv/vecscript/blob/main/tutorial/01_basics/05_project_name_badge/name_badge.py) · [the lesson folder](https://github.com/wzjoriv/vecscript/tree/main/tutorial/01_basics/05_project_name_badge)
+**Files:** [`name_badge.ipynb`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/01_basics/05_project_name_badge/name_badge.ipynb) · [`name_badge.py`](https://github.com/wzjoriv/svgwriter/blob/main/tutorial/01_basics/05_project_name_badge/name_badge.py) · [the lesson folder](https://github.com/wzjoriv/svgwriter/tree/main/tutorial/01_basics/05_project_name_badge)
 
 You will build: a conference name badge with a colored header, a round photo spot with initials, a name and
 role lined up under it, and a ring of little stars round the photo, using only what this module taught.
@@ -11,7 +11,7 @@ Skills from this module: shapes and text (lesson 1), `rotate`, `place` and linke
 `center`, `top` and friends (lesson 3).
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 ```
 
 Choose the words and colors first, so the rest of the code never needs to change.
@@ -28,7 +28,7 @@ rounded at every corner, so a plain band along its bottom squares off the bottom
 from the one before it: the slot 20 units into the card, the event name under the slot.
 
 ```python
-doc = vs.Document(WIDTH, HEIGHT)
+doc = svg.Document(WIDTH, HEIGHT)
 card = doc.rect(4, 4, WIDTH - 8, HEIGHT - 8, rx=16, fill="white", stroke="#cbd5e1", stroke_width=2)
 header = doc.rect(4, 4, WIDTH - 8, 130, rx=16, fill=MAIN)
 band = doc.rect(width=header.bbox.width, height=40, fill=MAIN)
@@ -82,7 +82,7 @@ each time.
 
 ```python
 STARS = 12
-star = vs.paths.star(0, 0, 6, 2.6, fill="#f59e0b")
+star = svg.paths.star(0, 0, 6, 2.6, fill="#f59e0b")
 for index in range(STARS):
     doc += star.clone(linked=True).place(photo.center - (0, 60)).rotate(index * 360 / STARS, about=photo.center)
 doc

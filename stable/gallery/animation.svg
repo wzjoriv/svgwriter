@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="592" height="238.8125" viewBox="0 0 592 238.8125" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="592" height="238.8125" viewBox="0 0 592 238.8125" version="1.1">
   <defs>
     <clipPath id="clipPath1">
       <rect x="0" y="0" width="0" height="60">
@@ -33,38 +33,38 @@
       </rect>
     </clipPath>
   </defs>
-  <g vecscript:component="grid" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]}],&quot;padding&quot;:24,&quot;fill&quot;:&quot;#14213d&quot;,&quot;sizing&quot;:&quot;geometry&quot;,&quot;columns&quot;:5,&quot;gap&quot;:{&quot;$tuple&quot;:[16,24]}}" vecscript:hash="862b6bbdd6d4ce3f">
+  <g svgwriter:component="grid" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]},{&quot;$child&quot;:[8]},{&quot;$child&quot;:[9]},{&quot;$child&quot;:[10]}],&quot;padding&quot;:24,&quot;fill&quot;:&quot;#14213d&quot;,&quot;sizing&quot;:&quot;geometry&quot;,&quot;columns&quot;:5,&quot;gap&quot;:{&quot;$tuple&quot;:[16,24]}}" svgwriter:hash="862b6bbdd6d4ce3f">
     <rect x="0" y="0" width="592" height="238.8125" fill="#14213d"/>
-    <g transform="translate(24 24)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="14c5840af0e5318f">
+    <g transform="translate(24 24)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="14c5840af0e5318f">
       <rect x="0" y="0" width="96" height="60" rx="10" fill="#2ec4b6" clip-path="url(#clipPath1)"/>
       <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(25.9893 80.8633)">wipe left</text>
     </g>
-    <g transform="translate(136 24)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="8e5039e3bfea3ee8">
+    <g transform="translate(136 24)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8e5039e3bfea3ee8">
       <rect x="0" y="0" width="96" height="60" rx="10" fill="#2ec4b6" mask="url(#mask1)"/>
       <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(12.6475 80.8633)">wipe top, soft</text>
     </g>
-    <g transform="translate(248 24)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="0f51377ffc7949c0">
+    <g transform="translate(248 24)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="0f51377ffc7949c0">
       <rect x="0" y="0" width="96" height="60" rx="10" fill="#2ec4b6" mask="url(#mask2)"/>
       <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(17.3174 80.8633)">wipe center</text>
     </g>
-    <g transform="translate(360 24)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="8d5292b76888fe61">
+    <g transform="translate(360 24)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="8d5292b76888fe61">
       <rect x="0" y="0" width="96" height="60" rx="10" fill="#2ec4b6" clip-path="url(#clipPath2)"/>
       <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(10.6465 80.8633)">wipe right, out</text>
     </g>
-    <g transform="translate(472 24)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="49ece0f4aca8a324">
+    <g transform="translate(472 24)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="49ece0f4aca8a324">
       <rect x="0" y="0" width="96" height="60" rx="10" fill="#2ec4b6" opacity="0">
         <animateTransform attributeName="transform" from="-40 0" to="0 0" additive="sum" begin="0.3s" dur="0.8s" fill="freeze" type="translate"/>
         <animate attributeName="opacity" from="0" to="1" begin="0.3s" dur="0.8s" fill="freeze"/>
       </rect>
       <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(27.6533 80.8633)">slide_in</text>
     </g>
-    <g transform="translate(24 131.4062)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="28d70ac451d486cd">
+    <g transform="translate(24 131.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="28d70ac451d486cd">
       <rect x="0" y="0" width="96" height="60" rx="10" fill="#2ec4b6">
         <animateTransform attributeName="transform" values="0 -0;0 -12;0 -0;0 -5.4;0 -0;0 -1.8;0 -0" keyTimes="0;0.25;0.5;0.65;0.8;0.9;1" additive="sum" begin="0s" dur="1s" repeatCount="indefinite" type="translate"/>
       </rect>
       <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(28.3154 80.8633)">bounce</text>
     </g>
-    <g transform="translate(136 131.4062)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="bb48fdb749f6ffa0">
+    <g transform="translate(136 131.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="bb48fdb749f6ffa0">
       <rect x="0" y="0" width="96" height="60" rx="10" fill="#2ec4b6">
         <animateTransform attributeName="transform" values="48 30;48 30" additive="sum" begin="0s" dur="1s" repeatCount="indefinite" type="translate"/>
         <animateTransform attributeName="transform" values="1;1.12;1" additive="sum" begin="0s" dur="1s" repeatCount="indefinite" type="scale"/>
@@ -72,19 +72,19 @@
       </rect>
       <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(33.6562 80.8633)">pulse</text>
     </g>
-    <g transform="translate(248 131.4062)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="686250ffd3f83368">
+    <g transform="translate(248 131.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="686250ffd3f83368">
       <rect x="0" y="0" width="96" height="60" rx="10" fill="#2ec4b6">
         <animateTransform attributeName="transform" values="0 0;5 0;-5 0;5 0;-5 0;5 0;-5 0;0 0" additive="sum" begin="0.6s" dur="0.6s" repeatCount="indefinite" type="translate"/>
       </rect>
       <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(31.9893 80.8633)">shake</text>
     </g>
-    <g transform="translate(360 131.4062)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="e30088ebe0781b2e">
+    <g transform="translate(360 131.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="e30088ebe0781b2e">
       <rect x="0" y="0" width="96" height="60" rx="10" fill="#2ec4b6">
         <animate attributeName="fill" values="#2ec4b6;#fca311;#ff6b6b;#2ec4b6;#2ec4b6" begin="0s" dur="3s" repeatCount="indefinite"/>
       </rect>
       <text fill="#e5e5e5" font-family="Arial, Helvetica, sans-serif" font-size="12" transform="translate(17.9883 80.8633)">color_cycle</text>
     </g>
-    <g transform="translate(472 131.4062)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="5b7eea392bb09336">
+    <g transform="translate(472 131.4062)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;sizing&quot;:&quot;geometry&quot;,&quot;gap&quot;:10,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="5b7eea392bb09336">
       <rect x="0" y="0" width="96" height="60" rx="10" fill="none" stroke="#fca311" stroke-width="4" stroke-dasharray="294.8 294.8" stroke-dashoffset="294.8">
         <animate attributeName="stroke-dashoffset" from="294.8" to="0" begin="0.3s" dur="1.2s" fill="freeze"/>
       </rect>

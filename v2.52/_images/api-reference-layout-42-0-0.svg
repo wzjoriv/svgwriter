@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="130.0108" viewBox="-8 -8 116 75.4062" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s02d716_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s02d716_role-surface { fill:#f4f6f8;stroke:none }
+.s02d716_role-lettering { fill:#1f2933 }</style>
+  <g>
+    <rect x="0" y="0" width="100" height="59.4062" class="s02d716_role-surface" fill="#f4f6f8" stroke="none"/>
+    <text font-size="12" transform="translate(10 20.8633)" class="s02d716_role-lettering" fill="#1f2933">Total</text>
+    <rect x="0" y="0" width="80" height="20" rx="4" transform="translate(10 29.4062)"/>
+  </g>
+</svg>

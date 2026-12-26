@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="121.0526" viewBox="-8 -8 76 46" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="sf479d5_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.sf479d5_role-lettering { fill:#1f2933 }</style>
-  <g vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}]}" vecscript:hash="6e986025af789cae">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="121.0526" viewBox="-8 -8 76 46" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="sf640ec_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.sf640ec_role-lettering { fill:#1f2933 }</style>
+  <g svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}]}" svgwriter:hash="6e986025af789cae">
     <rect x="0" y="0" width="60" height="30" rx="6"/>
     <rect x="0" y="0" width="10" height="10" transform="translate(25 10)"/>
-    <text font-size="12" transform="translate(17.9912 19.1602)" class="sf479d5_role-lettering" fill="#1f2933">Sale</text>
+    <text font-size="12" transform="translate(17.9912 19.1602)" class="sf640ec_role-lettering" fill="#1f2933">Sale</text>
   </g>
 </svg>

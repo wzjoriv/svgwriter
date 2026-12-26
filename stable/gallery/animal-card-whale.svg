@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="265" height="361" viewBox="-12.5 -12.5 265 361" version="1.1" font-family="sans-serif">
-  <style id="vecscript-theme" type="text/css">.role-card { fill:#ffffff;stroke:#d6d8dc;stroke-width:1px }
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="265" height="361" viewBox="-12.5 -12.5 265 361" version="1.1" font-family="sans-serif">
+  <style id="svgwriter-theme" type="text/css">.role-card { fill:#ffffff;stroke:#d6d8dc;stroke-width:1px }
 .role-surface { fill:#ffffff;stroke:none }
 .role-line { fill:none;stroke:#0f766e;stroke-width:2px }
 .role-filter-shadow { flood-color:#1e293b;flood-opacity:0.2 }
@@ -43,14 +43,14 @@
       </feMerge>
     </filter>
   </defs>
-  <g transform="translate(3 3)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]}],&quot;padding&quot;:15.0,&quot;width&quot;:234.0,&quot;height&quot;:330.0,&quot;fill&quot;:&quot;surface&quot;,&quot;stroke&quot;:{&quot;$element&quot;:&quot;&lt;linearGradient id=\&quot;linearGradient1\&quot; x1=\&quot;0.25\&quot; y1=\&quot;0.067\&quot; x2=\&quot;0.75\&quot; y2=\&quot;0.933\&quot;&gt;&lt;stop offset=\&quot;0\&quot; stop-color=\&quot;#f8eed4\&quot;/&gt;&lt;stop offset=\&quot;0.22\&quot; stop-color=\&quot;#856615\&quot;/&gt;&lt;stop offset=\&quot;0.45\&quot; stop-color=\&quot;#ffffff\&quot;/&gt;&lt;stop offset=\&quot;0.5\&quot; stop-color=\&quot;#c8981f\&quot;/&gt;&lt;stop offset=\&quot;0.72\&quot; stop-color=\&quot;#eed492\&quot;/&gt;&lt;stop offset=\&quot;1\&quot; stop-color=\&quot;#59440e\&quot;/&gt;&lt;/linearGradient&gt;&quot;},&quot;stroke_width&quot;:7,&quot;corner_radius&quot;:13.0,&quot;shadow&quot;:&quot;card&quot;,&quot;gap&quot;:9,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;stroke:url(#linearGradient1);stroke-width:7&quot;}}}" vecscript:hash="523960f0c622055e">
+  <g transform="translate(3 3)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]},{&quot;$child&quot;:[5]},{&quot;$child&quot;:[6]},{&quot;$child&quot;:[7]}],&quot;padding&quot;:15.0,&quot;width&quot;:234.0,&quot;height&quot;:330.0,&quot;fill&quot;:&quot;surface&quot;,&quot;stroke&quot;:{&quot;$element&quot;:&quot;&lt;linearGradient id=\&quot;linearGradient1\&quot; x1=\&quot;0.25\&quot; y1=\&quot;0.067\&quot; x2=\&quot;0.75\&quot; y2=\&quot;0.933\&quot;&gt;&lt;stop offset=\&quot;0\&quot; stop-color=\&quot;#f8eed4\&quot;/&gt;&lt;stop offset=\&quot;0.22\&quot; stop-color=\&quot;#856615\&quot;/&gt;&lt;stop offset=\&quot;0.45\&quot; stop-color=\&quot;#ffffff\&quot;/&gt;&lt;stop offset=\&quot;0.5\&quot; stop-color=\&quot;#c8981f\&quot;/&gt;&lt;stop offset=\&quot;0.72\&quot; stop-color=\&quot;#eed492\&quot;/&gt;&lt;stop offset=\&quot;1\&quot; stop-color=\&quot;#59440e\&quot;/&gt;&lt;/linearGradient&gt;&quot;},&quot;stroke_width&quot;:7,&quot;corner_radius&quot;:13.0,&quot;shadow&quot;:&quot;card&quot;,&quot;gap&quot;:9,&quot;parts&quot;:{&quot;box&quot;:{&quot;style&quot;:&quot;stroke:url(#linearGradient1);stroke-width:7&quot;}}}" svgwriter:hash="523960f0c622055e">
     <rect x="0" y="0" width="234" height="330" rx="13" class="role-card role-surface" style="stroke:url(#linearGradient1);stroke-width:7" filter="url(#filter1)"/>
-    <g transform="translate(15 15)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:204,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="9317d60086fb144e">
+    <g transform="translate(15 15)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:204,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="9317d60086fb144e">
       <text style="fill:#1e293b;font-weight:bold" class="role-title" transform="translate(0 21.3125)">Whale</text>
-      <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
-      <g transform="translate(136.48 3.6548)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,9]},&quot;fill&quot;:{&quot;$color&quot;:[0.48627450980392156,0.22745098039215686,0.9294117647058824,0.14],&quot;name&quot;:null},&quot;corner_radius&quot;:10}" vecscript:hash="9caba1c729d7a05b">
+      <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
+      <g transform="translate(136.48 3.6548)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;padding&quot;:{&quot;$tuple&quot;:[3,9]},&quot;fill&quot;:{&quot;$color&quot;:[0.48627450980392156,0.22745098039215686,0.9294117647058824,0.14],&quot;name&quot;:null},&quot;corner_radius&quot;:10}" svgwriter:hash="9caba1c729d7a05b">
         <rect x="0" y="0" width="67.52" height="19.3096" rx="10" fill-opacity="0.14" fill="#7c3aed"/>
-        <g transform="translate(9 3)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="b10db44c1c79954d">
+        <g transform="translate(9 3)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:4,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="b10db44c1c79954d">
           <g transform="translate(0 1.1548) scale(0.4583)">
             <rect x="0" y="0" width="24" height="24" fill="none"/>
             <path d="M2 8 C4.1221 4.6667 4.8779 4.6667 7 8 C9.1221 11.3333 9.8779 11.3333 12 8 C14.1221 4.6667 14.8779 4.6667 17 8 C19.1221 11.3333 19.8779 11.3333 22 8" style="fill:none;stroke:#7c3aed;stroke-linecap:round;stroke-width:2.6" class="role-line"/>
@@ -60,7 +60,7 @@
         </g>
       </g>
     </g>
-    <g transform="translate(15 50.6191)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:204,&quot;height&quot;:130.56,&quot;fill&quot;:{&quot;$element&quot;:&quot;&lt;linearGradient id=\&quot;linearGradient2\&quot; x1=\&quot;0.1464\&quot; y1=\&quot;0.1464\&quot; x2=\&quot;0.8536\&quot; y2=\&quot;0.8536\&quot;&gt;&lt;stop offset=\&quot;0\&quot; stop-color=\&quot;#4cdbe3\&quot;/&gt;&lt;stop offset=\&quot;0.1667\&quot; stop-color=\&quot;#86caff\&quot;/&gt;&lt;stop offset=\&quot;0.3333\&quot; stop-color=\&quot;#d0b2ff\&quot;/&gt;&lt;stop offset=\&quot;0.5\&quot; stop-color=\&quot;#ffa3cf\&quot;/&gt;&lt;stop offset=\&quot;0.6667\&quot; stop-color=\&quot;#ffa988\&quot;/&gt;&lt;stop offset=\&quot;0.8333\&quot; stop-color=\&quot;#e2c162\&quot;/&gt;&lt;stop offset=\&quot;1\&quot; stop-color=\&quot;#9ad78c\&quot;/&gt;&lt;/linearGradient&gt;&quot;},&quot;corner_radius&quot;:10,&quot;parts&quot;:{&quot;box&quot;:{&quot;opacity&quot;:0.55}}}" vecscript:hash="9025178e066bf310">
+    <g transform="translate(15 50.6191)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:204,&quot;height&quot;:130.56,&quot;fill&quot;:{&quot;$element&quot;:&quot;&lt;linearGradient id=\&quot;linearGradient2\&quot; x1=\&quot;0.1464\&quot; y1=\&quot;0.1464\&quot; x2=\&quot;0.8536\&quot; y2=\&quot;0.8536\&quot;&gt;&lt;stop offset=\&quot;0\&quot; stop-color=\&quot;#4cdbe3\&quot;/&gt;&lt;stop offset=\&quot;0.1667\&quot; stop-color=\&quot;#86caff\&quot;/&gt;&lt;stop offset=\&quot;0.3333\&quot; stop-color=\&quot;#d0b2ff\&quot;/&gt;&lt;stop offset=\&quot;0.5\&quot; stop-color=\&quot;#ffa3cf\&quot;/&gt;&lt;stop offset=\&quot;0.6667\&quot; stop-color=\&quot;#ffa988\&quot;/&gt;&lt;stop offset=\&quot;0.8333\&quot; stop-color=\&quot;#e2c162\&quot;/&gt;&lt;stop offset=\&quot;1\&quot; stop-color=\&quot;#9ad78c\&quot;/&gt;&lt;/linearGradient&gt;&quot;},&quot;corner_radius&quot;:10,&quot;parts&quot;:{&quot;box&quot;:{&quot;opacity&quot;:0.55}}}" svgwriter:hash="9025178e066bf310">
       <rect x="0" y="0" width="204" height="130.56" rx="10" fill="url(#linearGradient2)" opacity="0.55"/>
       <g transform="translate(47.1648 10.4448) scale(0.9139)">
         <rect x="0" y="0" width="120" height="120" fill="none"/>
@@ -75,43 +75,43 @@
         <circle cx="28.3014" cy="28.4201" r="5" fill="#93c5fd" transform="translate(14)"/>
       </g>
     </g>
-    <g transform="translate(15 190.1791)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:204,&quot;gap&quot;:4}" vecscript:hash="888838f456330955">
-      <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;center&quot;}" vecscript:hash="2fb206d56cd5d23e">
-        <g vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:61.199999999999996,&quot;align&quot;:&quot;left&quot;}" vecscript:hash="704f2f00b61f40a4">
+    <g transform="translate(15 190.1791)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:204,&quot;gap&quot;:4}" svgwriter:hash="888838f456330955">
+      <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="2fb206d56cd5d23e">
+        <g svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:61.199999999999996,&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="704f2f00b61f40a4">
           <text style="fill:#64748b" class="role-text" transform="translate(0 11.625)">speed</text>
         </g>
-        <g transform="translate(61.2 3.2598)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;left&quot;}" vecscript:hash="810640ed804ac4e4">
+        <g transform="translate(61.2 3.2598)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="810640ed804ac4e4">
           <rect x="0" y="0" width="142.8" height="8" rx="4" fill="#e8edf3"/>
           <rect x="0" y="0" width="71.4" height="8" rx="4" fill="#7c3aed"/>
         </g>
       </g>
-      <g transform="translate(0 18.5195)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;center&quot;}" vecscript:hash="310098991b080459">
-        <g vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:61.199999999999996,&quot;align&quot;:&quot;left&quot;}" vecscript:hash="f9176bfaa6fb6fb0">
+      <g transform="translate(0 18.5195)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="310098991b080459">
+        <g svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:61.199999999999996,&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="f9176bfaa6fb6fb0">
           <text style="fill:#64748b" class="role-text" transform="translate(0 11.625)">size</text>
         </g>
-        <g transform="translate(61.2 3.2598)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;left&quot;}" vecscript:hash="297acdbbd191184d">
+        <g transform="translate(61.2 3.2598)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="297acdbbd191184d">
           <rect x="0" y="0" width="142.8" height="8" rx="4" fill="#e8edf3"/>
           <rect x="0" y="0" width="142.8" height="8" rx="4" fill="#7c3aed"/>
         </g>
       </g>
-      <g transform="translate(0 37.0391)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;center&quot;}" vecscript:hash="f3da17667f8267d4">
-        <g vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:61.199999999999996,&quot;align&quot;:&quot;left&quot;}" vecscript:hash="4a6b59b09cff044e">
+      <g transform="translate(0 37.0391)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="f3da17667f8267d4">
+        <g svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]}],&quot;width&quot;:61.199999999999996,&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="4a6b59b09cff044e">
           <text style="fill:#64748b" class="role-text" transform="translate(0 11.625)">smarts</text>
         </g>
-        <g transform="translate(61.2 3.2598)" vecscript:component="overlay" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;left&quot;}" vecscript:hash="c4fe40866b1f95c6">
+        <g transform="translate(61.2 3.2598)" svgwriter:component="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;align&quot;:&quot;left&quot;}" svgwriter:hash="c4fe40866b1f95c6">
           <rect x="0" y="0" width="142.8" height="8" rx="4" fill="#e8edf3"/>
           <rect x="0" y="0" width="114.24" height="8" rx="4" fill="#7c3aed"/>
         </g>
       </g>
     </g>
     <rect x="0" y="0" width="204" height="1" fill="#dbe2ea" transform="translate(15 250.7377)"/>
-    <g style="font-style:italic" class="role-caption" transform="translate(15 260.7377)" vecscript:component="text_block" vecscript:params="{&quot;width&quot;:204,&quot;text&quot;:&quot;A blue whale's heart weighs about as much as a piano.&quot;,&quot;max_lines&quot;:2,&quot;line_height&quot;:1.4,&quot;text_fill&quot;:&quot;#64748b&quot;}" vecscript:hash="5a26c8cd783213b1">
+    <g style="font-style:italic" class="role-caption" transform="translate(15 260.7377)" svgwriter:component="text_block" svgwriter:params="{&quot;width&quot;:204,&quot;text&quot;:&quot;A blue whale's heart weighs about as much as a piano.&quot;,&quot;max_lines&quot;:2,&quot;line_height&quot;:1.4,&quot;text_fill&quot;:&quot;#64748b&quot;}" svgwriter:hash="5a26c8cd783213b1">
       <text fill="#64748b"><tspan x="0" y="11.7015">A blue whale's heart weighs about as</tspan><tspan x="0" y="27.1015">much as a piano.</tspan></text>
     </g>
-    <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
-    <g transform="translate(15 309.5377)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:204,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="ce83eace05bdcd31">
+    <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
+    <g transform="translate(15 309.5377)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;width&quot;:204,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="ce83eace05bdcd31">
       <text style="letter-spacing:1px;fill:#64748b;font-weight:700" class="role-fine" transform="translate(0 7.6948)">LEGENDARY</text>
-      <g vecscript:component="spacer" vecscript:params="{&quot;grow&quot;:1.0}" vecscript:hash="75e4462c4743969f"/>
+      <g svgwriter:component="spacer" svgwriter:params="{&quot;grow&quot;:1.0}" svgwriter:hash="75e4462c4743969f"/>
       <text style="fill:#64748b;font-weight:600" class="role-fine" transform="translate(182.7292 7.6948)">08/10</text>
     </g>
   </g>

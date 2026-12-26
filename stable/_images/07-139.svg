@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="324.205" height="200.6967" viewBox="-6.205 5.7317 324.205 200.6967" version="1.1">
-  <style id="s3f0b25_vecscript-theme" type="text/css">.s3f0b25_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="324.205" height="200.6967" viewBox="-6.205 5.7317 324.205 200.6967" version="1.1">
+  <style id="s3f0b25_svgwriter-theme" type="text/css">.s3f0b25_role-chart-axis { fill:none;stroke:#575e66;stroke-width:1px }
 .s3f0b25_role-chart-grid { fill:none;stroke:#bcbfc2;stroke-width:1px }
 .s3f0b25_role-chart-tick { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
 .s3f0b25_role-chart-label { fill:#575e66;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
 .s3f0b25_role-chart-value { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
 .s3f0b25_role-chart-highlight { fill:#fbbf24;stroke:none }
 .s3f0b25_role-chart-dim { fill:#bcbfc2;stroke:none }</style>
-  <g vecscript:component="charts.bar" vecscript:params="{&quot;data&quot;:{&quot;Q1&quot;:10,&quot;Q2&quot;:15,&quot;Q3&quot;:13,&quot;Q4&quot;:21},&quot;labels&quot;:null,&quot;width&quot;:320,&quot;height&quot;:200,&quot;direction&quot;:&quot;vertical&quot;,&quot;stacked&quot;:false,&quot;highlight&quot;:&quot;Q4&quot;,&quot;values&quot;:true,&quot;value_scale&quot;:&quot;linear&quot;,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:&quot;Orders&quot;,&quot;ticks&quot;:5,&quot;label_every&quot;:null,&quot;colors&quot;:null,&quot;parts&quot;:{&quot;y_axis&quot;:{&quot;opacity&quot;:0.45}}}" vecscript:hash="368ccd9022d83096">
+  <g svgwriter:component="charts.bar" svgwriter:params="{&quot;data&quot;:{&quot;Q1&quot;:10,&quot;Q2&quot;:15,&quot;Q3&quot;:13,&quot;Q4&quot;:21},&quot;labels&quot;:null,&quot;width&quot;:320,&quot;height&quot;:200,&quot;direction&quot;:&quot;vertical&quot;,&quot;stacked&quot;:false,&quot;highlight&quot;:&quot;Q4&quot;,&quot;values&quot;:true,&quot;value_scale&quot;:&quot;linear&quot;,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:&quot;Orders&quot;,&quot;ticks&quot;:5,&quot;label_every&quot;:null,&quot;colors&quot;:null,&quot;parts&quot;:{&quot;y_axis&quot;:{&quot;opacity&quot;:0.45}}}" svgwriter:hash="368ccd9022d83096">
     <g transform="translate(37.2354 183)">
       <text x="34.0956" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s3f0b25_role-chart-tick">Q1</text>
       <text x="102.2867" y="14.8" text-anchor="middle" fill="#575e66" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" class="s3f0b25_role-chart-tick">Q2</text>

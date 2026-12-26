@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="120" height="80" viewBox="0 0 120 80" version="1.1">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="120" height="80" viewBox="0 0 120 80" version="1.1">
   <rect x="0" y="0" width="120" height="80" rx="12" fill="#fef3c7"/>
-  <g aria-label="&#9733;" transform="translate(38.4844 57.25)" color="orange" vecscript:component="emoji" vecscript:params="{&quot;text&quot;:&quot;&#9733;&quot;,&quot;size&quot;:48,&quot;font&quot;:&quot;DejaVu Sans&quot;,&quot;color&quot;:&quot;orange&quot;}" vecscript:hash="e48fe82a6882beda">
+  <g aria-label="&#9733;" transform="translate(38.4844 57.25)" color="orange" svgwriter:component="emoji" svgwriter:params="{&quot;text&quot;:&quot;&#9733;&quot;,&quot;size&quot;:48,&quot;font&quot;:&quot;DejaVu Sans&quot;,&quot;color&quot;:&quot;orange&quot;}" svgwriter:hash="e48fe82a6882beda">
     <path d="M3.1172 -21.375 L17.1562 -21.375 L21.5156 -34.7109 L25.8984 -21.375 L39.9141 -21.375 L28.5703 -13.1016 L32.9297 0.2109 L21.5156 -8.0391 L10.125 0.2109 L14.4609 -13.1016 Z" fill="currentColor"/>
   </g>
 </svg>

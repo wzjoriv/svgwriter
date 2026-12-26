@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="100" viewBox="0 0 200 100" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s52b29c_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s52b29c_role-lettering { fill:#1f2933 }</style>
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:8,&quot;fill&quot;:&quot;white&quot;,&quot;gap&quot;:6}" svgwriter:hash="2195a8ba33742606">
+    <rect x="0" y="0" width="52.4688" height="57.75" fill="white"/>
+    <text transform="translate(8 22.4844)" class="s52b29c_role-lettering" fill="#1f2933">Title</text>
+    <text transform="translate(8 46.3594)" class="s52b29c_role-lettering" fill="#1f2933">Body</text>
+  </g>
+</svg>

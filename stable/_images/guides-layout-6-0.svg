@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="91.8776" viewBox="-8.6425 -8.4545 148.8593 68.3842" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style type="text/css">.s5bf434_filtered-1{filter:url(#s5bf434_filter1)}</style>
-  <style id="s5bf434_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s5bf434_role-surface { fill:#f4f6f8;stroke:none }
-.s5bf434_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }
-.s5bf434_role-lettering { fill:#1f2933 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="91.8776" viewBox="-8.6425 -8.4545 148.8593 68.3842" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style type="text/css">.s8a5c94_filtered-1{filter:url(#s8a5c94_filter1)}</style>
+  <style id="s8a5c94_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s8a5c94_role-surface { fill:#f4f6f8;stroke:none }
+.s8a5c94_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }
+.s8a5c94_role-lettering { fill:#1f2933 }</style>
   <defs>
-    <linearGradient id="s5bf434_linearGradient1" x1="0.0904" y1="0.7868" x2="0.9096" y2="0.2132">
+    <linearGradient id="s8a5c94_linearGradient1" x1="0.0904" y1="0.7868" x2="0.9096" y2="0.2132">
       <stop offset="0" stop-opacity="0.45" stop-color="#f4f6f8"/>
       <stop offset="0.1" stop-opacity="0.384" stop-color="#f4f6f8"/>
       <stop offset="0.2" stop-opacity="0.318" stop-color="#f4f6f8"/>
@@ -19,11 +19,11 @@
       <stop offset="0.9" stop-opacity="0.384" stop-color="#f4f6f8"/>
       <stop offset="1" stop-opacity="0.45" stop-color="#f4f6f8"/>
     </linearGradient>
-    <filter id="s5bf434_filter1" x="-0.9" y="-0.9" width="2.8" height="2.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
-      <feGaussianBlur id="s5bf434_feGaussianBlur1" in="SourceAlpha" stdDeviation="0.312" result="feGaussianBlur1-out"/>
-      <feOffset id="s5bf434_feOffset1" in="feGaussianBlur1-out" dx="0" dy="0.188" result="feOffset1-out"/>
-      <feFlood id="s5bf434_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s5bf434_role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="s5bf434_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
+    <filter id="s8a5c94_filter1" x="-0.9" y="-0.9" width="2.8" height="2.8" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur id="s8a5c94_feGaussianBlur1" in="SourceAlpha" stdDeviation="0.312" result="feGaussianBlur1-out"/>
+      <feOffset id="s8a5c94_feOffset1" in="feGaussianBlur1-out" dx="0" dy="0.188" result="feOffset1-out"/>
+      <feFlood id="s8a5c94_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s8a5c94_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="s8a5c94_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="SourceGraphic"/>
@@ -31,8 +31,8 @@
     </filter>
   </defs>
   <g>
-    <rect x="0" y="0" width="132.2168" height="51.9297" rx="8" class="s5bf434_role-surface s5bf434_filtered-1" style="stroke:#fafbfc;stroke-dasharray:4 2;fill:url(#s5bf434_linearGradient1);stroke-opacity:0.7;stroke-width:0.037" fill="url(#s5bf434_linearGradient1) #f4f6f8" stroke="#fafbfc" stroke-dasharray="4 2" stroke-opacity="0.7" stroke-width="0.037"/>
-    <text font-size="14" transform="translate(12 24.6738)" class="s5bf434_role-lettering" fill="#1f2933">Draft</text>
-    <text font-size="11" transform="translate(12 37.5986)" class="s5bf434_role-lettering" fill="#1f2933">grows, the box follows</text>
+    <rect x="0" y="0" width="132.2168" height="51.9297" rx="8" class="s8a5c94_role-surface s8a5c94_filtered-1" style="stroke:#fafbfc;stroke-dasharray:4 2;fill:url(#s8a5c94_linearGradient1);stroke-opacity:0.7;stroke-width:0.037" fill="url(#s8a5c94_linearGradient1) #f4f6f8" stroke="#fafbfc" stroke-dasharray="4 2" stroke-opacity="0.7" stroke-width="0.037"/>
+    <text font-size="14" transform="translate(12 24.6738)" class="s8a5c94_role-lettering" fill="#1f2933">Draft</text>
+    <text font-size="11" transform="translate(12 37.5986)" class="s8a5c94_role-lettering" fill="#1f2933">grows, the box follows</text>
   </g>
 </svg>

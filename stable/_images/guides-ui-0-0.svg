@@ -1,38 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="360" height="150" viewBox="0 0 360 150" version="1.1">
-  <style id="s7f7d8d_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s7f7d8d_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
-.s7f7d8d_role-ui-knob { fill:#ffffff;stroke:none }
-.s7f7d8d_role-ui-field { fill:#ffffff;stroke:#bcbfc2;stroke-width:1px }
-.s7f7d8d_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }
-.s7f7d8d_role-ui-primary-on { fill:#ffffff;stroke:none;color:#ffffff;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
-.s7f7d8d_role-ui-primary-ink { fill:#145f5c;stroke:none;color:#145f5c;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="360" height="150" viewBox="0 0 360 150" version="1.1">
+  <style id="s419a91_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s419a91_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s419a91_role-ui-knob { fill:#ffffff;stroke:none }
+.s419a91_role-ui-field { fill:#ffffff;stroke:#bcbfc2;stroke-width:1px }
+.s419a91_role-ui-primary { fill:#0f766e;stroke:none;color:#0f766e }
+.s419a91_role-ui-primary-on { fill:#ffffff;stroke:none;color:#ffffff;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s419a91_role-ui-primary-ink { fill:#145f5c;stroke:none;color:#145f5c;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }</style>
   <defs>
-    <symbol id="s7f7d8d_icon-ui-check" viewBox="0 0 24 24">
+    <symbol id="s419a91_icon-ui-check" viewBox="0 0 24 24">
       <path d="M4.5 12.5 L9.5 17.5 L19.5 6.5"/>
     </symbol>
   </defs>
   <g>
     <g transform="translate(16 16)">
-      <rect x="0" y="0" width="36.4" height="20.3" rx="10.15" class="s7f7d8d_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
-      <circle cx="26.25" cy="10.15" r="8.05" class="s7f7d8d_role-ui-knob" fill="#ffffff" stroke="none"/>
-      <text x="44.8" y="15.05" style="font-size:14px" class="s7f7d8d_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Email me about replies</text>
+      <rect x="0" y="0" width="36.4" height="20.3" rx="10.15" class="s419a91_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+      <circle cx="26.25" cy="10.15" r="8.05" class="s419a91_role-ui-knob" fill="#ffffff" stroke="none"/>
+      <text x="44.8" y="15.05" style="font-size:14px" class="s419a91_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Email me about replies</text>
     </g>
     <g transform="translate(16 50.3)">
-      <rect x="0.5" y="0.5" width="15.1" height="15.1" rx="3.5" class="s7f7d8d_role-ui-field" fill="#ffffff" stroke="#bcbfc2" stroke-width="1px"/>
-      <text x="23.8" y="12.95" style="font-size:14px" class="s7f7d8d_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Remember this device</text>
+      <rect x="0.5" y="0.5" width="15.1" height="15.1" rx="3.5" class="s419a91_role-ui-field" fill="#ffffff" stroke="#bcbfc2" stroke-width="1px"/>
+      <text x="23.8" y="12.95" style="font-size:14px" class="s419a91_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">Remember this device</text>
     </g>
     <g transform="translate(16 80.4)">
       <g>
-        <rect x="0" y="0" width="89.3963" height="35" rx="6.3" class="s7f7d8d_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
-        <g class="s7f7d8d_role-ui-primary-on" fill="#ffffff" stroke="none" color="#ffffff" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+        <rect x="0" y="0" width="89.3963" height="35" rx="6.3" class="s419a91_role-ui-primary" fill="#0f766e" stroke="none" color="#0f766e"/>
+        <g class="s419a91_role-ui-primary-on" fill="#ffffff" stroke="none" color="#ffffff" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
           <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" transform="translate(16.1 8.75)">
-            <use width="17.5" height="17.5" xlink:href="#s7f7d8d_icon-ui-check"/>
+            <use width="17.5" height="17.5" xlink:href="#s419a91_icon-ui-check"/>
           </g>
         </g>
-        <text x="40.6" y="22.4" style="font-size:14px;font-weight:bold" class="s7f7d8d_role-ui-primary-on" fill="#ffffff" stroke="none" color="#ffffff" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold">Save</text>
+        <text x="40.6" y="22.4" style="font-size:14px;font-weight:bold" class="s419a91_role-ui-primary-on" fill="#ffffff" stroke="none" color="#ffffff" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold">Save</text>
       </g>
       <g transform="translate(97.3963)">
         <rect x="0" y="0" width="78.1102" height="35" rx="6.3" fill="none"/>
-        <text x="16.1" y="22.4" style="font-size:14px;font-weight:bold" class="s7f7d8d_role-ui-primary-ink" fill="#145f5c" stroke="none" color="#145f5c" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold">Cancel</text>
+        <text x="16.1" y="22.4" style="font-size:14px;font-weight:bold" class="s419a91_role-ui-primary-ink" fill="#145f5c" stroke="none" color="#145f5c" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0" font-weight="bold">Cancel</text>
       </g>
     </g>
   </g>

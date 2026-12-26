@@ -27,7 +27,7 @@
     });
     window.addEventListener("pagehide", () => {
       const state = { top: scroller.scrollTop, href: clicked && clicked.href, offset: clicked && clicked.offset };
-      sessionStorage.setItem("vecscript-sidebar", JSON.stringify(state));
+      sessionStorage.setItem("svgwriter-sidebar", JSON.stringify(state));
     });
   }
 

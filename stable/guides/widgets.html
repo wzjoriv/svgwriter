@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Widgets: controls on a drawing - vecscript</title>
+        <title>Widgets: controls on a drawing - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">vecscript</div></a>
+      <a href="../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">vecscript</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">0.1.0</span>
-  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">2.52.0</span>
+  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/guides/widgets.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/widgets.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/guides/widgets.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/widgets.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,26 +491,26 @@
         <article role="main" id="furo-main-content">
           <section id="widgets-controls-on-a-drawing">
 <h1>Widgets: controls on a drawing<a class="headerlink" href="#widgets-controls-on-a-drawing" title="Link to this heading">¶</a></h1>
-<p>A drawing function with parameters becomes adjustable: <code class="docutils literal notranslate"><span class="pre">vs.explore</span></code> puts sliders, buttons and color
+<p>A drawing function with parameters becomes adjustable: <code class="docutils literal notranslate"><span class="pre">svg.explore</span></code> puts sliders, buttons and color
 pickers beside the drawing, in a notebook or in a script’s browser tab, <code class="docutils literal notranslate"><span class="pre">element.explore()</span></code> does the same
-for one element’s attributes, <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">preview</span></code> shows the same controls as a form above a
-project’s outputs, and <code class="docutils literal notranslate"><span class="pre">vs.sweep</span></code> steps the parameters over time into an animation. All three read one
+for one element’s attributes, <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code> shows the same controls as a form above a
+project’s outputs, and <code class="docutils literal notranslate"><span class="pre">svg.sweep</span></code> steps the parameters over time into an animation. All three read one
 declaration, because a control is plain data.</p>
 <section id="controls">
 <h2>Controls<a class="headerlink" href="#controls" title="Link to this heading">¶</a></h2>
-<p>Declare the controls of a function with <code class="docutils literal notranslate"><span class="pre">&#64;vs.controls</span></code>, one per parameter (also reachable as
-<code class="docutils literal notranslate"><span class="pre">vs.widgets.controls</span></code>; <code class="docutils literal notranslate"><span class="pre">vs.control</span></code> turns one shorthand into its control). Calling the function
+<p>Declare the controls of a function with <code class="docutils literal notranslate"><span class="pre">&#64;svg.controls</span></code>, one per parameter (also reachable as
+<code class="docutils literal notranslate"><span class="pre">svg.widgets.controls</span></code>; <code class="docutils literal notranslate"><span class="pre">svg.control</span></code> turns one shorthand into its control). Calling the function
 directly still works; the controls only describe its parameters.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
-<span class="nd">@vs</span><span class="o">.</span><span class="n">controls</span><span class="p">(</span>
-    <span class="n">size</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Slider</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"size"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">{:.0f}</span><span class="s2">px"</span><span class="p">),</span>
-    <span class="n">color</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">SwatchPicker</span><span class="p">([</span><span class="s2">"#0ea5e9"</span><span class="p">,</span> <span class="s2">"#f43f5e"</span><span class="p">,</span> <span class="s2">"#22c55e"</span><span class="p">]),</span>
-    <span class="n">shape</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Segmented</span><span class="p">([</span><span class="s2">"box"</span><span class="p">,</span> <span class="s2">"dot"</span><span class="p">]),</span>
-    <span class="n">outline</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Toggle</span><span class="p">(),</span>
+<span class="nd">@svg</span><span class="o">.</span><span class="n">controls</span><span class="p">(</span>
+    <span class="n">size</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Slider</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">"size"</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">"</span><span class="si">{:.0f}</span><span class="s2">px"</span><span class="p">),</span>
+    <span class="n">color</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">SwatchPicker</span><span class="p">([</span><span class="s2">"#0ea5e9"</span><span class="p">,</span> <span class="s2">"#f43f5e"</span><span class="p">,</span> <span class="s2">"#22c55e"</span><span class="p">]),</span>
+    <span class="n">shape</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Segmented</span><span class="p">([</span><span class="s2">"box"</span><span class="p">,</span> <span class="s2">"dot"</span><span class="p">]),</span>
+    <span class="n">outline</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Toggle</span><span class="p">(),</span>
 <span class="p">)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">badge</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#0ea5e9"</span><span class="p">,</span> <span class="n">shape</span><span class="o">=</span><span class="s2">"box"</span><span class="p">,</span> <span class="n">outline</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
-    <span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+    <span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
     <span class="n">stroke</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"stroke"</span><span class="p">:</span> <span class="s2">"black"</span><span class="p">,</span> <span class="s2">"stroke_width"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span> <span class="k">if</span> <span class="n">outline</span> <span class="k">else</span> <span class="p">{}</span>
     <span class="k">if</span> <span class="n">shape</span> <span class="o">==</span> <span class="s2">"box"</span><span class="p">:</span>
         <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">50</span> <span class="o">-</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">50</span> <span class="o">-</span> <span class="n">size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">color</span><span class="p">,</span> <span class="o">**</span><span class="n">stroke</span><span class="p">)</span>
@@ -567,11 +567,11 @@ directly still works; the controls only describe its parameters.</p>
 <td><p>a list to pick from</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ColorPicker(value=None)</span></code></p></td>
-<td><p>a <code class="docutils literal notranslate"><span class="pre">vs.Color</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">svg.Color</span></code></p></td>
 <td><p>a color picker</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ThemePicker()</span></code></p></td>
-<td><p>a <code class="docutils literal notranslate"><span class="pre">vs.Theme</span></code> from the project’s <code class="docutils literal notranslate"><span class="pre">[themes]</span></code></p></td>
+<td><p>a <code class="docutils literal notranslate"><span class="pre">svg.Theme</span></code> from the project’s <code class="docutils literal notranslate"><span class="pre">[themes]</span></code></p></td>
 <td><p>a row of buttons with the theme names</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TextInput(value=None)</span></code></p></td>
@@ -583,7 +583,7 @@ directly still works; the controls only describe its parameters.</p>
 </div>
 <p>Options are a list, or a <code class="docutils literal notranslate"><span class="pre">{label:</span> <span class="pre">value}</span></code> mapping when the shown label differs from the value. Every
 control takes <code class="docutils literal notranslate"><span class="pre">label=</span></code>; numeric ones also take <code class="docutils literal notranslate"><span class="pre">units=</span></code> and <code class="docutils literal notranslate"><span class="pre">format=</span></code> for the readout. A length unit
-(<code class="docutils literal notranslate"><span class="pre">units=&quot;mm&quot;</span></code>) makes the function receive a <code class="docutils literal notranslate"><span class="pre">vs.Length</span></code> in that unit. A control without a starting
+(<code class="docutils literal notranslate"><span class="pre">units=&quot;mm&quot;</span></code>) makes the function receive a <code class="docutils literal notranslate"><span class="pre">svg.Length</span></code> in that unit. A control without a starting
 <code class="docutils literal notranslate"><span class="pre">value</span></code> starts at the function’s default for that parameter, else at the middle of a slider, the first
 option, off, black or empty text.</p>
 <p><strong>Which picker for one choice:</strong> <code class="docutils literal notranslate"><span class="pre">Segmented</span></code> for two to six short labels you want seen at once (<code class="docutils literal notranslate"><span class="pre">light</span> <span class="pre">/</span> <span class="pre">dark</span></code>, <code class="docutils literal notranslate"><span class="pre">S</span> <span class="pre">M</span> <span class="pre">L</span></code>); <code class="docutils literal notranslate"><span class="pre">Dropdown</span></code> for long lists (layouts, fonts, data sets) where buttons would wrap; <code class="docutils literal notranslate"><span class="pre">SwatchPicker</span></code>
@@ -591,14 +591,14 @@ for a fixed palette, where the color itself is the label; <code class="docutils 
 <section id="defaults-live-in-the-function">
 <h3>Defaults live in the function<a class="headerlink" href="#defaults-live-in-the-function" title="Link to this heading">¶</a></h3>
 <p>The function’s keyword defaults are the starting values, so a control only says how to edit the value:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
-<span class="nd">@vs</span><span class="o">.</span><span class="n">controls</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Slider</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="n">glow</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Toggle</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">"outer glow"</span><span class="p">),</span>
-                      <span class="n">ink</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">ColorPicker</span><span class="p">())</span>
+<span class="nd">@svg</span><span class="o">.</span><span class="n">controls</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Slider</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="n">glow</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Toggle</span><span class="p">(</span><span class="n">label</span><span class="o">=</span><span class="s2">"outer glow"</span><span class="p">),</span>
+                      <span class="n">ink</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">ColorPicker</span><span class="p">())</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">ring</span><span class="p">(</span><span class="n">doc</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">glow</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">ink</span><span class="o">=</span><span class="s2">"#0ea5e9"</span><span class="p">):</span>
-    <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">ink</span><span class="p">)</span>       <span class="c1"># ink arrives as a vs.Color</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">circle</span><span class="p">(</span><span class="mi">50</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="n">size</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">ink</span><span class="p">)</span>       <span class="c1"># ink arrives as a svg.Color</span>
 
-<span class="nb">print</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">initial</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">vs</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">ring</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Recorder</span><span class="p">())</span><span class="o">.</span><span class="n">controls</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+<span class="nb">print</span><span class="p">({</span><span class="n">name</span><span class="p">:</span> <span class="n">c</span><span class="o">.</span><span class="n">initial</span> <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">svg</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">ring</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Recorder</span><span class="p">())</span><span class="o">.</span><span class="n">controls</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>{'size': 40.0, 'glow': False, 'ink': '#0ea5e9'}
@@ -607,10 +607,10 @@ for a fixed palette, where the color itself is the label; <code class="docutils 
 <p>A control may still give <code class="docutils literal notranslate"><span class="pre">value=</span></code> (a parameter without a default needs one). If the parameter has a
 default as well, the two must agree; a mismatch raises a <code class="docutils literal notranslate"><span class="pre">ValueError</span></code> naming both when the function is
 decorated. Shorthands that are values themselves (<code class="docutils literal notranslate"><span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;#ff0000&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;Title&quot;</span></code>) count as a given value.</p>
-<p><code class="docutils literal notranslate"><span class="pre">ColorPicker</span></code> hands the function a <code class="docutils literal notranslate"><span class="pre">vs.Color</span></code>, so <code class="docutils literal notranslate"><span class="pre">ink.shade(0.2)</span></code> or <code class="docutils literal notranslate"><span class="pre">ink.readable()</span></code> work at once; the
+<p><code class="docutils literal notranslate"><span class="pre">ColorPicker</span></code> hands the function a <code class="docutils literal notranslate"><span class="pre">svg.Color</span></code>, so <code class="docutils literal notranslate"><span class="pre">ink.shade(0.2)</span></code> or <code class="docutils literal notranslate"><span class="pre">ink.readable()</span></code> work at once; the
 form, the readout and <code class="docutils literal notranslate"><span class="pre">.code()</span></code> show <code class="docutils literal notranslate"><span class="pre">#rrggbb</span></code>. <code class="docutils literal notranslate"><span class="pre">SwatchPicker</span></code> passes its options exactly as given (give it
-<code class="docutils literal notranslate"><span class="pre">vs.Color</span></code> values to receive colors), and matches values by color, so <code class="docutils literal notranslate"><span class="pre">&quot;#f00&quot;</span></code> selects a <code class="docutils literal notranslate"><span class="pre">&quot;red&quot;</span></code> swatch.</p>
-<p>Shorthands stand in for controls, as in the table below; <code class="docutils literal notranslate"><span class="pre">vs.widgets.control(spec)</span></code> shows what one
+<code class="docutils literal notranslate"><span class="pre">svg.Color</span></code> values to receive colors), and matches values by color, so <code class="docutils literal notranslate"><span class="pre">&quot;#f00&quot;</span></code> selects a <code class="docutils literal notranslate"><span class="pre">&quot;red&quot;</span></code> swatch.</p>
+<p>Shorthands stand in for controls, as in the table below; <code class="docutils literal notranslate"><span class="pre">svg.widgets.control(spec)</span></code> shows what one
 becomes.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
@@ -623,7 +623,7 @@ becomes.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">10)</span></code>, <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">1,</span> <span class="pre">0.05)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Slider</span></code> (<code class="docutils literal notranslate"><span class="pre">integer=True</span></code> when every number is an int)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">(vs.mm(0),</span> <span class="pre">vs.mm(20))</span></code>, <code class="docutils literal notranslate"><span class="pre">vs.mm(5)</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">(svg.mm(0),</span> <span class="pre">svg.mm(20))</span></code>, <code class="docutils literal notranslate"><span class="pre">svg.mm(5)</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Slider</span></code> in millimeters</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">40</span></code>, <code class="docutils literal notranslate"><span class="pre">0.5</span></code></p></td>
@@ -632,7 +632,7 @@ becomes.</p>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">True</span></code>, <code class="docutils literal notranslate"><span class="pre">False</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">Toggle</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;#ff6347&quot;</span></code>, a <code class="docutils literal notranslate"><span class="pre">vs.Color</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;#ff6347&quot;</span></code>, a <code class="docutils literal notranslate"><span class="pre">svg.Color</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">ColorPicker</span></code></p></td>
 </tr>
 <tr class="row-odd"><td><p>any other string</p></td>
@@ -647,11 +647,11 @@ becomes.</p>
 </tbody>
 </table>
 </div>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
-<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">control</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">)))</span>
-<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">control</span><span class="p">([</span><span class="s2">"S"</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">,</span> <span class="s2">"L"</span><span class="p">,</span> <span class="s2">"XL"</span><span class="p">,</span> <span class="s2">"XXL"</span><span class="p">]))</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>   <span class="c1"># Dropdown</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Slider</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">".0%"</span><span class="p">)</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.25</span><span class="p">))</span>                    <span class="c1"># 25%</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">control</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">)))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">control</span><span class="p">([</span><span class="s2">"S"</span><span class="p">,</span> <span class="s2">"M"</span><span class="p">,</span> <span class="s2">"L"</span><span class="p">,</span> <span class="s2">"XL"</span><span class="p">,</span> <span class="s2">"XXL"</span><span class="p">]))</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>   <span class="c1"># Dropdown</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Slider</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">format</span><span class="o">=</span><span class="s2">".0%"</span><span class="p">)</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="mf">0.25</span><span class="p">))</span>                    <span class="c1"># 25%</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>Slider(label=None, units=None, format=None, min=0, max=360, step=1, value=None, integer=True)
@@ -675,7 +675,7 @@ option, with a <code class="docutils literal notranslate"><span class="pre">Valu
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ValueError:</span> <span class="pre">'c'</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">one</span> <span class="pre">of</span> <span class="pre">['a',</span> <span class="pre">'b']</span></code></p></td>
 <td><p>an option of the control, as given</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TypeError:</span> <span class="pre">no</span> <span class="pre">control</span> <span class="pre">for</span> <span class="pre">&lt;object</span> <span class="pre">...&gt;;</span> <span class="pre">pass</span> <span class="pre">a</span> <span class="pre">Control</span> <span class="pre">such</span> <span class="pre">as</span> <span class="pre">vs.widgets.Slider(...)</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TypeError:</span> <span class="pre">no</span> <span class="pre">control</span> <span class="pre">for</span> <span class="pre">&lt;object</span> <span class="pre">...&gt;;</span> <span class="pre">pass</span> <span class="pre">a</span> <span class="pre">Control</span> <span class="pre">such</span> <span class="pre">as</span> <span class="pre">svg.widgets.Slider(...)</span></code></p></td>
 <td><p>the value is no <a class="reference internal" href="#controls">shorthand</a>; give a control</p></td>
 </tr>
 </tbody>
@@ -685,7 +685,7 @@ option, with a <code class="docutils literal notranslate"><span class="pre">Valu
 </section>
 <section id="exploring-a-function">
 <h2>Exploring a function<a class="headerlink" href="#exploring-a-function" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">vs.explore(fn)</span></code> shows the controls next to the drawing <code class="docutils literal notranslate"><span class="pre">fn(**values)</span></code> returns, a <code class="docutils literal notranslate"><span class="pre">Document</span></code> or an
+<p><code class="docutils literal notranslate"><span class="pre">svg.explore(fn)</span></code> shows the controls next to the drawing <code class="docutils literal notranslate"><span class="pre">fn(**values)</span></code> returns, a <code class="docutils literal notranslate"><span class="pre">Document</span></code> or an
 element, and redraws it as they change. In a notebook the panel appears below the cell and needs the
 <code class="docutils literal notranslate"><span class="pre">widget</span></code> extra. In a script’s browser tab each <code class="docutils literal notranslate"><span class="pre">explore</span></code> gets its own tab with its own controls: selecting a
 tab swaps the panel to its controls, and moving a control redraws that tab only:</p>
@@ -693,14 +693,14 @@ tab swaps the panel to its controls, and moving a control redraws that tab only:
 <input checked="checked" id="sd-tab-item-0" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-0-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="pip" for="sd-tab-item-0">
 pip</label><div class="sd-tab-content docutils" id="sd-tab-item-0-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"vecscript[widget]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"pysvgwriter[widget]"</span>
 </pre></div>
 </div>
 </div>
 <input id="sd-tab-item-1" name="sd-tab-set-0" type="radio">
 <label aria-controls="sd-tab-item-1-content" class="sd-tab-label" data-sync-group="installer" data-sync-id="uv" for="sd-tab-item-1">
 uv</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"vecscript[widget]"</span>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>uv<span class="w"> </span>add<span class="w"> </span><span class="s2">"pysvgwriter[widget]"</span>
 </pre></div>
 </div>
 </div>
@@ -708,9 +708,9 @@ uv</label><div class="sd-tab-content docutils" id="sd-tab-item-1-content">
 <p>From a script, the controls are HTML inputs beside the picture in the same browser tab <code class="docutils literal notranslate"><span class="pre">doc.show()</span></code> uses
 (see <a class="reference internal" href="documents.html"><span class="doc">Build and edit documents</span></a>): sliders, color pickers, menus, text boxes and switches, nothing to install. The
 script keeps serving them when it reaches its end, until Ctrl+C.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
-<span class="n">view</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">badge</span><span class="p">)</span>                       <span class="c1"># a panel below the cell, or controls in the browser tab</span>
+<span class="n">view</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">badge</span><span class="p">)</span>                       <span class="c1"># a panel below the cell, or controls in the browser tab</span>
 <span class="n">view</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">70</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"#f43f5e"</span><span class="p">)</span>            <span class="c1"># set values from code as well</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">values</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">code</span><span class="p">())</span>                               <span class="c1"># badge(size=70.0, color='#f43f5e', shape='box', outline=False)</span>
@@ -718,7 +718,7 @@ script keeps serving them when it reaches its end, until Ctrl+C.</p>
 <span class="n">view</span><span class="o">.</span><span class="n">document</span>
 </pre></div>
 </div>
-<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>vecscript: no display here, so explore shows no controls; run it in a notebook or on a desktop, or read .values and .code() from the returned view
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>svgwriter: no display here, so explore shows no controls; run it in a notebook or on a desktop, or read .values and .code() from the returned view
 {'size': 70.0, 'color': '#f43f5e', 'shape': 'box', 'outline': False}
 badge(size=70.0, color='#f43f5e', shape='box', outline=False)
 </pre></div>
@@ -734,20 +734,20 @@ work as above.</p>
 (under the drawing when the cell is narrow), in the notebook’s light or dark theme.</p>
 <p>Controls are inferred from the function’s parameters: a keyword default with a shorthand gives its control
 (<code class="docutils literal notranslate"><span class="pre">size=40</span></code> a slider from 0 to 80, <code class="docutils literal notranslate"><span class="pre">glow=False</span></code> a switch, <code class="docutils literal notranslate"><span class="pre">&quot;#ff6347&quot;</span></code> a color picker), and a numeric
-parameter without a default (<code class="docutils literal notranslate"><span class="pre">width:</span> <span class="pre">float</span></code>) a slider starting at 50, so <code class="docutils literal notranslate"><span class="pre">vs.explore(vs.rect)</span></code> gives <code class="docutils literal notranslate"><span class="pre">x</span></code>,
-<code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">width</span></code> and <code class="docutils literal notranslate"><span class="pre">height</span></code>. Declared controls and those given as keywords (<code class="docutils literal notranslate"><span class="pre">vs.explore(fn,</span> <span class="pre">size=(0,</span> <span class="pre">100))</span></code>)
+parameter without a default (<code class="docutils literal notranslate"><span class="pre">width:</span> <span class="pre">float</span></code>) a slider starting at 50, so <code class="docutils literal notranslate"><span class="pre">svg.explore(svg.rect)</span></code> gives <code class="docutils literal notranslate"><span class="pre">x</span></code>,
+<code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">width</span></code> and <code class="docutils literal notranslate"><span class="pre">height</span></code>. Declared controls and those given as keywords (<code class="docutils literal notranslate"><span class="pre">svg.explore(fn,</span> <span class="pre">size=(0,</span> <span class="pre">100))</span></code>)
 are added to the inferred ones and win where both name a parameter. A function whose first parameter is not
 a control, such as a project’s <code class="docutils literal notranslate"><span class="pre">build(doc,</span> <span class="pre">...)</span></code>, receives a new document there.</p>
 <p>Redraws wait until the controls have been still for 80 ms (<code class="docutils literal notranslate"><span class="pre">delay=</span></code> changes it), and values drawn before
 come from a cache, so moving a slider back and forth stays smooth. When the function raises, the last
 drawing stays and the traceback appears under it until a change draws again. <code class="docutils literal notranslate"><span class="pre">view.document</span></code> is the
 drawing for the current values and <code class="docutils literal notranslate"><span class="pre">view.error</span></code> the last traceback.</p>
-<p>The panel itself is a <em>backend</em>: <code class="docutils literal notranslate"><span class="pre">vs.widgets.Recorder()</span></code> is one that shows nothing and remembers every
+<p>The panel itself is a <em>backend</em>: <code class="docutils literal notranslate"><span class="pre">svg.widgets.Recorder()</span></code> is one that shows nothing and remembers every
 drawing, and <code class="docutils literal notranslate"><span class="pre">recorder.set(name,</span> <span class="pre">value)</span></code> plays an edit. It runs anywhere, for tests and scripts:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
-<span class="n">panel</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Recorder</span><span class="p">()</span>
-<span class="n">view</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">badge</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="n">panel</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
+<span class="n">panel</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">widgets</span><span class="o">.</span><span class="n">Recorder</span><span class="p">()</span>
+<span class="n">view</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">badge</span><span class="p">,</span> <span class="n">backend</span><span class="o">=</span><span class="n">panel</span><span class="p">,</span> <span class="n">delay</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 <span class="n">panel</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="s2">"shape"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>                            <span class="c1"># option controls send the option's index</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">values</span><span class="p">[</span><span class="s2">"shape"</span><span class="p">],</span> <span class="nb">len</span><span class="p">(</span><span class="n">panel</span><span class="o">.</span><span class="n">drawings</span><span class="p">))</span>  <span class="c1"># dot 2</span>
 </pre></div>
@@ -760,16 +760,16 @@ drawing, and <code class="docutils literal notranslate"><span class="pre">record
 <h2>Exploring an element<a class="headerlink" href="#exploring-an-element" title="Link to this heading">¶</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">element.explore()</span></code> works on any element or component you already have: it reads the element as it is now
 and edits that element as the controls move, so a document holding it changes with it.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
-<span class="n">doc</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
+<span class="n">doc</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">120</span><span class="p">)</span>
 <span class="n">card</span> <span class="o">=</span> <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">160</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s2">"teal"</span><span class="p">,</span> <span class="n">opacity</span><span class="o">=</span><span class="mf">0.9</span><span class="p">)</span>
 <span class="n">view</span> <span class="o">=</span> <span class="n">card</span><span class="o">.</span><span class="n">explore</span><span class="p">(</span><span class="n">width</span><span class="o">=</span><span class="p">(</span><span class="mi">40</span><span class="p">,</span> <span class="mi">180</span><span class="p">))</span>          <span class="c1"># width gets the given range; the rest are inferred</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">view</span><span class="o">.</span><span class="n">code</span><span class="p">())</span>  <span class="c1"># Rect(fill='#008080', opacity=0.9, x=20, y=20, width=160, height=80, rx=8)</span>
 <span class="n">doc</span>
 </pre></div>
 </div>
-<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>vecscript: no display here, so explore shows no controls; run it in a notebook or on a desktop, or read .values and .code() from the returned view
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>svgwriter: no display here, so explore shows no controls; run it in a notebook or on a desktop, or read .values and .code() from the returned view
 Rect(fill='#008080', opacity=0.9, x=20, y=20, width=160, height=80, rx=8)
 </pre></div>
 </div>
@@ -793,7 +793,7 @@ Rect(fill='#008080', opacity=0.9, x=20, y=20, width=160, height=80, rx=8)
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">stroke</span></code>, <code class="docutils literal notranslate"><span class="pre">stop_color</span></code> and other paints</p></td>
 <td><p>a color picker (<code class="docutils literal notranslate"><span class="pre">none</span></code> and <code class="docutils literal notranslate"><span class="pre">url(#...)</span></code> are left alone)</p></td>
 </tr>
-<tr class="row-odd"><td><p>text it holds directly (<code class="docutils literal notranslate"><span class="pre">vs.text(&quot;Hi&quot;)</span></code>)</p></td>
+<tr class="row-odd"><td><p>text it holds directly (<code class="docutils literal notranslate"><span class="pre">svg.text(&quot;Hi&quot;)</span></code>)</p></td>
 <td><p>a text box named <code class="docutils literal notranslate"><span class="pre">text</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p>a component’s parameters</p></td>
@@ -807,17 +807,17 @@ the constructor call for the current state.</p>
 </section>
 <section id="controls-in-the-live-preview">
 <h2>Controls in the live preview<a class="headerlink" href="#controls-in-the-live-preview" title="Link to this heading">¶</a></h2>
-<p>A project’s entry declares controls the same way. <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">preview</span></code> shows them as a form above the
+<p>A project’s entry declares controls the same way. <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">preview</span></code> shows them as a form above the
 outputs; each change is posted to the local server, which rebuilds with the new values and swaps the
-outputs in place. <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">build</span></code> uses the starting values, and <code class="docutils literal notranslate"><span class="pre">project.build(values={...})</span></code> others.</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+outputs in place. <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">build</span></code> uses the starting values, and <code class="docutils literal notranslate"><span class="pre">project.build(values={...})</span></code> others.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
-<span class="nd">@vs</span><span class="o">.</span><span class="n">controls</span><span class="p">(</span><span class="n">hue</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">),</span> <span class="n">corners</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">24</span><span class="p">))</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">doc</span><span class="p">:</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">corners</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-    <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">corners</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">vs</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_hsl</span><span class="p">(</span><span class="n">hue</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">))</span>
+<span class="nd">@svg</span><span class="o">.</span><span class="n">controls</span><span class="p">(</span><span class="n">hue</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">360</span><span class="p">),</span> <span class="n">corners</span><span class="o">=</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">24</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">(</span><span class="n">doc</span><span class="p">:</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="mi">200</span><span class="p">,</span> <span class="n">corners</span><span class="o">=</span><span class="mi">12</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">doc</span><span class="o">.</span><span class="n">rect</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">120</span><span class="p">,</span> <span class="n">rx</span><span class="o">=</span><span class="n">corners</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="n">svg</span><span class="o">.</span><span class="n">Color</span><span class="o">.</span><span class="n">from_hsl</span><span class="p">(</span><span class="n">hue</span><span class="p">,</span> <span class="mf">0.7</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">))</span>
 
 
-<span class="n">page</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">140</span><span class="p">)</span>
+<span class="n">page</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Document</span><span class="p">(</span><span class="mi">220</span><span class="p">,</span> <span class="mi">140</span><span class="p">)</span>
 <span class="n">build</span><span class="p">(</span><span class="n">page</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="mi">280</span><span class="p">,</span> <span class="n">corners</span><span class="o">=</span><span class="mi">24</span><span class="p">)</span>                  <span class="c1"># still a plain function, so it draws on any document</span>
 <span class="n">page</span>
 </pre></div>
@@ -830,19 +830,19 @@ values that still fit the edited controls. See <a class="reference internal" hre
 </section>
 <section id="sweeps">
 <h2>Sweeps<a class="headerlink" href="#sweeps" title="Link to this heading">¶</a></h2>
-<p><code class="docutils literal notranslate"><span class="pre">vs.sweep(fn,</span> <span class="pre">param=(start,</span> <span class="pre">end),</span> <span class="pre">duration=2)</span></code> calls the function with parameters that change over time. A
+<p><code class="docutils literal notranslate"><span class="pre">svg.sweep(fn,</span> <span class="pre">param=(start,</span> <span class="pre">end),</span> <span class="pre">duration=2)</span></code> calls the function with parameters that change over time. A
 pair of numbers, lengths or colors runs smoothly from one to the other, a list steps through its items,
 and a control runs through its range or options; anything else is passed unchanged. The result is a
-<code class="docutils literal notranslate"><span class="pre">vs.video.Scene</span></code>, so it saves like one:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<code class="docutils literal notranslate"><span class="pre">svg.video.Scene</span></code>, so it saves like one:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
-<span class="n">grow</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">sweep</span><span class="p">(</span><span class="n">badge</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"#0ea5e9"</span><span class="p">,</span> <span class="s2">"#f43f5e"</span><span class="p">],</span> <span class="n">duration</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="s2">"ease-in-out"</span><span class="p">)</span>
+<span class="n">grow</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">sweep</span><span class="p">(</span><span class="n">badge</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">80</span><span class="p">),</span> <span class="n">color</span><span class="o">=</span><span class="p">[</span><span class="s2">"#0ea5e9"</span><span class="p">,</span> <span class="s2">"#f43f5e"</span><span class="p">],</span> <span class="n">duration</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">fps</span><span class="o">=</span><span class="mi">12</span><span class="p">,</span> <span class="n">ease</span><span class="o">=</span><span class="s2">"ease-in-out"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">grow</span><span class="o">.</span><span class="n">values_at</span><span class="p">(</span><span class="mf">1.0</span><span class="p">))</span>
 <span class="n">half</span> <span class="o">=</span> <span class="n">grow</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="mf">1.0</span><span class="p">)</span>       <span class="c1"># the drawing half way through</span>
 <span class="n">grow</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badge.svg"</span><span class="p">)</span>          <span class="c1"># baked SMIL: plays in a browser</span>
 <span class="n">grow</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"badge.gif"</span><span class="p">)</span>          <span class="c1"># frame by frame, no ffmpeg needed</span>
 <span class="c1"># grow.save("badge.mp4")        # through ffmpeg; .pptx works as well</span>
-<span class="n">vs</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">grow</span><span class="p">,</span> <span class="n">half</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">show</span><span class="p">(</span><span class="n">grow</span><span class="p">,</span> <span class="n">half</span><span class="p">)</span>
 </pre></div>
 </div>
 <div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>{'shape': 'box', 'outline': False, 'size': 45.0, 'color': '#f43f5e'}
@@ -852,13 +852,13 @@ and a control runs through its range or options; anything else is passed unchang
 <img alt="What the code above draws" src="../_images/guides-widgets-7-0.svg" />
 </figure>
 <p><code class="docutils literal notranslate"><span class="pre">fps=</span></code> sets how many frames a second the function is called for (the scene’s default without it) and
-<code class="docutils literal notranslate"><span class="pre">ease=</span></code> how the values move between the ends (<code class="docutils literal notranslate"><span class="pre">&quot;linear&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ease-in-out&quot;</span></code>, an <code class="docutils literal notranslate"><span class="pre">vs.Ease</span></code>, …).</p>
+<code class="docutils literal notranslate"><span class="pre">ease=</span></code> how the values move between the ends (<code class="docutils literal notranslate"><span class="pre">&quot;linear&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;ease-in-out&quot;</span></code>, an <code class="docutils literal notranslate"><span class="pre">svg.Ease</span></code>, …).</p>
 <p>Each frame redraws the function and carries the result over onto the scene’s drawing: elements that
 keep their place keep their identity and only take new attributes, so the baked SVG interpolates them
 with a few keyframes instead of swapping whole copies. A function that returns an element gets a canvas
 fitted to the content of the whole sweep.</p>
 <p>A parameter named like one of the sweep’s own options (<code class="docutils literal notranslate"><span class="pre">duration</span></code>, <code class="docutils literal notranslate"><span class="pre">fps</span></code>, <code class="docutils literal notranslate"><span class="pre">ease</span></code>, <code class="docutils literal notranslate"><span class="pre">name</span></code>) goes in
-<code class="docutils literal notranslate"><span class="pre">params=</span></code>: <code class="docutils literal notranslate"><span class="pre">vs.sweep(card,</span> <span class="pre">name=&quot;cards&quot;,</span> <span class="pre">params={&quot;name&quot;:</span> <span class="pre">[&quot;Fox&quot;,</span> <span class="pre">&quot;Owl&quot;]})</span></code> steps the card’s <code class="docutils literal notranslate"><span class="pre">name</span></code>
+<code class="docutils literal notranslate"><span class="pre">params=</span></code>: <code class="docutils literal notranslate"><span class="pre">svg.sweep(card,</span> <span class="pre">name=&quot;cards&quot;,</span> <span class="pre">params={&quot;name&quot;:</span> <span class="pre">[&quot;Fox&quot;,</span> <span class="pre">&quot;Owl&quot;]})</span></code> steps the card’s <code class="docutils literal notranslate"><span class="pre">name</span></code>
 and names the output <code class="docutils literal notranslate"><span class="pre">cards</span></code>.</p>
 </section>
 </section>
@@ -938,15 +938,15 @@ and names the output <code class="docutils literal notranslate"><span class="pre
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../_static/documentation_options.js?v=8a7e390f"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../_static/replay.js?v=6d11a48d"></script>
-    <script src="../_static/sidebar.js?v=b6fd86d6"></script>
-    <script src="../_static/navigation.js?v=d064fb50"></script>
+    <script src="../_static/replay.js?v=416ed1e6"></script>
+    <script src="../_static/sidebar.js?v=ba92317a"></script>
+    <script src="../_static/navigation.js?v=6ccee884"></script>
     </body>
 </html>

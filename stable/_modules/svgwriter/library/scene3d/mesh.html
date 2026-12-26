@@ -197,7 +197,7 @@
   <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">2.51.0</span>
+  <span class="sidebar-versions-label">2.52.0</span>
   <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
   <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../../../search.html" role="search">
@@ -494,7 +494,15 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">.._constants</span><span class="w"> </span><span class="kn">import</span> <span class="n">CREASE_ANGLE</span><span class="p">,</span> <span class="n">NORMAL_TOLERANCE</span><span class="p">,</span> <span class="n">SHADINGS</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">.._math</span><span class="w"> </span><span class="kn">import</span> <span class="n">as_matrix_3d</span><span class="p">,</span> <span class="n">face_normals</span><span class="p">,</span> <span class="n">transform_normals</span><span class="p">,</span> <span class="n">transform_points</span><span class="p">,</span> <span class="n">unit</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.._math</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">as_degrees</span><span class="p">,</span>
+    <span class="n">as_matrix_3d</span><span class="p">,</span>
+    <span class="n">as_point_3d</span><span class="p">,</span>
+    <span class="n">face_normals</span><span class="p">,</span>
+    <span class="n">transform_normals</span><span class="p">,</span>
+    <span class="n">transform_points</span><span class="p">,</span>
+    <span class="n">unit</span><span class="p">,</span>
+<span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..materials</span><span class="w"> </span><span class="kn">import</span> <span class="n">Material</span><span class="p">,</span> <span class="n">as_material</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">..world</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">._smooth</span><span class="w"> </span><span class="kn">import</span> <span class="n">smooth_normals</span>
@@ -504,7 +512,7 @@
 
     <span class="kn">from</span><span class="w"> </span><span class="nn">....model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">....model.transform.matrix3d</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix3D</span>
-    <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">LengthLike</span><span class="p">,</span> <span class="n">MeshShading</span><span class="p">,</span> <span class="n">Point3DLike</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">....types</span><span class="w"> </span><span class="kn">import</span> <span class="n">AngleLike</span><span class="p">,</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">ColorLike</span><span class="p">,</span> <span class="n">LengthLike</span><span class="p">,</span> <span class="n">MeshShading</span><span class="p">,</span> <span class="n">Point3DLike</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">..bbox</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point3D</span>
     <span class="kn">from</span><span class="w"> </span><span class="nn">._measures</span><span class="w"> </span><span class="kn">import</span> <span class="n">Topology</span>
 
@@ -523,7 +531,7 @@
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
 <span class="sd">    vertices : array_like</span>
-<span class="sd">        Corner positions, shape ``(N, 3)``.</span>
+<span class="sd">        Corner positions, shape ``(N, 3)``; coordinates may be lengths with a unit (``"1cm"``).</span>
 <span class="sd">    faces : array_like or sequence of sequence of int</span>
 <span class="sd">        Vertex indices: an ``(M, K)`` array with ``K &gt;= 3``, or one sequence of at least three indices per</span>
 <span class="sd">        face, of any lengths.</span>
@@ -549,7 +557,7 @@
 <span class="sd">        they make at it, so a rounded surface shades without visible facets while edges sharper than</span>
 <span class="sd">        *crease* stay sharp. Defaults to None: ``"smooth"`` when *vertex_normals* are given, else ``"flat"``,</span>
 <span class="sd">        each face one tone.</span>
-<span class="sd">    crease : float, optional</span>
+<span class="sd">    crease : float or angle, optional</span>
 <span class="sd">        With smooth shading, the largest angle in degrees between neighbouring faces that still shade as one</span>
 <span class="sd">        surface. Defaults to 30.</span>
 
@@ -598,10 +606,11 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vertices</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="n">faces</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">material</span><span class="p">:</span> <span class="n">Material</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">face_colors</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">ColorLike</span><span class="p">]</span> <span class="o">|</span> <span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
                  <span class="n">visible</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">render_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">vertex_normals</span><span class="p">:</span> <span class="n">ArrayLike</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
-                 <span class="n">shading</span><span class="p">:</span> <span class="n">MeshShading</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">crease</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">CREASE_ANGLE</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+                 <span class="n">shading</span><span class="p">:</span> <span class="n">MeshShading</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">crease</span><span class="p">:</span> <span class="n">AngleLike</span> <span class="o">=</span> <span class="n">CREASE_ANGLE</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">visible</span><span class="o">=</span><span class="n">visible</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">render_order</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">render_order</span><span class="p">)</span>
-        <span class="n">points</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">vertices</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+        <span class="n">points</span> <span class="o">=</span> <span class="n">_as_vertices</span><span class="p">(</span><span class="n">vertices</span><span class="p">)</span>
+        <span class="n">crease</span> <span class="o">=</span> <span class="n">as_degrees</span><span class="p">(</span><span class="n">crease</span><span class="p">,</span> <span class="s2">"crease"</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">points</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">2</span> <span class="ow">or</span> <span class="n">points</span><span class="o">.</span><span class="n">shape</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"vertices have shape (N, 3), got </span><span class="si">{</span><span class="n">points</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="n">corners</span><span class="p">,</span> <span class="n">sizes</span> <span class="o">=</span> <span class="n">_face_table</span><span class="p">(</span><span class="n">faces</span><span class="p">)</span>
@@ -1023,6 +1032,14 @@
     <span class="k">return</span> <span class="n">rgb</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_as_vertices</span><span class="p">(</span><span class="n">vertices</span><span class="p">:</span> <span class="n">ArrayLike</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""*vertices* as a float array, coordinates with units (``"1cm"``) converted to world units."""</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">vertices</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">float</span><span class="p">)</span>
+    <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">as_point_3d</span><span class="p">(</span><span class="n">corner</span><span class="p">,</span> <span class="s2">"vertex"</span><span class="p">)</span> <span class="k">for</span> <span class="n">corner</span> <span class="ow">in</span> <span class="n">vertices</span><span class="p">])</span>  <span class="c1"># type: ignore[union-attr]</span>
+
+
 <span class="kn">from</span><span class="w"> </span><span class="nn">...._internal._namespace</span><span class="w"> </span><span class="kn">import</span> <span class="n">public_dir</span> <span class="k">as</span> <span class="n">_public_dir</span>  <span class="c1"># noqa: E402</span>
 
 <span class="fm">__dir__</span> <span class="o">=</span> <span class="n">_public_dir</span><span class="p">(</span><span class="nb">globals</span><span class="p">())</span>
@@ -1058,7 +1075,7 @@
       
     </aside>
   </div>
-</div><script src="../../../../_static/documentation_options.js?v=272e49c3"></script>
+</div><script src="../../../../_static/documentation_options.js?v=8a7e390f"></script>
     <script src="../../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../../_static/scripts/furo.js?v=46bd48cc"></script>

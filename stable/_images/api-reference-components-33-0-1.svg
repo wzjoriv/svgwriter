@@ -1,18 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="417.6" height="220" viewBox="-28.8 -28.8 417.6 220" version="1.1">
-  <style id="s22c43b_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s22c43b_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
-.s22c43b_role-ui-info { fill:#4f46e5;stroke:none;color:#4f46e5 }
-.s22c43b_role-ui-info-soft { fill:#eae9fc;stroke:none;color:#4f46e5 }</style>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="417.6" height="220" viewBox="-28.8 -28.8 417.6 220" version="1.1">
+  <style id="s362abb_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s362abb_role-ui-text { fill:#1f2933;color:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif }
+.s362abb_role-ui-info { fill:#4f46e5;stroke:none;color:#4f46e5 }
+.s362abb_role-ui-info-soft { fill:#eae9fc;stroke:none;color:#4f46e5 }</style>
   <g>
-    <rect x="0" y="0" width="240" height="162.4" rx="8" class="s22c43b_role-ui-info" fill="#4f46e5" stroke="none" color="#4f46e5"/>
-    <path d="M4 0 H232 A8 8 0 0 1 240 8 V154.4 A8 8 0 0 1 232 162.4 H4 Z" class="s22c43b_role-ui-info-soft" fill="#eae9fc" stroke="none" color="#4f46e5"/>
+    <rect x="0" y="0" width="240" height="162.4" rx="8" class="s362abb_role-ui-info" fill="#4f46e5" stroke="none" color="#4f46e5"/>
+    <path d="M4 0 H232 A8 8 0 0 1 240 8 V154.4 A8 8 0 0 1 232 162.4 H4 Z" class="s362abb_role-ui-info-soft" fill="#eae9fc" stroke="none" color="#4f46e5"/>
     <g>
-      <text x="16.6" y="27.3" style="font-size:14px" class="s22c43b_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word word</text>
-      <text x="16.6" y="46.9" style="font-size:14px" class="s22c43b_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word word</text>
-      <text x="16.6" y="66.5" style="font-size:14px" class="s22c43b_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word word</text>
-      <text x="16.6" y="86.1" style="font-size:14px" class="s22c43b_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word word</text>
-      <text x="16.6" y="105.7" style="font-size:14px" class="s22c43b_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word word</text>
-      <text x="16.6" y="125.3" style="font-size:14px" class="s22c43b_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word word</text>
-      <text x="16.6" y="144.9" style="font-size:14px" class="s22c43b_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word</text>
+      <text x="16.6" y="27.3" style="font-size:14px" class="s362abb_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word word</text>
+      <text x="16.6" y="46.9" style="font-size:14px" class="s362abb_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word word</text>
+      <text x="16.6" y="66.5" style="font-size:14px" class="s362abb_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word word</text>
+      <text x="16.6" y="86.1" style="font-size:14px" class="s362abb_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word word</text>
+      <text x="16.6" y="105.7" style="font-size:14px" class="s362abb_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word word</text>
+      <text x="16.6" y="125.3" style="font-size:14px" class="s362abb_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word word word</text>
+      <text x="16.6" y="144.9" style="font-size:14px" class="s362abb_role-ui-text" fill="#1f2933" color="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="14.0">word word word word</text>
     </g>
   </g>
 </svg>

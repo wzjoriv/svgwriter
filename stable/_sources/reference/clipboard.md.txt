@@ -1,32 +1,32 @@
 # Clipboard
 
-Copy drawings to the system clipboard and paste what other applications copied: `vs.clipboard.copy`,
-`vs.clipboard.paste` (`vs.clipboard.paste_async` in the browser) and `vs.clipboard.clear`. The guide is {doc}`../guides/clipboard`; new formats
-register in `vs.registry.clipboard_format` ({doc}`registry`).
+Copy drawings to the system clipboard and paste what other applications copied: `svg.clipboard.copy`,
+`svg.clipboard.paste` (`svg.clipboard.paste_async` in the browser) and `svg.clipboard.clear`. The guide is {doc}`../guides/clipboard`; new formats
+register in `svg.registry.clipboard_format` ({doc}`registry`).
 
 ```{eval-rst}
 .. autosummary::
 
-   vecscript.tools.clipboard.copy
-   vecscript.tools.clipboard.paste
-   vecscript.tools.clipboard.paste_async
-   vecscript.tools.clipboard.clear
-   vecscript.tools.clipboard.Clip
-   vecscript.tools.clipboard.ClipboardFormat
+   svgwriter.tools.clipboard.copy
+   svgwriter.tools.clipboard.paste
+   svgwriter.tools.clipboard.paste_async
+   svgwriter.tools.clipboard.clear
+   svgwriter.tools.clipboard.Clip
+   svgwriter.tools.clipboard.ClipboardFormat
 ```
 
 ```{eval-rst}
-.. autofunction:: vecscript.tools.clipboard.copy
-.. autofunction:: vecscript.tools.clipboard.paste
-.. autofunction:: vecscript.tools.clipboard.paste_async
-.. autofunction:: vecscript.tools.clipboard.clear
-.. autoclass:: vecscript.tools.clipboard.Clip
+.. autofunction:: svgwriter.tools.clipboard.copy
+.. autofunction:: svgwriter.tools.clipboard.paste
+.. autofunction:: svgwriter.tools.clipboard.paste_async
+.. autofunction:: svgwriter.tools.clipboard.clear
+.. autoclass:: svgwriter.tools.clipboard.Clip
    :members:
-.. autoclass:: vecscript.tools.clipboard.ClipItem
+.. autoclass:: svgwriter.tools.clipboard.ClipItem
    :members:
-.. autoclass:: vecscript.tools.clipboard.ClipboardFormat
+.. autoclass:: svgwriter.tools.clipboard.ClipboardFormat
    :members:
-.. autoclass:: vecscript.tools.clipboard.ClipboardFormats
+.. autoclass:: svgwriter.tools.clipboard.ClipboardFormats
    :no-index:
    :members: __call__, ranked
 ```

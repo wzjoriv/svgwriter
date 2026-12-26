@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="385" height="339.4486" viewBox="7.5 7.5 385 339.4486" version="1.1">
-  <style id="s936906_vecscript-theme" type="text/css">.s936906_role-graph-node { fill:#b7d6d3;stroke:#0f766e;stroke-width:1px }
-.s936906_role-graph-label { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
-.s936906_role-graph-edge { fill:none;stroke:#575e66;stroke-width:1.5px }
-.s936906_role-graph-arrow { fill:#575e66;stroke:none }
-.s936906_role-graph-edge-label { fill:#1f2933;stroke:none;stroke-width:0px;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }</style>
+  <style id="s67c44a_svgwriter-theme" type="text/css">.s67c44a_role-graph-node { fill:#b7d6d3;stroke:#0f766e;stroke-width:1px }
+.s67c44a_role-graph-label { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }
+.s67c44a_role-graph-edge { fill:none;stroke:#575e66;stroke-width:1.5px }
+.s67c44a_role-graph-arrow { fill:#575e66;stroke:none }
+.s67c44a_role-graph-edge-label { fill:#1f2933;stroke:none;stroke-width:0px;font-family:Helvetica, Arial, 'DejaVu Sans', sans-serif;font-size:11px;font-weight:400 }</style>
   <g class="graph">
-    <g class="edges s936906_role-graph-edge" fill="none" stroke="#575e66" stroke-width="1.5px">
+    <g class="edges s67c44a_role-graph-edge" fill="none" stroke="#575e66" stroke-width="1.5px">
       <line x1="42" y1="324.4486" x2="358" y2="324.4486"/>
-      <polygon points="349.8432,328.2522 358,324.4486 349.8432,320.6451" class="s936906_role-graph-arrow" fill="#575e66" stroke="none"/>
-      <text x="200" y="324.4486" class="edge-label s936906_role-graph-edge-label" style="text-anchor:middle" fill="#1f2933" stroke="none" stroke-width="0px" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" text-anchor="middle">1</text>
+      <polygon points="349.8432,328.2522 358,324.4486 349.8432,320.6451" class="s67c44a_role-graph-arrow" fill="#575e66" stroke="none"/>
+      <text x="200" y="324.4486" class="edge-label s67c44a_role-graph-edge-label" style="text-anchor:middle" fill="#1f2933" stroke="none" stroke-width="0px" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" text-anchor="middle">1</text>
       <line x1="364" y1="314.0563" x2="206" y2="40.3923"/>
-      <polygon points="213.3724,45.5545 206,40.3923 206.7844,49.3581" class="s936906_role-graph-arrow" fill="#575e66" stroke="none"/>
-      <text x="285" y="177.2243" class="edge-label s936906_role-graph-edge-label" style="text-anchor:middle" fill="#1f2933" stroke="none" stroke-width="0px" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" text-anchor="middle">2</text>
+      <polygon points="213.3724,45.5545 206,40.3923 206.7844,49.3581" class="s67c44a_role-graph-arrow" fill="#575e66" stroke="none"/>
+      <text x="285" y="177.2243" class="edge-label s67c44a_role-graph-edge-label" style="text-anchor:middle" fill="#1f2933" stroke="none" stroke-width="0px" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" text-anchor="middle">2</text>
       <line x1="194" y1="40.3923" x2="36" y2="314.0563"/>
-      <polygon points="36.7844,305.0906 36,314.0563 43.3724,308.8941" class="s936906_role-graph-arrow" fill="#575e66" stroke="none"/>
-      <text x="115" y="177.2243" class="edge-label s936906_role-graph-edge-label" style="text-anchor:middle" fill="#1f2933" stroke="none" stroke-width="0px" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" text-anchor="middle">3</text>
+      <polygon points="36.7844,305.0906 36,314.0563 43.3724,308.8941" class="s67c44a_role-graph-arrow" fill="#575e66" stroke="none"/>
+      <text x="115" y="177.2243" class="edge-label s67c44a_role-graph-edge-label" style="text-anchor:middle" fill="#1f2933" stroke="none" stroke-width="0px" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" text-anchor="middle">3</text>
     </g>
-    <g class="nodes s936906_role-graph-node" fill="#b7d6d3" stroke="#0f766e" stroke-width="1px">
-      <circle id="s936906_node-a" cx="30" cy="324.4486" r="12"/>
-      <text x="30" y="328.2986" style="text-anchor:middle" class="s936906_role-graph-label" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" text-anchor="middle">a</text>
-      <circle id="s936906_node-b" cx="370" cy="324.4486" r="12"/>
-      <text x="370" y="328.2986" style="text-anchor:middle" class="s936906_role-graph-label" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" text-anchor="middle">b</text>
-      <circle id="s936906_node-c" cx="200" cy="30" r="12"/>
-      <text x="200" y="33.85" style="text-anchor:middle" class="s936906_role-graph-label" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" text-anchor="middle">c</text>
+    <g class="nodes s67c44a_role-graph-node" fill="#b7d6d3" stroke="#0f766e" stroke-width="1px">
+      <circle id="s67c44a_node-a" cx="30" cy="324.4486" r="12"/>
+      <text x="30" y="328.2986" style="text-anchor:middle" class="s67c44a_role-graph-label" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" text-anchor="middle">a</text>
+      <circle id="s67c44a_node-b" cx="370" cy="324.4486" r="12"/>
+      <text x="370" y="328.2986" style="text-anchor:middle" class="s67c44a_role-graph-label" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" text-anchor="middle">b</text>
+      <circle id="s67c44a_node-c" cx="200" cy="30" r="12"/>
+      <text x="200" y="33.85" style="text-anchor:middle" class="s67c44a_role-graph-label" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif" font-size="11px" font-weight="400" text-anchor="middle">c</text>
     </g>
   </g>
 </svg>

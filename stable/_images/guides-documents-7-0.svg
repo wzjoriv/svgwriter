@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="220" height="90" viewBox="0 0 220 90" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="saee79c_vecscript-theme" type="text/css">.saee79c_role-lettering { fill:#1f2933 }</style>
+  <style id="sfb8bed_svgwriter-theme" type="text/css">.sfb8bed_role-lettering { fill:#1f2933 }</style>
   <circle cx="90" cy="45" r="30" fill="tomato"/>
   <circle cx="140" cy="45" r="30" fill="teal"/>
   <circle cx="40" cy="45" r="30" fill="gold"/>
-  <text x="20" y="52" font-size="28" font-weight="bold" class="saee79c_role-lettering" fill="#1f2933">Behind?</text>
+  <text x="20" y="52" font-size="28" font-weight="bold" class="sfb8bed_role-lettering" fill="#1f2933">Behind?</text>
 </svg>

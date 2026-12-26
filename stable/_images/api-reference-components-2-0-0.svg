@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="200" height="50" viewBox="-8 -8 96 24" version="1.1">
-  <g vecscript:component="__docs__.Gauge" vecscript:params="{&quot;value&quot;:70,&quot;width&quot;:80}" vecscript:hash="eef537cbad3e2b20">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="50" viewBox="-8 -8 96 24" version="1.1">
+  <g svgwriter:component="__docs__.Gauge" svgwriter:params="{&quot;value&quot;:70,&quot;width&quot;:80}" svgwriter:hash="eef537cbad3e2b20">
     <rect x="0" y="0" width="80" height="8" fill="#ddd"/>
     <rect x="0" y="0" width="56" height="8" fill="teal"/>
   </g>

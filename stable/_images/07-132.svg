@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="696" height="234" viewBox="0 0 696 234" version="1.1" font-family="sans-serif">
-  <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}]}" vecscript:hash="f47959073e454f87">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="696" height="234" viewBox="0 0 696 234" version="1.1" font-family="sans-serif">
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]}]}" svgwriter:hash="f47959073e454f87">
     <g>
       <svg width="174" height="234" viewBox="0 0 174 234">
         <defs>

@@ -13,9 +13,9 @@ theme, written with the typed `Color` methods (`lighten`, `darken`, `mix`, `with
 follow their sources:
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-brand = vs.themes.get("default").replace(
+brand = svg.themes.get("default").replace(
     name="brand",
     palette={"primary": "#7c3aed", "border": lambda p: p.primary.mix(p.background, 0.6)},
     fonts={"family": "Georgia, serif", "sizes": {"title": 28}},
@@ -25,44 +25,44 @@ brand = vs.themes.get("default").replace(
     },
 )
 print(brand.style("box"), brand.style("badge"))
-tag = vs.Document(120, 50, theme=brand)
+tag = svg.Document(120, 50, theme=brand)
 tag.rect(10, 10, 100, 30, rx=15).as_role("badge")
 tag
 ```
 
 A role value may also be a reference, `"{palette.primary}"` or `"{fonts.sizes.title}"`, alone or inside
 text (`"1px solid {palette.border}"`), or an expression starting with `=`. Unknown roles and references and reference cycles
-raise `vs.errors.ThemeError` with the path of the value.
+raise `svg.errors.ThemeError` with the path of the value.
 
 `theme.keys(prefix)` lists the keys of a theme as rows: what is written, what it works out to, where it comes
 from (the theme that sets it, or the built-in file that declares it) and what it does. `theme.explain(key)`
 follows one key through every key it uses:
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-print(vs.themes.get("default").explain("palette.on_primary"))
-for row in vs.themes.get("paper").keys("dimensions.code"):
+print(svg.themes.get("default").explain("palette.on_primary"))
+for row in svg.themes.get("paper").keys("dimensions.code"):
     print(row.key, row.written, row.value, row.origin)
 ```
 
-On the command line, `vecscript theme keys paper --prefix dimensions` and
-`vecscript theme explain paper palette.muted --color-scheme dark` do the same. `theme.schema` holds the kind,
+On the command line, `svgwriter theme keys paper --prefix dimensions` and
+`svgwriter theme explain paper palette.muted --color-scheme dark` do the same. `theme.schema` holds the kind,
 unit, range and note of every key, as the [theme key reference](../reference/theme-keys.md) shows them.
 
 ### From scratch
 
-`vs.Theme(name, palette=..., fonts=..., roles=..., motion=..., dark=..., dimensions=..., label=...)` builds a
+`svg.Theme(name, palette=..., fonts=..., roles=..., motion=..., dark=..., dimensions=..., label=...)` builds a
 theme without starting from a variant. Whatever it leaves out comes from the standard keys: `border`, `muted`
 and `shadow` derive from `foreground` and `background`, `on_primary` from `primary`, and every standard role
 is there, so a palette of three colors is already a whole theme:
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-plain = vs.Theme("plain", palette={"background": "#fafafa", "foreground": "#111827", "primary": "#2563eb"})
+plain = svg.Theme("plain", palette={"background": "#fafafa", "foreground": "#111827", "primary": "#2563eb"})
 print(plain.palette.border, plain.style("box"))
-doc = vs.Document(160, 60, theme=plain)
+doc = svg.Document(160, 60, theme=plain)
 doc.rect(0, 0, 160, 60).as_role("background")
 card = doc.rect(10, 10, 60, 40, rx=6).as_role("box")
 doc.text("Plain").as_role("title").right_of(card, gap=12)
@@ -84,9 +84,9 @@ interaction's hover `fill`. A CSS color's own name wins, so a palette color name
 the names inside it, so `palette.tiger.shade` is one color and a function can take the whole family.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-cat = vs.Theme.from_toml("""
+cat = svg.Theme.from_toml("""
 [palette.tiger]
 base = "#ff9a2e"
 shade = "=darken({palette.tiger}, 0.08)"
@@ -99,7 +99,7 @@ stroke-width = 4
 """)
 tiger = cat.palette.tiger
 print(cat.palette["tiger.light"], tiger.shade, list(tiger))
-doc = vs.Document(160, 80, theme=cat)
+doc = svg.Document(160, 80, theme=cat)
 face = doc.circle(40, 40, 30).as_role("tiger")
 doc.circle(0, 0, 14, fill=tiger.light).right_of(face, gap=20)
 doc
@@ -127,9 +127,9 @@ Palette entries and role values can compute from other values this way, in Pytho
 Derived values follow their sources: replacing `primary` changes everything computed from it.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-brand = vs.themes.get("default").replace(
+brand = svg.themes.get("default").replace(
     palette={
         "primary": "#7c3aed",
         "on_primary": "=readable({palette.primary})",
@@ -142,14 +142,14 @@ brand = vs.themes.get("default").replace(
     }},
 )
 print(brand.palette.on_primary.hex, brand.style("badge"))
-tag = vs.Document(120, 50, theme=brand)
+tag = svg.Document(120, 50, theme=brand)
 tag.rect(10, 10, 100, 30, rx=15, stroke="#7c3aed", stroke_width=2).as_role("badge")
 tag
 ```
 
 | Kind | Forms |
 | --- | --- |
-| Colors | anything `vs.Color.from_string` reads: names (`navy`), hex (`#0f766e`), `rgb()`, `hsl()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()`, `color()`, `device-cmyk()` |
+| Colors | anything `svg.Color.from_string` reads: names (`navy`), hex (`#0f766e`), `rgb()`, `hsl()`, `hwb()`, `lab()`, `lch()`, `oklab()`, `oklch()`, `color()`, `device-cmyk()` |
 | Numbers | `12`, `0.5`, `.5`, optionally with a unit (`2px`, `1mm`, `0.5em`, see [lengths](#lengths-with-units)); no exponents |
 | Text | `'oklch'` or `"oklch"`, without escapes |
 | Conditions | `true`, `false` |
@@ -209,10 +209,10 @@ When the document is written, absolute lengths become user units of the document
 elsewhere they convert at 96 per inch. `px` and relative units stay as written.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-fine = vs.themes.get("print").replace(roles={"line": {"stroke-width": "=0.25mm * 2"}, "box": {"rx": "2mm"}})
-page = vs.Document(size="a6-landscape", theme=fine)
+fine = svg.themes.get("print").replace(roles={"line": {"stroke-width": "=0.25mm * 2"}, "box": {"rx": "2mm"}})
+page = svg.Document(size="a6-landscape", theme=fine)
 page.rect(10, 10, 128, 85).as_role("box")
 page.line(20, 52, 128, 52).as_role("line")
 print(fine.style("line")["stroke-width"])
@@ -223,7 +223,7 @@ page
 
 Nothing in an expression, or anywhere in a theme file, runs Python. Expressions are read by a dedicated
 tokenizer and parser and evaluated over a fixed table of the functions above, each mapped to one
-`vs.Color` method or arithmetic helper; there is no `eval`, `exec` or `compile`, no attribute access,
+`svg.Color` method or arithmetic helper; there is no `eval`, `exec` or `compile`, no attribute access,
 no imports and no string formatting, and names in a file are never looked up as Python names. Text without
 `=` is never evaluated at all. After `=`, anything outside the language is an error: names that are not
 functions from the table (`=__import__('os')`, `=eval(...)`, `=a.b()`), unsupported operators (`**`, use
@@ -247,26 +247,26 @@ Sizes are theme keys too. The `[dimensions]` table holds four base tokens, `radi
 (8) and `line_height` (1.2), and the sizes of components worked out from them: a code block's `code.padding` is
 `{dimensions.padding}` and its `code.radius` is `={dimensions.radius} - 2`, a callout's `callout.radius` follows
 `radius`, a chart legend's gap is `={dimensions.gap} * 2`. A component parameter left at None takes the theme's
-value (`vs.CodeBlock(..., padding=None)` is `code.padding`), and one you pass wins. Change a base token and
+value (`svg.CodeBlock(..., padding=None)` is `code.padding`), and one you pass wins. Change a base token and
 every size that follows it changes too:
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-roomy = vs.themes.get("default").replace(name="roomy", dimensions={"radius": 14, "padding": "1em",
+roomy = svg.themes.get("default").replace(name="roomy", dimensions={"radius": 14, "padding": "1em",
                                                                     "chart": {"bar": {"radius": 4}}})
 print(roomy.dimension("code.radius"), roomy.dimensions["code.padding"])
 print(roomy.explain("dimensions.code.radius"))
-snippet = vs.Document(theme=roomy)
-rounder = snippet.add(vs.CodeBlock("print('rounder')"))
-with vs.themes.get("default"):
-    snippet.add(vs.CodeBlock("print('as before')")).below(rounder, gap=8, align="left")
+snippet = svg.Document(theme=roomy)
+rounder = snippet.add(svg.CodeBlock("print('rounder')"))
+with svg.themes.get("default"):
+    snippet.add(svg.CodeBlock("print('as before')")).below(rounder, gap=8, align="left")
 snippet
 ```
 
 The sizes come from the theme in effect for each element, by the one rule of
 [Using a theme](themes.md#using-a-theme): an element looks like the nearest theme around it. So a document's theme
-sizes everything in it: `vs.Document(theme=roomy)` draws exactly what a `with roomy:` block around building and
+sizes everything in it: `svg.Document(theme=roomy)` draws exactly what a `with roomy:` block around building and
 writing it would. What is closer wins over the document's theme: a `with theme:` block opened after the document
 took its theme, for what is built inside it, and an element's own
 [`theme`](themes.md#part-of-a-drawing-in-another-theme) for its subtree; either also gives them its colors and
@@ -298,13 +298,13 @@ of the role gets it when the document is written, so switching `doc.theme` switc
 the name, and may be references (`"{palette.primary}"`) that resolve against the theme:
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-bold = vs.themes.get("default").replace(roles={
+bold = svg.themes.get("default").replace(roles={
     "title": {"effect": {"name": "long_shadow", "length": 4}},
     "badge": {"fill": "{palette.accent}", "effect": {"name": "glow", "radius": 3, "color": "{palette.accent}"}},
 })
-doc = vs.Document(260, 110, theme=bold, background=True)
+doc = svg.Document(260, 110, theme=bold, background=True)
 doc.text("Results", x=20, y=44).as_role("title")      # still text: selectable, searchable
 doc.circle(200, 70, 16).as_role("badge")
 doc.theme = bold.replace(roles={"title": {"effect": "none"}})   # a variant without the shadow: it goes
@@ -337,7 +337,7 @@ itself.
 ## Hand-drawn roles: path effects
 
 A role can name a `path_effect`: any registered [path effect](presets.md) (`roughen`, `dash`, `taper`, `stamp`, or
-your own from `@vs.registry.path_effect`). When the document is written, every shape of the role (rectangles,
+your own from `@svg.registry.path_effect`). When the document is written, every shape of the role (rectangles,
 circles, lines, polygons, paths; not text or groups) is drawn as the `<path>` that `el.path_effect(name, ...)`
 makes from it, so one theme can make a whole drawing look hand-drawn. The model keeps the original shapes;
 switching `doc.theme` switches the look. The path keeps the shape's id, titles and animations. Options are those
@@ -345,13 +345,13 @@ of the path effect and may be lengths with units (`"1mm"`), which follow the pag
 option get one each, so equal shapes do not wobble alike.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-wobbly = vs.themes.get("default").replace(roles={
+wobbly = svg.themes.get("default").replace(roles={
     "box": {"path_effect": {"name": "roughen", "segment": 8, "deviation": 1.5}},
     "line": {"path_effect": "roughen", "stroke-linecap": "round"},
 })
-doc = vs.Document(240, 100, theme=wobbly)
+doc = svg.Document(240, 100, theme=wobbly)
 doc.rect(16, 16, 90, 60).as_role("box")
 doc.rect(134, 16, 90, 60).as_role("box")
 doc.line(106, 46, 134, 46).as_role("line")
@@ -368,9 +368,9 @@ a handwriting font list (`'Segoe Print', 'Bradley Hand', 'Comic Neue', 'Comic Sa
 cursive`) and a faint dashed grid.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-doc = vs.Document(420, 260, theme="sketch", background=True)
+doc = svg.Document(420, 260, theme="sketch", background=True)
 for x in range(20, 420, 40):
     doc.line(x, 0, x, 260).as_role("grid")
 doc.text("Hand-drawn plan", x=24, y=40).as_role("title")
@@ -397,13 +397,13 @@ reads `fill:url(#role-card-fill)`, and the paint is built from the document's th
 document is written:
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-banner = vs.themes.get("default").dark.replace(roles={
+banner = svg.themes.get("default").dark.replace(roles={
     "banner": {"fill": {"gradient": "theme", "angle": 90}, "rx": "10"},
     "panel": {"fill": {"pattern": "dots", "gap": 10}, "stroke": "{palette.border}"},
 })
-doc = vs.Document(260, 120, theme=banner, background=True)
+doc = svg.Document(260, 120, theme=banner, background=True)
 doc.rect(16, 16, 110, 88).as_role("banner")
 doc.rect(140, 16, 104, 88).as_role("panel")
 doc
@@ -414,16 +414,16 @@ doc
 fill = {gradient = "theme", angle = 90}
 ```
 
-Presets that leave colors to the theme work the same way outside roles: `vs.gradients.theme()`,
-`vs.gradients.blend()`, `vs.gradients.mesh()`, `vs.filters.duotone()` and effects such as `neon`, `glass` or
+Presets that leave colors to the theme work the same way outside roles: `svg.gradients.theme()`,
+`svg.gradients.blend()`, `svg.gradients.mesh()`, `svg.filters.duotone()` and effects such as `neon`, `glass` or
 `embossed_metal` remember that they read the theme, and a document with another palette rebuilds them from its own
 when it is written. A gradient made outside any `with theme:` block is dark in a dark document:
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-paint = vs.gradients.theme(angle=90)          # built with the default (light) palette
-doc = vs.Document(200, 80, color_scheme="dark", background=True)
+paint = svg.gradients.theme(angle=90)          # built with the default (light) palette
+doc = svg.Document(200, 80, color_scheme="dark", background=True)
 doc.rect(20, 16, 160, 48, rx=8, fill=paint)    # written with the dark primary and accent
 doc
 ```
@@ -446,15 +446,15 @@ roles adds no role of its own. The dotted spelling (`"man.head": {...}`) means t
 way, and so do theme files (`[roles.man.head]`).
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-people = vs.themes.get("default").replace(roles={
+people = svg.themes.get("default").replace(roles={
     "man": {
         "stroke": "{palette.foreground}", "stroke-width": 2, "fill": "none",
         "head": {"fill": "{palette.surface}", "smile": {"stroke": "{palette.error}", "fill": "none"}},
     },
 })
-doc = vs.Document(120, 120, theme=people)
+doc = svg.Document(120, 120, theme=people)
 doc.circle(60, 40, 24).as_role("man.head")
 doc.path("M 48 46 Q 60 56 72 46").as_role("man.head.smile")
 doc.line(60, 64, 60, 100).as_role("man")
@@ -471,42 +471,6 @@ property came from and the chain of roles merged, for finding where a value is s
 names is inherited too; `"effect": "none"` on the child drops it. State roles (below) do not inherit: their
 rules apply over the role's own rule.
 
-### Roles in code
-
-`theme.roles` holds every role, and dots walk the nested names the way they walk
-[palette groups](#palette-groups): `people.roles.man.head` is the role `man.head`, as is
-`people.roles["man.head"]`. A role reads its look in that theme, inherited values included: `fill`, `stroke`,
-`style`, `effect`, `path_effect` and `attributes`, with `source` for what the theme gives it as written and
-`name` for its dotted name. A name that is not a Python word, such as `chart.series.1`, reads by key.
-
-`as_role` takes a role as it takes its name, and so does every parameter that takes a role name: a layout's
-`fill`, `stroke` and `shadow`, `Document(background=)`, the `role=` of markers, patterns, filters and
-`vs.ops.text_width`, and the theme's own `style`, `resolve` and `to_css`. A role stands for its name, so the
-element follows the theme in effect where it is drawn, whichever theme the role was read from: a role read from
-`paper` marks a card that a `default` document draws in `default`'s look, and the look changes with
-`doc.theme`. A theme that lacks the role raises, as for the name.
-
-A name the theme lacks raises with the closest names: `people.roles.man.haed` raises an `AttributeError`
-that suggests `man.head`. A parent written with only child roles,
-like `chart` of the standard roles, leads to its roles but has no look of its own.
-
-```python
-import vecscript as vs
-
-people = vs.themes.get("default").replace(roles={
-    "man": {"stroke": "{palette.foreground}", "stroke-width": 2, "fill": "none",
-            "head": {"fill": "{palette.surface}"}},
-})
-head = people.roles.man.head
-print(head.name, head.fill, head.stroke)      # man.head #f4f6f8 #1f2933
-doc = vs.Document(160, 80, theme=people)
-face = doc.circle(40, 40, 24).as_role(head)
-note = doc.add(vs.VStack(vs.text("Hi").as_role(people.roles.caption), padding=6,
-                          fill=people.roles.surface, stroke=people.roles.man))
-note.right_of(face, gap=12)
-doc
-```
-
 ## Role states
 
 A role named `<role>.hover`, `<role>.active` or `<role>.focus` styles the elements of `<role>` in that state, as a
@@ -514,16 +478,16 @@ A role named `<role>.hover`, `<role>.active` or `<role>.focus` styles the elemen
 Viewers that are not interactive (images, PDF, video, office formats) show the resting state.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-ui = vs.themes.get("default").replace(roles={
+ui = svg.themes.get("default").replace(roles={
     "button": {
         "fill": "{palette.primary}", "rx": "6",
         "hover": {"fill": "=lighten({palette.primary}, 0.1)"},
         "active": {"fill": "=darken({palette.primary}, 0.1)"},
     },
 })
-doc = vs.Document(200, 70, theme=ui)
+doc = svg.Document(200, 70, theme=ui)
 doc.rect(20, 15, 160, 40).as_role("button")
 doc.text("Hover me", x=100, y=40, text_anchor="middle").as_role("label")
 doc
@@ -545,11 +509,11 @@ The `[motion]` table sets what `element.animate` presets use when the caller giv
 is the one in effect for the element, as for [dimensions](#dimensions); values a preset is given win.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-snappy = vs.themes.get("default").replace(motion={"duration": 0.4, "easing": "ease-out", "stagger": 0.1})
-doc = vs.Document(200, 60, theme=snappy)
-row = doc.group(*(vs.circle(30 + 35 * i, 30, 12).as_role("dot") for i in range(5)))
+snappy = svg.themes.get("default").replace(motion={"duration": 0.4, "easing": "ease-out", "stagger": 0.1})
+doc = svg.Document(200, 60, theme=snappy)
+row = doc.group(*(svg.circle(30 + 35 * i, 30, 12).as_role("dot") for i in range(5)))
 row.animate.stagger("fade_in")                 # 0.4 s each, 0.1 s apart, easing out
 print(snappy.motion["duration"], row.children[1].children[0].get("begin"))
 doc
@@ -564,28 +528,28 @@ stagger = 0.1
 
 ## Your own theme
 
-`vs.registry.theme(theme)` registers a theme under its own name, and it then works everywhere a built-in
-name does: `Document(theme="brand")`, `vs.themes.get("brand")`, `vs.themes.list()`.
-`vs.registry.theme.unregister(name)` removes it again, and a taken name raises `ValueError` unless you pass
+`svg.registry.theme(theme)` registers a theme under its own name, and it then works everywhere a built-in
+name does: `Document(theme="brand")`, `svg.themes.get("brand")`, `svg.themes.list()`.
+`svg.registry.theme.unregister(name)` removes it again, and a taken name raises `ValueError` unless you pass
 `replace=True`.
 
 ```python
-brand = vs.themes.get("default").replace(name="brand", palette={"primary": "#ff6600"})
-vs.registry.theme(brand)
-doc = vs.Document(120, 60, theme="brand")
+brand = svg.themes.get("default").replace(name="brand", palette={"primary": "#ff6600"})
+svg.registry.theme(brand)
+doc = svg.Document(120, 60, theme="brand")
 doc.rect(10, 10, 100, 40, rx=6).as_role("box")
-print("brand" in vs.themes.list())
-vs.registry.theme.unregister("brand")
+print("brand" in svg.themes.list())
+svg.registry.theme.unregister("brand")
 doc
 ```
 
-A package ships themes through the `vecscript.theme` entry-point group (see
+A package ships themes through the `svgwriter.theme` entry-point group (see
 [Write an extension](extending/packages.md)); a theme file in a project is picked up by the project itself
 ([Theme files](#theme-files)).
 
 ## Theme files
 
-`theme.save(path)` writes TOML and `vs.Theme.open(path)` reads it. A file extends a registered theme
+`theme.save(path)` writes TOML and `svg.Theme.open(path)` reads it. A file extends a registered theme
 (`default` unless `extends` says otherwise) and holds only literals, references and
 [expressions](#expressions); nothing in it runs.
 
@@ -617,12 +581,12 @@ element cannot be saved).
 Values are text (colors, CSS, references or `=` expressions), numbers, or color arrays: `[r, g, b]` or
 `[r, g, b, a]`, either all floats from 0 to 1 or all integers from 0 to 255 (a mix is an error). Font
 sizes and weights are numbers. `fonts.family` and `fonts.monospace` are a family name or a list of font
-files, relative to the theme file, loaded as an `vs.Typeface` (see [Typography](text.md#typography)).
+files, relative to the theme file, loaded as an `svg.Typeface` (see [Typography](text.md#typography)).
 
 `extends` may also name another theme file: a value ending in `.toml` is a path relative to the file
 that holds it, so a dark variant repeats nothing it shares with the main theme. Files chain (a file can
 extend a file that extends `paper`), and a cycle is an error naming every file in it. Only
-`vs.Theme.open` reads such files, since `from_toml` has no folder to resolve against.
+`svg.Theme.open` reads such files, since `from_toml` has no folder to resolve against.
 
 `extends` also takes a list, applied in order with later entries winning: `extends = ["paper", "roles.toml"]`
 starts from `paper`, then lays `roles.toml` (a built-in theme name or a `.toml` path relative to the file)
@@ -641,17 +605,17 @@ text = "#f9fafb"
 ```
 
 `save` writes what differs from the theme it `extends`: a variant made with `replace` on a registered theme
-extends that theme, so `vs.themes.get("default").dark.replace(name="night").save(path)` writes two lines. References
+extends that theme, so `svg.themes.get("default").dark.replace(name="night").save(path)` writes two lines. References
 and expressions are written as given, so they stay live; only values given as Python functions are written
 as the colors and numbers they produce (a role given as a function is written as the properties it returns,
 which a reader merges over the extended role). A theme read from a file remembers the file: saving it, or a
 `replace` variant of it, edits that text, so comments, blank lines and key order stay, and only edited or
-new keys change. A theme built directly with `vs.Theme(...)` is written in full.
+new keys change. A theme built directly with `svg.Theme(...)` is written in full.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-night = vs.Theme.from_toml("""
+night = svg.Theme.from_toml("""
 # Night, for slides
 extends = {theme = "default", color_scheme = "dark"}
 
@@ -672,14 +636,14 @@ attributes walk the tables, so `[frame] size = "20in"` reads as `theme.data.fram
 keeps them apart from the theme's own names: a table called `palette`, `keys` or `replace` cannot happen.
 
 Values are text, numbers, `true` or `false`, and lists of them. Text that is a number with a length unit
-(`"20in"`, `"4mm"`, `"1.5em"`) gives an `vs.Length`, usable wherever a length is. References fill in and `=`
+(`"20in"`, `"4mm"`, `"1.5em"`) gives an `svg.Length`, usable wherever a length is. References fill in and `=`
 expressions are worked out as in the rest of the file, and roles, dimensions and expressions reference your
 keys by their names, `{frame.size}`, a length counting as its user units:
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-poster = vs.Theme.from_toml("""
+poster = svg.Theme.from_toml("""
 [frame]
 width = "4in"
 height = "={frame.width} / 2"
@@ -691,7 +655,7 @@ fill = "{palette.primary}"
 """)
 frame = poster.data.frame
 print(repr(frame.width), frame.height, poster.style("headline")["font-size"])
-doc = vs.Document(frame.width.to_user_units(), frame.height, theme=poster)
+doc = svg.Document(frame.width.to_user_units(), frame.height, theme=poster)
 doc.rect(0, 0, doc.width, doc.height).as_role("box")
 doc.text(frame.title, x=24, y=60).as_role("headline")
 doc
@@ -702,12 +666,12 @@ whole table; files that `extends` another merge them key by key, both sides of a
 table holds no tables of your own), and `to_toml` writes them back. `theme.keys()` and `theme.explain(key)`
 list them too. A table named close to a known one, such as `[pallete]`, `[role]` or `[dimension]`, is most
 likely a typo, so reading it warns with the name it looks like (`[pallete] is read as a table of your own;
-did you mean 'palette'?`), and `vs.Theme.check` reports it.
+did you mean 'palette'?`), and `svg.Theme.check` reports it.
 
 ## Font families are checked
 
 When a document is written, the font families its text roles use are checked against registered fonts
-(`vs.registry.font`) and installed ones, once per family list. A family that looks like a typo of a known
+(`svg.registry.font`) and installed ones, once per family list. A family that looks like a typo of a known
 font warns with the closest names (`font family 'Robotto' is not registered or installed; did you mean
 'Roboto'?`), and so does a list where nothing is available and no generic family (`serif`, `sans-serif`,
 `monospace`, `cursive`, `fantasy`) ends it. A registered family used by a theme is drawn with its own files in
@@ -715,18 +679,18 @@ PNG and embedded in PDF; for SVG, `doc.embed_fonts()` writes it into the file (s
 
 ## Errors and safety
 
-Reading a theme file stops at its first problem. `vs.Theme.check(path)`, or `vecscript theme check FILE` on
+Reading a theme file stops at its first problem. `svg.Theme.check(path)`, or `svgwriter theme check FILE` on
 the command line, reports every problem at once, one line per key: invalid TOML, unknown keys of a known table
 and tables of your own named like a known one, with the closest names, values of the wrong kind or out of range
 with the column of the expression, cycles, and the keys that use a broken key:
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
 with open("bad.toml", "w", encoding="utf-8") as file:
     file.write('name = "bad"\n[palette]\nprimary = "#ff"\naccent = "=lighten({palette.primary}, 0.2)"\n'
                '[roles.box]\nfil = "red"\n')
-for problem in vs.Theme.check("bad.toml"):
+for problem in svg.Theme.check("bad.toml"):
     print(problem)
 ```
 

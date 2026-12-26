@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="300" height="200" viewBox="0 0 300 200" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="s7ddbc7_vecscript-theme" type="text/css" vecscript:sheet-theme="default">.s7ddbc7_role-surface { fill:#f4f6f8;stroke:none }
-.s7ddbc7_role-lettering { fill:#1f2933 }</style>
-  <circle id="s7ddbc7_circle1" cx="250" cy="30" r="5"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="300" height="200" viewBox="0 0 300 200" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s16dd2a_svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.s16dd2a_role-surface { fill:#f4f6f8;stroke:none }
+.s16dd2a_role-lettering { fill:#1f2933 }</style>
+  <circle id="s16dd2a_circle1" cx="250" cy="30" r="5"/>
   <g>
-    <path d="M0 8 A8 8 0 0 1 8 0 L42.6797 0 A8 8 0 0 1 50.6797 8 L50.6797 16.64 L241.0229 29.4415 L50.6797 27.2 L50.6797 27.2 A8 8 0 0 1 42.6797 35.2 L8 35.2 A8 8 0 0 1 0 27.2 Z" class="s7ddbc7_role-surface" fill="#f4f6f8" stroke="none"/>
-    <g transform="translate(8 8)" vecscript:component="text_block" vecscript:params="{&quot;text&quot;:&quot;Here&quot;}" vecscript:hash="2b4a8efa08de0842">
+    <path d="M0 8 A8 8 0 0 1 8 0 L42.6797 0 A8 8 0 0 1 50.6797 8 L50.6797 16.64 L241.0229 29.4415 L50.6797 27.2 L50.6797 27.2 A8 8 0 0 1 42.6797 35.2 L8 35.2 A8 8 0 0 1 0 27.2 Z" class="s16dd2a_role-surface" fill="#f4f6f8" stroke="none"/>
+    <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Here&quot;}" svgwriter:hash="2b4a8efa08de0842">
       <text><tspan x="0" y="15.1469">Here</tspan></text>
     </g>
   </g>

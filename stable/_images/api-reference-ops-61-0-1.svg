@@ -1,19 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="80" height="40" viewBox="0 0 80 40" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style type="text/css">.se12e0f_filtered-1{filter:url(#se12e0f_filter1)}</style>
-  <style id="se12e0f_vecscript-theme" type="text/css">.se12e0f_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }
-.se12e0f_role-lettering { fill:#1f2933 }</style>
+  <style type="text/css">.s3fdcdf_filtered-1{filter:url(#s3fdcdf_filter1)}</style>
+  <style id="s3fdcdf_svgwriter-theme" type="text/css">.s3fdcdf_role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }
+.s3fdcdf_role-lettering { fill:#1f2933 }</style>
   <defs>
-    <filter id="se12e0f_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
-      <feGaussianBlur id="se12e0f_feGaussianBlur1" in="SourceAlpha" stdDeviation="2" result="feGaussianBlur1-out"/>
-      <feOffset id="se12e0f_feOffset1" in="feGaussianBlur1-out" dx="2" dy="2" result="feOffset1-out"/>
-      <feFlood id="se12e0f_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="se12e0f_role-filter-shadow" result="feFlood1-out"/>
-      <feComposite id="se12e0f_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
+    <filter id="s3fdcdf_filter1" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="s3fdcdf_feGaussianBlur1" in="SourceAlpha" stdDeviation="2" result="feGaussianBlur1-out"/>
+      <feOffset id="s3fdcdf_feOffset1" in="feGaussianBlur1-out" dx="2" dy="2" result="feOffset1-out"/>
+      <feFlood id="s3fdcdf_feFlood1" flood-opacity="0.2" flood-color="#1f2933" class="s3fdcdf_role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="s3fdcdf_feComposite1" in="feFlood1-out" in2="feOffset1-out" operator="in" result="feComposite1-out"/>
       <feMerge>
         <feMergeNode in="feComposite1-out"/>
         <feMergeNode in="SourceGraphic"/>
       </feMerge>
     </filter>
   </defs>
-  <rect x="5" y="5" width="30" height="30" fill="crimson" class="se12e0f_filtered-1"/>
-  <text x="45" y="28" font-size="20" class="se12e0f_role-lettering" fill="#1f2933">Hi</text>
+  <rect x="5" y="5" width="30" height="30" fill="crimson" class="s3fdcdf_filtered-1"/>
+  <text x="45" y="28" font-size="20" class="s3fdcdf_role-lettering" fill="#1f2933">Hi</text>
 </svg>

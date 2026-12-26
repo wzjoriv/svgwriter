@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="300" height="80" viewBox="0 0 300 80" version="1.1">
-  <style id="s3aea03_vecscript-theme" type="text/css">.s3aea03_role-lettering { fill:#1f2933 }</style>
-  <text x="10" y="50" font-family="Georgia, serif" font-size="32" class="s3aea03_role-lettering" fill="#1f2933">Hello <tspan fill="crimson" font-weight="bold">world</tspan></text>
+  <style id="s0f9d79_svgwriter-theme" type="text/css">.s0f9d79_role-lettering { fill:#1f2933 }</style>
+  <text x="10" y="50" font-family="Georgia, serif" font-size="32" class="s0f9d79_role-lettering" fill="#1f2933">Hello <tspan fill="crimson" font-weight="bold">world</tspan></text>
 </svg>

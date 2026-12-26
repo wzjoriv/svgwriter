@@ -7,14 +7,14 @@ connect its elements, and read or write it as SVG text. Showing a drawing while 
 ## Building
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-doc = vs.Document(200, 100)
+doc = svg.Document(200, 100)
 with doc.group(stroke="black", fill="gold") as g:     # shortcuts inside go into the group
     doc.circle(50, 50, 20)
     doc.rect(100, 30, 40, 40)
-doc += vs.circle(170, 50, 10)                         # or add elements directly
-doc += [vs.line(0, 99, 200, 99, stroke="gray")]
+doc += svg.circle(170, 50, 10)                         # or add elements directly
+doc += [svg.line(0, 99, 200, 99, stroke="gray")]
 doc
 ```
 
@@ -30,12 +30,12 @@ metadata.
 `doc.circle(...)` and the other shortcuts add to the insertion point, `doc.current`: the root, or the
 innermost container opened with `with`. `doc.group(...)` and `doc.layer(...)` open one they make;
 `doc.nest(element)` adds any container (a link, a layout, a group you built) and opens it the same way.
-`vs.Document.writing(path, width=..., height=...)` builds a document in a block and saves it when the
+`svg.Document.writing(path, width=..., height=...)` builds a document in a block and saves it when the
 block ends:
 
 ```python
-with vs.Document.writing("badge.svg", width=120, height=60) as badge:
-    with badge.nest(vs.A(href="https://example.com")) as link:
+with svg.Document.writing("badge.svg", width=120, height=60) as badge:
+    with badge.nest(svg.A(href="https://example.com")) as link:
         print(badge.current is link)                  # True: shortcuts now go into the link
         ring = badge.circle(30, 30, 20, fill="gold")
     badge.text("Docs").right_of(ring, gap=10)        # back at the root
@@ -49,7 +49,7 @@ The number of positional numbers decides what they mean, and a shape without a p
 `circle(r)` and `ellipse(rx, ry)` are centered at 0, 0. The full forms are unchanged
 (`rect(x, y, w, h)`, `circle(cx, cy, r)`, `ellipse(cx, cy, rx, ry)`), a point can replace the position
 (`circle((50, 50), 20)`), and a keyword size keeps the positionals as the position
-(`rect(5, 5, width=10, height=10)`). The same forms work on `vs.rect`, `doc.rect`, `group.rect` and the
+(`rect(5, 5, width=10, height=10)`). The same forms work on `svg.rect`, `doc.rect`, `group.rect` and the
 other containers; a wrong count raises a `TypeError` that lists them.
 
 ```python
@@ -63,11 +63,11 @@ doc
 
 `doc.defaults(**attrs)` gives every element built through `doc` (or a group) inside the block those attributes,
 unless the call passes its own. Blocks nest and merge with the inner one winning, and leaving a block restores
-the outer ones. Groups, links, definitions (gradients, filters) and elements made with `vs.rect(...)` are left
-alone. `vs.types.StyleKeywords` types a shared style, so a checker verifies its keys:
+the outer ones. Groups, links, definitions (gradients, filters) and elements made with `svg.rect(...)` are left
+alone. `svg.types.StyleKeywords` types a shared style, so a checker verifies its keys:
 
 ```python
-look: vs.types.StyleKeywords = {"stroke": "black", "stroke_width": 2}
+look: svg.types.StyleKeywords = {"stroke": "black", "stroke_width": 2}
 with doc.defaults(**look), doc.defaults(fill="tomato"):
     doc.rect(10, 10, 30, 30)                        # tomato, black outline
     with doc.defaults(fill="navy"):
@@ -88,7 +88,7 @@ doc.rect(150, 68, 40, 24, fill="tomato", id="logo")
 print(doc[0].tag, doc[-1].tag, len(doc))    # top-level content
 print(doc["logo"])                          # any element by id
 print("logo" in doc)
-print(doc.find(vs.Circle).cx, len(doc.find_all("rect")))   # the first circle; every rect
+print(doc.find(svg.Circle).cx, len(doc.find_all("rect")))   # the first circle; every rect
 for element in doc:
     print(element.tag)
 for element in doc.root.iter("circle"):     # walk the whole tree
@@ -102,12 +102,12 @@ doc
 parent's side. The element still exists, so you can add it somewhere else.
 
 ```python
-doc = vs.Document(200, 100)
+doc = svg.Document(200, 100)
 keep = doc.circle(50, 50, 30, fill="teal")
 gone = doc.rect(110, 20, 60, 60, fill="tomato", id="box")
 gone.remove()                    # or doc.root.remove(gone)
 print(len(doc), gone.parent)     # 1 None
-vs.show(doc, gone)
+svg.show(doc, gone)
 ```
 
 ## Drawing order
@@ -128,9 +128,9 @@ their order. A batch takes one depth per item as a vectorized column, `batch.ite
 batch with `sort(key="z_index")` reorders its columns without expanding it.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-doc = vs.Document(220, 90)
+doc = svg.Document(220, 90)
 label = doc.text("Behind?", x=20, y=52, font_size=28, font_weight="bold")
 for x, color in [(40, "gold"), (90, "tomato"), (140, "teal")]:
     doc.circle(x, 45, 30, fill=color)
@@ -159,9 +159,9 @@ Gradients, clip paths, patterns, markers and filters go into `<defs>` as soon as
 references them is in the document:
 
 ```python
-fade = vs.LinearGradient.horizontal("white", "black")
+fade = svg.LinearGradient.horizontal("white", "black")
 doc.rect(0, 0, 200, 100, fill=fade)          # fade is now in doc.defs, with an id
-doc.defs += vs.Symbol(id="spare")           # or add definitions explicitly
+doc.defs += svg.Symbol(id="spare")           # or add definitions explicitly
 doc
 ```
 
@@ -175,8 +175,8 @@ shows the definition, moved and painted on its own, and editing the definition c
 copies place like any element:
 
 ```python
-row = vs.Document(200, 60)
-star = row.define(vs.paths.star(0, 0, 20))
+row = svg.Document(200, 60)
+star = row.define(svg.paths.star(0, 0, 20))
 first = row.use(star, fill="gold").place(30, 30)
 second = row.use(star, fill="tomato").right_of(first, gap=20)
 row.use(star, fill="teal").right_of(second, gap=20)
@@ -191,16 +191,16 @@ definition itself wins for every copy ([Element values beat roles](themes.md#ele
 Definitions are shared live: one gradient, filter, pattern or marker can fill shapes in several
 documents, and each document writes its current state, under ids numbered within that document.
 Drawn elements live in one place: adding a shape that is already in another document raises
-`vs.errors.OtherDocumentError`, so add a `clone()` instead.
+`svg.errors.OtherDocumentError`, so add a `clone()` instead.
 
 ```python
-light, dark = vs.Document(100, 50), vs.Document(100, 50)
-sky = vs.LinearGradient.horizontal("skyblue", "navy")
+light, dark = svg.Document(100, 50), svg.Document(100, 50)
+sky = svg.LinearGradient.horizontal("skyblue", "navy")
 badge = light.rect(0, 0, 100, 50, fill=sky)
 dark.rect(0, 0, 100, 50, fill=sky)
 sky[0].stop_color = "white"               # both documents show the new color
 dark.add(badge.clone())                     # dark.add(badge) would raise
-vs.show(light, dark)
+svg.show(light, dark)
 ```
 
 ## Auto-size
@@ -209,7 +209,7 @@ A document created without a size takes it from its content whenever it is writt
 displayed (`doc.auto_size` is then `True`); `fit_to_content()` makes that permanent.
 
 ```python
-sketch = vs.Document()
+sketch = svg.Document()
 sketch.circle(100, 100, 30, fill="gold", stroke="crimson", stroke_width=4)
 print(sketch.content_bbox())       # BBox(x=68.0, y=68.0, width=64.0, height=64.0)
 sketch.fit_to_content(padding=10)
@@ -232,10 +232,10 @@ theme and its dark side. Another role name (`"surface"`), a color or a gradient 
 that rect: it is drawn first, always covers `doc.view_box` (it follows `width`, `height`, `view_box` and
 `fit_to_content()`), and is page furniture rather than content, so `doc[0]`, `len(doc)` and `content_bbox()`
 leave it out. Style it like any rect, assign a new value to restyle it, or `None` to remove it; it is saved
-with a `data-vecscript-background` attribute, so a reopened file has it again:
+with a `data-svgwriter-background` attribute, so a reopened file has it again:
 
 ```python
-card = vs.Document(240, 120, theme="dracula", background=True)
+card = svg.Document(240, 120, theme="dracula", background=True)
 card.background.rx = 12
 card.width = 300                   # the background grows with the page
 card.text("Night mode", font_size=20).as_role("title").place(card.view_box.center, at="center")
@@ -249,11 +249,11 @@ own viewports, and `doc.add(other)` uses that: it adds a copy of the other docum
 and `viewBox` kept) inside a `<g>`, so the whole drawing moves and scales as one piece:
 
 ```python
-icon = vs.Document(24, 24)
+icon = svg.Document(24, 24)
 icon.circle(12, 12, 10, fill="teal")
-sheet = vs.Document(200, 100)
+sheet = svg.Document(200, 100)
 sheet.add(icon).place(50, 50)        # a copy; later edits to icon do not change sheet
-vs.show(icon, sheet)
+svg.show(icon, sheet)
 ```
 
 Explicit ids keep their values, so give embedded drawings distinct ids if they are referenced.
@@ -264,7 +264,7 @@ Every SVG attribute is readable and writable by its Python name. Unknown names r
 custom attributes go through `attributes={...}`, `data_*` keywords or `el.set(name, value)`.
 
 ```python
-r = vs.rect(0, 0, 60, 60, fill="teal", stroke="navy", stroke_width=6, data_kind="tile")
+r = svg.rect(0, 0, 60, 60, fill="teal", stroke="navy", stroke_width=6, data_kind="tile")
 r.stroke_linejoin = "round"
 print(r.stroke_linejoin, r.width, r.computed("fill", "black"))
 r
@@ -289,7 +289,7 @@ print(r.get("fill"))                          # teal
 PNG, a PDF or a slide the same as the SVG:
 
 ```python
-sheet = vs.Document(120, 50)
+sheet = svg.Document(120, 50)
 sheet.add_style(".accent { fill: crimson } .quiet { fill: #cbd5e1 }")
 dot = sheet.circle(20, class_="accent").place(30, 25)
 sheet.circle(20, class_="quiet").right_of(dot, gap=20)
@@ -309,13 +309,13 @@ file. `doc.title("...")` is different: visible title text styled by the theme ({
 
 ## Parsing and writing
 
-`doc.to_string()` is the SVG text and `vs.Document.from_string(text)` reads it back (any format it
+`doc.to_string()` is the SVG text and `svg.Document.from_string(text)` reads it back (any format it
 recognizes, in fact; see [Opening files](export.md#opening-files-how-the-format-is-chosen)).
-`doc.save(path)` writes a file and `vs.Document.open(path)` reads one:
+`doc.save(path)` writes a file and `svg.Document.open(path)` reads one:
 
 ```python
 text = doc.to_string()
-back = vs.Document.from_string(text)
+back = svg.Document.from_string(text)
 doc.save("figure.svg", pretty=True, precision=3)
 back
 ```
@@ -333,9 +333,9 @@ Use it with `with` to draw into it; inside a layer it finds or adds a sublayer. 
 layer and sublayer by label, including those read from a file.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-doc = vs.Document(200, 100)
+doc = svg.Document(200, 100)
 with doc.layer("Background"):
     doc.rect(0, 0, 200, 100, fill="#eeeeee")
 with doc.layer("Shapes"):
@@ -343,21 +343,21 @@ with doc.layer("Shapes"):
     with doc.layer("Labels"):
         doc.text("A", x=46, y=55)
 print(list(doc.layers))                 # ['Background', 'Shapes', 'Labels']
-print(isinstance(doc.layers["Shapes"], vs.Layer))   # True
+print(isinstance(doc.layers["Shapes"], svg.Layer))   # True
 doc
 ```
 
-A layer is an `vs.Layer`, a `Group` subclass that writes a `<g>` with `inkscape:groupmode="layer"` and
+A layer is an `svg.Layer`, a `Group` subclass that writes a `<g>` with `inkscape:groupmode="layer"` and
 `inkscape:label`, so browsers and every exporter treat it as a plain group. It adds these properties:
 `name` (the label), `visible` (False writes `style="display:none"`, how Inkscape hides a layer),
 `locked` (`sodipodi:insensitive="true"`) and `operation` (for cutting machines, below). Files read back with
 their layers as `Layer` objects.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-doc = vs.Document(100, 100)
-doc.add(vs.Layer(vs.Rect(0, 0, 100, 100, fill="navy"), label="Sky", locked=True))
+doc = svg.Document(100, 100)
+doc.add(svg.Layer(svg.Rect(0, 0, 100, 100, fill="navy"), label="Sky", locked=True))
 with doc.layer("Notes"):
     doc.text("draft", x=10, y=50)
 doc.layers["Notes"].visible = False       # hidden in Inkscape and in every export
@@ -376,16 +376,16 @@ their layer. Cutter files read it: an SVG saved with `cutter=` and the Brother S
 ## Guides
 
 Guides are lines for lining things up in an editor; they are never drawn. `doc.guides` lists them as
-{class}`~vecscript.Guide` values in the drawing's own coordinates (y down), and assigning a list replaces them.
+{class}`~svgwriter.Guide` values in the drawing's own coordinates (y down), and assigning a list replaces them.
 `doc.guide(x=...)` adds a vertical guide, `doc.guide(y=...)` a horizontal one, and
 `doc.guide(x, y, angle=...)` a slanted one. SVG files store them where Inkscape shows them and PowerPoint
 slides as the slide's guides (horizontal and vertical ones; slanted guides are reported and left out); other
 formats leave them out.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-doc = vs.Document(200, 100)
+doc = svg.Document(200, 100)
 doc.rect(20, 20, 160, 60, fill="lightsteelblue")
 doc.guide(x=20, label="margin")
 doc.guide(y=50)
@@ -399,7 +399,7 @@ doc
 ## Connectors
 
 Give `doc.line` or `doc.path` two objects instead of coordinates and they join them with a
-{class}`~vecscript.Connector`: a line that follows the objects when they move and stays attached to them in
+{class}`~svgwriter.Connector`: a line that follows the objects when they move and stays attached to them in
 editors. `doc.line(a, b)` is straight; `doc.path(a, b, kind=...)` is `"elbow"` (horizontal and vertical runs,
 the default), `"curved"` or `"straight"`. Each end leaves the outline facing the other object (circles,
 diamonds, stars, rounded and turned rectangles, the shapes inside a group, the turned box of a text), or a
@@ -411,7 +411,7 @@ middle of the line; `wire.label` is that text element. Connectors take every `Pa
 Following is lazy: moving an object changes nothing until the document is saved, rendered or the connector
 measured, and then only connectors whose ends moved are drawn again. `wire.redraw()` does it at once, for
 reading `wire.d` straight after a move. Placements follow the same way with `keep=True`
-(`b.align(a, "center_left", to="center_right", keep=True)`), and a {class}`~vecscript.Callout` with
+(`b.align(a, "center_left", to="center_right", keep=True)`), and a {class}`~svgwriter.Callout` with
 `target=` points its tail at an object's outline wherever it goes ([Callouts](layout.md#pointing-at-an-element)).
 A copy follows too: `wire.clone()` joins the same objects, and a clone of a group holding a connector and
 its ends joins the copies.
@@ -424,9 +424,9 @@ ends when they are the line's color, and other markers stay shapes of their own.
 `wire.detach()` returns a plain `Path` with the same outline.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-doc = vs.Document(200, 100)
+doc = svg.Document(200, 100)
 a = doc.rect(10, 10, 50, 30, rx=4, fill="gold")
 b = doc.circle(160, 70, 20, fill="teal")
 wire = doc.path(a, b, stroke="crimson", stroke_width=3, fill="none", label="next")
@@ -438,19 +438,19 @@ doc
 
 ## Links
 
-`doc.link(href=...)` (or {class}`~vecscript.A`) makes what it holds clickable. A URL opens in a browser;
+`doc.link(href=...)` (or {class}`~svgwriter.A`) makes what it holds clickable. A URL opens in a browser;
 `href` set to an object, or `"#id"`, jumps to that object. Links work in SVG and HTML, in PDF (a clickable
 area over each child; a jump goes to the object's position, on any page) and in PowerPoint (shapes and text
 runs; a jump goes to the slide holding the object, and a target on no slide is dropped with a warning).
 Raster formats cannot hold links. Reading a PDF or PowerPoint file back wraps the linked content in `A`.
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-doc = vs.Document(200, 100)
+doc = svg.Document(200, 100)
 target = doc.rect(120, 40, 40, 40, fill="teal")
-doc.link(vs.Text("Docs", x=10, y=30), href="https://example.com")
-doc.link(vs.Text("Jump", x=10, y=70), href=target)
+doc.link(svg.Text("Docs", x=10, y=30), href="https://example.com")
+doc.link(svg.Text("Jump", x=10, y=70), href=target)
 doc.save("links.pdf")
 doc
 ```

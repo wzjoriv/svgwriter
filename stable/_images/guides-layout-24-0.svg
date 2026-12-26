@@ -1,17 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="256" height="133.3333" viewBox="0 0 256 133.3333" version="1.1">
-  <g>
-    <svg x="0" y="0" width="40" height="40" viewBox="0 0 40 40" version="1.1">
-      <circle cx="20" cy="20" r="18" fill="tomato"/>
-    </svg>
-    <svg x="56" y="0" width="200" height="133.3333" viewBox="-8 -8 84 56" version="1.1">
-      <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="4f3e9ecd94b5825d">
-        <g>
-          <svg width="40" height="40" viewBox="0 0 40 40">
-            <circle cx="20" cy="20" r="18" fill="tomato"/>
-          </svg>
-        </g>
-        <image width="20" height="3" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAADCAYAAACTWi8uAAAABHNCSVQICAgIfAhkiAAAAC1JREFUCJljZGBg+M/CwsLAysrKwMLCwkAOG4UfFhZGkWHobMa1a9diuJASgwHccQfzCuOgMgAAAABJRU5ErkJggg==" transform="translate(48 18.5)"/>
-      </g>
-    </svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="70" viewBox="0 0 120 70" version="1.1">
+  <rect x="5" y="5" width="60" height="60" fill="none" stroke="gray" stroke-dasharray="3"/>
+  <g fill="teal">
+    <circle cx="0" cy="0" r="30"/>
+    <rect x="20" y="-10" width="80" height="20"/>
   </g>
 </svg>

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="437.6431" height="157.0424" viewBox="0 0 437.6431 157.0424" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="svgwriter-theme" type="text/css" svgwriter:sheet-theme="default">.role-card { fill:#f4f6f8;stroke:#d2d5d7;stroke-width:1px }
+.role-surface { fill:#f4f6f8;stroke:none }
+.role-filter-shadow { flood-color:#1f2933;flood-opacity:0.2 }
+.role-lettering { fill:#1f2933 }</style>
+  <defs>
+    <filter id="filter1" x="-50%" y="-50%" width="200%" height="300%" color-interpolation-filters="sRGB">
+      <feGaussianBlur id="feGaussianBlur1" in="SourceAlpha" stdDeviation="0.75" result="feGaussianBlur1-out"/>
+      <feOffset id="feOffset1" in="feGaussianBlur1-out" dx="0" dy="0.5" result="feOffset1-out"/>
+      <feColorMatrix id="feColorMatrix1" in="feOffset1-out" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.6 0" result="feColorMatrix1-out"/>
+      <feFlood id="feFlood1" flood-opacity="1" flood-color="rgba(0,0,0,0.35)" class="role-filter-shadow" result="feFlood1-out"/>
+      <feComposite id="feComposite1" in="feFlood1-out" in2="feColorMatrix1-out" operator="in" result="feComposite1-out"/>
+      <feGaussianBlur id="feGaussianBlur2" in="SourceAlpha" stdDeviation="2.5" result="feGaussianBlur2-out"/>
+      <feOffset id="feOffset2" in="feGaussianBlur2-out" dx="0" dy="2" result="feOffset2-out"/>
+      <feFlood id="feFlood2" flood-opacity="1" flood-color="rgba(0,0,0,0.35)" class="role-filter-shadow" result="feFlood2-out"/>
+      <feComposite id="feComposite2" in="feFlood2-out" in2="feOffset2-out" operator="in" result="feComposite2-out"/>
+      <feMerge>
+        <feMergeNode in="feComposite1-out"/>
+        <feMergeNode in="feComposite2-out"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:24,&quot;fill&quot;:&quot;#f5f5f4&quot;,&quot;gap&quot;:40,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="4f18109271312479">
+    <rect x="0" y="0" width="437.6431" height="157.0424" fill="#f5f5f4"/>
+    <g transform="translate(24 24)" svgwriter:component="cascade" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0],&quot;state&quot;:{&quot;turn&quot;:-4.2232}},{&quot;$child&quot;:[1],&quot;state&quot;:{&quot;turn&quot;:-6.3493}},{&quot;$child&quot;:[2],&quot;state&quot;:{&quot;turn&quot;:-1.6631}}],&quot;offset&quot;:{&quot;$tuple&quot;:[34,34]},&quot;rotate&quot;:{&quot;$tuple&quot;:[-8.0,8.0]},&quot;seed&quot;:4}" svgwriter:hash="bb47639cec7fa454">
+      <g font-size="12" transform="translate(1.6528 4.5391) rotate(-4.2232 55 17.2)" svgwriter:component="text_block" svgwriter:params="{&quot;padding&quot;:10,&quot;width&quot;:110,&quot;fill&quot;:&quot;#fef08a&quot;,&quot;shadow&quot;:&quot;card&quot;,&quot;text&quot;:&quot;Buy oat milk&quot;}" svgwriter:hash="d57b81f91e9286b3">
+        <rect x="0" y="0" width="110" height="34.4" rx="8" class="role-card" style="fill:#fef08a" filter="url(#filter1)"/>
+        <text class="role-lettering"><tspan x="10" y="21.3602">Buy oat milk</tspan></text>
+      </g>
+      <g font-size="12" transform="translate(35.6528 38.5391) rotate(-6.3493 55 17.2)" svgwriter:component="text_block" svgwriter:params="{&quot;padding&quot;:10,&quot;width&quot;:110,&quot;fill&quot;:&quot;#bbf7d0&quot;,&quot;shadow&quot;:&quot;card&quot;,&quot;text&quot;:&quot;Call the bakery&quot;}" svgwriter:hash="d76211f8c16d2f04">
+        <rect x="0" y="0" width="110" height="34.4" rx="8" class="role-card" style="fill:#bbf7d0" filter="url(#filter1)"/>
+        <text class="role-lettering"><tspan x="10" y="21.3602">Call the bakery</tspan></text>
+      </g>
+      <g font-size="12" transform="translate(69.6528 72.5391) rotate(-1.6631 55 17.2)" svgwriter:component="text_block" svgwriter:params="{&quot;padding&quot;:10,&quot;width&quot;:110,&quot;fill&quot;:&quot;#fecaca&quot;,&quot;shadow&quot;:&quot;card&quot;,&quot;text&quot;:&quot;Shelf tags!&quot;}" svgwriter:hash="af7742423d099a91">
+        <rect x="0" y="0" width="110" height="34.4" rx="8" class="role-card" style="fill:#fecaca" filter="url(#filter1)"/>
+        <text class="role-lettering"><tspan x="10" y="21.3602">Shelf tags!</tspan></text>
+      </g>
+    </g>
+    <g font-size="13" transform="translate(263.1431 47.1212)" svgwriter:component="callout" svgwriter:bases="overlay" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:150,&quot;fill&quot;:&quot;surface&quot;,&quot;stroke&quot;:&quot;#44403c&quot;,&quot;tail&quot;:&quot;left&quot;,&quot;tail_offset&quot;:{&quot;$tuple&quot;:[-18,10]}}" svgwriter:hash="9388a111e27b349c">
+      <path d="M0 8 A8 8 0 0 1 8 0 L142 0 A8 8 0 0 1 150 8 L150 54.8 A8 8 0 0 1 142 62.8 L8 62.8 A8 8 0 0 1 0 54.8 L0 50.82 L-18 41.4 L0 31.98 Z" class="role-surface" style="stroke:#44403c"/>
+      <g transform="translate(8 8)" svgwriter:component="text_block" svgwriter:params="{&quot;text&quot;:&quot;Three things before noon, and the tags come first.&quot;}" svgwriter:hash="b098540ea50f4ebc">
+        <text class="role-lettering"><tspan x="0" y="12.3068">Three things before</tspan><tspan x="0" y="27.9068">noon, and the tags</tspan><tspan x="0" y="43.5068">come first.</tspan></text>
+      </g>
+    </g>
+  </g>
+</svg>

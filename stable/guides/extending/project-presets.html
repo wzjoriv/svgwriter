@@ -7,7 +7,7 @@
         <link rel="prefetch" href="../../_static/logo.svg" as="image">
 
     <link rel="shortcut icon" href="../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>Project presets - vecscript</title>
+        <title>Project presets - svgwriter</title>
       <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
     <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
@@ -171,7 +171,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../index.html"><div class="brand">vecscript</div></a>
+      <a href="../../index.html"><div class="brand">svgwriter</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -195,12 +195,12 @@
     <img class="sidebar-logo" src="../../_static/logo.svg" alt="Logo"/>
   </div>
   
-  <span class="sidebar-brand-text">vecscript</span>
+  <span class="sidebar-brand-text">svgwriter</span>
   
 </a><div class="sidebar-versions">
-  <span class="sidebar-versions-label">0.1.0</span>
-  <a href="https://wzjoriv.github.io/vecscript/stable/" class="current">stable</a>
-  <a href="https://wzjoriv.github.io/vecscript/dev/" class="">dev</a>
+  <span class="sidebar-versions-label">2.52.0</span>
+  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
 </div><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
   <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
   <input type="hidden" name="check_keywords" value="yes">
@@ -437,7 +437,7 @@
     const current = scroller.querySelector(".current-page > a");
     const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
     let saved = null;
-    try { saved = JSON.parse(sessionStorage.getItem("vecscript-sidebar") || "null"); } catch (error) { saved = null; }
+    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
     if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
       place(inside(current) - saved.offset);
     } else if (saved) {
@@ -467,12 +467,12 @@
         </a>
         <div class="content-icon-container">
           <div class="view-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/blob/main/docs/guides/extending/project-presets.md?plain=true" title="View this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/blob/main/docs/guides/extending/project-presets.md?plain=true" title="View this page">
     <svg><use href="#svg-eye"></use></svg>
     <span class="visually-hidden">View this page</span>
   </a>
 </div><div class="edit-this-page">
-  <a class="muted-link" href="https://github.com/wzjoriv/vecscript/edit/main/docs/guides/extending/project-presets.md" rel="edit" title="Edit this page">
+  <a class="muted-link" href="https://github.com/wzjoriv/svgwriter/edit/main/docs/guides/extending/project-presets.md" rel="edit" title="Edit this page">
     <svg><use href="#svg-pencil"></use></svg>
     <span class="visually-hidden">Edit this page</span>
   </a>
@@ -491,28 +491,28 @@
         <article role="main" id="furo-main-content">
           <section id="project-presets">
 <h1>Project presets<a class="headerlink" href="#project-presets" title="Link to this heading">¶</a></h1>
-<p>A project preset is a starter folder that <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">new</span> <span class="pre">--preset</span> <span class="pre">NAME</span></code> copies, so a team can start every
+<p>A project preset is a starter folder that <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">--preset</span> <span class="pre">NAME</span></code> copies, so a team can start every
 design from its own layout, theme and components; see <a class="reference internal" href="../projects.html"><span class="doc">Projects: a folder per design</span></a> for what a project holds and the
-presets that come built in. Register a folder with <code class="docutils literal notranslate"><span class="pre">vs.Project.Preset(name,</span> <span class="pre">description,</span> <span class="pre">folder)</span></code>, and
+presets that come built in. Register a folder with <code class="docutils literal notranslate"><span class="pre">svg.Project.Preset(name,</span> <span class="pre">description,</span> <span class="pre">folder)</span></code>, and
 <code class="docutils literal notranslate"><span class="pre">extends=</span></code> lays it over another preset, so the folder holds only what differs:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">vecscript</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">vs</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">svgwriter</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">svg</span>
 
 <span class="n">folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"badge-preset"</span><span class="p">)</span>
 <span class="n">folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"vecscript.toml"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s1">'[project]</span><span class="se">\n</span><span class="s1">name = "{{ project_name }}"</span><span class="se">\n</span><span class="s1">size = "icon"</span><span class="se">\n</span><span class="s1">'</span>
+<span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"svgwriter.toml"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s1">'[project]</span><span class="se">\n</span><span class="s1">name = "{{ project_name }}"</span><span class="se">\n</span><span class="s1">size = "icon"</span><span class="se">\n</span><span class="s1">'</span>
                                        <span class="s1">'[outputs]</span><span class="se">\n</span><span class="s1">formats = ["svg", "png"]</span><span class="se">\n</span><span class="s1">'</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
 <span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"README.md"</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"# {{ project_name }}</span><span class="se">\n\n</span><span class="s2">Started from the {{ preset }} preset.</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
-<span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">project_preset</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">vs</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">Preset</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">,</span> <span class="s2">"A 512 x 512 app icon"</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">extends</span><span class="o">=</span><span class="s2">"blank"</span><span class="p">))</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">project_preset</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">svg</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">Preset</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">,</span> <span class="s2">"A 512 x 512 app icon"</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="n">extends</span><span class="o">=</span><span class="s2">"blank"</span><span class="p">))</span>
 
-<span class="n">badge</span> <span class="o">=</span> <span class="n">vs</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">"my-badge"</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s2">"badge"</span><span class="p">)</span>      <span class="c1"># vecscript new my-badge --preset badge</span>
+<span class="n">badge</span> <span class="o">=</span> <span class="n">svg</span><span class="o">.</span><span class="n">Project</span><span class="o">.</span><span class="n">new</span><span class="p">(</span><span class="s2">"my-badge"</span><span class="p">,</span> <span class="n">preset</span><span class="o">=</span><span class="s2">"badge"</span><span class="p">)</span>      <span class="c1"># svgwriter new my-badge --preset badge</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">sorted</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">badge</span><span class="o">.</span><span class="n">root</span><span class="o">.</span><span class="n">iterdir</span><span class="p">()))</span>
 <span class="nb">print</span><span class="p">((</span><span class="n">badge</span><span class="o">.</span><span class="n">root</span> <span class="o">/</span> <span class="s2">"README.md"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
-<span class="n">vs</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">project_preset</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">)</span>
+<span class="n">svg</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">project_preset</span><span class="o">.</span><span class="n">unregister</span><span class="p">(</span><span class="s2">"badge"</span><span class="p">)</span>
 </pre></div>
 </div>
-<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['.gitignore', 'README.md', 'animations', 'assets', 'components', 'main.py', 'theme.toml', 'vecscript.toml']
+<div class="snippet-output highlight-none notranslate"><div class="highlight"><pre><span></span>['.gitignore', 'README.md', 'animations', 'assets', 'components', 'main.py', 'svgwriter.toml', 'theme.toml']
 # my-badge
 
 Started from the badge preset.
@@ -525,21 +525,21 @@ Started from the badge preset.
 </pre></div>
 </div>
 <p>The new project gets the <code class="docutils literal notranslate"><span class="pre">blank</span></code> preset’s files (<code class="docutils literal notranslate"><span class="pre">main.py</span></code>, <code class="docutils literal notranslate"><span class="pre">theme.toml</span></code>, <code class="docutils literal notranslate"><span class="pre">components/</span></code>, …) with the
-badge’s <code class="docutils literal notranslate"><span class="pre">vecscript.toml</span></code> and <code class="docutils literal notranslate"><span class="pre">README.md</span></code> over them. In a preset folder:</p>
+badge’s <code class="docutils literal notranslate"><span class="pre">svgwriter.toml</span></code> and <code class="docutils literal notranslate"><span class="pre">README.md</span></code> over them. In a preset folder:</p>
 <ul class="simple">
 <li><p>a <code class="docutils literal notranslate"><span class="pre">-tpl</span></code> suffix is dropped from file names (<code class="docutils literal notranslate"><span class="pre">main.py-tpl</span></code> becomes <code class="docutils literal notranslate"><span class="pre">main.py</span></code>), so templates are not
 importable modules while they sit in your package;</p></li>
 <li><p>a <code class="docutils literal notranslate"><span class="pre">dot-</span></code> prefix becomes a dot (<code class="docutils literal notranslate"><span class="pre">dot-gitignore</span></code> becomes <code class="docutils literal notranslate"><span class="pre">.gitignore</span></code>), so packaging tools keep the file;</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">project_name</span> <span class="pre">}}</span></code> and <code class="docutils literal notranslate"><span class="pre">{{</span> <span class="pre">preset</span> <span class="pre">}}</span></code> are replaced in text files.</p></li>
 </ul>
-<p>The description is the line <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">presets</span></code> and <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">new</span> <span class="pre">--help</span></code> show. Registering checks that the
-folder exists and that <code class="docutils literal notranslate"><span class="pre">extends</span></code> names a registered preset; a misspelled name in <code class="docutils literal notranslate"><span class="pre">vecscript</span> <span class="pre">new</span></code> or
-<code class="docutils literal notranslate"><span class="pre">vs.Project.new</span></code> raises <code class="docutils literal notranslate"><span class="pre">vs.errors.ProjectError</span></code> with the closest names. <code class="docutils literal notranslate"><span class="pre">vs.Project.presets.list()</span></code> lists
-every preset and <code class="docutils literal notranslate"><span class="pre">vs.Project.presets.get(name)</span></code> gives one, with its <code class="docutils literal notranslate"><span class="pre">directory</span></code> and <code class="docutils literal notranslate"><span class="pre">extends</span></code>.</p>
-<p>A package ships presets through the <code class="docutils literal notranslate"><span class="pre">vecscript.project_preset</span></code> entry-point group, naming a <code class="docutils literal notranslate"><span class="pre">Preset</span></code> whose
+<p>The description is the line <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">presets</span></code> and <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span> <span class="pre">--help</span></code> show. Registering checks that the
+folder exists and that <code class="docutils literal notranslate"><span class="pre">extends</span></code> names a registered preset; a misspelled name in <code class="docutils literal notranslate"><span class="pre">svgwriter</span> <span class="pre">new</span></code> or
+<code class="docutils literal notranslate"><span class="pre">svg.Project.new</span></code> raises <code class="docutils literal notranslate"><span class="pre">svg.errors.ProjectError</span></code> with the closest names. <code class="docutils literal notranslate"><span class="pre">svg.Project.presets.list()</span></code> lists
+every preset and <code class="docutils literal notranslate"><span class="pre">svg.Project.presets.get(name)</span></code> gives one, with its <code class="docutils literal notranslate"><span class="pre">directory</span></code> and <code class="docutils literal notranslate"><span class="pre">extends</span></code>.</p>
+<p>A package ships presets through the <code class="docutils literal notranslate"><span class="pre">svgwriter.project_preset</span></code> entry-point group, naming a <code class="docutils literal notranslate"><span class="pre">Preset</span></code> whose
 folder is inside the package (see <a class="reference internal" href="packages.html"><span class="doc">Write an extension</span></a>):</p>
-<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.entry-points.</span><span class="s2">"vecscript.project_preset"</span><span class="k">]</span>
-<span class="n">badge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"my_presets:BADGE"</span><span class="w">     </span><span class="c1"># BADGE = vs.Project.Preset("badge", "...", Path(__file__).parent / "badge")</span>
+<div class="highlight-toml notranslate"><div class="highlight"><pre><span></span><span class="k">[project.entry-points.</span><span class="s2">"svgwriter.project_preset"</span><span class="k">]</span>
+<span class="n">badge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"my_presets:BADGE"</span><span class="w">     </span><span class="c1"># BADGE = svg.Project.Preset("badge", "...", Path(__file__).parent / "badge")</span>
 </pre></div>
 </div>
 </section>
@@ -593,15 +593,15 @@ folder is inside the package (see <a class="reference internal" href="packages.h
       
     </aside>
   </div>
-</div><script src="../../_static/documentation_options.js?v=38b66d78"></script>
+</div><script src="../../_static/documentation_options.js?v=8a7e390f"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
     <script src="../../_static/copybutton.js?v=7ff506ad"></script>
     <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
-    <script src="../../_static/replay.js?v=6d11a48d"></script>
-    <script src="../../_static/sidebar.js?v=b6fd86d6"></script>
-    <script src="../../_static/navigation.js?v=d064fb50"></script>
+    <script src="../../_static/replay.js?v=416ed1e6"></script>
+    <script src="../../_static/sidebar.js?v=ba92317a"></script>
+    <script src="../../_static/navigation.js?v=6ccee884"></script>
     </body>
 </html>

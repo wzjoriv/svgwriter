@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="371.2" height="146.14" viewBox="-25.6 -25.6 371.2 146.14" version="1.1">
-  <g vecscript:component="ui.chat_bubble" vecscript:params="{&quot;content&quot;:{&quot;$element&quot;:&quot;&lt;circle cx=\&quot;0\&quot; cy=\&quot;0\&quot; r=\&quot;40\&quot; fill=\&quot;gold\&quot;/&gt;&quot;},&quot;side&quot;:&quot;end&quot;,&quot;tone&quot;:null,&quot;variant&quot;:&quot;ghost&quot;,&quot;time&quot;:null,&quot;tail&quot;:true,&quot;width&quot;:320.0}" vecscript:hash="f591ae08ef35e54c">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="371.2" height="146.14" viewBox="-25.6 -25.6 371.2 146.14" version="1.1">
+  <g svgwriter:component="ui.chat_bubble" svgwriter:params="{&quot;content&quot;:{&quot;$element&quot;:&quot;&lt;circle cx=\&quot;0\&quot; cy=\&quot;0\&quot; r=\&quot;40\&quot; fill=\&quot;gold\&quot;/&gt;&quot;},&quot;side&quot;:&quot;end&quot;,&quot;tone&quot;:null,&quot;variant&quot;:&quot;ghost&quot;,&quot;time&quot;:null,&quot;tail&quot;:true,&quot;width&quot;:320.0}" svgwriter:hash="f591ae08ef35e54c">
     <rect x="0" y="0" width="320" height="80" fill="none"/>
     <g transform="translate(240)">
       <circle cx="0" cy="0" r="40" fill="gold" transform="translate(40 40)"/>

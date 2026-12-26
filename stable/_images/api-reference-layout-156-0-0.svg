@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="159.6628" height="200" viewBox="3.6978 -8 92.6044 116" version="1.1">
-  <g data-transform-3d="matrix3d(0.8731757114,0.1071312683,-0.6427876097,0.002142625366,0,1,0,0,0.5151135358,-0.1276740739,0.7660444431,-0.002553481477,6.34121443,-5.356563414,32.13938048,0.8928687317)">
-    <path d="M7.1021 -5.9993 L84.5959 4.8382 L84.5959 95.1618 L7.1021 105.9993 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="128.5714" viewBox="-8 -8 56 36" version="1.1">
+  <g svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1],&quot;state&quot;:{&quot;pin&quot;:[&quot;center&quot;,&quot;top_right&quot;,{&quot;$tuple&quot;:[0,0]}]}}]}" svgwriter:hash="253f9751cfdf79ac">
+    <rect x="0" y="0" width="40" height="20"/>
+    <circle cx="0" cy="0" r="5" transform="translate(40)"/>
   </g>
 </svg>

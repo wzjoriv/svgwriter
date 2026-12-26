@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="1280" height="720" viewBox="0 0 1280 720" version="1.1" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
-  <style id="vecscript-hover" type="text/css">#g1:hover { opacity:0.9 !important } #g2:hover { opacity:0.9 !important } #g3:hover { opacity:0.9 !important }</style>
-  <style id="vecscript-theme" type="text/css" vecscript:sheet-theme="solar-system-lesson">.role-card { fill:#1f2937;stroke:#2b3150;stroke-width:2px }
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="1280" height="720" viewBox="0 0 1280 720" version="1.1" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <style id="svgwriter-hover" type="text/css">#g1:hover { opacity:0.9 !important } #g2:hover { opacity:0.9 !important } #g3:hover { opacity:0.9 !important }</style>
+  <style id="svgwriter-theme" type="text/css" svgwriter:sheet-theme="solar-system-lesson">.role-card { fill:#1f2937;stroke:#2b3150;stroke-width:2px }
 .role-background { fill:#05060f;stroke:none }
 .role-filter-shadow { flood-color:#000000;flood-opacity:0.6 }
 .role-text { fill:#e6e9f5;stroke:none;font-family:Inter, 'Segoe UI', Helvetica, Arial, sans-serif;font-size:20px;font-weight:400 }
@@ -29,7 +29,7 @@
       </feMerge>
     </filter>
   </defs>
-  <rect x="0" y="0" width="1280" height="720" data-vecscript-background="true" class="role-background"/>
+  <rect x="0" y="0" width="1280" height="720" data-svgwriter-background="true" class="role-background"/>
   <g class="role-stardust">
     <circle cx="388.2222" cy="519.2762" r="0.6" opacity="0.37"/>
     <circle cx="85.1393" cy="289.1455" r="0.6" opacity="0.56"/>
@@ -134,42 +134,42 @@
     <circle cx="430.3746" cy="124.2535" r="1.3" opacity="0.39"/>
     <circle cx="137.168" cy="445.8578" r="0.6" opacity="0.56"/>
   </g>
-  <g transform="translate(80 246.8965)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:24}" vecscript:hash="58bf2da0287c572d">
-    <g id="g1" transform="translate(1 1)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[22,32]},&quot;width&quot;:1120.0,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:16,&quot;gap&quot;:28,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="613903289869cdcb">
+  <g transform="translate(80 246.8965)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:24}" svgwriter:hash="58bf2da0287c572d">
+    <g id="g1" transform="translate(1 1)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[22,32]},&quot;width&quot;:1120.0,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:16,&quot;gap&quot;:28,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="613903289869cdcb">
       <rect x="0" y="0" width="1120" height="125.7578" rx="16" class="role-card" filter="url(#filter1)"/>
-      <g transform="translate(32 38.8789)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:48,&quot;height&quot;:48,&quot;fill&quot;:&quot;sun&quot;,&quot;corner_radius&quot;:24.0,&quot;align&quot;:&quot;center&quot;,&quot;justify&quot;:&quot;center&quot;}" vecscript:hash="b7a276d4d0c226ee">
+      <g transform="translate(32 38.8789)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:48,&quot;height&quot;:48,&quot;fill&quot;:&quot;sun&quot;,&quot;corner_radius&quot;:24.0,&quot;align&quot;:&quot;center&quot;,&quot;justify&quot;:&quot;center&quot;}" svgwriter:hash="b7a276d4d0c226ee">
         <rect x="0" y="0" width="48" height="48" rx="24" class="role-sun"/>
         <text style="font-size:24px" class="role-on_star" transform="translate(19.1016 32.7305)">1</text>
       </g>
-      <g transform="translate(108 22)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:14}" vecscript:hash="48295c6ca6d78a40">
+      <g transform="translate(108 22)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:14}" svgwriter:hash="48295c6ca6d78a40">
         <text style="font-size:30px" class="role-text" transform="translate(0 29.0625)">Which planet is farthest from the Sun?</text>
         <text style="opacity:0;font-size:26px" class="role-answer" transform="translate(0 75.4863)">Neptune, about 30 AU away<animate attributeName="opacity" from="0" to="1" begin="g1.click" dur="0.4s" fill="freeze"/></text>
       </g>
     </g>
-    <g id="g2" transform="translate(1 152.7578)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[22,32]},&quot;width&quot;:1120.0,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:16,&quot;gap&quot;:28,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="485d77deb1be07bf">
+    <g id="g2" transform="translate(1 152.7578)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[22,32]},&quot;width&quot;:1120.0,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:16,&quot;gap&quot;:28,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="485d77deb1be07bf">
       <rect x="0" y="0" width="1120" height="125.7578" rx="16" class="role-card" filter="url(#filter1)"/>
-      <g transform="translate(32 38.8789)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:48,&quot;height&quot;:48,&quot;fill&quot;:&quot;sun&quot;,&quot;corner_radius&quot;:24.0,&quot;align&quot;:&quot;center&quot;,&quot;justify&quot;:&quot;center&quot;}" vecscript:hash="04f57885fcddadb1">
+      <g transform="translate(32 38.8789)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:48,&quot;height&quot;:48,&quot;fill&quot;:&quot;sun&quot;,&quot;corner_radius&quot;:24.0,&quot;align&quot;:&quot;center&quot;,&quot;justify&quot;:&quot;center&quot;}" svgwriter:hash="04f57885fcddadb1">
         <rect x="0" y="0" width="48" height="48" rx="24" class="role-sun"/>
         <text style="font-size:24px" class="role-on_star" transform="translate(16.6523 32.7305)">2</text>
       </g>
-      <g transform="translate(108 22)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:14}" vecscript:hash="280897d6161a4a11">
+      <g transform="translate(108 22)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:14}" svgwriter:hash="280897d6161a4a11">
         <text style="font-size:30px" class="role-text" transform="translate(0 29.0625)">How many Suns would fit across Betelgeuse?</text>
         <text style="opacity:0;font-size:26px" class="role-answer" transform="translate(0 75.4863)">About 700<animate attributeName="opacity" from="0" to="1" begin="g2.click" dur="0.4s" fill="freeze"/></text>
       </g>
     </g>
-    <g id="g3" transform="translate(1 304.5156)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[22,32]},&quot;width&quot;:1120.0,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:16,&quot;gap&quot;:28,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="12e4f13e282bc888">
+    <g id="g3" transform="translate(1 304.5156)" svgwriter:component="hstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:{&quot;$tuple&quot;:[22,32]},&quot;width&quot;:1120.0,&quot;fill&quot;:&quot;card&quot;,&quot;corner_radius&quot;:16,&quot;gap&quot;:28,&quot;align&quot;:&quot;center&quot;}" svgwriter:hash="12e4f13e282bc888">
       <rect x="0" y="0" width="1120" height="125.7578" rx="16" class="role-card" filter="url(#filter1)"/>
-      <g transform="translate(32 38.8789)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:48,&quot;height&quot;:48,&quot;fill&quot;:&quot;sun&quot;,&quot;corner_radius&quot;:24.0,&quot;align&quot;:&quot;center&quot;,&quot;justify&quot;:&quot;center&quot;}" vecscript:hash="317d56d83152edcb">
+      <g transform="translate(32 38.8789)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]}],&quot;width&quot;:48,&quot;height&quot;:48,&quot;fill&quot;:&quot;sun&quot;,&quot;corner_radius&quot;:24.0,&quot;align&quot;:&quot;center&quot;,&quot;justify&quot;:&quot;center&quot;}" svgwriter:hash="317d56d83152edcb">
         <rect x="0" y="0" width="48" height="48" rx="24" class="role-sun"/>
         <text style="font-size:24px" class="role-on_star" transform="translate(16.4238 32.7305)">3</text>
       </g>
-      <g transform="translate(108 22)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:14}" vecscript:hash="91b02cbf0fc61811">
+      <g transform="translate(108 22)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:14}" svgwriter:hash="91b02cbf0fc61811">
         <text style="font-size:30px" class="role-text" transform="translate(0 29.0625)">Why are the planets drawn bigger than they are?</text>
         <text style="opacity:0;font-size:26px" class="role-answer" transform="translate(0 75.4863)">At true size they would be invisible specks<animate attributeName="opacity" from="0" to="1" begin="g3.click" dur="0.4s" fill="freeze"/></text>
       </g>
     </g>
   </g>
-  <g transform="translate(80 80)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:10}" vecscript:hash="e02135541c886be3">
+  <g transform="translate(80 80)" svgwriter:component="vstack" svgwriter:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;gap&quot;:10}" svgwriter:hash="e02135541c886be3">
     <text class="role-title" transform="translate(0 62)">Check your understanding</text>
     <text class="role-subtitle" transform="translate(0 112.625)">Click a question to reveal its answer</text>
     <animate attributeName="opacity" from="0" to="1" begin="0s" dur="0.8s" fill="freeze"/>

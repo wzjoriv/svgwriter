@@ -1,18 +1,18 @@
 # Interface components
 
-`vs.ui` draws the small pieces of a screen: buttons, badges, switches, progress bars, tables, steps,
+`svg.ui` draws the small pieces of a screen: buttons, badges, switches, progress bars, tables, steps,
 alerts and chat messages, for app mockups, dashboards, slides, docs figures and infographics. Each is real SVG text and shapes
 with its top left corner at the origin, so you move it, place it next to another or put it in a layout like any
 group:
 
 ```python
-import vecscript as vs
+import svgwriter as svg
 
-doc = vs.Document(360, 150)
-form = doc.add(vs.VStack(
-    vs.ui.Toggle("Email me about replies", checked=True),
-    vs.ui.Checkbox("Remember this device"),
-    vs.HStack(vs.ui.Button("Save", icon="ui.check"), vs.ui.Button("Cancel", variant="ghost"), gap=8),
+doc = svg.Document(360, 150)
+form = doc.add(svg.VStack(
+    svg.ui.Toggle("Email me about replies", checked=True),
+    svg.ui.Checkbox("Remember this device"),
+    svg.HStack(svg.ui.Button("Save", icon="ui.check"), svg.ui.Button("Cancel", variant="ghost"), gap=8),
     gap=14, padding=16,
 ))
 doc
@@ -30,8 +30,8 @@ doc
 
 Every component takes the same few choices: `tone=` picks a palette color (`"neutral"`, `"primary"`, `"info"`,
 `"success"`, `"warning"`, `"error"`), `font_size=` the size (each measure follows it), and the colors come from
-the theme, so a dark page or `color_scheme="dark"` draws them dark. `vs.ui.list()` names them all and
-`vs.ui.list("control")` one kind, by the tags above. Components are drawings, not live controls: a
+the theme, so a dark page or `color_scheme="dark"` draws them dark. `svg.ui.list()` names them all and
+`svg.ui.list("control")` one kind, by the tags above. Components are drawings, not live controls: a
 `Toggle` shows a switch in one state, and a page that should react to the pointer uses
 [hover and click animations](animation.md#started-by-a-click-or-hover), or [widgets](widgets.md) for real controls beside a drawing.
 
@@ -42,17 +42,17 @@ default), `"solid"` or `"outline"`, and `icon=` puts an [icon](icons.md) before 
 larger plate to press, `"solid"` by default and also `"soft"`, `"outline"` or `"ghost"` (the label alone):
 
 ```python
-doc = vs.Document(420, 100)
-badges = doc.add(vs.HStack(
-    vs.ui.Badge("New", tone="success"),
-    vs.ui.Badge("Beta", tone="info", variant="outline"),
-    vs.ui.Badge("3", tone="error", variant="solid", icon="communication.mail"),
+doc = svg.Document(420, 100)
+badges = doc.add(svg.HStack(
+    svg.ui.Badge("New", tone="success"),
+    svg.ui.Badge("Beta", tone="info", variant="outline"),
+    svg.ui.Badge("3", tone="error", variant="solid", icon="communication.mail"),
     gap=6, align="center",
 )).translate(16, 16)
-buttons = doc.add(vs.HStack(
-    vs.ui.Button("Download", icon="ui.download"),
-    vs.ui.Button("Share", tone="neutral", variant="outline", icon="ui.share"),
-    vs.ui.Button(icon="ui.settings", variant="soft"),
+buttons = doc.add(svg.HStack(
+    svg.ui.Button("Download", icon="ui.download"),
+    svg.ui.Button("Share", tone="neutral", variant="outline", icon="ui.share"),
+    svg.ui.Button(icon="ui.settings", variant="soft"),
     gap=8, align="center",
 )).below(badges, gap=14)
 doc
@@ -67,12 +67,12 @@ unless `tone=` sets one, with an optional `status=` dot (`"online"`, `"away"`, `
 `corner_radius=` makes it a rounded square:
 
 ```python
-doc = vs.Document(360, 70)
-keys = doc.add(vs.ui.Kbd("Ctrl+Shift+P")).translate(16, 22)
-people = doc.add(vs.HStack(
-    vs.ui.Avatar("Ada Lovelace", status="online"),
-    vs.ui.Avatar("Grace Hopper", status="away"),
-    vs.ui.Avatar("Alan Turing", corner_radius=10),
+doc = svg.Document(360, 70)
+keys = doc.add(svg.ui.Kbd("Ctrl+Shift+P")).translate(16, 22)
+people = doc.add(svg.HStack(
+    svg.ui.Avatar("Ada Lovelace", status="online"),
+    svg.ui.Avatar("Grace Hopper", status="away"),
+    svg.ui.Avatar("Alan Turing", corner_radius=10),
     gap=8,
 )).right_of(keys, gap=24)
 doc
@@ -84,13 +84,13 @@ doc
 mixed. A `Slider` shows a value from 0 to 1 on a track `width` long:
 
 ```python
-doc = vs.Document(260, 170)
-settings = doc.add(vs.VStack(
-    vs.ui.Toggle("Wi-Fi", checked=True),
-    vs.ui.Checkbox("Select all", checked=None),
-    vs.ui.Radio("Monthly", checked=True),
-    vs.ui.Radio("Yearly"),
-    vs.ui.Slider(0.7, width=200),
+doc = svg.Document(260, 170)
+settings = doc.add(svg.VStack(
+    svg.ui.Toggle("Wi-Fi", checked=True),
+    svg.ui.Checkbox("Select all", checked=None),
+    svg.ui.Radio("Monthly", checked=True),
+    svg.ui.Radio("Yearly"),
+    svg.ui.Slider(0.7, width=200),
     gap=10,
 )).translate(16, 16)
 doc
@@ -104,10 +104,10 @@ format field for the value (`"{:.0%}"`, the ring's default; `None` for no text).
 fraction of a star in part, out of `out_of=` stars (5) of `size=` 16:
 
 ```python
-doc = vs.Document(340, 90)
-upload = doc.add(vs.ui.ProgressBar(0.62, width=180, text="{:.0%}")).translate(16, 20)
-ring = doc.add(vs.ui.ProgressRing(0.8, size=56, tone="success")).right_of(upload, gap=24)
-stars = doc.add(vs.ui.Rating(3.5)).below(upload, gap=18)
+doc = svg.Document(340, 90)
+upload = doc.add(svg.ui.ProgressBar(0.62, width=180, text="{:.0%}")).translate(16, 20)
+ring = doc.add(svg.ui.ProgressRing(0.8, size=56, tone="success")).right_of(upload, gap=24)
+stars = doc.add(svg.ui.Rating(3.5)).below(upload, gap=18)
 doc
 ```
 
@@ -115,8 +115,8 @@ Every value is a parameter, so setting it draws the meter again and `animate` ru
 seconds wherever SMIL plays (see [Animating parameters](components.md#animating-parameters)):
 
 ```python
-doc = vs.Document(220, 30)
-bar = doc.add(vs.ui.ProgressBar(0.0, text="{:.0%}")).translate(10, 10)
+doc = svg.Document(220, 30)
+bar = doc.add(svg.ui.ProgressBar(0.0, text="{:.0%}")).translate(10, 10)
 bar.animate.value(1.0, 2, ease="ease-out")
 doc
 ```
@@ -128,8 +128,8 @@ columns or a data frame. Numbers line up at the end of their column, every other
 writes the numbers:
 
 ```python
-doc = vs.Document(360, 140)
-plans = doc.add(vs.ui.Table(
+doc = svg.Document(360, 140)
+plans = doc.add(svg.ui.Table(
     [{"Plan": "Starter", "Seats": 3, "Price": 9}, {"Plan": "Team", "Seats": 20, "Price": 49},
      {"Plan": "Business", "Seats": 100, "Price": 199}],
     format="${:,}",
@@ -149,12 +149,12 @@ events (`(date, title)` or `(date, title, text)`) on a line, down the page or ac
 ones up to `current` done:
 
 ```python
-doc = vs.Document(460, 210)
-specs = doc.add(vs.ui.KeyValueList({"Weight": "1.2 kg", "Battery": "18 h", "Ports": "2 × USB-C"},
+doc = svg.Document(460, 210)
+specs = doc.add(svg.ui.KeyValueList({"Weight": "1.2 kg", "Battery": "18 h", "Ports": "2 × USB-C"},
                                     dividers=True)).translate(16, 16)
-errors = doc.add(vs.ui.Stat(14, title="Open bugs", change="-5", good="down", note="this week")).right_of(
+errors = doc.add(svg.ui.Stat(14, title="Open bugs", change="-5", good="down", note="this week")).right_of(
     specs, gap=40)
-story = doc.add(vs.ui.Timeline([("2019", "Founded"), ("2022", "First release", "Version 1.0"),
+story = doc.add(svg.ui.Timeline([("2019", "Founded"), ("2022", "First release", "Version 1.0"),
                                  ("2025", "1M users")], direction="horizontal", spacing=130, current=1))
 story.below(specs, gap=28)
 doc
@@ -167,10 +167,10 @@ doc
 `Steps` numbers the steps of a process, the ones before `current` checked, `spacing=` apart:
 
 ```python
-doc = vs.Document(420, 170)
-tabs = doc.add(vs.ui.Tabs(["Overview", "Activity", "Settings"], selected=1)).translate(16, 16)
-path = doc.add(vs.ui.Breadcrumbs(["Home", "Projects", "Poster"])).below(tabs, gap=16)
-order = doc.add(vs.ui.Steps(["Cart", "Shipping", "Payment", "Done"], current=2)).below(path, gap=20)
+doc = svg.Document(420, 170)
+tabs = doc.add(svg.ui.Tabs(["Overview", "Activity", "Settings"], selected=1)).translate(16, 16)
+path = doc.add(svg.ui.Breadcrumbs(["Home", "Projects", "Poster"])).below(tabs, gap=16)
+order = doc.add(svg.ui.Steps(["Cart", "Shipping", "Payment", "Done"], current=2)).below(path, gap=20)
 doc
 ```
 
@@ -183,13 +183,13 @@ content: a [`VStack`](layout.md#stacks) on the theme's `card` role, so it takes 
 what it holds:
 
 ```python
-doc = vs.Document(400, 330)
-note = doc.add(vs.ui.Alert("Your trial ends in 3 days. Add a card to keep your projects.",
+doc = svg.Document(400, 330)
+note = doc.add(svg.ui.Alert("Your trial ends in 3 days. Add a card to keep your projects.",
                             title="Heads up", tone="warning")).translate(16, 16)
-rule = doc.add(vs.ui.Divider("This month", width=360)).below(note, gap=18)
-tiles = doc.add(vs.HStack(
-    vs.ui.Card(vs.ui.Stat("$48.2k", title="Revenue", change=0.12, note="vs last month")),
-    vs.ui.Card(vs.ui.Stat("1,284", title="Signups", change=-0.03)),
+rule = doc.add(svg.ui.Divider("This month", width=360)).below(note, gap=18)
+tiles = doc.add(svg.HStack(
+    svg.ui.Card(svg.ui.Stat("$48.2k", title="Revenue", change=0.12, note="vs last month")),
+    svg.ui.Card(svg.ui.Stat("1,284", title="Signups", change=-0.03)),
     gap=12,
 )).below(rule, gap=18)
 doc
@@ -205,11 +205,11 @@ bubble. An element is drawn at its own size inside the bubble, and `variant="gho
 all, as chat apps show stickers:
 
 ```python
-doc = vs.Document(352, 250)
-thread = doc.add(vs.VStack(
-    vs.ui.ChatBubble("Are we still on for the picnic?", time="11:58"),
-    vs.ui.ChatBubble("Yes! I'm bringing the lemonade", side="end"),
-    vs.ui.ChatBubble(vs.paths.star(0, 0, 40, 18, fill="gold"), side="end", variant="ghost", time="12:01"),
+doc = svg.Document(352, 250)
+thread = doc.add(svg.VStack(
+    svg.ui.ChatBubble("Are we still on for the picnic?", time="11:58"),
+    svg.ui.ChatBubble("Yes! I'm bringing the lemonade", side="end"),
+    svg.ui.ChatBubble(svg.paths.star(0, 0, 40, 18, fill="gold"), side="end", variant="ghost", time="12:01"),
     gap=10, padding=16,
 ))
 doc
@@ -243,9 +243,9 @@ Each tone takes one palette color: `neutral` the `muted` color, `primary` the `p
 [Part of a drawing in another theme](themes.md#part-of-a-drawing-in-another-theme)):
 
 ```python
-doc = vs.Document(320, 70)
-light = doc.add(vs.ui.Button("Light", icon="ui.check")).translate(16, 16)
-panel = doc.add(vs.HStack(vs.ui.Button("Dark", icon="ui.check"), vs.ui.Toggle("On", checked=True),
+doc = svg.Document(320, 70)
+light = doc.add(svg.ui.Button("Light", icon="ui.check")).translate(16, 16)
+panel = doc.add(svg.HStack(svg.ui.Button("Dark", icon="ui.check"), svg.ui.Toggle("On", checked=True),
                            gap=10, padding=8, fill="background", color_scheme="dark", align="center"))
 panel.right_of(light, gap=16)
 doc
@@ -258,12 +258,12 @@ arguments are parameters, and setting one draws it again; `component.parts` name
 part survive the redraw and the saved file:
 
 ```python
-toggle = vs.ui.Toggle("Dark mode")
+toggle = svg.ui.Toggle("Dark mode")
 toggle.checked = True                          # drawn again, knob at the right
 toggle.parts.knob.opacity = 0.9                # kept through redraws and saving
-doc = vs.Document(200, 40)
+doc = svg.Document(200, 40)
 doc.add(toggle).translate(10, 10)
-again = vs.Document.from_string(doc.to_string())[0]
+again = svg.Document.from_string(doc.to_string())[0]
 print(type(again).__name__, again.checked)     # Toggle True
 doc
 ```

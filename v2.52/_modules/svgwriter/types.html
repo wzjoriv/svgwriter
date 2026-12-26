@@ -1,0 +1,1062 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../genindex.html"><link rel="search" title="Search" href="../../search.html">
+        <link rel="prefetch" href="../../_static/logo.svg" as="image">
+
+    <link rel="shortcut icon" href="../../_static/favicon.ico"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>svgwriter.types - svgwriter</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=d75fae25" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../../_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/custom.css?v=e4d089a7" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f0f0f0;
+  --color-code-foreground: black;
+  --color-brand-primary: #0f766e;
+  --color-brand-content: #0f766e;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #5eead4;
+  --color-brand-content: #99f6e4;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #272822;
+  --color-code-foreground: #f8f8f2;
+  --color-brand-primary: #5eead4;
+  --color-brand-content: #99f6e4;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../index.html"><div class="brand">svgwriter</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo" src="../../_static/logo.svg" alt="Logo"/>
+  </div>
+  
+  <span class="sidebar-brand-text">svgwriter</span>
+  
+</a><div class="sidebar-versions">
+  <span class="sidebar-versions-label">2.52.0</span>
+  <a href="https://wzjoriv.github.io/svgwriter/stable/" class="current">stable</a>
+  <a href="https://wzjoriv.github.io/svgwriter/dev/" class="">dev</a>
+</div><form class="sidebar-search-container" method="get" action="../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Start</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../start/installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../start/extras.html">Optional extras</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../start/quickstart.html">Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../demos.html">Demos</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Tutorial</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../tutorial/index.html">Course overview</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutorial/01_basics/index.html">Module 1: Basics</a><input aria-label="Toggle navigation of Module 1: Basics" class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/01_basics/01_first_drawing/index.html">1.1 Your first drawing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/01_basics/02_units/index.html">1.2 Units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/01_basics/03_transforms/index.html">1.3 Transforms</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/01_basics/04_alignment/index.html">1.4 Alignment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/01_basics/05_project_name_badge/index.html">1.5 Project: a name badge</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutorial/02_shapes_and_paths/index.html">Module 2: Shapes and paths</a><input aria-label="Toggle navigation of Module 2: Shapes and paths" class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/02_shapes_and_paths/01_paths/index.html">2.1 Paths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/02_shapes_and_paths/02_reuse/index.html">2.2 Reuse</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/02_shapes_and_paths/03_measuring/index.html">2.3 Measuring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/02_shapes_and_paths/04_booleans/index.html">2.4 Booleans</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/02_shapes_and_paths/05_path_effects/index.html">2.5 Path effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/02_shapes_and_paths/06_project_icon_set/index.html">2.6 Project: an icon set</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutorial/03_color_and_style/index.html">Module 3: Color and style</a><input aria-label="Toggle navigation of Module 3: Color and style" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/03_color_and_style/01_paint/index.html">3.1 Paint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/03_color_and_style/02_colors/index.html">3.2 Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/03_color_and_style/03_color_spaces/index.html">3.3 Color spaces and profiles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/03_color_and_style/04_themes/index.html">3.4 Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/03_color_and_style/05_custom_themes/index.html">3.5 Custom themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/03_color_and_style/06_project_themed_card/index.html">3.6 Project: a themed card</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutorial/04_images_and_effects/index.html">Module 4: Images and effects</a><input aria-label="Toggle navigation of Module 4: Images and effects" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/04_images_and_effects/01_pixels/index.html">4.1 Pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/04_images_and_effects/02_photos/index.html">4.2 Photos</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/04_images_and_effects/03_photo_colors/index.html">4.3 Photo colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/04_images_and_effects/04_photo_editing/index.html">4.4 Photo editing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/04_images_and_effects/05_filters/index.html">4.5 Filters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/04_images_and_effects/06_presets/index.html">4.6 Presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/04_images_and_effects/07_effects/index.html">4.7 Effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/04_images_and_effects/08_project_photo_poster/index.html">4.8 Project: a photo poster</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutorial/05_text/index.html">Module 5: Text</a><input aria-label="Toggle navigation of Module 5: Text" class="toctree-checkbox" id="toctree-checkbox-5" name="toctree-checkbox-5" role="switch" type="checkbox"/><label for="toctree-checkbox-5"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/05_text/01_typography/index.html">5.1 Typography</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/05_text/02_text_blocks/index.html">5.2 Text blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/05_text/03_variable_fonts/index.html">5.3 Fonts and variable fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/05_text/04_making_fonts/index.html">5.4 Making fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/05_text/05_math/index.html">5.5 Math</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/05_text/06_project_book_cover/index.html">5.6 Project: a book cover</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutorial/06_layout/index.html">Module 6: Layout</a><input aria-label="Toggle navigation of Module 6: Layout" class="toctree-checkbox" id="toctree-checkbox-6" name="toctree-checkbox-6" role="switch" type="checkbox"/><label for="toctree-checkbox-6"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/06_layout/01_layout/index.html">6.1 Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/06_layout/02_components/index.html">6.2 Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/06_layout/03_shared_definitions/index.html">6.3 Shared definitions</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/06_layout/04_connectors/index.html">6.4 Connectors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/06_layout/05_project_dashboard/index.html">6.5 Project: a dashboard card</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutorial/07_motion/index.html">Module 7: Motion</a><input aria-label="Toggle navigation of Module 7: Motion" class="toctree-checkbox" id="toctree-checkbox-7" name="toctree-checkbox-7" role="switch" type="checkbox"/><label for="toctree-checkbox-7"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/07_motion/01_animation/index.html">7.1 Animation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/07_motion/02_per_frame/index.html">7.2 Per-frame animations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/07_motion/03_scenes/index.html">7.3 Scenes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/07_motion/04_explainer_video/index.html">7.4 Make a short explainer video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/07_motion/05_project_animated_title/index.html">7.5 Project: an animated title</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutorial/08_3d/index.html">Module 8: 3D</a><input aria-label="Toggle navigation of Module 8: 3D" class="toctree-checkbox" id="toctree-checkbox-8" name="toctree-checkbox-8" role="switch" type="checkbox"/><label for="toctree-checkbox-8"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/08_3d/01_first_scene/index.html">8.1 Your first 3D scene</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/08_3d/02_cameras_and_labels/index.html">8.2 Cameras, materials and labels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/08_3d/03_layout_3d/index.html">8.3 Layout in 3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/08_3d/04_project_podium/index.html">8.4 Project: a podium</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutorial/09_interactivity/index.html">Module 9: Interactivity</a><input aria-label="Toggle navigation of Module 9: Interactivity" class="toctree-checkbox" id="toctree-checkbox-9" name="toctree-checkbox-9" role="switch" type="checkbox"/><label for="toctree-checkbox-9"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/09_interactivity/01_live_preview/index.html">9.1 Live preview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/09_interactivity/02_events/index.html">9.2 Events</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/09_interactivity/03_widgets/index.html">9.3 Widgets</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutorial/10_export_and_interop/index.html">Module 10: Export and interop</a><input aria-label="Toggle navigation of Module 10: Export and interop" class="toctree-checkbox" id="toctree-checkbox-10" name="toctree-checkbox-10" role="switch" type="checkbox"/><label for="toctree-checkbox-10"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/10_export_and_interop/01_formats/index.html">10.1 Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/10_export_and_interop/02_print_sizes/index.html">10.2 Print sizes and units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/10_export_and_interop/03_powerpoint/index.html">10.3 PowerPoint</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/10_export_and_interop/04_import/index.html">10.4 Import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/10_export_and_interop/05_batches/index.html">10.5 Batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/10_export_and_interop/06_project_slide_deck/index.html">10.6 Project: a slide deck</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutorial/11_data_graphics/index.html">Module 11: Data graphics</a><input aria-label="Toggle navigation of Module 11: Data graphics" class="toctree-checkbox" id="toctree-checkbox-11" name="toctree-checkbox-11" role="switch" type="checkbox"/><label for="toctree-checkbox-11"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/11_data_graphics/01_diagrams/index.html">11.1 Diagrams and graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/11_data_graphics/02_charts/index.html">11.2 Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/11_data_graphics/03_maps/index.html">11.3 Maps</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../tutorial/12_capstone/index.html">Module 12: Capstone</a><input aria-label="Toggle navigation of Module 12: Capstone" class="toctree-checkbox" id="toctree-checkbox-12" name="toctree-checkbox-12" role="switch" type="checkbox"/><label for="toctree-checkbox-12"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/12_capstone/01_project_files/index.html">12.1 Project files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/12_capstone/02_logo/index.html">12.2 Logo</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../tutorial/12_capstone/03_project_brand_kit/index.html">12.3 Project: a brand kit</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Guides</span></p>
+<ul>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../sections/drawing.html">Drawing</a><input aria-label="Toggle navigation of Drawing" class="toctree-checkbox" id="toctree-checkbox-13" name="toctree-checkbox-13" role="switch" type="checkbox"/><label for="toctree-checkbox-13"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/documents.html">Build and edit documents</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/show.html">See your drawing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/geometry.html">Place, transform and measure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/paths.html">Paths, boolean operations and measurement</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/units.html">Units and angles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/presets.html">Presets: patterns, gradients, markers and effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/filters.html">Filters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/icons.html">Icons</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/3d.html">3D scenes</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../sections/text.html">Text and fonts</a><input aria-label="Toggle navigation of Text and fonts" class="toctree-checkbox" id="toctree-checkbox-14" name="toctree-checkbox-14" role="switch" type="checkbox"/><label for="toctree-checkbox-14"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/text.html">Text</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/fonts.html">Make a font</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/equations.html">Equations</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../sections/color.html">Color and themes</a><input aria-label="Toggle navigation of Color and themes" class="toctree-checkbox" id="toctree-checkbox-15" name="toctree-checkbox-15" role="switch" type="checkbox"/><label for="toctree-checkbox-15"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/colors.html">Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/images.html">Images and pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/themes.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/custom-themes.html">Make your own theme</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../sections/layout.html">Layout and components</a><input aria-label="Toggle navigation of Layout and components" class="toctree-checkbox" id="toctree-checkbox-16" name="toctree-checkbox-16" role="switch" type="checkbox"/><label for="toctree-checkbox-16"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/layout.html">Layout: stacks, grids and boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/components.html">Reusable components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/ui.html">Interface components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/mockups.html">Device and window mockups</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../sections/motion.html">Motion and interaction</a><input aria-label="Toggle navigation of Motion and interaction" class="toctree-checkbox" id="toctree-checkbox-17" name="toctree-checkbox-17" role="switch" type="checkbox"/><label for="toctree-checkbox-17"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/animation.html">Animation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/scenes-and-video.html">Scenes and video</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/widgets.html">Widgets: controls on a drawing</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../sections/data.html">Data graphics</a><input aria-label="Toggle navigation of Data graphics" class="toctree-checkbox" id="toctree-checkbox-18" name="toctree-checkbox-18" role="switch" type="checkbox"/><label for="toctree-checkbox-18"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/charts.html">Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/maps.html">Maps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/diagrams.html">Diagrams and graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/python-objects.html">Python objects in and out</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/batches.html">Thousands of elements: batches</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../sections/output.html">Output and formats</a><input aria-label="Toggle navigation of Output and formats" class="toctree-checkbox" id="toctree-checkbox-19" name="toctree-checkbox-19" role="switch" type="checkbox"/><label for="toctree-checkbox-19"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/rendering.html">Render to pixels</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/print-and-color.html">Print at real size and in press colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/office.html">PowerPoint, Word and Excel</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/clipboard.html">Copy and paste through the clipboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/inkscape.html">Working with Inkscape files</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/projects.html">Projects: a folder per design</a></li>
+</ul>
+</li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../guides/extending/index.html">Extending</a><input aria-label="Toggle navigation of Extending" class="toctree-checkbox" id="toctree-checkbox-20" name="toctree-checkbox-20" role="switch" type="checkbox"/><label for="toctree-checkbox-20"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/extending/drawing.html">Shapes, presets, fonts and themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/extending/motion.html">Animations, events and interpolators</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/extending/formats.html">Formats, converters and renderers</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/extending/project-presets.html">Project presets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../guides/extending/packages.html">Write an extension</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../development/key-ideas.html">Key ideas</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development/architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development/registries.html">Registries</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development/formats-and-clipboard.html">Formats, detection and the clipboard</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../development/cli.html">Command line</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../reference/index.html">API reference</a><input aria-label="Toggle navigation of API reference" class="toctree-checkbox" id="toctree-checkbox-21" name="toctree-checkbox-21" role="switch" type="checkbox"/><label for="toctree-checkbox-21"><span class="icon"><svg><use href="#svg-arrow-right"></use></svg></span></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/document.html">Document</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/elements.html">Elements</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/geometry.html">Geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/layout.html">Layout</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/components.html">Components</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/charts.html">Charts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/batch.html">Batches</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/color.html">Colors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/ops.html">Geometry operations and rendering</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/fonts.html">Fonts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/formats.html">Formats</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/export.html">Export and import</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/io.html">Reading and writing SVG</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/clipboard.html">Clipboard</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/attributes.html">Attribute values and styles</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/units.html">Units</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/paths.html">Composite shapes and effects</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/graphs.html">Graphs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/geo.html">Maps and geometry</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/math.html">Equations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/scene3d.html">3D</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/presets.html">Preset catalogs</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/registry.html">Registries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/theme.html">Themes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/theme-keys.html">Theme keys</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/video.html">Animation export</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/show.html">Show</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/widgets.html">Widgets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/project.html">Project</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/host.html">Other apps</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/errors.html">Errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../reference/types.html">Types</a></li>
+</ul>
+</li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Project</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../contributing.html">Contributing</a></li>
+</ul>
+
+</div></div>
+<script>
+  (() => {
+    const scroller = document.currentScript.previousElementSibling;
+    const place = (top) => scroller.scrollTo({ top, behavior: "instant" });
+    const current = scroller.querySelector(".current-page > a");
+    const inside = (link) => link.getBoundingClientRect().top - scroller.getBoundingClientRect().top + scroller.scrollTop;
+    let saved = null;
+    try { saved = JSON.parse(sessionStorage.getItem("svgwriter-sidebar") || "null"); } catch (error) { saved = null; }
+    if (saved && current && saved.href && new URL(saved.href).pathname === location.pathname) {
+      place(inside(current) - saved.offset);
+    } else if (saved) {
+      place(saved.top);
+    }
+    if (current) {
+      const box = current.getBoundingClientRect();
+      const view = scroller.getBoundingClientRect();
+      if (box.top < view.top || box.bottom > view.bottom) {
+        place(inside(current) - (view.height - box.height) / 2);
+      }
+    }
+  })();
+</script>
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <h1>Source code for svgwriter.types</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Type aliases for every input form the API accepts, for annotating your own code.</span>
+
+<span class="sd">Each alias names the union a parameter takes, so a helper that forwards to svgwriter can be typed the same</span>
+<span class="sd">way: ``def badge(at: svg.types.PointLike, fill: svg.types.ColorLike) -&gt; svg.Group``.</span>
+
+<span class="sd">Each alias is documented below with the forms it covers; ``svg.types`` is the one place they live.</span>
+
+<span class="sd">Examples</span>
+<span class="sd">--------</span>
+<span class="sd">&gt;&gt;&gt; import svgwriter as svg</span>
+<span class="sd">&gt;&gt;&gt; def dot(at: svg.types.PointLike, fill: svg.types.ColorLike = "black") -&gt; svg.Circle:</span>
+<span class="sd">...     x, y = at</span>
+<span class="sd">...     return svg.Circle(x, y, 2, fill=fill)</span>
+<span class="sd">&gt;&gt;&gt; dot((3, 4)).get("cx")</span>
+<span class="sd">3</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="n">BinaryIO</span><span class="p">,</span> <span class="n">Concatenate</span><span class="p">,</span> <span class="n">Literal</span><span class="p">,</span> <span class="n">Protocol</span><span class="p">,</span> <span class="n">TypeAlias</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._internal._presets</span><span class="w"> </span><span class="kn">import</span> <span class="n">Event</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">AttributeType</span> <span class="k">as</span> <span class="n">_AttributeType</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlendModeName</span> <span class="k">as</span> <span class="n">_BlendModeName</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Cap</span> <span class="k">as</span> <span class="n">_Cap</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">CoordinateUnits</span> <span class="k">as</span> <span class="n">_CoordinateUnits</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">FillRule</span> <span class="k">as</span> <span class="n">_FillRule</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Join</span> <span class="k">as</span> <span class="n">_Join</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">LengthAdjust</span> <span class="k">as</span> <span class="n">_LengthAdjust</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">P</span> <span class="k">as</span> <span class="n">_P</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">._internal._typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">SpreadMethod</span> <span class="k">as</span> <span class="n">_SpreadMethod</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.attributes.style</span><span class="w"> </span><span class="kn">import</span> <span class="n">Style</span> <span class="k">as</span> <span class="n">_Style</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.attributes.viewbox</span><span class="w"> </span><span class="kn">import</span> <span class="n">ViewBox</span> <span class="k">as</span> <span class="n">_ViewBox</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">ColorSpaceDefinition</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.color.color</span><span class="w"> </span><span class="kn">import</span> <span class="n">Color</span> <span class="k">as</span> <span class="n">_Color</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.color.paint</span><span class="w"> </span><span class="kn">import</span> <span class="n">Paint</span> <span class="k">as</span> <span class="n">_Paint</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">StyleKeywords</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">Transformable</span> <span class="k">as</span> <span class="n">_Transformable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span> <span class="k">as</span> <span class="n">_Element</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlendMode</span> <span class="k">as</span> <span class="n">_BlendMode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">CompositeOperator</span> <span class="k">as</span> <span class="n">_CompositeOperator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">Filter</span> <span class="k">as</span> <span class="n">_Filter</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">FilterPrimitive</span> <span class="k">as</span> <span class="n">_FilterPrimitive</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements.filters</span><span class="w"> </span><span class="kn">import</span> <span class="n">StandardInput</span> <span class="k">as</span> <span class="n">_StandardInput</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements.paint</span><span class="w"> </span><span class="kn">import</span> <span class="n">Marker</span> <span class="k">as</span> <span class="n">_Marker</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.pathdata.commands</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathCommand</span> <span class="k">as</span> <span class="n">_PathCommand</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span> <span class="k">as</span> <span class="n">_PathData</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Matrix</span> <span class="k">as</span> <span class="n">_Matrix</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.transform.matrix</span><span class="w"> </span><span class="kn">import</span> <span class="n">Point</span> <span class="k">as</span> <span class="n">_Point</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.transform.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">TransformOp</span> <span class="k">as</span> <span class="n">_TransformOp</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.transform.transform</span><span class="w"> </span><span class="kn">import</span> <span class="n">Transform</span> <span class="k">as</span> <span class="n">_Transform</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.units.angles</span><span class="w"> </span><span class="kn">import</span> <span class="n">Angle</span> <span class="k">as</span> <span class="n">_Angle</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.model.units.lengths</span><span class="w"> </span><span class="kn">import</span> <span class="n">Length</span> <span class="k">as</span> <span class="n">_Length</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">lcms2</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy.typing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">npt</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">pyproj</span>
+
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.document</span><span class="w"> </span><span class="kn">import</span> <span class="n">Document</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathOperand</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements.animation</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+        <span class="n">Ease</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements.core</span><span class="w"> </span><span class="kn">import</span> <span class="n">Element</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements.text</span><span class="w"> </span><span class="kn">import</span> <span class="n">Character</span><span class="p">,</span> <span class="n">CharacterRange</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.model.pathdata.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">PathData</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.model.theme</span><span class="w"> </span><span class="kn">import</span> <span class="n">Palette</span><span class="p">,</span> <span class="n">Theme</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.motion.video</span><span class="w"> </span><span class="kn">import</span> <span class="n">RGBAArray</span><span class="p">,</span> <span class="n">VideoBackend</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.ops</span><span class="w"> </span><span class="kn">import</span> <span class="n">Corner</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.ops.typeface</span><span class="w"> </span><span class="kn">import</span> <span class="n">Typeface</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"AlphaLike"</span><span class="p">,</span>
+    <span class="s2">"Anchor"</span><span class="p">,</span>
+    <span class="s2">"AngleLike"</span><span class="p">,</span>
+    <span class="s2">"ArrayLike"</span><span class="p">,</span>
+    <span class="s2">"AttributeType"</span><span class="p">,</span>
+    <span class="s2">"BlendModeName"</span><span class="p">,</span>
+    <span class="s2">"Cap"</span><span class="p">,</span>
+    <span class="s2">"Child"</span><span class="p">,</span>
+    <span class="s2">"ClipboardPlatform"</span><span class="p">,</span>
+    <span class="s2">"Clock"</span><span class="p">,</span>
+    <span class="s2">"ColorLike"</span><span class="p">,</span>
+    <span class="s2">"ColorSpaceDefinition"</span><span class="p">,</span>
+    <span class="s2">"ColorSpaceName"</span><span class="p">,</span>
+    <span class="s2">"Copyable"</span><span class="p">,</span>
+    <span class="s2">"CRSLike"</span><span class="p">,</span>
+    <span class="s2">"DataFrameLike"</span><span class="p">,</span>
+    <span class="s2">"TableRows"</span><span class="p">,</span>
+    <span class="s2">"TimelineEvents"</span><span class="p">,</span>
+    <span class="s2">"ProfileLike"</span><span class="p">,</span>
+    <span class="s2">"Coordinates"</span><span class="p">,</span>
+    <span class="s2">"CornerFilter"</span><span class="p">,</span>
+    <span class="s2">"Cutter"</span><span class="p">,</span>
+    <span class="s2">"Drawable"</span><span class="p">,</span>
+    <span class="s2">"EaseLike"</span><span class="p">,</span>
+    <span class="s2">"EaseName"</span><span class="p">,</span>
+    <span class="s2">"EffectFunction"</span><span class="p">,</span>
+    <span class="s2">"Event"</span><span class="p">,</span>
+    <span class="s2">"EventLike"</span><span class="p">,</span>
+    <span class="s2">"EventName"</span><span class="p">,</span>
+    <span class="s2">"FillRule"</span><span class="p">,</span>
+    <span class="s2">"Fillet"</span><span class="p">,</span>
+    <span class="s2">"FilterInput"</span><span class="p">,</span>
+    <span class="s2">"FilterLike"</span><span class="p">,</span>
+    <span class="s2">"FontFamilyLike"</span><span class="p">,</span>
+    <span class="s2">"FontKerning"</span><span class="p">,</span>
+    <span class="s2">"FontStyle"</span><span class="p">,</span>
+    <span class="s2">"FontSource"</span><span class="p">,</span>
+    <span class="s2">"FontVariantLigatures"</span><span class="p">,</span>
+    <span class="s2">"FontVariations"</span><span class="p">,</span>
+    <span class="s2">"FontWeight"</span><span class="p">,</span>
+    <span class="s2">"FrameData"</span><span class="p">,</span>
+    <span class="s2">"Geometry"</span><span class="p">,</span>
+    <span class="s2">"EdgeLines"</span><span class="p">,</span>
+    <span class="s2">"GroundShadow"</span><span class="p">,</span>
+    <span class="s2">"HiddenEdges"</span><span class="p">,</span>
+    <span class="s2">"HiddenFaces"</span><span class="p">,</span>
+    <span class="s2">"HueMethod"</span><span class="p">,</span>
+    <span class="s2">"InterpolatorFunction"</span><span class="p">,</span>
+    <span class="s2">"Join"</span><span class="p">,</span>
+    <span class="s2">"LayerOperation"</span><span class="p">,</span>
+    <span class="s2">"LayoutLength"</span><span class="p">,</span>
+    <span class="s2">"SizingMode"</span><span class="p">,</span>
+    <span class="s2">"LengthAdjust"</span><span class="p">,</span>
+    <span class="s2">"LigatureKeyword"</span><span class="p">,</span>
+    <span class="s2">"LengthLike"</span><span class="p">,</span>
+    <span class="s2">"LegendEntries"</span><span class="p">,</span>
+    <span class="s2">"MarkerLike"</span><span class="p">,</span>
+    <span class="s2">"MarkerOrient"</span><span class="p">,</span>
+    <span class="s2">"MeshShading"</span><span class="p">,</span>
+    <span class="s2">"NumbersLike"</span><span class="p">,</span>
+    <span class="s2">"Operator"</span><span class="p">,</span>
+    <span class="s2">"OpticalSizing"</span><span class="p">,</span>
+    <span class="s2">"PaddingLike"</span><span class="p">,</span>
+    <span class="s2">"PaintLike"</span><span class="p">,</span>
+    <span class="s2">"PaintOrder"</span><span class="p">,</span>
+    <span class="s2">"PaletteSource"</span><span class="p">,</span>
+    <span class="s2">"PathDataLike"</span><span class="p">,</span>
+    <span class="s2">"PathLike"</span><span class="p">,</span>
+    <span class="s2">"Pivot"</span><span class="p">,</span>
+    <span class="s2">"Pivot3D"</span><span class="p">,</span>
+    <span class="s2">"Point3DLike"</span><span class="p">,</span>
+    <span class="s2">"PointLike"</span><span class="p">,</span>
+    <span class="s2">"PointsLike"</span><span class="p">,</span>
+    <span class="s2">"RadiusLike"</span><span class="p">,</span>
+    <span class="s2">"Renderer"</span><span class="p">,</span>
+    <span class="s2">"RendererName"</span><span class="p">,</span>
+    <span class="s2">"FormatName"</span><span class="p">,</span>
+    <span class="s2">"RepeatCount"</span><span class="p">,</span>
+    <span class="s2">"RoleSource"</span><span class="p">,</span>
+    <span class="s2">"SortKey"</span><span class="p">,</span>
+    <span class="s2">"SpreadMethod"</span><span class="p">,</span>
+    <span class="s2">"StampOrient"</span><span class="p">,</span>
+    <span class="s2">"StopSpec"</span><span class="p">,</span>
+    <span class="s2">"StyleKeywords"</span><span class="p">,</span>
+    <span class="s2">"StyleLike"</span><span class="p">,</span>
+    <span class="s2">"StylerFunction"</span><span class="p">,</span>
+    <span class="s2">"TrackLike"</span><span class="p">,</span>
+    <span class="s2">"TracksLike"</span><span class="p">,</span>
+    <span class="s2">"TransformLike"</span><span class="p">,</span>
+    <span class="s2">"TurnDirection"</span><span class="p">,</span>
+    <span class="s2">"CoordinateUnits"</span><span class="p">,</span>
+    <span class="s2">"Update"</span><span class="p">,</span>
+    <span class="s2">"VideoBackendLike"</span><span class="p">,</span>
+    <span class="s2">"VideoBackendName"</span><span class="p">,</span>
+    <span class="s2">"ViewBoxLike"</span><span class="p">,</span>
+    <span class="s2">"View3DExport"</span><span class="p">,</span>
+    <span class="s2">"Visibility3D"</span><span class="p">,</span>
+    <span class="s2">"TextAnchor"</span><span class="p">,</span>
+    <span class="s2">"DominantBaseline"</span><span class="p">,</span>
+    <span class="s2">"AlignmentBaseline"</span><span class="p">,</span>
+    <span class="s2">"Display"</span><span class="p">,</span>
+    <span class="s2">"Visibility"</span><span class="p">,</span>
+    <span class="s2">"Overflow"</span><span class="p">,</span>
+    <span class="s2">"PointerEvents"</span><span class="p">,</span>
+    <span class="s2">"Direction"</span><span class="p">,</span>
+    <span class="s2">"UnicodeBidi"</span><span class="p">,</span>
+    <span class="s2">"WritingMode"</span><span class="p">,</span>
+    <span class="s2">"FontVariant"</span><span class="p">,</span>
+    <span class="s2">"FontStretch"</span><span class="p">,</span>
+    <span class="s2">"ColorInterpolation"</span><span class="p">,</span>
+    <span class="s2">"RenderingHint"</span><span class="p">,</span>
+    <span class="s2">"ImageRendering"</span><span class="p">,</span>
+    <span class="s2">"ShapeRendering"</span><span class="p">,</span>
+    <span class="s2">"TextRendering"</span><span class="p">,</span>
+    <span class="s2">"Cursor"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">PointLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="n">_Point</span>
+<span class="sd">"""A :class:`~svgwriter.Point` or an ``(x, y)`` pair."""</span>
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>  <span class="c1"># built on first use (see __getattr__), so svg.types needs no numpy</span>
+    <span class="n">PointsLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span>
+<span class="w">    </span><span class="sd">"""An ``(N, 2)`` array or a sequence of ``(x, y)`` pairs."""</span>
+<span class="n">Point3DLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"tuple[LengthLike, LengthLike, LengthLike] | Sequence[float] | npt.NDArray[np.floating]"</span>
+<span class="sd">"""A point or direction in 3D space: an ``(x, y, z)`` triple (coordinates may be lengths such as ``"2cm"``) or a</span>
+<span class="sd">``(3,)`` array."""</span>
+<span class="n">Pivot3D</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"Point3DLike | str"</span>
+<span class="sd">"""A 3D point or a point name of a node's box (``"bottom_center"``, ``"top_left_front"``)."""</span>
+<span class="n">Visibility3D</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"exact"</span><span class="p">,</span> <span class="s2">"sort"</span><span class="p">]</span>
+<span class="sd">"""How a 3D view orders faces (``View3D(visibility=)``): split by planes, always right, or sorted by distance."""</span>
+<span class="n">HiddenFaces</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"drop"</span><span class="p">,</span> <span class="s2">"keep"</span><span class="p">]</span>
+<span class="sd">"""What a 3D view does with faces wholly covered by others (``View3D(hidden=)``): leave them out or keep them."""</span>
+<span class="n">View3DExport</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"picture"</span><span class="p">,</span> <span class="s2">"model"</span><span class="p">]</span>
+<span class="sd">"""How Office and HTML exports write a 3D view (``view3d=``): as its drawing, or as a model the reader can turn."""</span>
+<span class="n">EdgeLines</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"silhouette"</span><span class="p">,</span> <span class="s2">"crease"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">]</span>
+<span class="sd">"""Which edges a 3D view draws as lines (``View3D(edges=)``): outlines, outlines and folds, or every edge."""</span>
+<span class="n">HiddenEdges</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"dashed"</span><span class="p">]</span>
+<span class="sd">"""How a 3D view draws the hidden parts of its edge lines (``View3D(hidden_edges=)``)."""</span>
+<span class="n">GroundShadow</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"planar"</span><span class="p">,</span> <span class="s2">"contact"</span><span class="p">]</span>
+<span class="sd">"""The shadows a 3D ground catches (``Ground(shadow=)``): each mesh's outline along the light, or a soft spot under each object."""</span>
+<span class="n">MeshShading</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"flat"</span><span class="p">,</span> <span class="s2">"smooth"</span><span class="p">]</span>
+<span class="sd">"""How a 3D mesh's faces shade (``Mesh(shading=)``): each face one tone, or smoothly across faces by vertex normals."""</span>
+<span class="n">LayerOperation</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"cut"</span><span class="p">,</span> <span class="s2">"draw"</span><span class="p">]</span>
+<span class="sd">"""What a cutting machine does with a layer's lines (``svg.Layer(operation=)``): cut along them or draw them."""</span>
+<span class="n">Cutter</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"print-then-cut"</span><span class="p">,</span> <span class="s2">"cut-only"</span><span class="p">]</span>
+<span class="sd">"""The cutting-machine file an SVG is written as (``doc.save("x.svg", cutter=)``): printed art with its cut</span>
+<span class="sd">lines, or the cut lines alone."""</span>
+<span class="n">Pivot</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">PointLike</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""A point or an anchor name (``"center"``, ``"top_left"``)."""</span>
+<span class="n">PathDataLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"_PathData | str | Iterable[_PathCommand] | PathOperand"</span>
+<span class="sd">"""A :class:`~svgwriter.PathData`, a ``d`` string, path commands, or a shape (its outline)."""</span>
+<span class="n">TransformLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_Transform</span> <span class="o">|</span> <span class="n">_TransformOp</span> <span class="o">|</span> <span class="n">_Matrix</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""A :class:`~svgwriter.Transform`, one transform op, a :class:`~svgwriter.Matrix`, or a transform string."""</span>
+<span class="n">ViewBoxLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_ViewBox</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""A :class:`~svgwriter.ViewBox`, a ``(x, y, width, height)`` tuple, or a ``viewBox`` string."""</span>
+<span class="n">Geometry</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"PathOperand | PathData | str"</span>
+<span class="sd">"""Anything with an outline, as ``svg.ops`` takes it: a shape, text, path data or ``d`` text."""</span>
+<span class="n">Cap</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_Cap</span>
+<span class="sd">"""A stroke line cap (``stroked(cap=)``)."""</span>
+<span class="n">Join</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_Join</span>
+<span class="sd">"""A stroke line join (``stroked(join=)``)."""</span>
+<span class="n">Fillet</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"arc"</span><span class="p">,</span> <span class="s2">"quad"</span><span class="p">]</span>
+<span class="sd">"""The curve that rounds a corner (``round_corners(fillet=)``): a circular arc or a quadratic curve."""</span>
+<span class="n">CornerFilter</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"Callable[[Corner], bool] | Iterable[int] | int | None"</span>
+<span class="sd">"""Which corners to round: a test of each :class:`~svgwriter.ops.Corner`, corner indices, or None for all."""</span>
+<span class="n">StampOrient</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"rotate"</span><span class="p">,</span> <span class="s2">"translate"</span><span class="p">,</span> <span class="s2">"morph"</span><span class="p">]</span>
+<span class="sd">"""How a stamped shape follows the path (``stamp(orient=)``): turned, only moved, or bent along it."""</span>
+
+<span class="n">LengthLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_Length</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""A :class:`~svgwriter.Length`, a number of user units, or a length string (``"5mm"``)."""</span>
+<span class="n">AngleLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_Angle</span> <span class="o">|</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""An :class:`~svgwriter.Angle`, a number of degrees, or an angle string (``"90deg"``, ``"0.25turn"``)."""</span>
+<span class="n">Coordinates</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">LengthLike</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">LengthLike</span><span class="p">]</span>
+<span class="sd">"""One length or a list of them (``x=``, ``dy=`` on text)."""</span>
+
+<span class="n">ColorLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_Color</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span>
+<span class="sd">"""A :class:`~svgwriter.Color`, a color string, or a 3/4-sequence of floats in ``0..1``."""</span>
+<span class="n">PaintLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_Paint</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">_Element</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span>
+<span class="sd">"""A ``fill`` or ``stroke``: a color (name, CSS text, 0-1 tuple or array), keyword, reference, paint server or None."""</span>
+<span class="n">ColorSpaceName</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
+    <span class="s2">"srgb"</span><span class="p">,</span> <span class="s2">"srgb-linear"</span><span class="p">,</span> <span class="s2">"display-p3"</span><span class="p">,</span> <span class="s2">"a98-rgb"</span><span class="p">,</span> <span class="s2">"rec2020"</span><span class="p">,</span> <span class="s2">"lab"</span><span class="p">,</span> <span class="s2">"oklab"</span><span class="p">,</span> <span class="s2">"xyz"</span><span class="p">,</span> <span class="s2">"xyz-d65"</span><span class="p">,</span> <span class="s2">"xyz-d50"</span><span class="p">,</span>
+    <span class="s2">"hsl"</span><span class="p">,</span> <span class="s2">"hwb"</span><span class="p">,</span> <span class="s2">"lch"</span><span class="p">,</span> <span class="s2">"oklch"</span><span class="p">,</span>
+<span class="p">]</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""A color space by its CSS ``color-mix()`` name (``-`` or ``_``) or a name registered in ``svg.registry.color_space``,</span>
+<span class="sd">for ``Color.mix(space=)``, ``color.to()`` and ``to_css()``."""</span>
+<span class="n">ProfileLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"bytes | str | os.PathLike[str] | lcms2.Profile"</span>
+<span class="sd">"""An ICC profile: a name from ``svg.colors.profiles``, its bytes, a path to the file, or a loaded ``lcms2.Profile``</span>
+<span class="sd">(``Color(..., profile=)``)."""</span>
+<span class="n">HueMethod</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"shorter"</span><span class="p">,</span> <span class="s2">"longer"</span><span class="p">,</span> <span class="s2">"increasing"</span><span class="p">,</span> <span class="s2">"decreasing"</span><span class="p">]</span>
+<span class="sd">"""A CSS hue interpolation method: which way a hue travels round the wheel when mixing in a polar space."""</span>
+<span class="n">TurnDirection</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"shorter"</span><span class="p">,</span> <span class="s2">"clockwise"</span><span class="p">,</span> <span class="s2">"counterclockwise"</span><span class="p">]</span>
+<span class="sd">"""Which way round ``Angle.difference`` and ``Angle.interpolate`` turn: the shorter arc or a fixed direction on screen."""</span>
+<span class="n">FillRule</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_FillRule</span>
+<span class="sd">"""How overlapping subpaths fill (``fill_rule=``, ``clip_rule=``)."""</span>
+<span class="n">SpreadMethod</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_SpreadMethod</span>
+<span class="sd">"""What a gradient does past its ends (``spread_method=``): pad, reflect or repeat."""</span>
+<span class="n">CoordinateUnits</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_CoordinateUnits</span>
+<span class="sd">"""The coordinate system of a paint server, clip, mask or filter (``gradient_units=``, ``clip_path_units=``, ...)."""</span>
+<span class="n">StopSpec</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="n">_Color</span> <span class="o">|</span> <span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="n">_Color</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span>
+<span class="sd">"""A gradient stop: ``(offset, color)`` or ``(offset, color, opacity)``."""</span>
+<span class="n">StyleLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_Style</span> <span class="o">|</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">object</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""A :class:`~svgwriter.Style`, a mapping of properties, or a CSS declaration string."""</span>
+<span class="n">MarkerLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">_Marker</span> <span class="o">|</span> <span class="n">_Element</span>
+<span class="sd">"""A ``marker_start``/``marker_mid``/``marker_end``: a preset name (``"arrow"``), a :class:`~svgwriter.Marker`, or</span>
+<span class="sd">any drawn element (an icon, a shape, a group), which becomes a marker that turns with the line."""</span>
+<span class="n">MarkerOrient</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"auto"</span><span class="p">]</span>
+<span class="sd">"""A marker orientation: degrees or ``"auto"``."""</span>
+<span class="n">FilterLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_Filter</span> <span class="o">|</span> <span class="n">_FilterPrimitive</span>
+<span class="sd">"""A filter operand: a whole :class:`~svgwriter.Filter` or one primitive (``svg.elements.FeGaussianBlur(3)``)."""</span>
+<span class="n">BlendModeName</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_BlendModeName</span>
+<span class="sd">"""A CSS blend mode name (``"multiply"``, ``"screen"``, ...), for ``mix_blend_mode=`` and filter blends."""</span>
+<span class="n">Operator</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_CompositeOperator</span> <span class="o">|</span> <span class="n">_BlendMode</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""A compositing operator: a Porter-Duff operator or blend mode, as an enum member or its name."""</span>
+<span class="n">FilterInput</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_StandardInput</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">_FilterPrimitive</span>
+<span class="sd">"""A filter primitive input: a standard input (``"SourceAlpha"``), a result name, or an earlier primitive."""</span>
+<span class="n">PaletteSource</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"ColorLike | Callable[[Palette], ColorLike]"</span>
+<span class="sd">"""A palette entry: a color, or a function of the palette that returns one."""</span>
+<span class="n">RoleSource</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"StyleLike | Callable[[Theme], StyleLike]"</span>
+<span class="sd">"""A theme role: a style, or a function of the theme that returns one."""</span>
+
+<span class="n">PathLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">os</span><span class="o">.</span><span class="n">PathLike</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+<span class="sd">"""A file system path: a string or a :class:`pathlib.Path` (any ``os.PathLike``)."""</span>
+<span class="n">Copyable</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"Document | Element | str | Sequence[Any] | Any"</span>
+<span class="sd">"""What ``svg.clipboard.copy`` takes: a document, an element, text, a list of those, or anything</span>
+<span class="sd">:meth:`Document.from_object &lt;svgwriter.Document.from_object&gt;` reads (a matplotlib figure, a pixel array)."""</span>
+<span class="n">ClipboardPlatform</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"windows"</span><span class="p">,</span> <span class="s2">"macos"</span><span class="p">,</span> <span class="s2">"linux"</span><span class="p">,</span> <span class="s2">"browser"</span><span class="p">]</span>
+<span class="sd">"""A system with a clipboard, as clipboard formats name it."""</span>
+
+
+<div class="viewcode-block" id="DataFrameLike">
+<a class="viewcode-back" href="../../reference/types.html#svgwriter.types.DataFrameLike">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">DataFrameLike</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""A data frame (a pandas or polars-style table): named ``columns`` and rows from ``itertuples``."""</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">columns</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">object</span><span class="p">]:</span> <span class="o">...</span>
+
+<div class="viewcode-block" id="DataFrameLike.itertuples">
+<a class="viewcode-back" href="../../reference/types.html#svgwriter.types.DataFrameLike.itertuples">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">itertuples</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">object</span><span class="p">]]:</span> <span class="o">...</span></div>
+</div>
+
+
+
+<span class="n">TableRows</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"Sequence[Sequence[object]] | Sequence[Mapping[str, object]] | Mapping[str, Sequence[object]] | DataFrameLike"</span>
+<span class="p">)</span>
+<span class="sd">"""What ``svg.ui.Table`` shows: rows of cells, rows as mappings, columns by name, or a data frame."""</span>
+<span class="n">TimelineEvents</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"Iterable[tuple[object, object] | tuple[object, object, object] | Mapping[str, object]] | Mapping[object, object]"</span>
+<span class="p">)</span>
+<span class="sd">"""What ``svg.ui.Timeline`` shows: ``(date, title)`` or ``(date, title, text)`` tuples, mappings with those keys,</span>
+<span class="sd">or one mapping of dates to titles."""</span>
+
+<span class="n">CRSLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"str | int | pyproj.CRS"</span>
+<span class="sd">"""A coordinate reference system: text such as ``"EPSG:32633"`` or a PROJ string, an EPSG code, or a</span>
+<span class="sd">``pyproj.CRS``."""</span>
+<span class="n">LegendEntries</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">,</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"area"</span><span class="p">,</span> <span class="s2">"line"</span><span class="p">,</span> <span class="s2">"point"</span><span class="p">]]]</span>
+<span class="sd">"""What ``svg.geo.Legend`` lists: ``(name, role, swatch)`` triples, the swatch an ``"area"``, a ``"line"`` or a</span>
+<span class="sd">``"point"`` drawn in the role's style."""</span>
+
+<span class="n">Anchor</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"middle"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">]</span>
+<span class="sd">"""A text anchor: where the text sits against its ``x``."""</span>
+<span class="n">FontWeight</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="nb">int</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"normal"</span><span class="p">,</span> <span class="s2">"bold"</span><span class="p">]</span>
+<span class="sd">"""A font weight: a number from 100 to 900, ``"normal"`` or ``"bold"``."""</span>
+<span class="n">FontStyle</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"normal"</span><span class="p">,</span> <span class="s2">"italic"</span><span class="p">,</span> <span class="s2">"oblique"</span><span class="p">]</span>
+<span class="sd">"""A font style: ``"italic"`` and ``"oblique"`` pick the slanted face."""</span>
+<span class="n">FontKerning</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"auto"</span><span class="p">,</span> <span class="s2">"normal"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">]</span>
+<span class="sd">"""``font-kerning``: ``"auto"`` and ``"normal"`` apply the font's pair kerning, as browsers do; ``"none"`` turns it off."""</span>
+<span class="n">LigatureKeyword</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
+    <span class="s2">"normal"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">,</span> <span class="s2">"common-ligatures"</span><span class="p">,</span> <span class="s2">"no-common-ligatures"</span><span class="p">,</span> <span class="s2">"discretionary-ligatures"</span><span class="p">,</span>
+    <span class="s2">"no-discretionary-ligatures"</span><span class="p">,</span> <span class="s2">"historical-ligatures"</span><span class="p">,</span> <span class="s2">"no-historical-ligatures"</span><span class="p">,</span> <span class="s2">"contextual"</span><span class="p">,</span> <span class="s2">"no-contextual"</span><span class="p">]</span>
+<span class="sd">"""One ``font-variant-ligatures`` keyword."""</span>
+<span class="n">PaintOrder</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
+    <span class="s2">"normal"</span><span class="p">,</span> <span class="s2">"fill"</span><span class="p">,</span> <span class="s2">"stroke"</span><span class="p">,</span> <span class="s2">"markers"</span><span class="p">,</span> <span class="s2">"fill stroke"</span><span class="p">,</span> <span class="s2">"fill markers"</span><span class="p">,</span> <span class="s2">"stroke fill"</span><span class="p">,</span> <span class="s2">"stroke markers"</span><span class="p">,</span>
+    <span class="s2">"markers fill"</span><span class="p">,</span> <span class="s2">"markers stroke"</span><span class="p">,</span> <span class="s2">"fill stroke markers"</span><span class="p">,</span> <span class="s2">"fill markers stroke"</span><span class="p">,</span> <span class="s2">"stroke fill markers"</span><span class="p">,</span>
+    <span class="s2">"stroke markers fill"</span><span class="p">,</span> <span class="s2">"markers fill stroke"</span><span class="p">,</span> <span class="s2">"markers stroke fill"</span><span class="p">]</span>
+<span class="sd">"""``paint-order``: which of fill, stroke and markers paints first (``"stroke"`` puts the outline under the fill,</span>
+<span class="sd">for outlined text); the parts left out follow in their usual order."""</span>
+<span class="n">TextAnchor</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"start"</span><span class="p">,</span> <span class="s2">"middle"</span><span class="p">,</span> <span class="s2">"end"</span><span class="p">,</span> <span class="s2">"inherit"</span><span class="p">]</span>
+<span class="sd">"""``text-anchor``: which end of the text, or its middle, sits on ``x``."""</span>
+<span class="n">DominantBaseline</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
+    <span class="s2">"auto"</span><span class="p">,</span> <span class="s2">"use-script"</span><span class="p">,</span> <span class="s2">"no-change"</span><span class="p">,</span> <span class="s2">"reset-size"</span><span class="p">,</span> <span class="s2">"ideographic"</span><span class="p">,</span> <span class="s2">"alphabetic"</span><span class="p">,</span> <span class="s2">"hanging"</span><span class="p">,</span> <span class="s2">"mathematical"</span><span class="p">,</span>
+    <span class="s2">"central"</span><span class="p">,</span> <span class="s2">"middle"</span><span class="p">,</span> <span class="s2">"text-after-edge"</span><span class="p">,</span> <span class="s2">"text-before-edge"</span><span class="p">,</span> <span class="s2">"text-top"</span><span class="p">,</span> <span class="s2">"text-bottom"</span><span class="p">,</span> <span class="s2">"inherit"</span><span class="p">]</span>
+<span class="sd">"""``dominant-baseline``: the baseline text sits on (``"central"`` and ``"middle"`` center it on ``y``)."""</span>
+<span class="n">AlignmentBaseline</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
+    <span class="s2">"auto"</span><span class="p">,</span> <span class="s2">"baseline"</span><span class="p">,</span> <span class="s2">"before-edge"</span><span class="p">,</span> <span class="s2">"text-before-edge"</span><span class="p">,</span> <span class="s2">"middle"</span><span class="p">,</span> <span class="s2">"central"</span><span class="p">,</span> <span class="s2">"after-edge"</span><span class="p">,</span> <span class="s2">"text-after-edge"</span><span class="p">,</span>
+    <span class="s2">"ideographic"</span><span class="p">,</span> <span class="s2">"alphabetic"</span><span class="p">,</span> <span class="s2">"hanging"</span><span class="p">,</span> <span class="s2">"mathematical"</span><span class="p">,</span> <span class="s2">"top"</span><span class="p">,</span> <span class="s2">"center"</span><span class="p">,</span> <span class="s2">"bottom"</span><span class="p">,</span> <span class="s2">"text-top"</span><span class="p">,</span> <span class="s2">"text-bottom"</span><span class="p">,</span>
+    <span class="s2">"inherit"</span><span class="p">]</span>
+<span class="sd">"""``alignment-baseline``: the baseline of a span aligned to its parent's."""</span>
+<span class="n">Display</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"inline"</span><span class="p">,</span> <span class="s2">"block"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">,</span> <span class="s2">"inherit"</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""``display``: ``"none"`` leaves an element out of rendering; any CSS display value is written as given."""</span>
+<span class="n">Visibility</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"visible"</span><span class="p">,</span> <span class="s2">"hidden"</span><span class="p">,</span> <span class="s2">"collapse"</span><span class="p">,</span> <span class="s2">"inherit"</span><span class="p">]</span>
+<span class="sd">"""``visibility``: a hidden element keeps its place and can still be shown by a child."""</span>
+<span class="n">Overflow</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"visible"</span><span class="p">,</span> <span class="s2">"hidden"</span><span class="p">,</span> <span class="s2">"scroll"</span><span class="p">,</span> <span class="s2">"auto"</span><span class="p">,</span> <span class="s2">"clip"</span><span class="p">,</span> <span class="s2">"inherit"</span><span class="p">]</span>
+<span class="sd">"""``overflow``: whether a viewport, pattern or marker clips what is drawn outside it."""</span>
+<span class="n">PointerEvents</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
+    <span class="s2">"visiblePainted"</span><span class="p">,</span> <span class="s2">"visibleFill"</span><span class="p">,</span> <span class="s2">"visibleStroke"</span><span class="p">,</span> <span class="s2">"visible"</span><span class="p">,</span> <span class="s2">"painted"</span><span class="p">,</span> <span class="s2">"fill"</span><span class="p">,</span> <span class="s2">"stroke"</span><span class="p">,</span> <span class="s2">"all"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">,</span>
+    <span class="s2">"bounding-box"</span><span class="p">,</span> <span class="s2">"inherit"</span><span class="p">]</span>
+<span class="sd">"""``pointer-events``: which parts of an element take clicks and hovers."""</span>
+<span class="n">Direction</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"ltr"</span><span class="p">,</span> <span class="s2">"rtl"</span><span class="p">,</span> <span class="s2">"inherit"</span><span class="p">]</span>
+<span class="sd">"""``direction``: the inline direction of text."""</span>
+<span class="n">UnicodeBidi</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
+    <span class="s2">"normal"</span><span class="p">,</span> <span class="s2">"embed"</span><span class="p">,</span> <span class="s2">"isolate"</span><span class="p">,</span> <span class="s2">"bidi-override"</span><span class="p">,</span> <span class="s2">"isolate-override"</span><span class="p">,</span> <span class="s2">"plaintext"</span><span class="p">,</span> <span class="s2">"inherit"</span><span class="p">]</span>
+<span class="sd">"""``unicode-bidi``: how text of mixed direction is ordered."""</span>
+<span class="n">WritingMode</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
+    <span class="s2">"horizontal-tb"</span><span class="p">,</span> <span class="s2">"vertical-rl"</span><span class="p">,</span> <span class="s2">"vertical-lr"</span><span class="p">,</span> <span class="s2">"lr-tb"</span><span class="p">,</span> <span class="s2">"rl-tb"</span><span class="p">,</span> <span class="s2">"tb-rl"</span><span class="p">,</span> <span class="s2">"lr"</span><span class="p">,</span> <span class="s2">"rl"</span><span class="p">,</span> <span class="s2">"tb"</span><span class="p">,</span> <span class="s2">"inherit"</span><span class="p">]</span>
+<span class="sd">"""``writing-mode``: horizontal lines, or vertical columns (``"vertical-rl"``, SVG 1.1 ``"tb"``)."""</span>
+<span class="n">FontVariant</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"normal"</span><span class="p">,</span> <span class="s2">"small-caps"</span><span class="p">,</span> <span class="s2">"inherit"</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""``font-variant``: ``"small-caps"``, or any CSS ``font-variant`` value as given."""</span>
+<span class="n">FontStretch</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
+    <span class="s2">"normal"</span><span class="p">,</span> <span class="s2">"wider"</span><span class="p">,</span> <span class="s2">"narrower"</span><span class="p">,</span> <span class="s2">"ultra-condensed"</span><span class="p">,</span> <span class="s2">"extra-condensed"</span><span class="p">,</span> <span class="s2">"condensed"</span><span class="p">,</span> <span class="s2">"semi-condensed"</span><span class="p">,</span>
+    <span class="s2">"semi-expanded"</span><span class="p">,</span> <span class="s2">"expanded"</span><span class="p">,</span> <span class="s2">"extra-expanded"</span><span class="p">,</span> <span class="s2">"ultra-expanded"</span><span class="p">,</span> <span class="s2">"inherit"</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""``font-stretch``: a width keyword, or a percentage such as ``"75%"``."""</span>
+<span class="n">ColorInterpolation</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"auto"</span><span class="p">,</span> <span class="s2">"sRGB"</span><span class="p">,</span> <span class="s2">"linearRGB"</span><span class="p">,</span> <span class="s2">"inherit"</span><span class="p">]</span>
+<span class="sd">"""``color-interpolation`` and ``color-interpolation-filters``: the space gradients, blends and filters work in."""</span>
+<span class="n">RenderingHint</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"auto"</span><span class="p">,</span> <span class="s2">"optimizeSpeed"</span><span class="p">,</span> <span class="s2">"optimizeQuality"</span><span class="p">,</span> <span class="s2">"inherit"</span><span class="p">]</span>
+<span class="sd">"""``color-rendering``: speed or quality."""</span>
+<span class="n">ImageRendering</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"auto"</span><span class="p">,</span> <span class="s2">"optimizeSpeed"</span><span class="p">,</span> <span class="s2">"optimizeQuality"</span><span class="p">,</span> <span class="s2">"pixelated"</span><span class="p">,</span> <span class="s2">"crisp-edges"</span><span class="p">,</span>
+                                    <span class="s2">"smooth"</span><span class="p">,</span> <span class="s2">"high-quality"</span><span class="p">,</span> <span class="s2">"inherit"</span><span class="p">]</span>
+<span class="sd">"""``image-rendering``: smooth scaling, or hard pixels (``"pixelated"``)."""</span>
+<span class="n">ShapeRendering</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"auto"</span><span class="p">,</span> <span class="s2">"optimizeSpeed"</span><span class="p">,</span> <span class="s2">"crispEdges"</span><span class="p">,</span> <span class="s2">"geometricPrecision"</span><span class="p">,</span> <span class="s2">"inherit"</span><span class="p">]</span>
+<span class="sd">"""``shape-rendering``: antialiased edges, or crisp ones (``"crispEdges"``)."""</span>
+<span class="n">TextRendering</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"auto"</span><span class="p">,</span> <span class="s2">"optimizeSpeed"</span><span class="p">,</span> <span class="s2">"optimizeLegibility"</span><span class="p">,</span> <span class="s2">"geometricPrecision"</span><span class="p">,</span> <span class="s2">"inherit"</span><span class="p">]</span>
+<span class="sd">"""``text-rendering``: what the renderer favors when drawing text."""</span>
+<span class="n">Cursor</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
+    <span class="s2">"auto"</span><span class="p">,</span> <span class="s2">"crosshair"</span><span class="p">,</span> <span class="s2">"default"</span><span class="p">,</span> <span class="s2">"pointer"</span><span class="p">,</span> <span class="s2">"move"</span><span class="p">,</span> <span class="s2">"e-resize"</span><span class="p">,</span> <span class="s2">"ne-resize"</span><span class="p">,</span> <span class="s2">"nw-resize"</span><span class="p">,</span> <span class="s2">"n-resize"</span><span class="p">,</span>
+    <span class="s2">"se-resize"</span><span class="p">,</span> <span class="s2">"sw-resize"</span><span class="p">,</span> <span class="s2">"s-resize"</span><span class="p">,</span> <span class="s2">"w-resize"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">,</span> <span class="s2">"wait"</span><span class="p">,</span> <span class="s2">"help"</span><span class="p">,</span> <span class="s2">"grab"</span><span class="p">,</span> <span class="s2">"grabbing"</span><span class="p">,</span> <span class="s2">"not-allowed"</span><span class="p">,</span>
+    <span class="s2">"inherit"</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""``cursor``: a cursor keyword, or a CSS cursor value such as ``"url(hand.svg), pointer"``."""</span>
+<span class="n">FontVariantLigatures</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">LigatureKeyword</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">LigatureKeyword</span><span class="p">]</span>
+<span class="sd">"""``font-variant-ligatures``: ``"normal"`` draws the font's common and contextual ligatures (``fi``, ``ffl``),</span>
+<span class="sd">``"none"`` none; a list of keywords picks each kind (``["common-ligatures", "discretionary-ligatures"]``)."""</span>
+<span class="n">FontFamilyLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"str | Typeface | Sequence[str | Typeface]"</span>
+<span class="sd">"""A ``font_family``: a family name or CSS list (``"Inter, sans-serif"``), a :class:`~svgwriter.Typeface`, or a list of</span>
+<span class="sd">them; text falls back through the list for characters a family lacks."""</span>
+<span class="n">FontSource</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">PathLike</span> <span class="o">|</span> <span class="nb">bytes</span> <span class="o">|</span> <span class="n">BinaryIO</span>
+<span class="sd">"""A font file: a path, its bytes, or an open binary file."""</span>
+<span class="n">FontVariations</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""Variable font axis values: ``{"wght": 650, "GRAD": 50}`` or the CSS text ``'"wght" 650, "GRAD" 50'``."""</span>
+<span class="n">OpticalSizing</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"auto"</span><span class="p">,</span> <span class="s2">"none"</span><span class="p">]</span>
+<span class="sd">"""``font-optical-sizing``: ``"auto"`` sets a font's ``opsz`` axis to the font size, ``"none"`` leaves it."""</span>
+<span class="n">LengthAdjust</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_LengthAdjust</span>
+<span class="sd">"""How text stretches to its ``text_length``: spacing only, or spacing and glyphs."""</span>
+
+<span class="n">ArrayLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"npt.ArrayLike"</span>
+<span class="sd">"""Anything numpy turns into an array: an array, nested sequences of numbers, or a scalar."""</span>
+<span class="n">AlphaLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"float | npt.ArrayLike"</span>
+<span class="sd">"""Image alpha: one opacity, or an array broadcastable to the image's ``(H, W)``."""</span>
+<span class="n">NumbersLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"float | npt.ArrayLike"</span>
+<span class="sd">"""One number, or numbers to broadcast (numpy rules): shape functions then draw one subpath per item."""</span>
+
+<span class="n">Child</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_Element</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""A child of an element: another element or a text node."""</span>
+<span class="n">Drawable</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_Transformable</span>
+<span class="sd">"""An element that moves and places: ``matrix``, ``translate``/``rotate``/``scale``, ``place``, ``align`` and the</span>
+<span class="sd">named points. Every drawn element is one (shapes, text, groups, images); annotate per-frame animations with it:</span>
+<span class="sd">``def drift(element: svg.types.Drawable, seconds: float) -&gt; None``."""</span>
+<span class="sd">"""A child of an element: another element or a text node."""</span>
+<span class="n">SortKey</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">_Element</span><span class="p">],</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""A drawing-order key: a function of each element, or an attribute name (``"y"``, ``"opacity"``)."""</span>
+
+<span class="n">EaseName</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"linear"</span><span class="p">,</span> <span class="s2">"ease"</span><span class="p">,</span> <span class="s2">"ease-in"</span><span class="p">,</span> <span class="s2">"ease-out"</span><span class="p">,</span> <span class="s2">"ease-in-out"</span><span class="p">,</span> <span class="s2">"step-start"</span><span class="p">,</span> <span class="s2">"step-end"</span><span class="p">]</span>
+<span class="sd">"""A named ease (``-`` or ``_``): the CSS curves and the one-step jumps."""</span>
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>  <span class="c1"># built on first use (see __getattr__), so svg.types does not load the animation elements</span>
+    <span class="n">EaseLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="p">(</span><span class="n">Ease</span> <span class="o">|</span> <span class="n">EaseName</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span>
+                           <span class="o">|</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">])</span>
+<span class="w">    </span><span class="sd">"""Anything ``ease=`` takes: an ``Ease``, a curve name, a bézier 4-tuple, ``("steps", n)`` or a function."""</span>
+<span class="n">Clock</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">float</span>
+<span class="sd">"""An animation time: seconds as a number or an SVG clock string."""</span>
+<span class="n">RepeatCount</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="nb">float</span> <span class="o">|</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"indefinite"</span><span class="p">]</span>
+<span class="sd">"""A number of repeats or ``"indefinite"``."""</span>
+<span class="n">FrameData</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"bytes | bytearray | memoryview | RGBAArray"</span>
+<span class="sd">"""One rendered frame: PNG bytes or an ``(H, W, 4)`` RGBA array."""</span>
+<span class="n">Renderer</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"Callable[[Document, float], FrameData]"</span>
+<span class="sd">"""A frame renderer: draws a document at a time in seconds."""</span>
+<span class="n">RendererName</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"raster"</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""A renderer by its name in ``svg.registry.renderer``: the built-in ``"raster"`` or one registered later."""</span>
+<span class="n">VideoBackendName</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"ffmpeg"</span><span class="p">,</span> <span class="s2">"pyav"</span><span class="p">,</span> <span class="s2">"webcodecs"</span><span class="p">,</span> <span class="s2">"builtin"</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""A video backend by its name in ``svg.registry.video_backend``: a built-in one or one registered later."""</span>
+<span class="n">VideoBackendLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"VideoBackend | VideoBackendName"</span>
+<span class="sd">"""What ``encoder=`` and ``decoder=`` take: a video backend's name, or a backend itself (a configured one too)."""</span>
+<span class="n">FormatName</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
+    <span class="s2">"bmp"</span><span class="p">,</span> <span class="s2">"d2"</span><span class="p">,</span> <span class="s2">"docx"</span><span class="p">,</span> <span class="s2">"dot"</span><span class="p">,</span> <span class="s2">"drawio"</span><span class="p">,</span> <span class="s2">"dxf"</span><span class="p">,</span> <span class="s2">"emf"</span><span class="p">,</span> <span class="s2">"eps"</span><span class="p">,</span> <span class="s2">"excalidraw"</span><span class="p">,</span> <span class="s2">"fcm"</span><span class="p">,</span> <span class="s2">"gcode"</span><span class="p">,</span> <span class="s2">"geojson"</span><span class="p">,</span> <span class="s2">"gif"</span><span class="p">,</span> <span class="s2">"hpgl"</span><span class="p">,</span> <span class="s2">"html"</span><span class="p">,</span> <span class="s2">"icns"</span><span class="p">,</span> <span class="s2">"ico"</span><span class="p">,</span>
+    <span class="s2">"jpeg"</span><span class="p">,</span> <span class="s2">"markdown"</span><span class="p">,</span> <span class="s2">"mermaid"</span><span class="p">,</span> <span class="s2">"pdf"</span><span class="p">,</span> <span class="s2">"plantuml"</span><span class="p">,</span> <span class="s2">"png"</span><span class="p">,</span> <span class="s2">"pnm"</span><span class="p">,</span> <span class="s2">"pptx"</span><span class="p">,</span> <span class="s2">"sprite"</span><span class="p">,</span> <span class="s2">"svg"</span><span class="p">,</span>
+    <span class="s2">"svgz"</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">,</span> <span class="s2">"tiff"</span><span class="p">,</span> <span class="s2">"tikz"</span><span class="p">,</span> <span class="s2">"video"</span><span class="p">,</span> <span class="s2">"webp"</span><span class="p">,</span> <span class="s2">"wkt"</span><span class="p">,</span> <span class="s2">"xlsx"</span><span class="p">]</span> <span class="o">|</span> <span class="nb">str</span>
+<span class="sd">"""A file format by its name in ``svg.formats`` (``save(format=)``, ``export()``, ``open(format=)``); a format</span>
+<span class="sd">registered later is named the same way."""</span>
+<span class="n">Update</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"Callable[[Document, float], object]"</span>
+<span class="sd">"""A per-frame callback: changes the document before the frame at a time in seconds is drawn."""</span>
+<span class="n">AttributeType</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">_AttributeType</span>
+<span class="sd">"""Where an animated attribute lives (``attribute_type=``): a CSS property, an XML attribute, or ``"auto"``."""</span>
+<span class="n">EventName</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span>
+    <span class="s2">"click"</span><span class="p">,</span> <span class="s2">"hover"</span><span class="p">,</span> <span class="s2">"enter"</span><span class="p">,</span> <span class="s2">"leave"</span><span class="p">,</span> <span class="s2">"press"</span><span class="p">,</span> <span class="s2">"release"</span><span class="p">,</span> <span class="s2">"focus"</span><span class="p">,</span> <span class="s2">"blur"</span><span class="p">,</span> <span class="s2">"mousedown"</span><span class="p">,</span> <span class="s2">"mouseup"</span><span class="p">,</span> <span class="s2">"mouseover"</span><span class="p">,</span>
+    <span class="s2">"mousemove"</span><span class="p">,</span> <span class="s2">"mouseout"</span><span class="p">,</span> <span class="s2">"focusin"</span><span class="p">,</span> <span class="s2">"focusout"</span><span class="p">,</span> <span class="s2">"activate"</span><span class="p">,</span> <span class="s2">"DOMActivate"</span><span class="p">,</span> <span class="s2">"DOMFocusIn"</span><span class="p">,</span> <span class="s2">"DOMFocusOut"</span><span class="p">,</span> <span class="s2">"load"</span><span class="p">,</span>
+    <span class="s2">"SVGLoad"</span><span class="p">,</span> <span class="s2">"double_click"</span><span class="p">,</span> <span class="s2">"dblclick"</span><span class="p">,</span> <span class="s2">"mouseenter"</span><span class="p">,</span> <span class="s2">"mouseleave"</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="sd">"""A built-in event name from ``svg.registry.event``."""</span>
+<span class="n">EventLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="s2">"EventName | Event | str"</span>
+<span class="sd">"""What starts an animation (``el.animate.on(...)``): a built-in event name, a registered one, or an ``Event``."""</span>
+
+<span class="n">LayoutLength</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">LengthLike</span>
+<span class="sd">"""A layout size: the same as :data:`LengthLike` (user units, a CSS length string or a :class:`~svgwriter.Length`),</span>
+<span class="sd">named for what layouts take it for."""</span>
+<span class="n">SizingMode</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Literal</span><span class="p">[</span><span class="s2">"visual"</span><span class="p">,</span> <span class="s2">"geometry"</span><span class="p">]</span>
+<span class="sd">"""What a layout measures: ``"visual"`` boxes (stroke and filter effects included) or ``"geometry"``."""</span>
+<span class="n">PaddingLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">LayoutLength</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">LayoutLength</span><span class="p">]</span>
+<span class="sd">"""One :data:`LayoutLength` for every side, or a CSS-style sequence of 2 or 4."""</span>
+<span class="n">RadiusLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">LayoutLength</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">LayoutLength</span><span class="p">]</span>
+<span class="sd">"""One :data:`LayoutLength` for every corner, or four: top left, top right, bottom right, bottom left."""</span>
+<span class="n">TrackLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">LengthLike</span>
+<span class="sd">"""One grid track: a :data:`LengthLike` size, which also covers ``"auto"`` and fractions such as ``"1fr"``."""</span>
+<span class="n">TracksLike</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">TrackLike</span><span class="p">]</span>
+<span class="sd">"""A track count, a track string, or a sequence of :data:`TrackLike`."""</span>
+
+<span class="n">StylerFunction</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[</span><span class="n">Concatenate</span><span class="p">[</span><span class="n">_Element</span><span class="p">,</span> <span class="n">_P</span><span class="p">],</span> <span class="nb">object</span><span class="p">]</span>
+<span class="sd">"""What ``@svg.registry.effect`` decorates: a function that styles an element in place, with its own options."""</span>
+<span class="n">EffectFunction</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[</span><span class="n">Concatenate</span><span class="p">[</span><span class="s2">"Element | CharacterRange | Character"</span><span class="p">,</span> <span class="n">_P</span><span class="p">],</span> <span class="n">_Element</span><span class="p">]</span>
+<span class="sd">"""A registered effect: applies a :data:`StylerFunction` to an element, text range or character and returns it."""</span>
+<span class="n">InterpolatorFunction</span><span class="p">:</span> <span class="n">TypeAlias</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Any</span><span class="p">,</span> <span class="n">Any</span><span class="p">,</span> <span class="nb">float</span><span class="p">],</span> <span class="n">Any</span><span class="p">]</span>
+<span class="sd">"""An interpolator (``svg.registry.interpolator``): blends two values at a fraction from 0 to 1."""</span>
+
+
+<span class="n">_CLASSES</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="o">**</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">((</span><span class="s2">"Accumulate"</span><span class="p">,</span> <span class="s2">"Additive"</span><span class="p">,</span> <span class="s2">"AnimationFill"</span><span class="p">,</span> <span class="s2">"CalcMode"</span><span class="p">,</span> <span class="s2">"Restart"</span><span class="p">,</span> <span class="s2">"TransformType"</span><span class="p">),</span>
+                    <span class="s2">"model.elements.animation"</span><span class="p">),</span>
+    <span class="o">**</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">((</span><span class="s2">"EventStart"</span><span class="p">,</span> <span class="s2">"Motion"</span><span class="p">,</span> <span class="s2">"TextDecoration"</span><span class="p">,</span> <span class="s2">"XmlSpace"</span><span class="p">),</span> <span class="s2">"model.elements"</span><span class="p">),</span>
+    <span class="o">**</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">((</span><span class="s2">"BlendMode"</span><span class="p">,</span> <span class="s2">"Channel"</span><span class="p">,</span> <span class="s2">"ColorMatrixType"</span><span class="p">,</span> <span class="s2">"CompositeOperator"</span><span class="p">,</span> <span class="s2">"EdgeMode"</span><span class="p">,</span> <span class="s2">"MorphologyOperator"</span><span class="p">,</span>
+                     <span class="s2">"StandardInput"</span><span class="p">,</span> <span class="s2">"TransferType"</span><span class="p">,</span> <span class="s2">"TurbulenceType"</span><span class="p">),</span> <span class="s2">"model.elements.filters"</span><span class="p">),</span>
+    <span class="o">**</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">((</span><span class="s2">"Align"</span><span class="p">,</span> <span class="s2">"MeetOrSlice"</span><span class="p">,</span> <span class="s2">"IRI"</span><span class="p">,</span> <span class="s2">"FuncIRI"</span><span class="p">,</span> <span class="s2">"StyleSheet"</span><span class="p">),</span> <span class="s2">"model.attributes"</span><span class="p">),</span>
+    <span class="s2">"PaintKeyword"</span><span class="p">:</span> <span class="s2">"model.color"</span><span class="p">,</span>
+    <span class="s2">"Quantity"</span><span class="p">:</span> <span class="s2">"model.units"</span><span class="p">,</span>
+    <span class="s2">"Strictness"</span><span class="p">:</span> <span class="s2">"_internal._enums"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="sd">"""The keyword enums and value classes that annotate inputs (``svg.types.BlendMode``), loaded on first use."""</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Build the aliases that need numpy or the animation elements, and load the enums, on first use."""</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">_CLASSES</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+
+        <span class="n">value</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">importlib</span><span class="o">.</span><span class="n">import_module</span><span class="p">(</span><span class="sa">f</span><span class="s2">".</span><span class="si">{</span><span class="n">_CLASSES</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">__package__</span><span class="p">),</span> <span class="n">name</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"PointsLike"</span><span class="p">:</span>
+        <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+        <span class="n">value</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Sequence</span><span class="p">[</span><span class="nb">float</span><span class="p">]]</span>
+    <span class="k">elif</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"EaseLike"</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.model.elements.animation</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ease</span>
+
+        <span class="n">value</span> <span class="o">=</span> <span class="p">(</span><span class="n">Ease</span> <span class="o">|</span> <span class="n">EaseName</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">,</span> <span class="nb">float</span><span class="p">]</span> <span class="o">|</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">|</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="nb">float</span><span class="p">]</span>
+                 <span class="o">|</span> <span class="nb">list</span><span class="p">[</span><span class="n">Any</span><span class="p">])</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"module </span><span class="si">{</span><span class="vm">__name__</span><span class="si">!r}</span><span class="s2"> has no attribute </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">globals</span><span class="p">()[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
+    <span class="k">return</span> <span class="n">value</span>
+
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">._internal._namespace</span><span class="w"> </span><span class="kn">import</span> <span class="n">public_dir</span> <span class="k">as</span> <span class="n">_public_dir</span>  <span class="c1"># noqa: E402</span>
+
+<span class="fm">__dir__</span> <span class="o">=</span> <span class="n">_public_dir</span><span class="p">(</span><span class="nb">globals</span><span class="p">(),</span> <span class="p">(</span><span class="s2">"EaseLike"</span><span class="p">,</span> <span class="s2">"PointsLike"</span><span class="p">,</span> <span class="o">*</span><span class="n">_CLASSES</span><span class="p">))</span>
+</pre></div>
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          
+          
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2026, Josue N Rivera
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer no-toc">
+      
+      
+      
+    </aside>
+  </div>
+</div><script src="../../_static/documentation_options.js?v=8a7e390f"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=7ff506ad"></script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../../_static/design-tabs.js?v=fcb327ea"></script>
+    <script src="../../_static/replay.js?v=416ed1e6"></script>
+    <script src="../../_static/sidebar.js?v=ba92317a"></script>
+    <script src="../../_static/navigation.js?v=6ccee884"></script>
+    </body>
+</html>

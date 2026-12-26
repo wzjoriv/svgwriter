@@ -1,4 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="59.808" viewBox="-6.6875 -19.5938 92.7969 27.75" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
-  <style id="s2546f3_vecscript-theme" type="text/css">.s2546f3_role-lettering { fill:#1f2933 }</style>
-  <text class="s2546f3_role-lettering" fill="#1f2933">Hello <tspan fill="red">world</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:svgwriter="https://wzjoriv.github.io/svgwriter/ns/2" width="200" height="60" viewBox="0 0 200 60" version="1.1" font-family="Helvetica, Arial, 'DejaVu Sans', sans-serif">
+  <style id="s1c1d43_svgwriter-theme" type="text/css">.s1c1d43_role-background { fill:#ffffff;stroke:none }
+.s1c1d43_role-lettering { fill:#1f2933 }
+/* theme scopes */
+.s1c1d43_theme-dracula.s1c1d43_theme-dracula.s1c1d43_role-background { fill:#282a36;stroke:none }
+.s1c1d43_theme-dracula.s1c1d43_theme-dracula.s1c1d43_role-lettering { fill:#f8f8f2 }
+.s1c1d43_theme-dracula.s1c1d43_theme-dracula.s1c1d43_role-scope { fill:#f8f8f2;color:#f8f8f2 }</style>
+  <g svgwriter:theme="dracula" class="s1c1d43_role-scope s1c1d43_theme-dracula" fill="#f8f8f2" color="#f8f8f2">
+    <rect x="0" y="0" width="200" height="60" class="s1c1d43_role-background s1c1d43_theme-dracula" fill="#282a36" stroke="none"/>
+    <text x="10" y="36" class="s1c1d43_role-lettering s1c1d43_theme-dracula" fill="#f8f8f2">Night</text>
+  </g>
 </svg>

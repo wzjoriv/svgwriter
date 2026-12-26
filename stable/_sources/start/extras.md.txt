@@ -1,10 +1,10 @@
 # Optional extras
 
-The core of vecscript installs with everything it needs. Extras add the libraries for one area each;
-install several at once with a comma, `"vecscript[office,plot]"`. A feature whose extra is missing raises an
-error naming the command that adds it, and `vecscript doctor` lists what is installed ({doc}`installation`).
+The core of svgwriter installs with everything it needs. Extras add the libraries for one area each;
+install several at once with a comma, `"pysvgwriter[office,plot]"`. A feature whose extra is missing raises an
+error naming the command that adds it, and `svgwriter doctor` lists what is installed ({doc}`installation`).
 
-vecscript runs in Pyodide, in the browser ({doc}`installation` says what works there and how to install it
+svgwriter runs in Pyodide, in the browser ({doc}`installation` says what works there and how to install it
 with micropip). Extras marked **Not in Pyodide** need something the browser cannot provide.
 
 - **full**: every extra below at once, for a machine that should have every feature. **Not in Pyodide**: it includes extras the browser cannot install; in Pyodide, add the extras you need one by one.
@@ -15,14 +15,14 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   :sync: pip
 
   ```console
-  $ pip install "vecscript[full]"
+  $ pip install "pysvgwriter[full]"
   ```
   :::
   :::{tab-item} uv
   :sync: uv
 
   ```console
-  $ uv add "vecscript[full]"
+  $ uv add "pysvgwriter[full]"
   ```
   :::
   ::::
@@ -42,21 +42,21 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   :sync: pip
 
   ```console
-  $ pip install "vecscript[3d]"
+  $ pip install "pysvgwriter[3d]"
   ```
   :::
   :::{tab-item} uv
   :sync: uv
 
   ```console
-  $ uv add "vecscript[3d]"
+  $ uv add "pysvgwriter[3d]"
   ```
   :::
   ::::
 
-- **clipboard**: `vs.clipboard` on macOS, through pyobjc's Cocoa bindings ({doc}`../guides/clipboard`). Windows needs nothing extra, and Linux uses the `wl-clipboard` or `xclip` program; on those systems the extra installs nothing.
+- **clipboard**: `svg.clipboard` on macOS, through pyobjc's Cocoa bindings ({doc}`../guides/clipboard`). Windows needs nothing extra, and Linux uses the `wl-clipboard` or `xclip` program; on those systems the extra installs nothing.
   In Pyodide the page's clipboard needs nothing extra: copy from a click or key press, and paste with
-  `await vs.clipboard.paste_async()`, which the browser may ask the user to allow.
+  `await svg.clipboard.paste_async()`, which the browser may ask the user to allow.
 
   ::::{tab-set}
   :sync-group: installer
@@ -64,19 +64,19 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   :sync: pip
 
   ```console
-  $ pip install "vecscript[clipboard]"
+  $ pip install "pysvgwriter[clipboard]"
   ```
   :::
   :::{tab-item} uv
   :sync: uv
 
   ```console
-  $ uv add "vecscript[clipboard]"
+  $ uv add "pysvgwriter[clipboard]"
   ```
   :::
   ::::
 
-- **cli**: arrow-key prompts in `vecscript new` (preset, script or notebook, theme, page size) through [questionary](https://questionary.readthedocs.io/). Without it, `vecscript new` asks with a numbered menu.
+- **cli**: arrow-key prompts in `svgwriter new` (preset, script or notebook, theme, page size) through [questionary](https://questionary.readthedocs.io/). Without it, `svgwriter new` asks with a numbered menu.
   **Not in Pyodide**: no terminal.
 
   ::::{tab-set}
@@ -85,19 +85,19 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   :sync: pip
 
   ```console
-  $ pip install "vecscript[cli]"
+  $ pip install "pysvgwriter[cli]"
   ```
   :::
   :::{tab-item} uv
   :sync: uv
 
   ```console
-  $ uv add "vecscript[cli]"
+  $ uv add "pysvgwriter[cli]"
   ```
   :::
   ::::
 
-- **code**: syntax highlighting for `vs.CodeBlock` and the editor mockup ({doc}`../guides/mockups`), through [Pygments](https://pygments.org/). Without it code is drawn plain, with a warning.
+- **code**: syntax highlighting for `svg.CodeBlock` and the editor mockup ({doc}`../guides/mockups`), through [Pygments](https://pygments.org/). Without it code is drawn plain, with a warning.
 
   ::::{tab-set}
   :sync-group: installer
@@ -105,14 +105,14 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   :sync: pip
 
   ```console
-  $ pip install "vecscript[code]"
+  $ pip install "pysvgwriter[code]"
   ```
   :::
   :::{tab-item} uv
   :sync: uv
 
   ```console
-  $ uv add "vecscript[code]"
+  $ uv add "pysvgwriter[code]"
   ```
   :::
   ::::
@@ -125,23 +125,23 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   :sync: pip
 
   ```console
-  $ pip install "vecscript[fonts]"
+  $ pip install "pysvgwriter[fonts]"
   ```
   :::
   :::{tab-item} uv
   :sync: uv
 
   ```console
-  $ uv add "vecscript[fonts]"
+  $ uv add "pysvgwriter[fonts]"
   ```
   :::
   ::::
 
-- **geo**: maps ([Maps](../guides/maps.md)): `vs.geo.place("Heidelberg, Germany", dist=900)` fetches a town from
+- **geo**: maps ([Maps](../guides/maps.md)): `svg.geo.place("Heidelberg, Germany", dist=900)` fetches a town from
   OpenStreetMap through [osmnx](https://osmnx.readthedocs.io/), which also brings geopandas; projections between
   coordinate systems through [pyproj](https://pyproj4.github.io/pyproj/), contour lines through
   [contourpy](https://contourpy.readthedocs.io/), and `doc.to_object("shapely")` through
-  [shapely](https://shapely.readthedocs.io/). GeoJSON, WKT and maps of lon / lat data in vecscript's own local
+  [shapely](https://shapely.readthedocs.io/). GeoJSON, WKT and maps of lon / lat data in svgwriter's own local
   projection need nothing extra.
   **Not in Pyodide**: osmnx downloads through `requests`, which cannot open connections from a browser page;
   shapely, pyproj and contourpy have Pyodide builds, so maps of data you already have work there.
@@ -152,14 +152,14 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   :sync: pip
 
   ```console
-  $ pip install "vecscript[geo]"
+  $ pip install "pysvgwriter[geo]"
   ```
   :::
   :::{tab-item} uv
   :sync: uv
 
   ```console
-  $ uv add "vecscript[geo]"
+  $ uv add "pysvgwriter[geo]"
   ```
   :::
   ::::
@@ -173,19 +173,19 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   :sync: pip
 
   ```console
-  $ pip install "vecscript[graph]"
+  $ pip install "pysvgwriter[graph]"
   ```
   :::
   :::{tab-item} uv
   :sync: uv
 
   ```console
-  $ uv add "vecscript[graph]"
+  $ uv add "pysvgwriter[graph]"
   ```
   :::
   ::::
 
-- **math**: `vs.latex` without a TeX install, through ziamath.
+- **math**: `svg.latex` without a TeX install, through ziamath.
 
   ::::{tab-set}
   :sync-group: installer
@@ -193,19 +193,19 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   :sync: pip
 
   ```console
-  $ pip install "vecscript[math]"
+  $ pip install "pysvgwriter[math]"
   ```
   :::
   :::{tab-item} uv
   :sync: uv
 
   ```console
-  $ uv add "vecscript[math]"
+  $ uv add "pysvgwriter[math]"
   ```
   :::
   ::::
 
-- **notebook**: projects whose drawing is a notebook (`vecscript new --notebook`), run through nbclient and ipykernel ({doc}`../guides/projects`).
+- **notebook**: projects whose drawing is a notebook (`svgwriter new --notebook`), run through nbclient and ipykernel ({doc}`../guides/projects`).
   **Not in Pyodide**: it starts a kernel as a separate process.
 
   ::::{tab-set}
@@ -214,14 +214,14 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   :sync: pip
 
   ```console
-  $ pip install "vecscript[notebook]"
+  $ pip install "pysvgwriter[notebook]"
   ```
   :::
   :::{tab-item} uv
   :sync: uv
 
   ```console
-  $ uv add "vecscript[notebook]"
+  $ uv add "pysvgwriter[notebook]"
   ```
   :::
   ::::
@@ -234,19 +234,19 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   :sync: pip
 
   ```console
-  $ pip install "vecscript[office]"
+  $ pip install "pysvgwriter[office]"
   ```
   :::
   :::{tab-item} uv
   :sync: uv
 
   ```console
-  $ uv add "vecscript[office]"
+  $ uv add "pysvgwriter[office]"
   ```
   :::
   ::::
 
-- **plot**: matplotlib figures as SVG (`doc.add(figure)`, `doc.draw_on(axes)`), matplotlib's mathtext for `vs.latex`, and [ziaplot](https://ziaplot.readthedocs.io/) plots as editable elements (`doc.add(plot)`).
+- **plot**: matplotlib figures as SVG (`doc.add(figure)`, `doc.draw_on(axes)`), matplotlib's mathtext for `svg.latex`, and [ziaplot](https://ziaplot.readthedocs.io/) plots as editable elements (`doc.add(plot)`).
 
   ::::{tab-set}
   :sync-group: installer
@@ -254,14 +254,14 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   :sync: pip
 
   ```console
-  $ pip install "vecscript[plot]"
+  $ pip install "pysvgwriter[plot]"
   ```
   :::
   :::{tab-item} uv
   :sync: uv
 
   ```console
-  $ uv add "vecscript[plot]"
+  $ uv add "pysvgwriter[plot]"
   ```
   :::
   ::::
@@ -275,19 +275,19 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   :sync: pip
 
   ```console
-  $ pip install "vecscript[video]"
+  $ pip install "pysvgwriter[video]"
   ```
   :::
   :::{tab-item} uv
   :sync: uv
 
   ```console
-  $ uv add "vecscript[video]"
+  $ uv add "pysvgwriter[video]"
   ```
   :::
   ::::
 
-- **widget**: {doc}`notebook panels <../guides/widgets>` (`vs.explore`) through ipywidgets. Controls, sweeps and the controls of `vecscript preview` work without it.
+- **widget**: {doc}`notebook panels <../guides/widgets>` (`svg.explore`) through ipywidgets. Controls, sweeps and the controls of `svgwriter preview` work without it.
 
   ::::{tab-set}
   :sync-group: installer
@@ -295,14 +295,14 @@ with micropip). Extras marked **Not in Pyodide** need something the browser cann
   :sync: pip
 
   ```console
-  $ pip install "vecscript[widget]"
+  $ pip install "pysvgwriter[widget]"
   ```
   :::
   :::{tab-item} uv
   :sync: uv
 
   ```console
-  $ uv add "vecscript[widget]"
+  $ uv add "pysvgwriter[widget]"
   ```
   :::
   ::::
