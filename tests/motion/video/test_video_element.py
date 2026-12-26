@@ -155,3 +155,10 @@ class TestFiles:
         doc.video(folder / "ramp.mp4", 4, 4)
         root = vs.io.parse(doc.to_string(), plain=True)
         assert root.find(vs.Video) is None and root.find(vs.Image) is not None
+
+
+def test_src_without_footage_says_what_to_pass() -> None:
+    with pytest.raises(TypeError, match=r"needs the footage first: vs\.Video\('talk\.mp4'\)"):
+        vs.Video(src="talk.mp4")
+    with pytest.raises(TypeError, match="needs the footage first"):
+        vs.Video()

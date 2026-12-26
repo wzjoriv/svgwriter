@@ -171,7 +171,7 @@ class Browser(Mockup):
     Raises
     ------
     ValueError
-        If the page area has no width or height, `corner_radius` is negative or more than half the window's
+        If the page area has no width or height or is narrower than the toolbar (248, or 164 with `tabs`), `corner_radius` is negative or more than half the window's
         shorter side, or `shadow` is out of range.
     TypeError
         For ``url=``: `address` replaced it.
@@ -231,6 +231,10 @@ class Browser(Mockup):
         width, height, top = box.width, box.height, box.y
         titles = list(self.tabs or ())
         strip = top - BROWSER_TOOLBAR
+        narrowest = BROWSER_FIELD["start"] + BROWSER_FIELD["end"] + (0.0 if titles else BROWSER_TAB["start"])
+        if width < narrowest:
+            raise ValueError(f"a browser's page area is at least {narrowest:g} wide to fit its toolbar "
+                             f"{'with' if titles else 'without'} tabs, got {width:g}")
         corner = self.radius_or(BROWSER_RADIUS)
         if not 0 <= corner <= min(width, top + height) / 2:
             raise ValueError(f"a browser window's radius is between 0 and half its shorter side, got {corner!r}")

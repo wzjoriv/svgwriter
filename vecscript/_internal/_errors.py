@@ -114,6 +114,11 @@ class UnknownAttributeError(AttributeError):
     ... except AttributeError as error:
     ...     print(error)
     Rect has no method 'move_to'; use place(...) to move it
+    >>> try:
+    ...     vs.rect(0, 0, 1, 1).move(5, 5)
+    ... except AttributeError as error:
+    ...     print(error)
+    Rect has no method 'move'; use translate(...) to move it
     """
 
     __module__ = "vecscript.errors"

@@ -279,3 +279,10 @@ def test_an_icon_size_is_a_positive_length(size: object) -> None:
 
 def test_an_icon_size_may_be_a_length() -> None:
     assert vs.icon("heart", size=vs.mm(5))[0].get("width") == vs.mm(5)
+
+
+def test_size_takes_length_text() -> None:
+    assert vs.icon("sun", "6mm").bbox == vs.icon("sun", vs.mm(6)).bbox
+    for wrong in ("big", "0mm", "-2px", None):
+        with pytest.raises(ValueError, match="an icon's size is a positive length"):
+            vs.icon("sun", wrong)  # type: ignore[arg-type]
