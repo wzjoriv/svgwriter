@@ -11,13 +11,20 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 
 from ..._internal._roles import themed_role
-from ._constants import CONTOUR_LABEL_ROLE, CONTOUR_MAJOR_ROLE, CONTOUR_ROLE, LONLAT
+from ._constants import (
+    CONTOUR_LABEL_ROLE,
+    CONTOUR_MAJOR_ROLE,
+    CONTOUR_ROLE,
+    HILLSHADE_LIGHT_ROLE,
+    HILLSHADE_SHADOW_ROLE,
+    LONLAT,
+)
 from ._crs import crs_text, is_lonlat, transformer
 from ._render import path_data
 from ._terrain import Grid, Origin, contour_levels, contour_lines, shade
 
 if TYPE_CHECKING:
-    from ...model.elements.structure import Image, Layer
+    from ...model.elements.structure import Group, Layer
     from ...types import ArrayLike, CRSLike
     from ._projection import Projection
 
@@ -113,11 +120,13 @@ class TerrainMixin:
 
     def hillshade(self, elevation: ArrayLike, bounds: Sequence[float], *, crs: CRSLike | None = None, azimuth: float = 315.0,
                   altitude: float = 45.0, exaggeration: float = 1.0, strength: float = 0.6,
-                  resolution: float = 2.0, origin: Origin = "upper") -> Image:
+                  resolution: float = 2.0, origin: Origin = "upper") -> Group:
         """Hill shading of an elevation grid: slopes facing away from the light darkened, in the "Relief" layer.
 
         The shading is resampled onto the map's projection, so it lines up with every other layer; flat ground
-        stays clear, so the land colors show through.
+        stays clear, so the land colors show through. The shadows and the lit slopes are an image each, with the
+        roles ``map.hillshade.shadow`` and ``map.hillshade.light``; on a dark background the theme keeps the lit
+        slopes faint, so the relief reads as shadow and does not wash the map out.
 
         Parameters
         ----------
@@ -142,8 +151,8 @@ class TerrainMixin:
 
         Returns
         -------
-        Image
-            The shading, as wide and high as the map.
+        Group
+            The shading: the "Shadows" image and the "Highlights" image, each as wide and high as the map.
 
         Raises
         ------
@@ -157,10 +166,10 @@ class TerrainMixin:
         >>> rows, columns = np.mgrid[-1:1:40j, -1:1:40j]
         >>> hill = 120 * np.exp(-3 * (rows ** 2 + columns ** 2))
         >>> m = vs.geo.Map(bounds=(14.0, 51.0, 14.02, 51.01), width=100)
-        >>> m.hillshade(hill, (14.0, 51.0, 14.02, 51.01)).tag
-        'image'
+        >>> [image.label for image in m.hillshade(hill, (14.0, 51.0, 14.02, 51.01))]
+        ['Shadows', 'Highlights']
         """
-        from ...model.elements.structure import Image
+        from ...model.elements.structure import Group, Image
 
         source = crs_text(crs) or LONLAT
         grid = Grid(elevation, bounds, origin)
@@ -175,13 +184,17 @@ class TerrainMixin:
         flat = math.sin(math.radians(altitude))
         dark = np.clip((flat - sampled) / max(flat, 1e-9), 0.0, 1.0)
         bright = np.clip((sampled - flat) / max(1.0 - flat, 1e-9), 0.0, 1.0)
-        pixels = np.zeros((rows, columns, 4))
-        pixels[..., :3] = np.where(dark > 0, 0.0, 1.0)[..., None]
-        pixels[..., 3] = np.nan_to_num(np.where(dark > 0, dark, bright * 0.5) * strength)
-        image = Image(pixels, x=0, y=0, width=projection.width, height=projection.height)
-        image.label = "Hill shading"
-        self._layer("Relief").add(image)
-        return image
+        shading = Group()
+        shading.label = "Hill shading"
+        for label, role, tone, alpha in (("Shadows", HILLSHADE_SHADOW_ROLE, 0.0, dark),
+                                         ("Highlights", HILLSHADE_LIGHT_ROLE, 1.0, bright * 0.5)):
+            pixels = np.full((rows, columns, 4), tone)
+            pixels[..., 3] = np.nan_to_num(alpha * strength)
+            image = themed_role(Image(pixels, x=0, y=0, width=projection.width, height=projection.height), role)
+            image.label = label
+            shading.add(image)
+        self._layer("Relief").add(shading)
+        return shading
 
 
 def _page_of(projection: Projection, source: str) -> Any:

@@ -76,15 +76,38 @@ def test_shading_faces_the_light() -> None:
 def test_hillshade_is_a_map_sized_image_clear_on_flat_ground() -> None:
     m = vs.geo.Map(bounds=BOUNDS, width=120)
     flat = m.hillshade(np.full((10, 10), 50.0), BOUNDS)
-    assert (flat.width, flat.height) == (pytest.approx(m.width), pytest.approx(m.height))
-    pixels = flat.pixels
-    assert pixels is not None and np.allclose(pixels.alpha, 0.0)
+    assert all((image.width, image.height) == (pytest.approx(m.width), pytest.approx(m.height)) for image in flat)
+    assert np.allclose(_alpha(flat, 0), 0.0) and np.allclose(_alpha(flat, 1), 0.0)
     assert list(m.layers)[1] == "Relief"
-    lit = m.hillshade(_ramp(), BOUNDS, azimuth=270, strength=1.0).to_array()
+    lit = m.hillshade(_ramp(), BOUNDS, azimuth=270, strength=1.0)
     shadowed = m.hillshade(_ramp(), BOUNDS, azimuth=90, strength=1.0)
-    assert lit[..., :3].mean() > 0.9 and shadowed.to_array()[..., :3].mean() < 0.1
-    pixels = shadowed.pixels
-    assert pixels is not None and float(np.mean(pixels.alpha)) > 0.05
+    assert _alpha(lit, 1).mean() > 0.05 and np.allclose(_alpha(lit, 0), 0.0)
+    assert _alpha(shadowed, 0).mean() > 0.05 and np.allclose(_alpha(shadowed, 1), 0.0)
+    assert [float(image.to_array()[..., :3].mean()) for image in shadowed] == [0.0, 1.0]
+
+
+def _alpha(shading: vs.Group, index: int) -> np.ndarray:
+    pixels = shading[index].pixels
+    assert pixels is not None
+    return np.asarray(pixels.alpha, dtype=float)
+
+
+@pytest.mark.parametrize("azimuth", [90.0, 270.0])
+def test_hillshade_darkens_dark_themes_and_barely_lightens_them(azimuth: float) -> None:
+    def gray(dark: bool, shaded: bool) -> float:
+        theme = vs.themes.get("default")
+        m = vs.geo.Map(bounds=BOUNDS, width=60)
+        if shaded:
+            m.hillshade(_ramp(), BOUNDS, azimuth=azimuth, exaggeration=3)
+        doc = vs.Document.from_object(m)
+        doc.theme = theme.dark if dark else theme
+        return float(np.asarray(doc.to_image().to_array(), dtype=float)[..., :3].mean())
+
+    change = gray(True, True) - gray(True, False)
+    if azimuth == 90.0:
+        assert change < 0
+    else:
+        assert 0 <= change < 0.1 * (1.0 - gray(True, False))
 
 
 def test_grids_check_their_shape_and_bounds() -> None:

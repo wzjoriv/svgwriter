@@ -20,12 +20,14 @@ __all__ = [
     "FURNITURE_ROLE",
     "LABEL_ROLE",
     "LAYER_RANKS",
+    "LEGEND_CORNERS",
     "LEGEND_NAMES",
     "LOCAL_CRS",
     "LONLAT",
     "LONLAT_NAMES",
     "MARKER_ROLE",
     "NICE_STEPS",
+    "NORTH_ARROW_CORNERS",
     "OSM_CREDIT",
     "OSM_PLACE_TAGS",
     "PANEL_ROLE",
@@ -38,6 +40,7 @@ __all__ = [
     "ROUTE_HALO_ROLE",
     "ROUTE_ROLE",
     "ROUTE_SNAP_TOLERANCE",
+    "SCALE_BAR_CORNERS",
     "TAG_KEYS",
     "TEXT_ROLE",
     "COLLECTION_TYPES",
@@ -45,6 +48,8 @@ __all__ = [
     "DEFAULT_RADIUS",
     "DEFAULT_TOLERANCE",
     "GEOMETRY_TYPES",
+    "HILLSHADE_LIGHT_ROLE",
+    "HILLSHADE_SHADOW_ROLE",
     "ID_PROPERTY",
     "LABEL_PROPERTY",
     "LINE_ROLE",
@@ -120,6 +125,15 @@ PANEL_ROLE: Final = "map.panel"
 CONTOUR_ROLE: Final = "map.contour"
 CONTOUR_MAJOR_ROLE: Final = "map.contour.major"
 CONTOUR_LABEL_ROLE: Final = "map.contour.label"
+HILLSHADE_SHADOW_ROLE: Final = "map.hillshade.shadow"
+HILLSHADE_LIGHT_ROLE: Final = "map.hillshade.light"
+
+LEGEND_CORNERS: Final = ("top_left", "bottom_left", "top_right", "bottom_right")
+"""The corners a legend given none tries; the first of equally free ones wins."""
+SCALE_BAR_CORNERS: Final = ("bottom_left", "bottom_right", "top_left", "top_right")
+"""The corners a scale bar given none tries, as :data:`LEGEND_CORNERS`."""
+NORTH_ARROW_CORNERS: Final = ("top_right", "top_left", "bottom_right", "bottom_left")
+"""The corners a north arrow given none tries, as :data:`LEGEND_CORNERS`."""
 
 ROAD_CLASSES: Final = {
     **dict.fromkeys(("motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link"), "major"),
