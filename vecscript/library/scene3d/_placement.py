@@ -54,15 +54,16 @@ class NodePlacement:
 
     @moves
     def place(self, point: Point3DLike, /, *, at: str | None = None) -> None:
-        """Move the node so its origin, or the named point *at* of its box, lands on *point*; return ``self``.
+        """Move the node so its :attr:`anchor`, or the named point *at* of its box, lands on *point*; return ``self``.
 
         Parameters
         ----------
         point : (float, float, float)
-            The target in the parent's coordinates; coordinates may be lengths (``"2cm"``).
+            The target in the parent's coordinates; coordinates may be lengths (``"2cm"``). A point read from
+            another node (``crate.top_center``) converts from that node's coordinates.
         at : str, optional
             A point name of :attr:`bbox` (``"bottom"``, ``"top_left_front"``; see
-            :meth:`BBox3D.point <vecscript.scene3d.BBox3D.point>`). Defaults to None, the origin.
+            :meth:`BBox3D.point <vecscript.scene3d.BBox3D.point>`). Defaults to None, the :attr:`anchor`.
 
         Examples
         --------
@@ -73,7 +74,9 @@ class NodePlacement:
         >>> vase.bbox.bottom, vase.bbox.top
         (1.0, 1.6)
         """
-        goal = as_point_3d(point, "target")
+        from ._spaced import convert
+
+        goal = convert(point, self.parent)
         here = np.asarray(self.position if at is None else self._point(at))
         self.translate(*(goal - here).tolist())
 
@@ -113,6 +116,7 @@ class NodePlacement:
         >>> ball.bbox.center
         Point3D(x=3.0, y=1.25, z=0.0)
         """
+        from ._spaced import convert
         from .bbox import BBox3D
         from .world import Node
 
@@ -122,9 +126,9 @@ class NodePlacement:
                 raise TypeError(f"align() needs a target that shows something, {target!r} has nothing to measure")
             goal = self._from_world(np.asarray(box.point(to or at)))
         elif isinstance(target, BBox3D):
-            goal = np.asarray(target.point(to or at))
+            goal = convert(target.point(to or at), self.parent)
         else:
-            goal = as_point_3d(target, "target")
+            goal = convert(target, self.parent)
         if self.bbox.empty:
             raise TypeError(f"align() needs a node that shows something, {self!r} has nothing to measure")
         shift = goal + as_point_3d(offset, "offset") - np.asarray(self._point(at))

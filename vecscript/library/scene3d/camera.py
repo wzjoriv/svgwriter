@@ -128,7 +128,7 @@ class Camera(Node):
         point = as_point_3d(target, "target")
         if up is not None:
             self.up = tuple(float(v) for v in as_point_3d(up, "up direction"))
-        self.t = Matrix3D.from_array(frame_at(np.asarray(self.position), point, np.asarray(self.up)))
+        self.t = Matrix3D.from_array(frame_at(self._origin(), point, np.asarray(self.up)))
         self._target = (float(point[0]) + 0.0, float(point[1]) + 0.0, float(point[2]) + 0.0)
         vars(self).pop("_target_split", None)
 
@@ -161,7 +161,7 @@ class Camera(Node):
         Point3D(x=3.0, y=0.0, z=0.0)
         """
         center = as_point_3d(self.target if target is None else target, "target")
-        radius = float(np.linalg.norm(np.asarray(self.position) - center)) if distance is None else world_length(distance, "distance")
+        radius = float(np.linalg.norm(self._origin() - center)) if distance is None else world_length(distance, "distance")
         if not radius > EPSILON:
             raise ValueError(f"orbit needs a positive distance, got {radius}")
         turn, rise = math.radians(as_degrees(azimuth, "azimuth")), math.radians(as_degrees(elevation, "elevation"))
@@ -376,7 +376,7 @@ class OrthographicCamera(Camera):
     def _fit_distance(self, across: np.ndarray, rise: np.ndarray, ahead: np.ndarray, aspect: float,
                       room: float) -> float:
         self.height = max(2.0 * float(across.max()) / aspect, 2.0 * float(rise.max())) / room or self.height
-        current = float(np.linalg.norm(np.asarray(self.position) - np.asarray(self.target)))
+        current = float(np.linalg.norm(self._origin() - np.asarray(self.target)))
         return max(current, float((self.near - ahead).max()) + EPSILON)
 
     def _view_unit(self, distance: float) -> float:
