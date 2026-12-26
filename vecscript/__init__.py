@@ -168,7 +168,7 @@ if TYPE_CHECKING:
     from .tools.project import Project
     from .tools.widgets import control, controls, explore, sweep
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 __author__ = "Josue N Rivera"
 
 globals().update({name: getattr(_aliases, name) for name in _aliases_all if name not in _aliases._LAZY})
