@@ -1,7 +1,4 @@
 {
- "docs/guides/presets.py": {
-  "reportArgumentType": 1
- },
  "scripts/devkit/config.py": {
   "reportMissingImports": 1
  },
