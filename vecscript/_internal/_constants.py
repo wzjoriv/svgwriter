@@ -64,6 +64,7 @@ __all__ = [
     "LAZY_SHAPES",
     "MATERIAL_LIBRARY",
     "MESH_FORMAT_LIBRARY",
+    "MAP_PROVIDER_LIBRARY",
     "RENDERER_3D_LIBRARY",
     "OPS_PROVIDERS",
     "SHAPE_3D_LIBRARY",
@@ -971,6 +972,8 @@ FONT_LIBRARY: Final = "vecscript.ops.typeface"
 MATERIAL_LIBRARY: Final = "vecscript.library.scene3d.materials"
 MESH_FORMAT_LIBRARY: Final = "vecscript.library.scene3d.formats"
 """The module that registers the built-in 3D model file formats of ``vs.registry.mesh_format``."""
+MAP_PROVIDER_LIBRARY: Final = "vecscript.library.geo._osm_provider"
+"""The module that registers the built-in map data provider of ``vs.registry.map_provider``."""
 RENDERER_3D_LIBRARY: Final = "vecscript.library.scene3d.renderers"
 """The module that registers the built-in 3D renderers of ``vs.registry.renderer3d``."""
 OPS_PROVIDERS: Final = MappingProxyType({"boolean": "vecscript.ops.boolean", "offset": "vecscript.ops.offset",

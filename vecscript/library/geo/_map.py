@@ -22,7 +22,7 @@ from ._constants import (
 )
 from ._crs import crs_text, transformer
 from ._features import Feature, is_map_data
-from ._map_data import Source, attribution_text, credits_of, projection_for, source_of
+from ._map_data import Source, attribution_text, projection_for, source_of
 from ._map_furniture import FurnitureMixin
 from ._map_places import PlacesMixin
 from ._map_terrain import TerrainMixin
@@ -123,6 +123,7 @@ class Map(PlacesMixin, FurnitureMixin, TerrainMixin, Layer):
         self._extra_credit = attribution
         self._roles: list[str] = []
         self._routes: list[str] = []
+        self._graphs: list[tuple[Any, str]] = []
         sources = [source_of(item) for item in data]
         if sources or bounds is not None or center is not None:
             self._settle(sources)
@@ -285,6 +286,7 @@ class Map(PlacesMixin, FurnitureMixin, TerrainMixin, Layer):
         drawn: list[tuple[str, Element]] = []
         strokes = []
         if source.graph is not None:
+            self._graphs.append((source.graph, source.crs))
             for road in roads(source.graph):
                 u, v = to_page(road.points[:, 0], road.points[:, 1])
                 strokes.append(stroke_of(np.column_stack([u, v]), road.highway, road.width))
@@ -315,8 +317,8 @@ class Map(PlacesMixin, FurnitureMixin, TerrainMixin, Layer):
         layer = self._layer(name, rank_role=_role_of_layer(kinds[0]) if kinds else first)
         for element in elements:
             layer.add(element)
-        if source.osm and "osm" not in self._credits:
-            self._credits.append("osm")
+        if source.credit is not None and source.credit not in self._credits:
+            self._credits.append(source.credit)
             self._credit()
         return layer
 
@@ -342,7 +344,7 @@ class Map(PlacesMixin, FurnitureMixin, TerrainMixin, Layer):
 
     def _credit(self) -> None:
         """Write the credits at the bottom right, again after new data needs one."""
-        text = attribution_text(credits_of(self._credits), self._extra_credit)
+        text = attribution_text(self._credits, self._extra_credit)
         self._write_credit(text)
 
 

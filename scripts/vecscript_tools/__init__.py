@@ -15,6 +15,7 @@ python scripts/dev.py vecscript inkscape-install [--dry-run] [--target DIR]
 python scripts/dev.py vecscript inkscape-menus write|check
 python scripts/dev.py vecscript theme-keys write|check
 python scripts/dev.py vecscript bundled-font [--source DIR]
+python scripts/dev.py vecscript map-seeds
 """
 
 from __future__ import annotations
@@ -45,6 +46,18 @@ def gallery() -> None:
 
     for path in [*build_gallery(), *build_demos()]:
         typer.echo(f"wrote {path.relative_to(Path.cwd()) if path.is_relative_to(Path.cwd()) else path}")
+
+
+@app.command("map-seeds")
+def map_seeds() -> None:
+    """Fetch the map data shipped with vecscript (downtown Lawrence, Massachusetts) from OpenStreetMap again.
+
+    The files in vecscript/library/geo/data seed the map providers' caches, so the docs and tests map offline.
+    """
+    from ._map_seeds import build
+
+    for path in build():
+        typer.echo(f"wrote {path} ({path.stat().st_size // 1024} KB)")
 
 
 @app.command("fetch-suite")

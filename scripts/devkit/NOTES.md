@@ -346,7 +346,7 @@ from what would be generated (vecscript output is deterministic, so this is the 
 for CI). The project root is put on `sys.path` to import `source`; without vecscript installed the command
 prints "pip install vecscript (add it to your dev extra)" and exits 2.
 
-`source` is `"package.module:function"`, a function `logo(**variant)` returning an `vecscript.Document`. The
+`source` is `"package.module:function"`, a function `logo(**variant)` returning a `vecscript.Document`. The
 variant `default` (no keyword arguments) always exists; every other variant adds `logo-<name>` files.
 
 Per variant: `logo.svg`, `logo-<size>.png` for each size, `logo.ico` (the sizes up to 256) and `logo.icns`.
@@ -524,3 +524,6 @@ For projects coming from an older copy of the devkit.
   knows `size=` fails. `tests/test_logo.py` renders every asset against the installed vecscript.
 - 1.1.2: icon PNGs ask for `pixels=(n, n)`, so they stay square whatever the logo page shape (vecscript 2.49
   reads a single int as the longer side).
+- 1.1.3: `devkit.sphinx_nav`, a Sphinx extension for Furo docs: the sidebar keeps its scroll position from page to
+  page and prefetches the page under the pointer. `import devkit` no longer imports typer (the app loads on first
+  use of `make_app`), so Sphinx can load the extension in a docs environment without the dev tools.

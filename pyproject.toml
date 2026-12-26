@@ -154,6 +154,7 @@ vecscript = [
     "_internal/_typography/fonts/*",
     "model/theme/builtin/*.toml",
     "library/*/theme.toml",
+    "library/geo/data/*.json",
     "model/layout/theme.toml",
 ]
 
