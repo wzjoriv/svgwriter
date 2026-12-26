@@ -61,15 +61,40 @@ if TYPE_CHECKING:
     import numpy.typing as npt
     import pyproj
 
+    from ._internal._enums import Strictness as Strictness
     from .document import Document
+    from .model.attributes import IRI as IRI
+    from .model.attributes import Align as Align
+    from .model.attributes import FuncIRI as FuncIRI
+    from .model.attributes import MeetOrSlice as MeetOrSlice
+    from .model.attributes import StyleSheet as StyleSheet
+    from .model.color import PaintKeyword as PaintKeyword
+    from .model.elements import EventStart as EventStart
+    from .model.elements import Motion as Motion
     from .model.elements import PathOperand
-    from .model.elements.animation import (
-        Ease,
-    )
+    from .model.elements import TextDecoration as TextDecoration
+    from .model.elements import XmlSpace as XmlSpace
+    from .model.elements.animation import Accumulate as Accumulate
+    from .model.elements.animation import Additive as Additive
+    from .model.elements.animation import AnimationFill as AnimationFill
+    from .model.elements.animation import CalcMode as CalcMode
+    from .model.elements.animation import Ease
+    from .model.elements.animation import Restart as Restart
+    from .model.elements.animation import TransformType as TransformType
     from .model.elements.core import Element
+    from .model.elements.filters import BlendMode as BlendMode
+    from .model.elements.filters import Channel as Channel
+    from .model.elements.filters import ColorMatrixType as ColorMatrixType
+    from .model.elements.filters import CompositeOperator as CompositeOperator
+    from .model.elements.filters import EdgeMode as EdgeMode
+    from .model.elements.filters import MorphologyOperator as MorphologyOperator
+    from .model.elements.filters import StandardInput as StandardInput
+    from .model.elements.filters import TransferType as TransferType
+    from .model.elements.filters import TurbulenceType as TurbulenceType
     from .model.elements.text import Character, CharacterRange
     from .model.pathdata.data import PathData
     from .model.theme import Palette, Role, Theme
+    from .model.units import Quantity as Quantity
     from .motion.video import RGBAArray, VideoBackend
     from .ops import Corner
     from .ops.typeface import Typeface
@@ -508,7 +533,8 @@ _CLASSES: dict[str, str] = {
     "Quantity": "model.units",
     "Strictness": "_internal._enums",
 }
-"""The keyword enums and value classes that annotate inputs (``vs.types.BlendMode``), loaded on first use."""
+"""The keyword enums and value classes that annotate inputs (``vs.types.BlendMode``), loaded on first use.
+Type checkers read them from the imports under ``TYPE_CHECKING``."""
 
 
 def __getattr__(name: str) -> Any:
