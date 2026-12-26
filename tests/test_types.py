@@ -162,7 +162,7 @@ def _declared_for_type_checkers() -> dict[str, str]:
             if isinstance(node, ast.If):
                 walk(node.body)
             elif isinstance(node, ast.ImportFrom):
-                declared.update({a.asname: str(node.module) for a in node.names if a.asname == a.name})
+                declared.update({a.name: str(node.module) for a in node.names if a.asname == a.name})
             elif isinstance(node, ast.AnnAssign) and isinstance(node.target, ast.Name):
                 declared[node.target.id] = ""
             elif isinstance(node, ast.ClassDef):
