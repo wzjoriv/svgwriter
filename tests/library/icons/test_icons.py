@@ -279,3 +279,12 @@ def test_an_icon_size_is_a_positive_length(size: object) -> None:
 
 def test_an_icon_size_may_be_a_length() -> None:
     assert vs.icon("heart", size=vs.mm(5))[0].get("width") == vs.mm(5)
+
+
+def test_layouts_measure_an_icon_by_its_square() -> None:
+    walk, water = vs.icon("travel.walk", size=22), vs.icon("nature.water", size=22)
+    assert walk.layout_bbox == water.layout_bbox == vs.BBox(0, 0, 22, 22)
+    assert walk.bbox.width < 22
+    row = vs.HStack(vs.Overlay(walk, padding=4), vs.Overlay(water, padding=4), gap=2)
+    assert [child.bbox.width for child in row] == [30, 30]
+    assert vs.icon("rain", size=vs.mm(6)).layout_bbox.width == pytest.approx(vs.mm(6).to_user_units())

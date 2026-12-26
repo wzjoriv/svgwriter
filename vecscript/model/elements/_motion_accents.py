@@ -23,7 +23,6 @@ from ..._internal._constants import (
     RUBBER_STEPS,
     SHAKE_DISTANCE,
     SHAKE_STEPS,
-    SIDES,
     SLIDE_DISTANCE,
     SWING_ANGLE,
     SWING_STEPS,
@@ -34,7 +33,7 @@ from ..._internal._constants import (
 from ..._internal._numbers import format_number
 from ..._internal._page import split_length
 from ..theme.theme import motion_defaults
-from ._motion_transform import TransformPresets, _deferred, timing
+from ._motion_transform import TransformPresets, _deferred, side_direction, timing
 from .animation import AnimateTransform
 
 if TYPE_CHECKING:
@@ -249,6 +248,7 @@ class AccentPresets(TransformPresets):
         >>> [child.get("from") for child in card.children]
         ['0 10', 0]
         """
+        side_direction(side, "drift_in")
         motion = self._motion()
         motion.slide_in(side, duration, distance=distance, begin=begin, freeze=freeze, ease=ease)
         return motion.fade_in(duration, begin=begin, freeze=freeze, ease=ease)
@@ -281,6 +281,7 @@ class AccentPresets(TransformPresets):
         ['0 -10', 0]
         """
         motion = self._motion()
+        side_direction(side, "drift_out")
         motion.slide_out(side, duration, distance=distance, begin=begin, freeze=freeze, ease=ease)
         return motion.fade_out(duration, begin=begin, freeze=freeze, ease=ease)
 
@@ -313,7 +314,7 @@ class AccentPresets(TransformPresets):
         '50 0'
         """
         duration, ease = motion_defaults(self.element, duration, ease)
-        dx, dy = SIDES[side]
+        dx, dy = side_direction(side, "slide_out")
         far, late = split_length(distance, self.element)
         return self._transform("translate", "0 0", f"{dx * far:g} {dy * far:g}", duration, begin, repeat, freeze,
                                ease, {"to": [[(dx * far, dx * late), (dy * far, dy * late)]]})

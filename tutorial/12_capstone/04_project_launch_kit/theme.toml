@@ -1,0 +1,20 @@
+# The Tideline brand: change the hue and every color follows.
+name = "tideline"
+label = "Tideline"
+
+[brand]
+name = "Tideline"
+tagline = "Small habits, steady tides"
+site = "tideline.example"
+hue = 250
+
+[palette]
+primary = "=oklch(0.55, 0.15, {brand.hue})"
+accent = "=oklch(0.80, 0.14, {brand.hue} + 140)"
+background = "=oklch(0.98, 0.012, {brand.hue})"
+ink = "=oklch(0.27, 0.06, {brand.hue})"
+on_primary = "=readable({palette.primary})"
+on_accent = "=readable({palette.accent})"
+
+[fonts]
+family = "Helvetica, Arial, sans-serif"

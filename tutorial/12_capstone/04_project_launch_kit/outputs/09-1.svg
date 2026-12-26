@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="448" height="119.2788" viewBox="-12 -12 448 119.2788" version="1.1" font-family="Helvetica, Arial, sans-serif">
+  <style id="s8d05e0_vecscript-theme" type="text/css" vecscript:sheet-theme="tideline">.s8d05e0_role-lettering { fill:#1f2933 }</style>
+  <g vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]},{&quot;$child&quot;:[3]},{&quot;$child&quot;:[4]}],&quot;gap&quot;:16}" vecscript:hash="5458e45ded1cc096">
+    <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="70472cf851ea5a6c">
+      <g>
+        <svg width="72" height="72" viewBox="0 0 72 72">
+          <rect x="0" y="0" width="72" height="72" rx="17.28" fill="#b7445d"/>
+          <path d="M0 0 C4.2781 -5.76 5.8019 -5.76 10.08 0 C14.3581 5.76 15.8819 5.76 20.16 0 C24.4381 -5.76 25.9619 -5.76 30.24 0 C34.5181 5.76 36.0419 5.76 40.32 0" style="fill:none;stroke:white;stroke-linecap:round;stroke-width:5.4" transform="translate(15.84 43.2)" fill="none" stroke="white" stroke-linecap="round" stroke-width="5.4"/>
+          <path d="M0 0 C4.2781 -5.76 5.8019 -5.76 10.08 0 C14.3581 5.76 15.8819 5.76 20.16 0 C24.4381 -5.76 25.9619 -5.76 30.24 0 C34.5181 5.76 36.0419 5.76 40.32 0" style="fill:none;stroke:white;stroke-linecap:round;stroke-width:5.4" transform="translate(15.84 57.6)" fill="none" stroke="white" stroke-linecap="round" stroke-width="5.4"/>
+          <circle cx="0" cy="0" r="7.92" fill="#75d78d" transform="translate(50.4 21.6)"/>
+        </svg>
+      </g>
+      <text font-size="13" transform="translate(26.1707 92.3525)" class="s8d05e0_role-lettering" fill="#1f2933">10&#176;</text>
+    </g>
+    <g transform="translate(88)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="318ac770f951d0fd">
+      <g>
+        <svg width="72" height="72" viewBox="0 0 72 72">
+          <rect x="0" y="0" width="72" height="72" rx="17.28" fill="#a35f00"/>
+          <path d="M0 0 C4.2781 -5.76 5.8019 -5.76 10.08 0 C14.3581 5.76 15.8819 5.76 20.16 0 C24.4381 -5.76 25.9619 -5.76 30.24 0 C34.5181 5.76 36.0419 5.76 40.32 0" style="fill:none;stroke:white;stroke-linecap:round;stroke-width:5.4" transform="translate(15.84 43.2)" fill="none" stroke="white" stroke-linecap="round" stroke-width="5.4"/>
+          <path d="M0 0 C4.2781 -5.76 5.8019 -5.76 10.08 0 C14.3581 5.76 15.8819 5.76 20.16 0 C24.4381 -5.76 25.9619 -5.76 30.24 0 C34.5181 5.76 36.0419 5.76 40.32 0" style="fill:none;stroke:white;stroke-linecap:round;stroke-width:5.4" transform="translate(15.84 57.6)" fill="none" stroke="white" stroke-linecap="round" stroke-width="5.4"/>
+          <circle cx="0" cy="0" r="7.92" fill="#00d5ef" transform="translate(50.4 21.6)"/>
+        </svg>
+      </g>
+      <text font-size="13" transform="translate(26.1707 92.3525)" class="s8d05e0_role-lettering" fill="#1f2933">70&#176;</text>
+    </g>
+    <g transform="translate(176)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="84c6b6a4b284880b">
+      <g>
+        <svg width="72" height="72" viewBox="0 0 72 72">
+          <rect x="0" y="0" width="72" height="72" rx="17.28" fill="#05893e"/>
+          <path d="M0 0 C4.2781 -5.76 5.8019 -5.76 10.08 0 C14.3581 5.76 15.8819 5.76 20.16 0 C24.4381 -5.76 25.9619 -5.76 30.24 0 C34.5181 5.76 36.0419 5.76 40.32 0" style="fill:none;stroke:black;stroke-linecap:round;stroke-width:5.4" transform="translate(15.84 43.2)" fill="none" stroke="black" stroke-linecap="round" stroke-width="5.4"/>
+          <path d="M0 0 C4.2781 -5.76 5.8019 -5.76 10.08 0 C14.3581 5.76 15.8819 5.76 20.16 0 C24.4381 -5.76 25.9619 -5.76 30.24 0 C34.5181 5.76 36.0419 5.76 40.32 0" style="fill:none;stroke:black;stroke-linecap:round;stroke-width:5.4" transform="translate(15.84 57.6)" fill="none" stroke="black" stroke-linecap="round" stroke-width="5.4"/>
+          <circle cx="0" cy="0" r="7.92" fill="#bdaeff" transform="translate(50.4 21.6)"/>
+        </svg>
+      </g>
+      <text font-size="13" transform="translate(22.5557 92.3525)" class="s8d05e0_role-lettering" fill="#1f2933">150&#176;</text>
+    </g>
+    <g transform="translate(264)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="88b5f6bc86ae42ac">
+      <g>
+        <svg width="72" height="72" viewBox="0 0 72 72">
+          <rect x="0" y="0" width="72" height="72" rx="17.28" fill="#0f74c5"/>
+          <path d="M0 0 C4.2781 -5.76 5.8019 -5.76 10.08 0 C14.3581 5.76 15.8819 5.76 20.16 0 C24.4381 -5.76 25.9619 -5.76 30.24 0 C34.5181 5.76 36.0419 5.76 40.32 0" style="fill:none;stroke:white;stroke-linecap:round;stroke-width:5.4" transform="translate(15.84 43.2)" fill="none" stroke="white" stroke-linecap="round" stroke-width="5.4"/>
+          <path d="M0 0 C4.2781 -5.76 5.8019 -5.76 10.08 0 C14.3581 5.76 15.8819 5.76 20.16 0 C24.4381 -5.76 25.9619 -5.76 30.24 0 C34.5181 5.76 36.0419 5.76 40.32 0" style="fill:none;stroke:white;stroke-linecap:round;stroke-width:5.4" transform="translate(15.84 57.6)" fill="none" stroke="white" stroke-linecap="round" stroke-width="5.4"/>
+          <circle cx="0" cy="0" r="7.92" fill="#ff9a88" transform="translate(50.4 21.6)"/>
+        </svg>
+      </g>
+      <text font-size="13" transform="translate(22.5557 92.3525)" class="s8d05e0_role-lettering" fill="#1f2933">250&#176;</text>
+    </g>
+    <g transform="translate(352)" vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:8,&quot;align&quot;:&quot;center&quot;}" vecscript:hash="988d4b005c481551">
+      <g>
+        <svg width="72" height="72" viewBox="0 0 72 72">
+          <rect x="0" y="0" width="72" height="72" rx="17.28" fill="#8c54b2"/>
+          <path d="M0 0 C4.2781 -5.76 5.8019 -5.76 10.08 0 C14.3581 5.76 15.8819 5.76 20.16 0 C24.4381 -5.76 25.9619 -5.76 30.24 0 C34.5181 5.76 36.0419 5.76 40.32 0" style="fill:none;stroke:white;stroke-linecap:round;stroke-width:5.4" transform="translate(15.84 43.2)" fill="none" stroke="white" stroke-linecap="round" stroke-width="5.4"/>
+          <path d="M0 0 C4.2781 -5.76 5.8019 -5.76 10.08 0 C14.3581 5.76 15.8819 5.76 20.16 0 C24.4381 -5.76 25.9619 -5.76 30.24 0 C34.5181 5.76 36.0419 5.76 40.32 0" style="fill:none;stroke:white;stroke-linecap:round;stroke-width:5.4" transform="translate(15.84 57.6)" fill="none" stroke="white" stroke-linecap="round" stroke-width="5.4"/>
+          <circle cx="0" cy="0" r="7.92" fill="#e1b942" transform="translate(50.4 21.6)"/>
+        </svg>
+      </g>
+      <text font-size="13" transform="translate(22.5557 92.3525)" class="s8d05e0_role-lettering" fill="#1f2933">310&#176;</text>
+    </g>
+  </g>
+</svg>

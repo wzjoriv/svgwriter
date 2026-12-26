@@ -148,3 +148,38 @@ def test_a_page_named_like_an_id_it_draws_keeps_one_holder_of_each_id(tmp_path: 
         assert circle is not None
         gradient = str(circle.get("fill")).removeprefix("url(#").removesuffix(")")
         assert circle.get("id") != symbol.get("id") and symbol.find(f".//*[@id='{gradient}']") is not None
+
+
+SCENES = '''
+import vecscript as vs
+
+
+class Intro(vs.video.Scene):
+    width, height, fps, duration = 40, 20, 4, 0.5
+
+    def build(self, doc):
+        doc.rect(0, 0, 40, 20, fill="navy")
+
+
+def sheet(doc):
+    doc.rect(0, 0, 40, 20, fill="gold")
+    return doc.fit_to_content()
+
+
+outputs = {"sheet": sheet, "promo": Intro}
+'''
+
+
+def test_a_scene_in_a_dict_goes_by_its_key_and_takes_page_tables(tmp_path: Path) -> None:
+    manifest = ('[project]\nname = "kit"\nentry = "main:outputs"\n[outputs]\nformats = ["svg", "png", "gif"]\n'
+                '[outputs.pages."*"]\nformats = ["svg"]\n[outputs.pages.promo]\nformats = ["gif", "png"]\n'
+                'png = { pixels = 80 }\n')
+    written = sorted(path.name for path in _project(tmp_path, manifest, SCENES).build())
+    assert written == ["kit-promo.gif", "kit-promo.png", "kit-sheet.svg"]
+    assert _png_size(tmp_path / "output" / "kit-promo.png") == (80, 40)
+
+
+def test_a_scene_without_page_tables_takes_every_format(tmp_path: Path) -> None:
+    manifest = '[project]\nname = "kit"\nentry = "main:outputs"\n[outputs]\nformats = ["svg", "gif"]\n'
+    written = sorted(path.name for path in _project(tmp_path, manifest, SCENES).build())
+    assert written == ["kit-promo.gif", "kit-promo.svg", "kit-sheet.gif", "kit-sheet.svg"]

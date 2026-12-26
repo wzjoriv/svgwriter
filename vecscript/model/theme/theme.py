@@ -57,7 +57,7 @@ from ._recipes import (
 from ._resolve import PAINTS, check_role_name, flatten_roles, resolve_role, role_source
 from ._standard import flat_table, standard
 from ._tables import LazyRoles, LazySpecials, RoleTables
-from ._typed import resolve_typed
+from ._typed import reference_lookup, resolve_typed
 from ._validate import renamed_role, role_hint
 from .data import ThemeData
 from .fonts import Fonts
@@ -367,7 +367,6 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         sources = palette.sources if isinstance(palette, Palette) else palette or {}
         object.__setattr__(self, "_name", str(name))
         object.__setattr__(self, "_label", None if label is None else str(label))
-        object.__setattr__(self, "_palette", Palette(merged_sources(base.palette, sources)))
         object.__setattr__(self, "_fonts", fonts if fonts is not None else Fonts())
         object.__setattr__(self, "_resolving", Resolving())
         own = {key: check_data(key, value) for key, value in flat_data(data or {}).items() if value is not None}
@@ -379,6 +378,8 @@ class Theme(ThemeKeys, ThemeFiles, Pictured):
         object.__setattr__(self, "_dimensions", None)
         object.__setattr__(self, "_motion_sources", MappingProxyType({**base.motion, **(motion or {})}))
         object.__setattr__(self, "_motion", None)
+        object.__setattr__(self, "_palette", None)
+        object.__setattr__(self, "_palette", Palette._linked(merged_sources(base.palette, sources), reference_lookup(self, "palette")))
         object.__setattr__(self, "_dimensions", MappingProxyType(resolve_typed(self, "dimensions")))
         object.__setattr__(self, "_motion", MappingProxyType(resolve_typed(self, "motion")))
         for key in own:

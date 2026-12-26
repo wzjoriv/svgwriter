@@ -14,7 +14,7 @@ from ..._internal._generation import generation, set_generation
 from ..._internal._numbers import is_real
 from ..._internal._parts import Parts, adopt, part_map
 from ...model.elements import Element, Group, Symbol, Use
-from ._constants import BOARD, GRID, LINK, NAME, PART, STYLE, SYMBOL_PREFIX, VARIANT_SUFFIX
+from ._constants import BOARD, GRID, LINK, NAME, PART, SIDE, STYLE, SYMBOL_PREFIX, VARIANT_SUFFIX
 from ._registry import ICONS, IconDrawing
 
 if TYPE_CHECKING:
@@ -122,6 +122,16 @@ class Icon(Group):
         """The box of the drawing the ``<use>`` shows, and of any other children."""
         with self._drawing_in():
             return super()._local_bbox()
+
+    def _layout_bbox(self) -> BBox | None:
+        """The icon's square, *size* wide and tall, so icons of one size line up in a layout whatever they draw."""
+        side = self.__dict__.get(SIDE)
+        if side is None:
+            return super()._layout_bbox()
+        from ...model.pathdata.data import BBox
+
+        corners = ((0.0, 0.0), (side, 0.0), (0.0, side), (side, side))
+        return BBox.from_points(self.matrix.map(x, y) for x, y in corners)
 
     def _visual_bbox(self) -> BBox | None:
         """The painted box, the drawing's strokes taking this icon's style."""
@@ -256,6 +266,7 @@ def icon(name: str, size: LengthLike = GRID, *, filled: bool = False, **properti
         style["stroke"] = STYLE["stroke"]
     holder = Icon(**style)
     cast("dict[str, Any]", holder.__dict__)[NAME] = full
+    cast("dict[str, Any]", holder.__dict__)[SIDE] = float(size) if is_real(size) else size.to_user_units()  # type: ignore[union-attr, arg-type]
     solid = filled and _takes_filled(draw)
     link = _symbol(full, draw, solid).clone(linked=True)
     if size != GRID:

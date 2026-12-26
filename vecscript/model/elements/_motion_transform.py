@@ -32,7 +32,7 @@ if TYPE_CHECKING:
     from ._motion import Motion
     from .core import Element
 
-__all__ = ["TransformPresets", "timing"]
+__all__ = ["TransformPresets", "side_direction", "timing"]
 
 
 def _pair(x: float, y: float) -> str:
@@ -563,7 +563,7 @@ class TransformPresets:
                  ease: EaseLike | None = None) -> Motion:
         """Arrive from *distance* units toward a side (``left``, ``right``, ``top``, ``bottom``)."""
         duration, ease = motion_defaults(self.element, duration, ease)
-        dx, dy = SIDES[side]
+        dx, dy = side_direction(side, "slide_in")
         far, late = split_length(distance, self.element)
         return self._transform("translate", f"{dx * far:g} {dy * far:g}", "0 0", duration, begin, repeat,
                                freeze, ease, {"from": [[(dx * far, dx * late), (dy * far, dy * late)]]})
@@ -641,3 +641,11 @@ class TransformPresets:
         return self._add(_deferred(AnimateTransform("translate", attribute_name="transform", values=f"0 0;0 {far:g};0 0",
                                                     additive="sum", **timing(duration, begin, repeat, False, ease)),
                                    {"values": rows}))
+
+
+def side_direction(side: object, preset: str) -> tuple[float, float]:
+    """The unit step toward *side* (``"left"``, ``"right"``, ``"top"``, ``"bottom"``) for the motion *preset*."""
+    if isinstance(side, str) and side in SIDES:
+        return SIDES[side]
+    hint = f"; the side comes first, as in {preset}('left', {side!r})" if isinstance(side, (int, float)) else ""
+    raise ValueError(f"{preset}: side must be one of {', '.join(map(repr, SIDES))}, got {side!r}{hint}")

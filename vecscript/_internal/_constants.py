@@ -990,7 +990,8 @@ MAP_PROVIDER_LIBRARY: Final = "vecscript.library.geo._osm_provider"
 RENDERER_3D_LIBRARY: Final = "vecscript.library.scene3d.renderers"
 """The module that registers the built-in 3D renderers of ``vs.registry.renderer3d``."""
 OPS_PROVIDERS: Final = MappingProxyType({"boolean": "vecscript.ops.boolean", "offset": "vecscript.ops.offset",
-                                         "silhouette": "vecscript.ops.silhouette",
+                                         "silhouette": "vecscript.ops.silhouette", "measure": "vecscript.ops.measure",
+                                         "path_effects": "vecscript.ops._path_effects",
                                          "css_filters": "vecscript.ops._filters._css_functions"})
 """The ops module behind each element method or render step that a lower layer reaches by name (DESIGN/structure.md rule 5)."""
 """The module that registers the built-in materials of ``vs.registry.material``."""

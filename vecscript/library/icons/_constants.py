@@ -18,6 +18,7 @@ __all__ = [
     "PREVIEW_SIZE",
     "SAMPLES",
     "SHAPES_SET",
+    "SIDE",
     "STROKE",
     "STYLE",
     "SYMBOL_PREFIX",
@@ -45,6 +46,8 @@ PART: Final = "_icon_part"
 """Instance field naming the part an element of an icon is."""
 BOARD: Final = "_icon_board"
 """Instance field keeping the drawing an :class:`Icon` measures in place of its ``<use>``."""
+SIDE: Final = "_icon_side"
+"""Instance field holding an :class:`Icon`'s width and height in user units: the square layouts measure it by."""
 LINK: Final = "_icon_link"
 """Instance field marking the ``<use>`` through which an :class:`Icon` shows its symbol."""
 SYMBOL_PREFIX: Final = "icon-"

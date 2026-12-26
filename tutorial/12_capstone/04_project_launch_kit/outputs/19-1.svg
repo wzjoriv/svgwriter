@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:vecscript="https://wzjoriv.github.io/vecscript/ns/2" width="800" height="315.55" viewBox="0 0 800 315.55" version="1.1" vecscript:document-theme="tideline">
+  <style id="s85bff3_vecscript-theme" type="text/css" vecscript:sheet-theme="tideline">.s85bff3_role-chart-axis { fill:none;stroke:#545d66;stroke-width:1px }
+.s85bff3_role-chart-grid { fill:none;stroke:#b3bbc2;stroke-width:1px }
+.s85bff3_role-chart-tick { fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s85bff3_role-chart-label { fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s85bff3_role-chart-value { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s85bff3_role-chart-title { fill:#1f2933;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:18px;font-weight:700 }
+.s85bff3_role-chart-subtitle { fill:#545d66;stroke:none;font-family:Helvetica, Arial, sans-serif;font-size:11px;font-weight:400 }
+.s85bff3_role-chart-series-1 { fill:#0f74c5;stroke:none }
+.s85bff3_role-chart-line-1 { fill:none;stroke:#0f74c5;stroke-width:2px;stroke-linejoin:round;stroke-linecap:round }
+.s85bff3_role-chart-highlight { fill:#ff9a88;stroke:none }
+.s85bff3_role-chart-dim { fill:#b3bbc2;stroke:none }
+.s85bff3_role-chart-edge { stroke:#f3f9ff;stroke-width:1.5px }</style>
+  <g vecscript:component="vstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[1]},{&quot;$child&quot;:[2]}],&quot;padding&quot;:24,&quot;fill&quot;:{&quot;$color&quot;:[0.9513057837504134,0.97757530870303,1.0,1.0],&quot;name&quot;:null},&quot;gap&quot;:14}" vecscript:hash="442eeebcf871242a">
+    <rect x="0" y="0" width="800" height="315.55" fill="#f3f9ff"/>
+    <g transform="translate(24 24)" vecscript:component="charts.title" vecscript:params="{&quot;title&quot;:&quot;Eight weeks of beta&quot;,&quot;subtitle&quot;:&quot;610 testers, rated 4.8&quot;,&quot;width&quot;:null,&quot;text_align&quot;:&quot;start&quot;}" vecscript:hash="13bc60b263df3750">
+      <text x="0" y="15.3" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="18px" font-weight="700" class="s85bff3_role-chart-title">Eight weeks of beta</text>
+      <text x="0" y="30.8" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-subtitle">610 testers, rated 4.8</text>
+    </g>
+    <g transform="translate(24 71.55)" vecscript:component="hstack" vecscript:params="{&quot;children&quot;:[{&quot;$child&quot;:[0]},{&quot;$child&quot;:[1]}],&quot;gap&quot;:32}" vecscript:hash="11524faf8a32d15d">
+      <g vecscript:component="charts.bar" vecscript:params="{&quot;data&quot;:{&quot;W1&quot;:120,&quot;W2&quot;:180,&quot;W3&quot;:260,&quot;W4&quot;:310,&quot;W5&quot;:395,&quot;W6&quot;:450,&quot;W7&quot;:520,&quot;W8&quot;:610},&quot;labels&quot;:null,&quot;width&quot;:360,&quot;height&quot;:220,&quot;direction&quot;:&quot;vertical&quot;,&quot;stacked&quot;:false,&quot;highlight&quot;:&quot;W8&quot;,&quot;values&quot;:true,&quot;value_scale&quot;:&quot;linear&quot;,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:&quot;Testers&quot;,&quot;ticks&quot;:5,&quot;label_every&quot;:null,&quot;colors&quot;:null}" vecscript:hash="81073078baa881a7">
+        <g transform="translate(43.353 203)">
+          <text x="19.1654" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">W1</text>
+          <text x="57.4963" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">W2</text>
+          <text x="95.8272" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">W3</text>
+          <text x="134.1581" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">W4</text>
+          <text x="172.4889" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">W5</text>
+          <text x="210.8198" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">W6</text>
+          <text x="249.1507" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">W7</text>
+          <text x="287.4815" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">W8</text>
+        </g>
+        <g transform="translate(43.353 17.6)">
+          <line x1="0" y1="185.4" x2="306.647" y2="185.4" fill="none" stroke="#b3bbc2" stroke-width="1px" class="s85bff3_role-chart-grid"/>
+          <line x1="0" y1="139.05" x2="306.647" y2="139.05" fill="none" stroke="#b3bbc2" stroke-width="1px" class="s85bff3_role-chart-grid"/>
+          <line x1="0" y1="92.7" x2="306.647" y2="92.7" fill="none" stroke="#b3bbc2" stroke-width="1px" class="s85bff3_role-chart-grid"/>
+          <line x1="0" y1="46.35" x2="306.647" y2="46.35" fill="none" stroke="#b3bbc2" stroke-width="1px" class="s85bff3_role-chart-grid"/>
+          <line x1="0" y1="0" x2="306.647" y2="0" fill="none" stroke="#b3bbc2" stroke-width="1px" class="s85bff3_role-chart-grid"/>
+          <text x="-6" y="189.25" text-anchor="end" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">0</text>
+          <text x="-6" y="142.9" text-anchor="end" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">200</text>
+          <text x="-6" y="96.55" text-anchor="end" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">400</text>
+          <text x="-6" y="50.2" text-anchor="end" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">600</text>
+          <text x="-6" y="3.85" text-anchor="end" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">800</text>
+          <text x="-33.453" y="92.7" text-anchor="middle" transform="rotate(-90 -33.453 92.7)" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-label">Testers</text>
+        </g>
+        <g>
+          <rect x="48.1444" y="175.19" width="28.7482" height="27.81" rx="2" fill="#b3bbc2" stroke="none" class="s85bff3_role-chart-dim"/>
+          <rect x="86.4753" y="161.285" width="28.7482" height="41.715" rx="2" fill="#b3bbc2" stroke="none" class="s85bff3_role-chart-dim"/>
+          <rect x="124.8061" y="142.745" width="28.7482" height="60.255" rx="2" fill="#b3bbc2" stroke="none" class="s85bff3_role-chart-dim"/>
+          <rect x="163.137" y="131.1575" width="28.7482" height="71.8425" rx="2" fill="#b3bbc2" stroke="none" class="s85bff3_role-chart-dim"/>
+          <rect x="201.4679" y="111.4588" width="28.7482" height="91.5413" rx="2" fill="#b3bbc2" stroke="none" class="s85bff3_role-chart-dim"/>
+          <rect x="239.7987" y="98.7125" width="28.7482" height="104.2875" rx="2" fill="#b3bbc2" stroke="none" class="s85bff3_role-chart-dim"/>
+          <rect x="278.1296" y="82.49" width="28.7482" height="120.51" rx="2" fill="#b3bbc2" stroke="none" class="s85bff3_role-chart-dim"/>
+          <rect x="316.4605" y="61.6325" width="28.7482" height="141.3675" rx="2" fill="#ff9a88" stroke="none" class="s85bff3_role-chart-highlight"/>
+          <line x1="43.353" y1="203" x2="350" y2="203" fill="none" stroke="#545d66" stroke-width="1px" class="s85bff3_role-chart-axis"/>
+          <text x="62.5185" y="171.19" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-value">120</text>
+          <text x="100.8493" y="157.285" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-value">180</text>
+          <text x="139.1802" y="138.745" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-value">260</text>
+          <text x="177.5111" y="127.1575" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-value">310</text>
+          <text x="215.8419" y="107.4588" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-value">395</text>
+          <text x="254.1728" y="94.7125" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-value">450</text>
+          <text x="292.5037" y="78.49" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-value">520</text>
+          <text x="330.8346" y="57.6325" text-anchor="middle" fill="#1f2933" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-value">610</text>
+        </g>
+      </g>
+      <g transform="translate(392)" vecscript:component="charts.line" vecscript:params="{&quot;data&quot;:{&quot;still using it (%)&quot;:[100,86,79,75,73,72,71,71]},&quot;x&quot;:null,&quot;labels&quot;:[&quot;W1&quot;,&quot;W2&quot;,&quot;W3&quot;,&quot;W4&quot;,&quot;W5&quot;,&quot;W6&quot;,&quot;W7&quot;,&quot;W8&quot;],&quot;width&quot;:360,&quot;height&quot;:220,&quot;markers&quot;:true,&quot;curve&quot;:&quot;linear&quot;,&quot;highlight&quot;:null,&quot;values&quot;:false,&quot;value_scale&quot;:&quot;linear&quot;,&quot;format&quot;:null,&quot;x_label&quot;:null,&quot;y_label&quot;:null,&quot;ticks&quot;:5,&quot;label_every&quot;:null,&quot;colors&quot;:null}" vecscript:hash="80db966aac93e2a5">
+        <g transform="translate(24.353 203)">
+          <text x="20.3529" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">W1</text>
+          <text x="61.0588" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">W2</text>
+          <text x="101.7647" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">W3</text>
+          <text x="142.4706" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">W4</text>
+          <text x="183.1764" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">W5</text>
+          <text x="223.8823" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">W6</text>
+          <text x="264.5882" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">W7</text>
+          <text x="305.294" y="14.8" text-anchor="middle" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">W8</text>
+        </g>
+        <g transform="translate(24.353 7.7)">
+          <line x1="0" y1="195.3" x2="325.647" y2="195.3" fill="none" stroke="#b3bbc2" stroke-width="1px" class="s85bff3_role-chart-grid"/>
+          <line x1="0" y1="130.2" x2="325.647" y2="130.2" fill="none" stroke="#b3bbc2" stroke-width="1px" class="s85bff3_role-chart-grid"/>
+          <line x1="0" y1="65.1" x2="325.647" y2="65.1" fill="none" stroke="#b3bbc2" stroke-width="1px" class="s85bff3_role-chart-grid"/>
+          <line x1="0" y1="0" x2="325.647" y2="0" fill="none" stroke="#b3bbc2" stroke-width="1px" class="s85bff3_role-chart-grid"/>
+          <text x="-6" y="199.15" text-anchor="end" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">70</text>
+          <text x="-6" y="134.05" text-anchor="end" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">80</text>
+          <text x="-6" y="68.95" text-anchor="end" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">90</text>
+          <text x="-6" y="3.85" text-anchor="end" fill="#545d66" stroke="none" font-family="Helvetica, Arial, sans-serif" font-size="11px" font-weight="400" class="s85bff3_role-chart-tick">100</text>
+        </g>
+        <g>
+          <path d="M44.71 7.7 L85.41 98.84 L126.12 144.41 L166.82 170.45 L207.53 183.47 L248.24 189.98 L288.94 196.49 L329.65 196.49" fill="none" stroke="#0f74c5" stroke-width="2px" stroke-linejoin="round" stroke-linecap="round" class="s85bff3_role-chart-line-1"/>
+          <circle cx="44.706" cy="7.7" r="3.5" fill="#0f74c5" stroke="#f3f9ff" class="s85bff3_role-chart-series-1 s85bff3_role-chart-edge" stroke-width="1.5px"/>
+          <circle cx="85.4118" cy="98.84" r="3.5" fill="#0f74c5" stroke="#f3f9ff" class="s85bff3_role-chart-series-1 s85bff3_role-chart-edge" stroke-width="1.5px"/>
+          <circle cx="126.1177" cy="144.41" r="3.5" fill="#0f74c5" stroke="#f3f9ff" class="s85bff3_role-chart-series-1 s85bff3_role-chart-edge" stroke-width="1.5px"/>
+          <circle cx="166.8236" cy="170.45" r="3.5" fill="#0f74c5" stroke="#f3f9ff" class="s85bff3_role-chart-series-1 s85bff3_role-chart-edge" stroke-width="1.5px"/>
+          <circle cx="207.5294" cy="183.47" r="3.5" fill="#0f74c5" stroke="#f3f9ff" class="s85bff3_role-chart-series-1 s85bff3_role-chart-edge" stroke-width="1.5px"/>
+          <circle cx="248.2353" cy="189.98" r="3.5" fill="#0f74c5" stroke="#f3f9ff" class="s85bff3_role-chart-series-1 s85bff3_role-chart-edge" stroke-width="1.5px"/>
+          <circle cx="288.9412" cy="196.49" r="3.5" fill="#0f74c5" stroke="#f3f9ff" class="s85bff3_role-chart-series-1 s85bff3_role-chart-edge" stroke-width="1.5px"/>
+          <circle cx="329.6471" cy="196.49" r="3.5" fill="#0f74c5" stroke="#f3f9ff" class="s85bff3_role-chart-series-1 s85bff3_role-chart-edge" stroke-width="1.5px"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

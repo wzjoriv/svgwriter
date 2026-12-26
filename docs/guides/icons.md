@@ -15,7 +15,9 @@ doc
 ```
 
 An icon is a group whose top left corner is at the origin, so place it like any element: in a stack or grid,
-`right_of(...)`, `place(...)` or `align(...)` ([Place, transform and measure](geometry.md)).
+`right_of(...)`, `place(...)` or `align(...)` ([Place, transform and measure](geometry.md)). Layouts measure it by
+its whole square, *size* wide and tall, so icons of one size line up and space evenly however much of the grid
+they draw on; `icon.bbox` is still the box of what is drawn.
 
 ## Every icon
 

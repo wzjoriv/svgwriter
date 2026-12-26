@@ -122,12 +122,9 @@ def stroke_outline(item: Item) -> PathData:
     >>> stroke_outline(flatten(doc).items[0]).bbox
     BBox(x=0.0, y=9.0, width=20.0, height=2.0)
     """
-    from ....ops import dash, stroked
+    from ...._internal._flat._flatten import stroke_area
 
-    data = dash(item.data, *item.dashes, offset=item.dash_offset) if item.dashes else item.data
-    cap = item.linecap if item.linecap in ("butt", "round", "square") else "butt"
-    join = item.linejoin if item.linejoin in ("miter", "round", "bevel") else "miter"
-    return stroked(data, item.stroke_width, cap=cap, join=join, miter_limit=item.miter_limit)  # type: ignore[arg-type]
+    return stroke_area(item)
 
 
 def picture(image: Image, matrix: Matrix, to_user: Matrix) -> Image:

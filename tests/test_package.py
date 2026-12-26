@@ -186,17 +186,28 @@ def test_examples_exist() -> None:
     assert len(EXAMPLES) >= 3
 
 
+PROJECT_LESSON_FILES = {"vecscript.toml", "theme.toml", ".gitignore"}
+PROJECT_LESSON_FOLDERS = {"components"}
+
+
 @pytest.mark.parametrize("script", EXAMPLES, ids=lambda script: f"{script.parent.parent.name}/{script.parent.name}")
 def test_lesson_folder_holds_only_its_files(script: Path) -> None:
-    """A lesson keeps its inputs in assets/ and its pictures in outputs/, beside its script, notebook and README."""
+    """A lesson keeps its inputs in assets/ and its pictures in outputs/, beside its script, notebook and README.
+
+    A lesson that is itself a project (it has a ``vecscript.toml``) also keeps the project's own files.
+    """
     git = shutil.which("git")
     if git is None or not (ROOT / ".git").exists():
         pytest.skip("needs a git checkout")
     result = subprocess.run([git, "ls-files", "--", "."], cwd=script.parent, capture_output=True, text=True,
                             check=True)
     allowed = {script.name, script.with_suffix(".ipynb").name, "README.md"}
+    folders = {"assets", "outputs"}
+    if (script.parent / "vecscript.toml").exists():
+        allowed |= PROJECT_LESSON_FILES
+        folders |= PROJECT_LESSON_FOLDERS
     stray = {name for name in result.stdout.splitlines()
-             if name not in allowed and name.split("/")[0] not in ("assets", "outputs")}
+             if name not in allowed and name.split("/")[0] not in folders}
     assert not stray, f"{script.parent.name}: move {sorted(stray)} into assets/"
 
 

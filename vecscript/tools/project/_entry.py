@@ -173,12 +173,13 @@ def load_object(config: ProjectConfig) -> object:
 
 
 def items_of(config: ProjectConfig, value: object) -> list[Item]:
-    """The entry object as a list of page functions and scenes; a dict names each page (:class:`NamedPage`) and
-    each font (:class:`FontPage`)."""
+    """The entry object as a list of page functions and scenes; a dict names each page (:class:`NamedPage`), each
+    font (:class:`FontPage`) and each scene (its outputs and ``[outputs.pages]`` name are the key)."""
     from ...library.fonts import FontBuilder
 
     if isinstance(value, Mapping):
         items: list[Any] = [FontPage(str(name), item) if isinstance(item, FontBuilder)
+                            else _named_scene(str(name), item) if _is_scene(item)
                             else NamedPage(str(name), item) if callable(item) and not isinstance(item, type) else item
                             for name, item in value.items()]
     else:
@@ -222,3 +223,15 @@ def register_fonts(config: ProjectConfig) -> list[str]:
         return []
     _FONTS.add(key)
     return FONTS(files, replace=True)
+
+
+def _is_scene(item: object) -> bool:
+    return isinstance(item, Scene) or isinstance(item, type) and issubclass(item, Scene)
+
+
+def _named_scene(name: str, item: Scene | type[Scene]) -> Scene | type[Scene]:
+    """*item* going by *name*: a scene renamed, or a scene class subclassed under that name."""
+    if isinstance(item, Scene):
+        item.name = name
+        return item
+    return type(item)(name, (item,), {"__module__": item.__module__, "__qualname__": name})

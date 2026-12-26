@@ -1,5 +1,6 @@
 import io
 import json
+import warnings
 import zipfile
 
 import numpy as np
@@ -223,3 +224,16 @@ def test_markers_from_a_parsed_file_render(tmp_path) -> None:
     doc.save(path)
     pixels = vs.Document.open(path).rasterize()
     assert pixels[..., 3].sum() > 0
+
+
+def test_flattening_cuts_clipped_lines_as_the_strokes_they_paint():
+    doc = vs.Document(100, 60)
+    doc.add(vs.Overlay(vs.icon("ui.check", size=40, color="navy"), padding=10, clip=True, fill="#eeeeee"))
+    doc.line(-10, 30, 50, 30, stroke="red", stroke_width=4).clip(vs.rect(0, 0, 30, 60))
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        items = flatten(doc).items
+    check = [item for item in items if item.fill is not None and item.fill.hex == "#000080"]
+    line = next(item for item in items if item.fill is not None and item.fill.hex == "#ff0000")
+    assert check and all(item.stroke is None and len(item.data) for item in check)
+    assert line.stroke is None and line.data.bbox == pytest.approx(vs.BBox(0, 28, 30, 4))
