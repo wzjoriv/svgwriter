@@ -68,7 +68,7 @@ badge.text("Gold", x=60, y=56)
 with warnings.catch_warnings(record=True) as caught:
     warnings.simplefilter("always")
     badge.save("badge.shapes.json")
-print(caught[0].message)  # shapes: 1 <text> dropped
+print(caught[0].message)
 badge
 ```
 
@@ -80,7 +80,7 @@ checks them before anything runs: a misspelled name raises `TypeError` with the 
 of allowed strings:
 
 ```python
-print(vs.formats.get("shapes").option_names())      # ('indent',)
+print(vs.formats.get("shapes").option_names())
 print(badge.export("shapes", indent=2)[:40])
 for wrong in ({"indnet": 2}, {"indent": 20}):
     try:
@@ -131,8 +131,8 @@ Excalidraw. Readable formats are asked in descending `priority=` (0 by default; 
 ```python
 data = open("badge.shapes.json", "rb").read()
 open("copy.json", "wb").write(data)
-print(vs.formats.identify(data, name="copy.json").name)  # shapes
-print(vs.formats.identify(b'{"type": "excalidraw", "elements": []}', name="copy.json").name)  # excalidraw
+print(vs.formats.identify(data, name="copy.json").name)
+print(vs.formats.identify(b'{"type": "excalidraw", "elements": []}', name="copy.json").name)
 vs.Document.open("copy.json")
 ```
 
@@ -140,8 +140,8 @@ vs.Document.open("copy.json")
 when none of them decides (`vs.formats.detect` returns None instead). The MIME type finds the format too:
 
 ```python
-print(vs.formats.get(mime="application/vnd.example.shapes+json").name)  # shapes
-print(vs.formats.identify(b"{}", mime="application/vnd.example.shapes+json").name)  # shapes
+print(vs.formats.get(mime="application/vnd.example.shapes+json").name)
+print(vs.formats.identify(b"{}", mime="application/vnd.example.shapes+json").name)
 ```
 
 ## The clipboard
@@ -153,7 +153,7 @@ in the browser and between Python programs on Windows:
 ```python
 vs.clipboard.copy(badge, formats=["application/vnd.example.shapes+json"])
 clip = vs.clipboard.paste()
-print(list(clip))  # ['application/vnd.example.shapes+json']
+print(list(clip))
 clip.to(vs.Document)
 ```
 
@@ -167,7 +167,7 @@ The built-in SVG, PNG, JPEG, TIFF, GIF, WebP, PDF and EMF entries are this kind:
 ```python
 vs.registry.clipboard_format("application/vnd.example.shapes+json", windows=("Example Shapes",),
                               macos=("com.example.shapes",), platforms=())
-print(vs.clipboard.known.get("application/vnd.example.shapes+json").target)  # <format shapes .shapes.json (read/write)>
+print(vs.clipboard.known.get("application/vnd.example.shapes+json").target)
 ```
 
 **The same data in another envelope.** Some applications put a format on the clipboard wrapped differently
@@ -195,7 +195,7 @@ vs.registry.clipboard_format("application/vnd.example.shapes.clipboard+json", wi
                               wrap=wrap, unwrap=unwrap, platforms=())
 vs.clipboard.copy(badge, formats=["application/vnd.example.shapes.clipboard+json"])
 clip = vs.clipboard.paste()
-print(list(clip), clip.to(str)[:28])  # ['text/plain'] {"type": "shapes/clipboard",
+print(list(clip), clip.to(str)[:28])
 clip.to(vs.Document)
 ```
 
@@ -210,7 +210,7 @@ them; their entries carry a `write` (and a `read`) of their own:
 vs.registry.clipboard_format("text/x-shape-count", write=lambda source: str(len(source)).encode(),
                               read=lambda data: int(data))
 vs.clipboard.copy(badge, formats=["text/x-shape-count"])
-print(vs.clipboard.paste().to(int))  # 3
+print(vs.clipboard.paste().to(int))
 ```
 
 A package ships formats through the `vecscript.format` entry-point group and clipboard entries through
@@ -231,7 +231,7 @@ for mime in ("application/vnd.example.shapes+json", "application/vnd.example.sha
              "text/x-shape-count"):
     vs.registry.clipboard_format.unregister(mime)
 vs.registry.format.unregister("shapes")
-print("shapes" in vs.formats.list())  # False
+print("shapes" in vs.formats.list())
 ```
 
 ## Drawing your own objects, and converters
@@ -285,7 +285,7 @@ class SwatchConverter(vs.formats.Converter):
 
 
 doc.add(Swatch("gold")).place(doc[0].bbox.center)
-print(doc.to_object("swatch").color)      # lavender: the first rectangle's fill
+print(doc.to_object("swatch").color)      # the first rectangle's fill
 vs.registry.converter.unregister("swatch")
 doc
 ```
@@ -316,7 +316,7 @@ class PlotterConverter(vs.formats.Converter):
 
 
 plotter = Plotter()
-print(doc.draw_on(plotter, pen=2), plotter.pages[0][1])   # 1 2: one page, drawn with pen 2
+print(doc.draw_on(plotter, pen=2), plotter.pages[0][1])   # one page, drawn with pen 2
 vs.registry.converter.unregister("plotter")
 ```
 
